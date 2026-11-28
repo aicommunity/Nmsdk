@@ -94,7 +94,7 @@ def assignment(value,inputs,outputs,frequency):
     return {**value,"certain_lags_s":[pair["lag_ticks"]/frequency for pair in value["certain_pairs"]]}
 
 
-def burst(case,metadata,payload,helper,canonical_model_sha256):
+def burst(case,metadata,payload,helper,canonical_model_sha256,expected_lt_profile=None):
     frequency=case["frequency_hz"];length=case["segments"];window=case["window_s"]
     require(metadata["kind"]=="axone_burst_diagnostic" and metadata["complete"] is True and
             metadata["error"]=="" and metadata["frequency_hz"]==frequency and metadata["carrier"]==case["carrier"] and
@@ -120,8 +120,10 @@ def burst(case,metadata,payload,helper,canonical_model_sha256):
         profile={name:scalar(zone,name,kind) for name,kind in (("Threshold","binary64"),("ThresholdOff","binary64"),
                  ("PulseAmplitude","binary64"),("TimeConstant","binary64"),
                  ("UseLTZIntegtation","boolean"),("UseSpikeStabilizer","boolean"))}
-        require(profile=={"Threshold":.02,"ThresholdOff":0.,"PulseAmplitude":1.,"TimeConstant":.00144,
-                          "UseLTZIntegtation":True,"UseSpikeStabilizer":True},"effective_ltzone_profile_mismatch")
+        desired=expected_lt_profile if expected_lt_profile is not None else {
+            "Threshold":.02,"ThresholdOff":0.,"PulseAmplitude":1.,"TimeConstant":.00144,
+            "UseLTZIntegtation":True,"UseSpikeStabilizer":True}
+        require(profile==desired,"effective_ltzone_profile_mismatch")
         lt_profiles.append({"segment":i,"class":zone["class"],**profile})
     columns=["tick","time","source","axon"]+[f"segment{i}" for i in range(1,length+1)]
     data=trace(payload,frequency,window,columns)
