@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$GateId='node-recovery-9d2a87e5-01',[string]$AnalysisSuffix='analysis-01')
+param([string]$GateId='node-recovery-9a6b648b-01',[string]$AnalysisSuffix='analysis-01')
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060' -or $GateId -notmatch '^node-recovery-[0-9a-f]{8}-[0-9]+$' -or
@@ -7,9 +7,9 @@ if($env:COMPUTERNAME -ne 'AQUA3060' -or $GateId -notmatch '^node-recovery-[0-9a-
 $data='E:\Nmsdk-AxoneTimeLearner-Data'
 $control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$analysis="$control\Analyze-Server15Recovery-v1.py"
+$analysis="$control\Analyze-Server15Recovery-v2.py"
 $seal="$control\Seal-Server15Attempt-recovery-v6.py"
-if((Get-FileHash $analysis -Algorithm SHA256).Hash -ne 'C7340198320441BF8FA5C37BE89D20909A8252AC78EFF01223CDFEBADD2DCC9E'){throw 'Analysis producer changed'}
+if((Get-FileHash $analysis -Algorithm SHA256).Hash -ne '185FDF1645B6AF3EECCC9CC890FF04BC0497EA1F4375265681BC5CED6F76A715'){throw 'Analysis producer changed'}
 if((Get-FileHash $seal -Algorithm SHA256).Hash -ne '0D47B1F51F1DDFBED995E27B724D66A6738625B65D800DC2F7ED8406D51084FD'){throw 'Archive producer changed'}
 $pointer="$data\Seals\$GateId\pointer.archive.json"
 $deadline=[DateTime]::UtcNow.AddHours(3)
