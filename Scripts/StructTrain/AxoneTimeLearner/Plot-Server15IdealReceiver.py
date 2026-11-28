@@ -33,7 +33,7 @@ def main():
     data,_,_=adapter.root_identity(args.data_root,args.archive_id);output=args.output.resolve()
     require(output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_receiver_figure_output_required')
     output.mkdir(parents=True,exist_ok=False)
-    result={'kind':'axone_receiver_figures','schema_version':1,'analysis_complete':False,'scientific_verdict':None,
+    result={'kind':'axone_receiver_figures','schema_version':2,'analysis_complete':False,'scientific_verdict':None,
             'producer_sha256':sha(Path(__file__)),'archive_id':args.archive_id,'model_executed':False,'training':False,
             'auxiliary_process_provenance':'not_captured'}
     try:
@@ -64,7 +64,9 @@ def main():
             trace=helpers.trace(payload,frequency,1.1,protocol['recorded_columns']);times=[value*1000 for value in trace['time']]
             target=metadata['manual_delay_config']['selected_arrival_tick']/frequency*1000
             zoom=(0,80) if row['nominal_span_ms']==25 else (target-25,target+40)
-            figure,axes=plt.subplots(4,2,figsize=(13,9),sharex='col',sharey='row',layout='constrained',
+            soma_upper=max(max(trace[f'soma{i+1}']) for i in range(4))*1.1
+            lt_upper=max(.0117,max(trace['lt_input']))*1.1
+            figure,axes=plt.subplots(6,2,figsize=(13,13),sharex='col',sharey='row',layout='constrained',
                                      gridspec_kw={'width_ratios':[1.1,1]})
             for column,limits in enumerate(((0,1100),zoom)):
                 ax=axes[0,column]
@@ -74,17 +76,22 @@ def main():
                 ax.scatter([target]*4,range(1,5),marker='x',color='#16803a',s=32,zorder=4)
                 ax.set_yticks(range(5),['Источник','Путь 1','Путь 2','Путь 3','Путь 4']);ax.set_ylim(4.6,-.6)
                 ax.set_title('Полное окно 0–1100 мс' if column==0 else f'Увеличение {limits[0]:.2f}–{limits[1]:.2f} мс')
-                ax=axes[1,column]
-                for i,color in enumerate(colors):
-                    ax.plot(times,trace[f'soma{i+1}'],color=color,lw=.9,label=f'Участок {i+1}')
-                    peaks=phase['soma_features'][i]['positive_maxima']
-                    ax.scatter([peak['time_s']*1000 for peak in peaks],[peak['raw_potential'] for peak in peaks],color=color,s=12,zorder=4)
-                ax.set_ylabel('Потенциал сомы\nед. модели')
-                if column==0:ax.legend(loc='upper right',fontsize=8,ncol=2,frameon=False)
-                ax=axes[2,column];ax.plot(times,trace['lt_input'],color='#633974',lw=1.)
-                ax.axhline(.0117,color='#b22222',ls='--',lw=.9,label='Порог 0,0117');ax.set_ylabel('Вход LT-зоны\nед. модели')
-                if column==0:ax.legend(loc='upper right',fontsize=8,frameon=False)
-                ax=axes[3,column];ax.plot(times,trace['neuron_output'],color='#333333',lw=.9)
+                for index in (1,2):
+                    ax=axes[index,column]
+                    for i,color in enumerate(colors):
+                        ax.plot(times,trace[f'soma{i+1}'],color=color,lw=.9,label=f'Участок {i+1}')
+                        peaks=phase['soma_features'][i]['positive_maxima']
+                        ax.scatter([peak['time_s']*1000 for peak in peaks],[peak['raw_potential'] for peak in peaks],color=color,s=12,zorder=4)
+                    ax.set_ylabel('Сома: полный диапазон\nед. модели' if index==1 else 'Сома: положительный диапазон\nед. модели')
+                    if index==2:ax.set_ylim(0,soma_upper)
+                    if column==0 and index==1:ax.legend(loc='upper right',fontsize=8,ncol=2,frameon=False)
+                for index in (3,4):
+                    ax=axes[index,column];ax.plot(times,trace['lt_input'],color='#633974',lw=1.)
+                    ax.axhline(.0117,color='#b22222',ls='--',lw=.9,label='Порог 0,0117')
+                    ax.set_ylabel('Вход LT: полный диапазон\nед. модели' if index==3 else 'Вход LT: положительный диапазон\nед. модели')
+                    if index==4:ax.set_ylim(0,lt_upper)
+                    if column==0 and index==3:ax.legend(loc='upper right',fontsize=8,frameon=False)
+                ax=axes[5,column];ax.plot(times,trace['neuron_output'],color='#333333',lw=.9)
                 ax.set_ylabel('Выход нейрона');ax.set_xlabel('Время от начала предъявления, мс');ax.set_ylim(-.08,1.15)
                 for axis in axes[:,column]:axis.axvline(target,color='#16803a',ls=':',lw=.9);axis.set_xlim(limits);axis.grid(axis='x',alpha=.2)
             capacity='1 нФ' if row['capacity_f']==1e-9 else '25 пФ'
@@ -95,14 +102,17 @@ def main():
                 path=output/(row['id']+'.'+extension);require(not path.exists(),'figure_output_exists')
                 figure.savefig(path,dpi=180,bbox_inches='tight',facecolor='white')
                 require(path.stat().st_size>1000,'empty_receiver_figure');files.append({'name':path.name,'bytes':path.stat().st_size,'sha256':sha(path)})
-            plt.close(figure);inputs.append({'id':row['id'],'csv_sha256':sha(payload),'metadata_sha256':sha(metadata_path)})
+            plt.close(figure);inputs.append({'id':row['id'],'csv_sha256':sha(payload),'metadata_sha256':sha(metadata_path),
+                'observed_ranges':{name:{'minimum':min(trace[name]),'maximum':max(trace[name])}
+                                   for name in ('soma1','soma2','soma3','soma4','lt_input')},
+                'positive_panel_limits':{'soma':[0,soma_upper],'lt_input':[0,lt_upper]}})
         font=Path(findfont(FontProperties(family='DejaVu Sans')))
         result.update(analysis_complete=True,files=files,input_files=inputs,input_result_sha256=sha(analysis_path),
                       input_archive_manifest_sha256=pointer['manifest']['sha256'],source_gate_manifest_sha256=gate_pointer['manifest']['sha256'],
                       source_commit=analysis['source_commit'],renderer={'python':sys.version,'executable':sys.executable,'backend':matplotlib.get_backend(),
                           'versions':{name:importlib.metadata.version(name) for name in ('matplotlib','numpy','Pillow','contourpy','fonttools','kiwisolver')},
                           'font':str(font),'font_sha256':sha(font)},
-                      claim_scope='Verified full target traces and an explicit zoom; unassigned somatic maxima and actual output events. No additional model run, causal peak assignment, training or classification.')
+                      claim_scope='Verified full target traces, an explicit temporal zoom, and separately labelled positive potential ranges; the full negative excursions remain visible. Unassigned somatic maxima and actual output events. No additional model run, numerical-stability certification, causal peak assignment, training or classification.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     write(output/'result.json',result)
     print(json.dumps({'analysis_complete':result['analysis_complete'],'figures':len(result.get('files',[])),'error':result.get('error')},ensure_ascii=False))
