@@ -54,8 +54,12 @@ def run(controls):
     sources = {k:Path(v) for k,v in q['sources'].items()}
     runtimes = {k:Path(v) for k,v in q['runtimes'].items()}
     assert set(sources) == set(runtimes) == {'baseline','candidate'}
-    assert all(p.parent == base and (p.is_dir() if resume is not None else not p.exists())
-               for p in [*sources.values(),*runtimes.values()])
+    assert all(p.parent == base for p in [*sources.values(),*runtimes.values()])
+    if resume is None:
+        assert all(not p.exists() for p in [*sources.values(),*runtimes.values()])
+    else:
+        assert all(p.is_dir() for p in sources.values())
+        assert runtimes['baseline'].is_dir() and not runtimes['candidate'].exists()
     assert q['job_id'] == controls.name and q['unit'] == 'timelearner-'+controls.name
     assert q['minimum_root_free_bytes'] > 0 and q['maximum_root_new_bytes'] > 0
     assert q['minimum_data_free_bytes'] > 0 and q['maximum_data_new_bytes'] > 0
