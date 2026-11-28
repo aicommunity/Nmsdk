@@ -21,6 +21,7 @@ OBSERVATION_COUNTS = {
     "axone_manual_synchronization_contract": 15, "axone_terminal_controller_contract": 8,
     "axone_recovery_diagnostic_contract": 72,
     "axone_ideal_receiver_contract": 4,
+    "axone_recovery_followup_burst_contract": 72,
 }
 
 

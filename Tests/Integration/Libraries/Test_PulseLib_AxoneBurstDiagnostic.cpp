@@ -4,12 +4,16 @@
 #include "NDatasetMatrix.h"
 #include "NPulseGenerator.h"
 #include "NPulseLTZone.h"
+#include "NPulseMembrane.h"
+#include "NPulseChannel.h"
+#include "TimeLearner/StrictNativeJson.h"
 #include "TimeLearner/AxoneConductionObservation.h"
 #include "TimeLearner/ModelIdentity.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "AxoneHistoricalTargets.inc"
 #include "../Support/ConsoleLikeInit.h"
 #include <QDir>
+#include <QCryptographicHash>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -17,6 +21,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
+#include <optional>
 #include <iomanip>
 #include <locale>
 #include <sstream>
@@ -69,7 +75,8 @@ QJsonObject Assignment(const std::vector<AxonePulseEvent>& input,const std::vect
         {"minimum_lag_ticks",0},{"maximum_lag_ticks",int(frequency/5)},
         {"claim_scope","Temporal association, not causal identification."}};
 }
-struct Request { std::string id,carrier,pattern;unsigned frequency;int segments;std::vector<double> isi; };
+struct Request { std::string id,carrier,pattern;unsigned frequency;int segments;std::vector<double> isi;
+    double ltTimeConstant=.00144;std::optional<double> capacity;std::string profileInputSha256; };
 class AxoneBurstDiagnostic:public ::testing::Test,public ::testing::WithParamInterface<Request> {
 protected:
     UEPtr<UEnvironment> environment;UEPtr<UStorage> storage;UEPtr<UNet> model;ULongTime originalTime=0;
@@ -111,17 +118,27 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
     auto prototype=dynamic_pointer_cast<NPulseLTZone>(storage->TakeObject("NPLTZone"));
     Need(bool(prototype),"axone_burst_ltz_factory");
     prototype->SetEnvironment(environment);prototype->SetGlobalTimeStep(request.frequency);
-    prototype->UseSpikeStabilizer=true;prototype->UseLTZIntegtation=true;prototype->TimeConstant=.00144;
+    prototype->UseSpikeStabilizer=true;prototype->UseLTZIntegtation=true;prototype->TimeConstant=request.ltTimeConstant;
     prototype->Threshold=.02;prototype->ThresholdOff=0.;prototype->PulseAmplitude=1.;
     const auto prototypeMarker=prototype->OperationFailureSequence();prototype->Init();prototype->Reset();
     Need(prototype->IsReady() && prototype->IsInit() && !prototype->HasOperationFailureSince(prototypeMarker),
          "axone_burst_ltz_initialization");
-    const std::string image="AxoneP1BurstStable20_f"+std::to_string(request.frequency);
+    const std::string image=(request.capacity?"AxoneP1RecoveryFollowup_f":"AxoneP1BurstStable20_f")+std::to_string(request.frequency);
     UEPtr<UContainer> prototypeBase=prototype;RegisterClassImage(storage,image,prototypeBase);storage->ReturnObject(prototype);
     auto axon=Take<NAxoneCommon>(request.carrier,"Axon");
     if(auto chain=dynamic_pointer_cast<NAxoneChain>(axon)){chain->NumSegments=request.segments;chain->LTZoneClassName=image;}
     if(auto chain=dynamic_pointer_cast<NAxoneChainAndDelay>(axon)){
         chain->NumNodes=request.segments;chain->InternodeDelayTime=.002;chain->LTZoneClassName=image;
+    }
+    if(request.capacity){
+        const auto buildMarker=axon->OperationFailureSequence();axon->Build();
+        Need(axon->IsReady() && !axon->HasOperationFailureSince(buildMarker),"axone_followup_build");
+        for(int i=1;i<=request.segments;++i){
+            auto soma=axon->GetComponentL<NPulseMembrane>("Segment"+std::to_string(i)+".Soma",true);
+            Need(bool(soma),"axone_followup_membrane");
+            auto exc=dynamic_cast<NPulseChannel*>(soma->GetPosChannel(0)),inh=dynamic_cast<NPulseChannel*>(soma->GetNegChannel(0));
+            Need(exc && inh,"axone_followup_channels");exc->Capacity=*request.capacity;inh->Capacity=*request.capacity;
+        }
     }
     Need(model->CreateLink("Source.Generator1","Output","Axon","Input"),"axone_burst_source_link");
     const auto marker=model->OperationFailureSequence();model->Init();model->Reset();
@@ -138,6 +155,15 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
     for(int i=1;i<=request.segments;++i){
         auto segment=axon->GetComponentL<NAxoneSegment>("Segment"+std::to_string(i),true);
         Need(bool(segment) && segment->GetTimeStep()==request.frequency,"axone_burst_segment_binding");segments.push_back(segment);
+        if(request.capacity){
+            auto soma=segment->GetComponentL<NPulseMembrane>("Soma",true);auto zone=segment->GetComponentL<NPulseLTZone>("LTZone",true);
+            Need(soma && zone,"axone_followup_effective_children");
+            auto exc=dynamic_cast<NPulseChannel*>(soma->GetPosChannel(0)),inh=dynamic_cast<NPulseChannel*>(soma->GetNegChannel(0));
+            Need(exc && inh && exc->Capacity.GetData()==*request.capacity && inh->Capacity.GetData()==*request.capacity &&
+                zone->TimeConstant.GetData()==request.ltTimeConstant && zone->Threshold.GetData()==.02 &&
+                zone->ThresholdOff.GetData()==0. && zone->UseLTZIntegtation.GetData() && zone->UseSpikeStabilizer.GetData(),
+                "axone_followup_effective_profile");
+        }
     }
     const unsigned endTick=request.frequency*(request.pattern=="span480"?3:1)/4;
     std::vector<double> sourceWave,axonWave;std::vector<std::vector<double>> segmentWaves(segments.size());
@@ -182,6 +208,8 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
         {"before_children_playback",dataset->WasPlaybackHandledBeforeChildren()},
         {"training",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)},
         {"assertion_scope","Complete finite capture, effective parameters and source; output conduction is measured."}};
+    if(request.capacity){record["followup_capacity_f"]=*request.capacity;record["followup_lt_time_constant_s"]=request.ltTimeConstant;
+        record["followup_profile_input_sha256"]=QString::fromStdString(request.profileInputSha256);}
     Save(request.id,".csv",QByteArray::fromStdString(csv.str()));Save(request.id,".json",QJsonDocument(record).toJson());
     if(failure)std::rethrow_exception(failure);
     EXPECT_TRUE(complete);EXPECT_EQ(sourceEvents.size(),request.isi.size());EXPECT_EQ(before,after);
@@ -204,5 +232,33 @@ std::vector<Request> Requests(){
     return result;
 }
 INSTANTIATE_TEST_SUITE_P(P1Stable,AxoneBurstDiagnostic,::testing::ValuesIn(Requests()),
+    [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
+std::vector<Request> FollowupRequests(){
+    const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
+    Need(root.is_absolute(),"axone_followup_absolute_source_root");
+    const auto base=root/"Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner";
+    const auto load=[](const std::filesystem::path& path){QFile file(QString::fromStdString(path.string()));
+        Need(file.open(QIODevice::ReadOnly),"axone_followup_input_file");return file.readAll();};
+    const auto payload=load(base/"P1/recovery-selected-profile-v1.json");
+    const auto input=ParseStrictNativeJsonObject(payload.toStdString(),65536);
+    Need(input["kind"]==QJsonValue("axone_followup_profile_input") && input["selection_available"].toBool(),"axone_followup_profile_unavailable");
+    const auto profile=input["selected_profile"].toObject();
+    const auto contract=ParseStrictNativeJsonObject(load(base/"protocols/P1-recovery-followup-bursts-v1.json").toStdString(),262144);
+    Need(contract["kind"]==QJsonValue("axone_recovery_followup_burst_contract"),"axone_followup_contract_kind");
+    std::vector<Request> result;
+    for(const auto& value:contract["cases"].toArray()){
+        const auto item=value.toObject();std::vector<double> isi;for(const auto& interval:item["source_isi_s"].toArray())isi.push_back(interval.toDouble());
+        const int frequency=item["frequency_hz"].toInt(),segments=item["segments"].toInt();
+        Need(frequency>0 && 1000000%frequency==0 && segments>0 && !isi.empty(),"axone_followup_case_dimension");
+        Request request{item["id"].toString().toStdString(),item["carrier"].toString().toStdString(),item["pattern"].toString().toStdString(),
+                        unsigned(frequency),segments,isi};
+        request.capacity=profile["capacity_f"].toDouble();request.ltTimeConstant=profile["lt_time_constant_s"].toDouble();
+        Need(std::isfinite(*request.capacity) && *request.capacity>0 && std::isfinite(request.ltTimeConstant) && request.ltTimeConstant>0,
+             "axone_followup_invalid_profile");
+        request.profileInputSha256=QCryptographicHash::hash(payload,QCryptographicHash::Sha256).toHex().toStdString();result.push_back(std::move(request));
+    }
+    Need(result.size()==72,"axone_followup_inventory_changed");return result;
+}
+INSTANTIATE_TEST_SUITE_P(P1RecoveryFollowup,AxoneBurstDiagnostic,::testing::ValuesIn(FollowupRequests()),
     [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
 }
