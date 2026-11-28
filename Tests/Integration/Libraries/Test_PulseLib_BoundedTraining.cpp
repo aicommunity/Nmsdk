@@ -1559,7 +1559,10 @@ TEST(BoundedTrainingN1LocalTurn, SmallCandidateLimitDoesNotDisableNormalizationO
             }
             EXPECT_LE(session.IssuedProbes(),cfg.maximumProbes);
             EXPECT_LE(session.AppliedEdits(),cfg.maximumEdits);
-            EXPECT_NE(session.Status(),TrainingStatus::Exact);EXPECT_FALSE(session.Certificate());
+            EXPECT_NE(session.Status(),TrainingStatus::Exact);
+            // A completed negative final pass retains its measured certificate.
+            // Exhausting search must not turn that evidence into an Exact claim.
+            if(session.Certificate())EXPECT_FALSE(session.Certificate()->Exact());
         }
         EXPECT_GT(lateReadyCases,0u);
     }
