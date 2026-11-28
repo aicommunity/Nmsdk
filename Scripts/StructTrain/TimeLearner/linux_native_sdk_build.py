@@ -36,6 +36,7 @@ def run(controls):
     base = Path(q['execution_root'])
     data = Path(q['data_root'])
     cache = Path(q['build_cache'])
+    packets = Path(q['packet_root'])
     output = Path(q['output'])
     assert sys.platform == 'linux' and base == Path('/home/user/timelearner-refactor')
     assert base.resolve(strict=True) == base and controls.parent == base/'controls'
@@ -43,6 +44,9 @@ def run(controls):
     marker = load(data/'data.root.json')
     assert marker['storage_id'] == '53aa6baa-14da-4688-b16c-7bbd52b8dae3' and marker['not_an_archive_root_alias']
     assert cache.parent == data/'cache/timelearner' and output.parent == base/'readbacks'
+    assert packets.parent == data/'cache/timelearner' and packets.resolve(strict=True) == packets
+    volume_database = Path(q['volume_registry'])
+    assert volume_database.parent == base
     assert not cache.exists() and not output.exists()
     assert q['kind'] == 'timelearner_linux_native_sdk_build' and q['schema_version'] == 1
     sources = {k:Path(v) for k,v in q['sources'].items()}
@@ -61,7 +65,7 @@ def run(controls):
     log = (output/'worker.log').open('x',encoding='utf-8',buffering=1)
     saved_stdout, saved_stderr = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = log
-    lease = registry = None
+    lease = registry = volume_lease = volume_registry = None
     stop = threading.Event()
     errors = []
     thread = None
@@ -110,6 +114,8 @@ def run(controls):
         assert data_used <= q['maximum_data_new_bytes'],'SDK_data_output_ceiling'
         if lease is not None:
             registry.heartbeat(lease['token'],ttl_seconds=25200)
+        if volume_lease is not None:
+            volume_registry.heartbeat(volume_lease['token'],ttl_seconds=25200)
 
     def watch():
         while not stop.wait(10):
@@ -137,7 +143,9 @@ def run(controls):
     def restore(repository, projection):
         repository.mkdir(parents=True,exist_ok=True)
         assert not any(repository.iterdir())
-        packet = controls/'packets'/projection['pack']['path']
+        name = projection['pack']['path']
+        assert PurePosixPath(name).name == name
+        packet = packets/name
         record = file_record(packet)
         assert (record['size'],record['sha256']) == (projection['pack']['bytes'],projection['pack']['sha256'])
         git(repository,'init','--quiet')
@@ -205,16 +213,26 @@ def run(controls):
         registry = Reservations.open_existing(base/'resource-reservations.sqlite3')
         policy = registry.inspect()
         assert policy['reserved']['slots'] == 0
-        demands = dict(slots=1,memory_bytes=q['reserved_memory_bytes'],disk_bytes=q['reserved_disk_bytes'])
+        demands = dict(slots=1,memory_bytes=q['reserved_memory_bytes'],disk_bytes=q['maximum_root_new_bytes'])
         assert all(demands[k] <= policy['capacity'][k] for k in demands)
         used_root,_ = usage()
         assert shutil.disk_usage(base).free >= q['minimum_root_free_bytes']+max(0,q['maximum_root_new_bytes']-used_root)
         assert shutil.disk_usage(data).free >= q['minimum_data_free_bytes']+q['maximum_data_new_bytes']
         resources = [dict(path=str(p),access=a) for p,a in [(controls,'read'),(output,'write'),
-            (cache,'write'),(Path(q['actor']),'read'),(Path(q['gtest_source']),'read'),
+            (packets,'read'),(Path(q['actor']),'read'),(Path(q['gtest_source']),'read'),
             *[(p,'write') for p in [*sources.values(),*runtimes.values()]]]]
         lease = registry.reserve(q['job_id'],resources,ttl_seconds=25200,demands=demands)
-        write(output/'reservation.json',lease)
+        if volume_database.exists():
+            volume_registry = Reservations.open_existing(volume_database)
+        else:
+            volume_registry = Reservations(volume_database,capacity={'disk_bytes':q['volume_capacity_bytes']},disk_root=data)
+        assert volume_registry.schema == '4' and volume_registry.disk_root == data
+        assert volume_registry.capacity == {'disk_bytes':q['volume_capacity_bytes']}
+        volume_lease = volume_registry.reserve(q['job_id'],[
+            dict(path=str(cache),access='write'),dict(path=str(packets),access='read')],
+            ttl_seconds=25200,demands={'disk_bytes':q['maximum_data_new_bytes']})
+        write(output/'reservation.json',dict(worker=lease,external_disk=volume_lease,
+            external_ledger=str(volume_database),explicit_separate_filesystems=True))
         cache.mkdir();(cache/'tmp').mkdir()
         thread = threading.Thread(target=watch,daemon=True);thread.start()
         closures = {};namespaces = {}
@@ -274,8 +292,11 @@ def run(controls):
         # after a timeout while an unobserved compiler can still be running.
         own = Path('/proc/self/cgroup').read_text().strip().split(':',2)[2]
         pids = (Path('/sys/fs/cgroup')/own.lstrip('/')/'cgroup.procs').read_text().split()
-        if lease is not None and set(map(int,pids)) == {os.getpid()}:
-            registry.release(lease['token'],note='SDK source preparation and all synchronous compiler children closed')
+        if set(map(int,pids)) == {os.getpid()}:
+            if volume_lease is not None:
+                volume_registry.release(volume_lease['token'],note='SDK disk2 writes and all synchronous compiler children closed')
+            if lease is not None:
+                registry.release(lease['token'],note='SDK source preparation and all synchronous compiler children closed')
         sys.stdout,sys.stderr = saved_stdout,saved_stderr
         log.close()
 
