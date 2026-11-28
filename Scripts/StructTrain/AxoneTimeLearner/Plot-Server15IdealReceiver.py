@@ -82,13 +82,13 @@ def main():
                         ax.plot(times,trace[f'soma{i+1}'],color=color,lw=.9,label=f'Участок {i+1}')
                         peaks=phase['soma_features'][i]['positive_maxima']
                         ax.scatter([peak['time_s']*1000 for peak in peaks],[peak['raw_potential'] for peak in peaks],color=color,s=12,zorder=4)
-                    ax.set_ylabel('Сома: полный диапазон\nед. модели' if index==1 else 'Сома: положительный диапазон\nед. модели')
+                    ax.set_ylabel('Сома, вся шкала\nед. модели' if index==1 else 'Сома, U ≥ 0\nед. модели')
                     if index==2:ax.set_ylim(0,soma_upper)
                     if column==0 and index==1:ax.legend(loc='upper right',fontsize=8,ncol=2,frameon=False)
                 for index in (3,4):
                     ax=axes[index,column];ax.plot(times,trace['lt_input'],color='#633974',lw=1.)
                     ax.axhline(.0117,color='#b22222',ls='--',lw=.9,label='Порог 0,0117')
-                    ax.set_ylabel('Вход LT: полный диапазон\nед. модели' if index==3 else 'Вход LT: положительный диапазон\nед. модели')
+                    ax.set_ylabel('Вход LT, вся шкала\nед. модели' if index==3 else 'Вход LT, U ≥ 0\nед. модели')
                     if index==4:ax.set_ylim(0,lt_upper)
                     if column==0 and index==3:ax.legend(loc='upper right',fontsize=8,frameon=False)
                 ax=axes[5,column];ax.plot(times,trace['neuron_output'],color='#333333',lw=.9)
