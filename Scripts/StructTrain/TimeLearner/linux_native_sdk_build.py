@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import traceback
 
 
@@ -38,6 +39,7 @@ def run(controls):
     cache = Path(q['build_cache'])
     packets = Path(q['packet_root'])
     output = Path(q['output'])
+    resume = q.get('resume_closed_baseline')
     assert sys.platform == 'linux' and base == Path('/home/user/timelearner-refactor')
     assert base.resolve(strict=True) == base and controls.parent == base/'controls'
     assert data == Path('/mnt/disk2tb/Nmsdk-StructTrainExpData') and data.resolve(strict=True) == data
@@ -47,12 +49,14 @@ def run(controls):
     assert packets.parent == data/'cache/timelearner' and packets.resolve(strict=True) == packets
     volume_database = Path(q['volume_registry'])
     assert volume_database.parent == base
-    assert not cache.exists() and not output.exists()
+    assert (cache.is_dir() if resume is not None else not cache.exists()) and not output.exists()
     assert q['kind'] == 'timelearner_linux_native_sdk_build' and q['schema_version'] == 1
     sources = {k:Path(v) for k,v in q['sources'].items()}
     runtimes = {k:Path(v) for k,v in q['runtimes'].items()}
     assert set(sources) == set(runtimes) == {'baseline','candidate'}
-    assert all(p.parent == base and not p.exists() for p in [*sources.values(),*runtimes.values()])
+    assert all(p.parent == base and (p.is_dir() if resume is not None else not p.exists())
+               for p in [*sources.values(),*runtimes.values()])
+    assert q['job_id'] == controls.name and q['unit'] == 'timelearner-'+controls.name
     assert q['minimum_root_free_bytes'] > 0 and q['maximum_root_new_bytes'] > 0
     assert q['minimum_data_free_bytes'] > 0 and q['maximum_data_new_bytes'] > 0
     sys.dont_write_bytecode = True
@@ -187,14 +191,41 @@ def run(controls):
             with source.open('rb') as stream:
                 assert stream.read(8) == b'!<arch>\n','SDK_not_regular_static_archive'
             before = file_record(source)
-            target = cache/'static-archives'/variant/source.relative_to(runtime)
+            archive_root = cache/('static-archives-'+q['job_id'] if resume is not None else 'static-archives')
+            target = archive_root/variant/source.relative_to(runtime)
             assert target.is_relative_to(cache) and not target.exists()
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source,target)
-            after = file_record(target)
+            # The copy is closed and still must match its immutable source.
+            # CIFS may refresh inode/mtime metadata on the first read after
+            # close. Preserve those diagnostics and require two stable exact
+            # reads; never relax the normal file_record/runtime auditor.
+            previous = None
+            stable = 0
+            diagnostics = []
+            for _ in range(12):
+                try:
+                    after = file_record(target)
+                except RuntimeError as error:
+                    if not str(error).startswith('file changed during provenance capture:'):
+                        raise
+                    diagnostics.append(str(error))
+                    previous = None
+                    stable = 0
+                    time.sleep(.5)
+                    continue
+                assert (after['size'],after['sha256']) == (before['size'],before['sha256'])
+                stable = stable+1 if after == previous else 1
+                previous = after
+                if stable >= 2:
+                    break
+                time.sleep(.5)
+            else:
+                raise RuntimeError('SDK_closed_archive_copy_never_stabilized:'+str(target))
             assert (after['size'],after['sha256']) == (before['size'],before['sha256']) and file_record(source) == before
             source.unlink()
-            rows.append(dict(original=before,retained=after,kind='closed_build_static_archive_cache'))
+            rows.append(dict(original=before,retained=after,kind='closed_build_static_archive_cache',
+                             stable_exact_reads=stable,first_read_diagnostics=diagnostics))
         write(output/(variant+'-static-archives.json'),rows)
 
     try:
@@ -210,6 +241,53 @@ def run(controls):
         assert declaration['identical_Root_source_inventories'] and declaration['only_changed_Pulse_file'] == ['Core/TimeLearner/BoundedTraining.cpp']
         assert set(declaration['variants']) == {'baseline','candidate'}
         assert shutil.which(q['ninja']) and Path(q['cmake']).is_file() and Path(q['compiler']).is_file()
+        previous_output = None
+        if resume is not None:
+            assert type(resume) is dict and set(resume) == {'controls','output','control_commit'}
+            previous_controls = Path(resume['controls'])
+            previous_output = Path(resume['output'])
+            assert previous_controls.parent == base/'controls' and previous_controls != controls
+            assert previous_output.parent == base/'readbacks' and previous_output != output
+            assert previous_controls.resolve(strict=True) == previous_controls
+            assert previous_output.resolve(strict=True) == previous_output
+            assert git(previous_controls,'rev-parse','HEAD').decode().strip() == resume['control_commit']
+            previous_request = load(previous_controls/'request.json')
+            assert 'resume_closed_baseline' not in previous_request
+            assert previous_request['output'] == str(previous_output)
+            for key in ['sources','runtimes','build_cache','packet_root','source_declaration_sha256',
+                        'gtest_source','cmake','compiler','ninja']:
+                assert previous_request[key] == q[key], 'SDK_resume_profile_changed:'+key
+            owner = load(previous_output/'owner.json')
+            try:
+                bits = Path('/proc',str(owner['pid']),'stat').read_text().rsplit(')',1)[1].split()
+                assert (bits[19] != str(owner['start_ticks']) or bits[0] in ('Z','X') or
+                        Path('/proc/sys/kernel/random/boot_id').read_text().strip() != owner['boot_id'])
+            except FileNotFoundError:
+                pass
+            state = subprocess.run(['systemctl','--user','show',previous_request['unit']+'.service',
+                '-p','LoadState','-p','MainPID','-p','ControlGroup'],capture_output=True,text=True)
+            values = dict(line.split('=',1) for line in state.stdout.splitlines() if '=' in line)
+            assert values.get('LoadState') == 'not-found' or state.returncode == 0
+            if values.get('LoadState') != 'not-found':
+                assert values.get('MainPID') == '0'
+                group = values.get('ControlGroup')
+                if group:
+                    members = Path('/sys/fs/cgroup')/group.lstrip('/')/'cgroup.procs'
+                    assert not members.exists() or not members.read_text().split()
+            assert load(previous_output/'progress.json') == dict(stage='build',variant='baseline')
+            assert load(previous_output/'baseline-build-result.json')['returncode'] == 0
+            failure = load(previous_output/'failure.json')
+            assert failure['error'].startswith('file changed during provenance capture: '+str(cache/'static-archives')+'/')
+            assert not (previous_output/'candidate-configure-command.json').exists()
+            for target in ['NeuroModelerConsole','Test_PulseLib_StorageComponents']:
+                binary = runtimes['baseline']/target
+                assert binary.is_file() and os.access(binary,os.X_OK)
+            write(output/'closed-baseline-adoption.json',dict(original_attempt=str(previous_output),
+                original_failure=file_record(previous_output/'failure.json'),
+                original_completed_compile=file_record(previous_output/'baseline-build-result.json'),
+                preserved_binaries={name:file_record(runtimes['baseline']/name)
+                    for name in ['NeuroModelerConsole','Test_PulseLib_StorageComponents']},
+                baseline_compiler_will_not_be_rerun=True))
         registry = Reservations.open_existing(base/'resource-reservations.sqlite3')
         policy = registry.inspect()
         assert policy['reserved']['slots'] == 0
@@ -221,6 +299,8 @@ def run(controls):
         resources = [dict(path=str(p),access=a) for p,a in [(controls,'read'),(output,'write'),
             (packets,'read'),(Path(q['actor']),'read'),(Path(q['gtest_source']),'read'),
             *[(p,'write') for p in [*sources.values(),*runtimes.values()]]]]
+        if resume is not None:
+            resources += [dict(path=str(p),access='read') for p in [previous_controls,previous_output]]
         lease = registry.reserve(q['job_id'],resources,ttl_seconds=25200,demands=demands)
         if volume_database.exists():
             volume_registry = Reservations.open_existing(volume_database)
@@ -233,19 +313,26 @@ def run(controls):
             ttl_seconds=25200,demands={'disk_bytes':q['maximum_data_new_bytes']})
         write(output/'reservation.json',dict(worker=lease,external_disk=volume_lease,
             external_ledger=str(volume_database),explicit_separate_filesystems=True))
-        cache.mkdir();(cache/'tmp').mkdir()
+        if resume is None:
+            cache.mkdir();(cache/'tmp').mkdir()
+        else:
+            assert (cache/'tmp').is_dir()
         thread = threading.Thread(target=watch,daemon=True);thread.start()
         closures = {};namespaces = {}
         for variant in ['baseline','candidate']:
             sdk = sources[variant]
-            progress('restore_source',variant=variant)
-            for role in declaration['variants'][variant]:
-                relative = role['relative']
-                repository = sdk if relative == 'root' else sdk/relative
-                restore(repository,role['projection'])
-                guard()
+            if resume is None:
+                progress('restore_source',variant=variant)
+                for role in declaration['variants'][variant]:
+                    relative = role['relative']
+                    repository = sdk if relative == 'root' else sdk/relative
+                    restore(repository,role['projection'])
+                    guard()
             closures[variant] = source_closure(sdk)
             namespaces[variant] = namespace(sdk)
+            if resume is not None:
+                assert closures[variant] == load(previous_output/(variant+'-source-closure.json'))
+                assert namespaces[variant] == load(previous_output/(variant+'-source-namespace.json'))
             write(output/(variant+'-source-closure.json'),closures[variant])
             write(output/(variant+'-source-namespace.json'),namespaces[variant])
         for variant in ['baseline','candidate']:
@@ -262,10 +349,13 @@ def run(controls):
                 '-DNMSDK_FORCE_QT_FROM_VCPKG=OFF','-DNO_MOTION_CONTROL=ON',
                 '-DRDK_LLM_BUILD_EMBEDDED=OFF','-DRDK_UNICODE_RUN=OFF']
             options += ['-DRDK_USE_'+name+'=OFF' for name in ['CUDA','DARKNET','LLM','MATLAB','ODESOLVER','OPENCV','PYTHON','SQL','TENSORFLOW']]
-            command(variant+'-configure',options,1800)
-            progress('build',variant=variant)
-            command(variant+'-build',[q['cmake'],'--build',str(build),'--target',
-                    'NeuroModelerConsole','Test_PulseLib_StorageComponents','--parallel','2'],10800)
+            if resume is not None and variant == 'baseline':
+                progress('adopt_closed_baseline',variant=variant)
+            else:
+                command(variant+'-configure',options,1800)
+                progress('build',variant=variant)
+                command(variant+'-build',[q['cmake'],'--build',str(build),'--target',
+                        'NeuroModelerConsole','Test_PulseLib_StorageComponents','--parallel','2'],10800)
             offload_archives(runtime,variant)
             assert source_closure(sdk) == closures[variant] and namespace(sdk) == namespaces[variant]
             for target in ['NeuroModelerConsole','Test_PulseLib_StorageComponents']:
