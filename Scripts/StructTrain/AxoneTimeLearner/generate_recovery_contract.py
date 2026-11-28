@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
 CPP="Tests/Integration/Libraries/Test_PulseLib_AxoneRecoveryDiagnostic.cpp"
-DESTINATION=ROOT/"Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P1-node-recovery-v3.json"
+DESTINATION=ROOT/"Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P1-node-recovery-v4.json"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--overwrite",action="store_true")
@@ -24,8 +24,8 @@ def main():
     for source in (CPP,"Libraries/Nmsdk-PulseLib/Core/NPulseLTZoneCommon.h"):
         payload=(ROOT/source).read_bytes().replace(b"\r\n",b"\n")
         sources.append({"workspace_path":source,"canonical_lf_bytes":len(payload),"canonical_lf_sha256":hashlib.sha256(payload).hexdigest()})
-    document={"kind":"axone_recovery_diagnostic_contract","schema_version":1,"protocol_id":"P1-node-recovery-v3",
-              "supersedes_source_declaration":"P1-node-recovery-v2, replaced before execution: the existing assignment API requires nonempty input; silence records output without a fabricated pairing",
+    document={"kind":"axone_recovery_diagnostic_contract","schema_version":1,"protocol_id":"P1-node-recovery-v4",
+              "supersedes_source_declaration":"P1-node-recovery-v3; negative matrix slots are omitted, whereas zero is a real zero-ISI event",
               "status":"source_prepared","test_target":"Test_PulseLib_StorageComponents",
               "source_records":sources,
               "cases":cases,"expected_test_ids":[case["expected_test_id"] for case in cases],
@@ -37,7 +37,8 @@ def main():
                         "samples":1,"features":1,"max_spikes":2,"state_generation":1,"time_generation_s":1,
                         "delay_s":2,"loop":False,"advance_sample_after_burst":False,"pulse_width_s":.001,
                         "amplitude":1,"frequency_deviation":0,"first_nominal_s":.01},
-              "phase_isi":{"silent":[0,0],"first_only":[.01,0],"second_only":["0.01+gap_s",0],"pair":[.01,"gap_s"]},
+              "phase_isi":{"silent":[-1,-1],"first_only":[.01,-1],"second_only":["0.01+gap_s",-1],"pair":[.01,"gap_s"]},
+              "unused_matrix_slot":-1,
               "source_count_assertions":[0,1,1,2],"source_time_tolerance_ticks":2,
               "reset":"full root reset at time zero before each phase; no Default of physical components",
               "remaining_physics":"Retain the exact effective stock membrane, resistance, feedback, inertial and generator parameters; archive full typed axon identity and require no change across phases.",

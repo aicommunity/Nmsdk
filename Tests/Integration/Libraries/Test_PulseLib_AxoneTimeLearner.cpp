@@ -58,6 +58,13 @@ protected:
         result->Name=name;result->SetEnvironment(environment);result->SetGlobalTimeStep(2000);
         UEPtr<UContainer> base=result;Need(model->AddComponent(base)!=ForbiddenId,"axon_trainer_attach");return result;
     }
+    void LinkTerminal(const std::string& port,const std::string& destination){
+        // UNet aliases are descriptors, not ordinary FindProperty entries.
+        // Resolve the stable port through the tree's public API before wiring.
+        const auto path=tree->ResolvePortPath(port);const auto dot=path.rfind('.');
+        Need(dot!=std::string::npos && model->CreateLink("Axon."+path.substr(0,dot),path.substr(dot+1),destination,"Input"),
+             "axon_trainer_terminal_link");
+    }
     void Physical(){
         const auto* info=::testing::UnitTest::GetInstance()->current_test_info();const std::string suffix=info->name();
         StorageProfileSpec profile;profile.name="AxonDiagnostic_"+suffix;profile.neuronBaseClass="NSPNeuronGen";
@@ -93,7 +100,7 @@ protected:
             auto synapse=neuron->GetComponentL<NPulseSynapseCommon>("Dendrite"+std::to_string(i+1)+"_1.ExcSynapse1",true);
             Need(bool(synapse),"axon_trainer_synapse");
             source->Disconnect(synapse,"Output","Input",0);
-            Need(model->CreateLink("Axon",i?"last":"first","Neuron.Dendrite"+std::to_string(i+1)+"_1.ExcSynapse1","Input"),"axon_trainer_terminal_link");
+            LinkTerminal(i?"last":"first","Neuron.Dendrite"+std::to_string(i+1)+"_1.ExcSynapse1");
         }
         trainer=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","Trainer");
         trainer->PathBindings=R"({"schema_version":1,"paths":[{"port":"first","membrane":"Dendrite1_1","internode":1},{"port":"last","membrane":"Dendrite2_1","internode":1}]})";
@@ -135,6 +142,7 @@ TEST_F(AxoneTimeLearner,FactoryHasNoPhysicalChildrenAndRejectsMissingBindings){
 }
 TEST_F(AxoneTimeLearner,ManagedTerminalAlignmentRequiresFreshVerification){
     Physical();const auto sourceOwner=source->GetOwner();const auto treeOwner=tree->GetOwner();
+    const auto sourceLife=source->ObserveLifecycle(),treeLife=tree->ObserveLifecycle(),receiverLife=neuron->ObserveLifecycle();
     const NmsdkTools::ModelBoundarySources terminals{{&tree->GetPortComponent("first")->Output,"axon_first"},{&tree->GetPortComponent("last")->Output,"axon_last"}};
     const auto receiverBefore=NmsdkTools::IdentifyModel(neuron,terminals);
     trainer->BeginSession("native_managed_terminal_diagnostic_v1");
@@ -154,12 +162,24 @@ TEST_F(AxoneTimeLearner,ManagedTerminalAlignmentRequiresFreshVerification){
     EXPECT_FALSE(trainer->HasVerifiedTerminalAlignment());model->Calculate();
     EXPECT_FALSE(trainer->TerminalAlignmentVerified.GetData());EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");
     Save("verification-invalidation.json",QJsonDocument(trainer->LastPresentation()).toJson());
+    model->DelComponent("Trainer",true);trainer=0;
+    ASSERT_TRUE(sourceLife.IsAlive());ASSERT_TRUE(treeLife.IsAlive());ASSERT_TRUE(receiverLife.IsAlive());
+    EXPECT_EQ(model->GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true),source);
+    EXPECT_EQ(model->GetComponentL<NAxoneTreeChain>("Axon",true),tree);EXPECT_EQ(model->GetComponentL<NPulseNeuron>("Neuron",true),neuron);
+    auto reused=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","ReusedTrainer");
+    EXPECT_EQ(reused->GetNumComponents(),0);EXPECT_FALSE(reused->HasVerifiedTerminalAlignment());
+    EXPECT_TRUE(reused->LastPresentation().isEmpty());EXPECT_EQ(reused->RequestedPresentations.GetData(),0);
 }
 TEST_F(AxoneTimeLearner,RejectsForeignTerminalConsumer){
     Physical();auto listener=Take<NAxoneDelay>("NAxoneDelay","OtherReceiver");listener->Init();
-    Need(model->CreateLink("Axon","first","OtherReceiver","Input"),"axon_trainer_foreign_listener");
+    LinkTerminal("first","OtherReceiver");
     EXPECT_THROW(trainer->BeginSession("foreign_consumer"),std::invalid_argument);
     EXPECT_EQ(trainer->State.GetData(),"InvalidBinding");EXPECT_FALSE(trainer->IsTrained());
+    listener->BreakLinks();model->DelComponent("OtherReceiver",true);listener=0;
+    auto primary=Take<NAxoneDelay>("NAxoneDelay","PrimaryOutputReceiver");primary->Init();
+    Need(model->CreateLink("Axon","Output","PrimaryOutputReceiver","Input"),"axon_trainer_primary_output_listener");
+    EXPECT_THROW(trainer->BeginSession("foreign_primary_consumer"),std::invalid_argument);
+    EXPECT_EQ(trainer->State.GetData(),"InvalidBinding");
 }
 TEST_F(AxoneTimeLearner,TerminalDelayLeaseIsExclusiveAndReleasedByCancellation){
     Physical();auto second=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","SecondTrainer");
@@ -173,6 +193,8 @@ TEST_F(AxoneTimeLearner,RequiresExternalResetAndRejectsResetInsideObservation){
     EXPECT_THROW(trainer->BeginPresentation({20,180},600),std::invalid_argument);
     ResetPhysical();trainer->BeginPresentation({20,180},600);model->Calculate();model->Reset();
     EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_FALSE(trainer->HasVerifiedTerminalAlignment());
+    trainer->BeginSession("driver_reset_contract");ResetPhysical();trainer->BeginPresentation({20,180},600);
+    dataset->Reset();model->Calculate();EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");
 }
 TEST_F(AxoneTimeLearner,RejectsSourceProfileMutationDuringObservation){
     Physical();trainer->BeginSession("source_profile");ResetPhysical();trainer->BeginPresentation({20,180},600);

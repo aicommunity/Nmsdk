@@ -72,7 +72,7 @@ TEST_P(AxoneRecoveryDiagnostic,CapturesMatchedPairAndOmissionControls){
     const double capacity=capacities.at(request.capacityIndex),tau=timeConstants.at(request.tauIndex),gap=request.gapMs/1000.;
     auto dataset=Take<NDatasetMatrix>("NDatasetMatrix","Source");
     dataset->NumSamples=1;dataset->NumFeatures=1;dataset->MaxSpikesPerFeature=2;dataset->PulseGeneratorClassName="NPulseGeneratorTransit";
-    MDMatrix<double> pattern;pattern.Assign(2,1,0.);MDMatrix<int> labels;labels.Assign(1,1,1);
+    MDMatrix<double> pattern;pattern.Assign(2,1,-1.);MDMatrix<int> labels;labels.Assign(1,1,1);
     dataset->MatrixData=pattern;dataset->MatrixClasses=labels;dataset->Iteration=0;dataset->StateGeneration=1;
     dataset->TimeGeneration=1.;dataset->Delay=2.;dataset->AdvanceSampleAfterBurst=false;dataset->LoopSamples=false;dataset->Build();
     auto source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);Need(bool(source),"recovery_generator");
@@ -99,7 +99,9 @@ TEST_P(AxoneRecoveryDiagnostic,CapturesMatchedPairAndOmissionControls){
     const auto identity=NmsdkTools::IdentifyModel(axon,ports);Need(identity["valid"].toBool(),"recovery_invalid_axon_identity");
     QJsonArray phases;
     for(const std::string phase:{"silent","first_only","second_only","pair"}){
-        pattern.Assign(2,1,0.);if(phase=="first_only" || phase=="pair")pattern(0,0)=.01;
+        // NDatasetBase skips negative slots. Zero is a genuine event at t=0
+        // or a zero ISI, and must never be used to pad an omission control.
+        pattern.Assign(2,1,-1.);if(phase=="first_only" || phase=="pair")pattern(0,0)=.01;
         if(phase=="second_only")pattern(0,0)=.01+gap;if(phase=="pair")pattern(1,0)=gap;
         dataset->MatrixData=pattern;dataset->Build();
         Need(source==dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true),"recovery_source_identity_replaced");
@@ -134,6 +136,7 @@ TEST_P(AxoneRecoveryDiagnostic,CapturesMatchedPairAndOmissionControls){
         if(!sourceEvents.empty())association=Association(AssignAxoneConductionEvents(sourceEvents,outputEvents,0,request.frequency/5),request.frequency);
         const int expected=phase=="silent"?0:(phase=="pair"?2:1);
         const QJsonObject row{{"phase",QString::fromStdString(phase)},{"complete",complete},{"error",QString::fromStdString(reason)},
+            {"source_isi_s",QJsonArray{pattern(0,0),pattern(1,0)}},
             {"expected_source_events",expected},{"source_events",Events(sourceEvents)},{"output_events",Events(outputEvents)},
             {"axon_identity_after",after},{"temporal_association",association},
             {"association_status",sourceEvents.empty()?"not_assessed_without_input_events":"assessed"}};

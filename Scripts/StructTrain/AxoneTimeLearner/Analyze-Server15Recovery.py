@@ -45,8 +45,9 @@ def analyze_case(case,metadata,folder,protocol,helpers,events,canonical):
     observed={};records=[]
     for phase,expected_count in zip(phases,protocol['source_count_assertions']):
         name=phase['phase'];stem=folder/(case['id']+'_'+name)
+        isi={'silent':[-1,-1],'first_only':[.01,-1],'second_only':[.01+gap,-1],'pair':[.01,gap]}[name]
         require(read(stem.with_suffix('.json'))==phase and phase['complete'] is True and phase['error']=='' and
-                phase['expected_source_events']==expected_count and phase['axon_identity_after']==identity,'incomplete_or_changed_recovery_phase')
+                phase['source_isi_s']==isi and phase['expected_source_events']==expected_count and phase['axon_identity_after']==identity,'incomplete_or_changed_recovery_phase')
         trace=helpers.trace(stem.with_suffix('.csv'),frequency,.25,protocol['recorded_columns'])
         inputs=helpers.checked_events(trace['source'],phase['source_events'],frequency,events)
         outputs=helpers.checked_events(trace['output'],phase['output_events'],frequency,events)
