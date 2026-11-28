@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory=$true)][string]$SmokeCase,
     [Parameter(Mandatory=$true)][string[]]$PreflightTargets,
     [ValidateRange(1,86400)][int]$WallSeconds=10800,
-    [string]$PrerequisiteAnalysisId='ideal-receiver-full-9784afe3-01-analysis-01'
+    [string]$PrerequisiteAnalysisId='ideal-receiver-full-9784afe3-01-analysis-01',
+    [string]$PrerequisiteNativeGateId=''
 )
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
@@ -33,6 +34,25 @@ if($PrerequisiteAnalysisId){
     $prerequisite=Get-Content -LiteralPath "$data\Experiments\$PrerequisiteAnalysisId\result.json" -Raw | ConvertFrom-Json
     if($prerequisite.analysis_complete -ne $true){throw 'Prerequisite analysis failed; inspect preserved evidence before further execution'}
 }
+if($PrerequisiteNativeGateId){
+    if($PrerequisiteNativeGateId -notmatch '^[a-z0-9-]+$'){throw 'Invalid native prerequisite identity'}
+    $deadline=[DateTime]::UtcNow.AddHours(4)
+    $nativePointer="$data\Seals\$PrerequisiteNativeGateId\pointer.archive.json"
+    while(!(Test-Path -LiteralPath $nativePointer)){
+        if([DateTime]::UtcNow -gt $deadline){throw 'Prerequisite native gate has not closed'}
+        Start-Sleep -Seconds 5
+    }
+    & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer $nativePointer
+    if($LASTEXITCODE){throw 'Prerequisite native readback failed'}
+    $pointer=Get-Content -LiteralPath $nativePointer -Raw | ConvertFrom-Json
+    if($pointer.attempt_relative -ne "NativeChecks/$PrerequisiteNativeGateId" -or
+       $pointer.status.role -ne 'native' -or $pointer.status.validity -ne 'valid' -or
+       $pointer.status.native_checks_passed -ne $true -or $pointer.status.process_closure -ne 'bound_windows_job_closed' -or
+       $pointer.status.process_evidence.runtime_provenance -ne 'loaded_files_captured' -or
+       $pointer.status.process_evidence.cooperative_capture -ne 'completed'){
+        throw 'Prerequisite native evidence failed; inspect preserved attempt before further execution'
+    }
+}
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32;C:\Windows'
 $setup="$data\Setup\prepare-$short-01"
 & $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017'
@@ -40,7 +60,8 @@ if($LASTEXITCODE){throw 'Source initialization failed'}
 Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1" -ErrorAction Stop
 @{kind='axone_native_study_validation_invocation';schema_version=1;root_commit=$RootCommit;study_id=$StudyId;
   protocol_file=$ProtocolFile;smoke_case=$SmokeCase;preflight_targets=$PreflightTargets;wall_seconds=$WallSeconds;
-  prerequisite_analysis=$PrerequisiteAnalysisId;producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash;
+  prerequisite_analysis=$PrerequisiteAnalysisId;prerequisite_native_gate=$PrerequisiteNativeGateId;
+  producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash;
   data_root=$data;source_root=$sdk;runtime=$runtime;build=$build;started_utc=[DateTime]::UtcNow.ToString('o')} |
   ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$setup\controller-invocation.json" -Encoding UTF8
 & "$sdk\Scripts\StructTrain\AxoneTimeLearner\Build-Server15.ps1" -Action all `
