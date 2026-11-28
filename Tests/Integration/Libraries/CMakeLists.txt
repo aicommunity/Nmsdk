@@ -174,6 +174,8 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneTimeLearner.cpp
     Test_PulseLib_AxoneRecoveryDiagnostic.cpp
     Test_PulseLib_AxoneIdealReceiver.cpp
+    Test_PulseLib_AxoneMeasuredVerification.cpp
+    Test_PulseLib_FinalVerification.cpp
     Test_PulseLib_DeclaredWindowBasinAssignment.cpp
     Test_PulseLib_MatchedOmissionEvidence.cpp
     Test_PulseLib_MatchedOmissionAssignment.cpp

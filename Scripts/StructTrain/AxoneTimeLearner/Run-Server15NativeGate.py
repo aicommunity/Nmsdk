@@ -22,6 +22,7 @@ OBSERVATION_COUNTS = {
     "axone_recovery_diagnostic_contract": 72,
     "axone_ideal_receiver_contract": 4,
     "axone_recovery_followup_burst_contract": 72,
+    "axone_measured_verification_contract": 28,
 }
 
 
