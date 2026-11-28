@@ -20,6 +20,7 @@ OBSERVATION_COUNTS = {
     "axone_historical_source_clock_contract": 15, "axone_stabilized_burst_contract": 60,
     "axone_manual_synchronization_contract": 15, "axone_terminal_controller_contract": 8,
     "axone_recovery_diagnostic_contract": 72,
+    "axone_ideal_receiver_contract": 4,
 }
 
 
