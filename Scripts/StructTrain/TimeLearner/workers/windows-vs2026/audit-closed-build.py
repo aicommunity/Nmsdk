@@ -38,13 +38,20 @@ def require(condition, reason):
 def audit_dependencies(spec):
     """Use the producer's explicit dependency boundary, never an output boundary."""
     version = spec.get('schema_version')
-    require(type(version) is int and version in (1, 2), 'unknown_audit_specification')
-    require((version == 2) == ('dependency_layout' in spec),
+    original_build = spec.get('kind') == 'timelearner_private_windows_build'
+    require(type(version) is int and version in ((1, 2, 3) if original_build else (1, 2)),
+            'unknown_audit_specification')
+    require((version >= 2) == ('dependency_layout' in spec),
             'audit_dependency_layout_version_mismatch')
     helper_spec = importlib.util.spec_from_file_location('audit_dependency_producer',
         Path(__file__).with_name('sdk-build.py'))
     helper = importlib.util.module_from_spec(helper_spec);helper_spec.loader.exec_module(helper)
     helper.BASE = BASE
+    if original_build:
+        require((version == 3) == ('additional_cache_definitions' in spec),
+                'audit_original_cache_profile_version_mismatch')
+        if version == 3:
+            helper.apply_declared_cache_profile([], spec['additional_cache_definitions'])
     return helper.installed_dependencies(spec['installed_dependencies'],
                                         spec.get('dependency_layout', 'worker_private'))
 
@@ -176,6 +183,20 @@ def main():
                 original_spec['source_commit'] == spec['source_commit'] and
                 original_spec['namespace_git_blob'] == spec['namespace_git_blob'], 'original_build_binding_changed')
         original_outcome = original_build_outcome(terminal, result)
+        cache_profile = None
+        if original_spec['schema_version'] == 3:
+            cache = private_path(Path(original_spec['build_root'])/'CMakeCache.txt')
+            definitions = {}
+            for line in cache.read_text(encoding='utf-8').splitlines():
+                if line and not line.startswith(('#', '//')) and '=' in line and ':' in line.split('=', 1)[0]:
+                    key, value = line.split('=', 1)
+                    definitions[key.split(':', 1)[0]] = value
+            require(all(definitions.get(key) == value for key, value in
+                        original_spec['additional_cache_definitions'].items()), 'audited_build_cache_profile_changed')
+            require(Path(definitions['NMSDK_DEPLOY_ROOT']) == runtime and
+                    Path(definitions['NMSDK_RESOURCE_ROOT']) == source/'Bin', 'audited_build_cache_roots_changed')
+            cache_profile = {'cache_sha256': digest(cache),
+                             'verified_definitions': original_spec['additional_cache_definitions']}
         emit(output, 'kernel-before.json', verify_original_kernel(json.loads((original/'build-process/owned-process.json').read_bytes())))
         require(git(source, 'rev-parse', 'HEAD') == spec['source_commit'], 'source_head_changed')
         namespace = json.loads(git(source, 'cat-file', 'blob', spec['namespace_git_blob']))
@@ -223,6 +244,7 @@ def main():
         emit(output, 'audit.json', {'source_commit': spec['source_commit'], 'source_closure': closure_before,
             'verified_source_files': len(namespace), 'dependency_files': len(dependency_after), 'runtime_files': len(runtime_before),
             'targets': {name:file_record(runtime/name) for name in spec['expected_targets']},
+            'cache_profile': cache_profile,
             **original_outcome,
             'compiled_tests_executed': False, 'scientific_worker_admitted': False, 'scientific_verdict': None})
         guard();passed = True

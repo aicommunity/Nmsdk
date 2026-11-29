@@ -76,6 +76,27 @@ class ActualWindowsSdkDependenciesTest(unittest.TestCase):
             self.audit.audit_dependencies({'schema_version': 1,
                                            'installed_dependencies': str(self.deps)})
 
+    def test_original_version3_build_keeps_short_readonly_dependencies_and_explicit_flags(self):
+        before = hashlib.sha256((self.deps/'vcpkg/status').read_bytes()).hexdigest()
+        self.assertEqual(self.audit.audit_dependencies({
+            'kind': 'timelearner_private_windows_build', 'schema_version': 3,
+            'dependency_layout': 'short_readonly_D', 'installed_dependencies': str(self.deps),
+            'additional_cache_definitions': {'NO_MOTION_CONTROL': 'ON', 'CMAKE_CXX_FLAGS_RELEASE': '/O2 /Ob2 /DNDEBUG'}}), self.deps)
+        self.assertEqual(hashlib.sha256((self.deps/'vcpkg/status').read_bytes()).hexdigest(), before)
+
+    def test_original_version3_cannot_bypass_profile_validation_or_promote_the_audit_schema(self):
+        base = {'kind': 'timelearner_private_windows_build', 'schema_version': 3,
+                'dependency_layout': 'short_readonly_D', 'installed_dependencies': str(self.deps)}
+        for fields in ({}, {'additional_cache_definitions': {'NMSDK_DEPLOY_ROOT': 'D:/tl/output'}},
+                       {'additional_cache_definitions': {'NO_MOTION_CONTROL': 'ON\nOFF'}}):
+            with self.subTest(fields=fields), self.assertRaises(RuntimeError):
+                self.audit.audit_dependencies({**base, **fields})
+        with self.assertRaisesRegex(RuntimeError, 'unknown_audit_specification'):
+            self.audit.audit_dependencies({**base, 'kind': 'timelearner_closed_windows_build_audit',
+                                           'additional_cache_definitions': {}})
+        with self.assertRaisesRegex(RuntimeError, 'audit_original_cache_profile_version_mismatch'):
+            self.audit.audit_dependencies({**base, 'schema_version': 2, 'additional_cache_definitions': {}})
+
 
 if __name__ == '__main__':
     unittest.main()
