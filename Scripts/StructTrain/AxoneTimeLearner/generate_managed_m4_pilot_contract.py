@@ -1,5 +1,6 @@
 """Publish the bounded M=4 native pilot and its replay recipes; run no models."""
 from __future__ import annotations
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -20,6 +21,8 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    version=parser.parse_args().version
     source=(ROOT/CPP).read_text(encoding='utf-8')
     checks=['AxoneManagedBuilderCheck.'+name for name in re.findall(r'TEST_F\(AxoneManagedBuilderCheck,\s*(\w+)\)',source)]
     if len(checks)!=2:raise ValueError('builder inventory changed')
@@ -54,13 +57,13 @@ def main():
                               'amplitude_targets':'Own initial selected raw amplitudes, captured separately before edits; never a common imposed target.',
                               'fresh_final_pass':'One separate full-packet trial for every input, reserved within the same total budget.'},
                   'native_execution_performed':False,'scientific_result':None}
-            path=f'{BASE}/P2/managed-m4-pilot-v1/{case_id}.json';save(path,case);cases.append(case);paths.extend((path,historical_path))
+            path=f'{BASE}/P2/managed-m4-pilot-v{version}/{case_id}.json';save(path,case);cases.append(case);paths.extend((path,historical_path))
     sources=[CPP,'Tests/Integration/Libraries/CMakeLists.txt','Tests/Integration/Libraries/AxoneHistoricalTargets.inc',
              *(CORE+name for name in ('TimeLearner/AxoneNativeModelBuilder.h','TimeLearner/AxoneNativeModelBuilder.cpp',
                   'TimeLearner/AxoneManagedTraining.h','TimeLearner/AxoneManagedTraining.cpp',
                   'NNeuronAxoneTimeLearner.h','NNeuronAxoneTimeLearner.cpp','TimeLearner/AxoneNativeProbe.cpp',
                   'TimeLearner/StorageProfiles.cpp')), *dict.fromkeys(paths)]
-    value={'kind':'axone_managed_m4_pilot_contract','schema_version':1,'protocol_id':'P2-managed-m4-pilot-v1',
+    value={'kind':'axone_managed_m4_pilot_contract','schema_version':1,'protocol_id':f'P2-managed-m4-pilot-v{version}',
            'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents',
            'expected_test_ids':checks+[c['expected_test_id'] for c in cases],'source_records':[record(p) for p in sources],
            'cases':cases,'builder_checks':2,'scientific_conditions':4,
@@ -79,7 +82,7 @@ def main():
                           'A constant FIFO internode is a phenomenological axonal delay, not established anatomical myelination or a local biological learning rule.',
                           'Neither repeated deterministic sessions nor two different body capacities are independent random replications.',
                           'No normalization edit is claimed unless it occurs in the journal and is independently verified.']}
-    save(f'{BASE}/protocols/P2-managed-m4-pilot-v1.json',value)
+    save(f'{BASE}/protocols/P2-managed-m4-pilot-v{version}.json',value)
     print(json.dumps({'source_native_cases':6,'model_execution_performed':False}))
 
 if __name__=='__main__':main()

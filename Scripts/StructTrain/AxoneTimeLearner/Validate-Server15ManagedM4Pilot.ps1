@@ -5,11 +5,13 @@ if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $control='C:\Projects\nmsdk-axone-control';$controller="$control\Validate-Server15NativeStudy-v3.ps1"
 if((Get-FileHash -LiteralPath $controller).Hash -ne 'BA011B2D79D7AC5100DA6C3AD6565D34C1E871AC2E70B63EA385F10242BCA477'){throw 'Native controller changed'}
 try{
-    & $controller -RootCommit $RootCommit -StudyId 'managed-m4-pilot' -ProtocolFile 'P2-managed-m4-pilot-v1.json' `
+    & $controller -RootCommit $RootCommit -StudyId 'managed-m4-pilot' -ProtocolFile 'P2-managed-m4-pilot-v2.json' `
       -SmokeCase 'AxoneManagedBuilderCheck.ConnectsEntireBanksAndKeepsTheNetworkOwnedGraphAcrossReset' `
       -PreflightTargets @(
         'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneNativeModelBuilder.cpp.obj',
-        'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedPilot.cpp.obj') `
+        'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedPilot.cpp.obj',
+        'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneNodeStorageProfile.cpp.obj',
+        'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNodeStorageProfile.cpp.obj') `
       -WallSeconds 14400 -PrerequisiteAnalysisId 'recovery-convergence-full-d0a0509a-01-analysis-01' `
       -PrerequisiteNativeGateId 'recovery-convergence-full-d0a0509a-01' `
       -RootBranch 'work/axone_timelearner/03-managed-search' -ModuleWorkBranch 'work/axone_timelearner/03-managed-search' `
