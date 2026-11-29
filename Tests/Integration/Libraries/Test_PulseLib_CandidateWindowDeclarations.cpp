@@ -356,12 +356,16 @@ NativeTrainingPlan Runtime2Declaration() {
 }
 TEST(CandidateWindowRuntime2,RoundtripPreservesBoundRuntimeWithoutColdConfigurationFields) {
     const auto plan=Runtime2Declaration();const auto wire=EncodeCandidateWindowRuntimePlan(plan);
+    const auto originalBytes=QJsonDocument(wire).toJson(QJsonDocument::Compact);
     EXPECT_EQ(wire["schema_version"],2);EXPECT_FALSE(wire.contains("kind"));EXPECT_FALSE(wire.contains("model"));
     const auto decoded=DecodeCandidateWindowRuntimePlan(wire,plan.protocol);
     EXPECT_EQ(EncodeCandidateWindowRuntimePlan(decoded),wire);EXPECT_EQ(decoded.search.runId,plan.search.runId);
     EXPECT_EQ(decoded.search.initialModelRevision,plan.search.initialModelRevision);EXPECT_EQ(decoded.search.initialModelEpoch,7u);
     EXPECT_FALSE(decoded.observationSink);EXPECT_FALSE(decoded.compositeSink);EXPECT_FALSE(decoded.beforeCompositeConsume);
     EXPECT_TRUE(decoded.inputWindows.empty());
+    EXPECT_EQ(QJsonDocument(wire).toJson(QJsonDocument::Compact),originalBytes);
+    EXPECT_EQ(EncodeCandidateWindowRuntimePlan(DecodeCandidateWindowRuntimePlan(wire,plan.protocol)),wire);
+    EXPECT_EQ(QJsonDocument(wire).toJson(QJsonDocument::Compact),originalBytes);
 }
 TEST(CandidateWindowRuntime2,N0LengthPolicyRoundtripsWithoutAColdConfiguration) {
     auto plan=Runtime2Declaration();plan.search.maximumN0LengthProposals=4;
