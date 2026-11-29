@@ -28,6 +28,9 @@ try{
     if($LASTEXITCODE){throw 'Figure renderer unavailable'}
     foreach($view in $recipe.views){
         $id=$view.output_id;$output="$data\Experiments\$id";$gate=$view.gate_id
+        $nativeResult=Get-Content "$data\NativeChecks\$gate\result.json" -Raw | ConvertFrom-Json
+        $sourceCommit=$nativeResult.source_commit;if(!$sourceCommit){$sourceCommit=$nativeResult.base_source_commit}
+        if($sourceCommit -ne $recipe.native_source_commit){throw 'Figure native source commit differs from declaration'}
         $arguments=@('-I','-B',$roles[$view.role].path,'--data-root',$data,'--archive-id',$archive,
             '--gate-pointer',"$data\Seals\$gate\pointer.archive.json",'--archive-adapter',$seal,'--archive-adapter-sha256',$sealSha,'--output',$output)
         if($view.role -eq 'passive'){
@@ -37,7 +40,7 @@ try{
         }else{
             $arguments+=@('--analysis-pointer',"$data\Seals\$($view.analysis_id)\pointer.archive.json",
                 '--analysis-producer-sha256',$recipe.analysis_producer_sha256.($view.role))
-            if($view.role -eq 'cost'){$arguments+='--auxiliary-profile'}
+            if($view.role -eq 'cost' -and $view.auxiliary_profile -ne $false){$arguments+='--auxiliary-profile'}
         }
         & $python @arguments;$plotExit=$LASTEXITCODE
         if(!(Test-Path "$output\result.json")){throw 'Figure producer did not leave a terminal record'}
