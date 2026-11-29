@@ -838,7 +838,8 @@ class Coordinator:
         if threshold is None:plan.update(conversion_spec=dict(schema_version=1,mode='identity',resistance_bounds=[]),reference_amplitudes=[])
         else:plan['threshold']=threshold
         path=self.metadata/(case_id+'-'+phase+'-plan.json');_write(path,plan)
-        (prepare_conversion if threshold is None else prepare_threshold)(path);run(controls)
+        (prepare_conversion if threshold is None else prepare_threshold)(path)
+        run(controls,resource_registry=Path(self.q['resource_registry']))
         terminal=load(output/'terminal.json')
         require(terminal['native_process_completed'] is True and terminal['physical_roundtrip_verified'] is True and
                 terminal['training_certificate_transferred'] is False and terminal['calibration_confirmed'] is False and
