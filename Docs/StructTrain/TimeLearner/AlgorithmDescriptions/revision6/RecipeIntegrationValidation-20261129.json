@@ -112,8 +112,8 @@
     {
       "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/recipe-code-provenance.json",
       "change": "added",
-      "bytes": 9242,
-      "sha256": "309609e40efc9db5a0a3e155e313d784d7e47a883c570a69986f5730906fb29c"
+      "bytes": 10470,
+      "sha256": "866024ded67a3ce74a04b946a250e8c73d70e2b462eb39f1e7e88c1017720ed8"
     },
     {
       "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/ProductionRecipe-20261129.ru.md",
@@ -235,5 +235,38 @@
     "guide_change": "Clarified existing authorization and optional human-only receipt adapter; agent visual inspection must not be labelled human review.",
     "code_and_source_pins_unchanged": true,
     "whole_stage_accepted": false
+  },
+  "canonical_Git_source_review": {
+    "UTC": "2026-11-29T19:20:42.736810+00:00",
+    "source_pins_checked": 9,
+    "helpers_canonicalized_only_CRLF_to_LF": [
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/word_math.py",
+        "archived_bytes": 2847,
+        "archived_sha256": "aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+        "Git_bytes": 2781,
+        "Git_sha256": "360de243086afed7eb5bcfb88f3f04c98a267210c81bc04a319f80a17f98eb8f",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/gost_layout.py",
+        "archived_bytes": 6902,
+        "archived_sha256": "e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+        "Git_bytes": 6761,
+        "Git_sha256": "d5cb52a9842b6f151704e868fcaa735fcf3ee4c853175be8cd93078492cceb79",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/render_algorithm_diagrams.cjs",
+        "archived_bytes": 3729,
+        "archived_sha256": "1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+        "Git_bytes": 3663,
+        "Git_sha256": "054459fa0a57ae42b379c3eca37e3f23d1276f17921200e80a7b55227f359729",
+        "only_line_endings_changed": true
+      }
+    ],
+    "old_archived_helpers_unchanged": true,
+    "build_reproduction_verified": false,
+    "new_DOCX_QA": false
   }
 }

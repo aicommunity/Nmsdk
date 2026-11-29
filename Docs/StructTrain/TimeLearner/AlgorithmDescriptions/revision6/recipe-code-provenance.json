@@ -40,8 +40,8 @@
     },
     {
       "Root_path": "Scripts/StructTrain/TimeLearner/publications/word_math.py",
-      "bytes": 2847,
-      "sha256": "aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+      "bytes": 2781,
+      "sha256": "360de243086afed7eb5bcfb88f3f04c98a267210c81bc04a319f80a17f98eb8f",
       "original_archived_source": {
         "logical_path": "draft/sources/word_math.py",
         "reference": {
@@ -53,13 +53,13 @@
           "bytes": 2847
         }
       },
-      "byte_identical_to_original": true,
-      "role": "reused_existing_helper"
+      "byte_identical_to_original": false,
+      "role": "reused_existing_helper_with_canonical_Git_LF"
     },
     {
       "Root_path": "Scripts/StructTrain/TimeLearner/publications/gost_layout.py",
-      "bytes": 6902,
-      "sha256": "e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+      "bytes": 6761,
+      "sha256": "d5cb52a9842b6f151704e868fcaa735fcf3ee4c853175be8cd93078492cceb79",
       "original_archived_source": {
         "logical_path": "draft/sources/gost_layout.py",
         "reference": {
@@ -71,13 +71,13 @@
           "bytes": 6902
         }
       },
-      "byte_identical_to_original": true,
-      "role": "reused_existing_helper"
+      "byte_identical_to_original": false,
+      "role": "reused_existing_helper_with_canonical_Git_LF"
     },
     {
       "Root_path": "Scripts/StructTrain/TimeLearner/publications/render_algorithm_diagrams.cjs",
-      "bytes": 3729,
-      "sha256": "1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+      "bytes": 3663,
+      "sha256": "054459fa0a57ae42b379c3eca37e3f23d1276f17921200e80a7b55227f359729",
       "original_archived_source": {
         "logical_path": "draft/sources/render_algorithm_diagrams.cjs",
         "reference": {
@@ -89,8 +89,8 @@
           "bytes": 3729
         }
       },
-      "byte_identical_to_original": true,
-      "role": "reused_existing_helper"
+      "byte_identical_to_original": false,
+      "role": "reused_existing_helper_with_canonical_Git_LF"
     },
     {
       "Root_path": "Scripts/StructTrain/TimeLearner/publications/clarify_recorded_plot_titles.py",
@@ -198,5 +198,36 @@
     }
   ],
   "no_figure_binary_payloads_in_Root": true,
-  "no_DOCX_render_in_this_port": true
+  "no_DOCX_render_in_this_port": true,
+  "canonical_line_endings": {
+    "policy": "scoped_Git_attributes_LF",
+    "original_archived_bytes_preserved": true,
+    "changed_helpers": [
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/word_math.py",
+        "archived_bytes": 2847,
+        "archived_sha256": "aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+        "Git_bytes": 2781,
+        "Git_sha256": "360de243086afed7eb5bcfb88f3f04c98a267210c81bc04a319f80a17f98eb8f",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/gost_layout.py",
+        "archived_bytes": 6902,
+        "archived_sha256": "e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+        "Git_bytes": 6761,
+        "Git_sha256": "d5cb52a9842b6f151704e868fcaa735fcf3ee4c853175be8cd93078492cceb79",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/render_algorithm_diagrams.cjs",
+        "archived_bytes": 3729,
+        "archived_sha256": "1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+        "Git_bytes": 3663,
+        "Git_sha256": "054459fa0a57ae42b379c3eca37e3f23d1276f17921200e80a7b55227f359729",
+        "only_line_endings_changed": true
+      }
+    ],
+    "algorithm_or_layout_logic_changed": false
+  }
 }
