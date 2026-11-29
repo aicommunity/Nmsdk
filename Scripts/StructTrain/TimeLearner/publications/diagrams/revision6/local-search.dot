@@ -1,0 +1,19 @@
+digraph X {
+graph [rankdir=TB,bgcolor=white,pad=.10,nodesep=.25,ranksep=.28];
+node [shape=box,fontname="Times New Roman",fontsize=18,margin=".08,.05"];
+edge [fontname="Times New Roman",fontsize=16,arrowsize=.7];
+
+start [label="Выбрать L и параметр\nнастройки амплитуды"];
+limit [shape=diamond,label="Новая проба\nразрешена?"];
+measure [label="Создать модель\nИзмерить пару откликов"];
+valid [shape=diamond,label="Окно завершено и\nвершина определена?"];
+fail [shape=oval,label="Повтор по правилу\nили отказ измерения"];
+errors [label="Ошибки времени\nи амплитуды"];
+local [shape=diamond,label="Оба локальных\nдопуска выполнены?"];
+yes [shape=oval,label="Локальная готовность пути"];
+next [label="Сохранить точку\nПредложить вариант"];
+stop [shape=oval,label="Достигнут предел\nдействий"];
+start->limit;limit->measure [label="да"];limit->stop [label="нет"];
+measure->valid;valid->errors [label="да"];valid->fail [label="нет"];
+errors->local;local->yes [label="да"];local->next [label="нет"];next->limit;
+}

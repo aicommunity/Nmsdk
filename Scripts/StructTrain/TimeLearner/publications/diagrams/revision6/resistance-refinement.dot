@@ -1,0 +1,16 @@
+digraph X {
+graph [rankdir=TB,bgcolor=white,pad=.10,nodesep=.25,ranksep=.28];
+node [shape=box,fontname="Times New Roman",fontsize=18,margin=".08,.05"];
+edge [fontname="Times New Roman",fontsize=16,arrowsize=.7];
+
+start [label="Точки одной геометрии\nпри одинаковых условиях"];
+good [shape=diamond,label="Не менее трёх разных R\nСогласованные точки\nВременной допуск\nСмена знака ошибки?"];
+inter [label="Предложить R\nпо интерполяции\n1/4 ≤ α ≤ 3/4"];
+scan [label="Следующий R\nограниченного просмотра"];
+check [label="Новая проба\nОба допуска"];
+result [shape=diamond,label="Оба допуска\nвыполнены?"];
+yes [shape=oval,label="Локальная готовность"];
+no [shape=oval,label="Сохранить точку\nПродолжить по ограничениям"];
+start->good;good->inter [label="все условия"];good->scan [label="нет"];
+inter->check;scan->check;check->result;result->yes [label="да"];result->no [label="нет"];
+}

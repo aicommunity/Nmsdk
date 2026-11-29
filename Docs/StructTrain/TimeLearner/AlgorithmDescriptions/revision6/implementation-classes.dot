@@ -5,7 +5,7 @@ digraph Components {
  classic [label="{NNeuronTimeLearner|Независимые пути\l}"];
  branch [label="{NNeuronTimeLearnerBranch|Общая ветвь\l}"];
  service [label="{NativeTrainingService|Start()\lBeforeTick()\lAfterTick()\l|Состояние текущего этапа\l}"];
- search [label="{BoundedTrainingSession|NextAction()\lApplied()\lConsume()\l|Кандидаты и измеренные ошибки\l}"];
+ search [label="{BoundedTrainingSession|NextAction()\lApplied()\lConsume()\l|Кандидаты и ошибки\l}"];
  final [label="{FinalVerificationSession|NextRequest()\lConsume()\l|Свежие измерения всех путей\l}"];
  adapter [label="{NativeTrainingAdapter|readModelRevision\lapply и queue\lprobeState и takeResult\l|Доступ к реальной модели\l}"];
  neuron [label="{NPulseNeuron|Структура и связи\lПараметры и динамика\l}"];

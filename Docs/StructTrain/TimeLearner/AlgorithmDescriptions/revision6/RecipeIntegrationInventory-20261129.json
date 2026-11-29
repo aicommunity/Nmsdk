@@ -1,0 +1,1203 @@
+{
+  "kind": "timelearner_v6_recipe_integration_inventory_and_plan",
+  "schema_version": 1,
+  "prepared_UTC": "2026-11-29T13:37:02.389337+00:00",
+  "source_catalog": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/TimeLearner-DOCX-v6-draft-fr1675.json",
+    "sha256": "13aa163d5350782e98953fc5633139e49556b273ef5440522214f1142081fff4",
+    "bytes": 80147
+  },
+  "source_as_of_utc": "2026-11-29T07:18:00Z",
+  "code_sources": [
+    {
+      "source": "draft/sources/build_v6.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/d4/d461a118103c0cc95724d8b07557513805ed7f281c77cce1d6df1001c4fd8025",
+        "sha256": "d461a118103c0cc95724d8b07557513805ed7f281c77cce1d6df1001c4fd8025",
+        "bytes": 68854
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/build_algorithm_docx_v6.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\build_v6.py",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    },
+    {
+      "source": "draft/sources/prepare_v6.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/6b/6b865b159d0fdac90d6c5e8f0257de4c75eb4fbd1baacd94feec34f9eaac44b4",
+        "sha256": "6b865b159d0fdac90d6c5e8f0257de4c75eb4fbd1baacd94feec34f9eaac44b4",
+        "bytes": 6777
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/prepare_algorithm_inputs_v6.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\prepare_v6.py",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    },
+    {
+      "source": "draft/sources/word_math.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/ac/aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+        "sha256": "aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+        "bytes": 2847
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/word_math.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\word_math.py",
+      "source_verified": true,
+      "target_exists": true,
+      "target_byte_identical": true
+    },
+    {
+      "source": "draft/sources/gost_layout.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/e8/e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+        "sha256": "e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+        "bytes": 6902
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/gost_layout.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\gost_layout.py",
+      "source_verified": true,
+      "target_exists": true,
+      "target_byte_identical": true
+    },
+    {
+      "source": "draft/sources/render_algorithm_diagrams.cjs",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/1f/1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+        "sha256": "1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+        "bytes": 3729
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/render_algorithm_diagrams.cjs",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\render_algorithm_diagrams.cjs",
+      "source_verified": true,
+      "target_exists": true,
+      "target_byte_identical": true
+    },
+    {
+      "source": "draft/sources/update_plot_titles.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/7e/7ef0018c2c81905cc7241229c31d5041d3a9324ce929c1e2d3a2e66863ade290",
+        "sha256": "7ef0018c2c81905cc7241229c31d5041d3a9324ce929c1e2d3a2e66863ade290",
+        "bytes": 1971
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/clarify_recorded_plot_titles.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\update_plot_titles.py",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    },
+    {
+      "source": "draft/sources/raster_plot_titles.cjs",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/8e/8e60eb8cbecd210f321b611ff081d5df7bccae125b5ea446c7e46dd07904a5ef",
+        "sha256": "8e60eb8cbecd210f321b611ff081d5df7bccae125b5ea446c7e46dd07904a5ef",
+        "bytes": 808
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/raster_recorded_plot_titles.cjs",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\raster_plot_titles.cjs",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    },
+    {
+      "source": "draft/sources/record_acceptance.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/ee/ee55002eeb262796ffa937d45faefe4242864ca508604960ca9a13fc539f7b57",
+        "sha256": "ee55002eeb262796ffa937d45faefe4242864ca508604960ca9a13fc539f7b57",
+        "bytes": 12155
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/record_algorithm_docx_acceptance.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\record_acceptance.py",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    },
+    {
+      "source": "draft/sources/compare_reviewed_pages.py",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/8c/8cce09d6b7f94213852ac1bfed184ca682f56b3083cf3c962bf129e33808b0c5",
+        "sha256": "8cce09d6b7f94213852ac1bfed184ca682f56b3083cf3c962bf129e33808b0c5",
+        "bytes": 1543
+      },
+      "target": "Scripts/StructTrain/TimeLearner/publications/compare_algorithm_docx_pages.py",
+      "actual_local_source": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft\\sources\\compare_reviewed_pages.py",
+      "source_verified": true,
+      "target_exists": false,
+      "target_byte_identical": false
+    }
+  ],
+  "revision6_sources": [
+    {
+      "name": "BranchMethodAndResults.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/7c/7ce154ecfc30e610efb31df809798097b00485cef974e814eaa4f084989152f9",
+        "sha256": "7ce154ecfc30e610efb31df809798097b00485cef974e814eaa4f084989152f9",
+        "bytes": 15739
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "ClassicMethodAndResults.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/21/2148626267b325d9bc3e4d337a5b35f22e127c1b5d189a776d71f34b7365a7ed",
+        "sha256": "2148626267b325d9bc3e4d337a5b35f22e127c1b5d189a776d71f34b7365a7ed",
+        "bytes": 14888
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "CommonMethod.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/92/92b9470474192f949b43ddf22d58dbadf7724091341bba81f6796570e109f6d7",
+        "sha256": "92b9470474192f949b43ddf22d58dbadf7724091341bba81f6796570e109f6d7",
+        "bytes": 24194
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "DiagramProse.ru.json",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/ba/ba04adc66bfbc02b9b76686ece0a9ad74625db9a1d716cb7d105b94638c14476",
+        "sha256": "ba04adc66bfbc02b9b76686ece0a9ad74625db9a1d716cb7d105b94638c14476",
+        "bytes": 9303
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "DiagramReview-20261128.json",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/20/207f3d4cad668dd8063cd70fe1a83deb5e3eced8cb2f3d020f49eb6f6c80d124",
+        "sha256": "207f3d4cad668dd8063cd70fe1a83deb5e3eced8cb2f3d020f49eb6f6c80d124",
+        "bytes": 3646
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "ImplementationAppendix.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/a1/a1df6ba6b146e59f06d6bdaed5e544012ee418a89d9fdeacace09b4c17791a86",
+        "sha256": "a1df6ba6b146e59f06d6bdaed5e544012ee418a89d9fdeacace09b4c17791a86",
+        "bytes": 7633
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "MeasuredSearchExamples.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/50/50738b9863e1f4639fa0c87ad50161ff1a6447a03a278b5c61738381d86f4892",
+        "sha256": "50738b9863e1f4639fa0c87ad50161ff1a6447a03a278b5c61738381d86f4892",
+        "bytes": 11023
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "MeasuredSearchSources.json",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/50/500a52387511a73299c88061c9ddcf683cac8e382dee3cea640ab91edbb04704",
+        "sha256": "500a52387511a73299c88061c9ddcf683cac8e382dee3cea640ab91edbb04704",
+        "bytes": 4083
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "Preparation-20261128.json",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/f4/f4e1019e3d0b59ec71f51c6ee7b2731f78120717c2065b47a2ff6a268400ba59",
+        "sha256": "f4e1019e3d0b59ec71f51c6ee7b2731f78120717c2065b47a2ff6a268400ba59",
+        "bytes": 1669
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "README.ru.md",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/9e/9e7028370cca277db5588ee2091eb9d112bae6d0a066a1522aad14ff7e68f69e",
+        "sha256": "9e7028370cca277db5588ee2091eb9d112bae6d0a066a1522aad14ff7e68f69e",
+        "bytes": 7946
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "branch-single-stream.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/10/10f34ff8fed20f06d819d99d8fb1890d369bc7e1727b585837a1054043e21dbc",
+        "sha256": "10f34ff8fed20f06d819d99d8fb1890d369bc7e1727b585837a1054043e21dbc",
+        "bytes": 1475
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "classic-single-stream.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/69/6984e1cb0210630dbd415711e3d65d1d74ab2aa428d232bd21fba6f2e5f511c4",
+        "sha256": "6984e1cb0210630dbd415711e3d65d1d74ab2aa428d232bd21fba6f2e5f511c4",
+        "bytes": 1379
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "diagrams.json",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/b8/b833e1547d04cb9b7ed1a8ddf9cc25a65fa698c8cf659a33cd184bcaaf24fccc",
+        "sha256": "b833e1547d04cb9b7ed1a8ddf9cc25a65fa698c8cf659a33cd184bcaaf24fccc",
+        "bytes": 1284
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "implementation-classes.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/19/199ad3170868d1a756d57b60c4d59ec3d921f8140bc0c82d5ab177c23d765936",
+        "sha256": "199ad3170868d1a756d57b60c4d59ec3d921f8140bc0c82d5ab177c23d765936",
+        "bytes": 1500
+      },
+      "already_Root": true,
+      "Root_byte_identical": false
+    },
+    {
+      "name": "measured-training-cycle.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/fa/fa1a64a419df669a80f59ead843c695d6fdf8731ec09a482c2b91d6dcc52c227",
+        "sha256": "fa1a64a419df669a80f59ead843c695d6fdf8731ec09a482c2b91d6dcc52c227",
+        "bytes": 2485
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "pattern-four-pulses.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/0f/0ff0c6dde877cb8ab164a62e78fed3347ea0ed32b742e628a26745375619ae6f",
+        "sha256": "0ff0c6dde877cb8ab164a62e78fed3347ea0ed32b742e628a26745375619ae6f",
+        "bytes": 956
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "probe-lifecycle.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/b1/b15b349cbf3075526512bd279cb91c43a62a0d0865503ee831d7b4f1206fb012",
+        "sha256": "b15b349cbf3075526512bd279cb91c43a62a0d0865503ee831d7b4f1206fb012",
+        "bytes": 1746
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    },
+    {
+      "name": "resistance-logarithmic-division.dot",
+      "reference": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/a9/a9cfa584574e1a8ce3b5a8fce24f49abe9801dafd2a52ddccb4505118adc6eac",
+        "sha256": "a9cfa584574e1a8ce3b5a8fce24f49abe9801dafd2a52ddccb4505118adc6eac",
+        "bytes": 1107
+      },
+      "already_Root": true,
+      "Root_byte_identical": true
+    }
+  ],
+  "final_DOT_sources": [
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/local-search.dot",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d3/d3d75e87422724bdffc110d1e45771214998e5f5b1bd2404134114cafe5fb410",
+          "sha256": "d3d75e87422724bdffc110d1e45771214998e5f5b1bd2404134114cafe5fb410",
+          "bytes": 1316
+        }
+      },
+      "future_Root_path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/local-search.dot",
+      "policy": "reviewed_plain_text_diagram_source",
+      "note": "Use final DOT from new-diagrams-v2, not intermediate sources/*.dot"
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/resistance-refinement.dot",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/6e/6eb86cbe1b5da37d99eb0fed2e1ef92d9bc4c419d33b01e01054c8efb7a794d3",
+          "sha256": "6eb86cbe1b5da37d99eb0fed2e1ef92d9bc4c419d33b01e01054c8efb7a794d3",
+          "bytes": 1179
+        }
+      },
+      "future_Root_path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/resistance-refinement.dot",
+      "policy": "reviewed_plain_text_diagram_source",
+      "note": "Use final DOT from new-diagrams-v2, not intermediate sources/*.dot"
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/training-overview.dot",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d6/d61082dea58cb57b1ffedcb4fcac384c2c0a76282ad30bd8f06c2fb1b1244227",
+          "sha256": "d61082dea58cb57b1ffedcb4fcac384c2c0a76282ad30bd8f06c2fb1b1244227",
+          "bytes": 1230
+        }
+      },
+      "future_Root_path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/training-overview.dot",
+      "policy": "reviewed_plain_text_diagram_source",
+      "note": "Use final DOT from new-diagrams-v2, not intermediate sources/*.dot"
+    },
+    {
+      "source": {
+        "logical_path": "draft/sources/revision6/implementation-classes.dot",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/19/199ad3170868d1a756d57b60c4d59ec3d921f8140bc0c82d5ab177c23d765936",
+          "sha256": "199ad3170868d1a756d57b60c4d59ec3d921f8140bc0c82d5ab177c23d765936",
+          "bytes": 1500
+        }
+      },
+      "future_Root_path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/implementation-classes.dot",
+      "policy": "reviewed_plain_text_label_change",
+      "note": "Only the shortened candidates/errors label differs from current Root copy"
+    }
+  ],
+  "external_final_PNG_inputs": [
+    {
+      "source": {
+        "logical_path": "draft/figures/assigned-peak.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/17/17d9bdeb0de1b660756ba8c3a3dcb1601084511ed09501b64503431448819841",
+          "sha256": "17d9bdeb0de1b660756ba8c3a3dcb1601084511ed09501b64503431448819841",
+          "bytes": 73156
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-n1-native-n2-TN.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/22/220a7dacf3e666b764297c89995496411b0cc595afabd75b56bf65a8f7d55a6b",
+          "sha256": "220a7dacf3e666b764297c89995496411b0cc595afabd75b56bf65a8f7d55a6b",
+          "bytes": 247123
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-n1-native-n2-TP.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/21/21fe9c18a298ca613676100ac52ac6fc574087c93622e9f8d49231a65d35734a",
+          "sha256": "21fe9c18a298ca613676100ac52ac6fc574087c93622e9f8d49231a65d35734a",
+          "bytes": 239693
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-short-r0-preserve-0-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/62/6219a5031a637af6dfd67e46a5d7d627017bddda7a5099703e98647b1de2b28c",
+          "sha256": "6219a5031a637af6dfd67e46a5d7d627017bddda7a5099703e98647b1de2b28c",
+          "bytes": 111564
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-short-r0-preserve-4-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/a0/a0f5a80cd9d14738b90d3a2ef74910fe966193f2e99171c6d7da2b47cddf930a",
+          "sha256": "a0f5a80cd9d14738b90d3a2ef74910fe966193f2e99171c6d7da2b47cddf930a",
+          "bytes": 121851
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-short-r0-reset-4-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/ff/ffbec6ac432c08660dd648c83113cef87bc44e2b87b1bff19cbdeeb3269a5b6e",
+          "sha256": "ffbec6ac432c08660dd648c83113cef87bc44e2b87b1bff19cbdeeb3269a5b6e",
+          "bytes": 108336
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-single-stream.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/70/70ef4d1cd18423bf2dbde70ae4573643a6f5f00d4ca32a1252c2420507caf356",
+          "sha256": "70ef4d1cd18423bf2dbde70ae4573643a6f5f00d4ca32a1252c2420507caf356",
+          "bytes": 429858
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-n1-native-n2-TN.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/39/394468b2ed915f348b8580277aafbcfa635a05f4ff75d3062513d16ae96cb035",
+          "sha256": "394468b2ed915f348b8580277aafbcfa635a05f4ff75d3062513d16ae96cb035",
+          "bytes": 289295
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-n1-native-n2-TP.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/ca/ca48e672cd543a7af6fed363b3aefec86ed9994de23c5496e547c4675b59c1b5",
+          "sha256": "ca48e672cd543a7af6fed363b3aefec86ed9994de23c5496e547c4675b59c1b5",
+          "bytes": 286209
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-phasea-saved6of8-TP.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/10/1010501a81056e22d116785aa31b539ad187a874b0ec1c3dca749454d5747d62",
+          "sha256": "1010501a81056e22d116785aa31b539ad187a874b0ec1c3dca749454d5747d62",
+          "bytes": 170479
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-short-r0-preserve-4-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bf/bf06534c8130777fcb71ff445f872f2b7903f1d2b4dae50255fd9b79f8ba49ea",
+          "sha256": "bf06534c8130777fcb71ff445f872f2b7903f1d2b4dae50255fd9b79f8ba49ea",
+          "bytes": 217839
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-short-r0-reset-0-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2a/2acbf4c04d5e58212591083acd4804e60b0a9a1af15ca1927d419f76b0e16d94",
+          "sha256": "2acbf4c04d5e58212591083acd4804e60b0a9a1af15ca1927d419f76b0e16d94",
+          "bytes": 182741
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-short-r0-reset-4-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/76/76c85b05ea4a42c1c5bff25255c3a3c7e7a26bef1f63002b2133ae18b53caebe",
+          "sha256": "76c85b05ea4a42c1c5bff25255c3a3c7e7a26bef1f63002b2133ae18b53caebe",
+          "bytes": 184715
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-short-r1-preserve-7-positive-full.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e9/e9ab36465348fff1a8b2d8010f975a01c8b9fe5b83ebec6956e2a45b8a14a6bb",
+          "sha256": "e9ab36465348fff1a8b2d8010f975a01c8b9fe5b83ebec6956e2a45b8a14a6bb",
+          "bytes": 190748
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-single-stream.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d0/d0f7c30f6c9745c6d504ef556409765af7f229a1d97f02832934198ef06a6408",
+          "sha256": "d0f7c30f6c9745c6d504ef556409765af7f229a1d97f02832934198ef06a6408",
+          "bytes": 505288
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/implementation-classes.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/72/721f9972ae5f7a6e5cb67441d6462d9b1322ddd3bdc196eb2687fce78d73514f",
+          "sha256": "721f9972ae5f7a6e5cb67441d6462d9b1322ddd3bdc196eb2687fce78d73514f",
+          "bytes": 528632
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/incomplete-window.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/ba/ba838e28855dadd0d53066fc070ebeea7a683b3b882819a9219088dd590e8344",
+          "sha256": "ba838e28855dadd0d53066fc070ebeea7a683b3b882819a9219088dd590e8344",
+          "bytes": 71229
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/merged-peaks.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/b2/b2a3464692655dbd81377ea1e73e58b23dfb64b6e018ffe861190e5491e9d80c",
+          "sha256": "b2a3464692655dbd81377ea1e73e58b23dfb64b6e018ffe861190e5491e9d80c",
+          "bytes": 64141
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/missing-peak.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/af/aff0d58f8f25324f81ce3150b7771d0ddd3b89e4ac6ff7a95b1a3c066b427460",
+          "sha256": "aff0d58f8f25324f81ce3150b7771d0ddd3b89e4ac6ff7a95b1a3c066b427460",
+          "bytes": 66421
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/n0-measured-search.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/84/8424e2823f534d8b70f1cdbe6c107aad52ef4ec0c99950216bf0e64a214cec39",
+          "sha256": "8424e2823f534d8b70f1cdbe6c107aad52ef4ec0c99950216bf0e64a214cec39",
+          "bytes": 146108
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/n1-measured-search.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2b/2b0215798dbaa0b77f8df358684d27bc30684f5ad3d4a7238ffc8c96b927070b",
+          "sha256": "2b0215798dbaa0b77f8df358684d27bc30684f5ad3d4a7238ffc8c96b927070b",
+          "bytes": 144589
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/pattern-four-pulses.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/32/327c63494546ae9ebf162f1099d79fadd1bf7ed53c26dd77806666ebeadd8f62",
+          "sha256": "327c63494546ae9ebf162f1099d79fadd1bf7ed53c26dd77806666ebeadd8f62",
+          "bytes": 170622
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/probe-lifecycle.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/af/af48a222e9899861fa36407b0a454f6581c020c8259c03e22656003185114d5f",
+          "sha256": "af48a222e9899861fa36407b0a454f6581c020c8259c03e22656003185114d5f",
+          "bytes": 280875
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/resistance-logarithmic-division.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/80/80287de1c4e5bfb8fff65d10c59bbefb63085f48a4343fc8fca83e4116346042",
+          "sha256": "80287de1c4e5bfb8fff65d10c59bbefb63085f48a4343fc8fca83e4116346042",
+          "bytes": 490994
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/separate-early-peak.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/7e/7ec1f75706d14e80676c97120291a15c6b4b949952930bbc7a5195bfe6f4deb3",
+          "sha256": "7ec1f75706d14e80676c97120291a15c6b4b949952930bbc7a5195bfe6f4deb3",
+          "bytes": 78909
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/local-search.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/ee/eecf9a9a34b99e5cd579d5c9f803adfbca722abf76bd42bd834cec15f8474a8a",
+          "sha256": "eecf9a9a34b99e5cd579d5c9f803adfbca722abf76bd42bd834cec15f8474a8a",
+          "bytes": 684291
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/resistance-refinement.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/26/26c29f545a8b865523712ceb813dc7cf6100c9a9293c94409afe3d12448781cb",
+          "sha256": "26c29f545a8b865523712ceb813dc7cf6100c9a9293c94409afe3d12448781cb",
+          "bytes": 606843
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/training-overview.png",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/fa/faf2f28f5a45721228e49db6c08bf45ab18f2742ed524c05d3688f7f1ba77ca3",
+          "sha256": "faf2f28f5a45721228e49db6c08bf45ab18f2742ed524c05d3688f7f1ba77ca3",
+          "bytes": 661158
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "future_Root_metadata": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "PNG_or_SVG_payload_in_Root": false
+    }
+  ],
+  "external_SVG_provenance": [
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-n1-native-n2-TN.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d6/d60578c9cca7b9252e7369fdd85d66171318508dfca0caba6dd66090426d36cd",
+          "sha256": "d60578c9cca7b9252e7369fdd85d66171318508dfca0caba6dd66090426d36cd",
+          "bytes": 34345
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/branch-n1-native-n2-TP.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/ab/ab1bac9f9dd77e3de36cd3ed9d589526320c9322d47a15565a5885fd0f7d9778",
+          "sha256": "ab1bac9f9dd77e3de36cd3ed9d589526320c9322d47a15565a5885fd0f7d9778",
+          "bytes": 33558
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-n1-native-n2-TN.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2c/2ca0f2b51bc252cc95eec11c20d738d59e158cc8fd7967c11dc7a94e4e472bad",
+          "sha256": "2ca0f2b51bc252cc95eec11c20d738d59e158cc8fd7967c11dc7a94e4e472bad",
+          "bytes": 48151
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/classic-n1-native-n2-TP.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/fa/fae9427f0e2735b44179914e240fc17c5d1ce6bb9dcfd542003cf431652f3984",
+          "sha256": "fae9427f0e2735b44179914e240fc17c5d1ce6bb9dcfd542003cf431652f3984",
+          "bytes": 46209
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/figures/implementation-classes.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1d/1d6619f08e14234ee967dc511a94f2841b9364fd5c53ffc29d3b035082e38ba0",
+          "sha256": "1d6619f08e14234ee967dc511a94f2841b9364fd5c53ffc29d3b035082e38ba0",
+          "bytes": 9529
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/local-search.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/72/72646e04558d8b2d1a635abe124ce6bedf28c2ad5fc62153e008ea42e5e6298b",
+          "sha256": "72646e04558d8b2d1a635abe124ce6bedf28c2ad5fc62153e008ea42e5e6298b",
+          "bytes": 9190
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/resistance-refinement.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/6c/6c243251997f562ff99bfdcf8b77865a57186b640a3571e19afa1c45516f4f9d",
+          "sha256": "6c243251997f562ff99bfdcf8b77865a57186b640a3571e19afa1c45516f4f9d",
+          "bytes": 7832
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "draft/new-diagrams-v2/training-overview.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/77/77bdab23000008a9e036acaa8cae8da9d7eef94f9509f2de6e0be256ff8f316a",
+          "sha256": "77bdab23000008a9e036acaa8cae8da9d7eef94f9509f2de6e0be256ff8f316a",
+          "bytes": 8489
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision4-original-SVG/branch-n2-0.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d3/d36131fe3245935dbd5c1e21eb4308cb52da28363154dadae0a81c99fbab5825",
+          "sha256": "d36131fe3245935dbd5c1e21eb4308cb52da28363154dadae0a81c99fbab5825",
+          "bytes": 33582
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision4-original-SVG/branch-n2-1.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e3/e3354a634749b671d59b110e3249befaab74c6b1b293c6d9acf2195d3ad0cf0d",
+          "sha256": "e3354a634749b671d59b110e3249befaab74c6b1b293c6d9acf2195d3ad0cf0d",
+          "bytes": 34369
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision4-original-SVG/classic-n2-0.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bd/bdd1d111d76094e9a70fc91c6e2e00e2fca75404db4d7c8c5d6d1592bdb4c0ea",
+          "sha256": "bdd1d111d76094e9a70fc91c6e2e00e2fca75404db4d7c8c5d6d1592bdb4c0ea",
+          "bytes": 46235
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision4-original-SVG/classic-n2-1.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/84/84721bd043da93cf2203da97d518c3c9981bb66654bca43600b4322c900a8233",
+          "sha256": "84721bd043da93cf2203da97d518c3c9981bb66654bca43600b4322c900a8233",
+          "bytes": 48177
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision6-previous-UML/implementation-classes.svg",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bf/bfbf560f36319d0b8499150b76a497e716d9e1d8b5ea5bc929250456cd7d0117",
+          "sha256": "bfbf560f36319d0b8499150b76a497e716d9e1d8b5ea5bc929250456cd7d0117",
+          "bytes": 9423
+        }
+      },
+      "future_policy": "external_immutable_reference_only",
+      "SVG_payload_in_Root": false
+    }
+  ],
+  "upstream_dependencies": [
+    {
+      "source": {
+        "logical_path": "upstream/revision5/content-frozen.json",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/d2/d26067c87ec7a0ce2ef5c9198749181eff9b3f84758c3f84944d9c420e30b3cd",
+          "sha256": "d26067c87ec7a0ce2ef5c9198749181eff9b3f84758c3f84944d9c420e30b3cd",
+          "bytes": 105039
+        }
+      },
+      "future_policy": "external_reference_or_reviewed_compact_metadata_extraction",
+      "note": "Current builder reads bibliography/content directly from this prior edition; future recipe must bind explicit objects rather than an E-drive pathname"
+    },
+    {
+      "source": {
+        "logical_path": "upstream/revision5/illustrations.json",
+        "reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/fd/fdb239b8b30307ff3356b12ef356a3d86f7f0013a417ea3baf37c8e51d7e113e",
+          "sha256": "fdb239b8b30307ff3356b12ef356a3d86f7f0013a417ea3baf37c8e51d7e113e",
+          "bytes": 158008
+        }
+      },
+      "future_policy": "external_reference_or_reviewed_compact_metadata_extraction",
+      "note": "Current builder reads bibliography/content directly from this prior edition; future recipe must bind explicit objects rather than an E-drive pathname"
+    }
+  ],
+  "profile": {
+    "Root_path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/gost-next-edition-profile.json",
+    "reference": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/eb/eb529606ad8b6f806eb248133d4bdc8d54877e6de581fee55662cda85b6a2292",
+      "sha256": "eb529606ad8b6f806eb248133d4bdc8d54877e6de581fee55662cda85b6a2292",
+      "bytes": 6690
+    },
+    "already_byte_identical": true
+  },
+  "missing_required_text_or_DOT": [],
+  "plan": [
+    "Reuse byte-identical word_math/gost_layout/render_algorithm_diagrams without edits.",
+    "Port the actual v6 builder with explicit recipe, fresh external output and hash-verified CAS figure resolver; extract Cyrillic editorial literals and bibliography as maintained exact-source JSON.",
+    "Retain 28 final PNG and SVG provenance as external references; no binary payloads enter Git.",
+    "Port parameterized optional SVG-title/raster/page-equivalence/manual-acceptance helpers; no rerender or blanket acceptance.",
+    "Add three exact final DOT files; update only the archived shortened UML label in the fourth existing DOT.",
+    "Keep the dated scientific snapshot and archived 103-page QA separate from every newly built output.",
+    "Run static syntax/source/ref consistency checks only; building and rendering remain deferred."
+  ],
+  "old_pair": {
+    "documents": [
+      {
+        "topology": "Classic",
+        "pages": 52,
+        "sha256": "7623f5c05226f9c3b87be4c8bddae87faac584c8d1b47c614c890f20c192e06b",
+        "bytes": 5311204,
+        "editable_OMML": 11,
+        "figures": 22
+      },
+      {
+        "topology": "Branch",
+        "pages": 51,
+        "sha256": "cd8c8e600da1daf6c3d5c376f9bb20b9975073df1c9d0db0976705f8bbf84433",
+        "bytes": 4619842,
+        "editable_OMML": 10,
+        "figures": 20
+      }
+    ],
+    "render_and_visual_QA_complete": true,
+    "scope": "Only archived exact DOCX hashes in fr1675"
+  },
+  "new_recipe_acceptance": {
+    "recipe_integrated": false,
+    "DOCX_built": false,
+    "render_and_visual_QA_complete": false,
+    "editorial_acceptance": false,
+    "full_scientific_acceptance": false,
+    "released": false
+  },
+  "scientific_gaps_at_archive_time": [
+    "Full original stimulus and frequency binding of the Classic Ns L2/3 n1/2 measured history remains pending in authoritative MeasuredSearchSources.json. Do not infer it from the M2 Rs history.",
+    "The current draft selects M2 controls and representative M4 families; completeness of all historical stock fast membrane and unsuccessful-training temporal illustrations must be accepted separately before full edition release.",
+    "Full scientific acceptance against all 33 comments and the publication style requires closure of those evidence gaps. This page QA does not declare that all plan stages or algorithm modes are complete.",
+    "GOST applies to thematic scientific sections under the existing project profile; parent-report administrative title metadata and final bibliographic editorial acceptance remain separate.",
+    "Complete Branch gallery manual review remains open. Page QA covers all embedded document figures and does not mean all 528 external PNGs were manually viewed.",
+    "Classic main cadence remains the explicitly dated 14 of 32 production conditions, with later archive/gallery audits pending and Windows platform repeats separate. New frequency Train outcomes are open."
+  ],
+  "allowed_Root_scopes": [
+    "Scripts/StructTrain/TimeLearner/publications",
+    "Docs/StructTrain/TimeLearner/AlgorithmDescriptions"
+  ],
+  "immutable_existing_draft": "E:\\Science-Repo\\TimeLearner-Documents\\2026-11-29-revision6-agent-draft"
+}
