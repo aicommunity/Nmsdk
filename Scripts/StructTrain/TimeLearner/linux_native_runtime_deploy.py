@@ -29,9 +29,12 @@ def run(controls):
     os.environ['GIT_NO_LAZY_FETCH']='1'
     controls=Path(controls).resolve(strict=True);q=load(controls/'request.json')
     base=Path(q['execution_root']);out=Path(q['output']);data=Path(q['data_root'])
-    assert sys.platform=='linux' and base==Path('/media/user/Data/TimeLearnerRefactor')
+    version=q.get('schema_version')
+    assert type(version) is int and version in (1,2)
+    assert sys.platform=='linux' and base in (Path('/media/user/Data/TimeLearnerRefactor'),Path('/home/user/Nmsdk-experiments'))
+    assert version==2 or base==Path('/media/user/Data/TimeLearnerRefactor')
     assert controls.parent==base/'requests' and out.parent==base/'readbacks' and not out.exists()
-    assert q['kind']=='timelearner_linux_native_runtime_deploy' and q['schema_version']==1
+    assert q['kind']=='timelearner_linux_native_runtime_deploy'
     assert data==Path('/mnt/disk2tb/Nmsdk-StructTrainExpData') and data.resolve(strict=True)==data
     assert load(data/'data.root.json')['storage_id']=='53aa6baa-14da-4688-b16c-7bbd52b8dae3'
     packets=Path(q['packet_root']);assert packets.parent==data/'cache/timelearner'
@@ -50,7 +53,9 @@ def run(controls):
     sources={k:Path(v)for k,v in q['sources'].items()};runtimes={k:Path(v)for k,v in q['runtimes'].items()}
     assert set(sources)==set(runtimes)=={'baseline','candidate'}
     assert all(p.parent==base and not p.exists()for p in[*sources.values(),*runtimes.values()])
-    nas=Path(q['archive_root']);assert load(nas/'archive.root.json')['authoritative_root']==str(nas)
+    nas=Path(q['archive_root'])
+    assert nas in (Path('/media/user/Data/Nmsdk-StructTrainExpArchive'),Path('/mnt/disk4tb/Nmsdk-StructTrainExpArchive'))
+    assert load(nas/'archive.root.json')['authoritative_root']=='/media/user/Data/Nmsdk-StructTrainExpArchive'
     archive_path=nas/q['runtime_catalog'];archive=load(archive_path)
     assert archive['kind']=='timelearner_built_native_runtime_archive'
     assert shutil.disk_usage(base).free>=q['minimum_free_bytes']+q['maximum_output_bytes']
@@ -121,7 +126,7 @@ if __name__=='__main__':
         # Preserve an admission error even when it precedes output allocation.
         c=Path(sys.argv[1]).resolve(strict=True);request=load(c/'request.json')
         base=Path(request['execution_root']);output=Path(request['output'])
-        if base==Path('/media/user/Data/TimeLearnerRefactor') and c.parent==base/'requests' and output.parent==base/'readbacks' and output.name==c.name:
+        if base in (Path('/media/user/Data/TimeLearnerRefactor'),Path('/home/user/Nmsdk-experiments')) and c.parent==base/'requests' and output.parent==base/'readbacks' and output.name==c.name:
             output.mkdir(exist_ok=True)
             if not(output/'failure.json').exists():
                 write(output/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),before_native_process=True,scientific_verdict=None))

@@ -37,9 +37,10 @@ def run(controls):
     output = Path(q['output'])
     metadata = Path(q['metadata'])
     version = q.get('schema_version')
-    assert type(version) is int and version in (1,2)
-    assert sys.platform == 'linux' and base in (Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'))
-    assert version == 2 or base == Path('/home/user/timelearner-refactor')
+    assert type(version) is int and version in (1,2,3)
+    assert sys.platform == 'linux' and base in (Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'),Path('/home/user/Nmsdk-experiments'))
+    assert version != 1 or base == Path('/home/user/timelearner-refactor')
+    assert base != Path('/home/user/Nmsdk-experiments') or version == 3
     assert controls.parent == base/('controls'if version==1 else'requests') and metadata.parent == base/'readbacks'
     assert data == Path('/mnt/disk2tb/Nmsdk-StructTrainExpData')
     assert data.resolve(strict=True) == data
@@ -172,7 +173,12 @@ def run(controls):
             assert source_closure(sdk) == runtimes[v]['source_closure']
             expected[v] = load(Path(q['source_namespaces'][v]))
             assert namespace(sdk) == expected[v]
-        expected_names=({'candidate-Classic-Rs','baseline-Classic-Rs','candidate-Branch-Rs','baseline-Branch-Rs','candidate-Classic-Ns','candidate-Branch-Ns'}if version==1 else{'candidate-'+topology+'-Ns-'+policy for topology in ['Classic','Branch']for policy in ['legacy','geometry2']})
+        if version==1:
+            expected_names={'candidate-Classic-Rs','baseline-Classic-Rs','candidate-Branch-Rs','baseline-Branch-Rs','candidate-Classic-Ns','candidate-Branch-Ns'}
+        elif version==2:
+            expected_names={'candidate-'+topology+'-Ns-'+policy for topology in ['Classic','Branch']for policy in ['legacy','geometry2']}
+        else:
+            expected_names={'candidate-'+topology+'-Rs-'+str(frequency)+'Hz'for topology in ['Classic','Branch']for frequency in [2000,20000]}
         assert len(q['cases'])==len(expected_names) and {r['name']for r in q['cases']}==expected_names
         jobs = {}
         common_signature = None
@@ -182,7 +188,10 @@ def run(controls):
             job = load(p); validate_job('train',job)
             assert job['configuration']['search']['maximum_candidates_per_input'] == q['common_local_candidate_cap']
             assert job['configuration']['maximum_wall_seconds'] == q['common_native_training_wall_seconds']
-            assert job['configuration']['model']['frequency_hz'] == 2000
+            frequency=job['configuration']['model']['frequency_hz']
+            assert type(frequency) is int and frequency in ([2000,20000]if version==3 else[2000])
+            if version==3:
+                assert row['frequency_hz']==frequency and row['name'].endswith('-'+str(frequency)+'Hz')
             assert row['variant'] in sources
             assert row['variant'] in row['name']
             assert job['configuration']['model']['branch'] == ('Branch' in row['name'])
@@ -195,6 +204,8 @@ def run(controls):
             for key in ['sha256','owner_class']:
                 signature.pop(key)
             config = signature['configuration'];config.pop('run_id')
+            if version==3:
+                config['model'].pop('frequency_hz')
             for key in ['branch','allocated_cable_lengths','normalization']:
                 config['model'].pop(key)
             config['search'].pop('maximum_n0_length_proposals',None)
@@ -226,13 +237,33 @@ def run(controls):
             assert initial['training_started'] is False and initial['identity']['valid']
             topology = 'Branch' if jobs[name]['configuration']['model']['branch'] else 'Classic'
             identity = dict(identity=initial['identity'],parameters=initial['parameters'])
-            if topology in identities:
-                assert identity == identities[topology], 'cold_matrix_normalization_or_version_changed_cold_graph'
-            identities[topology] = identity
+            identity_key=topology+('-'+str(jobs[name]['configuration']['model']['frequency_hz'])+'Hz'if version==3 else'')
+            if version==3:
+                requested=jobs[name]['configuration']['model']['frequency_hz']
+                nodes=initial['identity']['model']['nodes']
+                assert nodes and all(node['frequency_hz']==str(requested)for node in nodes), 'cold_matrix_effective_child_frequency_mismatch'
+            if identity_key in identities:
+                assert identity == identities[identity_key], 'cold_matrix_normalization_or_version_changed_cold_graph'
+            identities[identity_key] = identity
             finish_stage()
+        if version==3:
+            # The declared intervention is clock rate. Compare the actual static
+            # graph after removing only its two explicit clock representations.
+            for topology in ['Classic','Branch']:
+                models=[]
+                for frequency in [2000,20000]:
+                    identity=deepcopy(identities[topology+'-'+str(frequency)+'Hz'])
+                    model=identity['identity']['model']
+                    for node in model['nodes']:
+                        node.pop('frequency_hz')
+                        node['parameters'].pop('TimeStep',None)
+                    models.append(dict(model=model,parameters=identity['parameters']))
+                assert models[0]==models[1], 'cold_matrix_frequency_changed_other_static_physics'
         # A real factor control confirms that an Ns intervention builds extra synapses.
         from Scripts.StructTrain.TimeLearner.prepared_count_training import factor_control_job
         for topology in ['Classic','Branch']:
+            if version==3:
+                continue
             row = next(r for r in q['cases'] if jobs[r['name']]['configuration']['model']['normalization']=='N0'and jobs[r['name']]['configuration']['model']['branch']==(topology=='Branch'))
             control = factor_control_job(jobs[row['name']]); job_path = metadata/(topology+'-Ns2-control.json');write(job_path,control)
             p = stage_directory(topology+'-Ns2-control');children.append(p/'process/contained')
@@ -243,8 +274,8 @@ def run(controls):
             assert len(initial['identity']['model']['nodes'])>len(identities[topology]['identity']['model']['nodes'])
             finish_stage()
         write(metadata/'preflight-accepted.json',dict(cold_identities=identities,
-            **({'all_six_version_and_normalization_cold_graphs_matched':True}if version==1 else{'all_four_count_policy_cold_graphs_matched':True}),
-            two_native_Ns2_controls_verified=True,training_started=False,scientific_verdict=None))
+            **({'all_six_version_and_normalization_cold_graphs_matched':True}if version==1 else{'all_four_count_policy_cold_graphs_matched':True}if version==2 else{'all_four_effective_frequency_graphs_verified':True,'static_physics_identical_except_explicit_clock_fields':True}),
+            two_native_Ns2_controls_verified=version!=3,training_started=False,scientific_verdict=None))
         results=[]
         for row in q['cases']:
             name=row['name'];p=stage_directory(name);p.mkdir();write(p/'job.json',jobs[name]);children.append(p/'process/contained')
@@ -260,7 +291,8 @@ def run(controls):
                 assert recorded['job_sha256']==jobs[name]['sha256']
             initial=load(p/'native/initial-state.json')if(p/'native/initial-state.json').is_file()else None
             topology='Branch'if jobs[name]['configuration']['model']['branch']else'Classic'
-            initial_verified=initial is not None and initial['training_started']is False and dict(identity=initial['identity'],parameters=initial['parameters'])==identities[topology] and initial['configuration_sha256']==digest(jobs[name]['configuration'])
+            identity_key=topology+('-'+str(jobs[name]['configuration']['model']['frequency_hz'])+'Hz'if version==3 else'')
+            initial_verified=initial is not None and initial['training_started']is False and dict(identity=initial['identity'],parameters=initial['parameters'])==identities[identity_key] and initial['configuration_sha256']==digest(jobs[name]['configuration'])
             ready=recorded is not None and initial_verified and result.get('runtime_provenance')=='loaded_files_captured' and result['execution']in('completed','process_error')
             record=dict(case=name,execution=result['execution'],runtime_provenance=result.get('runtime_provenance'),validity='pending_full_primary_audit'if ready else'invalid_execution',actual_Train_initial_graph_verified=initial_verified,native_execution=recorded,full_primary_audit_complete=False,training_certificate_verified=False,scientific_verdict=None)
             write(metadata/(name+'-closed.json'),record);results.append(record);finish_stage()
