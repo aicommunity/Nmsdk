@@ -163,6 +163,24 @@ set_tests_properties(PulseLib_StimulusSubset PROPERTIES
     WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
 
 add_executable(Test_PulseLib_StorageComponents
+    Test_PulseLib_AxoneLifecycle.cpp
+    Test_PulseLib_AxoneConductionObservation.cpp
+    Test_PulseLib_AxoneSegmentDiagnostic.cpp
+    Test_PulseLib_AxoneLocalTimingRule.cpp
+    Test_PulseLib_AxoneRegenerationDiagnostic.cpp
+    Test_PulseLib_AxoneHistoricalSourceClock.cpp
+    Test_PulseLib_AxoneBurstDiagnostic.cpp
+    Test_PulseLib_AxoneManualSynchronization.cpp
+    Test_PulseLib_AxoneTimeLearner.cpp
+    Test_PulseLib_AxoneRecoveryDiagnostic.cpp
+    Test_PulseLib_AxoneIdealReceiver.cpp
+    Test_PulseLib_AxoneMeasuredVerification.cpp
+    Test_PulseLib_AxoneReceiverEdit.cpp
+    Test_PulseLib_AxoneNativeProbe.cpp
+    Test_PulseLib_AxoneManagedTraining.cpp
+    Test_PulseLib_AxoneManagedPilot.cpp
+    Test_PulseLib_AxoneNodeStorageProfile.cpp
+    Test_PulseLib_FinalVerification.cpp
     Test_PulseLib_DeclaredWindowBasinAssignment.cpp
     Test_PulseLib_MatchedOmissionEvidence.cpp
     Test_PulseLib_MatchedOmissionAssignment.cpp
