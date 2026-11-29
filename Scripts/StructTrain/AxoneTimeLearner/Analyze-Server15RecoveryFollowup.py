@@ -79,8 +79,9 @@ def main():
                 status['process_evidence']['cooperative_capture']=='completed','valid_captured_followup_gate_required')
         gate=(data/pointer['attempt_relative']).resolve(strict=True)
         verdict=read(gate/'result.json');protocol=read(gate/'source-protocol.json');runtime=read(gate/'runtime.json')
-        require(protocol['kind']=='axone_recovery_followup_burst_contract' and protocol['schema_version']==1 and
-                verdict['expected_cases']==len(protocol['cases'])==72,'full_followup_matrix_required')
+        declared_counts={'axone_recovery_followup_burst_contract':72,'axone_recovery_alternative_screen_contract':12}
+        require(protocol['kind'] in declared_counts and protocol['schema_version']==1 and
+                verdict['expected_cases']==len(protocol['cases'])==declared_counts[protocol['kind']],'full_declared_followup_inventory_required')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
@@ -127,7 +128,7 @@ def main():
                 row={'id':case['id'],'capture_valid':False,'reason':str(error)}
             rows.append(row)
         require(source_closure(source)==closure,'analysis_changed_source_files')
-        result.update(source_commit=verdict['source_commit'],source_archive_manifest_sha256=pointer['manifest']['sha256'],rows=rows,
+        result.update(protocol_id=protocol['protocol_id'],source_commit=verdict['source_commit'],source_archive_manifest_sha256=pointer['manifest']['sha256'],rows=rows,
                       analysis_complete=all(row['capture_valid'] for row in rows),failed_native_test_ids=sorted(failed),
                       profile_input_sha256=sha(profile_path),reference_node_model_sha256=reference['sha256'],
                       recovery_analysis_manifest_sha256=analysis_pointer['manifest']['sha256'],

@@ -233,18 +233,20 @@ std::vector<Request> Requests(){
 }
 INSTANTIATE_TEST_SUITE_P(P1Stable,AxoneBurstDiagnostic,::testing::ValuesIn(Requests()),
     [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
-std::vector<Request> FollowupRequests(){
+std::vector<Request> FollowupRequests(const char* profileFile="P1/recovery-selected-profile-v1.json",
+    const char* contractFile="protocols/P1-recovery-followup-bursts-v1.json",
+    const char* contractKind="axone_recovery_followup_burst_contract",std::size_t count=72){
     const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
     Need(root.is_absolute(),"axone_followup_absolute_source_root");
     const auto base=root/"Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner";
     const auto load=[](const std::filesystem::path& path){QFile file(QString::fromStdString(path.string()));
         Need(file.open(QIODevice::ReadOnly),"axone_followup_input_file");return file.readAll();};
-    const auto payload=load(base/"P1/recovery-selected-profile-v1.json");
+    const auto payload=load(base/profileFile);
     const auto input=ParseStrictNativeJsonObject(payload.toStdString(),65536);
     Need(input["kind"]==QJsonValue("axone_followup_profile_input") && input["selection_available"].toBool(),"axone_followup_profile_unavailable");
     const auto profile=input["selected_profile"].toObject();
-    const auto contract=ParseStrictNativeJsonObject(load(base/"protocols/P1-recovery-followup-bursts-v1.json").toStdString(),262144);
-    Need(contract["kind"]==QJsonValue("axone_recovery_followup_burst_contract"),"axone_followup_contract_kind");
+    const auto contract=ParseStrictNativeJsonObject(load(base/contractFile).toStdString(),262144);
+    Need(contract["kind"]==QJsonValue(contractKind),"axone_followup_contract_kind");
     std::vector<Request> result;
     for(const auto& value:contract["cases"].toArray()){
         const auto item=value.toObject();std::vector<double> isi;for(const auto& interval:item["source_isi_s"].toArray())isi.push_back(interval.toDouble());
@@ -257,8 +259,12 @@ std::vector<Request> FollowupRequests(){
              "axone_followup_invalid_profile");
         request.profileInputSha256=QCryptographicHash::hash(payload,QCryptographicHash::Sha256).toHex().toStdString();result.push_back(std::move(request));
     }
-    Need(result.size()==72,"axone_followup_inventory_changed");return result;
+    Need(result.size()==count,"axone_followup_inventory_changed");return result;
 }
 INSTANTIATE_TEST_SUITE_P(P1RecoveryFollowup,AxoneBurstDiagnostic,::testing::ValuesIn(FollowupRequests()),
+    [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
+INSTANTIATE_TEST_SUITE_P(P1RecoveryAlternative,AxoneBurstDiagnostic,::testing::ValuesIn(FollowupRequests(
+    "P1/recovery-alternative-profile-v1.json","protocols/P1-recovery-alternative-screen-v1.json",
+    "axone_recovery_alternative_screen_contract",12)),
     [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
 }

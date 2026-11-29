@@ -25,6 +25,7 @@ OBSERVATION_COUNTS = {
     "axone_measured_verification_contract": 28,
     "axone_receiver_edit_contract": 8,
     "axone_external_probe_contract": 10,
+    "axone_recovery_alternative_screen_contract": 12,
 }
 
 
