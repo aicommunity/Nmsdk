@@ -33,6 +33,9 @@ FIELDS = {'kind', 'schema_version', 'job_id', 'python_root', 'worker_root',
           'archive_marker', 'maximum_wait_seconds', 'maximum_whole_seconds',
           'preparation_wall_seconds', 'native_evaluation_wall_seconds',
           'maximum_primary_bytes', 'native_queue'}
+PRIOR_RECORDS = ('request', 'outer_owner', 'preparation_owner', 'process_result', 'process_request',
+                 'preparation_runtime', 'outer_process_result', 'full_primary_audit',
+                 'physical_projection', 'physical_data', 'bootstrap', 'failure')
 
 
 def _hex(value, size):
@@ -55,9 +58,10 @@ def _record(record):
 
 def validate_request(q):
     """Validate declarations without touching a worker, share or native process."""
-    require(type(q) is dict and set(q) == FIELDS and
-            q['kind'] == 'timelearner_windows_closed_frequency_recognition' and
-            type(q['schema_version']) is int and q['schema_version'] == 1,
+    require(type(q) is dict and
+            q.get('kind') == 'timelearner_windows_closed_frequency_recognition' and
+            type(q.get('schema_version')) is int and q['schema_version'] in (1,2) and
+            set(q) == FIELDS | ({'prior_preparation'} if q['schema_version']==2 else set()),
             'closed_frequency_request_schema')
     require(type(q['job_id']) is str and 1 <= len(q['job_id']) <= 60 and
             all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in q['job_id']) and
@@ -98,7 +102,50 @@ def validate_request(q):
             q['maximum_wait_seconds']+2*q['preparation_wall_seconds']+
             3*q['native_evaluation_wall_seconds']+7200 <= q['maximum_whole_seconds'] <= 345600 and
             q['maximum_primary_bytes'] <= 64*GIB, 'closed_frequency_whole_budget')
+    if q['schema_version']==2:validate_prior_declaration(q)
     return q
+
+
+def validate_prior_declaration(q):
+    """A fixed earlier preparation, never a filename search or resume flag."""
+    prior=q['prior_preparation'];base=PureWindowsPath(q['worker_root'])
+    require(type(prior) is dict and set(prior)==set(PRIOR_RECORDS)|{'source_root'} and
+            all(_record(prior[k]) for k in PRIOR_RECORDS),'closed_frequency_prior_records')
+    old_controls=PureWindowsPath(prior['request']['path']).parent;old_id=old_controls.name
+    require(old_controls.parent==base/'controls' and old_id!=q['job_id'] and
+            1<=len(old_id)<=60 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in old_id),
+            'closed_frequency_prior_owned_paths')
+    prepared=base/'jobs'/(old_id+'-preparation')
+    paths=dict(request=old_controls/'request.json',outer_owner=old_controls/'owner.json',
+        preparation_owner=old_controls/'preparation-process/owned-process.json',
+        process_result=old_controls/'preparation-process/result.json',
+        process_request=old_controls/'preparation-process/request.json',
+        preparation_runtime=old_controls/'preparation-runtime.json',
+        outer_process_result=old_controls/'preparation-process-result.json',
+        full_primary_audit=prepared/'full-primary-audit.json',physical_projection=prepared/'physical-projection.json',
+        physical_data=prepared/'physical-model-DATA.json',bootstrap=old_controls/'bootstrap.json',
+        failure=old_controls/'exception.json')
+    require(all(PureWindowsPath(prior[k]['path'])==v for k,v in paths.items()) and
+            len({PureWindowsPath(prior[k]['path']) for k in PRIOR_RECORDS})==len(PRIOR_RECORDS),
+            'closed_frequency_prior_exact_file_roles')
+    source=prior['source_root']
+    require(type(source) is dict and set(source)=={'directory','commit'} and
+            _absolute(source['directory'],local=True) and
+            PureWindowsPath(source['directory']).is_relative_to(base) and _hex(source['commit'],40) and
+            not any(PureWindowsPath(source['directory']).is_relative_to(root) or
+                    root.is_relative_to(PureWindowsPath(source['directory']))
+                    for root in (old_controls,prepared,base/'controls'/q['job_id'],base/'jobs'/(q['job_id']+'-preparation'))),
+            'closed_frequency_prior_python_source_binding')
+    return prior
+
+
+def validate_reuse_request(q,old):
+    validate_request(old)
+    require(q['schema_version']==2 and old['schema_version']==1 and
+            old['job_id']!=q['job_id'] and old['python_root']==q['prior_preparation']['source_root']['commit'] and
+            all(q[k]==old[k] for k in FIELDS-{'schema_version','job_id','python_root'}),
+            'closed_frequency_prior_request_binding_changed')
+    return old
 
 
 def validate_source_metadata(q, matrix, job, owner, controller, runtime):
@@ -200,11 +247,14 @@ def _context(request):
     from .owned_python_job import _source_snapshot
     from .prepared_physical_evaluation import worker_root
     request = Path(request).resolve(strict=True); q = validate_request(load(request))
-    base = worker_root(q, explicit_schema=1, legacy_schemas=())
+    base = worker_root(q, explicit_schema=q['schema_version'], legacy_schemas=())
     require(request == base/'controls'/q['job_id']/'request.json' and SOURCE.is_relative_to(base),
             'closed_frequency_owned_paths')
     _source_snapshot(SOURCE, q['python_root'])
     for key in RECORDS: _bound(q[key])
+    if q['schema_version']==2:
+        for key in PRIOR_RECORDS:_bound(q['prior_preparation'][key])
+        validate_reuse_request(q,load(Path(q['prior_preparation']['request']['path'])))
     previous = q['native_queue']['predecessor']
     if previous is not None:
         parent = validate_request(load(_bound(previous['request'])))
@@ -217,7 +267,7 @@ def _context(request):
     return q, base, request.parent, binding
 
 
-def _group_closed(api, kernel, owner):
+def _group_closed(api, kernel, owner, *, absent_only=False):
     """Observe the declared named job; an absent object has no surviving members."""
     kernel.OpenJobObjectW.argtypes = [ctypes.c_ulong, ctypes.c_int, ctypes.c_wchar_p]
     kernel.OpenJobObjectW.restype = ctypes.c_void_p
@@ -225,7 +275,7 @@ def _group_closed(api, kernel, owner):
     if not handle:
         require(ctypes.get_last_error() == 2, 'closed_frequency_job_observation_failed')
         return True
-    try: return not api.pids(handle)
+    try: return False if absent_only else not api.pids(handle)
     finally: api.close(handle)
 
 
@@ -296,6 +346,219 @@ def loaded_runtime_records(path):
     return rows
 
 
+def validate_prior_process(q,old,outer,owner,result,request,helper,bootstrap,native_runtime):
+    """Bind the real earlier Python helper; its nonzero exit stays nonzero."""
+    from .runtime import runtime_content_identity,digest_json
+    prior=q['prior_preparation'];source=prior['source_root'];controls=PureWindowsPath(prior['request']['path']).parent
+    require(type(bootstrap) is dict and set(bootstrap)=={'source','source_commit'} and
+            _absolute(bootstrap['source'],local=True) and
+            PureWindowsPath(bootstrap['source'])==PureWindowsPath(source['directory']) and
+            bootstrap['source_commit']==source['commit']==old['python_root'],
+            'closed_frequency_prior_bootstrap_source_changed')
+    for identity,fields in ((outer,{'pid','executable','creation_filetime'}),
+            (owner,{'pid','executable','creation_filetime','job_name','runtime_fingerprint','suspended_until_limits_applied'})):
+        require(type(identity) is dict and set(identity)==fields and type(identity['pid']) is int and identity['pid']>0 and
+                _absolute(identity['executable'],local=True) and type(identity['creation_filetime']) is str and
+                identity['creation_filetime'].isdigit() and int(identity['creation_filetime'])>0,
+                'closed_frequency_prior_process_identity')
+    require((outer['pid'],outer['creation_filetime'])!=(owner['pid'],owner['creation_filetime']) and
+            owner['suspended_until_limits_applied'] is True and type(owner['job_name']) is str and
+            owner['job_name'].startswith('Local\\TimeLearner-'),'closed_frequency_prior_distinct_owned_helper')
+    require(type(helper) is dict and _record(helper.get('executable')) and
+            helper.get('compiler')==helper['executable'] and helper.get('app_ini')==prior['request'] and
+            _record(helper.get('windows_backend')) and PureWindowsPath(helper['windows_backend']['path'])==
+            PureWindowsPath(source['directory'])/'Scripts/StructTrain/TimeLearner/windows_process.py' and
+            helper['windows_backend']['sha256']==native_runtime['windows_backend']['sha256'],
+            'closed_frequency_prior_helper_runtime_roles')
+    expected=deepcopy(native_runtime)
+    expected.update(executable=helper['executable'],compiler=helper['executable'],app_ini=prior['request'],
+        resolved_libraries=[],loaded_process_files=None,windows_backend=helper['windows_backend'],
+        build_flags=dict(native_runtime['build_flags'],role='closed_frequency_full_audit_projection_archive',
+                         python_source_root=old['python_root']))
+    expected['runtime_identity']=runtime_content_identity(expected)
+    expected['runtime_fingerprint']=digest_json(expected['runtime_identity'])
+    require(helper==expected and owner['runtime_fingerprint']==helper['runtime_fingerprint'] and
+            all(PureWindowsPath(p['executable'])==PureWindowsPath(helper['executable']['path']) for p in (outer,owner)),
+            'closed_frequency_prior_helper_runtime_changed')
+    fields={'runtime','arguments','working_directory','memory_bytes','maximum_processes','maximum_wall_seconds','job_name','cancel_file'}
+    arguments=request.get('arguments') if type(request) is dict else None
+    require(type(request) is dict and set(request)==fields and request['runtime']==helper and
+            type(arguments) is list and len(arguments)==5 and arguments[:4]==['-B','-m',MODULE,'--primary-worker'] and
+            _absolute(arguments[4],local=True) and PureWindowsPath(arguments[4])==PureWindowsPath(prior['request']['path']) and
+            _absolute(request['working_directory'],local=True) and
+            PureWindowsPath(request['working_directory'])==PureWindowsPath(source['directory']) and
+            type(request['memory_bytes']) is int and request['memory_bytes']==16*GIB and
+            type(request['maximum_processes']) is int and request['maximum_processes']==16 and
+            type(request['maximum_wall_seconds']) is int and request['maximum_wall_seconds']==old['preparation_wall_seconds'] and
+            request['job_name']==owner['job_name'] and _absolute(request['cancel_file'],local=True) and
+            PureWindowsPath(request['cancel_file'])==controls/'cancel.request',
+            'closed_frequency_prior_preparation_request_changed')
+    require(type(result) is dict and result.get('kind')=='timelearner_windows_process_result' and
+            type(result.get('schema_version')) is int and result['schema_version']==1 and
+            result.get('execution') in ('completed','process_error') and result.get('validity')=='valid' and
+            type(result.get('returncode')) is int and
+            ((result['execution']=='completed' and result['returncode']==0) or
+             (result['execution']=='process_error' and result['returncode']!=0 and result.get('reason')=='nonzero_exit')) and
+            result.get('all_processes_closed') is True and result.get('child_resumed') is True and
+            result.get('runtime_provenance')=='loaded_files_captured' and
+            result.get('cooperative_capture')=='not_requested' and result.get('job_name')==owner['job_name'] and
+            type(result.get('observed_module_files')) is int and result['observed_module_files']>0 and
+            result.get('scientific_verdict') is None,'closed_frequency_prior_helper_result_not_closed')
+    return dict(prior_process_execution=result['execution'],prior_process_returncode=result['returncode'],
+                prior_process_outcome_unchanged=True,helper_runtime_fingerprint=helper['runtime_fingerprint'])
+
+
+def _prior_context(q,api,kernel):
+    from .windows_stopped_recognition_study import live
+    from .owned_python_job import _source_snapshot
+    from .process_runner import verify_runtime
+    from .model_identity import canonical_model_sha256 as sha
+    from .runtime import source_closure
+    prior=q['prior_preparation']
+    for key in PRIOR_RECORDS:_bound(prior[key])
+    old=validate_reuse_request(q,load(Path(prior['request']['path'])))
+    outer=load(Path(prior['outer_owner']['path']));owner=load(Path(prior['preparation_owner']['path']))
+    require(not live(api,kernel,outer) and not live(api,kernel,owner) and
+            _group_closed(api,kernel,owner,absent_only=True),'closed_frequency_prior_preparation_still_live')
+    source=Path(prior['source_root']['directory'])
+    require(source!=SOURCE and source.resolve(strict=True)==source,'closed_frequency_prior_source_alias_or_current_actor')
+    snapshot=_source_snapshot(source,prior['source_root']['commit'])
+    result=load(Path(prior['process_result']['path']));helper=load(Path(prior['preparation_runtime']['path']))
+    require(result==load(Path(prior['outer_process_result']['path'])),'closed_frequency_prior_result_receipts_differ')
+    native_runtime=load(_bound(q['runtime_manifest']));verify_runtime(native_runtime)
+    require(source_closure(Path(native_runtime['windows_source_root']))==native_runtime['source_closure'],
+            'closed_frequency_reuse_native_sdk_changed')
+    proof=validate_prior_process(q,old,outer,owner,result,load(Path(prior['process_request']['path'])),helper,
+        load(Path(prior['bootstrap']['path'])),native_runtime)
+    failure=load(Path(prior['failure']['path']))
+    require(failure.get('no_automatic_Train_or_native_retry') is True and failure.get('scientific_verdict') is None and
+            (result['execution']=='completed' or failure.get('reason')=='closed_frequency_full_preparation_failed'),
+            'closed_frequency_prior_failure_scope_changed')
+    _bound(helper['windows_backend']);verify_runtime(helper)
+    loaded=loaded_runtime_records(Path(prior['process_result']['path']).parent/'loaded-files.json')
+    require(len(loaded)==result['observed_module_files'] and any(
+            PureWindowsPath(r['path'])==PureWindowsPath(helper['executable']['path']) and
+            all(r[k]==helper['executable'][k] for k in ('size','sha256')) for r in loaded),
+            'closed_frequency_prior_loaded_helper_missing')
+    for record in loaded:_bound(record)
+    proof.update(old_python_source=prior['source_root'],old_python_snapshot_sha256=sha(snapshot),
+                 old_python_files_checked=len(snapshot),original_supervisor_missing=True,
+                 original_preparation_main_missing=True,original_preparation_named_group_missing=True)
+    return old,proof
+
+
+def validate_reuse_phases(q,job,execution,audit,projection,data):
+    """Pinned phase receipts bind semantic digests separately from file hashes."""
+    from .model_identity import canonical_model_sha256 as sha
+    require(all(type(v) is dict for v in (job,execution,audit,projection,data)) and
+            type(audit.get('full_primary_audit')) is dict and
+            type(audit['full_primary_audit'].get('training_audit')) is dict and
+            type(data.get('source_boundary')) is dict and type(data.get('configuration')) is dict and
+            type(data['configuration'].get('model')) is dict,'closed_frequency_prior_phase_objects')
+    audited=audit['full_primary_audit'];training=audited['training_audit']
+    complete=audit.get('completed_boundary')
+    require(audit.get('full_primary_audit_complete') is True and
+            audit.get('process_and_named_group_closed') is True and audit.get('original_outcome_unchanged') is True and
+            audit.get('pipeline_run_manifest_created') is False and audit.get('scientific_verdict') is None and
+            type(complete) is bool and complete is audited.get('completed_boundary') is execution.get('completed_boundary') and
+            audit.get('training_outcome')==audited.get('training_outcome')==execution.get('training_outcome') and
+            ((complete and audit['training_outcome'] in ('exact','search_unresolved')) or
+             (not complete and audit['training_outcome']=='budget_exhausted')) and
+            execution.get('job_sha256')==job['sha256']==q['expected_job_sha256'] and
+            training.get('model_revision')==execution.get('model_revision') and _hex(training.get('model_revision'),64),
+            'closed_frequency_prior_full_audit_incomplete_or_changed')
+    require(projection.get('kind')=='timelearner_physical_DATA_projection' and
+            type(projection.get('schema_version')) is int and projection['schema_version']==1 and
+            projection.get('source')==audit['source_package'] and projection.get('source_unchanged') is True and
+            projection.get('source_history_retained_separately') is True and
+            all(projection.get(k) is False for k in ('source_training_evidence_checked','native_import_verified',
+                                                    'training_certificate_transferred','calibration_confirmed')) and
+            projection.get('scientific_verdict') is None and projection.get('source_boundary')==data.get('source_boundary') and
+            projection.get('model_revision')==data.get('model_revision')==training['model_revision'] and
+            projection.get('physical_model_data_sha256')==data.get('sha256')==sha({k:v for k,v in data.items() if k!='sha256'}) and
+            data['source_boundary'].get('sha256')==execution.get('package_sha256') and
+            data['source_boundary'].get('model_revision')==execution['model_revision'] and
+            data.get('implementation_id')==job['implementation_id'] and
+            data.get('certificate') is None and data.get('conversion_record') is None,
+            'closed_frequency_prior_projection_semantic_binding')
+    model=data['configuration']['model'];declared=job['configuration']['model'];frequency=CASES[q['case_name']][1]
+    require(model['frequency_hz']==declared['frequency_hz']==execution['frequency_hz']==frequency and
+            model['branch'] is declared['branch'] and model['initial_isi']==declared['initial_isi'],
+            'closed_frequency_prior_DATA_clock_or_case_changed')
+    return projection['model_revision']
+
+
+def _copy_verified(record,destination):
+    source=_bound(record);destination=Path(destination)
+    require(not destination.exists(),'closed_frequency_reuse_destination_exists')
+    with source.open('rb') as reader,destination.open('xb') as writer:
+        shutil.copyfileobj(reader,writer,1024**2);writer.flush();os.fsync(writer.fileno())
+    copied=file_record(destination)
+    require(_bound(record)==source and copied['size']==record['size'] and copied['sha256']==record['sha256'],
+            'closed_frequency_reuse_copy_changed')
+    return copied
+
+
+def _reuse_preparation(q,prepared,output,job,runtime,api,kernel):
+    from .native_pipeline_worker import _artifact_records
+    from .physical_model_data_evidence import audit_physical_model_data
+    from .windows_stopped_recognition_study import write
+    prior=q['prior_preparation'];old,proof=_prior_context(q,api,kernel);native=output/'native'
+    audit=load(_bound(prior['full_primary_audit']));execution=load(native/'execution.json')
+    require(audit['source_execution']==file_record(native/'execution.json') and
+            audit['source_package']==file_record(native/execution['package_path']) and
+            audit['source_native_owner']==q['source_native_owner'] and
+            audit['actual_process_result']==file_record(output/'process-result.json') and
+            audit['original_case_closure']==file_record(output.parent/(q['case_name']+'-closed.json')),
+            'closed_frequency_prior_audited_source_changed')
+    names=_artifact_records(native,execution)
+    projection=load(_bound(prior['physical_projection']));data=load(_bound(prior['physical_data']))
+    require(projection['output']==prior['physical_data'],'closed_frequency_prior_DATA_file_changed')
+    revision=validate_reuse_phases(q,job,execution,audit,projection,data)
+    audit_physical_model_data(data,frozen=False)
+    copied=_copy_verified(prior['physical_data'],prepared/'physical-model-DATA.json')
+    _copy_verified(prior['full_primary_audit'],prepared/'full-primary-audit.json')
+    rebound=deepcopy(projection);rebound['output']=copied
+    write(prepared/'physical-projection.json',rebound)
+    proof.update(kind='timelearner_windows_closed_frequency_preparation_reuse',schema_version=1,
+        prior_preparation=prior,current_request_python_root=q['python_root'],original_request_python_root=old['python_root'],
+        source_job=q['source_job'],source_runtime=q['runtime_manifest'],source_model_revision=revision,
+        source_runtime_fingerprint=runtime['runtime_fingerprint'],source_clock_hz=execution['frequency_hz'],
+        source_execution=audit['source_execution'],source_package=audit['source_package'],
+        source_artifacts_rehashed=len(names),full_primary_audit_repeated=False,physical_projection_repeated=False,
+        new_DATA_file=copied,old_DATA_semantic_sha256=data['sha256'],projection_output_rebound_only=True,
+        native_calculation_performed=False,native_import_verified=False,training_certificate_transferred=False,
+        calibration_confirmed=False,pipeline_run_manifest_created=False,scientific_verdict=None)
+    write(prepared/'source-preparation-reuse.json',proof)
+    for key in PRIOR_RECORDS:_bound(prior[key])
+    return execution,audit['source_execution'],rebound
+
+
+def _recheck_reused_preparation(q,prepared,source,api,kernel):
+    """Rehash retained raw again after waiting for the original matrix owner."""
+    from .native_pipeline_worker import _artifact_records
+    prior=q['prior_preparation'];_prior_context(q,api,kernel)
+    audit=load(_bound(prior['full_primary_audit']));projection=load(_bound(prior['physical_projection']))
+    copied=file_record(prepared/'physical-model-DATA.json')
+    proof_path=prepared/'source-preparation-reuse.json';proof=load(proof_path);terminal=load(prepared/'terminal.json')
+    require(terminal.get('source_preparation_reused') is True and terminal.get('no_native_calculation') is True and
+            terminal.get('source_preparation_reuse')==file_record(proof_path) and
+            proof.get('kind')=='timelearner_windows_closed_frequency_preparation_reuse' and
+            proof.get('schema_version')==1 and proof.get('prior_preparation')==prior and proof.get('new_DATA_file')==copied and
+            all(proof.get(k) is False for k in ('full_primary_audit_repeated','physical_projection_repeated',
+                'native_calculation_performed','native_import_verified','training_certificate_transferred',
+                'calibration_confirmed','pipeline_run_manifest_created')),
+            'closed_frequency_reuse_proof_changed_while_waiting')
+    require(load(prepared/'full-primary-audit.json')==audit and
+            all(copied[k]==prior['physical_data'][k] for k in ('sha256','size')) and
+            load(prepared/'physical-projection.json')==dict(projection,output=copied) and
+            audit['source_execution']==file_record(source/'native/execution.json') and
+            audit['source_package']==file_record(Path(audit['source_package']['path'])),
+            'closed_frequency_reused_preparation_changed_while_waiting')
+    execution=load(source/'native/execution.json')
+    _artifact_records(source/'native',execution)
+
+
 def _pack(q, files, name):
     from .portable_primary import create_native_bundle
     from .external_archive import store
@@ -331,42 +594,55 @@ def primary_worker(request):
     verify_runtime(runtime)
     require(source_closure(Path(binding['sdk_source'])) == runtime['source_closure'],
             'closed_frequency_native_sdk_changed')
-    execution_record = file_record(native/'execution.json')
-    audited = audit_execution('train', native, job)
-    require('training_audit' in audited, 'closed_frequency_no_terminal_training_package')
-    execution = load(native/'execution.json'); completed = audited['completed_boundary']
-    require(type(completed) is bool and
-            (completed or audited['training_outcome'] == 'budget_exhausted') and
-            (not completed or audited['training_outcome'] in ('exact', 'search_unresolved')) and
-            execution['model_revision'] == audited['training_audit']['model_revision'],
-            'closed_frequency_unsupported_training_boundary')
-    package = native/execution['package_path']; record = file_record(package)
-    projection = project_file(package, prepared/'physical-model-DATA.json', expected_bytes=record['size'],
-        expected_sha256=record['sha256'], maximum_source_bytes=4*GIB, maximum_output_bytes=128*1024**2)
-    require(projection['model_revision'] == execution['model_revision'] and
-            file_record(native/'execution.json') == execution_record, 'closed_frequency_projection_source_changed')
-    write(prepared/'physical-projection.json', projection)
-    write(prepared/'full-primary-audit.json', dict(full_primary_audit=audited,
-        full_primary_audit_complete=True,
-        source_execution=execution_record, source_package=record, source_native_owner=q['source_native_owner'],
-        actual_process_result=file_record(output/'process-result.json'),
-        original_case_closure=file_record(output.parent/(q['case_name']+'-closed.json')),
-        training_outcome=audited['training_outcome'], completed_boundary=completed,
-        process_and_named_group_closed=True, original_outcome_unchanged=True,
-        pipeline_run_manifest_created=False, scientific_verdict=None))
+    if q['schema_version']==2:
+        execution,execution_record,projection=_reuse_preparation(q,prepared,output,job,runtime,api,kernel)
+    else:
+        execution_record = file_record(native/'execution.json')
+        audited = audit_execution('train', native, job)
+        require('training_audit' in audited, 'closed_frequency_no_terminal_training_package')
+        execution = load(native/'execution.json'); completed = audited['completed_boundary']
+        require(type(completed) is bool and
+                (completed or audited['training_outcome'] == 'budget_exhausted') and
+                (not completed or audited['training_outcome'] in ('exact', 'search_unresolved')) and
+                execution['model_revision'] == audited['training_audit']['model_revision'],
+                'closed_frequency_unsupported_training_boundary')
+        package = native/execution['package_path']; record = file_record(package)
+        projection = project_file(package, prepared/'physical-model-DATA.json', expected_bytes=record['size'],
+            expected_sha256=record['sha256'], maximum_source_bytes=4*GIB, maximum_output_bytes=128*1024**2)
+        require(projection['model_revision'] == execution['model_revision'] and
+                file_record(native/'execution.json') == execution_record, 'closed_frequency_projection_source_changed')
+        write(prepared/'physical-projection.json', projection)
+        write(prepared/'full-primary-audit.json', dict(full_primary_audit=audited,
+            full_primary_audit_complete=True,
+            source_execution=execution_record, source_package=record, source_native_owner=q['source_native_owner'],
+            actual_process_result=file_record(output/'process-result.json'),
+            original_case_closure=file_record(output.parent/(q['case_name']+'-closed.json')),
+            training_outcome=audited['training_outcome'], completed_boundary=completed,
+            process_and_named_group_closed=True, original_outcome_unchanged=True,
+            pipeline_run_manifest_created=False, scientific_verdict=None))
     files = _files({'actual-training': output, 'frozen-declarations': Path(q['source_job']['path']).parent,
                     'preparation': prepared})
     files['adapter-declaration/request.json'] = Path(request)
     files['original-case-closure.json'] = output.parent/(q['case_name']+'-closed.json')
     for key in RECORDS: files['declaration/'+key+'.json'] = Path(q[key]['path'])
+    if q['schema_version']==2:
+        prior=q['prior_preparation']
+        files.update(_files({'prior-adapter':Path(prior['request']['path']).parent,
+                             'prior-preparation':Path(prior['physical_data']['path']).parent}))
+        for key in PRIOR_RECORDS:files['prior-declaration/'+key+'.json']=_bound(prior[key])
     loaded = loaded_runtime_records(output/'process/loaded-files.json')
     for i, record in enumerate(loaded):
         path = _bound(record); files['actual-loaded-runtime/'+str(i).zfill(3)+'-'+path.name] = path
     write(prepared/'primary-archive.json', _pack(q, files, 'source-primary'))
     _artifact_records(native, execution)
     require(file_record(native/'execution.json') == execution_record, 'closed_frequency_source_changed_after_archive')
+    if q['schema_version']==2:_prior_context(q,api,kernel)
     write(prepared/'terminal.json', dict(execution='completed', validity='valid',
-        source_model_revision=projection['model_revision'], no_native_calculation=True, scientific_verdict=None))
+        source_model_revision=projection['model_revision'], no_native_calculation=True,
+        source_preparation_reused=q['schema_version']==2,
+        source_preparation_reuse=None if q['schema_version']==1 else file_record(prepared/'source-preparation-reuse.json'),
+        full_primary_audit_performed_here=q['schema_version']==1,physical_projection_performed_here=q['schema_version']==1,
+        native_import_verified=False,training_certificate_transferred=False,calibration_confirmed=False,scientific_verdict=None))
 
 
 def calibration_route(proposal, effective_threshold):
@@ -436,6 +712,7 @@ def _run_native_sequence(q, base, controls, binding, prepared, *, guard, capacit
     require(projection['source'] == audit['source_package'] and
             projection['output'] == file_record(prepared/'physical-model-DATA.json'),
             'closed_frequency_prepared_projection_changed')
+    if q['schema_version']==2:_recheck_reused_preparation(q,prepared,source,api,kernel)
     outputs = {}
     source_job = load(Path(q['source_job']['path'])); stimulus = load(Path(q['stimulus_source']['path']))
     def edit(source, phase, threshold=None):
@@ -534,6 +811,8 @@ def supervise(request):
                 not (controls/'cancel.request').exists(), 'closed_frequency_budget_or_cancel')
         require(file_record(Path(request)) == request_record, 'closed_frequency_request_changed')
         for key in RECORDS: _bound(q[key])
+        if q['schema_version']==2:
+            for key in PRIOR_RECORDS:_bound(q['prior_preparation'][key])
         if q['native_queue']['predecessor'] is not None:
             for record in q['native_queue']['predecessor'].values(): _bound(record)
         _archive(q)

@@ -63,6 +63,72 @@ def metadata(case='Classic-Rs-20000Hz'):
     return q, matrix, job, owner, controller, runtime
 
 
+def reuse_request():
+    old=metadata()[0];q=deepcopy(old);q.update(schema_version=2,job_id=old['job_id']+'-reuse',python_root='f'*40)
+    controls=BASE+'/controls/'+old['job_id'];prepared=BASE+'/jobs/'+old['job_id']+'-preparation'
+    paths=dict(request=controls+'/request.json',outer_owner=controls+'/owner.json',
+        preparation_owner=controls+'/preparation-process/owned-process.json',
+        process_result=controls+'/preparation-process/result.json',process_request=controls+'/preparation-process/request.json',
+        preparation_runtime=controls+'/preparation-runtime.json',outer_process_result=controls+'/preparation-process-result.json',
+        full_primary_audit=prepared+'/full-primary-audit.json',physical_projection=prepared+'/physical-projection.json',
+        physical_data=prepared+'/physical-model-DATA.json',bootstrap=controls+'/bootstrap.json',failure=controls+'/exception.json')
+    q['prior_preparation']={k:record(p) for k,p in paths.items()}
+    q['prior_preparation']['source_root']=dict(directory=BASE+'/source-python-prior',commit=old['python_root'])
+    return q,old
+
+
+def reuse_process_metadata():
+    """Administrative request/exit tokens only, with no model or observation."""
+    from ..runtime import runtime_content_identity,digest_json
+    q,old=reuse_request();prior=q['prior_preparation'];source=prior['source_root']['directory']
+    native=metadata()[-1]
+    native.update(schema_version=2,app_ini=record(BASE+'/runtime/frozen/console.ini'),compiler=record(BASE+'/compiler/cl.exe'),
+        resolved_libraries=[],loaded_process_files=None,source_closure={'Root':dict(head='d'*40,status='')},
+        build_flags=dict(windows_backend_sha256='a'*64),loader_environment={},
+        windows_backend=record(BASE+'/source-native/Scripts/StructTrain/TimeLearner/windows_process.py'))
+    native['runtime_identity']=runtime_content_identity(native);native['runtime_fingerprint']=digest_json(native['runtime_identity'])
+    helper=deepcopy(native);exe=record('C:/Python313/pythonw.exe')
+    helper.update(executable=exe,compiler=exe,app_ini=prior['request'],resolved_libraries=[],loaded_process_files=None,
+        windows_backend=record(source+'/Scripts/StructTrain/TimeLearner/windows_process.py'),
+        build_flags=dict(native['build_flags'],role='closed_frequency_full_audit_projection_archive',python_source_root=old['python_root']))
+    helper['runtime_identity']=runtime_content_identity(helper);helper['runtime_fingerprint']=digest_json(helper['runtime_identity'])
+    outer=dict(pid=17344,executable=exe['path'],creation_filetime='134404146586207860')
+    owner=dict(pid=18000,executable=exe['path'],creation_filetime='134404146586207900',
+        job_name='Local\\TimeLearner-administrative-fixture',runtime_fingerprint=helper['runtime_fingerprint'],suspended_until_limits_applied=True)
+    result=dict(kind='timelearner_windows_process_result',schema_version=1,execution='process_error',validity='valid',
+        reason='nonzero_exit',returncode=1,all_processes_closed=True,child_resumed=True,
+        runtime_provenance='loaded_files_captured',cooperative_capture='not_requested',job_name=owner['job_name'],
+        observed_module_files=1,scientific_verdict=None)
+    process_request=dict(runtime=helper,arguments=['-B','-m',subject.MODULE,'--primary-worker',prior['request']['path']],
+        working_directory=source,memory_bytes=16*subject.GIB,maximum_processes=16,
+        maximum_wall_seconds=old['preparation_wall_seconds'],job_name=owner['job_name'],
+        cancel_file=BASE+'/controls/'+old['job_id']+'/cancel.request')
+    bootstrap=dict(source=source,source_commit=old['python_root'])
+    return q,old,outer,owner,result,process_request,helper,bootstrap,native
+
+
+def reuse_phase_metadata():
+    """Digest links only. This deliberately is NOT a physical DATA model."""
+    q,_=reuse_request();job=metadata()[2];job['implementation_id']='administrative-link-fixture'
+    job['sha256']=sha({k:v for k,v in job.items() if k!='sha256'});q['expected_job_sha256']=job['sha256']
+    revision='3'*64;package_digest='2'*64
+    execution=dict(completed_boundary=False,training_outcome='budget_exhausted',job_sha256=job['sha256'],
+        model_revision=revision,package_sha256=package_digest,frequency_hz=20000)
+    audit=dict(full_primary_audit_complete=True,process_and_named_group_closed=True,original_outcome_unchanged=True,
+        pipeline_run_manifest_created=False,scientific_verdict=None,completed_boundary=False,training_outcome='budget_exhausted',
+        source_package=record(MATRIX+'/Classic-Rs-20000Hz/native/train_stopped_state.json'),
+        full_primary_audit=dict(completed_boundary=False,training_outcome='budget_exhausted',training_audit=dict(model_revision=revision)))
+    data=dict(kind='metadata_links_only_not_a_physical_model',model_revision=revision,
+        source_boundary=dict(sha256=package_digest,model_revision=revision),implementation_id=job['implementation_id'],
+        certificate=None,conversion_record=None,configuration=dict(model=deepcopy(job['configuration']['model'])))
+    data['sha256']=sha(data)
+    projection=dict(kind='timelearner_physical_DATA_projection',schema_version=1,source=deepcopy(audit['source_package']),
+        source_unchanged=True,source_history_retained_separately=True,source_training_evidence_checked=False,
+        native_import_verified=False,training_certificate_transferred=False,calibration_confirmed=False,scientific_verdict=None,
+        source_boundary=deepcopy(data['source_boundary']),model_revision=revision,physical_model_data_sha256=data['sha256'])
+    return q,job,execution,audit,projection,data
+
+
 class ClosedFrequencyRequest(unittest.TestCase):
     def test_explicit_D_tree_and_verified_share_are_preserved(self):
         q = request(); before = deepcopy(q)
@@ -338,6 +404,210 @@ class FrozenEightPatternProtocol(unittest.TestCase):
         for i, edit in enumerate(edits):
             confirmation, test = self.pair(); edit(confirmation, test)
             with self.subTest(edit=i), self.assertRaises(EvidenceError): subject.frozen_binding(confirmation, test)
+
+
+class PriorPreparationReuse(unittest.TestCase):
+    def test_digest_link_fixture_cannot_substitute_for_production_physical_DATA_audit(self):
+        from ..physical_model_data_evidence import audit_physical_model_data
+        args=reuse_phase_metadata()
+        self.assertEqual(subject.validate_reuse_phases(*args),'3'*64)
+        self.assertNotEqual(args[3]['source_package']['sha256'],args[5]['source_boundary']['sha256'])
+        with self.assertRaises(EvidenceError):audit_physical_model_data(args[5],frozen=False)
+
+    def test_file_hash_and_semantic_package_digest_are_not_interchangeable(self):
+        args=list(reuse_phase_metadata());args[4]['source']['sha256']=args[5]['source_boundary']['sha256']
+        with self.assertRaisesRegex(EvidenceError,'projection_semantic_binding'):subject.validate_reuse_phases(*args)
+        args=list(reuse_phase_metadata());data=args[5]
+        data['source_boundary']['sha256']=args[3]['source_package']['sha256']
+        data['sha256']=sha({k:v for k,v in data.items() if k!='sha256'})
+        args[4].update(source_boundary=deepcopy(data['source_boundary']),physical_model_data_sha256=data['sha256'])
+        with self.assertRaisesRegex(EvidenceError,'projection_semantic_binding'):subject.validate_reuse_phases(*args)
+
+    def test_unconfirmed_projection_cannot_claim_native_import_and_clock_change_cannot_be_resigned(self):
+        args=list(reuse_phase_metadata());args[4]['native_import_verified']=True
+        with self.assertRaisesRegex(EvidenceError,'projection_semantic_binding'):subject.validate_reuse_phases(*args)
+        args=list(reuse_phase_metadata());args[5]['configuration']['model']['frequency_hz']=2000
+        args[5]['sha256']=sha({k:v for k,v in args[5].items() if k!='sha256'})
+        args[4]['physical_model_data_sha256']=args[5]['sha256']
+        with self.assertRaisesRegex(EvidenceError,'DATA_clock_or_case_changed'):subject.validate_reuse_phases(*args)
+
+    def test_schema2_names_all_prior_records_and_separate_source_commit(self):
+        q,old=reuse_request();before=deepcopy(q)
+        self.assertEqual(subject.validate_request(q),before)
+        self.assertEqual(subject.validate_reuse_request(q,old),old)
+        self.assertEqual(q,before);self.assertNotEqual(q['python_root'],old['python_root'])
+        for version in (True,0,3,'2'):
+            bad=deepcopy(q);bad['schema_version']=version
+            with self.subTest(version=version),self.assertRaises(EvidenceError):subject.validate_request(bad)
+
+    def test_schema1_cannot_silently_opt_into_reuse(self):
+        q,_=reuse_request();q['schema_version']=1
+        with self.assertRaisesRegex(EvidenceError,'request_schema'):subject.validate_request(q)
+        q=request();q['schema_version']=2
+        with self.assertRaisesRegex(EvidenceError,'request_schema'):subject.validate_request(q)
+
+    def test_each_old_file_role_and_source_root_is_explicit_and_cannot_alias_new_output(self):
+        q,_=reuse_request()
+        for key in subject.PRIOR_RECORDS:
+            bad=deepcopy(q);bad['prior_preparation'][key]['path']=BASE+'/jobs/foreign/'+key+'.json'
+            with self.subTest(key=key),self.assertRaisesRegex(EvidenceError,'prior_'):subject.validate_request(bad)
+        for edit in (lambda p:p.pop('failure'),lambda p:p.update(guess_previous=True),
+                     lambda p:p['source_root'].update(commit=True),
+                     lambda p:p['source_root'].update(directory=BASE+'/controls/'+q['job_id'])):
+            bad=deepcopy(q);edit(bad['prior_preparation'])
+            with self.assertRaises(EvidenceError):subject.validate_request(bad)
+
+    def test_all_six_inputs_job_clock_case_and_queue_remain_exactly_original(self):
+        q,old=reuse_request()
+        for key in subject.RECORDS:
+            bad=deepcopy(q);bad[key]['sha256']='1'*64
+            with self.subTest(key=key),self.assertRaisesRegex(EvidenceError,'request_binding_changed'):
+                subject.validate_reuse_request(bad,old)
+        for key,value in (('case_name','Branch-Rs-20000Hz'),('expected_job_sha256','1'*64),
+                          ('preparation_wall_seconds',3600),('native_queue',dict(mode='after_exact_matrix_controller',predecessor={}))) :
+            bad=deepcopy(q);bad[key]=value
+            with self.subTest(key=key),self.assertRaisesRegex(EvidenceError,'request_binding_changed'):
+                subject.validate_reuse_request(bad,old)
+        bad=deepcopy(q);bad['prior_preparation']['source_root']['commit']='1'*40
+        with self.assertRaises(EvidenceError):subject.validate_reuse_request(bad,old)
+
+    def test_closed_nonzero_python_helper_remains_nonzero_and_does_not_claim_native_authority(self):
+        args=reuse_process_metadata();before=deepcopy(args)
+        result=subject.validate_prior_process(*args)
+        self.assertEqual(result['prior_process_execution'],'process_error')
+        self.assertEqual(result['prior_process_returncode'],1)
+        self.assertTrue(result['prior_process_outcome_unchanged'])
+        self.assertNotIn('native_import_verified',result);self.assertEqual(args,before)
+        self.assertNotEqual(args[6]['runtime_fingerprint'],args[8]['runtime_fingerprint'])
+
+    def test_wrong_helper_module_working_tree_request_or_budgets_are_rejected(self):
+        edits=(lambda a:a[5]['arguments'].__setitem__(2,'arbitrary.module'),
+               lambda a:a[5]['arguments'].__setitem__(4,BASE+'/controls/other/request.json'),
+               lambda a:a[5].update(working_directory=BASE+'/source-new'),
+               lambda a:a[5].update(memory_bytes=8*subject.GIB),
+               lambda a:a[5].update(maximum_processes=8),lambda a:a[5].update(maximum_wall_seconds=1),
+               lambda a:a[5].update(job_name='Local\\TimeLearner-other'),
+               lambda a:a[6]['app_ini'].update(sha256='1'*64),
+               lambda a:a[6]['build_flags'].update(python_source_root='1'*40),
+               lambda a:a[7].update(source_commit='1'*40))
+        for i,edit in enumerate(edits):
+            args=list(reuse_process_metadata());edit(args)
+            with self.subTest(edit=i),self.assertRaises(EvidenceError):subject.validate_prior_process(*args)
+
+    def test_incomplete_cancelled_uncaptured_or_native_capture_helper_is_rejected(self):
+        for key,value in (('all_processes_closed',False),('validity','incomplete'),('child_resumed',False),
+                          ('execution','cancelled'),('returncode',None),('runtime_provenance','not_started'),
+                          ('cooperative_capture','completed'),('observed_module_files',0)):
+            args=list(reuse_process_metadata());args[4][key]=value
+            with self.subTest(key=key),self.assertRaisesRegex(EvidenceError,'helper_result_not_closed'):
+                subject.validate_prior_process(*args)
+
+    def test_live_prior_supervisor_cannot_reach_snapshot_or_completed_phases(self):
+        from .. import windows_stopped_recognition_study,owned_python_job
+        args=reuse_process_metadata();q,old,outer,owner=args[:4]
+        records=q['prior_preparation'];values={records['request']['path']:old,
+            records['outer_owner']['path']:outer,records['preparation_owner']['path']:owner}
+        with patch.object(subject,'_bound',side_effect=lambda r:Path(r['path'])),\
+             patch.object(subject,'load',side_effect=lambda p:values[str(p).replace('\\','/')]),\
+             patch.object(windows_stopped_recognition_study,'live',return_value=True),\
+             patch.object(owned_python_job,'_source_snapshot') as snapshot,\
+             patch.object(subject,'_group_closed') as group:
+            with self.assertRaisesRegex(EvidenceError,'prior_preparation_still_live'):
+                subject._prior_context(q,Mock(),Mock())
+        snapshot.assert_not_called();group.assert_not_called()
+
+    def test_prior_named_group_must_be_absent_even_when_existing_job_is_empty(self):
+        api=Mock();kernel=Mock();kernel.OpenJobObjectW.return_value=123
+        self.assertFalse(subject._group_closed(api,kernel,reuse_process_metadata()[3],absent_only=True))
+        api.pids.assert_not_called();api.close.assert_called_once_with(123)
+
+    def test_reuse_preparation_failure_cannot_fall_back_to_full_audit_projection_or_pack(self):
+        from .. import native_pipeline_worker,physical_data_projection,windows_stopped_recognition_study,process_runner,runtime
+        q,_=reuse_request()
+        with tempfile.TemporaryDirectory() as folder:
+            base=Path(folder);controls=base/'controls';controls.mkdir();(base/'jobs').mkdir()
+            prepared=base/'jobs'/(q['job_id']+'-preparation');prepared.mkdir();source=base/'actual-source';source.mkdir()
+            native_runtime=dict(source_closure={'administrative_fixture':'no_execution'})
+            def values(path):
+                if str(path).replace('\\','/')==q['source_job']['path']:return {'administrative_fixture':'not_a_model'}
+                if str(path).replace('\\','/')==q['runtime_manifest']['path']:return native_runtime
+                raise AssertionError('Unexpected read before rejected reuse: '+str(path))
+            with patch.object(subject,'_context',return_value=(q,base,controls,dict(sdk_source=str(base/'sdk')))),\
+                 patch.object(subject,'_closed_source',return_value=source),\
+                 patch.object(subject,'_bound',side_effect=lambda r:Path(r['path'])),patch.object(subject,'load',side_effect=values),\
+                 patch.object(windows_stopped_recognition_study,'_kernel',return_value=(Mock(),Mock())),\
+                 patch.object(process_runner,'verify_runtime'),patch.object(runtime,'source_closure',return_value=native_runtime['source_closure']),\
+                 patch.object(subject,'_reuse_preparation',side_effect=EvidenceError('rejected prior artifact boundary')) as reuse,\
+                 patch.object(native_pipeline_worker,'audit_execution') as audit,\
+                 patch.object(physical_data_projection,'project_file') as project,patch.object(subject,'_pack') as pack:
+                with self.assertRaisesRegex(EvidenceError,'rejected prior artifact boundary'):subject.primary_worker(controls/'request.json')
+            reuse.assert_called_once();audit.assert_not_called();project.assert_not_called();pack.assert_not_called()
+            self.assertEqual(list(prepared.iterdir()),[])
+
+    def test_changed_source_execution_before_raw_rehash_cannot_copy_any_DATA(self):
+        from .. import native_pipeline_worker
+        q,_=reuse_request()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'source';(source/'native').mkdir(parents=True);prepared=root/'prepared';prepared.mkdir()
+            (source/'native/execution.json').write_text('{}',encoding='utf8')
+            execution=dict(package_path='train_stopped_state.json');audit=dict(source_execution=record('D:/changed/execution.json'))
+            with patch.object(subject,'_prior_context',return_value=({},{})),\
+                 patch.object(subject,'_bound',side_effect=lambda r:Path(r['path'])),\
+                 patch.object(subject,'load',side_effect=[audit,execution]),\
+                 patch.object(native_pipeline_worker,'_artifact_records') as artifacts,\
+                 patch.object(subject,'_copy_verified') as copied:
+                with self.assertRaisesRegex(EvidenceError,'prior_audited_source_changed'):
+                    subject._reuse_preparation(q,prepared,source,{}, {},Mock(),Mock())
+            artifacts.assert_not_called();copied.assert_not_called();self.assertEqual(list(prepared.iterdir()),[])
+
+    def test_production_raw_digest_failure_cannot_reach_DATA_copy_or_repeat_heavy_phases(self):
+        from .. import native_pipeline_worker,physical_data_projection
+        q,_=reuse_request();original_load=subject.load
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/q['case_name'];native=source/'native';native.mkdir(parents=True)
+            prepared=root/'prepared';prepared.mkdir();package=native/'train_stopped_state.json'
+            package.write_text('administrative byte-failure fixture; not a model',encoding='utf8')
+            execution=dict(schema_version=6,package_path=package.name,artifacts=[
+                dict(path=package.name,bytes=package.stat().st_size,sha256='0'*64)])
+            (native/'execution.json').write_text(json.dumps(execution),encoding='utf8')
+            receipt=source/'process-result.json';receipt.write_text('{}',encoding='utf8')
+            closure=root/(q['case_name']+'-closed.json');closure.write_text('{}',encoding='utf8')
+            audit=dict(source_execution=subject.file_record(native/'execution.json'),source_package=subject.file_record(package),
+                source_native_owner=q['source_native_owner'],actual_process_result=subject.file_record(receipt),
+                original_case_closure=subject.file_record(closure))
+            def values(path):
+                if str(path).replace('\\','/')==q['prior_preparation']['full_primary_audit']['path']:return audit
+                return original_load(path)
+            with patch.object(subject,'_prior_context',return_value=({},{})),\
+                 patch.object(subject,'_bound',side_effect=lambda r:Path(r['path'])),patch.object(subject,'load',side_effect=values),\
+                 patch.object(subject,'_copy_verified') as copied,patch.object(native_pipeline_worker,'audit_execution') as heavy,\
+                 patch.object(physical_data_projection,'project_file') as projection:
+                with self.assertRaisesRegex(EvidenceError,'pipeline_artifact_changed'):
+                    subject._reuse_preparation(q,prepared,source,{}, {},Mock(),Mock())
+            copied.assert_not_called();heavy.assert_not_called();projection.assert_not_called()
+            self.assertEqual(list(prepared.iterdir()),[])
+
+    def test_recheck_failure_after_wait_prevents_conversion_and_evaluation(self):
+        from .. import windows_stopped_recognition_study,prepared_physical_export,prepared_physical_evaluation
+        q,_=reuse_request()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);prepared=root/'prepared';prepared.mkdir();source=root/'source';(source/'native').mkdir(parents=True)
+            package=source/'native/train_stopped_state.json';package.write_text('not a numerical model',encoding='utf8')
+            (source/'native/execution.json').write_text('{}',encoding='utf8')
+            data=prepared/'physical-model-DATA.json';data.write_text('not a numerical model',encoding='utf8')
+            audit=dict(full_primary_audit_complete=True,source_execution=subject.file_record(source/'native/execution.json'),
+                       source_package=subject.file_record(package))
+            (prepared/'full-primary-audit.json').write_text(json.dumps(audit),encoding='utf8')
+            (prepared/'physical-projection.json').write_text(json.dumps(dict(source=audit['source_package'],output=subject.file_record(data))),encoding='utf8')
+            (prepared/'terminal.json').write_text(json.dumps(dict(validity='valid',administrative_failure_fixture=True)),encoding='utf8')
+            with patch.object(windows_stopped_recognition_study,'_kernel',return_value=(Mock(),Mock())),\
+                 patch.object(subject,'_closed_source',return_value=source),\
+                 patch.object(subject,'_recheck_reused_preparation',side_effect=EvidenceError('pipeline_artifact_changed')) as recheck,\
+                 patch.object(prepared_physical_export,'prepare_conversion') as conversion,\
+                 patch.object(prepared_physical_evaluation,'prepare') as evaluation:
+                with self.assertRaisesRegex(EvidenceError,'pipeline_artifact_changed'):
+                    subject._run_native_sequence(q,root,root/'controls',{},prepared,guard=lambda:None,capacity=lambda value:None)
+            recheck.assert_called_once();conversion.assert_not_called();evaluation.assert_not_called()
 
 
 if __name__ == '__main__': unittest.main()
