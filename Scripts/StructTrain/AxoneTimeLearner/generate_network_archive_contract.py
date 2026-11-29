@@ -16,7 +16,7 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3),default=2)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3,4),default=4)
     version=parser.parse_args().version
     source=(ROOT/CPP).read_text(encoding='utf-8');shared=(ROOT/SHARED).read_text(encoding='utf-8')
     ids=[]
@@ -31,6 +31,8 @@ def main():
     ids+=direct+['SingleRate/NativeArchive.'+name+'/'+str(index) for name in parameterized for index in (0,1)]
     if len(ids)!=47 or len(set(ids))!=47:raise ValueError('whole archive case count changed')
     files=[CPP,SHARED,'Tests/Integration/Libraries/CMakeLists.txt','Tests/Integration/Support/ConsoleLikeInit.h',
+           'Scripts/StructTrain/AxoneTimeLearner/Validate-Server15UnifiedStages.ps1',
+           'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/unified-validation-dependencies-v1.json',
            *('Libraries/Nmsdk-PulseLib/Core/'+name for name in (
                'TimeLearner/AxoneNetworkArchive.h','TimeLearner/ModelArchive.h','TimeLearner/ModelArchive.cpp',
                'TimeLearner/AxoneNativeReadout.h','TimeLearner/AxoneNativeReadout.cpp','TimeLearner/AxoneNativeProbe.cpp',

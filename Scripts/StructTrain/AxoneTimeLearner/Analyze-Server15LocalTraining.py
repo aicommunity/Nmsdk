@@ -258,7 +258,7 @@ def main():
             status['process_closure']=='bound_windows_job_closed' and status['process_evidence']['runtime_provenance']=='loaded_files_captured' and
             status['process_evidence']['cooperative_capture']=='completed','full_captured_local_gate_required')
         gate=data/pointer['attempt_relative'];runtime=read(gate/'runtime.json');contract=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        require(contract['kind']=='axone_local_training_contract' and contract['protocol_id']=='P5-local-training-v1' and
+        require(contract['kind']=='axone_local_training_contract' and contract['protocol_id'] in ('P5-local-training-v1','P5-local-training-v2') and
             verdict['expected_cases']==len(contract['expected_test_ids'])==53 and len(contract['cases'])==8,'local_full_inventory')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure

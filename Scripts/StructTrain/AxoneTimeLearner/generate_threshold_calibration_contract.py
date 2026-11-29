@@ -1,6 +1,7 @@
 """Declare shared measured LT calibration and an independent engineering replay matrix."""
 from __future__ import annotations
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -14,7 +15,9 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
-    inherited_path=f'{BASE}/P6-learned-readout-v2.json';old=json.loads((ROOT/inherited_path).read_bytes())
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    version=parser.parse_args().version
+    inherited_path=f'{BASE}/P6-learned-readout-v{3 if version==2 else 2}.json';old=json.loads((ROOT/inherited_path).read_bytes())
     cases=['AxoneCalibrationCheck.'+name for name in re.findall(r'TEST_F\(AxoneCalibrationCheck,\s*(\w+)\)',(ROOT/CPP).read_text(encoding='utf-8'))]
     ids=old['expected_test_ids']+cases
     if len(cases)!=5 or len(ids)!=63 or len(set(ids))!=63:raise ValueError('threshold calibration inventory changed')
@@ -29,7 +32,7 @@ def main():
             'Validate-Server15ThresholdCalibration.ps1','Analyze-Server15LearnedReadout.py',
             'Analyze-Server15NetworkArchive.py','Analyze-Server15NativeReadout.py','Analyze-Server15AxoneNativeProbe.py',
             'Seal-Server15Attempt.py','generate_threshold_calibration_contract.py'))})
-    value={'kind':'axone_threshold_calibration_contract','schema_version':1,'protocol_id':'P6-threshold-calibration-v1',
+    value={'kind':'axone_threshold_calibration_contract','schema_version':1,'protocol_id':f'P6-threshold-calibration-v{version}',
         'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,
         'source_records':[record(path) for path in files],'new_calibration_cases':5,'regression_cases':58,'cases':cases,
         'inherited_inventory_only':{'workspace_path':inherited_path,'sha256':hashlib.sha256((ROOT/inherited_path).read_bytes()).hexdigest()},
@@ -76,7 +79,7 @@ def main():
             'A calibrated receiver has a new physical identity. The historical training certificate and IsTrained state are not transferred.',
             'Failure retains the last actual candidate threshold as a documented diagnostic model; no silent rollback or calibrated label is issued.',
             'Main M=4 calibration, common corpora for all learners, full independent Test/P7/P8 and final clean replay remain open.']}
-    target=ROOT/f'{BASE}/P6-threshold-calibration-v1.json';payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
+    target=ROOT/f'{BASE}/P6-threshold-calibration-v{version}.json';payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     if target.exists() and target.read_bytes()!=payload:raise FileExistsError('publish a new threshold calibration protocol')
     target.write_bytes(payload);print(json.dumps({'source_native_cases':63,'model_execution_performed':False}))
 

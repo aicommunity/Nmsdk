@@ -15,9 +15,9 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(payload),'canonical_lf_sha256':hashlib.sha256(payload).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3),default=3)
     version=parser.parse_args().version
-    inherited_path=f'{BASE}/P6-network-archive-v2.json';inherited=json.loads((ROOT/inherited_path).read_bytes())
+    inherited_path=f'{BASE}/P6-network-archive-v{4 if version==3 else 2}.json';inherited=json.loads((ROOT/inherited_path).read_bytes())
     source=(ROOT/MANAGED).read_text(encoding='utf-8');ids=list(inherited['expected_test_ids']);new_cases=[]
     for suite,count in (('AxoneManagedTrainingCheck',8),('AxoneLearnedReadoutCheck',3)):
         found=[suite+'.'+name for name in re.findall(r'TEST_F\('+suite+r',\s*(\w+)\)',source)]

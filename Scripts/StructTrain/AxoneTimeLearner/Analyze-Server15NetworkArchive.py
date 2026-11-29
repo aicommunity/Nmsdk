@@ -79,7 +79,10 @@ def main():
                 status['process_evidence']['cooperative_capture']=='completed','full_captured_network_archive_gate_required')
         gate=data/pointer['attempt_relative'];runtime,verdict,contract=(read(gate/name) for name in ('runtime.json','result.json','source-protocol.json'))
         counts={'axone_network_archive_contract':47,'axone_learned_readout_contract':58,'axone_threshold_calibration_contract':63}
-        require(contract['kind'] in counts and contract['protocol_id'] in ('P6-network-archive-v1','P6-network-archive-v2','P6-learned-readout-v1','P6-learned-readout-v2') and
+        protocols={'axone_network_archive_contract':('P6-network-archive-v1','P6-network-archive-v2','P6-network-archive-v4'),
+            'axone_learned_readout_contract':('P6-learned-readout-v1','P6-learned-readout-v2','P6-learned-readout-v3'),
+            'axone_threshold_calibration_contract':('P6-threshold-calibration-v1','P6-threshold-calibration-v2')}
+        require(contract['kind'] in counts and contract['protocol_id'] in protocols[contract['kind']] and
                 verdict['expected_cases']==len(contract['expected_test_ids'])==counts[contract['kind']],'complete_network_archive_inventory_required')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure

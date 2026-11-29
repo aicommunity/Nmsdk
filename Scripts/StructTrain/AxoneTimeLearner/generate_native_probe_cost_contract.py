@@ -1,6 +1,7 @@
 """Freeze the physical paired cost check; generate source declarations only."""
 from __future__ import annotations
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,8 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()}
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    version=parser.parse_args().version
     pilot=(ROOT/PILOT).read_text(encoding='utf-8');probe=(ROOT/PROBE).read_text(encoding='utf-8')
     ids=['AxoneNativeProbeCheck.'+name for name in re.findall(r'TEST_F\(AxoneNativeProbeCheck,\s*(\w+)\)',probe)]
     if len(ids)!=10:raise ValueError('probe guard regression inventory changed')
@@ -29,7 +32,7 @@ def main():
                'TimeLearner/AxoneNativeModelBuilder.h','TimeLearner/AxoneNativeModelBuilder.cpp',
                'TimeLearner/ModelIdentity.cpp','TimeLearner/ModelIdentity.h','TimeLearner/NativeCalculationPolicy.h',
                'TimeLearner/StorageProfiles.cpp','NAxoneTreeChain.cpp','NDatasetMatrix.cpp')]]
-    value={'kind':'axone_native_probe_cost_contract','schema_version':1,'protocol_id':'P2-native-probe-cost-v1',
+    value={'kind':'axone_native_probe_cost_contract','schema_version':1,'protocol_id':f'P2-native-probe-cost-v{version}',
            'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,
            'source_records':[record(path) for path in files],
            'cost_test':ids[-1],'guard_and_builder_regressions':12,
@@ -54,7 +57,7 @@ def main():
            'limitations':['Short physical window measures this graph and cannot establish a full-series speedup.',
                'Three pairs measure wall-clock variation, not independent training replicates.',
                'No guard is weakened; optimization requires a separate declared implementation and equivalence checks.']}
-    target=ROOT/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-native-probe-cost-v1.json'
+    target=ROOT/f'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-native-probe-cost-v{version}.json'
     payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     if target.exists() and target.read_bytes()!=payload:raise FileExistsError('freeze a new cost protocol version')
     target.write_bytes(payload);print(json.dumps({'native_cases':13,'models_executed':False}))

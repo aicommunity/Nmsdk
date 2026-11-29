@@ -1,6 +1,7 @@
 """Publish the fixed physical local-learning recipes; never execute a model."""
 from __future__ import annotations
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -16,6 +17,8 @@ SUITES={
 }
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    version=parser.parse_args().version
     ids=[];records=[]
     paths=[*(f'Tests/Integration/Libraries/{file}' for file,_,_ in SUITES.values()),
         'Tests/Integration/Libraries/CMakeLists.txt',
@@ -48,7 +51,7 @@ def main():
             'plasticity_enabled':not name.startswith(('FrozenPlasticity','FrozenManually')),
             'shared_feedback_route':m==3,'initial_first_delay_s':.082 if name.startswith('FrozenManually') else .002,
             'scope':'Full fixed attempt' if name.startswith(('PhysicalTeacher','FrozenPlasticity','ReceiverActivity','IdenticalPlasticPaths','FrozenManually')) else 'Intentional invalid observation or authority boundary'})
-    value={'kind':'axone_local_training_contract','schema_version':1,'protocol_id':'P5-local-training-v1',
+    value={'kind':'axone_local_training_contract','schema_version':1,'protocol_id':f'P5-local-training-v{version}',
         'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,'source_records':records,
         'new_physical_cases':8,'pure_local_rule_regressions':11,'managed_and_authority_regressions':34,'cases':cases,
         'physical_fixture':{'frequency_hz':2000,'window_end_tick':600,'samples_per_presentation':601,
@@ -89,7 +92,7 @@ def main():
             'Whole packets create competing pairs. Identical paths under common feedback remain symmetric; no ordinal specialization is claimed.',
             'Reset-based engineering protocol does not establish continuous P7 learning, structural P5 training or shared P8 authority.',
             'Source preparation requires server compilation, native execution, independent primary-data analysis and actual figure QA.']}
-    target=ROOT/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-training-v1.json'
+    target=ROOT/f'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-training-v{version}.json'
     payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     if target.exists() and target.read_bytes()!=payload:raise FileExistsError('publish a new local protocol version')
     target.write_bytes(payload)

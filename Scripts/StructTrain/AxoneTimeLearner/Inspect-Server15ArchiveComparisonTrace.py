@@ -62,7 +62,7 @@ def main():
         documents=block['documents'];summary={'stage':block['stage'],'document_count':len(documents)}
         if len(documents)==2:summary['differences']=difference(*documents)
         summaries.append(summary)
-    document={'kind':'axone_archive_comparison_trace_diagnostic','schema_version':1,'model_executed':False,
+    document={'kind':'axone_archive_comparison_trace_diagnostic','schema_version':1,'analysis_complete':True,'scientific_verdict':None,'model_executed':False,
         'input':str(source),'input_sha256':hashlib.sha256(raw).hexdigest(),'input_manifest_sha256':pointer['manifest']['sha256'],
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'blocks':summaries}
     output.parent.mkdir(parents=True,exist_ok=False)
