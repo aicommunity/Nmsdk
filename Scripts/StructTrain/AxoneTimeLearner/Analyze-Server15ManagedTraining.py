@@ -131,7 +131,14 @@ def audit_attempt(folder,output,auditor,canonical):
         audit=auditor.audit_axone_probe(packet,projection);require(audit['valid_observation'] and audit['trace_checked'],'managed_shared_wave_audit_failed')
         spec=observation['specification'];key=(spec['run_id'],spec['trial_id']);require(key not in seen,'managed_reused_physical_trial');seen.add(key)
         require(key==(event['run_id'],event['trial_id']) and prepared['model_epoch']==event['epoch'],'managed_trial_or_epoch_disagrees')
-        captures.append({'event':event,'packet':packet,'primary_sha256':sha(primary),'metadata_sha256':sha(primary.with_suffix('.json'))})
+        peak=observation['peaks'][event['input_index']];origin=observation['stimuli'][0]['time']
+        require(event['raw_potential']==peak['raw_potential'] and abs(event['arrival']-(peak['time']-origin))<=1e-12 and
+            abs(event['plateau_end']-(peak['plateau_end']-origin))<=1e-12,'managed_journal_measurement_not_primary_derived')
+        tree_nodes={n['path']:n for n in physical_tree['model']['nodes']}
+        parameters={'delay_ticks':math.floor(scalar(tree_nodes['$.First.Delay1'],'DelayTime')*2000),
+                    'synapses':ns,'resistance':scalar(nodes['$.Dendrite1_1.ExcSynapse1'],'Resistance')}
+        captures.append({'event':event,'packet':packet,'parameters':parameters,
+                         'primary_sha256':sha(primary),'metadata_sha256':sha(primary.with_suffix('.json'))})
     references=captures[:2];require([v['event']['purpose'] for v in references]==['CapturingReferences']*2 and
         [v['event']['input_index'] for v in references]==[0,1] and len({v['event']['model_revision'] for v in references})==1,
         'managed_initial_references_not_fresh_complete_set')
@@ -142,14 +149,19 @@ def audit_attempt(folder,output,auditor,canonical):
         len({v['event']['run_id'] for v in finals})==1 and {v['event']['input_index'] for v in finals}=={0,1} and
         all(v['event']['model_revision']==certificate['model_revision'] for v in finals),'managed_final_pass_is_not_fresh_all_input_set')
     selected={v['event']['input_index']:v for v in finals}
-    peaks={i:v['packet']['observation']['peaks'][i] for i,v in selected.items()};anchor=peaks[1]
+    peaks={i:v['packet']['observation']['peaks'][i] for i,v in selected.items()}
+    def relative_peak(capture,index):
+        observation=capture['packet']['observation'];peak=observation['peaks'][index];origin=observation['stimuli'][0]['time']
+        return peak['raw_potential'],peak['time']-origin,peak['plateau_end']-origin
+    anchor=relative_peak(selected[1],1)
     absolute=0. if mode=='tip_resistance' else .001;sync=.0001 if name=='MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing' else .001
     exact=True
     for index,residual in enumerate(certificate['residuals']):
         peak=peaks[index];target=references[index]['packet']['observation']['peaks'][index]['raw_potential']
         amplitude=peak['raw_potential']-target
-        low=peak['time']-anchor['plateau_end'] if index==0 else 0.
-        high=peak['plateau_end']-anchor['time'] if index==0 else 0.
+        current=relative_peak(selected[index],index)
+        low=current[1]-anchor[2] if index==0 else 0.
+        high=current[2]-anchor[1] if index==0 else 0.
         require(residual['trial_id']==selected[index]['event']['trial_id'] and residual['input_id']==peak['input_id'] and
             residual['target_raw_potential']==target and residual['measured_raw_potential']==peak['raw_potential'] and
             residual['amplitude_residual']==amplitude and residual['amplitude_tolerance']==absolute and
@@ -160,6 +172,33 @@ def audit_attempt(folder,output,auditor,canonical):
     require(certificate['exact']==exact==report['training_complete'] and (report['state']=='Exact')==exact,'managed_false_training_claim')
     if name=='MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing':require(not exact and count==4 and report['state']=='BudgetExhausted','managed_minimum_budget_control')
     if name=='AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation':require(exact and count==4,'managed_already_aligned_control')
+    position=-1;preceding=None
+    for entry in report['journal']:
+        if entry['kind']=='presentation':position+=1;continue
+        require(entry['kind']=='candidate_measurement' and 1<=position<count-1,'managed_unlocated_candidate_event')
+        before=captures[position];after=captures[position+1];anchor_capture=captures[position-1]
+        before_event=before['event'];after_event=after['event'];i=entry['input_index']
+        require(before_event['purpose']=='MeasuringInput' and before_event['input_index']==i==0 and
+            anchor_capture['event']['purpose']=='MeasuringAnchor' and anchor_capture['event']['input_index']==1 and
+            before_event['model_revision']==anchor_capture['event']['model_revision']==entry['model_revision'] and
+            before_event['epoch']==anchor_capture['event']['epoch']==entry['epoch'],'managed_candidate_has_no_same_revision_anchor')
+        measured=relative_peak(before,i);target=references[i]['packet']['observation']['peaks'][i]['raw_potential']
+        measured_anchor=relative_peak(anchor_capture,1);low=measured[1]-measured_anchor[2];high=measured[2]-measured_anchor[1]
+        require(entry['raw_potential']==measured[0] and entry['target_raw_potential']==target and
+            entry['amplitude_residual']==measured[0]-target and abs(entry['timing_residual_low']-low)<=1e-12 and
+            abs(entry['timing_residual_high']-high)<=1e-12 and entry['within_timing']==(max(abs(low),abs(high))<=sync) and
+            entry['within_amplitude']==(abs(measured[0]-target)<=absolute),'managed_candidate_not_measured_against_own_target')
+        require(entry['resulting_revision']==after_event['model_revision'],'managed_candidate_result_revision_not_observed')
+        changed=entry['parameter_changed'];require(type(changed) is bool,'managed_candidate_change_flag_not_boolean')
+        require(after_event['epoch']==before_event['epoch']+int(changed) and
+            (before_event['model_revision']!=after_event['model_revision'])==changed,'managed_candidate_edit_epoch_or_hash_mismatch')
+        expected=copy.deepcopy(before['parameters'])
+        if changed:
+            if 'delay_ticks' in entry:expected['delay_ticks']=entry['delay_ticks']
+            else:expected.update(synapses=entry['synapses'],resistance=entry['resistance'])
+        require(after['parameters']==expected,'managed_actual_parameters_do_not_match_declared_edit')
+        preceding=position
+    require(position==count-1,'managed_journal_presentation_inventory_changed')
     edits=[event for event in report['journal'] if event['kind']=='candidate_measurement' and event['parameter_changed']]
     return {'case':name,'state':report['state'],'exact':exact,'presentations':count,'budget':budget,
             'delay_edits':sum('delay_ticks' in e for e in edits),'normalization_edits':sum('synapses' in e for e in edits),
