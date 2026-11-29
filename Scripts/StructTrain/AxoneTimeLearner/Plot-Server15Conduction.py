@@ -25,6 +25,7 @@ def main():
     for name in ('data-root','analysis-pointer','archive-adapter','output'):
         parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--supplementary-analysis-pointer',type=Path)
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     adapter_path=args.archive_adapter.resolve(strict=True)
@@ -43,11 +44,29 @@ def main():
         pointer=read(args.analysis_pointer)
         require(pointer['status']['role']=='analysis' and pointer['status']['analysis_complete'] is True,'verified_analysis_required')
         source=(data/pointer['attempt_relative']).resolve(strict=True);document=read(source/'result.json')
+        supplemental=None;supplemental_pointer=None
+        if args.supplementary_analysis_pointer:
+            adapter.verify(argparse.Namespace(data_root=data,archive_id=args.archive_id,verify_pointer=args.supplementary_analysis_pointer,
+                                             maximum_bytes=4*1024**3,maximum_files=20000))
+            supplemental_pointer=read(args.supplementary_analysis_pointer)
+            require(supplemental_pointer['status']['role']=='analysis' and supplemental_pointer['status']['analysis_complete'] is True,
+                    'verified_supplemental_analysis_required')
+            supplemental_source=(data/supplemental_pointer['attempt_relative']).resolve(strict=True)
+            supplemental=read(supplemental_source/'result.json')
+            require(document['kind']==supplemental['kind']=='axone_recovery_followup_analysis' and
+                    document['protocol_id']=='P1-recovery-alternative-confirmation-v1' and len(document['rows'])==60 and
+                    supplemental['protocol_id']=='P1-recovery-alternative-screen-v1' and len(supplemental['rows'])==12 and
+                    document['analysis_complete'] is True and supplemental['analysis_complete'] is True,
+                    'declared_sixty_plus_twelve_complement_required')
+            for key in ('profile_input_sha256','reference_node_model_sha256','recovery_analysis_manifest_sha256','recovery_gate_manifest_sha256'):
+                require(document[key]==supplemental[key],'supplemental_physical_profile_or_recovery_reference_differs')
         followup=document['kind']=='axone_recovery_followup_analysis'
         expected=72 if followup else 60
         require((followup or (document['kind']=='axone_conduction_matrix_analysis' and document['mode']=='burst')) and
-                document['analysis_complete'] is True and len(document['rows'])==expected,'full_burst_analysis_required')
-        rows=document['rows'];require(all(row['capture_valid'] for row in rows),'invalid_capture_in_figure_input')
+                document['analysis_complete'] is True and (len(document['rows'])+len(supplemental['rows']) if supplemental else len(document['rows']))==expected,
+                'full_burst_analysis_required')
+        rows=[*document['rows'],*(supplemental['rows'] if supplemental else [])]
+        require(all(row['capture_valid'] for row in rows),'invalid_capture_in_figure_input')
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache'/'matplotlib3107')
         import matplotlib
         require(matplotlib.__version__=='3.10.7','declared_matplotlib_version_required')
@@ -84,7 +103,7 @@ def main():
         figure.supxlabel('Задержка показана только для полного однозначного ответа. «Нет»: выходного события нет; задержка не определена.',fontsize=9)
         save(figure,'single_latency_vs_length')
         patterns=('span25','span480','m2_isi2ms','m4_isi2ms','m4_isi5ms','m8_isi2ms','m16_isi2ms') if followup else ('span25','span480','m4_isi2ms','m4_isi5ms','m16_isi2ms')
-        labels={'single':'Одиночный','span25':'Ист. 25','span480':'Ист. 480','m2_isi2ms':'M2 / 2','m4_isi2ms':'M4 / 2','m4_isi5ms':'M4 / 5','m8_isi2ms':'M8 / 2','m16_isi2ms':'M16 / 2'}
+        labels={'single':'Одиночный','span25':'Ист. 25 мс','span480':'Ист. 480 мс','m2_isi2ms':'M=2 / 2 мс','m4_isi2ms':'M=4 / 2 мс','m4_isi5ms':'M=4 / 5 мс','m8_isi2ms':'M=8 / 2 мс','m16_isi2ms':'M=16 / 2 мс'}
         cells=[[lookup[carrier,f,3,pattern] for f in frequencies for pattern in patterns] for carrier in carriers]
         ratios=[[p['output_count']/p['input_count'] for p in line] for line in cells]
         figure,ax=plt.subplots(figsize=(16 if followup else 13,3.5),layout='constrained')
@@ -119,6 +138,11 @@ def main():
             'backend':matplotlib.get_backend(),'versions':versions},input_result_sha256=sha(source/'result.json'),
             input_archive_manifest_sha256=pointer['manifest']['sha256'],source_commit=document['source_commit'],input_kind=document['kind'],
             claim_scope='Plots of verified observations; no additional physical run, causal assignment, learning or carrier acceptance.')
+        if supplemental:
+            result.update(supplemental_result_sha256=sha(supplemental_source/'result.json'),
+                supplemental_archive_manifest_sha256=supplemental_pointer['manifest']['sha256'],
+                source_commits=[document['source_commit'],supplemental['source_commit']],
+                composition='Exactly 60 confirmation conditions plus the 12 previously recorded disjoint screen conditions, at the same independently checked physical profile. No screen condition was rerun.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     write(output/'result.json',result)
     print(json.dumps({'analysis_complete':result['analysis_complete'],'figures':len(result.get('files',[])),
