@@ -62,16 +62,22 @@ def fronts(rows,name):
     require(rows[0][name]==rows[-1][name]==0.,'cost_censored_source_or_terminal')
     return [i for i,row in enumerate(rows) if row[name]==1. and (i==0 or rows[i-1][name]==0.)]
 
-def check_payload(report,csvs,reference):
-    require(report['kind']=='axone_probe_cost_observation' and report['schema_version']==1 and
+def check_payload(report,csvs,reference,*,logging_contrast=False):
+    require(type(logging_contrast) is bool,'declared_cost_comparison_required')
+    require(report['kind']==('axone_calculation_logging_cost_observation' if logging_contrast else 'axone_probe_cost_observation') and report['schema_version']==1 and
         report['frequency_hz']==20000 and report['last_tick']==3000 and report['all_samples_identical'] is True and
         report['training_performed'] is False and report['physical_identity_unchanged'] is True,'cost_scope_or_native_claim_changed')
     runs=report['runs'];require(len(runs)==6 and set(csvs)=={f'run{i}' for i in range(6)},'cost_six_window_inventory_required')
     summaries=[]
     for i,run in enumerate(runs):
-        key=f'run{i}';raw=csvs[key];timed=i%2==1
+        key=f'run{i}';raw=csvs[key];timed=logging_contrast or i%2==1
         require(run['id']==key and run['pair']==i//2 and run['timers_enabled'] is timed and run['samples']==3001,
             'cost_pair_order_or_sample_count_changed')
+        if logging_contrast:
+            require(report['logging_contrast'] is True and report['original_logger_system_mask']==4294967295 and
+                report['excluded_logger_system_mask']==4 and run['logger_debug_enabled'] is True and
+                run['property_dump_enabled'] is (i%2==0) and run['logger_system_mask']==(4294967295 if i%2==0 else 4294967291),
+                'cost_logging_change_must_only_remove_property_dump_bit')
         require(run['csv_sha256']==sha_bytes(raw) and raw==reference,'cost_raw_not_exact_accepted_pilot_prefix')
         reader=csv.DictReader(io.StringIO(raw.decode('utf-8'),newline=''))
         require(reader.fieldnames==FIELDS,'cost_raw_header_changed');rows=[]
@@ -99,6 +105,7 @@ def check_payload(report,csvs,reference):
         summaries.append({'id':key,'timers_enabled':timed,'phase_ms':{k:v/1e6 for k,v in wall.items()},
             'check_ms':{k:count[k]/1e6 for k in COUNTERS[1:5]},'counters':count,
             'source_ticks':source_ticks,'terminal_ticks':terminal_ticks,'raw_sha256':sha_bytes(raw)})
+        if logging_contrast:summaries[-1].update(property_dump_enabled=run['property_dump_enabled'],logger_system_mask=run['logger_system_mask'])
     return summaries
 
 def main():
