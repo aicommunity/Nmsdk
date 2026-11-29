@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import socket
+import struct
 import sys
 import traceback
 import zlib
@@ -25,6 +26,37 @@ def module(path,name):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 def equal(a,b):return math.isfinite(a) and math.isfinite(b) and abs(a-b)<=32*sys.float_info.epsilon*max(1.,abs(a),abs(b))
 def after(a,b):return a>b and not equal(a,b)
+
+def snapshot_threshold(identity):
+    nodes=[n for n in identity['model']['nodes'] if n['path']=='$.LTZone']
+    require(len(nodes)==1,'canonical_threshold_node_not_unique')
+    parameter=nodes[0]['parameters']['Threshold'];data=parameter['data']
+    require(parameter['binding'] is False and data['type']=='binary64' and len(data['value'])==16,
+        'canonical_threshold_not_explicit_binary64')
+    value=struct.unpack('>d',bytes.fromhex(data['value']))[0]
+    require(math.isfinite(value),'canonical_threshold_not_finite');return value
+
+def protected_receiver(identity):
+    value=copy.deepcopy(identity['model']);found=0
+    for node in value['nodes']:
+        if node['path']=='$.LTZone':del node['parameters']['Threshold'];found+=1
+    require(found==1,'canonical_protected_threshold_node_not_unique');return value
+
+def window_threshold_record(record,physical,calibration,allow):
+    actual=snapshot_threshold(physical['receiver_model_identity'])
+    if actual==record['threshold']:return record,None
+    journal=[r for r in calibration['external_observation_index'] if r['id']==record['id']]
+    edit=calibration['threshold_edit']
+    require(allow and record['id']=='cal16' and record['phase']=='Characterization' and actual==1. and
+        len(journal)==1 and journal[0]['purpose']=='Characterization' and journal[0]['threshold']==actual and
+        record['threshold']==calibration['proposed_threshold']==calibration['expected_current_threshold'] and
+        physical['receiver_model_identity']==edit['before'] and snapshot_threshold(edit['after'])==record['threshold'] and
+        protected_receiver(edit['before'])==protected_receiver(edit['after']),
+        'canonical_window_threshold_index_disagrees_with_snapshot')
+    return dict(record,threshold=actual),{'id':record['id'],'recorded_post_finish_threshold':record['threshold'],
+        'observed_threshold':actual,'physical_evidence_sha256':record['physical']['raw_sha256'],
+        'observation_sha256':journal[0]['observation_sha256'],
+        'scope':'one known original index label; actual physical snapshot and pre-edit controller journal agree; primary data unchanged'}
 
 def payload(folder,record):
     require(isinstance(record['path'],str) and Path(record['path']).name==record['path'],'canonical_artifact_path')
@@ -97,6 +129,7 @@ def main():
     for name in ('archive-id','archive-adapter-sha256','gate-helper-sha256'):parser.add_argument('--'+name,required=True)
     parser.add_argument('--training-audit',type=Path)
     parser.add_argument('--training-audit-sha256')
+    parser.add_argument('--correct-characterization-boundary-threshold',action='store_true')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter.read_bytes())==args.archive_adapter_sha256 and sha(args.gate_helper.read_bytes())==args.gate_helper_sha256,
@@ -109,6 +142,9 @@ def main():
     try:
         gate,contract,pointer=helper.native_gate(data,args.gate_pointer,2,adapter,args)
         require(contract['kind']=='axone_canonical_pilot_contract' and contract['protocol_id']=='P4-P6-canonical-pilot-v1','canonical_contract_changed')
+        if args.correct_characterization_boundary_threshold:
+            require(pointer['manifest']['sha256']=='e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02',
+                'canonical_threshold_label_correction_requires_exact_original_native_manifest')
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
@@ -182,6 +218,7 @@ def main():
             (0.,.01,config['receiver_reference']['synchronization_tolerance_s']))
         expected_rows={r['id']:r for r in corpus['historical_matrix']+corpus['calibration_foils']+corpus['independent_test_foils']}
         counts={'TP':0,'FP':0,'FN':0,'TN':0,'target_trials_with_outside_spikes':0};historical=dict(counts);checked=[];calibration=[]
+        cal=document('calibration.json');effective_index=[];threshold_corrections=[]
         frozen=None;previous_end=None;first_target=None;mutation_controls=[]
         for record in study['index']:
             if record['phase']=='Train':continue
@@ -195,6 +232,16 @@ def main():
                 require(typed==after_identity and typed['valid'] is True and canonical(typed['model'])==typed['sha256']==identity[digest],
                     'canonical_frozen_window_physics_changed')
             require(canonical(identity)==observation['model_before'],'canonical_physical_observation_revision_mismatch')
+            raw_record=record;record,correction=window_threshold_record(record,physical,cal,args.correct_characterization_boundary_threshold)
+            effective_index.append(record)
+            if correction is not None:
+                threshold_corrections.append(correction)
+                for name,mutate in (('boundary_wrong_index_value',lambda r:r.__setitem__('threshold',r['threshold']+.001)),
+                    ('boundary_wrong_window',lambda r:r.__setitem__('id','cal15'))):
+                    changed=copy.deepcopy(raw_record);mutate(changed)
+                    try:window_threshold_record(changed,physical,cal,True)
+                    except RuntimeError as error:mutation_controls.append({'name':name,'rejected':True,'reason':str(error)})
+                    else:raise RuntimeError('canonical_boundary_mutation_not_rejected:'+name)
             if record['phase'] in ('Characterization','Candidate','Confirmation'):
                 calibration.append(dict(measured,purpose=record['phase'],threshold=record['threshold'],id=record['id']))
             else:
@@ -218,10 +265,14 @@ def main():
                     except RuntimeError as error:mutation_controls.append({'name':name,'rejected':True,'reason':str(error)})
                     else:raise RuntimeError('canonical_mutation_not_rejected:'+name)
             checked.append(dict(measured,id=record['id'],phase=record['phase'],trace_sha256=record['trace']['raw_sha256'],
+                observed_threshold=record['threshold'],recorded_index_threshold=raw_record['threshold'],
                 physical_source_alias_of_target=(row['role']!='target' and row['expected_source_ticks']==target['expected_source_ticks'])))
+        require(not args.correct_characterization_boundary_threshold or
+            (len(threshold_corrections)==1 and threshold_corrections[0]['id']=='cal16'),
+            'canonical_expected_single_boundary_label_correction_missing')
         require(counts['TP']+counts['FN']==1 and counts['FP']+counts['TN']==256 and
             sum(historical[k] for k in ('TP','FP','FN','TN'))==8,'canonical_evaluation_count_mismatch')
-        cal=document('calibration.json');characterization=[r for r in calibration if r['purpose']=='Characterization']
+        characterization=[r for r in calibration if r['purpose']=='Characterization']
         require(len(characterization)==17 and all(r['spikes']==0 and r['threshold']==1. for r in characterization),
             'canonical_nonspiking_characterization_incomplete')
         target_measure=next(r for r in characterization if r['target']);foil_max=max(r['maximum_full'] for r in characterization if not r['target'])
@@ -231,7 +282,7 @@ def main():
         require(cal['calibration_complete']==study['calibration_complete'] and cal['completed_observations']==len(calibration)==study['calibration_presentations'],
             'canonical_calibration_count_or_claim')
         require(cal['expected_current_threshold']==study['evaluation_threshold'],'canonical_threshold_changed_after_calibration')
-        calibration_records=[r for r in study['index'] if r['phase'] in ('Characterization','Candidate','Confirmation')]
+        calibration_records=[r for r in effective_index if r['phase'] in ('Characterization','Candidate','Confirmation')]
         require([r['id'] for r in calibration_records]==[r['id'] for r in cal['external_observation_index']],
             'canonical_external_calibration_journal_order')
         for record,journal in zip(calibration_records,cal['external_observation_index']):
@@ -265,6 +316,7 @@ def main():
                 'canonical_applied_threshold_not_predeclared_gap')
         require(source_closure(source)==runtime['source_closure'],'canonical_audit_changed_sdk')
         result.update(analysis_complete=True,input_manifest_sha256=pointer['manifest']['sha256'],training=training_result,
+            capture_threshold_index_corrections=threshold_corrections,original_study_sha256=sha((folder/'study.json').read_bytes()),
             calibration_state=cal['state'],calibration_complete=cal['calibration_complete'],independent_counts=counts,historical_counts=historical,
             classifier_accepted_before_test=(training_result['exact'] and cal['calibration_complete']),
             checked_windows=checked,mutation_controls=mutation_controls,cold_target_replay_all_samples_equal=True,

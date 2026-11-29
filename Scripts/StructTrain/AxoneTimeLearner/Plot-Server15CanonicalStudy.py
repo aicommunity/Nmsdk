@@ -44,6 +44,7 @@ def main():
             analysis['producer_sha256']==args.analysis_producer_sha256,'canonical_plot_requires_closed_audited_study')
         folder=data/native['attempt_relative']/'native-gate/native/AxoneCanonicalStudy/span25_c25pf_ns_b128'
         study=read(folder/'study.json');index={r['id']:r for r in study['index']};records={r['path']:r for r in study['artifacts']}
+        checked_index={r['id']:r for r in analysis['checked_windows']}
         def payload(record):
             require(records.get(record['path'])==record,'canonical_plot_undeclared_payload');stored=(folder/record['path']).read_bytes()
             require(len(stored)==record['stored_bytes'] and sha(stored)==record['stored_sha256'],'canonical_plot_stored_hash')
@@ -58,7 +59,7 @@ def main():
             record=index[window];raw=payload(record['trace'])
             rows=[{k:float(v) for k,v in r.items()} for r in csv.DictReader(io.StringIO(raw.decode('utf-8'),newline=''))]
             require(len(rows)==30001,'canonical_plot_incomplete_window')
-            threshold=1. if record['phase']=='Train' else record['threshold']
+            threshold=1. if record['phase']=='Train' else checked_index[window]['observed_threshold']
             return {'id':window,'label':label,'rows':rows,'threshold':threshold,'trace_sha256':record['trace']['raw_sha256']}
         train=[r['id'] for r in study['index'] if r['phase']=='Train']
         calibration=[r for r in analysis['checked_windows'] if r['phase']=='Characterization']
