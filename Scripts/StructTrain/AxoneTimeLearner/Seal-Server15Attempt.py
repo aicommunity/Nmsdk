@@ -123,7 +123,7 @@ def terminal(attempt, role):
                                         "axone_managed_training_analysis", "axone_external_probe_figures",
                                         "axone_managed_training_figures", "axone_managed_m4_pilot_analysis",
                                         "axone_numerical_refinement_analysis", "axone_uniform_node_profile_analysis",
-                                        "axone_native_readout_analysis") and
+                                        "axone_native_readout_analysis", "axone_managed_m4_pilot_figures") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
