@@ -34,6 +34,7 @@ OBSERVATION_COUNTS = {
     "axone_native_readout_contract": 16,
     "axone_native_readout_v2_contract": 17,
     "axone_network_archive_contract": 47,
+    "axone_local_training_contract": 53,
 }
 
 
