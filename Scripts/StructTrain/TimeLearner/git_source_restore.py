@@ -22,7 +22,7 @@ def restore_repository(repository, projection, packet_root, *, git_command=None)
         raise ValueError('source_restore_prefixes')
     for prefix in prefixes:
         p = prefix.removesuffix('/') if isinstance(prefix, str) else ''
-        if not p or str(PurePosixPath(p)) != p or p.startswith('/') or '\\' in p or '..' in p.split('/'):
+        if not p or str(PurePosixPath(p)) != p or p.startswith('/') or '\\' in p or '..' in p.split('/') or any(c in p for c in '\r\n\0'):
             raise ValueError('source_restore_unsafe_prefix')
     name = projection['pack'].get('path')
     if not isinstance(name, str) or PurePosixPath(name).name != name or '\\' in name:
@@ -56,10 +56,13 @@ def restore_repository(repository, projection, packet_root, *, git_command=None)
         ('config','remote.source-projection.promisor','true'),
         ('config','remote.source-projection.url','file:///nonexistent-offline-SDK-projection'),
         ('config','core.autocrlf','false'), ('config','gc.auto','0'),
-        ('config','maintenance.auto','false'), ('sparse-checkout','init','--no-cone'),
-        ('sparse-checkout','set','--no-cone','!/*',*('/'+p for p in prefixes)),
-        ('-c','submodule.recurse=false','checkout','--detach',revision)]:
+        ('config','maintenance.auto','false'), ('sparse-checkout','init','--no-cone')]:
         git(*arguments)
+    # A full SDK can contain thousands of selected prefixes, exceeding Windows'
+    # CreateProcess command-line limit. Keep the exact ordered patterns in stdin.
+    patterns=('!/*\n'+''.join('/'+p+'\n' for p in prefixes)).encode('utf-8')
+    git('sparse-checkout','set','--no-cone','--stdin',raw=patterns)
+    git('-c','submodule.recurse=false','checkout','--detach',revision)
     if Path(git('rev-parse','--show-toplevel').decode().strip()).resolve() != repository:
         raise ValueError('source_restore_repository_root_mismatch')
     actual = {}

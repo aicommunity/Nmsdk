@@ -44,3 +44,30 @@ class OfflineProjectionRestore(unittest.TestCase):
             target.mkdir();(target/'keep.txt').write_bytes(b'owned elsewhere')
             with self.assertRaisesRegex(ValueError,'not_empty'):restore_repository(target,p,directory)
             self.assertEqual((target/'keep.txt').read_bytes(),b'owned elsewhere')
+
+    def test_large_sdk_selection_uses_stdin_instead_of_a_long_command_line(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary).resolve();source,p=self.fixture(directory);target=directory/'restored'
+            p['prefixes'] += ['Absent/declared-SDK-prefix-'+str(i).zfill(5) for i in range(4000)]
+            calls=[]
+            def git(directory,*args,raw=None):
+                calls.append((args,raw))
+                result=subprocess.run(['git','-C',str(directory),'-c','core.autocrlf=false',*args],
+                    input=raw,capture_output=True,timeout=120)
+                self.assertEqual(result.returncode,0,result.stderr.decode(errors='replace'))
+                return result.stdout
+            restore_repository(target,p,directory,git_command=git)
+            sparse=[(args,raw)for args,raw in calls if args[:2]==('sparse-checkout','set')]
+            self.assertEqual(len(sparse),1);args,patterns=sparse[0]
+            self.assertEqual(args,('sparse-checkout','set','--no-cone','--stdin'))
+            self.assertGreater(len(patterns),32768)
+            self.assertEqual(patterns.decode().splitlines(),['!/*',*('/'+v for v in p['prefixes'])])
+            self.assertEqual((target/'Scripts/worker.py').read_bytes(),(source/'Scripts/worker.py').read_bytes())
+
+    def test_prefix_line_breaks_and_nul_are_rejected_before_git_initialization(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary).resolve();_,p=self.fixture(directory)
+            for value in ['Scripts/\nDocs/','Scripts/\rDocs/','Scripts/\0Docs/']:
+                changed={**p,'prefixes':[value]};target=directory/'rejected'
+                with self.assertRaisesRegex(ValueError,'unsafe_prefix'):restore_repository(target,changed,directory)
+                self.assertFalse(target.exists())
