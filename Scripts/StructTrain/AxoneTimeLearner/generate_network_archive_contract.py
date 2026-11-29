@@ -1,6 +1,7 @@
 """Declare whole passive-network archive checks and shared serializer regressions."""
 from __future__ import annotations
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,8 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    version=parser.parse_args().version
     source=(ROOT/CPP).read_text(encoding='utf-8');shared=(ROOT/SHARED).read_text(encoding='utf-8')
     ids=[]
     for suite,count in (('AxoneNativeProbeCheck',10),('AxoneReadoutCheck',7),('AxoneNetworkArchiveCheck',5)):
@@ -33,7 +36,7 @@ def main():
                'TimeLearner/AxoneNativeReadout.h','TimeLearner/AxoneNativeReadout.cpp','TimeLearner/AxoneNativeProbe.cpp',
                'TimeLearner/ModelIdentity.cpp','TimeLearner/NativeOperationChecks.h','TimeLearner/NativeCalculationPolicy.h',
                'NAxoneTreeChain.cpp','NDatasetMatrix.cpp','TimeLearner/StorageProfiles.cpp'))]
-    value={'kind':'axone_network_archive_contract','schema_version':1,'protocol_id':'P6-network-archive-v1',
+    value={'kind':'axone_network_archive_contract','schema_version':1,'protocol_id':f'P6-network-archive-v{version}',
            'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,
            'source_records':[record(path) for path in files],'archive_checks':5,'readout_and_probe_regressions':17,
            'shared_archive_regressions':25,
@@ -63,7 +66,7 @@ def main():
                'Fresh process on the same frozen runtime is not a clean-source final program replay or cross-host proof.',
                'No active trainer state, parameter lease, mid-presentation checkpoint or portable training attestation is restored.',
                'The first version supports one ordinary source, one axonal tree and one receiver; P8 needs explicit extended scope.']}
-    target=ROOT/f'{BASE}/protocols/P6-network-archive-v1.json'
+    target=ROOT/f'{BASE}/protocols/P6-network-archive-v{version}.json'
     payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     if target.exists() and target.read_bytes()!=payload:raise FileExistsError('publish a new whole-network archive contract')
     target.write_bytes(payload);print(json.dumps({'source_native_cases':47,'model_execution_performed':False}))

@@ -99,8 +99,9 @@ def main():
                 status['process_closure']=='bound_windows_job_closed' and status['process_evidence']['runtime_provenance']=='loaded_files_captured' and
                 status['process_evidence']['cooperative_capture']=='completed','full_captured_readout_gate_required')
         gate=data/pointer['attempt_relative'];runtime,verdict,contract=(read(gate/name) for name in ('runtime.json','result.json','source-protocol.json'))
-        require(contract['kind']=='axone_native_readout_v2_contract' and contract['protocol_id']=='P6-native-readout-v2' and
-                verdict['expected_cases']==len(contract['expected_test_ids'])==17,'complete_readout_inventory_required')
+        counts={'axone_native_readout_v2_contract':17,'axone_network_archive_contract':47}
+        require(contract['kind'] in counts and contract['protocol_id'] in ('P6-native-readout-v2','P6-network-archive-v2') and
+                verdict['expected_cases']==len(contract['expected_test_ids'])==counts[contract['kind']],'complete_readout_inventory_required')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
@@ -130,7 +131,7 @@ def main():
         require(csvs==expected_csvs,'readout_raw_artifact_inventory_changed')
         require(source_closure(source)==runtime['source_closure'],'readout_analysis_changed_sdk')
         result.update(analysis_complete=True,invalid_observations=invalid,input_manifest_sha256=pointer['manifest']['sha256'],
-                      source_commit=verdict['source_commit'],native_group_cases=17,audited_readout_cases=7,
+                      source_commit=verdict['source_commit'],native_group_cases=verdict['expected_cases'],audited_readout_cases=7,
                       archive_adapter_sha256=args.archive_adapter_sha256,
                       scope='Two full passive windows with three input events and two fixed paths; complete initial/final typed snapshots and all actual output events. Six invalid observations preserved. Before-Begin rejection and ID reuse remain native assertions. Ten training-probe regressions have their own independent analysis. No training or classification claim.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())

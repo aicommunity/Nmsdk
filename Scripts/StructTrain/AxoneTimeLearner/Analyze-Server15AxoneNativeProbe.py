@@ -45,7 +45,7 @@ def main():
                 status['process_closure']=='bound_windows_job_closed' and status['process_evidence']['runtime_provenance']=='loaded_files_captured' and
                 status['process_evidence']['cooperative_capture']=='completed','full_closed_captured_axone_probe_gate_required')
         gate=data/pointer['attempt_relative'];runtime=read(gate/'runtime.json');protocol=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        expected={'axone_external_probe_contract':10,'axone_native_readout_v2_contract':17}
+        expected={'axone_external_probe_contract':10,'axone_native_readout_v2_contract':17,'axone_network_archive_contract':47}
         require(protocol['kind'] in expected and verdict['expected_cases']==expected[protocol['kind']] and
                 len(protocol['expected_test_ids'])==expected[protocol['kind']],
                 'full_external_probe_inventory_required')
