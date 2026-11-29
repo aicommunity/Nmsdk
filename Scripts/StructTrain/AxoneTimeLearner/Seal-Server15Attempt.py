@@ -122,7 +122,15 @@ def terminal(attempt, role):
                                         "axone_receiver_edit_analysis", "axone_probe_evidence_checks", "axone_external_probe_analysis",
                                         "axone_managed_training_analysis", "axone_external_probe_figures",
                                         "axone_managed_training_figures", "axone_managed_m4_pilot_analysis",
-                                        "axone_numerical_refinement_analysis") and
+                                        "axone_numerical_refinement_analysis", "axone_uniform_node_profile_analysis",
+                                        "axone_native_readout_analysis", "axone_managed_m4_pilot_figures",
+                                        "axone_network_archive_analysis", "axone_local_training_analysis",
+                                        "axone_learned_readout_analysis", "axone_local_training_figures",
+                                        "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
+                                        "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
+                                        "axone_unified_validation_summary", "axone_native_probe_cost_figures",
+                                        "axone_passive_network_figures", "axone_auxiliary_probe_cost_analysis",
+                                        "axone_auxiliary_calculation_logging_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",

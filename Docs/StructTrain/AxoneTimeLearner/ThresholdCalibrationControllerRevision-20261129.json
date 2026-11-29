@@ -1,0 +1,28 @@
+{
+  "kind": "axone_threshold_external_controller_revision",
+  "schema_version": 1,
+  "revision_utc": "2026-11-29T08:47:15.1500866Z",
+  "frozen_cpp_sdk_source_commit": "4df231cb856f7de62eca91e1dd766c8bf4140102",
+  "protocol_id": "P6-threshold-calibration-v1",
+  "cpp_or_scientific_protocol_changed": false,
+  "native_compilation_or_execution_before_revision": false,
+  "reason": "The two CMake object preflight targets must use Nmsdk-PulseLib.core.dir, as declared by the actual library CMakeLists.",
+  "previous_controller": {
+    "file": "Validate-Server15ThresholdCalibration-v1.ps1",
+    "sha256": "779f22f069624a3eeb723920ef603ebb2cf875b64b0bf651f006ce8c610c8e04",
+    "pid": 16588,
+    "created_utc": "2026-11-29T08:22:39.7055800Z",
+    "stopped_while_waiting_before_sdk_creation": true
+  },
+  "corrected_external_controller": {
+    "file": "Validate-Server15ThresholdCalibration-v2.ps1",
+    "sha256": "be2a51533ee79bd76ca5de80e59b3bef6aadf765b091c9420c2fbde7d32d18b8",
+    "pid": 5520,
+    "created_utc": "2026-11-29T08:47:38.2260590Z",
+    "syntax_checked_on_server": true
+  },
+  "frozen_source_records": "The v1 config still checks the exact files inside SDK 4df231cb. Its older external-controller source is not invoked. The corrected external controller is separately SHA-bound and records its actual invocation/preflight targets in setup evidence.",
+  "required_previous_acceptance_unchanged": "learned-readout-full-c0b02ce9-01 and all four independent analyses",
+  "analysis_and_figure_controllers_unchanged": true,
+  "recovery_record": "E:/Nmsdk-AxoneTimeLearner-Data/ControllerRecoveries/pending-controllers-refresh-01.json"
+}

@@ -49,8 +49,10 @@ def protected_receiver(identity,mode):
     else:del next(n for n in model['nodes'] if n['path']==prefix+'.ExcSynapse1')['parameters']['Resistance']
     return model
 
-def audit_attempt(folder,output,auditor,canonical):
-    report=read(folder/'attempt.json');name=folder.name
+def audit_attempt(folder,output,auditor,canonical,fixture_name=None):
+    # A caller may name the already declared engineering recipe when the same
+    # fixture continues into an independently recorded passive-readout phase.
+    report=read(folder/'attempt.json');name=folder.name if fixture_name is None else fixture_name
     require(report['kind']=='axone_managed_training_attempt' and report['schema_version']==1 and
             report['state'] in ('Exact','OutsideTolerance','BudgetExhausted') and report['classification_evaluated'] is False and
             report['portable_training_proof'] is False,'managed_attempt_not_a_closed_engineering_search')
