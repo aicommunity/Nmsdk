@@ -27,7 +27,7 @@ protected:
     UEPtr<UStorage> storage;UEPtr<UEnvironment> environment;UEPtr<UNet> model;
     UEPtr<NDatasetMatrix> dataset;UEPtr<NPulseGeneratorTransit> source;UEPtr<NPulseNeuron> receiver;
     UEPtr<NAxoneTreeChain> tree;AxoneNativeProbeBindings bindings;AxoneNativeProbe probe;ULongTime originalTime=0;
-    unsigned serial=0;
+    unsigned serial=0,artifactSerial=0;
     void SetUp()override{
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;environment=core.environment;
         ASSERT_TRUE(storage);ASSERT_TRUE(environment);originalTime=environment->GetTime().GetTime();environment->DestroyModel();
@@ -97,12 +97,12 @@ protected:
             {"training",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)}}).toJson());
     }
     AxoneNativeProbeResult Run(AxoneNativeProbeRequest request,std::function<void(const PreparedVerificationProbe&)> onPrepared={}){
-        Reset();const auto trial=request.trialId;std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source,path1,path2,soma1,soma2,lt_input,neuron_output\n";
+        Reset();const auto artifact="probe"+std::to_string(artifactSerial++);std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source,path1,path2,soma1,soma2,lt_input,neuron_output\n";
         request.onSample=[&](const AxoneNativeSample& sample){csv<<sample.tick<<','<<sample.time<<','<<sample.source;
             for(double v:sample.terminals)csv<<','<<v;for(double v:sample.somas)csv<<','<<v;csv<<','<<sample.decisionPotential<<','<<sample.neuronOutput<<'\n';};
         const auto prepared=probe.Begin(bindings,std::move(request));if(onPrepared)onPrepared(prepared);
         for(unsigned tick=0;tick<=600;++tick){model->Calculate();if(!probe.Observe())break;environment->IncreaseModelTimeByStep();}
-        auto value=probe.Finish();Record(value,trial);Save(trial+".csv",QByteArray::fromStdString(csv.str()));return value;
+        auto value=probe.Finish();Record(value,artifact);Save(artifact+".csv",QByteArray::fromStdString(csv.str()));return value;
     }
 };
 TEST_F(AxoneNativeProbeCheck, CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits){
@@ -127,10 +127,13 @@ TEST_F(AxoneNativeProbeCheck, FreshPhysicalVerificationRejectsUnsynchronizedSele
     while(const auto next=final.NextRequest()){auto r=Request(next->inputId);r.runId=next->runId;r.trialId=next->trialId;r.modelEpoch=next->epoch;
         auto value=Run(std::move(r),[&](const PreparedVerificationProbe& prepared){final.Arm(prepared);});ASSERT_TRUE(value.evidence.observation.valid);
         final.Consume(value.evidence.observation,value.evidence.prepared.baseModelRevision);}
-    EXPECT_EQ(final.Status(),VerificationStatus::OutsideTolerance);EXPECT_FALSE(final.Certificate());
+    EXPECT_EQ(final.Status(),VerificationStatus::OutsideTolerance);ASSERT_TRUE(final.Certificate());EXPECT_FALSE(final.Certificate()->Exact());
+    Save("final_diagnostic.json",QJsonDocument(EncodeTrainingCertificate(*final.Certificate())).toJson());
 }
 TEST_F(AxoneNativeProbeCheck, RejectsReceiverBankConnectedToUpstreamSource){
     const auto path="Neuron.Dendrite1_1.ExcSynapse1";auto synapse=model->GetComponentL<NPulseSynapseCommon>(path,true);ASSERT_TRUE(synapse);
+    const auto terminal=tree->ResolvePortPath("first");const auto dot=terminal.rfind('.');ASSERT_NE(dot,std::string::npos);
+    model->BreakLink("Axon."+terminal.substr(0,dot),terminal.substr(dot+1),path,"Input");
     synapse->Input.DetachFrom();ASSERT_TRUE(model->CreateLink("DatasetMatrix.Generator1","Output",path,"Input"));
     EXPECT_THROW(probe.Begin(bindings,Request()),std::invalid_argument);EXPECT_FALSE(probe.Running());
 }

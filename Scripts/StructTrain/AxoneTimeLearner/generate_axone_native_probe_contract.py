@@ -12,7 +12,7 @@ SOURCES=(CPP,*(f'Libraries/Nmsdk-PulseLib/Core/TimeLearner/{name}' for name in
     ('AxoneNativeProbe.h','AxoneNativeProbe.cpp','ProbeObservation.cpp','FinalVerification.cpp','ModelIdentity.cpp','NativeModelEditor.cpp')))
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--overwrite',action='store_true');parser.add_argument('--version',type=int,choices=(1,2,3),default=3);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--overwrite',action='store_true');parser.add_argument('--version',type=int,choices=(1,2,3,4),default=4);args=parser.parse_args()
     destination=ROOT/f'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-external-probe-v{args.version}.json'
     records=[];ids=[]
     for source in SOURCES:
@@ -34,10 +34,11 @@ def main():
                        'threshold_purpose':'explicit subthreshold engineering characterization'},
            'capture':{'window_s':.3,'samples_per_complete_trial':601,'columns':['tick','time','source','path1','path2','soma1','soma2','lt_input','neuron_output'],
                       'reset':'Full coordinator-owned root reset at time zero before each trial.',
-                      'evidence':'Full shared ProbeObservation codec, prepared context, model identity, integration bounds and actual source/terminal events.'},
+                      'evidence':'Full shared ProbeObservation codec, prepared context, model identity, integration bounds and actual source/terminal events.',
+                      'file_names':'probe<sequence> per fixture; actual run/trial identities remain inside evidence and are never filesystem paths.'},
            'measured_verification':{'schema':3,'routing':'axone_full_burst','wave_assignment':'ordered_whole_burst','peak_selection':'assigned_burst_wave',
                                     'fixed_reference':'last path','minimum_amplitude':1e-6,
-                                    'fresh_check_expected':'outside_tolerance on the deliberately unedited, unsynchronized graph',
+                                    'fresh_check_expected':'outside_tolerance with diagnostic certificate exact=false on the deliberately unedited, unsynchronized graph',
                                     'amplitude_absolute_tolerance':1e-5,'sync_tolerance_s':.0001},
            'additional_channel_bound_inspection':{'frequency_hz':20000,'capacities_f':[1e-9,2.5e-11],
                                                   'model_calculated':False,'scope':'Two-bank fixture with the shared actual-equation admission; not a replay or global stability proof for the four-bank pilot.'},

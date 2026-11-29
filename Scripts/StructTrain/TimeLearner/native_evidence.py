@@ -16,7 +16,7 @@ import zlib
 from pathlib import Path
 from typing import Any
 
-AUDITOR_VERSION = 7
+AUDITOR_VERSION = 8
 
 
 class EvidenceError(ValueError):
@@ -113,7 +113,7 @@ def require_primary_trace_clock(spec: dict[str, Any], sample_count: Any, times: 
     require(all(b > a and not after(b, a + gap) for a, b in zip(times, times[1:])), "sample_gap_or_duplicate")
 
 
-def _audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str, Any]:
+def _audit_probe(packet: dict[str, Any], trace: Path | None = None, *, axone: bool = False) -> dict[str, Any]:
     require(packet.get("kind") == "timelearner_native_probe_evidence" and
             packet.get("evidence_schema_version") in (1, 2), "unknown_native_evidence_schema")
     status = packet["native_status"]
@@ -162,6 +162,11 @@ def _audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str,
     require(requested["stimulus_profile"] is None or requested["stimulus_profile"] == profile, "requested_profile_mismatch")
     prepared = packet["prepared"]
     require(prepared is not None, "missing_prepared_context")
+    require(prepared["routing"] == "axone_full_burst" if axone else
+            prepared["routing"] in {"classic_burst", "branch_solo_burst"}, "probe_adapter_family_mismatch")
+    if axone:
+        require(selection == "assigned_burst_wave" and len(spec["baseline"]) == len(spec["expected_stimulus_ids"]),
+                "axone_requires_assigned_full_burst_channels")
     require(prepared["effective_model_revision"] == spec["effective_model_revision"] and
             packet["current_base_revision"] == prepared["base_model_revision"], "revision_mismatch")
     require(bool(prepared["base_model_revision"]) and bool(prepared["protocol_revision"]), "missing_revision")
@@ -214,7 +219,7 @@ def _audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str,
         require(number(window["begin"]) < number(peak["time"]) <= number(peak["plateau_end"]) < number(window["end"]), "clipped_peak")
         require(equal(peak["delay_from_stimulus"], number(peak["time"]) - event_times[index]), "peak_delay_mismatch")
         require(equal(peak["relative_to_trial_start"], number(peak["time"]) - begin), "relative_peak_time_mismatch")
-        if prepared["routing"] == "classic_burst":
+        if prepared["routing"] in ({"axone_full_burst"} if axone else {"classic_burst"}):
             require(channel == index and prepared["selected_input_index"] is None, "classic_channel_mismatch")
         else:
             require(prepared["routing"] == "branch_solo_burst" and channel == 0 and
@@ -309,6 +314,23 @@ def audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str, 
         raise
     except (KeyError, TypeError, IndexError, ValueError, OverflowError) as error:
         raise EvidenceError("malformed_native_evidence:" + str(error)) from error
+
+
+def audit_axone_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str, Any]:
+    """Explicit external-axon measurement family; never relabelled as Classic.
+
+    The existing owner-bound probe and training-summary entry points retain
+    their Classic/Branch admission. This validates measured data, not ownership,
+    packet conservation at terminals, training or a portable network proof.
+    """
+    try:
+        require(packet.get("prepared") is not None and packet["prepared"]["routing"] == "axone_full_burst",
+                "probe_adapter_family_mismatch")
+        return _audit_probe(packet, trace, axone=True)
+    except EvidenceError:
+        raise
+    except (KeyError, TypeError, IndexError, ValueError, OverflowError) as error:
+        raise EvidenceError("malformed_axone_native_evidence:" + str(error)) from error
 
 
 def validate_search_history_availability(summary: dict[str, Any]) -> bool | None:
