@@ -54,7 +54,7 @@ def main():
         auditor=module(args.auditor,args.auditor_sha256,'axon_full_external_measurement_auditor')
         folder=gate/'native-gate/native/AxoneNativeProbe'
         captures=sorted(folder.rglob('*.csv'));require(len(captures)==5,'five_declared_complete_primary_captures_required')
-        rows=[];trials=set();revisions=set()
+        rows=[];trials=set();revisions={}
         for index,primary in enumerate(captures):
             metadata=primary.with_suffix('.json');value=read(metadata);packet=value['evidence']
             require(value['kind']=='axone_external_probe_check' and value['capture_complete'] is True and value['packet_preserved'] is True,
@@ -63,7 +63,7 @@ def main():
                     all(len(events)==2 for events in value['terminal_onset_ticks']),'external_probe_packet_event_inventory')
             identity=value['identity'];revision=canonical_model_sha256(identity);prepared=packet['prepared']
             require(prepared['base_model_revision']==prepared['effective_model_revision']==revision,'external_probe_combined_identity_mismatch')
-            revisions.add(revision)
+            revisions.setdefault(primary.parent.name,set()).add(revision)
             admission=value['integration_admission'];require(admission['valid'] is True and admission['reason']=='' and admission['channels'] and
                 all(math.isfinite(c['maximum_step_gain']) and 0<=c['maximum_step_gain']<2 and
                     math.isfinite(c['conductance_bound']) and c['conductance_bound']>=0 for c in admission['channels']),
@@ -91,7 +91,10 @@ def main():
             rows.append({'primary_relative':primary.relative_to(gate).as_posix(),'primary_sha256':sha(primary),
                          'metadata_sha256':sha(metadata),'run_id':key[0],'trial_id':key[1],
                          'model_revision':revision,'samples':601,'actual_full_packet_checked':True,'shared_wave_audit_passed':True})
-        require(len(revisions)==1,'external_probe_unedited_fixture_revisions_differ')
+        result['primary_trials']=rows
+        require(set(revisions)=={'CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits',
+                                'FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses'} and
+                all(len(values)==1 for values in revisions.values()),'external_probe_revision_changed_within_fixture')
         invalid=[]
         for metadata in sorted(folder.rglob('*.json')):
             value=read(metadata)
@@ -104,6 +107,8 @@ def main():
         require(diagnostic['exact'] is False and len(diagnostic['residuals'])==2,'external_probe_negative_fresh_certificate_required')
         result.update(analysis_complete=True,full_native_cases=10,primary_trials=rows,invalid_observations=invalid,
             fresh_diagnostic_exact=False,input_manifest_sha256=pointer['manifest']['sha256'],
+            fixture_revisions={name:sorted(values) for name,values in revisions.items()},
+            fixture_identity_scope='Each test registers its own named neuron and LT class images. Identity must match within each physical fixture; class-dependent hashes across distinct fixtures are not asserted equal.',
             identity_scope='Combined source/graph revision hashes are independently recomputed and linked. This original fixture did not embed the complete typed tree and receiver identity contents, so their hashes are not independently regenerated from physical snapshots.',
             scope='Full physical observation fixture and negative fresh verification, not training, classification or global nonlinear stability.')
     except BaseException as error:result['error']=str(error);result['traceback']=traceback.format_exc()
