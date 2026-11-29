@@ -116,7 +116,7 @@ def main():
             analysis['independent_replay_windows']==6 and len(analysis['rows'])==5 and
             gp['status']['role']=='native' and gp['status']['validity']=='valid' and gp['status']['native_checks_passed'] is True,
             'calibration_plots_require_matching_complete_independent_audit')
-        contract=read(gate/'source-protocol.json');require(contract['protocol_id'] in ('P6-threshold-calibration-v1','P6-threshold-calibration-v2') and len(contract['expected_test_ids'])==63,
+        contract=read(gate/'source-protocol.json');require(contract['protocol_id'] in ('P6-threshold-calibration-v1','P6-threshold-calibration-v2','P6-threshold-calibration-v3') and len(contract['expected_test_ids'])==63,
             'calibration_plot_protocol_changed')
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache'/'matplotlib3107')
         import matplotlib

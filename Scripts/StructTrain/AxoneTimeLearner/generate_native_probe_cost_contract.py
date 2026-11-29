@@ -15,7 +15,7 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3),default=3)
     version=parser.parse_args().version
     pilot=(ROOT/PILOT).read_text(encoding='utf-8');probe=(ROOT/PROBE).read_text(encoding='utf-8')
     ids=['AxoneNativeProbeCheck.'+name for name in re.findall(r'TEST_F\(AxoneNativeProbeCheck,\s*(\w+)\)',probe)]
@@ -32,6 +32,9 @@ def main():
                'TimeLearner/AxoneNativeModelBuilder.h','TimeLearner/AxoneNativeModelBuilder.cpp',
                'TimeLearner/ModelIdentity.cpp','TimeLearner/ModelIdentity.h','TimeLearner/NativeCalculationPolicy.h',
                'TimeLearner/StorageProfiles.cpp','NAxoneTreeChain.cpp','NDatasetMatrix.cpp')]]
+    if version>=3:files+=['Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/unified-validation-dependencies-v2.json',
+                         'Scripts/StructTrain/AxoneTimeLearner/Validate-Server15CorrectedEngineeringStages.ps1',
+                         'Scripts/StructTrain/AxoneTimeLearner/generate_native_probe_cost_contract.py']
     value={'kind':'axone_native_probe_cost_contract','schema_version':1,'protocol_id':f'P2-native-probe-cost-v{version}',
            'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,
            'source_records':[record(path) for path in files],

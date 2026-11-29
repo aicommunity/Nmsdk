@@ -15,9 +15,9 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3),default=3)
     version=parser.parse_args().version
-    inherited_path=f'{BASE}/P6-learned-readout-v{3 if version==2 else 2}.json';old=json.loads((ROOT/inherited_path).read_bytes())
+    inherited_path=f'{BASE}/P6-learned-readout-v{3 if version>=2 else 2}.json';old=json.loads((ROOT/inherited_path).read_bytes())
     cases=['AxoneCalibrationCheck.'+name for name in re.findall(r'TEST_F\(AxoneCalibrationCheck,\s*(\w+)\)',(ROOT/CPP).read_text(encoding='utf-8'))]
     ids=old['expected_test_ids']+cases
     if len(cases)!=5 or len(ids)!=63 or len(set(ids))!=63:raise ValueError('threshold calibration inventory changed')
@@ -32,6 +32,9 @@ def main():
             'Validate-Server15ThresholdCalibration.ps1','Analyze-Server15LearnedReadout.py',
             'Analyze-Server15NetworkArchive.py','Analyze-Server15NativeReadout.py','Analyze-Server15AxoneNativeProbe.py',
             'Seal-Server15Attempt.py','generate_threshold_calibration_contract.py'))})
+    if version>=3:
+        files=sorted({path.replace('unified-validation-dependencies-v1.json','unified-validation-dependencies-v2.json') for path in files} |
+                     {'Scripts/StructTrain/AxoneTimeLearner/Validate-Server15CorrectedEngineeringStages.ps1'})
     value={'kind':'axone_threshold_calibration_contract','schema_version':1,'protocol_id':f'P6-threshold-calibration-v{version}',
         'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','expected_test_ids':ids,
         'source_records':[record(path) for path in files],'new_calibration_cases':5,'regression_cases':58,'cases':cases,

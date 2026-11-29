@@ -115,7 +115,7 @@ def main():
     try:
         gate,contract,pointer=native_gate(data,args.gate_pointer,13,adapter,args)
         reference,reference_contract,reference_pointer=native_gate(data,args.reference_pointer,6,adapter,args)
-        require(contract['kind']=='axone_native_probe_cost_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v1','P2-native-probe-cost-v2') and
+        require(contract['kind']=='axone_native_probe_cost_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v1','P2-native-probe-cost-v2','P2-native-probe-cost-v3') and
             reference_contract['kind']=='axone_managed_m4_pilot_contract' and
             reference_pointer['attempt_relative']=='NativeChecks/managed-m4-pilot-full-ec479435-01','cost_declared_reference_changed')
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))

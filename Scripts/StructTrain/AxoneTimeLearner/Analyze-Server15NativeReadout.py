@@ -103,7 +103,7 @@ def main():
         protocols={'axone_native_readout_v2_contract':('P6-native-readout-v2',),
             'axone_network_archive_contract':('P6-network-archive-v2','P6-network-archive-v4'),
             'axone_learned_readout_contract':('P6-learned-readout-v1','P6-learned-readout-v2','P6-learned-readout-v3'),
-            'axone_threshold_calibration_contract':('P6-threshold-calibration-v1','P6-threshold-calibration-v2')}
+            'axone_threshold_calibration_contract':('P6-threshold-calibration-v1','P6-threshold-calibration-v2','P6-threshold-calibration-v3')}
         require(contract['kind'] in counts and contract['protocol_id'] in protocols[contract['kind']] and
                 verdict['expected_cases']==len(contract['expected_test_ids'])==counts[contract['kind']],'complete_readout_inventory_required')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
