@@ -5,8 +5,8 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$analysis="$control\Analyze-Server15ReceiverEdit-v1.py";$seal="$control\Seal-Server15Attempt-receiver-edit-v11.py"
-if((Get-FileHash -LiteralPath $analysis).Hash -ne '48CB3649D235B4A0E9F22149729CF68E8F455FEB2AE4B5FCC70DB7679E59B18F'){throw 'Analysis producer changed'}
+$analysis="$control\Analyze-Server15ReceiverEdit-v2.py";$seal="$control\Seal-Server15Attempt-receiver-edit-v11.py"
+if((Get-FileHash -LiteralPath $analysis).Hash -ne 'AC7B046341417DAB2AACC86DF678D8BFAB29F5C477E91876FE82B2E08837F3D2'){throw 'Analysis producer changed'}
 if((Get-FileHash -LiteralPath $seal).Hash -ne 'DB54C77F5FAD55B83277E940258290ADA6E2B07C8DAE0117AA03A5F93A6EC5AD'){throw 'Archive adapter changed'}
 $pointer="$data\Seals\$GateId\pointer.archive.json";$deadline=[DateTime]::UtcNow.AddHours(4)
 while(!(Test-Path -LiteralPath $pointer)){

@@ -12,7 +12,7 @@ SOURCES=(CPP,*("Libraries/Nmsdk-PulseLib/Core/TimeLearner/"+name for name in
     ("AxoneReceiverEdit.h","AxoneReceiverEdit.cpp","ModelArchive.h","ModelArchive.cpp","NativeModelEditor.h","NativeModelEditor.cpp")))
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--overwrite',action='store_true');parser.add_argument('--version',type=int,choices=(1,2),default=2);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--overwrite',action='store_true');parser.add_argument('--version',type=int,choices=(1,2,3),default=3);args=parser.parse_args()
     destination=ROOT/f"Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-receiver-edit-v{args.version}.json"
     ids=[];records=[]
     for source in SOURCES:

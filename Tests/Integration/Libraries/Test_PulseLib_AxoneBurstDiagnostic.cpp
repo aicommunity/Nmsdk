@@ -267,4 +267,8 @@ INSTANTIATE_TEST_SUITE_P(P1RecoveryAlternative,AxoneBurstDiagnostic,::testing::V
     "P1/recovery-alternative-profile-v1.json","protocols/P1-recovery-alternative-screen-v1.json",
     "axone_recovery_alternative_screen_contract",12)),
     [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
+INSTANTIATE_TEST_SUITE_P(P1RecoveryConfirmation,AxoneBurstDiagnostic,::testing::ValuesIn(FollowupRequests(
+    "P1/recovery-alternative-profile-v1.json","protocols/P1-recovery-alternative-confirmation-v1.json",
+    "axone_recovery_alternative_confirmation_contract",60)),
+    [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
 }

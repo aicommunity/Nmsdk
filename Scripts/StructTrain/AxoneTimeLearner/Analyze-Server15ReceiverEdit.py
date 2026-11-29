@@ -47,6 +47,9 @@ def protected_model(value,mode):
         model['bindings']=[b for b in model['bindings'] if not
             ((b['target'].endswith(':Input') and owned(b['target'][:-6]) and b['kind']=='stimulus_port' and b['source']=='first') or
              (b['source'].endswith(':Output') and owned(b['source'][:-7]) and b['target']==prefix+'.ExcChannel:SynapticInputs'))]
+        for cache in model['caches']:
+            if owned(cache['path']):require(cache=={'path':cache['path'],'cached_channels':[],'cached_membranes':[]},'receiver_edit_unsupported_synapse_cache')
+        model['caches']=[c for c in model['caches'] if not owned(c['path'])]
     else:del next(n for n in model['nodes'] if n['path']==prefix+'.ExcSynapse1')['parameters']['Resistance']
     return model
 

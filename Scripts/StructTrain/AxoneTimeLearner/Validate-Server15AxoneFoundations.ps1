@@ -1,5 +1,7 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit)
+param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
+      [string]$PrerequisiteAnalysisId='',
+      [switch]$SkipRecoveryAlternative)
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control'
@@ -24,7 +26,7 @@ function Close-Evidence([string]$Id,[string]$Folder,[string]$Role){
 try{
     # The first study owns the single fresh SDK/build. It waits for the ongoing
     # shared-verification gate; neither its sources nor runtime are changed.
-    & $controller -RootCommit $RootCommit -StudyId 'receiver-edit' -ProtocolFile 'P2-receiver-edit-v2.json' `
+    & $controller -RootCommit $RootCommit -StudyId 'receiver-edit' -ProtocolFile 'P2-receiver-edit-v3.json' `
       -SmokeCase 'AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference' `
       -PreflightTargets @(
         'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneReceiverEdit.cpp.obj',
@@ -32,10 +34,11 @@ try{
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneReceiverEdit.cpp.obj',
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj',
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneBurstDiagnostic.cpp.obj') `
-      -WallSeconds 1800 -PrerequisiteAnalysisId '' -PrerequisiteNativeGateId 'measured-verification-full-e39490ff-01'
+      -WallSeconds 1800 -PrerequisiteAnalysisId $PrerequisiteAnalysisId -PrerequisiteNativeGateId 'measured-verification-full-e39490ff-01'
     foreach($study in @(
       @{id='external-probe';protocol='P2-external-probe-v4.json';smoke='AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits'},
       @{id='recovery-alternative';protocol='P1-recovery-alternative-screen-v1.json';smoke='P1RecoveryAlternative/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_single'})){
+        if($SkipRecoveryAlternative -and $study.id -eq 'recovery-alternative'){continue}
         foreach($scope in @('smoke','full')){
             $id="$($study.id)-$scope-$short-01"
             $arguments=@('-I','-S','-B',"$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py",
