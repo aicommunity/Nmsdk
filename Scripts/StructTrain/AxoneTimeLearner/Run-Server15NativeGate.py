@@ -33,6 +33,7 @@ OBSERVATION_COUNTS = {
     "axone_uniform_node_profile_contract": 4,
     "axone_native_readout_contract": 16,
     "axone_native_readout_v2_contract": 17,
+    "axone_network_archive_contract": 47,
 }
 
 
