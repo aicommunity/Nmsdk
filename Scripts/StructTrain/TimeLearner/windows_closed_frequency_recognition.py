@@ -229,6 +229,28 @@ def _group_closed(api, kernel, owner):
     finally: api.close(handle)
 
 
+def validate_native_process_request(request, runtime, owner, matrix, source_job, output):
+    """Bind the cooperative backend's actual eight arguments, including capture.
+
+    Windows path separators are serialization details. All four path roles
+    must still identify their exact declared absolute local paths, in order.
+    The capture argument is mandatory; accepting the pre-launch six-argument
+    form would fail to bind the files captured from the real native process.
+    """
+    expected = ['--app-ini', runtime['app_ini']['path'], '--timelearner-train',
+                source_job, '--timelearner-output', str(PureWindowsPath(output)/'native'),
+                '--timelearner-capture-directory', str(PureWindowsPath(output)/'process')]
+    arguments = request.get('arguments')
+    require(type(arguments) is list and len(arguments) == len(expected) and
+            all(type(v) is str for v in arguments) and arguments[::2] == expected[::2] and
+            all(_absolute(actual, local=True) and PureWindowsPath(actual) == PureWindowsPath(declared)
+                for actual, declared in zip(arguments[1::2], expected[1::2])) and
+            request.get('runtime') == runtime and request.get('job_name') == owner['job_name'] and
+            _absolute(request.get('working_directory'), local=True) and
+            PureWindowsPath(request['working_directory']) == PureWindowsPath(matrix['runtime']),
+            'closed_frequency_actual_native_request_changed')
+
+
 def _closed_source(q, binding, api, kernel):
     from .windows_stopped_recognition_study import live
     output = Path(binding['output']); owner = load(_bound(q['source_native_owner']))
@@ -242,11 +264,7 @@ def _closed_source(q, binding, api, kernel):
             process['cooperative_capture'] == 'completed', 'closed_frequency_actual_process_not_accepted')
     runtime = load(_bound(q['runtime_manifest'])); matrix = load(_bound(q['matrix_request']))
     request = load(output/'process/request.json')
-    require(request['runtime'] == runtime and request['job_name'] == owner['job_name'] and
-            request['arguments'] == ['--app-ini', runtime['app_ini']['path'], '--timelearner-train',
-                q['source_job']['path'], '--timelearner-output', str(output/'native')] and
-            Path(request['working_directory']) == Path(matrix['runtime']),
-            'closed_frequency_actual_native_request_changed')
+    validate_native_process_request(request, runtime, owner, matrix, q['source_job']['path'], str(output))
     closed = load(output.parent/(q['case_name']+'-closed.json'))
     require(closed['case'] == q['case_name'] and closed['execution'] == process['execution'] and
             closed['validity'] == 'pending_full_primary_audit' and

@@ -155,6 +155,39 @@ class ActualFrequencySource(unittest.TestCase):
 
 
 class ExactClosedOwner(unittest.TestCase):
+    def native_request(self):
+        q, matrix, _, owner, _, runtime = metadata()
+        output = MATRIX+'/'+q['case_name']
+        request = dict(runtime=deepcopy(runtime), job_name=owner['job_name'],
+            working_directory=matrix['runtime'], arguments=['--app-ini',runtime['executable']['path'].rsplit('/',1)[0]+'/NeuroModelerConsole.ini',
+                '--timelearner-train',q['source_job']['path'],'--timelearner-output',output+'/native',
+                '--timelearner-capture-directory',output+'/process'])
+        runtime['app_ini'] = record(request['arguments'][1]); request['runtime'] = deepcopy(runtime)
+        return request, runtime, owner, matrix, q['source_job']['path'], output
+
+    def test_actual_cooperative_request_includes_its_exact_capture_directory(self):
+        args = self.native_request(); before = deepcopy(args)
+        subject.validate_native_process_request(*args)
+        args[0]['arguments'][1::2] = [p.replace('/', '\\') for p in args[0]['arguments'][1::2]]
+        subject.validate_native_process_request(*args)
+        self.assertEqual(args[1:], before[1:])
+
+    def test_prelaunch_arguments_missing_capture_or_extra_flags_are_rejected(self):
+        for change in (lambda a:a[0]['arguments'].__delitem__(slice(6,None)),
+                       lambda a:a[0]['arguments'].extend(['--extra','value']),
+                       lambda a:a[0]['arguments'].__setitem__(6,'--different-capture')):
+            args=self.native_request();change(args)
+            with self.assertRaisesRegex(EvidenceError,'actual_native_request_changed'):
+                subject.validate_native_process_request(*args)
+
+    def test_wrong_capture_or_other_path_roles_do_not_match_the_closed_owner(self):
+        for index in (1,3,5,7):
+            args=self.native_request();args[0]['arguments'][index]='D:/Projects/other/changed.json'
+            with self.subTest(index=index), self.assertRaisesRegex(EvidenceError,'actual_native_request_changed'):
+                subject.validate_native_process_request(*args)
+        args=self.native_request();args[0]['arguments'][7]=MATRIX+'/other/../'+args[-1].rsplit('/',1)[-1]+'/process'
+        with self.assertRaises(EvidenceError):subject.validate_native_process_request(*args)
+
     def test_native_main_exit_does_not_hide_live_group_members(self):
         owner = metadata()[3]; api = Mock(); kernel = Mock()
         kernel.OpenJobObjectW.return_value = 123
