@@ -1,0 +1,48 @@
+{
+  "kind": "axone_unified_validation_queue_record",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T10:24:56.1003511Z",
+  "native_source_commit": "ea1789b8ee7369d46bb3269df1ffc65fd486e7b8",
+  "native_modules": {
+    "Libraries/Nmsdk-PulseLib": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+    "Bin": "46e58d6",
+    "Rdk": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3"
+  },
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\ea1789b8",
+  "build_root": "C:\\Projects\\nmsdk-axone-builds\\ea1789b8-release-01",
+  "runtime_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\ea1789b8-release-01",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "volume_serial": "CC129017",
+  "filesystem": "NTFS",
+  "observed_free_bytes": 1955134754816,
+  "preflight_compilations_completed": 10,
+  "observed_stage": "full_build_running",
+  "new_native_groups_executed_at_observation": false,
+  "native_and_analysis_controller": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\Validate-Server15UnifiedStages-v1.ps1",
+    "sha256": "b9987a7c090716aa727348e252f956cd8d6e6af8dde3642e5273823a9461a8de",
+    "dependencies_sha256": "7401f76947646607f9f640a3b347edeb076d00661bf8ba4d6f47cf0d230eee12",
+    "pid": 12792,
+    "created_utc": "2026-11-29T10:12:42.6122820Z",
+    "transport": "tracked foreground SSH session; no Start-Process detachment"
+  },
+  "figures": {
+    "source_commit": "e36535a0c106f8639cf9f86c2b77ccc7872e227d",
+    "bin_commit": "c630605741229d28fe59d51eabfbfadc59798ef8",
+    "controller": "C:\\Projects\\nmsdk-axone-control\\Plot-Server15UnifiedStagesWhenSealed-v1.ps1",
+    "controller_sha256": "5edbf8ed49f49ef6852f91864c9d13c2621620d2dca6c2ed18de25f86f141fab",
+    "dependencies_sha256": "17a78282be1624e61d918a505b612a8e4075390f0199877c3fc18b113bc5afd7",
+    "pid": 12728,
+    "created_utc": "2026-11-29T10:22:59.3127800Z",
+    "waits_for_closed_cost_analysis_before_matplotlib": true,
+    "expected_png_counts": {"local": 10, "cost": 3, "calibration": 12},
+    "png_visual_qa_performed": false
+  },
+  "full_goal_complete": false,
+  "limitations": [
+    "Observed queue state is not stage acceptance.",
+    "An SSH disconnect does not prove native-process closure; inspect exact process identity and preserved outputs before recovery.",
+    "Never restart a model solely to repair missing metadata or seals.",
+    "The auxiliary value/remove diagnostic executable is not used in this full SDK."
+  ]
+}
