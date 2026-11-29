@@ -383,7 +383,8 @@ TEST(AxoneNetworkArchiveProcess, FreshImport){
     ASSERT_TRUE(expectedPath && csvPath && resultPath);const auto archive=ArchiveJson(QString::fromLocal8Bit(input));
     const auto& core=NmsdkTests::InitEngineForPulseLibTests();auto environment=core.environment;int missing=0;
     for(const auto& entry:archive["class_definitions"].toArray()){const auto definition=entry.toObject();const auto name=definition["name"].toString();
-        if(name.startsWith("AxoneNativeProbe_") || name.startsWith("AxoneNativeStable_")){ASSERT_FALSE(core.storage->CheckClass(name.toStdString()));++missing;}}
+        if(name.startsWith("AxoneNativeProbe_") || name.startsWith("AxoneNativeStable_") ||
+           name.startsWith("AxoneManaged_") || name.startsWith("AxoneManagedStable_")){ASSERT_FALSE(core.storage->CheckClass(name.toStdString()));++missing;}}
     ASSERT_GT(missing,0);environment->DestroyModel();environment->SetUseIndTimeStepFlag(false);ASSERT_TRUE(environment->CreateModel("NModel"));
     auto model=dynamic_pointer_cast<UNet>(environment->GetModel());ASSERT_TRUE(model);model->SetGlobalTimeStep(2000);environment->GetTime().SetTime(0);
     auto bindings=NmsdkTools::ImportAxoneNetworkArchive(archive,*model);AxoneNativeReadout readout;AxoneNativeReadoutRequest request;

@@ -4,6 +4,8 @@
 #include "TimeLearner/StorageProfiles.h"
 #include "TimeLearner/ProbeEvidenceJson.h"
 #include "TimeLearner/ModelIdentity.h"
+#include "TimeLearner/AxoneNativeReadout.h"
+#include "TimeLearner/AxoneNetworkArchive.h"
 #include "NPulseLTZone.h"
 #include "NPulseSynapseCommon.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
@@ -12,6 +14,12 @@
 #include <QJsonDocument>
 #include <QDir>
 #include <QFile>
+#include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QJsonParseError>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QTemporaryDir>
 #include <cstdlib>
 #include <cmath>
 #include <iomanip>
@@ -180,5 +188,126 @@ TEST_F(AxoneManagedTrainingCheck, ResistanceSearchRetainsOneSynapseAndFixedRefer
         ASSERT_TRUE(membrane);EXPECT_EQ(membrane->NumExcitatorySynapses.GetData(),1);}
     EXPECT_DOUBLE_EQ(receiver->GetComponentL<NPulseSynapseCommon>("Dendrite2_1.ExcSynapse1",true)->Resistance.GetData(),86e6);
     ASSERT_TRUE(report["final_certificate"].isObject());
+}
+
+QString LearnedBytesSha(const QByteArray& bytes){return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());}
+void LearnedWrite(const QString& path,const QByteArray& bytes){QFile file(path);Need(file.open(QIODevice::WriteOnly|QIODevice::NewOnly) &&
+    file.write(bytes)==bytes.size() && file.flush(),"learned_replay_write");}
+QByteArray LearnedRead(const QString& path){QFile file(path);Need(file.open(QIODevice::ReadOnly),"learned_replay_read");return file.readAll();}
+QJsonObject LearnedJson(const QString& path){QJsonParseError error;auto doc=QJsonDocument::fromJson(LearnedRead(path),&error);
+    Need(error.error==QJsonParseError::NoError && doc.isObject(),"learned_replay_json");return doc.object();}
+QJsonArray LearnedEvents(const std::vector<AxonePulseEvent>& events){QJsonArray result;for(const auto& e:events)
+    result.append(QJsonObject{{"onset_tick",int(e.onsetTick)},{"end_tick",int(e.endTick)},{"peak",e.peak},{"right_censored",e.rightCensored}});return result;}
+struct LearnedPassiveCapture {QJsonObject metadata;QByteArray raw;};
+class AxoneLearnedReadoutCheck:public AxoneManagedTrainingCheck {
+protected:
+    AxoneNativeProbeBindings physical;QJsonObject frozen,lineage,transition;
+    AxoneNativeProbeBindings Bindings(){AxoneNativeProbeBindings b;b.network=model;b.dataset=dataset;b.tree=tree;b.receiver=receiver;
+        b.paths={{"axon_first","first","Dendrite1_1","Soma1"},{"axon_last","last","Dendrite2_1","Soma2"}};return b;}
+    QJsonObject Detach(const QJsonObject& report,bool exact){
+        Need(trainer->IsTrained()==exact,"learned_transition_training_claim");physical=Bindings();
+        const auto before=InspectAxoneNativeModel(physical);const auto fullBefore=NmsdkTools::IdentifyModel(model.Get());
+        const auto sourceLife=source->ObserveLifecycle(),treeLife=tree->ObserveLifecycle(),receiverLife=receiver->ObserveLifecycle();
+        const auto reportBytes=QJsonDocument(report).toJson();
+        lineage={{"run_id",report["run_id"]},{"training_report_sha256",LearnedBytesSha(reportBytes)}};
+        const auto marker=model->OperationFailureSequence();trainer->CancelSession("freeze_for_independent_readout");model->DelComponent("Trainer",true);trainer=0;
+        environment->GetTime().SetTime(0);model->Init();model->Reset();
+        Need(!model->HasOperationFailureSince(marker) && model->IsReady() && model->IsInit(),"learned_transition_passive_initialization");
+        frozen=InspectAxoneNativeModel(physical);auto permitted=before;permitted["root_order"]=frozen["root_order"];
+        Need(permitted==frozen && frozen["root_order"].toArray()==QJsonArray{"DatasetMatrix","Axon","Neuron"},"learned_transition_changed_physical_model");
+        Need(sourceLife.IsAlive() && treeLife.IsAlive() && receiverLife.IsAlive() &&
+            model->GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true)==source &&
+            model->GetComponentL<NAxoneTreeChain>("Axon",true)==tree && model->GetComponentL<NPulseNeuron>("Neuron",true)==receiver,
+            "learned_transition_replaced_physical_object");
+        const auto archive=NmsdkTools::ExportAxoneNetworkArchive(physical,lineage);
+        Need(archive["training_attested"]==QJsonValue(false) && archive["physical_identity"]==QJsonValue(frozen),"learned_transition_archive_claim");
+        transition={{"kind","axone_training_to_passive_transition"},{"schema_version",1},{"training_complete_before_detach",exact},
+            {"training_report_sha256",LearnedBytesSha(reportBytes)},{"training_physical_identity",before},{"passive_physical_identity",frozen},
+            {"training_full_identity",fullBefore},{"passive_full_identity",NmsdkTools::IdentifyModel(model.Get())},
+            {"native_physical_objects_retained",true},{"archive_sha256",archive["sha256"]},{"restored_training_certificate",false},
+            {"classification_evaluated",false}};
+        Save("transition.json",QJsonDocument(transition).toJson());Save("archive.json",QJsonDocument(archive).toJson());return archive;
+    }
+    LearnedPassiveCapture Readout(const std::vector<double>& isi,const std::string& name){
+        const auto marker=model->OperationFailureSequence();
+        MDMatrix<double> pattern;pattern.Assign(int(isi.size()),1,0.);for(std::size_t i=0;i<isi.size();++i)pattern(int(i),0)=isi[i];
+        dataset->MaxSpikesPerFeature=int(isi.size());dataset->MatrixData=pattern;dataset->Build();
+        Need(dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true)==source,"learned_readout_replaced_source");
+        model->Init();environment->GetTime().SetTime(0);model->Reset();
+        Need(!model->HasOperationFailureSince(marker),"learned_readout_pattern_initialization");
+        AxoneNativeReadoutRequest request;request.runId="frozen_managed_graph";request.trialId=name;request.sourceIsi=isi;request.endTick=600;
+        request.expectedTreeSha256=frozen["tree_sha256"].toString().toStdString();request.expectedReceiverSha256=frozen["receiver_sha256"].toString().toStdString();
+        std::ostringstream raw;raw.imbue(std::locale::classic());raw<<std::setprecision(17)<<"tick,time,source,path1,path2,soma1,soma2,lt_input,neuron_output\n";
+        request.onSample=[&](const AxoneNativeSample& sample){raw<<sample.tick<<','<<sample.time<<','<<sample.source;
+            for(double value:sample.terminals)raw<<','<<value;for(double value:sample.somas)raw<<','<<value;
+            raw<<','<<sample.decisionPotential<<','<<sample.neuronOutput<<'\n';};
+        AxoneNativeReadout readout;readout.Begin(physical,std::move(request));
+        for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(readout.Observe(),"learned_readout_observation_failed");environment->IncreaseModelTimeByStep();}
+        const auto result=readout.Finish();Need(result.captureComplete && result.samples==601 && result.reasons.empty(),"learned_readout_incomplete_window");
+        QJsonArray terminals;for(const auto& events:result.terminalEvents){Need(events.size()==isi.size(),"learned_readout_whole_packet_lost");terminals.append(LearnedEvents(events));}
+        LearnedPassiveCapture capture;capture.raw=QByteArray::fromStdString(raw.str());capture.metadata={{"kind","axone_native_readout_check"},{"schema_version",1},
+            {"capture_complete",result.captureComplete},{"samples",int(result.samples)},{"identity",result.identity},{"stimulus",result.stimulus},
+            {"tree_model_identity",result.treeModelIdentity},{"receiver_model_identity",result.receiverModelIdentity},
+            {"tree_model_identity_after",result.treeModelIdentityAfter},{"receiver_model_identity_after",result.receiverModelIdentityAfter},
+            {"source_events",LearnedEvents(result.sourceEvents)},{"terminal_events",terminals},{"neuron_events",LearnedEvents(result.neuronEvents)},
+            {"reasons",QJsonArray{}},{"training_performed",false},{"training_certificate_created",false},{"recognition_verdict",QJsonValue()}};
+        Save(name+".csv",capture.raw);Save(name+".json",QJsonDocument(capture.metadata).toJson());return capture;
+    }
+    void ColdImport(const QJsonObject& archive){
+        model->BreakLinks();model=0;source=0;dataset=0;tree=0;receiver=0;physical=AxoneNativeProbeBindings{};
+        environment->DestroyModel();Need(environment->CreateModel("NModel"),"learned_replay_new_root");
+        model=dynamic_pointer_cast<UNet>(environment->GetModel());Need(bool(model),"learned_replay_model_type");model->SetGlobalTimeStep(2000);environment->GetTime().SetTime(0);
+        auto imported=NmsdkTools::ImportAxoneNetworkArchive(archive,*model);physical=imported;
+        dataset=physical.dataset;tree=physical.tree;receiver=physical.receiver;source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+        Need(bool(source),"learned_replay_imported_source");
+    }
+    QString Folder(){
+        if(const auto output=std::getenv("TIMELEARNER_EXECUTION_OUTPUT"))return QDir(QString::fromLocal8Bit(output)).filePath(
+            "AxoneManagedTraining/"+QString::fromLatin1(::testing::UnitTest::GetInstance()->current_test_info()->name()));return {};
+    }
+};
+TEST_F(AxoneLearnedReadoutCheck, ManagedExactSurvivesDetachAndSameStorageReplay){
+    Start(Configuration());const auto report=Run();ASSERT_TRUE(trainer->IsTrained());const auto finalRaw=QByteArray::fromStdString(csv.str());
+    const auto archive=Detach(report,true);const auto target=Readout({.01,.08},"target_before_import");EXPECT_EQ(target.raw,finalRaw);
+    const auto prefix=Readout({.01},"prefix");EXPECT_EQ(prefix.metadata["source_events"].toArray().size(),1);
+    ColdImport(archive);EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),archive["graph"].toObject()["identity"].toObject());
+    const auto restored=Readout({.01,.08},"target_after_import");EXPECT_EQ(restored.raw,target.raw);
+    Save("roundtrip.json",QJsonDocument(QJsonObject{{"kind","axone_learned_graph_roundtrip"},{"schema_version",1},
+        {"training_report_sha256",lineage["training_report_sha256"]},{"archive_sha256",archive["sha256"]},
+        {"last_training_csv_sha256",LearnedBytesSha(finalRaw)},{"passive_target_csv_sha256",LearnedBytesSha(target.raw)},
+        {"restored_target_csv_sha256",LearnedBytesSha(restored.raw)},{"all_actual_samples_equal",target.raw==restored.raw && target.raw==finalRaw},
+        {"restored_training_certificate",false},{"classification_evaluated",false}}).toJson());
+}
+TEST_F(AxoneLearnedReadoutCheck, BudgetExhaustedRemainsDiagnosticAfterDetach){
+    auto config=Configuration(4);config.tolerances.sync=.0001;Start(config);const auto report=Run();ASSERT_FALSE(trainer->IsTrained());
+    ASSERT_EQ(report["state"],QJsonValue("BudgetExhausted"));const auto archive=Detach(report,false);const auto target=Readout({.01,.08},"diagnostic_target");
+    EXPECT_EQ(archive["training_attested"],QJsonValue(false));EXPECT_FALSE(transition["training_complete_before_detach"].toBool());
+    EXPECT_TRUE(target.metadata["recognition_verdict"].isNull());EXPECT_FALSE(target.metadata["training_certificate_created"].toBool());
+}
+TEST_F(AxoneLearnedReadoutCheck, FreshProcessReplaysLearnedPhysicsWithThreeSourceEvents){
+    Start(Configuration());const auto report=Run();ASSERT_TRUE(trainer->IsTrained());const auto trainedArchive=Detach(report,true);
+    const auto observed=Readout({.01,.04,.08},"novel_packet");environment->GetTime().SetTime(0);model->Reset();
+    const auto archive=NmsdkTools::ExportAxoneNetworkArchive(physical,lineage);
+    EXPECT_EQ(archive["physical_identity"].toObject()["tree_sha256"],trainedArchive["physical_identity"].toObject()["tree_sha256"]);
+    EXPECT_EQ(archive["physical_identity"].toObject()["receiver_sha256"],trainedArchive["physical_identity"].toObject()["receiver_sha256"]);
+    Save("evaluation-archive.json",QJsonDocument(archive).toJson());QTemporaryDir temporary;ASSERT_TRUE(temporary.isValid());
+    const auto folder=Folder().isEmpty()?temporary.path():Folder();const auto package=folder+"/child-input.json",expected=folder+"/child-expected.csv";
+    const auto actual=folder+"/child.csv",verification=folder+"/child-result.json",childFolder=folder+"/fresh-child";
+    LearnedWrite(package,QJsonDocument(archive).toJson());LearnedWrite(expected,observed.raw);ASSERT_TRUE(QDir().mkdir(childFolder));
+    QProcess child;auto childEnvironment=QProcessEnvironment::systemEnvironment();childEnvironment.insert("TIMELEARNER_EXECUTION_OUTPUT",childFolder);
+    childEnvironment.insert("TIMELEARNER_COMPOSITE_OUTPUT",childFolder+"/native-composite");childEnvironment.insert("AXONE_NETWORK_ARCHIVE_CHILD_INPUT",package);
+    childEnvironment.insert("AXONE_NETWORK_ARCHIVE_CHILD_EXPECTED",expected);childEnvironment.insert("AXONE_NETWORK_ARCHIVE_CHILD_CSV",actual);
+    childEnvironment.insert("AXONE_NETWORK_ARCHIVE_CHILD_RESULT",verification);child.setProcessEnvironment(childEnvironment);
+    child.setProgram(QString::fromStdString(NmsdkTests::PulseLibTestExecutable()));child.setArguments({"--gtest_filter=AxoneNetworkArchiveProcess.FreshImport"});
+    child.setProcessChannelMode(QProcess::MergedChannels);child.start();ASSERT_TRUE(child.waitForStarted(10000));
+    if(!child.waitForFinished(120000)){child.kill();child.waitForFinished(5000);FAIL()<<"owned learned replay child timed out";}
+    const auto log=child.readAll();LearnedWrite(folder+"/child.log",log);ASSERT_EQ(child.exitStatus(),QProcess::NormalExit)<<log.constData();ASSERT_EQ(child.exitCode(),0)<<log.constData();
+    const auto result=LearnedJson(verification);EXPECT_TRUE(result["complete"].toBool());EXPECT_GT(result["missing_derived_images_before"].toInt(),0);
+    EXPECT_NE(result["pid"].toDouble(),double(QCoreApplication::applicationPid()));EXPECT_EQ(LearnedRead(actual),observed.raw);
+    Save("fresh-replay.json",QJsonDocument(QJsonObject{{"kind","axone_learned_fresh_process_replay"},{"schema_version",1},
+        {"training_report_sha256",lineage["training_report_sha256"]},{"training_archive_sha256",trainedArchive["sha256"]},
+        {"evaluation_archive_sha256",archive["sha256"]},{"parent_csv_sha256",LearnedBytesSha(observed.raw)},
+        {"child_csv_sha256",LearnedBytesSha(LearnedRead(actual))},{"all_actual_samples_equal",LearnedRead(actual)==observed.raw},
+        {"training_complete_before_detach",true},{"restored_training_certificate",false},{"classification_evaluated",false}}).toJson());
 }
 }
