@@ -41,6 +41,14 @@ def protected(identity):
     model=copy.deepcopy(identity['model']);zone=next(n for n in model['nodes'] if n['path']=='$.LTZone')
     del zone['parameters']['Threshold'];return model
 
+def observation_window(o,after):
+    require(all(isinstance(o[k],str) and o[k] for k in ('run_id','trial_id','sample_id')) and
+        all(type(o[k]) in (int,float) and math.isfinite(o[k]) for k in ('begin','end','closed_at')) and
+        not after(o['end'],o['begin']+.3) and not after(o['begin']+.3,o['end']) and
+        not after(o['closed_at'],o['end']) and not after(o['end'],o['closed_at']) and
+        len(o['samples'])==601 and o['samples'][0]['time']==o['begin'] and
+        o['samples'][-1]['time']==o['closed_at'],'calibration_native_observation_window')
+
 def capture(path,isi,label,threshold,canonical,audit_identity,helper,after):
     """Check every analogue frame against the common native observation and all raw histories."""
     value=read(path);o=value['observation'];identity=value['physical_identity']
@@ -65,9 +73,10 @@ def capture(path,isi,label,threshold,canonical,audit_identity,helper,after):
         o['frequency_hz']==2000 and o['maximum_samples']==601 and o['armed'] is True and o['complete'] is True and
         o['valid'] is True and o['censored'] is False and o['reason']=='window_closed' and o['evaluation_verdict'] is None and
         o['model_before']==o['model_after']==canonical(identity),'calibration_native_observation_context')
-    require(all(isinstance(o[k],str) and o[k] for k in ('run_id','trial_id','sample_id')) and
-        abs(o['end']-o['begin']-.3)<=1e-12 and o['closed_at']==o['end'] and len(o['samples'])==601,
-        'calibration_native_observation_window')
+    # Native end is begin+duration in binary64, while closed_at is the last
+    # actual integer-clock frame. Match the native roundoff comparison only;
+    # still require exact first/last frame timestamps and the full 601 grid.
+    observation_window(o,after)
     require(o['threshold_potential_source']=={'path':'$.LTZone.Potential','class':zone['class'],
         'sample_phase':'native_after_children','units':'model_units_SI_unverified'},'calibration_wrong_comparator_source')
     rows=[]
@@ -295,6 +304,12 @@ def main():
                     check['calibration_complete'] is True and check['separate_engineering_profile'] is True,
                     'calibration_integrating_control_not_actual')
             if index==0:
+                for change in (lambda value:value.__setitem__('closed_at',value['closed_at']+1/2000),
+                    lambda value:value.__setitem__('end',value['end']+1/2000),
+                    lambda value:value['samples'].pop()):
+                    altered_window=copy.deepcopy(observations[6]);change(altered_window)
+                    rejected(lambda:observation_window(altered_window,after))
+                row['missed_tick_or_incomplete_window_corruptions_rejected']=3
                 # Re-sign mutations to ensure the mathematical/response checks,
                 # rather than the outer digest check, reject forged claims.
                 altered=copy.deepcopy(report['proposal']);altered['threshold']=1.
