@@ -91,7 +91,7 @@ def main():
         pilot, _, pilot_pointer = helper.native_gate(data, args.pilot_pointer, 6, adapter, args)
         dendrite, dendritic_contract, dendritic_pointer = helper.native_gate(data, args.dendritic_pointer, 36, adapter, args)
         require(contract['kind'] == 'axone_typed_source_guard_contract'
-                and contract['protocol_id'] == 'P2-typed-source-guard-v1'
+                and contract['protocol_id'] == 'P2-typed-source-guard-v2'
                 and contract['guard_skipping'] is False and contract['actual_value_checks_every_sample'] is True
                 and contract['deferred_values'] == ['Frequency', 'Delay'], 'source_guard_contract_changed')
         require(pilot_pointer['attempt_relative'] == 'NativeChecks/managed-m4-pilot-full-ec479435-01'

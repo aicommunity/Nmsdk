@@ -59,7 +59,7 @@ def test_ids():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', type=int, choices=(1,), default=1)
+    parser.add_argument('--version', type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     value = {
         'kind': 'axone_typed_source_guard_contract', 'schema_version': 1,

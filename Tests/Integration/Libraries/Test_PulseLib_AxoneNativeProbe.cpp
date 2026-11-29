@@ -303,11 +303,11 @@ protected:
     }
 };
 TEST_F(AxoneReadoutCheck, ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
-    EvaluationPattern();Reset();const auto old=source->PatternDuration.GetData();
+    EvaluationPattern();Reset();const auto old=source->AvgInterval.GetData();ASSERT_GT(old,0.);
     readout.Begin(bindings,EvaluationRequest());model->Calculate();
-    source->PatternDuration=std::nextafter(old,std::numeric_limits<double>::infinity());
+    source->AvgInterval=std::nextafter(old,std::numeric_limits<double>::infinity());
     EXPECT_FALSE(readout.Observe());auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"one_ulp_source");
-    source->PatternDuration=old;Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Frequency=17.;
+    source->AvgInterval=old;Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Frequency=17.;
     EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_frequency");
     Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Delay=.1;
     EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_delay");

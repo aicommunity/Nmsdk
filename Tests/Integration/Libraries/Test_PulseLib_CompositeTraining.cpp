@@ -3915,7 +3915,8 @@ template<class Owner> void WindowSourceRecognition(bool diagnostic=false,bool mu
     f.owner->QueueNativeRecognitionTrial(request);std::optional<NativeRecognitionTrialObservation> observation;std::size_t ticks=0;
     while(!observation && ++ticks<2000){f.model->Calculate();f.environment->IncreaseModelTimeByStep();observation=f.owner->TakeNativeRecognitionTrialResult();
         if(mutateSource && ticks==1){auto generator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(generator);
-            generator->PatternDuration=std::nextafter(generator->PatternDuration.GetData(),std::numeric_limits<double>::infinity());}}
+            ASSERT_GT(generator->AvgInterval.GetData(),0.);
+            generator->AvgInterval=std::nextafter(generator->AvgInterval.GetData(),std::numeric_limits<double>::infinity());}}
     ASSERT_TRUE(observation);
     if(mutateSource){
         EXPECT_FALSE(observation->complete);EXPECT_FALSE(observation->valid);EXPECT_EQ(observation->reason,"recognition_stimulus_control_changed");
