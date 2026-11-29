@@ -43,8 +43,10 @@ def main():
         pointer=read(args.analysis_pointer)
         require(pointer['status']['role']=='analysis' and pointer['status']['analysis_complete'] is True,'verified_analysis_required')
         source=(data/pointer['attempt_relative']).resolve(strict=True);document=read(source/'result.json')
-        require(document['kind']=='axone_conduction_matrix_analysis' and document['mode']=='burst' and
-                document['analysis_complete'] is True and len(document['rows'])==60,'full_burst_analysis_required')
+        followup=document['kind']=='axone_recovery_followup_analysis'
+        expected=72 if followup else 60
+        require((followup or (document['kind']=='axone_conduction_matrix_analysis' and document['mode']=='burst')) and
+                document['analysis_complete'] is True and len(document['rows'])==expected,'full_burst_analysis_required')
         rows=document['rows'];require(all(row['capture_valid'] for row in rows),'invalid_capture_in_figure_input')
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache'/'matplotlib3107')
         import matplotlib
@@ -63,50 +65,59 @@ def main():
             plt.close(figure)
         carriers=('NAxoneChain','NAxoneChainAndDelay');frequencies=(20000,40000,100000)
         lookup={(row['carrier'],row['frequency_hz'],row['segments'],row['pattern']):row for row in rows}
-        require(len(lookup)==60,'duplicate_figure_case')
-        figure,axes=plt.subplots(1,2,figsize=(10,4),layout='constrained')
-        for ax,carrier in zip(axes,carriers):
+        require(len(lookup)==expected,'duplicate_figure_case')
+        figure,axes=plt.subplots(2,2,figsize=(10,7),layout='constrained')
+        for column,carrier in enumerate(carriers):
             for frequency in frequencies:
                 points=[lookup[carrier,frequency,n,'single'] for n in (1,3,7,15,31)]
-                require(all(p['association']['complete_one_to_one'] and len(p['association']['certain_lags_s'])==1 for p in points),
-                        'single_event_latency_not_identified')
-                ax.plot([p['segments'] for p in points],[1000*p['association']['certain_lags_s'][0] for p in points],
+                axes[0,column].plot([p['segments'] for p in points],[p['output_count'] for p in points],marker='o',label=f'{frequency//1000} кГц')
+                identified=[p for p in points if p['association']['complete_one_to_one'] and len(p['association']['certain_lags_s'])==1]
+                axes[1,column].plot([p['segments'] for p in identified],[1000*p['association']['certain_lags_s'][0] for p in identified],
                         marker='o',markersize=4,label=f'{frequency//1000} кГц')
-            ax.set(title=carrier,xlabel='Число сегментов',ylabel='Разность фронтов, мс');ax.grid(alpha=.25);ax.legend(frameon=False)
-        figure.suptitle('Одиночный импульс: измеренная задержка')
+            for row in (0,1):
+                ax=axes[row,column];ax.set(xlabel='Число узлов',xlim=(0,33));ax.grid(alpha=.25);ax.legend(frameon=False)
+            axes[0,column].set(title=carrier,ylabel='Выходных событий на один вход');axes[0,column].set_yticks([0,1])
+            axes[1,column].set_ylabel('Разность фронтов, мс')
+            missing=[n for n in (1,3,7,15,31) if all(lookup[carrier,f,n,'single']['output_count']==0 for f in frequencies)]
+            for n in missing:axes[1,column].text(n,.8,'нет',ha='center',color='#a12622',transform=axes[1,column].get_xaxis_transform())
+        figure.suptitle('Одиночный импульс: сохранность и измеренная задержка')
+        figure.supxlabel('Задержка показана только для полного однозначного ответа. «Нет»: выходного события нет; задержка не определена.',fontsize=9)
         save(figure,'single_latency_vs_length')
-        patterns=('span25','span480','m4_isi2ms','m4_isi5ms','m16_isi2ms')
-        labels={'span25':'Ист. 25','span480':'Ист. 480','m4_isi2ms':'M4 / 2','m4_isi5ms':'M4 / 5','m16_isi2ms':'M16 / 2'}
+        patterns=('span25','span480','m2_isi2ms','m4_isi2ms','m4_isi5ms','m8_isi2ms','m16_isi2ms') if followup else ('span25','span480','m4_isi2ms','m4_isi5ms','m16_isi2ms')
+        labels={'single':'Одиночный','span25':'Ист. 25','span480':'Ист. 480','m2_isi2ms':'M2 / 2','m4_isi2ms':'M4 / 2','m4_isi5ms':'M4 / 5','m8_isi2ms':'M8 / 2','m16_isi2ms':'M16 / 2'}
         cells=[[lookup[carrier,f,3,pattern] for f in frequencies for pattern in patterns] for carrier in carriers]
         ratios=[[p['output_count']/p['input_count'] for p in line] for line in cells]
-        figure,ax=plt.subplots(figsize=(13,3.5),layout='constrained')
+        figure,ax=plt.subplots(figsize=(16 if followup else 13,3.5),layout='constrained')
         ax.imshow(ratios,vmin=0,vmax=max(1.,max(max(line) for line in ratios)),cmap='Blues',aspect='auto')
         for y,line in enumerate(cells):
             for x,p in enumerate(line):
                 ambiguous=p['association']['ambiguous'];text=f"{p['output_count']}/{p['input_count']}"+('*' if ambiguous else '')
                 ax.text(x,y,text,ha='center',va='center',color='white' if ratios[y][x]>.6 else 'black')
                 if p['association']['complete_one_to_one']:ax.add_patch(Rectangle((x-.49,y-.49),.98,.98,fill=False,lw=1.5,edgecolor='#2b8c58'))
-        ax.set_xticks(range(15),[f'{labels[p]}\n{f//1000} кГц' for f in frequencies for p in patterns],rotation=40,ha='right')
+        ax.set_xticks(range(3*len(patterns)),[f'{labels[p]}\n{f//1000} кГц' for f in frequencies for p in patterns],rotation=40,ha='right')
         ax.set_yticks(range(2),carriers);ax.set_title('Число фронтов выхода / число фронтов входа, три сегмента')
         figure.supxlabel('* Неоднозначная временная связь. Рамка: полная однозначная связь. Количество само по себе её не доказывает.',fontsize=9)
         save(figure,'burst_event_counts')
-        figure,axes=plt.subplots(2,2,figsize=(10,6),layout='constrained')
-        for y,carrier in enumerate(carriers):
-            for x,pattern in enumerate(('span25','m16_isi2ms')):
-                p=lookup[carrier,20000,3,pattern];ax=axes[y,x]
-                groups=[p['source_events']]+[s['events'] for s in p['segment_events']]
-                for level,events in enumerate(groups):
-                    times=[event['onset_tick']/20. for event in events]
-                    ax.vlines(times,level-.25,level+.25,color=('black' if level==0 else '#2878a0'),linewidth=1.5)
-                ax.set_yticks(range(4),['Источник','Сегмент 1','Сегмент 2','Сегмент 3'])
-                ax.set(xlim=(0,50),ylim=(3.6,-.6),xlabel='Время от начала пробы, мс',title=f'{carrier}\n{labels[pattern]}, 20 кГц')
-                ax.grid(axis='x',alpha=.2)
-        figure.suptitle('Фактические фронты коротких пачек; причинные пары не назначены')
-        save(figure,'dense_burst_event_rasters')
+        for full in (True,False):
+            figure,axes=plt.subplots(4,2,figsize=(12,10),layout='constrained')
+            for y,pattern in enumerate(('single','span25','m16_isi2ms','span480')):
+                for x,carrier in enumerate(carriers):
+                    p=lookup[carrier,20000,3,pattern];ax=axes[y,x]
+                    groups=[p['source_events']]+[s['events'] for s in p['segment_events']]
+                    for level,events in enumerate(groups):
+                        times=[event['onset_tick']/20. for event in events]
+                        ax.vlines(times,level-.25,level+.25,color=('black' if level==0 else '#2878a0'),linewidth=1.5)
+                    ax.set_yticks(range(4),['Источник','Узел 1','Узел 2','Узел 3'])
+                    end=(750 if pattern=='span480' else 250) if full else (550 if pattern=='span480' else 60)
+                    ax.set(xlim=(0,end),ylim=(3.6,-.6),xlabel='Время от начала пробы, мс',title=f'{carrier}; {labels[pattern]}, 20 кГц')
+                    ax.grid(axis='x',alpha=.2)
+            figure.suptitle('Фактические фронты: полные окна записи' if full else 'Фактические фронты: увеличение области ответа')
+            figure.supxlabel('На каждом узле наблюдается весь входной поток. Причинные пары не назначены.',fontsize=9)
+            save(figure,'conduction_full_windows' if full else 'dense_burst_event_rasters')
         versions={name:importlib.metadata.version(name) for name in ('matplotlib','numpy','Pillow','contourpy','fonttools','kiwisolver')}
         result.update(analysis_complete=True,files=files,renderer={'python':sys.version,'executable':sys.executable,
             'backend':matplotlib.get_backend(),'versions':versions},input_result_sha256=sha(source/'result.json'),
-            input_archive_manifest_sha256=pointer['manifest']['sha256'],source_commit=document['source_commit'],
+            input_archive_manifest_sha256=pointer['manifest']['sha256'],source_commit=document['source_commit'],input_kind=document['kind'],
             claim_scope='Plots of verified observations; no additional physical run, causal assignment, learning or carrier acceptance.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     write(output/'result.json',result)
