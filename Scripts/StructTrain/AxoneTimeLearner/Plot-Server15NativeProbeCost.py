@@ -27,6 +27,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','analysis-pointer','gate-pointer','archive-adapter','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256','analysis-producer-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--auxiliary-profile',action='store_true',help='Explicitly render the preliminary single-case relink without accepting the full group.')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter)==args.archive_adapter_sha256,'cost_plot_archive_adapter_changed')
@@ -34,16 +35,22 @@ def main():
     data,_,_=adapter.root_identity(args.data_root,args.archive_id);output=args.output.resolve()
     require(output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_cost_figures_required');output.mkdir(parents=True)
     result={'kind':'axone_native_probe_cost_figures','schema_version':1,'analysis_complete':False,'scientific_verdict':None,
-        'model_executed':False,'png_visual_qa_performed':False,'producer_sha256':sha(Path(__file__)),'files':[]}
+        'model_executed':False,'png_visual_qa_performed':False,'producer_sha256':sha(Path(__file__)),'files':[],
+        'auxiliary_profile_only':args.auxiliary_profile,'full_thirteen_case_group_accepted':False if args.auxiliary_profile else None}
     try:
         for pointer in (args.analysis_pointer,args.gate_pointer):
             adapter.verify(argparse.Namespace(data_root=data,archive_id=args.archive_id,verify_pointer=pointer,maximum_bytes=8*1024**3,maximum_files=20000))
         ap,gp=read(args.analysis_pointer),read(args.gate_pointer);analysis=read(data/ap['attempt_relative']/'result.json');gate=data/gp['attempt_relative']
         require(ap['status']['analysis_complete'] is True and analysis['analysis_complete'] is True and
-            analysis['kind']=='axone_native_probe_cost_analysis' and analysis['producer_sha256']==args.analysis_producer_sha256 and
+            analysis['kind']==('axone_auxiliary_probe_cost_analysis' if args.auxiliary_profile else 'axone_native_probe_cost_analysis') and analysis['producer_sha256']==args.analysis_producer_sha256 and
             analysis['input_manifest_sha256']==gp['manifest']['sha256'] and len(analysis['rows'])==6 and
             analysis['all_six_full_windows_equal_to_accepted_prefix'] is True and gp['status']['native_checks_passed'] is True,
             'matching_complete_cost_audit_required')
+        if args.auxiliary_profile:
+            native=read(gate/'result.json')
+            require(analysis['auxiliary_profile_only'] is True and analysis['full_thirteen_case_group_accepted'] is False and
+                native['auxiliary_diagnostic_only'] is True and native['acceptance_build'] is False and native['expected_cases']==1,
+                'explicit_auxiliary_cost_scope_required')
         source=gate/'native-gate/native/AxoneManagedPilot/probe_cost/run0.csv'
         require(sha(source)==analysis['rows'][0]['raw_sha256']==analysis['accepted_prefix_sha256'],'cost_plot_primary_changed')
         with source.open(encoding='utf-8',newline='') as stream:rows=[{k:float(v) for k,v in row.items()} for row in csv.DictReader(stream)]
@@ -73,7 +80,8 @@ def main():
                 axis.set_xlim(*limits);axis.grid(alpha=.22);axis.legend(loc='upper left',bbox_to_anchor=(1.01,1.),fontsize=8)
                 for tick in analysis['rows'][0]['source_ticks']:axis.axvline(tick/20.,color='#888888',alpha=.2,lw=.7)
             fig.text(.09,.035,'Все шесть полных таблиц побайтово совпадают между собой и с префиксом принятого пилота M=4. Показана run0.\n'
-                'На полном окне сохранены 3001 отсчёт и вся пачка на каждом пути; увеличенный вид не заменяет полного окна.',fontsize=9)
+                +('Вспомогательная перелинковка одного теста; полная группа 13 не принята.' if args.auxiliary_profile else
+                  'На полном окне сохранены 3001 отсчёт и вся пачка на каждом пути; увеличенный вид не заменяет полного окна.'),fontsize=9)
             result['files']+=save(fig,output,'signals_'+name,plt)
         fig,axes=plt.subplots(2,1,figsize=(14,9));fig.subplots_adjust(left=.09,right=.96,bottom=.16,top=.89,hspace=.55)
         fig.suptitle('Измеренные затраты одной физической схемы: три пары окон\nТаймеры выключены / включены; физический расчёт и все проверки сохранены',fontsize=13,y=.97)
@@ -88,7 +96,8 @@ def main():
         axes[1].set_xticks(range(3),['Пара 1','Пара 2','Пара 3']);axes[1].set_ylabel('Проверки Observe + Finish, мс');axes[1].grid(axis='y',alpha=.2);axes[1].legend(ncol=2,fontsize=8)
         counters=timed[0]['counters']
         fig.text(.09,.035,f"Check в каждом измеренном окне: {counters['checks']}. Первое измеренное окно: полных чтений дерева {counters['tree_full_reads']}, получателя {counters['receiver_full_reads']}.\n"
-            'Три пары одной схемы измеряют вариацию времени. Это не независимые обучения и не результат ещё не выполненной оптимизации.',fontsize=9)
+            +('Вспомогательная перелинковка одного теста; полная группа 13 не принята. Это профиль до оптимизации.' if args.auxiliary_profile else
+              'Три пары одной схемы измеряют вариацию времени. Это не независимые обучения и не результат ещё не выполненной оптимизации.'),fontsize=9)
         result['files']+=save(fig,output,'measured_cost',plt)
         require(len(result['files'])==6 and sum(f['path'].endswith('.png') for f in result['files'])==3,'cost_figure_inventory_incomplete')
         result.update(analysis_complete=True,analysis_manifest_sha256=ap['manifest']['sha256'],gate_manifest_sha256=gp['manifest']['sha256'],
