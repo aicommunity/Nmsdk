@@ -127,8 +127,12 @@ def run(controls):
         reference=store(out/'catalog.json',archive)
         catalog_path=archive/q['catalog_relative_path']
         assert catalog_path.parent == archive/'experiments/2026-11-29' and not catalog_path.exists()
-        catalog_path.write_bytes((out/'catalog.json').read_bytes())
-        assert file_record(catalog_path)['sha256'] == reference['sha256']
+        catalog_raw=(out/'catalog.json').read_bytes()
+        catalog_path.write_bytes(catalog_raw)
+        # This is our newly written metadata. CIFS can refresh stat attributes
+        # during first access; bind its known bytes instead of weakening any
+        # immutable-source provenance check.
+        assert catalog_path.read_bytes()==catalog_raw and hashlib.sha256(catalog_raw).hexdigest()==reference['sha256']
         write(out/'terminal.json',dict(execution='completed',validity='bytes_and_closure_verified',catalog=reference,catalog_relative_path=q['catalog_relative_path'],
             logical_members=len(bundle['members']),archive_bytes=bundle['archive_bytes'],source_files_not_deleted=True,independent_primary_readback_complete=False,
             temporal_figures_complete=False,new_Train=False,scientific_verdict=None))
@@ -141,10 +145,53 @@ def run(controls):
         if lease is not None:registry.release(lease['token'],note='Owned I/O archiver stopped; no model process launched')
 
 
+def finalize_existing(controls):
+    """Finalize already stored bytes on M40, retaining a failed producer run."""
+    controls=Path(controls).resolve(strict=True);q=load(controls/'request.json')
+    base=Path('/media/user/Data/TimeLearnerRefactor');out=Path(q['output'])
+    assert q['kind']=='timelearner_closed_matrix_catalog_finalization'and q['schema_version']==1
+    assert controls.parent==base/'requests'and out.parent==base/'readbacks'and not out.exists()
+    nas=Path('/media/user/Data/Nmsdk-StructTrainExpArchive')
+    assert load(nas/'archive.root.json')['authoritative_root']==str(nas)
+    old=nas/q['source_catalog_relative_path']
+    assert old.parent==nas/'experiments/2026-11-29'
+    raw=old.read_bytes();assert hashlib.sha256(raw).hexdigest()==q['source_catalog_sha256']
+    original=json.loads(raw);assert original['kind']=='timelearner_closed_frozen_cadence_primary'and original['complete_conditions']==8 and original['complete_observations']==64
+    sys.dont_write_bytecode=True;sys.path.insert(0,q['actor'])
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve,store
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    out.mkdir()
+    try:
+        sources={name:resolve(reference,nas)for name,reference in original['objects'].items()}
+        assert set(sources)=={'primary.tar.xz','bundle.json','primary-bundle-proof.json'}
+        bundle=load(sources['bundle.json']);proof=load(sources['primary-bundle-proof.json'])
+        assert bundle['archive_sha256']==original['objects']['primary.tar.xz']['sha256']
+        assert bundle['archive_bytes']==original['objects']['primary.tar.xz']['bytes']
+        assert len(bundle['members'])==original['logical_members']
+        assert proof['collection_status']=='completed'and proof['original_files_rewritten']is False
+        for field in ['before','after']:
+            assert len(proof[field])>=8 and all(row['observation']['all_processes_closed']for row in proof[field])
+        assert[ r['observation']['binding']for r in proof['before'] ]==[ r['observation']['binding']for r in proof['after'] ]
+        catalog={**original,'publication_status':'published_bytes_and_closure_pending_independent_reader',
+            'publication_finalization':dict(original_catalog=file_record(old),failed_attempt_preserved=q['failed_attempt'],
+                producer_root=q['producer_root'],stored_objects_reread_on_M40=True,archive_repacked=False,new_Train=False)}
+        write(out/'catalog.json',catalog);reference=store(out/'catalog.json',nas)
+        target=nas/q['catalog_relative_path'];assert target.parent==old.parent and not target.exists()
+        new_raw=(out/'catalog.json').read_bytes();target.write_bytes(new_raw)
+        assert target.read_bytes()==new_raw and file_record(target)['sha256']==reference['sha256']
+        write(out/'terminal.json',dict(execution='completed',validity='stored_bytes_and_closure_verified',catalog=reference,
+            catalog_relative_path=q['catalog_relative_path'],archive_members=len(bundle['members']),archive_bytes=bundle['archive_bytes'],
+            independent_primary_readback_complete=False,temporal_figures_complete=False,archive_repacked=False,new_Train=False,scientific_verdict=None))
+    except BaseException as error:
+        write(out/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),scientific_verdict=None));raise
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--controls',required=True)
-    run(p.parse_args().controls)
+    p.add_argument('--finalize-only',action='store_true')
+    args=p.parse_args()
+    (finalize_existing if args.finalize_only else run)(args.controls)
 
 
 if __name__=='__main__':main()
