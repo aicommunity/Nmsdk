@@ -63,6 +63,9 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
     from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
     assert file_record(Path(__file__))['sha256'] == q['worker_sha256']
+    if version==3:
+        assert file_record(controls/'frequency_comparison.py')['sha256']==q['frequency_helper_sha256']
+        from frequency_comparison import retime_declared_cold_job
     request_sha256 = file_record(controls/'request.json')['sha256']
     actor_before = _source_snapshot(actor, q['actor_commit'])
     metadata.mkdir()
@@ -200,12 +203,14 @@ def run(controls):
                 policy=0 if row['name'].endswith('-legacy')else 2
                 assert row['n0_length_proposals']==policy
                 assert job['configuration']['search'].get('maximum_n0_length_proposals',0)==policy
-            signature = deepcopy(job)
+            if version==3:
+                signature,clock_report=retime_declared_cold_job(job,2000,job['configuration']['run_id'])
+                write(metadata/(row['name']+'-sampling-normalization.json'),clock_report)
+            else:
+                signature = deepcopy(job)
             for key in ['sha256','owner_class']:
                 signature.pop(key)
             config = signature['configuration'];config.pop('run_id')
-            if version==3:
-                config['model'].pop('frequency_hz')
             for key in ['branch','allocated_cable_lengths','normalization']:
                 config['model'].pop(key)
             config['search'].pop('maximum_n0_length_proposals',None)
