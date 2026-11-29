@@ -28,6 +28,23 @@ def write(path, value):
         stream.write('\n')
 
 
+def live_output_bytes(root):
+    """Charge logical file bytes on Windows without POSIX st_blocks.
+
+    Missing descendants are an expected atomic-rename race. A missing root,
+    permission failure or other I/O failure still stops the owning job.
+    """
+    root=Path(root);root.stat();total=0
+    def walk_error(error):
+        if not(isinstance(error,FileNotFoundError)and error.filename is not None and Path(error.filename)!=root):
+            raise error
+    for directory,_,files in os.walk(root,followlinks=False,onerror=walk_error):
+        for name in files:
+            try:total+=(Path(directory)/name).lstat().st_size
+            except FileNotFoundError:continue
+    return total
+
+
 def run(controls):
     sys.dont_write_bytecode = True
     controls = Path(controls).resolve(strict=True)
@@ -44,7 +61,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.windows_process import execute
     from Scripts.StructTrain.TimeLearner.process_runner import _environment, verify_runtime
     from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution, validate_job
-    from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
+    from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
     api, kernel = _kernel()
     write(out/'owner.json', dict(pid=os.getpid(), **api.identity(kernel.GetCurrentProcess())))
@@ -66,7 +83,7 @@ def run(controls):
                 assert time.monotonic()-started < q['maximum_worker_seconds'], 'cold_frequency_whole_worker_budget'
                 assert shutil.disk_usage(base).free >= q['minimum_free_bytes'], 'cold_frequency_disk_floor'
                 try:
-                    used = _allocated_output_bytes(out)
+                    used = live_output_bytes(out)
                 except FileNotFoundError:
                     continue  # Atomic capture/progress renames are checked again next tick.
                 assert used <= q['maximum_output_bytes'], 'cold_frequency_output_ceiling'
