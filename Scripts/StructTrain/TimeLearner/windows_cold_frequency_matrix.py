@@ -59,7 +59,8 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.runtime import file_record, source_closure, build_flags, runtime_content_identity, digest_json
     from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import _kernel, live, task
     from Scripts.StructTrain.TimeLearner.windows_process import execute
-    from Scripts.StructTrain.TimeLearner.process_runner import _environment, verify_runtime
+    from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
+    from Scripts.StructTrain.TimeLearner.native_gate import _environment
     from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution, validate_job
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
@@ -230,4 +231,14 @@ def run(controls):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--controls', required=True)
-    run(parser.parse_args().controls)
+    args=parser.parse_args()
+    try:
+        run(args.controls)
+    except BaseException as error:
+        # pythonw has no inherited console. Preserve imports/bootstrap failures
+        # before run() has reached its normal owned-job exception boundary.
+        q=load(Path(args.controls)/'request.json');out=Path(q['output'])
+        if out.parent==Path('D:/Projects/TimeLearnerWorker/jobs')and out.is_dir()and not(out/'failure.json').exists():
+            write(out/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),stage='bootstrap',
+                native_execution_attested=False,scientific_verdict=None))
+        raise
