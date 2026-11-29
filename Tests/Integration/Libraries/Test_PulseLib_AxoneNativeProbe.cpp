@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/AxoneNativeProbe.h"
+#include "TimeLearner/AxoneNativeReadout.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
 #include "TimeLearner/StorageProfiles.h"
@@ -181,5 +182,95 @@ TEST_F(AxoneNativeProbeCheck, ReportsSharedChannelIntegrationBoundsForBothPilotC
     }
     Save("integration_bounds.json",QJsonDocument(QJsonObject{{"kind","axone_pilot_channel_admission"},{"frequency_hz",20000},
         {"rows",rows},{"model_calculated",false},{"claim_scope","Shared explicit-channel coefficient bounds only; no global nonlinear stability or causal interpretation of negative excursions."}}).toJson());
+}
+
+class AxoneReadoutCheck:public AxoneNativeProbeCheck {
+protected:
+    AxoneNativeReadout readout;
+    const std::vector<double> evaluationIsi{.01,.04,.08};
+    void EvaluationPattern(){
+        MDMatrix<double> pattern;pattern.Assign(3,1,0.);for(int i=0;i<3;++i)pattern(i,0)=evaluationIsi[i];
+        dataset->MaxSpikesPerFeature=3;dataset->MatrixData=pattern;dataset->Build();
+        source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);Need(bool(source),"readout_source_factory");
+        dataset->StateGeneration=2;dataset->Delay=2.;dataset->LoopSamples=false;dataset->AdvanceSampleAfterBurst=false;
+        source->Amplitude=1.;source->PulseLength=.001;source->FrequencyDeviation=0.;source->UseTransitSignal=false;source->UsePatternOutput=false;
+        const auto marker=model->OperationFailureSequence();model->Init();Reset();Need(!model->HasOperationFailureSince(marker),"readout_pattern_initialization");
+    }
+    AxoneNativeReadoutRequest EvaluationRequest(){
+        const auto frozen=InspectAxoneNativeModel(bindings);AxoneNativeReadoutRequest r;
+        r.runId="readout_engineering";r.trialId="trial"+std::to_string(serial++);r.sourceIsi=evaluationIsi;r.endTick=600;
+        r.expectedTreeSha256=frozen["tree_sha256"].toString().toStdString();r.expectedReceiverSha256=frozen["receiver_sha256"].toString().toStdString();return r;
+    }
+    QJsonArray EventJson(const std::vector<AxonePulseEvent>& events){
+        QJsonArray result;for(const auto& event:events)result.append(QJsonObject{{"onset_tick",int(event.onsetTick)},
+            {"end_tick",int(event.endTick)},{"peak",event.peak},{"right_censored",event.rightCensored}});return result;
+    }
+    void RecordReadout(const AxoneNativeReadoutResult& result,const std::string& artifact){
+        QJsonArray terminals,reasons;for(const auto& events:result.terminalEvents)terminals.append(EventJson(events));
+        for(const auto& reason:result.reasons)reasons.append(QString::fromStdString(reason));
+        Save(artifact+".json",QJsonDocument(QJsonObject{{"kind","axone_native_readout_check"},{"schema_version",1},
+            {"capture_complete",result.captureComplete},{"samples",int(result.samples)},{"identity",result.identity},
+            {"tree_model_identity",result.treeModelIdentity},{"receiver_model_identity",result.receiverModelIdentity},
+            {"tree_model_identity_after",result.treeModelIdentityAfter},{"receiver_model_identity_after",result.receiverModelIdentityAfter},
+            {"stimulus",result.stimulus},{"source_events",EventJson(result.sourceEvents)},
+            {"terminal_events",terminals},{"neuron_events",EventJson(result.neuronEvents)},{"reasons",reasons},
+            {"training_performed",false},{"recognition_verdict",QJsonValue(QJsonValue::Null)},
+            {"training_certificate_created",false}}).toJson());
+    }
+    AxoneNativeReadoutResult RunReadout(AxoneNativeReadoutRequest request,const std::string& artifact,
+        std::function<void()> afterBegin={}){
+        Reset();std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)
+            <<"tick,time,source,path1,path2,soma1,soma2,lt_input,neuron_output\n";
+        request.onSample=[&](const AxoneNativeSample& sample){csv<<sample.tick<<','<<sample.time<<','<<sample.source;
+            for(double value:sample.terminals)csv<<','<<value;for(double value:sample.somas)csv<<','<<value;
+            csv<<','<<sample.decisionPotential<<','<<sample.neuronOutput<<'\n';};
+        const auto end=request.endTick;readout.Begin(bindings,std::move(request));if(afterBegin)afterBegin();
+        for(unsigned tick=0;tick<=end;++tick){model->Calculate();if(!readout.Observe())break;environment->IncreaseModelTimeByStep();}
+        const auto result=readout.Finish();Save(artifact+".csv",QByteArray::fromStdString(csv.str()));RecordReadout(result,artifact);return result;
+    }
+};
+TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
+    EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
+    const auto result=RunReadout(EvaluationRequest(),"three_source_two_paths");
+    ASSERT_TRUE(result.captureComplete);EXPECT_EQ(result.samples,601u);ASSERT_EQ(result.sourceEvents.size(),3u);
+    EXPECT_EQ(result.sourceEvents[0].onsetTick,20u);EXPECT_EQ(result.sourceEvents[1].onsetTick,100u);EXPECT_EQ(result.sourceEvents[2].onsetTick,260u);
+    EXPECT_EQ(result.terminalEvents.size(),2u);EXPECT_EQ(result.identity,before);EXPECT_EQ(InspectAxoneNativeModel(bindings),before);
+    EXPECT_EQ(result.treeModelIdentity,result.treeModelIdentityAfter);EXPECT_EQ(result.receiverModelIdentity,result.receiverModelIdentityAfter);
+    // The training probe retains its M-source/M-path admission requirements.
+    Reset();auto training=Request();training.sourceIsi=evaluationIsi;
+    EXPECT_THROW(probe.Begin(bindings,std::move(training)),std::invalid_argument);
+}
+TEST_F(AxoneReadoutCheck, SilentReceiverIsACompleteObservationWithNoRecognitionClaim){
+    EvaluationPattern();auto zone=receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(zone);zone->Threshold=100.;model->Init();Reset();
+    const auto result=RunReadout(EvaluationRequest(),"silent_receiver");
+    ASSERT_TRUE(result.captureComplete);EXPECT_EQ(result.samples,601u);EXPECT_TRUE(result.neuronEvents.empty());EXPECT_TRUE(result.reasons.empty());
+}
+TEST_F(AxoneReadoutCheck, RejectsChangedFrozenReceiverBeforeObservation){
+    EvaluationPattern();auto request=EvaluationRequest();auto zone=receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(zone);
+    zone->Threshold=2.;model->Init();Reset();EXPECT_THROW(readout.Begin(bindings,std::move(request)),std::invalid_argument);EXPECT_FALSE(readout.Running());
+}
+TEST_F(AxoneReadoutCheck, DetectsPatternMutationDuringReadout){
+    EvaluationPattern();const auto result=RunReadout(EvaluationRequest(),"pattern_mutation",[&]{dataset->MatrixData(1,0)=.03;});
+    EXPECT_FALSE(result.captureComplete);EXPECT_FALSE(result.reasons.empty());
+}
+TEST_F(AxoneReadoutCheck, DetectsFrozenAxonEditDuringReadout){
+    EvaluationPattern();const auto result=RunReadout(EvaluationRequest(),"axon_edit",[&]{
+        auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);Need(bool(delay),"readout_delay_fixture");delay->DelayTime=.003;});
+    EXPECT_FALSE(result.captureComplete);EXPECT_FALSE(result.reasons.empty());
+}
+TEST_F(AxoneReadoutCheck, DetectsMissingTickAndRootReset){
+    EvaluationPattern();readout.Begin(bindings,EvaluationRequest());model->Calculate();ASSERT_TRUE(readout.Observe());
+    environment->IncreaseModelTimeByStep();environment->IncreaseModelTimeByStep();model->Calculate();EXPECT_FALSE(readout.Observe());
+    const auto missed=readout.Finish();EXPECT_FALSE(missed.captureComplete);RecordReadout(missed,"missing_tick");
+    Reset();readout.Begin(bindings,EvaluationRequest());model->Reset();model->Calculate();EXPECT_FALSE(readout.Observe());
+    const auto reset=readout.Finish();EXPECT_FALSE(reset.captureComplete);RecordReadout(reset,"unexpected_reset");
+}
+TEST_F(AxoneReadoutCheck, IncompleteWindowSinkFailureAndReusedTrialRemainInvalid){
+    EvaluationPattern();const auto request=EvaluationRequest();readout.Begin(bindings,request);model->Calculate();ASSERT_TRUE(readout.Observe());
+    const auto partial=readout.Finish();EXPECT_FALSE(partial.captureComplete);RecordReadout(partial,"partial_window");
+    Reset();EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);auto failing=EvaluationRequest();
+    failing.onSample=[](const AxoneNativeSample&){throw std::runtime_error("readout_fixture_sink_failure");};
+    readout.Begin(bindings,failing);model->Calculate();EXPECT_FALSE(readout.Observe());
+    const auto failed=readout.Finish();EXPECT_FALSE(failed.captureComplete);RecordReadout(failed,"sink_failure");
 }
 }
