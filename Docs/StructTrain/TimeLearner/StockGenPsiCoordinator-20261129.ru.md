@@ -148,6 +148,34 @@ Primary quantity lease оплачивает только локальную за
 принимающего деревья каталогов и запрещающего оплату чужой FS локальным
 дисковым пределом.
 
+Минимальная память controller зависит от операции: admission-only допускает
+1ГиБ controller + неизменные8ГиБ native, то есть настоящую совокупную
+quantity reservation9ГиБ для шести preflight и48 коротких L1 controls.
+Для cases с Train/full-history audit минимум controller остаётся16ГиБ;
+прежний admission с16ГиБ также допустим. Фактический contained controller
+должен точно совпадать с request, а native budget и все capacity/ownership
+проверки сохраняются. Это объявленные пределы, не измерение RSS.
+
+`resource_registry` может указывать только непосредственно в execution_root
+на `resource-reservations.sqlite3` либо
+`resource-reservations-<suffix>.sqlite3`, где непустой suffix состоит из
+`A-Z`, `a-z`, цифр, `_` и `-`. Политика остаётся `existing_pool_v2`:
+открывается только уже существующий schema2 pool с прежними проверками
+worker/filesystem/schema/capacity, без создания или изменения capacity.
+Primary, Data2 volume и root volume — разные роли и разные paths.
+Имя пула и controller memory не являются scientific factors:
+`_matrix_input` и condition fingerprints их не включают. Shared-admission
+всё равно связан с точным старым request; прежние handoff проверяются
+по его исходным volume/root registries, без подстановки текущего pool.
+
+Отдельный pool сам по себе не гарантирует общий RAM budget машины.
+Для дополнительного pool на M40 caller обязан явно зафиксировать
+физическое разделение32ГиБ legacy +10ГиБ auxiliary +4ГиБ system/control
+и держать существующий exclusive report I/O lease на всю попытку.
+Это политика данного размещения, а не универсальные ёмкости других
+исполнителей. Координатор не создаёт auxiliary pool, не назначает
+разделение памяти машины и не меняет работающий Count.
+
 Root metadata и outputs conversion/threshold дополнительно покрываются одним
 настоящим **whole-root schema4 disk-only lease**. Новый обязательный
 `root_volume_registry` расположен в execution_root на local ext4;
@@ -339,6 +367,13 @@ Test данного блока всё ещё не выполнены. Root ledge
 неопределённый COMMIT и запрет дополнительной записи после него. Они не
 являются научным admission шести условий.
 
+После этой серверной приёмки добавлены ещё пять declaration/quantity tests:
+admission1ГиБ против cases16ГиБ, совместимость прежнего16ГиБ admission,
+строгие имена/расположение и разные роли registries, настоящая SQLite
+reservation9ГиБ с отказом capacity8ГиБ, административная независимость
+shared matrix identity от controller/pool. Эти новые тесты локально не
+выполнялись; их серверная проверка pending. Они не запускают native/model.
+
 Однократная серверная подготовка root ledger использует существующий API
 (в текущей задаче этот код не выполнялся):
 
@@ -346,7 +381,7 @@ Test данного блока всё ещё не выполнены. Root ledge
 from pathlib import Path
 from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
 base = Path(actual_execution_root)
-pool = Reservations.open_existing(base / 'resource-reservations.sqlite3')
+pool = Reservations.open_existing(Path(actual_resource_registry))  # exact request path
 root_capacity_bytes = 4 * 1024**3  # bounded private outputs, not primary32GiB
 assert root_capacity_bytes <= pool.capacity['disk_bytes']
 path = base / 'root-volume-reservations.sqlite3'

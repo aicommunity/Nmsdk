@@ -122,6 +122,50 @@ class TrustedRequest(unittest.TestCase):
         q=request();q['shared_admission']=None
         with self.assertRaises(EvidenceError):subject.validate_request(q)
 
+    def test_small_admission_controller_does_not_relax_full_history_cases(self):
+        q=request('admission');q['limits']['controller_memory_bytes']=GIB
+        self.assertEqual(subject.validate_request(q)['limits']['controller_memory_bytes'],GIB)
+        q['limits']['controller_memory_bytes']=GIB-1
+        with self.assertRaisesRegex(EvidenceError,'limit_contract'):subject.validate_request(q)
+        q=request();q['limits']['controller_memory_bytes']=GIB
+        with self.assertRaisesRegex(EvidenceError,'limit_contract'):subject.validate_request(q)
+
+    def test_original_sixteen_GiB_admission_and_cases_remain_valid(self):
+        for operation in ('admission','cases'):
+            with self.subTest(operation=operation):
+                q=request(operation);before=deepcopy(q)
+                self.assertEqual(subject.validate_request(q),before)
+                self.assertEqual(q['limits']['controller_memory_bytes'],16*GIB)
+
+    def test_existing_pool_filename_is_direct_narrow_and_not_a_volume_role(self):
+        for name in ('resource-reservations.sqlite3','resource-reservations-GenPsi_aux-20261129.sqlite3'):
+            q=request('admission');q['resource_registry']=BASE+'/'+name
+            with self.subTest(name=name):self.assertEqual(subject.validate_request(q),q)
+        for path in (BASE+'/other.sqlite3',BASE+'/resource-reservations-.sqlite3',
+                     BASE+'/resource-reservations-aux.db',BASE+'/resource-reservations-aux.bad.sqlite3',
+                     BASE+'/nested/resource-reservations-aux.sqlite3',
+                     '/home/user/timelearner-refactor/resource-reservations-aux.sqlite3'):
+            q=request('admission');q['resource_registry']=path
+            with self.subTest(path=path),self.assertRaisesRegex(EvidenceError,'fixed_matrix'):
+                subject.validate_request(q)
+        for role in ('volume_registry','root_volume_registry'):
+            q=request('admission');q['resource_registry']=BASE+'/resource-reservations-aux.sqlite3'
+            q[role]=q['resource_registry']
+            with self.subTest(role=role),self.assertRaisesRegex(EvidenceError,'batch_reuse_records'):
+                subject.validate_request(q)
+
+    def test_shared_matrix_identity_keeps_controller_and_pool_administrative(self):
+        old=subject.validate_request(request('admission'));new=request()
+        old_record=deepcopy(old)
+        new['resource_registry']=BASE+'/resource-reservations-aux.sqlite3'
+        old['limits']['controller_memory_bytes']=GIB
+        subject.validate_request(old);subject.validate_request(new)
+        self.assertEqual(subject._matrix_input(old),subject._matrix_input(new))
+        self.assertEqual(old['resource_registry'],old_record['resource_registry'])
+        self.assertNotEqual(old['resource_registry'],new['resource_registry'])
+        new['limits']['native_tasks']=64
+        self.assertNotEqual(subject._matrix_input(old),subject._matrix_input(new))
+
     def test_full_admission_worst_budget_is_counted_without_clipping_controls(self):
         q=request('admission');q['limits']['maximum_whole_seconds']=50000
         with self.assertRaisesRegex(EvidenceError,'whole_budget'):subject.validate_request(q)
@@ -242,6 +286,34 @@ class SerialControlFlow(unittest.TestCase):
 
 
 class ResourceScopes(unittest.TestCase):
+    def test_admission_reserves_nine_GiB_and_rejects_smaller_actual_pool(self):
+        from ..resource_reservations import Reservations
+        with tempfile.TemporaryDirectory() as folder:
+            base=Path(folder);metadata=base/'metadata';metadata.mkdir()
+            c=subject.Coordinator.__new__(subject.Coordinator);c.q=request('admission')
+            c.q['limits']['controller_memory_bytes']=GIB;subject.validate_request(c.q)
+            c.guard=lambda:None
+            c.volume=Mock(capacity=dict(disk_bytes=4*GIB))
+            c.registry=Reservations(base/'resource-reservations-aux.sqlite3',
+                capacity=dict(slots=1,memory_bytes=9*GIB,disk_bytes=4*GIB))
+            before=c.registry.capacity
+            actual_read_text=Path.read_text
+            def available_memory(path,*args,**kwargs):
+                if path==Path('/proc/meminfo'):return 'MemAvailable: 10485760 kB\n'
+                return actual_read_text(path,*args,**kwargs)
+            with patch.object(Path,'read_text',new=available_memory):
+                lease=c._reserve_native('administrative-admission-quantity',
+                    [dict(path=str(metadata),access='write')])
+            self.assertEqual(lease['demands'],dict(slots=1,memory_bytes=9*GIB,disk_bytes=128*1024**2))
+            self.assertEqual(c.registry.capacity,before)
+            self.assertEqual(c.registry.inspect()['reserved']['memory_bytes'],9*GIB)
+            c.registry.release(lease['token'],note='administrative quantity test; no native execution')
+            c.registry=Reservations(base/'resource-reservations-small.sqlite3',
+                capacity=dict(slots=1,memory_bytes=8*GIB,disk_bytes=4*GIB))
+            with patch.object(Path,'read_text',new=available_memory):
+                with self.assertRaisesRegex(EvidenceError,'quantity_capacity_too_small'):c._wait_capacity()
+            self.assertEqual(c.registry.inspect()['leases'],[])
+
     def test_root_claim_matches_actual_pool_capacity_and_declares_every_edit_directory(self):
         q=request();roots=subject.root_output_roots(q)
         self.assertEqual(len(roots),37);self.assertEqual(len(set(roots)),37)

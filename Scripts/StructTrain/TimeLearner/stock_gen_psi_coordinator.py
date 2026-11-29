@@ -67,7 +67,9 @@ def validate_request(q):
             all(_path(q[k]) for k in ('python_source','sdk_source','resource_registry','volume_registry','root_volume_registry',
                                       'controller_directory','gate_directory','archive_root')), 'stock_psi_coordinator_paths')
     base = PurePosixPath(q['execution_root'])
-    require(PurePosixPath(q['resource_registry']) == base/'resource-reservations.sqlite3' and
+    resource_registry = PurePosixPath(q['resource_registry'])
+    require(resource_registry.parent == base and
+            re.fullmatch(r'resource-reservations(?:-[A-Za-z0-9_-]+)?\.sqlite3',resource_registry.name) is not None and
             q['resource_policy'] == 'existing_pool_v2' and
             q['profile_family_intervention'] == PROFILE_FAMILY_INTERVENTION and
             type(q['case_order']) is list and q['case_order'] == list(CASE_IDS),
@@ -107,7 +109,7 @@ def validate_request(q):
             39600 <= limits['train_wall_seconds'] <= 43200 and 1 <= limits['evaluation_wall_seconds'] <= 36000 and
             limits['capacity_wait_seconds'] <= 172800 and
             limits['postprocessing_wall_seconds']<=21600 and limits['archive_wall_seconds']<=14400 and
-            16*GIB <= limits['controller_memory_bytes'] <= 48*GIB and
+            (1 if q['operation']=='admission' else 16)*GIB <= limits['controller_memory_bytes'] <= 48*GIB and
             limits['native_memory_bytes'] == 8*GIB and 64 <= limits['native_tasks'] <= 128 and
             16 <= limits['controller_tasks'] <= 256 and limits['maximum_stage_bytes'] <= 4*GIB and
             limits['maximum_total_data_bytes'] >= limits['maximum_stage_bytes'] and
