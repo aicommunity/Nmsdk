@@ -45,8 +45,8 @@ def run(controls):
     assert file_record(Path(__file__))['sha256']==q['worker_sha256']
     assert load(Path(q['actor_bootstrap_output'])/'terminal.json')['validity']=='valid'
     before=_source_snapshot(actor,q['actor_commit'])
-    declaration=load(packets/'source-declaration.json')
-    assert file_record(packets/'source-declaration.json')['sha256']==q['source_declaration_sha256']
+    declaration=load(controls/'source-declaration.json')
+    assert file_record(controls/'source-declaration.json')['sha256']==q['source_declaration_sha256']
     sources={k:Path(v)for k,v in q['sources'].items()};runtimes={k:Path(v)for k,v in q['runtimes'].items()}
     assert set(sources)==set(runtimes)=={'baseline','candidate'}
     assert all(p.parent==base and not p.exists()for p in[*sources.values(),*runtimes.values()])
@@ -115,4 +115,14 @@ def run(controls):
 
 if __name__=='__main__':
     if len(sys.argv)!=2:raise SystemExit('usage: linux_native_runtime_deploy.py CONTROLS')
-    run(sys.argv[1])
+    try:
+        run(sys.argv[1])
+    except BaseException as error:
+        # Preserve an admission error even when it precedes output allocation.
+        c=Path(sys.argv[1]).resolve(strict=True);request=load(c/'request.json')
+        base=Path(request['execution_root']);output=Path(request['output'])
+        if base==Path('/media/user/Data/TimeLearnerRefactor') and c.parent==base/'requests' and output.parent==base/'readbacks' and output.name==c.name:
+            output.mkdir(exist_ok=True)
+            if not(output/'failure.json').exists():
+                write(output/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),before_native_process=True,scientific_verdict=None))
+        raise
