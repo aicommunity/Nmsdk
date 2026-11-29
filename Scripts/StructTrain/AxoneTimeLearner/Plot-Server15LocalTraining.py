@@ -117,6 +117,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','analysis-pointer','gate-pointer','archive-adapter','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--analysis-producer-sha256',default='467c7859b6470f2fc3c6a1a464a70e26a10c7f8031b7d846b85de1073263a0b3')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter)==args.archive_adapter_sha256,'local_figures_archive_adapter_changed')
@@ -135,11 +136,12 @@ def main():
             gp['status']['role']=='native' and gp['status']['validity']=='valid' and gp['status']['native_checks_passed'] is True and
             gp['status']['process_closure']=='bound_windows_job_closed' and gp['status']['process_evidence']['runtime_provenance']=='loaded_files_captured',
             'matching_accepted_local_physics_and_analysis_required')
-        require(ap['attempt_relative'].endswith('-analysis-02') and analysis['producer_sha256']==
-            '467c7859b6470f2fc3c6a1a464a70e26a10c7f8031b7d846b85de1073263a0b3' and len(analysis['rows'])==5 and
+        gate_id=Path(gp['attempt_relative']).name
+        require(ap['attempt_relative'] in ('Experiments/'+gate_id+'-analysis-02','Experiments/'+gate_id+'-local-analysis-01') and
+            analysis['producer_sha256']==args.analysis_producer_sha256 and len(analysis['rows'])==5 and
             sum(row['complete_windows'] for row in analysis['rows'])==28,'local_figures_require_strong_v2_audit')
         contract=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        require(contract['kind']=='axone_local_training_contract' and contract['protocol_id']=='P5-local-training-v1' and
+        require(contract['kind']=='axone_local_training_contract' and contract['protocol_id'] in ('P5-local-training-v1','P5-local-training-v2') and
             verdict['expected_cases']==len(contract['expected_test_ids'])==53,'local_figures_require_declared_native_group')
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache'/'matplotlib3107')
         import matplotlib
@@ -164,6 +166,7 @@ def main():
                 'actual_presentations':report['actual_presentations'],'local_presentations':report['learning_presentations'],
                 'physical_edit_batches':report['model_epoch']})
         require(len(result['files'])==20,'local_figure_inventory')
+        require(len(result['files'])==20 and sum(f['name'].endswith('.png') for f in result['files'])==10,'local_figure_inventory_incomplete')
         result.update(analysis_complete=True,analysis_manifest_sha256=ap['manifest']['sha256'],gate_manifest_sha256=gp['manifest']['sha256'],
             renderer={'python':sys.version,'executable':sys.executable,'matplotlib':matplotlib.__version__,'backend':matplotlib.get_backend()},
             scope='Five audited sparse engineering local-learning controls, full and early zoom views, actual terminal/feedback/somatic/LT/receiver signals, recorded local proposals and measured batch delays. No model rerun, classification or full P5 acceptance. Ten PNG files still require actual visual inspection.')

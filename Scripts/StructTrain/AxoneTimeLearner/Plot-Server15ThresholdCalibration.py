@@ -95,6 +95,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','analysis-pointer','gate-pointer','archive-adapter','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--analysis-producer-sha256',default='cb3ed1e6b252e72f27c3a775ff7713c21c1660e44f61a213bd7690203bdd949a')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter)==args.archive_adapter_sha256,'calibration_plot_archive_adapter_changed')
@@ -110,12 +111,12 @@ def main():
         ap,gp=read(args.analysis_pointer),read(args.gate_pointer);gate=data/gp['attempt_relative'];analysis=read(data/ap['attempt_relative']/'result.json')
         require(ap['status']['analysis_complete'] is True and analysis['analysis_complete'] is True and
             analysis['kind']=='axone_threshold_calibration_analysis' and analysis['producer_sha256']==
-            'cb3ed1e6b252e72f27c3a775ff7713c21c1660e44f61a213bd7690203bdd949a' and
+            args.analysis_producer_sha256 and
             analysis['input_manifest_sha256']==gp['manifest']['sha256'] and analysis['calibration_windows']==24 and
             analysis['independent_replay_windows']==6 and len(analysis['rows'])==5 and
             gp['status']['role']=='native' and gp['status']['validity']=='valid' and gp['status']['native_checks_passed'] is True,
             'calibration_plots_require_matching_complete_independent_audit')
-        contract=read(gate/'source-protocol.json');require(contract['protocol_id']=='P6-threshold-calibration-v1' and len(contract['expected_test_ids'])==63,
+        contract=read(gate/'source-protocol.json');require(contract['protocol_id'] in ('P6-threshold-calibration-v1','P6-threshold-calibration-v2') and len(contract['expected_test_ids'])==63,
             'calibration_plot_protocol_changed')
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache'/'matplotlib3107')
         import matplotlib
@@ -140,6 +141,7 @@ def main():
             result['figures'].append({'case':name,'name':short,'state':checked['state'],
                 'primary_records':[{k:p[k] for k in ('stem','csv_sha256','metadata_sha256')} for p in panels]})
         require(len(result['files'])==24,'calibration_figure_inventory')
+        require(len(result['files'])==24 and sum(f['name'].endswith('.png') for f in result['files'])==12,'calibration_figure_inventory_incomplete')
         result.update(analysis_complete=True,analysis_manifest_sha256=ap['manifest']['sha256'],gate_manifest_sha256=gp['manifest']['sha256'],
             renderer={'python':sys.version,'executable':sys.executable,'matplotlib':matplotlib.__version__,'backend':matplotlib.get_backend()},
             scope='Six engineering views, each full and zoom: default/integrated target phases, no-gap and budget controls, fresh full confirmation, held-out/cold replay. No raw-data model rerun, statistical sensitivity, certificate transfer or main P6 acceptance. Twelve PNGs require actual visual inspection.')
