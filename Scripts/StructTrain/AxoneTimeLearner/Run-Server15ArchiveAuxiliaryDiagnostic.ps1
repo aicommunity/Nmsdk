@@ -1,3 +1,5 @@
+[CmdletBinding()]
+param([ValidatePattern('^[a-z0-9-]+\.json$')][string]$RecipeFile='archive-auxiliary-stdout-v1.json')
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $vcvars='C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat'
@@ -14,5 +16,3 @@ if($LASTEXITCODE){throw 'Auxiliary relink/diagnostic failed; preserve its output
 & $python -I -S -B "$control\Seal-Server15Attempt-profile-v8.py" --data-root $data --archive-id '7d37d9df-beda-4bdd-9cc2-7068e364f154' `
     --attempt "$data\NativeChecks\$($recipe.id)" --role native --seal-id $recipe.id
 if($LASTEXITCODE){throw 'Auxiliary diagnostic sealing failed'}
-[CmdletBinding()]
-param([ValidatePattern('^[a-z0-9-]+\.json$')][string]$RecipeFile='archive-auxiliary-stdout-v1.json')
