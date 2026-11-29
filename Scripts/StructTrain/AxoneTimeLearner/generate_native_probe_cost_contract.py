@@ -15,7 +15,7 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3,4),default=4)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3,4,5),default=5)
     version=parser.parse_args().version
     pilot=(ROOT/PILOT).read_text(encoding='utf-8');probe=(ROOT/PROBE).read_text(encoding='utf-8')
     ids=['AxoneNativeProbeCheck.'+name for name in re.findall(r'TEST_F\(AxoneNativeProbeCheck,\s*(\w+)\)',probe)]

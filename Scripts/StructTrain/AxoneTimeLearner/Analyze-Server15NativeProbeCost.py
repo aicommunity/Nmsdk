@@ -123,7 +123,7 @@ def main():
     try:
         gate,contract,pointer=native_gate(data,args.gate_pointer,14 if args.logging_regression else 13,adapter,args)
         reference,reference_contract,reference_pointer=native_gate(data,args.reference_pointer,6,adapter,args)
-        require(((args.logging_regression and contract['kind']=='axone_native_probe_cost_logging_contract' and contract['protocol_id']=='P2-native-probe-cost-v4') or
+        require(((args.logging_regression and contract['kind']=='axone_native_probe_cost_logging_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v4','P2-native-probe-cost-v5')) or
             (not args.logging_regression and contract['kind']=='axone_native_probe_cost_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v1','P2-native-probe-cost-v2','P2-native-probe-cost-v3'))) and
             reference_contract['kind']=='axone_managed_m4_pilot_contract' and
             reference_pointer['attempt_relative']=='NativeChecks/managed-m4-pilot-full-ec479435-01','cost_declared_reference_changed')
@@ -162,7 +162,11 @@ def main():
             folder=gate/'native-gate/native/AxoneManagedPilot/calculate_logging_cost'
             require({p.name for p in folder.iterdir()}=={'initial-identity.json','cost.json',*[f'run{i}.csv' for i in range(6)]},
                 'logging_regression_primary_inventory_changed')
-            require(read(folder/'initial-identity.json')==initial,'logging_regression_initial_physics_changed')
+            logging_initial=read(folder/'initial-identity.json')
+            # Each fixture registers private images with its own suite prefix.
+            # Do not equate their class names or whole-graph identity hashes.
+            for name in ('kind','schema_version','source','frequency_hz','root_order','paths'):
+                require(logging_initial[name]==initial[name],'logging_regression_initial_source_or_layout_changed')
             logging_report=read(folder/'cost.json');logging_csvs={f'run{i}':(folder/f'run{i}.csv').read_bytes() for i in range(6)}
             logging_rows=check_payload(logging_report,logging_csvs,reference_bytes,logging_contrast=True)
             for label,change in (
