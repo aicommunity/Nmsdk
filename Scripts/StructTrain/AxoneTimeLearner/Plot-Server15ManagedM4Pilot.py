@@ -30,7 +30,8 @@ def main():
     data,_,_=adapter.root_identity(args.data_root,args.archive_id);output=args.output.resolve()
     require(output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_m4_figures_required');output.mkdir(parents=True)
     result={'kind':'axone_managed_m4_pilot_figures','schema_version':1,'analysis_complete':False,'scientific_verdict':None,
-            'producer_sha256':sha(Path(__file__)),'model_executed':False,'auxiliary_process_provenance':'not_captured','files':[],'cases':[]}
+            'producer_sha256':sha(Path(__file__)),'model_executed':False,'png_visual_qa_performed':False,
+            'auxiliary_process_provenance':'not_captured','files':[],'cases':[]}
     try:
         for pointer in (args.analysis_pointer,args.gate_pointer):
             adapter.verify(argparse.Namespace(data_root=data,archive_id=args.archive_id,verify_pointer=pointer,
@@ -53,6 +54,18 @@ def main():
             folder=gate/'native-gate/native/AxoneManagedPilot'/case['id'];report=read(folder/'attempt.json')
             require(sha(folder/'attempt.json')==checked['report_sha256'] and
                     len(checked['trials'])==checked['presentations']==report['saved_trials']>=1,'m4_audited_journal_changed')
+            residuals=report.get('final_certificate',{}).get('residuals',[])
+            quality={'timing_tolerance_s':case['training']['sync_tolerance_s'],
+                'amplitude_absolute_tolerance':case['training']['amplitude_absolute_tolerance'],
+                'maximum_absolute_timing_residual_s':max((abs(r[k]) for r in residuals for k in ('timing_low','timing_high')),default=None),
+                'maximum_absolute_amplitude_residual':max((abs(r['amplitude_residual']) for r in residuals),default=None)}
+            if residuals:
+                detail=(f"Макс. |Δt|={1000*quality['maximum_absolute_timing_residual_s']:.6g} мс "
+                    f"при допуске {1000*quality['timing_tolerance_s']:g} мс; "
+                    f"макс. |ΔA|={quality['maximum_absolute_amplitude_residual']:.6g} при допуске {quality['amplitude_absolute_tolerance']:g}")
+            else:detail='Полная физическая запись сохранена; четыре отдельные соматические волны не назначены'
+            state={'Exact':'В допусках учебной проверки','InvalidObservation':'Назначение волн недостоверно',
+                'OutsideTolerance':'Вне допусков учебной проверки','BudgetExhausted':'Исчерпан бюджет'}[checked['state']]
             indices=sorted({0,len(checked['trials'])-1});captures=[]
             for index in indices:
                 primary=folder/f'probe{index}.csv';metadata=primary.with_suffix('.json');record=checked['trials'][index]
@@ -85,7 +98,8 @@ def main():
                     pulse.set_yticks(range(5),['Источник','Терминал 1','Терминал 2','Терминал 3','Терминал 4'])
                     pulse.set_ylim(4.4,-.55);pulse.grid(axis='x',alpha=.2)
                     title='Единственная запись' if len(captures)==1 else ('Исходная запись' if capture['index']==0 else 'Последняя запись')
-                    pulse.set_title(f"{title}: probe{capture['index']}\n{capture['purpose']}")
+                    phase={'CapturingReferences':'Сбор исходных опор','FinalVerification':'Свежая итоговая проверка'}.get(capture['purpose'],capture['purpose'])
+                    pulse.set_title(f"{title}: probe{capture['index']}\n{phase}")
                     for i in range(4):
                         soma.plot(times,series[f'soma{i+1}'],color=colors[i],ls=styles[i],lw=1.3,label=f'Сома {i+1}')
                     if capture['observation'].get('valid') is True:
@@ -107,7 +121,8 @@ def main():
                     for axis in (pulse,soma,lt,spikes):axis.set_xlim(limits)
                     spikes.set_xlabel('От первого фактического входа, мс')
                 figure.suptitle(f"M=4, размах {case['nominal_span_ms']} мс, C получателя {case['receiver']['channel_capacity_f']*1e12:g} пФ\n"
-                    f"{checked['state']}; предъявлений {checked['presentations']}, полных наблюдений {checked['completed_observations']}",fontsize=13)
+                    f"{state}; физических окон {checked['presentations']}, допустимых учебных измерений {checked['completed_observations']}\n"
+                    f"{detail}",fontsize=12)
                 figure.supxlabel('На каждом пути предъявляется вся пачка. Показаны реальные записи начала и конца попытки.\n'
                     'Маркеры сомы обозначают выбранные обучающим наблюдателем вершины только при достоверном назначении; классификация не выполнялась.',fontsize=9)
                 figure.canvas.draw();stem=case['id']+('_full' if full else '_zoom')
@@ -116,7 +131,7 @@ def main():
                     record={'name':path.name,'bytes':path.stat().st_size,'sha256':sha(path)}
                     result['files'].append(record);case_figures.append(path.name)
                 plt.close(figure)
-            result['cases'].append({'case':case['id'],'state':checked['state'],'files':case_figures,'zoom_limits_ms':[-3.,zoom_end],
+            result['cases'].append({'case':case['id'],'state':checked['state'],'quality':quality,'files':case_figures,'zoom_limits_ms':[-3.,zoom_end],
                 'captures':[{key:value for key,value in capture.items() if key not in ('data','times','observation')} for capture in captures]})
         result.update(analysis_complete=True,analysis_manifest_sha256=ap['manifest']['sha256'],gate_manifest_sha256=gp['manifest']['sha256'],
             renderer={'executable':sys.executable,'python':sys.version,'matplotlib':matplotlib.__version__,'backend':matplotlib.get_backend()},

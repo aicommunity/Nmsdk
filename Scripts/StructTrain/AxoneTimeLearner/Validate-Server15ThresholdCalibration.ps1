@@ -56,8 +56,8 @@ try{
     & $controller -RootCommit $RootCommit -StudyId 'threshold-calibration' -ProtocolFile 'P6-threshold-calibration-v1.json' `
         -SmokeCase 'AxoneCalibrationCheck.SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation' `
         -PreflightTargets @(
-            'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.dir/Core/TimeLearner/AxoneRecognitionCapture.cpp.obj',
-            'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.dir/Core/TimeLearner/AxoneThresholdCalibration.cpp.obj',
+            'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneRecognitionCapture.cpp.obj',
+            'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneThresholdCalibration.cpp.obj',
             'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedTraining.cpp.obj') `
         -WallSeconds 7200 -PrerequisiteAnalysisId "$native-analysis-01" -PrerequisiteNativeGateId $native `
         -RootBranch 'work/axone_timelearner/07-threshold-calibration' -ModuleWorkBranch 'work/axone_timelearner/07-threshold-calibration' `
