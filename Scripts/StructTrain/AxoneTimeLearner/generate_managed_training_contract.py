@@ -22,7 +22,7 @@ CORE=['NNeuronAxoneTimeLearner.h','NNeuronAxoneTimeLearner.cpp',
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--overwrite',action='store_true')
-    parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    parser.add_argument('--version',type=int,choices=(1,2,3),default=3)
     args=parser.parse_args();records=[];ids=[]
     sources=[*(f'Tests/Integration/Libraries/{file}' for file,_ in SUITES.values()),
              *('Libraries/Nmsdk-PulseLib/Core/'+name for name in CORE)]

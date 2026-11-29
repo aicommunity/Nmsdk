@@ -163,7 +163,15 @@ TEST_F(AxoneManagedTrainingCheck, CoordinatorMustResetBeforeEveryArmedPresentati
     EXPECT_FALSE(bool(request->request.onSample));const auto repeated=trainer->NextManagedPresentation();ASSERT_TRUE(repeated);
     EXPECT_EQ(repeated->request.trialId,request->request.trialId);EXPECT_EQ(trainer->RequestedPresentations.GetData(),1);
     EXPECT_THROW(trainer->BeginManagedPresentation(),std::invalid_argument);EXPECT_EQ(trainer->ActualPresentations.GetData(),0);
-    trainer->CancelSession("fixture_complete");
+    environment->GetTime().SetTime(0);model->Reset();auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);
+    delay->DelayTime=.003;EXPECT_THROW(trainer->BeginManagedPresentation(),std::invalid_argument);
+    EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");
+    auto second=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","SecondTrainer");second->ControllerVersion=2;
+    second->PathBindings=trainer->PathBindings.GetData();second->MaximumPresentations=32;second->Init();
+    EXPECT_NO_THROW(second->BeginManagedTraining("after_begin_failure",Configuration()));second->CancelSession("fixture_boundary");
+    Start(Configuration());delay->DelayTime=.004;EXPECT_THROW(trainer->NextManagedPresentation(),std::invalid_argument);
+    EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");
+    EXPECT_NO_THROW(second->BeginManagedTraining("after_request_failure",Configuration()));second->CancelSession("fixture_complete");
 }
 TEST_F(AxoneManagedTrainingCheck, ResistanceSearchRetainsOneSynapseAndFixedReference){
     auto c=Configuration(16,Normalization::TipResistance);c.tolerances.amplitudeAbsolute=0.;Start(c);const auto report=Run();
