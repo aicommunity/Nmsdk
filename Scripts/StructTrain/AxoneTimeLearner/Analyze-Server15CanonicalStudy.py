@@ -95,6 +95,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','archive-adapter','gate-helper','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256','gate-helper-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--training-audit',type=Path)
+    parser.add_argument('--training-audit-sha256')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter.read_bytes())==args.archive_adapter_sha256 and sha(args.gate_helper.read_bytes())==args.gate_helper_sha256,
@@ -157,7 +159,22 @@ def main():
         projected_report=dict(training,pilot_case_id=config['id'],receiver_channel_capacity_f=25e-12,
             physical_negative_observation=physical_negative,saved_trials=len(train))
         with (projected/'attempt.json').open('x',encoding='utf-8') as stream:json.dump(projected_report,stream)
-        training_audit=module(source/'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalTraining.py','canonical_training_audit')
+        original_training_audit=source/'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalTraining.py'
+        training_audit_path=original_training_audit
+        if args.training_audit is not None:
+            require(args.training_audit_sha256 is not None and sha(args.training_audit.read_bytes())==args.training_audit_sha256,
+                'canonical_training_audit_override_changed')
+            original=original_training_audit.read_bytes().replace(b'\r\n',b'\n')
+            corrected=original.replace(b'absolute,relative,sync=tolerances',b'absolute,relative_tolerance,sync=tolerances').replace(
+                b'absolute+relative*abs(target)',b'absolute+relative_tolerance*abs(target)')
+            require(original!=corrected and corrected==args.training_audit.read_bytes().replace(b'\r\n',b'\n'),
+                'canonical_training_audit_override_exceeds_name_shadowing_fix')
+            training_audit_path=args.training_audit
+            (output/'training-audit-producer.py').write_bytes(training_audit_path.read_bytes())
+            result['training_audit_correction']={'source_sha256':sha(original_training_audit.read_bytes()),
+                'used_sha256':args.training_audit_sha256,'scope':'only rename the numeric relative tolerance; preserve the relative peak helper and every acceptance check'}
+        else:require(args.training_audit_sha256 is None,'canonical_training_audit_override_path_missing')
+        training_audit=module(training_audit_path,'canonical_training_audit')
         comparison=output/'training-comparison';comparison.mkdir()
         training_result=training_audit.audit_case(projected,{'id':config['id'],'frequency_hz':20000,
             'historical_recipe':'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json',

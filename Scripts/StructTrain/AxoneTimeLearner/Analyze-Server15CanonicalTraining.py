@@ -82,7 +82,7 @@ def wave_diagnostics(rows,observation,auditor):
     return diagnostics
 
 def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.02)):
-    absolute,relative,sync=tolerances
+    absolute,relative_tolerance,sync=tolerances
     require(all(math.isfinite(v) and v>=0. for v in tolerances),'canonical_training_invalid_tolerances')
     report=read(folder/'attempt.json');protocol=report['verification_protocol'];frequency=case['frequency_hz'];M=4
     historical=read(source/case['historical_recipe']);isi=[float(v) for v in historical['target']['historical_isi_decimal_s']]
@@ -205,7 +205,7 @@ def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.
         measured=relative(before,i);fixed=relative(anchor,3);target=relative(captures[i],i)[0];low=measured[1]-fixed[2];high=measured[2]-fixed[1]
         require(entry['raw_potential']==measured[0] and entry['target_raw_potential']==target and entry['amplitude_residual']==measured[0]-target and
                 abs(entry['timing_residual_low']-low)<=1e-12 and abs(entry['timing_residual_high']-high)<=1e-12 and
-                entry['within_timing']==(max(abs(low),abs(high))<=sync) and entry['within_amplitude']==(abs(measured[0]-target)<=absolute+relative*abs(target)),
+                entry['within_timing']==(max(abs(low),abs(high))<=sync) and entry['within_amplitude']==(abs(measured[0]-target)<=absolute+relative_tolerance*abs(target)),
                 'pilot_candidate_residuals_not_measured')
         changed=entry['parameter_changed'];require(type(changed) is bool,'pilot_candidate_changed_type')
         expected=copy.deepcopy(before['parameters'])
@@ -232,7 +232,7 @@ def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.
         fixed=relative(finals[-1],3);exact=True
         for i,residual in enumerate(certificate['residuals']):
             measured=relative(finals[i],i);target=relative(captures[i],i)[0];low=measured[1]-fixed[2];high=measured[2]-fixed[1]
-            amplitude=measured[0]-target;tolerance=absolute+relative*abs(target);within_a=abs(amplitude)<=tolerance;within_t=max(abs(low),abs(high))<=sync;exact=exact and within_a and within_t
+            amplitude=measured[0]-target;tolerance=absolute+relative_tolerance*abs(target);within_a=abs(amplitude)<=tolerance;within_t=max(abs(low),abs(high))<=sync;exact=exact and within_a and within_t
             require(residual['trial_id']==finals[i]['trial'][1] and residual['input_id']==f'axon_p{i+1}' and residual['target_raw_potential']==target and
                     residual['measured_raw_potential']==measured[0] and residual['amplitude_residual']==amplitude and residual['amplitude_tolerance']==tolerance and
                     abs(residual['timing_low']-low)<=1e-12 and abs(residual['timing_high']-high)<=1e-12 and residual['within_amplitude']==within_a and
