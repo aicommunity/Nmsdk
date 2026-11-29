@@ -95,7 +95,7 @@ def run(controls):
         assert shutil.disk_usage(base).free >= q['minimum_root_free_bytes'], 'cold_matrix_root_floor'
         assert shutil.disk_usage(data).free >= q['minimum_data_free_bytes'], 'cold_matrix_data_floor'
         assert _allocated_output_bytes(metadata) <= q['maximum_root_new_bytes'], 'cold_matrix_metadata_ceiling'
-        if active[0] is not None:
+        if active[0] is not None and active[0].exists():
             assert _allocated_output_bytes(active[0]) <= q['maximum_case_bytes'], 'cold_matrix_case_ceiling'
         if lease is not None:
             registry.heartbeat(lease['token'], ttl_seconds=600)
