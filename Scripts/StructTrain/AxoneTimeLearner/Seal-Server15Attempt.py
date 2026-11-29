@@ -120,7 +120,7 @@ def terminal(attempt, role):
                                         "axone_recovery_matrix_analysis", "axone_ideal_receiver_analysis",
                                         "axone_profile_selection", "axone_recovery_followup_analysis", "axone_receiver_figures",
                                         "axone_receiver_edit_analysis", "axone_probe_evidence_checks", "axone_external_probe_analysis",
-                                        "axone_managed_training_analysis") and
+                                        "axone_managed_training_analysis", "axone_external_probe_figures") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
