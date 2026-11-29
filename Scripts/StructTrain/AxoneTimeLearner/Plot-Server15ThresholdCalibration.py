@@ -47,7 +47,6 @@ def capture(folder,stem):
     return {'stem':stem,'rows':rows,'metadata':value,'csv_sha256':sha(primary),'metadata_sha256':sha(metadata)}
 
 def figure(panels,title,full,replay,plt):
-    fig,axes=plt.subplots(3,3,figsize=(17,10.5),layout='constrained',gridspec_kw={'height_ratios':[1.6,1.5,1.7]})
     raster=('source','path1','path2','lt_output','neuron_output')
     labels=('Обычный источник','Терминал 1','Терминал 2 (фикс.)','Выход LT-зоны','Выход нейрона')
     colors=('#222222','#2878a0','#d97b2b','#9f3030','#734c92')
@@ -58,6 +57,14 @@ def figure(panels,title,full,replay,plt):
     def limits(values):
         low=min(values);high=max(values);span=max(high-low,1e-8);return low-.08*span,high+.18*span
     soma_limits=limits(soma_values);zone_limits=limits(zone_values)
+    # Keep the full reset transient, and also expose the measured positive
+    # peaks on common axes. Changing y limits never changes the primary data.
+    focused=min(soma_values+zone_values)<-5*max(max(soma_values+zone_values),1e-8)
+    row_count=5 if focused else 3
+    fig,axes=plt.subplots(row_count,3,figsize=(17,16 if focused else 10.5),layout='constrained',
+        gridspec_kw={'height_ratios':[1.6,1.5,1.7]+([1.5,1.7] if focused else [])})
+    def positive_limits(values):
+        high=max(max(values),1e-8);return -.04*high,1.22*high
     for column,panel in enumerate(panels):
         raw=panel['rows'];metadata=panel['metadata'];o=metadata['observation'];threshold=metadata['threshold']
         times=[1000*(r['time']-o['begin']) for r in raw];anchor=1000*(o['stimulus_times'][-1]-o['begin'])
@@ -75,7 +82,21 @@ def figure(panels,title,full,replay,plt):
         if zone_limits[0]<=threshold<=zone_limits[1]:axes[2,column].axhline(threshold,color='#a03030',ls=':',lw=1.,label='Фактический порог')
         else:axes[2,column].text(.01,.04,f'Порог θ={threshold:.6g} вне диапазона оси',transform=axes[2,column].transAxes,fontsize=8,color='#963535')
         axes[2,column].legend(loc='lower center',bbox_to_anchor=(.5,1.01),ncol=1,frameon=False,fontsize=8)
-        for row in range(3):
+        if focused:
+            for source_row,destination,values,label in ((1,3,soma_values,'Сома: положительный масштаб'),
+                                                       (2,4,zone_values,'LT: положительный масштаб')):
+                ax=axes[destination,column]
+                keys=('soma1','soma2') if source_row==1 else ('lt_input','lt_decision')
+                for line,key in zip(axes[source_row,column].lines[:2],keys):
+                    ax.plot(times,[r[key] for r in raw],color=line.get_color(),ls=line.get_linestyle(),lw=1.2,label=line.get_label())
+                low,high=positive_limits(values);ax.set_ylim(low,high)
+                if source_row==2 and low<=threshold<=high:
+                    ax.axhline(threshold,color='#a03030',ls=':',lw=1.,label='Фактический порог')
+                ax.set_ylabel(label+'\nед. модели',fontsize=9)
+                ax.legend(loc='lower center',bbox_to_anchor=(.5,1.01),ncol=1 if source_row==2 else 2,frameon=False,fontsize=8)
+                if min(r[k] for r in raw for k in keys)<low:
+                    ax.text(.01,.04,'Перезарядка ниже оси; полный диапазон выше',transform=ax.transAxes,fontsize=7,color='#963535')
+        for row in range(row_count):
             ax=axes[row,column];ax.axvline(anchor,color='#446d44',ls=':',lw=.8)
             ax.set_xlim((0,300) if full else (5,150));ax.grid(axis='x' if row==0 else 'both',alpha=.18)
             ax.set_xlabel('Время от явного сброса, мс',fontsize=9)
