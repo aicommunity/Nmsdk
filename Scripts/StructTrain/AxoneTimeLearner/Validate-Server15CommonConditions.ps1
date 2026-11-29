@@ -2,6 +2,7 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
       [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SealSha256)
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
+$SealSha256=$SealSha256.ToLowerInvariant()
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
