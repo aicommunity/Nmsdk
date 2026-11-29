@@ -133,7 +133,8 @@ def terminal(attempt, role):
                                         "axone_auxiliary_calculation_logging_analysis", "axone_common_input_corpus_analysis",
                                         "axone_receiver_kernel_analysis", "axone_receiver_kernel_figures",
                                         "axone_canonical_study_analysis", "axone_canonical_study_figures",
-                                        "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis") and
+                                        "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
+                                        "axone_tree_physical_equivalence_analysis", "axone_tree_physical_equivalence_figures") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
