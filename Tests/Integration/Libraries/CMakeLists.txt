@@ -169,6 +169,8 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneLocalTimingRule.cpp
     Test_PulseLib_AxoneRegenerationDiagnostic.cpp
     Test_PulseLib_AxoneHistoricalSourceClock.cpp
+    Test_PulseLib_AxoneCommonInputCorpus.cpp
+    Test_PulseLib_AxoneReceiverKernel.cpp
     Test_PulseLib_AxoneBurstDiagnostic.cpp
     Test_PulseLib_AxoneManualSynchronization.cpp
     Test_PulseLib_AxoneTimeLearner.cpp
@@ -248,6 +250,8 @@ add_executable(Test_PulseLib_StorageComponents
 
 option(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS
     "Enable explicitly staged recorded-model tests for owned native gates" OFF)
+set_source_files_properties(Test_PulseLib_AxoneCommonInputCorpus.cpp PROPERTIES
+    COMPILE_DEFINITIONS "NMSDK_AXONE_CORPUS_ROOT=\"${CMAKE_SOURCE_DIR}\"")
 if(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS)
     target_compile_definitions(Test_PulseLib_StorageComponents PRIVATE NMSDK_RECORDED_MODEL_INPUT_TESTS=1)
 endif()
