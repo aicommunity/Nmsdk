@@ -22,6 +22,7 @@ CORE=['NNeuronAxoneTimeLearner.h','NNeuronAxoneTimeLearner.cpp',
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--overwrite',action='store_true')
+    parser.add_argument('--version',type=int,choices=(1,2),default=2)
     args=parser.parse_args();records=[];ids=[]
     sources=[*(f'Tests/Integration/Libraries/{file}' for file,_ in SUITES.values()),
              *('Libraries/Nmsdk-PulseLib/Core/'+name for name in CORE)]
@@ -35,7 +36,7 @@ def main():
                 if len(found)!=count:raise ValueError('declared_test_inventory_changed: '+suite)
                 ids.extend(found)
     if len(ids)!=34 or len(set(ids))!=34:raise ValueError('duplicate_managed_test_identity')
-    value={'kind':'axone_managed_training_contract','schema_version':1,'protocol_id':'P2-managed-training-v1',
+    value={'kind':'axone_managed_training_contract','schema_version':1,'protocol_id':f'P2-managed-training-v{args.version}',
            'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents',
            'expected_test_ids':ids,'source_records':records,
            'new_managed_cases':8,'regression_cases':26,
@@ -71,7 +72,7 @@ def main():
            'limitations':['No full P2 acceptance, classification, local training, main M=4 study or final carrier choice.',
                           'This sparse engineering packet uses the earlier 1 nF node profile, independently of the 25 pF P1 confirmation.',
                           'No whole-network portable training proof is issued. Channel integration admission does not establish global nonlinear stability.']}
-    destination=ROOT/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-managed-training-v1.json'
+    destination=ROOT/f'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-managed-training-v{args.version}.json'
     payload=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     if destination.exists() and destination.read_bytes()!=payload and not args.overwrite:raise FileExistsError('publish a new version')
     destination.write_bytes(payload)

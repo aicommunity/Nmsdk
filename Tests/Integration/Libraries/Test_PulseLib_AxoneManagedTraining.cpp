@@ -136,6 +136,7 @@ TEST_F(AxoneManagedTrainingCheck, AlreadyAlignedEngineeringGraphNeedsFreshPassAn
     auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);delay->DelayTime=.082;delay->Build();model->Reset();
     Start(Configuration(4));const auto report=Run();
     EXPECT_EQ(trainer->RequestedPresentations.GetData(),4);EXPECT_TRUE(trainer->IsTrained())<<QJsonDocument(report).toJson().toStdString();
+    dataset->Iteration=1;EXPECT_FALSE(trainer->IsTrained());dataset->Iteration=0;EXPECT_TRUE(trainer->IsTrained());
     delay->DelayTime=.083;EXPECT_FALSE(trainer->IsTrained());
 }
 TEST_F(AxoneManagedTrainingCheck, PatternMutationStopsPhysicalObservationAndCannotCreateCertificate){
@@ -158,7 +159,9 @@ TEST_F(AxoneManagedTrainingCheck, CancellationReleasesAuthorityAndRetainsNetwork
     EXPECT_EQ(tree->GetOwner(),model);EXPECT_EQ(receiver->GetOwner(),model);EXPECT_EQ(source->GetOwner(),dataset);
 }
 TEST_F(AxoneManagedTrainingCheck, CoordinatorMustResetBeforeEveryArmedPresentation){
-    Start(Configuration());ASSERT_TRUE(trainer->NextManagedPresentation());
+    Start(Configuration());const auto request=trainer->NextManagedPresentation();ASSERT_TRUE(request);
+    EXPECT_FALSE(bool(request->request.onSample));const auto repeated=trainer->NextManagedPresentation();ASSERT_TRUE(repeated);
+    EXPECT_EQ(repeated->request.trialId,request->request.trialId);EXPECT_EQ(trainer->RequestedPresentations.GetData(),1);
     EXPECT_THROW(trainer->BeginManagedPresentation(),std::invalid_argument);EXPECT_EQ(trainer->ActualPresentations.GetData(),0);
     trainer->CancelSession("fixture_complete");
 }

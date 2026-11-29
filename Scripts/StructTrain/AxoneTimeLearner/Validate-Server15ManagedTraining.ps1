@@ -6,7 +6,7 @@ if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $control='C:\Projects\nmsdk-axone-control';$controller="$control\Validate-Server15NativeStudy-v3.ps1"
 if((Get-FileHash -LiteralPath $controller).Hash -ne 'BA011B2D79D7AC5100DA6C3AD6565D34C1E871AC2E70B63EA385F10242BCA477'){throw 'Native controller changed'}
 try{
-    & $controller -RootCommit $RootCommit -StudyId 'managed-training' -ProtocolFile 'P2-managed-training-v1.json' `
+    & $controller -RootCommit $RootCommit -StudyId 'managed-training' -ProtocolFile 'P2-managed-training-v2.json' `
       -SmokeCase 'AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification' `
       -PreflightTargets @(
         'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneManagedTraining.cpp.obj',
