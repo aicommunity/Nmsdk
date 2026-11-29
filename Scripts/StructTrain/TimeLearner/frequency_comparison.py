@@ -43,7 +43,7 @@ def retime_declared_cold_job(job, frequency_hz, run_id):
     assert limits['maximum_total_samples']==limits['maximum_native_probes']*old_samples
     limits['maximum_total_samples']=limits['maximum_native_probes']*new_samples
     composite['maximum_total_primary_bytes']=frames(composite['maximum_total_primary_bytes'])
-    policy=composite['candidate_window_policy'];assert policy['schema_version']==1
+    policy=composite['candidate_window_policy'];assert policy['schema_version'] in (1,2)
     policy['maximum_feature_terms']=frames(policy['maximum_feature_terms'])
     expected={'delay_frames_per_segment','base_left_guard_frames','base_right_guard_frames',
               'length_guard_frames','synapse_count_guard_frames','resistance_change_guard_frames',
@@ -67,3 +67,30 @@ def retime_declared_cold_job(job, frequency_hz, run_id):
         primary_byte_capacity_ratio=dict(numerator=ratio.numerator,denominator=ratio.denominator),
         native_effective_frequency_readback_still_required=True,scientific_verdict=None)
     return changed,report
+
+
+def declare_native_envelope_cold_job(job):
+    """Explicit intervention, never an implicit repair during frequency retiming.
+
+    The previously declared hard interval becomes the actual requested interval.
+    Reference capture and assigned-pulse basin selection remain unchanged. The
+    retained reference is still required as measured evidence, not a guessed
+    frame coordinate. Callers must record that this changes the window strategy.
+    """
+    validate_job('train',job)
+    changed=deepcopy(job)
+    policy=changed['configuration']['composite_measurement']['candidate_window_policy']
+    assert policy['schema_version']==1 and policy['policy_id']=='reference-anchored-candidate-window-v1'
+    original_policy=digest(policy)
+    policy.update(schema_version=2,policy_id='declared-native-envelope-window-v2',coordinate_mode='declared_native_frame_interval')
+    bounds={'hard_first_frame','hard_last_frame','maximum_window_frames'}
+    for row in policy['inputs']:
+        assert row['maximum_window_frames']>=row['hard_last_frame']-row['hard_first_frame']+1
+        for key in set(row)-bounds:row[key]=0
+    changed['sha256']=digest({k:v for k,v in changed.items()if k!='sha256'})
+    validate_job('train',changed)
+    return changed,dict(kind='timelearner_explicit_candidate_window_strategy_intervention',schema_version=1,
+        original_job_sha256=job['sha256'],changed_job_sha256=changed['sha256'],original_policy_sha256=original_policy,
+        policy_sha256=digest(policy),measurement_window_strategy_changed=True,
+        captured_per_input_and_assigned_pulse_selection_unchanged=True,search_budgets_unchanged=True,
+        native_support_and_new_attempt_required=True,scientific_verdict=None)
