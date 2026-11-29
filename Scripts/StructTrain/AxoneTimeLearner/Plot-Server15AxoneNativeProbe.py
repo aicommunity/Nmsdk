@@ -73,7 +73,7 @@ def main():
             events.set_xlim((times[0],times[-1]) if full else (-5,130))
             potential.set_title('Полное окно записи' if full else 'Область выбранных ответов')
             figure.suptitle('Оба пути проводят всю пачку; выбранные вершины разделены на 80 мс')
-            figure.supxlabel('Кривые двух участков совпадают; выделены первая волна участка 1 и вторая волна участка 2.\nПорог принимающей LT-зоны равен 1 и находится вне масштаба потенциала.',fontsize=9)
+            figure.supxlabel('Каждый участок получает оба импульса; выделены первая волна участка 1 и вторая волна участка 2.\nПорог принимающей LT-зоны равен 1 и находится вне масштаба потенциала.',fontsize=9)
             figure.canvas.draw();name='external_probe_full' if full else 'external_probe_zoom'
             for extension in ('png','svg'):
                 path=output/(name+'.'+extension);figure.savefig(path,dpi=200,bbox_inches='tight',facecolor='white')
