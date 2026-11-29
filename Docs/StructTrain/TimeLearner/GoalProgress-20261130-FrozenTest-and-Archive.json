@@ -1228,7 +1228,7 @@
       "unit": "MainPID=2745480\nActiveState=active\nSubState=running\nInvocationID=0ad015a661454200b70449a3a686d684\n"
     },
     "whole_SDK_accepted": false,
-    "CPP_native_tests_executed": false,
+    "CPP_native_tests_executed": true,
     "required_sources": {
       "Tests/Integration/Libraries/Test_PulseLib_RecordedExportCost.cpp": "e97a567d2983943a64ac29856f7706f85ee8fc18",
       "Tests/Integration/Libraries/Test_PulseLib_NativeObserverCost.cpp": "ba30919c9547b6ad3a9d17de0b4f0fc01a4d5260",
@@ -1243,7 +1243,62 @@
     "recorded_fixture_compile_seconds": 11.322457083500922,
     "controller_Python_tests_previously_passed69": true,
     "original_failed_source_build_runtime_preserved": true,
-    "minimum_free_disk_bytes": 34359738368
+    "minimum_free_disk_bytes": 34359738368,
+    "compiled": true,
+    "declared_source_file_count": 5307,
+    "native_gate_latest_observation": {
+      "UTC": "2026-11-29T22:01:37.313922+00:00",
+      "accepted": [
+        {
+          "name": "declarations-codecs",
+          "inventory": {
+            "expected": 72,
+            "observed": 72,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "b28b9722a0c1a27b83824df1d445905e2d39e7225a00650d7cdbef9f551174ce"
+          }
+        },
+        {
+          "name": "policy",
+          "inventory": {
+            "expected": 45,
+            "observed": 45,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "5e86a49759800126b120e80e4c73d994b893690fa5781bcfd2f7dbbdeac11353"
+          }
+        }
+      ],
+      "SDK": {
+        "execution": "completed",
+        "validity": "compiled_not_native_tested",
+        "source_unchanged": true,
+        "root_commit": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+        "wall_seconds": null,
+        "source_file_count": 5307
+      },
+      "unit": "MainPID=2829460\nActiveState=active\nSubState=running\nInvocationID=c5b31f303a48440594ca2ef88fad4368\n",
+      "stage_files": {
+        "declarations-codecs": [
+          "runtime.json",
+          "native.xml",
+          "specification.json",
+          "result.json"
+        ],
+        "policy": [
+          "runtime.json",
+          "native.xml",
+          "specification.json",
+          "result.json"
+        ],
+        "native34": [
+          "runtime.json",
+          "specification.json"
+        ]
+      }
+    },
+    "accepted_test_count_asof_observation": 117
   },
   "memory_policy": {
     "source_commit": "18b7ef226faf4601f02fdfcc1d25176e180a1ead",
@@ -1253,8 +1308,8 @@
     "actual_Gen_cases_pending": true
   },
   "next_actions": [
-    "Complete exactly the running .12 SDK build, verify unchanged5310-ish exact declared inventory from its source-inventory.json; never use a guessed file count.",
-    "Run actual native151, observer24, storage3 and5 separate recorded export-cost phases with bound full source corpus.",
+    "Finish the already running .12 native178 gate; compiled SDK has exactly5307 declared unchanged source files. Preserve original failed build and do not restart live gates.",
+    "Complete the remaining native178 groups and separately run5 recorded export-cost phases with the bound full source corpus; these are not new scientific classifications.",
     "Start Gen/PSI Train cases on an actually admitted resource partition; preserve all six declared cases and negatives.",
     "Add plots of the already recorded lt_potential plus effective threshold/events; individual soma maxima must not masquerade as decision signal.",
     "Finish visual review and formal cache publication/recovery after checking exact closed scope; no new Train/Test or rerender is needed for existing figures.",
