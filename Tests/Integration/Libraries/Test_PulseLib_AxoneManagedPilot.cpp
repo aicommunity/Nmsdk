@@ -178,7 +178,7 @@ TEST_F(AxoneProbeCostCheck, PairedTimersPreserveEverySampleAndPhysicalGuard){
         const auto resetNs=elapsed(resetStart);ASSERT_FALSE(model->HasOperationFailureSince(resetMarker));
         ASSERT_EQ(InspectAxoneNativeModel(b),built.identity);
         AxoneNativeProbe probe;AxoneNativeProbeRequest request;request.protocol=protocol;request.runId="axone_probe_cost_v1";
-        request.trialId=id;request.inputId="historical25";request.sourceIsi=spec.receiver.initialIsi;request.endTick=lastTick;request.collectCost=timed;
+        request.trialId=id;request.inputId=b.paths.front().id;request.sourceIsi=spec.receiver.initialIsi;request.endTick=lastTick;request.collectCost=timed;
         std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);
         csv<<"tick,time,source,path1,path2,path3,path4,soma1,soma2,soma3,soma4,lt_input,neuron_output\n";
         unsigned samples=0;request.onSample=[&](const AxoneNativeSample& sample){
