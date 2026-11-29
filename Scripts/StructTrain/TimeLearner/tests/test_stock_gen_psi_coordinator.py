@@ -368,6 +368,7 @@ class RootDiskOwnership(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             c=self.coordinator(folder)
             (c.metadata/'terminal.json').rename(c.metadata/'administrative-input.json')
+            subject._write(c.metadata/'owner.json',dict(administrative_fixture='root_release_error_path_only'))
             c.admission=lambda:{};c.actor_before={};c.prior_rows=[];c.selected=[];c.retained_primary_leases=[]
             c.shared_admission=c.request_record;c.postprocessing_elapsed=0.;c.errors=[]
             c.stop_event=threading.Event();c.monitor=Mock()
