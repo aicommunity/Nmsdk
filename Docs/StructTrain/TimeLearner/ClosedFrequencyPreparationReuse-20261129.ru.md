@@ -152,3 +152,46 @@ fr1677; это не заменяет исполнения адресных се�
 остаются адресные tests и source-preparation reuse новой уникальной попытки
 на неизменяемом current Python source. Полный audit и проекцию fr1677,
 равно как исходный Train, повторять для этой приёмки не следует.
+
+## Серверная проверка и отдельный запуск продолжения
+
+Корень `9aed20fe95869ef0c9b1fad1df729c001432f4e7` опубликован в отдельной
+рабочей ветке. На M40 выполнены все83 объявленные metadata/failure tests:
+41 из этого модуля,16 постановки stock Gen/PSI,11 отрицательного читателя
+и15 проверки source snapshot. Ошибок, отказов и пропусков нет. Побайтовые
+снимки исходников до и после совпали. Control Git:
+`c27523e1c613b78239055455984ad4c9d93bad9c`;
+выходы `readbacks/StockPsi-and-frequency-declarations-fr1696` в
+`/media/user/Data/TimeLearnerRefactor`. Это не native import или проверка
+качества распознавания.
+
+На Windows.8 зарегистрирована новая попытка
+`win8-classic20k-reuse-preparation-fr1698` с тем же корнем Python.
+Seed control Git `a721f94325a5cbeadba745cb67d73c034f11e670`.
+На09:50:13UTC supervisor15988/creation FILETIME134404193001528811
+и preparation helper11780/FILETIME134404193612746403 подтверждены живыми
+через kernel API. Helper принадлежит именованному Job
+`Local\TimeLearner-4c97d92c-254b-471f-8966-9700c141dec4`.
+Bootstrap проверил1048 исходных файлов, настоящий частотный job и marker
+канонического архива. Исходный native Train уже закрыт; исходный matrix
+controller ещё жив. Подготовка и архивация продолжаются; их успешное
+завершение, native import и Test этим наблюдением не подтверждаются.
+
+На09:52:45UTC новая preparation завершилась с `completed/valid`, exit0,
+все её процессы закрыты;39 загруженных файлов зафиксированы. Wall time
+helper составил130,469с. Реальный terminal подтверждает reuse, отсутствие
+повторного полного аудита и повторной проекции. Supervisor15988 остаётся
+живым и ожидает исходный matrix controller; нового native Test ещё нет.
+
+Архив содержит446 членов,1529585276Б до сжатия. Канонические внешние
+объекты относительно `/media/user/Data/Nmsdk-StructTrainExpArchive`:
+
+| Объект | Размер, байт | SHA256 |
+|---|---:|---|
+| `objects/sha256/7b/7b9b663a02091db69b7297336b1db75a5f45cc4bcbd5a95430dc36b73e7957f5` (`primary.tar.xz`) | 59264388 | `7b9b663a02091db69b7297336b1db75a5f45cc4bcbd5a95430dc36b73e7957f5` |
+| `objects/sha256/65/652ffbe03f089aa6ba79060dda5d3575c3dfd65b7a149d8ad0d43313e453d974` (`bundle.json`) | 79579 | `652ffbe03f089aa6ba79060dda5d3575c3dfd65b7a149d8ad0d43313e453d974` |
+
+Публикация этих объектов штатным pack/store завершена. Независимое
+восстановление нового архива, native import, калибровка и Test остаются
+отдельными проверками. Исходный `budget_exhausted` не переименован в
+успешное обучение.
