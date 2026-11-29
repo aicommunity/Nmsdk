@@ -22,11 +22,21 @@
 
 Воспроизводимые настройки сохраняются в `Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner`. Тяжёлые результаты находятся в E:\Nmsdk-AxoneTimeLearner-Data на сервере .15. Наличие документации или конфигурации не означает выполнения опыта.
 
-Подготовка следующего этапа: [исходники lifecycle, аксонного дерева и входы P1/P2](LocalSourcePreparation-20261128.ru.md). Runtime-приёмка ещё не выполнена.
+Исходная [подготовка lifecycle, дерева и входов P1/P2](LocalSourcePreparation-20261128.ru.md)
+сохранена как исторический срез. Актуальные результаты включают
+[проверку наблюдателя и редактора](PhysicalFoundationResult-20261129.ru.md),
+[свежую верификацию после управляемого M=2](ManagedTrainingResult-20261129.ru.md)
+и [72 условия рабочего носителя](RecoveryConfirmationResult-20261129.ru.md).
+Это промежуточные приёмки; полный план A0–A9 остаётся открытым.
 
 Сервер доступен; данные — E: на .15. [Профиль сборки по локальному эталону](Server15BuildProfile-20261128.ru.md).
 
-Детализация будущей реализации: [контракт исполнения NNeuronAxoneTimeLearner](TrainerExecutionContract.ru.md).
+Интерфейс и границы реализации: [контракт NNeuronAxoneTimeLearner](TrainerExecutionContract.ru.md).
+Следующий [пилот M=4](ManagedM4PilotProtocol.ru.md) содержит четыре
+условия и холодный построитель. Его исполнение ожидает закрытия
+[численного уточнения](NumericalRefinementProtocol.ru.md).
+Условия сохранения собственной амплитуды при переносе пачки
+разобраны [отдельно](DelayAndAmplitudeSeparation.ru.md).
 
 Фактическое исполнение: [журнал .15](Server15Execution-20261128.ru.md), [результат диагностики проведения](FactoryDiagnosticResult-20261128.ru.md). Базовая P1 приёмка имеет отказы; полный план остаётся открытым.
 
