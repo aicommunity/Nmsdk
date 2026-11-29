@@ -298,14 +298,40 @@ pattern_hash,pattern_isi: один точный target, семь уникаль�
 Native gate форматов3/5/6 заново проверяется по точному JUnit и source/build
 flags. Ноль, skips и unfinished не дают допуска.
 
-Добавлены38 declaration/controlflow tests в
-`tests/test_stock_gen_psi_coordinator.py`; исполнение тестов помечено pending.
-Проверены только AST двух файлов и чистый JSON metadata разбор обоих modes.
-Модели, сборки, server commands и numerical/integration checks не запускались.
-Серверу остаются38 новых tests,16 tests постановки, настоящий frozen-runtime
-native gate, отдельный admission-only attempt, затем case-only партии
-с реальными audits/roundtrip/confirmation/Test и проверенной публикацией.
+В `tests/test_stock_gen_psi_coordinator.py` находятся38 declaration/controlflow
+tests, включая шесть проверок root ownership. Их фактическая серверная
+приёмка и первоначальный отказ описаны ниже. Для исполнения моделей
+остаются настоящий frozen-runtime native gate, отдельный admission-only
+attempt, затем case-only партии с реальными audits/roundtrip/confirmation/Test
+и проверенной публикацией.
 Это подготовка следующего блока общей матрицы, не закрытие этапов0–12.
+
+## Реальная серверная проверка29.11.2026
+
+В корне `aab35e8930798ed394d6a17b22eaf94dca0d9ec4` реализованы
+постоянный root claim и его передача архиву. Первый серверный набор
+из121 checks завершился с120 успешными случаями и одной ошибкой:
+`RootDiskOwnership.test_run_exception_after_unknown_release_commit_does_not_create_root_failure_file`.
+Тестовая заготовка не создавала административный `owner.json`, поэтому
+production `file_record` останавливался до моделируемой потери COMMIT ack.
+Исходная неудачная попытка `StockPsi-and-frequency-declarations-fr1713`
+и её traceback сохранены. Эта ошибка не является результатом обучения.
+
+Коммит `fb0a9ad4ba1a2ce27bb99cce150dcd4740409c52` добавляет ровно
+один административный файл в данный тест. Код координатора и модели
+не менялся. Затем на M40 выполнены все38 затронутых coordinator tests:
+0 ошибок,0 отказов,0 пропусков; source-before/source-after совпали.
+Выходы `/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-coordinator-ownership-fr1718`,
+control Git `5d183dc962803c254c0e3d7bf44aa8437795f228`.
+Другие83 metadata/failure checks ранее прошли в корне9aed20fe9;
+это отдельные наборы, не единый новый green121.
+
+В отдельной Linux SDK прошли45 pure policy checks с реальными JUnit
+и capture загруженных файлов. Они не исполняют Environment/model и
+не заменяют оставшиеся72 declaration/codec и34 native checks этой SDK.
+Настоящие6 preflight,48 динамических контролей, холодные Train и frozen
+Test данного блока всё ещё не выполнены. Root ledger на M40 ещё не создан;
+его конфигурация должна проходить описанную выше проверку перед запуском.
 
 Шесть последних тестов проверяют именно root capacity/scopes и lifecycle:
 настоящие SQLite quantity rows и canonical byte archives без модели,
