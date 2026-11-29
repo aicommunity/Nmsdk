@@ -20,7 +20,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','analysis-pointer','archive-adapter','canonical-reader','protocol','output'):
         parser.add_argument('--'+name,type=Path,required=True)
-    for name in ('archive-id','archive-adapter-sha256','canonical-reader-sha256'):
+    for name in ('archive-id','archive-adapter-sha256','canonical-reader-sha256','analysis-producer-sha256'):
         parser.add_argument('--'+name,required=True)
     args=parser.parse_args()
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
@@ -45,7 +45,7 @@ def main():
         require(native['attempt_relative']=='NativeChecks/'+protocol['native_id'] and native['status']['native_checks_passed'] is True and
             audit['attempt_relative']=='Experiments/'+protocol['analysis_id'] and audit['status']['analysis_complete'] is True and
             analysis['kind']=='axone_canonical_study_analysis' and analysis['analysis_complete'] is True and
-            analysis['producer_sha256']==args.canonical_reader_sha256 and
+            analysis['producer_sha256']==args.analysis_producer_sha256 and
             analysis['input_manifest_sha256']==native['manifest']['sha256'],'target_clock_closed_lineage_required')
         folder=data/native['attempt_relative']/'native-gate/native/AxoneCanonicalStudy/span25_c25pf_ns_b128'
         study=read(folder/'study.json');index=study['index'];records={r['path']:r for r in study['artifacts']}

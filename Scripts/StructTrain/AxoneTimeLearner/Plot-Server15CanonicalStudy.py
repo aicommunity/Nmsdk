@@ -91,6 +91,10 @@ def main():
                 high=max(r[k] for p in panels for r in p['rows'] for k in keys)*1000
                 span=max(high-low,1e-8);return low-.06*span,high+.15*span
             soma_limits=limits([f'soma{i}' for i in range(1,5)]);zone_limits=limits(['lt_input','lt_decision'])
+            def positive_limits(keys):
+                high=max(r[k] for p in panels for r in p['rows'] for k in keys)*1000
+                high=max(high,1e-8);return -.04*high,1.25*high
+            soma_positive=positive_limits([f'soma{i}' for i in range(1,5)]);zone_positive=positive_limits(['lt_input','lt_decision'])
             interesting=.05
             for panel in panels:
                 rows=panel['rows'];begin=rows[0]['time']
@@ -103,7 +107,7 @@ def main():
                     r=max(rows,key=lambda r:r[key]);interesting=max(interesting,r['time']-begin)
             zoom_end=min(1500.,max(100.,1000*(interesting+.05)))
             for full in (True,False):
-                fig,axes=plt.subplots(3,3,figsize=(18,11),layout='constrained',gridspec_kw={'height_ratios':[1.6,1.5,1.5]})
+                fig,axes=plt.subplots(5,3,figsize=(18,17),layout='constrained',gridspec_kw={'height_ratios':[1.6,1.2,1.2,1.4,1.4]})
                 for column,panel in enumerate(panels):
                     rows=panel['rows'];begin=rows[0]['time'];x=[1000*(r['time']-begin) for r in rows]
                     raster=['source',*[f'path{i}' for i in range(1,5)],'lt_output','neuron_output']
@@ -111,18 +115,25 @@ def main():
                     for i,key in enumerate(raster):axes[0,column].step(x,[2*i+r[key] for r in rows],where='post',lw=1.)
                     axes[0,column].set_yticks([2*i+.5 for i in range(7)],labels,fontsize=8);axes[0,column].set_ylim(13.8,-.4)
                     axes[0,column].set_title(panel['label']+'\n'+panel['id']+f'; θ={panel["threshold"]:.7g}',fontsize=9,pad=10)
-                    for i in range(1,5):axes[1,column].plot(x,[1000*r[f'soma{i}'] for r in rows],label=f'Участок {i}',lw=1.1)
+                    for i in range(1,5):
+                        for row in (1,3):axes[row,column].plot(x,[1000*r[f'soma{i}'] for r in rows],label=f'Участок {i}',lw=1.1,ls=('-','--',':','-.')[i-1])
                     axes[1,column].set_ylim(*soma_limits)
+                    axes[3,column].set_ylim(*soma_positive)
                     for key,label,style in (('lt_input','Сырой вход LT','-'),('lt_decision','Компаратор LT','--')):
-                        axes[2,column].plot(x,[1000*r[key] for r in rows],lw=1.2,ls=style,label=label)
+                        for row in (2,4):axes[row,column].plot(x,[1000*r[key] for r in rows],lw=1.2,ls=style,label=label)
                     axes[2,column].set_ylim(*zone_limits)
-                    low,high=axes[2,column].get_ylim();threshold=1000*panel['threshold']
-                    if low<=threshold<=high:axes[2,column].axhline(threshold,ls=':',color='#a33a30',lw=1.,label='Порог')
-                    else:axes[2,column].text(.02,.04,'Порог вне диапазона оси',transform=axes[2,column].transAxes,fontsize=8,color='#95342b')
+                    axes[4,column].set_ylim(*zone_positive)
+                    threshold=1000*panel['threshold']
+                    for row in (2,4):
+                        low,high=axes[row,column].get_ylim()
+                        if low<=threshold<=high:axes[row,column].axhline(threshold,ls=':',color='#a33a30',lw=1.,label='Порог')
+                        else:axes[row,column].text(.02,.04,'Порог вне диапазона оси',transform=axes[row,column].transAxes,fontsize=8,color='#95342b')
                     axes[1,column].set_ylabel('Потенциалы сомы, 10⁻³ ед. модели');axes[2,column].set_ylabel('Потенциал LT, 10⁻³ ед. модели')
-                    for row in range(3):axes[row,column].set_xlim(0,1500 if full else zoom_end);axes[row,column].set_xlabel('Время от начала окна, мс')
-                    for row in (1,2):axes[row,column].legend(loc='upper right',fontsize=8,framealpha=.8)
+                    axes[3,column].set_ylabel('Сома: положительный масштаб\n10⁻³ ед. модели');axes[4,column].set_ylabel('LT: положительный масштаб\n10⁻³ ед. модели')
+                    for row in range(5):axes[row,column].set_xlim(0,1500 if full else zoom_end);axes[row,column].set_xlabel('Время от начала окна, мс')
+                    for row in (1,2,3,4):axes[row,column].legend(loc='upper right',fontsize=8,framealpha=.8)
                 fig.suptitle(title+'\n'+mode+f'\nОдна номинальная цель: TP={counts["TP"]}, FN={counts["FN"]}; 256 новых ложных: FP={counts["FP"]}, TN={counts["TN"]}\n'
+                    +'Пилот: M=4, 25 мс; C=25 пФ; 20 кГц; амплитудный допуск 1%; временной допуск 0,1 мс\n'
                     +('Полное окно 1,5 с' if full else 'Увеличение по фактическим событиям и пикам')+'; физическая калибровка единиц не проверена',fontsize=12)
                 name=stem+('_full' if full else '_zoom')
                 for extension in ('png','svg'):

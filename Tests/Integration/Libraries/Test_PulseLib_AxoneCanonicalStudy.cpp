@@ -40,7 +40,7 @@ protected:
     UEPtr<UStorage> storage;UEPtr<UEnvironment> env;UEPtr<UNet> model;UEPtr<UExceptionLogger> logger;
     AxoneNativeProbeBindings b;UEPtr<NPulseGeneratorTransit> source;UEPtr<NPulseLTZoneCommon> zone;
     UEPtr<NNeuronAxoneTimeLearner> trainer;unsigned oldMask=0;ULongTime oldTime=0;
-    std::ostringstream csv;unsigned sampled=0;double begin=0.;
+    std::ostringstream csv;unsigned sampled=0;double begin=0.,windowThreshold=0.;
     void SetUp()override{
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;env=core.environment;
         ASSERT_TRUE(storage);ASSERT_TRUE(env);oldTime=env->GetTime().GetTime();env->DestroyModel();env->SetUseIndTimeStepFlag(false);
@@ -55,7 +55,8 @@ protected:
     }
     void Refresh(){source=b.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
         zone=b.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);Need(source && zone,"canonical_native_nodes_missing");}
-    void StartCsv(){sampled=0;begin=env->GetTime().GetDoubleTime();csv.str("");csv.clear();csv.imbue(std::locale::classic());
+    void StartCsv(){Need(zone && std::isfinite(zone->Threshold.GetData()),"canonical_missing_window_threshold");
+        windowThreshold=zone->Threshold.GetData();sampled=0;begin=env->GetTime().GetDoubleTime();csv.str("");csv.clear();csv.imbue(std::locale::classic());
         csv<<std::setprecision(17)<<"tick,time,source,path1,path2,path3,path4,soma1,soma2,soma3,soma4,lt_input,lt_decision,lt_output,neuron_output\n";}
     void Sample(const AxoneNativeSample& raw,double decision,double output){
         Need(raw.tick==sampled++ && std::abs(raw.time-begin-double(raw.tick)/Frequency)<1e-10 && raw.terminals.size()==4 && raw.somas.size()==4,
@@ -87,21 +88,66 @@ protected:
         b=NmsdkTools::ImportAxoneNetworkArchive(archive,*model);Refresh();
         Need(NmsdkTools::IdentifyModel(model.Get())==archive["graph"].toObject()["identity"].toObject(),"canonical_cold_import_changed_graph");
     }
+    QJsonObject RecordTransport(NmsdkTests::AxoneStudyArtifacts& files,const std::string& id,const std::string& phase,
+        const QJsonObject& row,const QJsonObject& nativeObservation,const QJsonObject& nativePhysical){
+        const auto raw=QByteArray::fromStdString(csv.str());const auto trace=files.Write(id+".csv",raw);
+        const auto observation=files.Json(id+"-observation.json",nativeObservation);
+        const auto physical=files.Json(id+"-physical.json",nativePhysical);
+        Need(sampled==EndTick+1 && nativeObservation["complete"].toBool() && nativeObservation["valid"].toBool(),
+            "canonical_observation_incomplete");
+        return {{"id",QString::fromStdString(id)},{"phase",QString::fromStdString(phase)},{"corpus_id",row["id"]},{"role",row["role"]},
+            {"threshold",windowThreshold},{"trace",trace},{"observation",observation},{"physical",physical}};
+    }
     QJsonObject Record(NmsdkTests::AxoneStudyArtifacts& files,const std::string& id,const std::string& phase,
         const QJsonObject& row,const AxoneRecognitionCaptureResult& result){
-        const auto raw=QByteArray::fromStdString(csv.str());const auto trace=files.Write(id+".csv",raw);
-        const auto observation=files.Json(id+"-observation.json",NativeRecognitionTrialJson(result.observation));
         QJsonArray terminals;for(const auto& events:result.physical.terminalEvents)terminals.append(Events(events));
-        const auto physical=files.Json(id+"-physical.json",QJsonObject{{"identity",result.physical.identity},
+        const QJsonObject nativePhysical{{"identity",result.physical.identity},
             {"tree_model_identity",result.physical.treeModelIdentity},{"receiver_model_identity",result.physical.receiverModelIdentity},
             {"tree_model_identity_after",result.physical.treeModelIdentityAfter},{"receiver_model_identity_after",result.physical.receiverModelIdentityAfter},
-            {"source_events",Events(result.physical.sourceEvents)},{"terminal_events",terminals},{"neuron_events",Events(result.physical.neuronEvents)}});
-        Need(sampled==EndTick+1 && result.physical.captureComplete && result.observation.complete && result.observation.valid,
-            "canonical_observation_incomplete");CheckSource(row,result.physical.sourceEvents);
-        return {{"id",QString::fromStdString(id)},{"phase",QString::fromStdString(phase)},{"corpus_id",row["id"]},{"role",row["role"]},
-            {"threshold",zone->Threshold.GetData()},{"trace",trace},{"observation",observation},{"physical",physical}};
+            {"source_events",Events(result.physical.sourceEvents)},{"terminal_events",terminals},{"neuron_events",Events(result.physical.neuronEvents)}};
+        const auto record=RecordTransport(files,id,phase,row,NativeRecognitionTrialJson(result.observation),nativePhysical);
+        Need(result.physical.captureComplete,"canonical_observation_incomplete");CheckSource(row,result.physical.sourceEvents);return record;
     }
 };
+TEST_F(AxoneCanonicalStudy,ReplaysClosedBoundaryPayloadsWithTheSamplingThresholdWithoutCalculatingModel){
+    Need(std::getenv("COMPUTERNAME") && std::string(std::getenv("COMPUTERNAME"))=="AQUA3060","canonical_metadata_server15_required");
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+    const auto config=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/canonical-metadata-replay-v1.json")));
+    const QDir data(config["data_root"].toString());const auto pointer=Json(Read(data.filePath(config["native_pointer_relative"].toString())));
+    ASSERT_EQ(pointer["manifest"].toObject()["sha256"],config["native_manifest_sha256"]);
+    ASSERT_TRUE(pointer["status"].toObject()["native_checks_passed"].toBool());
+    const QDir folder(data.filePath(config["study_relative"].toString()));const auto studyRaw=Read(folder.filePath("study.json"));const auto study=Json(studyRaw);
+    ASSERT_TRUE(study["complete"].toBool());QJsonObject index;for(const auto& value:study["index"].toArray())
+        if(value.toObject()["id"]==QJsonValue("cal16"))index=value.toObject();ASSERT_FALSE(index.isEmpty());
+    const auto payload=[&](const QJsonObject& record){
+        const auto stored=Read(folder.filePath(record["path"].toString()));Need(stored.size()==record["stored_bytes"].toInt() &&
+            Sha(stored)==record["stored_sha256"].toString() && record["encoding"]==QJsonValue("qt-qcompress-zlib-v1") &&
+            record["raw_bytes"].toDouble()>0. && record["raw_bytes"].toDouble()<=512*1024*1024,"canonical_metadata_stored_payload_changed");
+        const auto raw=qUncompress(stored);Need(raw.size()==record["raw_bytes"].toInt() && Sha(raw)==record["raw_sha256"].toString(),
+            "canonical_metadata_raw_payload_changed");return raw;};
+    const auto traceRaw=payload(index["trace"].toObject()),observationRaw=payload(index["observation"].toObject()),physicalRaw=payload(index["physical"].toObject());
+    const auto observation=Json(observationRaw),physical=Json(physicalRaw);ASSERT_EQ(observation["schema_version"].toInt(),2);
+    ASSERT_EQ(observation["samples"].toArray().size(),int(EndTick+1));ASSERT_TRUE(observation["complete"].toBool());ASSERT_TRUE(observation["valid"].toBool());
+    ASSERT_EQ(index["phase"],QJsonValue("Characterization"));ASSERT_TRUE(observation["spike_times"].toArray().isEmpty());
+    const auto receiver=physical["receiver_model_identity"].toObject();ASSERT_EQ(receiver,physical["receiver_model_identity_after"].toObject());
+    ASSERT_EQ(receiver["sha256"].toString(),NmsdkTools::CanonicalModelDataSha256(receiver["model"]));
+    QJsonObject zoneNode;for(const auto& value:receiver["model"].toObject()["nodes"].toArray())
+        if(value.toObject()["path"]==QJsonValue("$.LTZone"))zoneNode=value.toObject();
+    ASSERT_EQ(zoneNode["parameters"].toObject()["Threshold"].toObject()["data"].toObject()["value"],QJsonValue("3ff0000000000000"));
+    zone=dynamic_pointer_cast<NPulseLTZoneCommon>(storage->TakeObject("NPLTZone"));ASSERT_TRUE(zone);
+    zone->Threshold=1.;StartCsv();csv.str(traceRaw.toStdString());sampled=unsigned(traceRaw.count('\n')-1);ASSERT_EQ(sampled,EndTick+1);
+    zone->Threshold=index["threshold"].toDouble();ASSERT_NE(zone->Threshold.GetData(),windowThreshold);
+    NmsdkTests::AxoneStudyArtifacts files("AxoneCanonicalMetadataReplay/cal16");
+    const auto replay=RecordTransport(files,"cal16","Characterization",QJsonObject{{"id",index["corpus_id"]},{"role",index["role"]}},observation,physical);
+    EXPECT_DOUBLE_EQ(replay["threshold"].toDouble(),1.);EXPECT_NE(replay["threshold"],index["threshold"]);
+    EXPECT_EQ(replay["trace"].toObject()["raw_sha256"],index["trace"].toObject()["raw_sha256"]);
+    EXPECT_EQ(replay["observation"].toObject()["raw_sha256"],index["observation"].toObject()["raw_sha256"]);
+    EXPECT_EQ(replay["physical"].toObject()["raw_sha256"],index["physical"].toObject()["raw_sha256"]);
+    files.Finish(QJsonObject{{"kind","axone_canonical_metadata_replay"},{"schema_version",1},{"complete",true},
+        {"native_model_executed",false},{"input_native_manifest_sha256",config["native_manifest_sha256"]},{"input_study_sha256",Sha(studyRaw)},
+        {"original_index",index},{"replayed_index",replay},{"live_threshold_after_close",zone->Threshold.GetData()},
+        {"sampling_threshold",windowThreshold},{"all_three_primary_payloads_preserved",true}});
+}
 TEST_F(AxoneCanonicalStudy, TrainArchiveCalibrateAndEvaluateSpan25C25pfNs128){
     const std::string id="span25_c25pf_ns_b128";NmsdkTests::AxoneStudyArtifacts files("AxoneCanonicalStudy/"+id);
     QJsonObject summary{{"kind","axone_canonical_study_observation"},{"schema_version",1},{"id",QString::fromStdString(id)},
