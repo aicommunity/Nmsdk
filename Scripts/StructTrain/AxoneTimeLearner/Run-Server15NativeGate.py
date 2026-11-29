@@ -30,6 +30,7 @@ OBSERVATION_COUNTS = {
     "axone_managed_training_contract": 34,
     "axone_recovery_convergence_contract": 18,
     "axone_managed_m4_pilot_contract": 6,
+    "axone_native_probe_cost_contract": 13,
     "axone_uniform_node_profile_contract": 4,
 }
 

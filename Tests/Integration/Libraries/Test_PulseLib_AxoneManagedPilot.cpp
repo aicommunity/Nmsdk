@@ -12,6 +12,8 @@
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QCryptographicHash>
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <iomanip>
@@ -150,4 +152,77 @@ TEST_P(AxoneManagedPilot, CapturesDeclaredM4Attempt){
 }
 INSTANTIATE_TEST_SUITE_P(P2ManagedM4,AxoneManagedPilot,::testing::ValuesIn(Cases),
     [](const ::testing::TestParamInfo<PilotCase>& info){return info.param.id;});
+
+class AxoneProbeCostCheck:public AxoneManagedBuilderCheck{};
+TEST_F(AxoneProbeCostCheck, PairedTimersPreserveEverySampleAndPhysicalGuard){
+    constexpr unsigned lastTick=3000;
+    const auto spec=Specification({25,25e-12,"probe_cost"});built=ConstructAxoneLearnerModel(*model,spec);
+    ASSERT_EQ(built.status,NativeModelBuildStatus::Constructed)<<built.reason;
+    const auto& b=built.bindings;auto source=b.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+    QJsonArray isi;for(double value:spec.receiver.initialIsi)isi.append(value);
+    VerificationProtocol protocol;protocol.schemaVersion=3;protocol.revision="axone_probe_cost_v1";
+    protocol.sampleId="span25_c25pf";protocol.originStimulusId="pulse0";
+    protocol.patternHash=NmsdkTools::CanonicalModelDataSha256(isi).toStdString();protocol.routing=ProbeRouting::AxoneFullBurst;
+    protocol.maximumSampleGap=1./Frequency;
+    protocol.stimulusProfile=StimulusProfile{source->GetCompClassName(),1.,.001,double(Frequency),0.,false,false};
+    protocol.waveAssignment=WaveAssignmentPolicy::OrderedWholeBurst;protocol.peakSelection=PeakSelectionPolicy::AssignedBurstWave;
+    for(unsigned i=0;i<4;++i){const auto id="pulse"+std::to_string(i);protocol.inputs.push_back({b.paths[i].id,id});protocol.stimulusIds.push_back(id);}
+    using Clock=std::chrono::steady_clock;
+    const auto elapsed=[](Clock::time_point begin){return std::uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count());};
+    const auto number=[](std::uint64_t value){return QString::number(qulonglong(value));};
+    QByteArray reference;QJsonArray runs;
+    Save("probe_cost","initial-identity.json",QJsonDocument(built.identity).toJson());
+    for(unsigned index=0;index<6;++index){
+        const bool timed=index%2!=0;const auto id="run"+std::to_string(index);
+        const auto resetStart=Clock::now();environment->GetTime().SetTime(0);const auto resetMarker=model->OperationFailureSequence();model->Reset();
+        const auto resetNs=elapsed(resetStart);ASSERT_FALSE(model->HasOperationFailureSince(resetMarker));
+        ASSERT_EQ(InspectAxoneNativeModel(b),built.identity);
+        AxoneNativeProbe probe;AxoneNativeProbeRequest request;request.protocol=protocol;request.runId="axone_probe_cost_v1";
+        request.trialId=id;request.inputId="historical25";request.sourceIsi=spec.receiver.initialIsi;request.endTick=lastTick;request.collectCost=timed;
+        std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);
+        csv<<"tick,time,source,path1,path2,path3,path4,soma1,soma2,soma3,soma4,lt_input,neuron_output\n";
+        unsigned samples=0;request.onSample=[&](const AxoneNativeSample& sample){
+            Need(sample.tick==samples++ && sample.terminals.size()==4 && sample.somas.size()==4,"cost_sample_shape");
+            csv<<sample.tick<<','<<sample.time<<','<<sample.source;for(double v:sample.terminals)csv<<','<<v;for(double v:sample.somas)csv<<','<<v;
+            csv<<','<<sample.decisionPotential<<','<<sample.neuronOutput<<'\n';
+        };
+        const auto beginStart=Clock::now();probe.Begin(b,std::move(request));const auto beginNs=elapsed(beginStart);
+        std::uint64_t calculateNs=0,observeNs=0;
+        const auto calculationMarker=model->OperationFailureSequence();
+        for(unsigned tick=0;tick<=lastTick;++tick){
+            auto start=Clock::now();model->Calculate();calculateNs+=elapsed(start);
+            start=Clock::now();const bool observed=probe.Observe();observeNs+=elapsed(start);ASSERT_TRUE(observed);
+            environment->IncreaseModelTimeByStep();
+        }
+        const auto finishStart=Clock::now();const auto result=probe.Finish();const auto finishNs=elapsed(finishStart);
+        ASSERT_FALSE(model->HasOperationFailureSince(calculationMarker));ASSERT_EQ(samples,lastTick+1);
+        ASSERT_TRUE(result.captureComplete);ASSERT_TRUE(result.packetPreserved);ASSERT_EQ(result.sourceEvents.size(),4);
+        const auto bytes=QByteArray::fromStdString(csv.str());if(index==0)reference=bytes;else ASSERT_EQ(bytes,reference);
+        ASSERT_EQ(InspectAxoneNativeModel(b),built.identity);
+        const auto& cost=result.cost;ASSERT_EQ(cost.enabled,timed);
+        if(timed){
+            EXPECT_EQ(cost.checkCalls,lastTick+2);EXPECT_GT(cost.contextNanoseconds,0);EXPECT_GT(cost.treeRevisionNanoseconds,0);
+            EXPECT_GT(cost.receiverRevisionNanoseconds,0);EXPECT_GT(cost.patternNanoseconds,0);
+            EXPECT_GE(cost.treeFullReads,2);EXPECT_GE(cost.receiverFullReads,2);
+        }else{
+            EXPECT_EQ(cost.checkCalls,0);EXPECT_EQ(cost.contextNanoseconds,0);EXPECT_EQ(cost.treeRevisionNanoseconds,0);
+            EXPECT_EQ(cost.receiverRevisionNanoseconds,0);EXPECT_EQ(cost.patternNanoseconds,0);
+            EXPECT_EQ(cost.treeFullReads,0);EXPECT_EQ(cost.treeCacheHits,0);EXPECT_EQ(cost.receiverFullReads,0);EXPECT_EQ(cost.receiverCacheHits,0);
+        }
+        QJsonArray sourceTicks;for(const auto& event:result.sourceEvents)sourceTicks.append(int(event.onsetTick));
+        runs.append(QJsonObject{{"id",QString::fromStdString(id)},{"pair",int(index/2)},{"timers_enabled",timed},
+            {"samples",int(samples)},{"source_ticks",sourceTicks},{"csv_sha256",QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex())},
+            {"reset_ns",number(resetNs)},{"begin_ns",number(beginNs)},{"calculate_ns",number(calculateNs)},
+            {"observe_ns",number(observeNs)},{"finish_ns",number(finishNs)},
+            {"checks",number(cost.checkCalls)},{"context_ns",number(cost.contextNanoseconds)},
+            {"tree_revision_ns",number(cost.treeRevisionNanoseconds)},{"receiver_revision_ns",number(cost.receiverRevisionNanoseconds)},
+            {"pattern_ns",number(cost.patternNanoseconds)},{"tree_full_reads",number(cost.treeFullReads)},
+            {"tree_cache_hits",number(cost.treeCacheHits)},{"receiver_full_reads",number(cost.receiverFullReads)},
+            {"receiver_cache_hits",number(cost.receiverCacheHits)}});
+        Save("probe_cost",id+".csv",bytes);
+    }
+    Save("probe_cost","cost.json",QJsonDocument(QJsonObject{{"kind","axone_probe_cost_observation"},{"schema_version",1},
+        {"frequency_hz",int(Frequency)},{"last_tick",int(lastTick)},{"runs",runs},{"all_samples_identical",true},
+        {"training_performed",false},{"physical_identity_unchanged",InspectAxoneNativeModel(b)==built.identity}}).toJson());
+}
 }
