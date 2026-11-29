@@ -186,6 +186,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_ClassImages.cpp
     Test_PulseLib_StorageProfiles.cpp
     Test_PulseLib_ModelIdentity.cpp
+    Test_PulseLib_NativeObserverCost.cpp
     Test_PulseLib_ModelArchive.cpp
     Test_PulseLib_NativeLoadHistory.cpp
     Test_PulseLib_ControllerCompatibility.cpp
