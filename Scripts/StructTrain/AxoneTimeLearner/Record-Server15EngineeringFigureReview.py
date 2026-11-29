@@ -21,7 +21,7 @@ def main():
     if recipe['kind']!='axone_manual_engineering_png_review' or recipe['schema_version']!=1:raise RuntimeError('manual_png_declaration_required')
     output=args.output.resolve()
     if not output.is_relative_to(data/'Reviews') or output.exists():raise RuntimeError('fresh_server_review_document_required')
-    lines=['# Просмотр фактических PNG инженерных серий, 29 ноября 2026 года','',
+    lines=['# Просмотр фактических PNG инженерных серий, '+recipe.get('review_date_label','29 ноября 2026 года'),'',
         recipe.get('introduction','Фактически открыты все 17 PNG: десять локального обучения, четыре пассивной/архивной записи и три предварительного профиля затрат. '
         'Первые 14 приняты по читаемости; три рисунка затрат требуют исправления оформления. '
         'Эта запись фиксирует результат визуального просмотра, а не автоматическое заключение по размеру или hash файла.'),'',
