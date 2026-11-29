@@ -3893,7 +3893,7 @@ void CandidateWindowExecutionWire(bool preflight) {
         if(preflight){EXPECT_EQ(counters["attempt"].toObject().value("logical_groups"),QJsonValue(0));EXPECT_EQ(counters["archive"].toObject().value("groups"),QJsonValue(0));}
         else {EXPECT_TRUE(counters.value("attempt").isNull());EXPECT_TRUE(counters.value("archive").isNull());}}
 }
-template<class Owner> void WindowSourceRecognition(bool diagnostic=false) {
+template<class Owner> void WindowSourceRecognition(bool diagnostic=false,bool mutateSource=false) {
     const auto source=ActualWindowPackage<Owner>(diagnostic?WindowPackageSource::GrownStopped:WindowPackageSource::Complete);
     NativeCompositeFixture<Owner> f(2000,false,64,false,true);f.attempt.reset();f.owner->IsNeedToTrain=false;NativeRecognitionSpec conversion;
     const auto recognition=diagnostic?ConvertNativeStoppedToDiagnosticRecognition(source,conversion,f.storage,f.environment,CandidateWindowPackageImplementation):
@@ -3913,8 +3913,16 @@ template<class Owner> void WindowSourceRecognition(bool diagnostic=false) {
     request.pattern=f.owner->InputPattern.GetData();request.patternHash=source["protocol"].toObject()["pattern_hash"].toString().toStdString();
     request.duration=.3;request.maximumSamples=1200;request.recordThresholdPotential=true;
     f.owner->QueueNativeRecognitionTrial(request);std::optional<NativeRecognitionTrialObservation> observation;std::size_t ticks=0;
-    while(!observation && ++ticks<2000){f.model->Calculate();f.environment->IncreaseModelTimeByStep();observation=f.owner->TakeNativeRecognitionTrialResult();}
-    ASSERT_TRUE(observation);ASSERT_TRUE(observation->complete)<<observation->reason;ASSERT_TRUE(observation->valid)<<observation->reason;
+    while(!observation && ++ticks<2000){f.model->Calculate();f.environment->IncreaseModelTimeByStep();observation=f.owner->TakeNativeRecognitionTrialResult();
+        if(mutateSource && ticks==1){auto generator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(generator);
+            generator->PatternDuration=std::nextafter(generator->PatternDuration.GetData(),std::numeric_limits<double>::infinity());}}
+    ASSERT_TRUE(observation);
+    if(mutateSource){
+        EXPECT_FALSE(observation->complete);EXPECT_FALSE(observation->valid);EXPECT_EQ(observation->reason,"recognition_stimulus_control_changed");
+        const auto name=std::string("typed-source-guard/")+(NativeCompositeFixture<Owner>::branch?"branch":"classic");
+        SavePortableObject(name.c_str(),"one-ulp-source.json",NativeRecognitionTrialJson(*observation));return;
+    }
+    ASSERT_TRUE(observation->complete)<<observation->reason;ASSERT_TRUE(observation->valid)<<observation->reason;
     EXPECT_NO_THROW(ValidateNativeRecognitionObservation(request,*observation));ASSERT_FALSE(observation->samples.empty());
     EXPECT_EQ(observation->modelBefore,observation->modelAfter);EXPECT_EQ(observation->modelAfter,recognition["model_revision"].toString().toStdString());
     EXPECT_EQ(f.owner->ExportNativeRecognitionState(CandidateWindowPackageImplementation),recognition);
@@ -3959,6 +3967,8 @@ TEST(NativeCandidateWindowConsoleArtifact,Cold6ConfiguredDispatchRetainsExactExe
 }
 TEST(NativeCandidateWindowSource6Recognition,ClassicFrozenWholePatternKeepsSourceExactSeparate){WindowSourceRecognition<NNeuronTimeLearner>();}
 TEST(NativeCandidateWindowSource6Recognition,BranchFrozenWholePatternKeepsSourceExactSeparate){WindowSourceRecognition<NNeuronTimeLearnerBranch>();}
+TEST(NativeCandidateWindowSource6Recognition,ClassicRejectsOneUlpSourceMutation){WindowSourceRecognition<NNeuronTimeLearner>(false,true);}
+TEST(NativeCandidateWindowSource6Recognition,BranchRejectsOneUlpSourceMutation){WindowSourceRecognition<NNeuronTimeLearnerBranch>(false,true);}
 TEST(NativeCandidateWindowSource6Recognition,StoppedSourceRemainsDiagnosticDuringWholePatternTrial){WindowSourceRecognition<NNeuronTimeLearner>(true);}
 
 namespace {
