@@ -67,8 +67,8 @@ def main():
                     axes[0].step(times,[r[key]+1.5*index for r in rows],where='post',label='Источник' if index==0 else f'Терминаль {index}')
                 axes[0].set_yticks([.5,2.,3.5],['И','1','2']);axes[0].set_ylabel('Импульсы\n(разнесены)')
                 for index in (1,2):axes[1].plot(times,[r[f'soma{index}']*1000 for r in rows],label=f'Сома {index}')
-                axes[1].set_ylabel('Сома, мВ');axes[2].plot(times,[r['lt_input']*1000 for r in rows],label='Фактический LT-вход',color='#333333')
-                axes[2].set_ylabel('LT-вход, мВ');axes[3].step(times,[r['neuron_output'] for r in rows],where='post',label='Выход нейрона',color='#b2182b')
+                axes[1].set_ylabel('Сома, 10⁻³ ед. модели');axes[2].plot(times,[r['lt_input']*1000 for r in rows],label='Фактический LT-вход',color='#333333')
+                axes[2].set_ylabel('LT-вход, 10⁻³ ед. модели');axes[3].step(times,[r['neuron_output'] for r in rows],where='post',label='Выход нейрона',color='#b2182b')
                 axes[3].set_ylabel('Выход');axes[3].set_ylim(-.1,1.1);axes[3].set_xlabel('Время от начала окна, мс')
                 for axis in axes:
                     axis.set_xlim(*limits);axis.grid(alpha=.22);axis.legend(loc='upper left',bbox_to_anchor=(1.01,1.),fontsize=8)
