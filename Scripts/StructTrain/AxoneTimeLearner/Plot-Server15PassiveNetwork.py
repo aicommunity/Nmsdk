@@ -43,7 +43,7 @@ def main():
         copied=next(r for r in archive['rows'] if r['role']=='same_storage');child=next(r for r in archive['rows'] if r['role']=='fresh_process')
         replay_hashes=[copied['before']['csv_sha256'],copied['after']['csv_sha256'],child['original']['csv_sha256'],child['child_csv_sha256']]
         require(copied['all_raw_bytes_equal'] is True and child['all_raw_bytes_equal'] is True and len(set(replay_hashes))==1,'passive_replay_not_four_equal_windows')
-        groups=[('passive',readout['rows'][0],'AxoneNativeReadout','Пассивное наблюдение: три входных импульса и два пути',
+        groups=[('passive',readout['rows'][0],'AxoneNativeProbe','Пассивное наблюдение: три входных импульса и два пути',
                  'Задержки фиксированы вручную; обучение и распознавание не выполнялись.'),
             ('archive',copied['before'],'AxoneNetworkArchive','Архив полной неоднородной схемы и холодный повтор',
              'Четыре полные таблицы до/после импорта и в новом процессе побайтово совпали; показана исходная.\n'

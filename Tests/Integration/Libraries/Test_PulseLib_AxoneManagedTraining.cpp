@@ -432,7 +432,11 @@ TEST_F(AxoneCalibrationCheck, IntegratedComparatorIsNotReplacedByItsRawInput){
     zone->UseAveragePotential=old->UseAveragePotential.GetData();zone->NumChannelsInGroup=old->NumChannelsInGroup.GetData();
     zone->UseLTZIntegtation=true;zone->UseSpikeStabilizer=true;zone->TimeConstant=.00144;zone->PulseAmplitude=1.;zone->PulseLength=.001;
     zone->Init();zone->Reset();const std::string imageName="AxoneCalibrationIntegrated_Comparator";UEPtr<UContainer> image=zone;
-    RegisterClassImage(storage,imageName,image);storage->ReturnObject(zone);receiver->LTZoneClassName=imageName;receiver->Build();model->Init();model->Reset();
+    RegisterClassImage(storage,imageName,image);storage->ReturnObject(zone);receiver->LTZoneClassName=imageName;receiver->Build();
+    // The enclosing model is already initialized. Its Init() is a no-op and
+    // does not initialize this newly replaced child; initialize that child explicitly.
+    auto integratedZone=receiver->GetComponentL<NPulseLTZone>("LTZone",true);ASSERT_TRUE(integratedZone);
+    integratedZone->Init();model->Init();model->Reset();ASSERT_TRUE(integratedZone->IsInit());
     QJsonArray lifecycle;
     std::function<void(UEPtr<UContainer>)> recordLifecycle=[&](UEPtr<UContainer> node){
         lifecycle.append(QJsonObject{{"path",QString::fromStdString(node->GetLongName(model.Get()))},
