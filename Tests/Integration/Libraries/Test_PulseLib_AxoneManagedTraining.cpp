@@ -23,6 +23,7 @@
 #include <QTemporaryDir>
 #include <algorithm>
 #include <cstdlib>
+#include <functional>
 #include <cmath>
 #include <iomanip>
 #include <locale>
@@ -432,6 +433,15 @@ TEST_F(AxoneCalibrationCheck, IntegratedComparatorIsNotReplacedByItsRawInput){
     zone->UseLTZIntegtation=true;zone->UseSpikeStabilizer=true;zone->TimeConstant=.00144;zone->PulseAmplitude=1.;zone->PulseLength=.001;
     zone->Init();zone->Reset();const std::string imageName="AxoneCalibrationIntegrated_Comparator";UEPtr<UContainer> image=zone;
     RegisterClassImage(storage,imageName,image);storage->ReturnObject(zone);receiver->LTZoneClassName=imageName;receiver->Build();model->Init();model->Reset();
+    QJsonArray lifecycle;
+    std::function<void(UEPtr<UContainer>)> recordLifecycle=[&](UEPtr<UContainer> node){
+        lifecycle.append(QJsonObject{{"path",QString::fromStdString(node->GetLongName(model.Get()))},
+            {"class",QString::fromStdString(node->GetCompClassName())},{"initialized",node->IsInit()},{"ready",node->IsReady()},
+            {"frequency_hz",double(node->GetTimeStep())}});
+        for(int index=0;index<node->GetNumComponents();++index)recordLifecycle(node->GetComponentByIndex(index));};
+    recordLifecycle(model.Get());
+    Save("integrated-lifecycle.json",QJsonDocument(QJsonObject{{"kind","axone_integrated_lifecycle_diagnostic"},{"schema_version",1},
+        {"before_training",true},{"nodes",lifecycle}}).toJson());
     ASSERT_TRUE(receiver->GetComponentL<NPulseLTZone>("LTZone",true));Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());
     Detach(trained,true);const auto calibration=Calibrate(CalibrationConfig());ASSERT_TRUE(calibration["calibration_complete"].toBool());
     EXPECT_EQ(calibration["actual_presentations"].toInt(),9);EXPECT_GT(largestInputDecisionDifference,1e-8);
