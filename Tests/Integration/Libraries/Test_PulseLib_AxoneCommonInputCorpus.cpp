@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <iomanip>
 #include <locale>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -89,19 +90,30 @@ TEST_P(AxoneCommonInputSource, ReadsEveryDeclaredFrontWithResetAndMonotonicClock
         ASSERT_EQ(source->FrequencyDeviation.GetData(),0.);ASSERT_FALSE(source->UseTransitSignal.GetData());ASSERT_FALSE(source->UsePatternOutput.GetData());
         const double begin=environment->GetTime().GetDoubleTime();
         const unsigned lastTick=wanted.back()+40;bool high=false;std::vector<unsigned> fronts;
+        std::vector<double> capturedHistory;std::optional<double> watermark;
         std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source\n";
         for(unsigned tick=0;tick<=lastTick;++tick){
             model->Calculate();ASSERT_FALSE(model->HasOperationFailureSince(marker));const double time=environment->GetTime().GetDoubleTime();
             ASSERT_LE(std::abs(time-begin-double(tick)/Frequency),1e-10);
             const auto& out=source->Output.GetData();ASSERT_EQ(out.GetSize(),1);const double value=out(0,0);ASSERT_TRUE(value==0. || value==1.);
             if(value==1. && !high){fronts.push_back(tick);actual.append(int(tick));}high=value==1.;csv<<tick<<','<<time<<','<<value<<'\n';
+            // A one-shot pulse switches Frequency back to zero, which clears
+            // OutputPulseTimes. Capture the actual history at EVERY frame;
+            // a final snapshot alone cannot represent the whole packet.
+            const auto& times=source->OutputPulseTimes.GetData();ASSERT_EQ(times.GetRows(),1);std::optional<double> previous;
+            for(int index=0;index<times.GetCols();++index){const double event=times(0,index);
+                ASSERT_TRUE(std::isfinite(event));ASSERT_GE(event,begin);ASSERT_LE(event,time);
+                if(previous)ASSERT_GT(event,*previous);previous=event;
+                if(!watermark || event>*watermark)capturedHistory.push_back(event);
+            }
+            if(previous && (!watermark || *previous>*watermark))watermark=previous;
             environment->IncreaseModelTimeByStep();
         }
-        ASSERT_FALSE(high);ASSERT_EQ(fronts,wanted)<<id;
-        const auto& times=source->OutputPulseTimes.GetData();ASSERT_EQ(times.GetRows(),1);ASSERT_EQ(times.GetCols(),4);
-        for(int i=0;i<4;++i){ASSERT_TRUE(std::isfinite(times(0,i)));ASSERT_LE(std::abs((times(0,i)-begin)*Frequency-wanted[i]),1e-6);history.append(times(0,i));}
-        ASSERT_EQ(dataset->MatrixData.GetData(),pattern);ASSERT_TRUE(dataset->WasPlaybackHandledBeforeChildren());
         const auto raw=QByteArray::fromStdString(csv.str());Save(id+".csv",raw);
+        ASSERT_FALSE(high);ASSERT_EQ(fronts,wanted)<<id;
+        ASSERT_EQ(capturedHistory.size(),4u);
+        for(int i=0;i<4;++i){ASSERT_LE(std::abs((capturedHistory[i]-begin)*Frequency-wanted[i]),1e-6);history.append(capturedHistory[i]);}
+        ASSERT_EQ(dataset->MatrixData.GetData(),pattern);ASSERT_TRUE(dataset->WasPlaybackHandledBeforeChildren());
         observations.append(QJsonObject{{"id",QString::fromStdString(id)},{"role",row["role"]},{"isi_s",isi},{"begin",begin},
             {"end",begin+double(lastTick)/Frequency},{"samples",int(lastTick+1)},{"actual_source_ticks",actual},
             {"actual_source_history",history},{"csv_sha256",QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex())}});
