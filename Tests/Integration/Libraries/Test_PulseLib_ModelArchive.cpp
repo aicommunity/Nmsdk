@@ -673,10 +673,23 @@ TEST(NativeImageRestSnapshot, LegacyNeutralPrivateFeedbackCacheHasCanonicalDefin
     const auto original=NmsdkTools::ExportModelArchive(source,Metadata());
     const auto empty=WithPrivateFeedbackBuffer(original,"0","0","");
     const auto legacy=WithPrivateFeedbackBuffer(original,"1","1","0");
+    const auto originalBytes=QJsonDocument(original).toJson(QJsonDocument::Compact);
+    const auto emptyBytes=QJsonDocument(empty).toJson(QJsonDocument::Compact);
+    const auto legacyBytes=QJsonDocument(legacy).toJson(QJsonDocument::Compact);
+    const auto unchanged=[&] {
+        EXPECT_EQ(QJsonDocument(original).toJson(QJsonDocument::Compact),originalBytes);
+        EXPECT_EQ(QJsonDocument(empty).toJson(QJsonDocument::Compact),emptyBytes);
+        EXPECT_EQ(QJsonDocument(legacy).toJson(QJsonDocument::Compact),legacyBytes);
+        EXPECT_EQ(NmsdkTools::IdentifyModel(source),identity);
+    };
     EXPECT_EQ(original,empty) << "new class image definitions must already use the canonical empty cache";
     EXPECT_NE(legacy,empty);
-    EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(empty,legacy));
-    EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(legacy,empty));
+    for(unsigned repeat=0;repeat<2;++repeat){
+        EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(empty,legacy));unchanged();
+        EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(legacy,empty));unchanged();
+        EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(empty,empty));unchanged();
+        EXPECT_TRUE(NmsdkTools::SamePortableModelArchive(legacy,legacy));unchanged();
+    }
     // Comparison leaves both signed documents and the live model untouched.
     EXPECT_NE(legacy,empty);
     EXPECT_EQ(NmsdkTools::IdentifyModel(source),identity);

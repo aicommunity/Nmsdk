@@ -16,7 +16,7 @@ def record(path):
     return {'workspace_path':path,'canonical_lf_bytes':len(data),'canonical_lf_sha256':hashlib.sha256(data).hexdigest()}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2),default=2)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',type=int,choices=(1,2,3),default=2)
     version=parser.parse_args().version
     source=(ROOT/CPP).read_text(encoding='utf-8');shared=(ROOT/SHARED).read_text(encoding='utf-8')
     ids=[]
