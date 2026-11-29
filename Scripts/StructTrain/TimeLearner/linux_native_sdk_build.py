@@ -68,6 +68,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.runtime import file_record, source_closure, snapshot
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.git_source_restore import restore_repository
     assert file_record(Path(__file__))['sha256'] == q['worker_sha256']
     output.mkdir()
     log = (output/'worker.log').open('x',encoding='utf-8',buffering=1)
@@ -149,38 +150,7 @@ def run(controls):
         assert result.returncode == 0 and not errors,label+'_failed'
 
     def restore(repository, projection):
-        repository.mkdir(parents=True,exist_ok=True)
-        assert not any(repository.iterdir())
-        name = projection['pack']['path']
-        assert PurePosixPath(name).name == name
-        packet = packets/name
-        record = file_record(packet)
-        assert (record['size'],record['sha256']) == (projection['pack']['bytes'],projection['pack']['sha256'])
-        git(repository,'init','--quiet')
-        git(repository,'index-pack','--stdin','--promisor',raw=packet.read_bytes())
-        revision = projection['commit']
-        (repository/'.git/shallow').write_bytes((revision+'\n').encode())
-        for arguments in [('config','core.repositoryformatversion','1'),
-                ('config','extensions.partialClone','source-projection'),
-                ('config','remote.source-projection.promisor','true'),
-                ('config','remote.source-projection.url','file:///nonexistent-offline-SDK-projection'),
-                ('config','core.autocrlf','false'),('config','gc.auto','0'),
-                ('config','maintenance.auto','false'),('sparse-checkout','init','--no-cone'),
-                ('sparse-checkout','set','--no-cone','!/*',*('/'+p for p in projection['prefixes'])),
-                ('-c','submodule.recurse=false','checkout','--detach',revision)]:
-            git(repository,*arguments)
-        assert Path(git(repository,'rev-parse','--show-toplevel').decode().strip()) == repository
-        selected = 0
-        for name,row in projection['inventory'].items():
-            if not wanted(name,projection['prefixes']):
-                continue
-            p = repository/name
-            assert p.is_file() and not p.is_symlink()
-            observed = file_record(p)
-            assert (observed['size'],observed['sha256']) == (row['bytes'],row['sha256']),name
-            selected += 1
-        assert selected == projection['selected_files']
-        assert not git(repository,'status','--porcelain','--untracked-files=all','--ignore-submodules=all')
+        return restore_repository(repository, projection, packets, git_command=git)
 
     def offload_archives(runtime, variant):
         # Linkers are closed. Only newly built regular ar archives are moved;
