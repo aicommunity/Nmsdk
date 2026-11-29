@@ -22,7 +22,7 @@
     12
   ],
   "full_goal_complete": false,
-  "this_turn_classification": "progress:178 actual native gates accepted;54 Gen/PSI native controls valid with measured factor effect; all8 recorded LT views rendered; one future artifact-output defect corrected",
+  "this_turn_classification": "progress: real Classic PSI2.5 Train running on M40 with verified initial graph; full Branch Ns data audit and actual model projection completed;178 native gates+54 new physical controls verified; .12 Root publication failed after successful control calculations and primary placement",
   "SDK": {
     "root": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
     "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
@@ -411,7 +411,7 @@
       }
     },
     "control_source_archive_pending": true,
-    "admission_owner_exit_verified": false,
+    "admission_owner_exit_verified": true,
     "Train_started_asof_observation": false,
     "classification_assessed": false,
     "declared_case_after_closed_admission": "Classic-Rs-Gen-2000Hz",
@@ -426,7 +426,155 @@
     "resource_partition": "Cases require one exclusive zero-memory primary slot fence; actual controller/native memory owned in aux26GiB/2slots; two IO pools1GiB and OS headroom separate. Fence must be freshly held before cases start.",
     "source_family_intervention": "All six replace fast3 C2.5e-10/dissociation.002 with stock Gen C1e-9/dissociation.005; PSI contrasts are within the stock family. The old fast3 case is not a matched Gen baseline.",
     "declared_training_peak": "maximum_of_assigned_impulse",
-    "scientific_verdict": null
+    "scientific_verdict": null,
+    "production_publication_failure": {
+      "reason": "file changed during provenance capture: /mnt/disk4tb/Nmsdk-StructTrainExpArchive/staging/GenPsi-Jump12-admission-20261130-r2-root-placement-428d10f9093443da.json",
+      "failed_stage": "late generated Root catalogue provenance capture on CIFS",
+      "original_child_exit_status": "1",
+      "original_child_native_groups_closed": true,
+      "terminal": {
+        "kind": "timelearner_stock_psi_matrix_execution",
+        "schema_version": 1,
+        "execution": "completed",
+        "operation": "admission",
+        "cases": [],
+        "full_case_registry": [
+          "Classic-Rs-Gen-2000Hz",
+          "Classic-Rs-Preinh2_5-2000Hz",
+          "Classic-Rs-Preinh10_0-2000Hz",
+          "Branch-Rs-Gen-2000Hz",
+          "Branch-Rs-Preinh2_5-2000Hz",
+          "Branch-Rs-Preinh10_0-2000Hz"
+        ],
+        "case_subset": [],
+        "matrix_input_sha256": "f756e339c0e1d26821a91a0b103f2777924b1969acd66ca88dfc224d30d82477",
+        "matrix_id": "StockGenPsi-Rs2k-M4-Jump12-20261130-r2",
+        "owner": {
+          "path": "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2/owner.json",
+          "sha256": "54891e30c3a63d70f52c0ee3b1d14937b450812903ebf0e7a00562845f702f20",
+          "size": 984
+        },
+        "shared_admission": {
+          "path": "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2/shared-admission.json",
+          "sha256": "727d04357ed3663cf169659a71c030f36f5bcdb6b35e8b71cf9bb23a4e7820f0",
+          "size": 18838
+        },
+        "storage_handoff": {
+          "path": "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2/storage-handoff.json",
+          "sha256": "3dc1011701342c24859732ade6e55acb1a9f2b4430bd15b6c5849c0d25b4f85f",
+          "size": 5059
+        },
+        "unexecuted_cases": [
+          "Classic-Rs-Gen-2000Hz",
+          "Classic-Rs-Preinh2_5-2000Hz",
+          "Classic-Rs-Preinh10_0-2000Hz",
+          "Branch-Rs-Gen-2000Hz",
+          "Branch-Rs-Preinh2_5-2000Hz",
+          "Branch-Rs-Preinh10_0-2000Hz"
+        ],
+        "previously_attempted_cases": [],
+        "unaccepted_cases": [
+          "Classic-Rs-Gen-2000Hz",
+          "Classic-Rs-Preinh2_5-2000Hz",
+          "Classic-Rs-Preinh10_0-2000Hz",
+          "Branch-Rs-Gen-2000Hz",
+          "Branch-Rs-Preinh2_5-2000Hz",
+          "Branch-Rs-Preinh10_0-2000Hz"
+        ],
+        "all_owned_native_groups_closed": true,
+        "complete_Test_cases": 0,
+        "invalid_cases": 0,
+        "operational_preparation_errors": 0,
+        "archive_shared_quantity_reserved": false,
+        "archive_multiwriter_ledger_implemented": false,
+        "archive_published_unique_bytes": 11895365,
+        "archive_compression_applied": false,
+        "postprocessing_elapsed_seconds": 0.0,
+        "full_matrix_scientific_acceptance": false,
+        "root_volume_registry": "/home/user/timelearner-refactor/root-volume-reservations.sqlite3",
+        "root_volume_token": "a9623b89-3216-43dc-8bb5-d83417a03e47",
+        "root_disk_handoff_authority": "verified_catalogue_in_root_lease_release_note_v1",
+        "retained_primary_lease_tokens": [],
+        "controller_exit_and_primary_recovery_required": false,
+        "full_primary_archival_pending": true,
+        "scientific_verdict": null
+      },
+      "primary_storage_handoff": {
+        "kind": "timelearner_stock_psi_storage_handoff",
+        "schema_version": 1,
+        "matrix_input_sha256": "f756e339c0e1d26821a91a0b103f2777924b1969acd66ca88dfc224d30d82477",
+        "catalogue_file": {
+          "path": "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2/storage-catalogue.json",
+          "sha256": "1f0de7662a372bc4ad2a6ed4b1b000c5def1cef736d92f0c840deaf84f734112",
+          "size": 2037557
+        },
+        "catalogue_archive_reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1f/1f0de7662a372bc4ad2a6ed4b1b000c5def1cef736d92f0c840deaf84f734112",
+          "sha256": "1f0de7662a372bc4ad2a6ed4b1b000c5def1cef736d92f0c840deaf84f734112",
+          "bytes": 2037557
+        },
+        "volume_registry": "/home/user/timelearner-refactor/resource-reservations-disk2tb.sqlite3",
+        "volume_token": "f038164d-6771-4b2d-bbeb-122f3db5e3ac",
+        "primary_objects_archive_owned": true,
+        "root_volume_registry": "/home/user/timelearner-refactor/root-volume-reservations.sqlite3",
+        "root_volume_token": "a9623b89-3216-43dc-8bb5-d83417a03e47",
+        "root_output_roots": [
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-0-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-0-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-0-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-0-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-0-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-0-threshold",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-1-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-1-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-1-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-1-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-1-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-1-threshold",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-2-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-2-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-2-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-2-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-2-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-2-threshold",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-3-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-3-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-3-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-3-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-3-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-3-threshold",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-4-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-4-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-4-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-4-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-4-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-4-threshold",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-5-conversion",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-5-conversion-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-5-conversion",
+          "/home/user/timelearner-refactor/requests/GenPsi-Jump12-admission-20261130-r2-5-threshold",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-5-threshold-inputs",
+          "/home/user/timelearner-refactor/readbacks/GenPsi-Jump12-admission-20261130-r2-5-threshold"
+        ],
+        "root_handoff_protocol": "verified_catalogue_in_root_lease_release_note_v1",
+        "original_working_files_retained_unchanged": true,
+        "runtime_source_closure_archival_pending": true,
+        "scientific_verdict": null
+      },
+      "root_lease_still_held": true,
+      "first_Gen_Train_started": false,
+      "all54_control_calculations_valid": true,
+      "repeat_native_controls_needed": false,
+      "required_recovery": "Capture the immutable current Root inventory after closure, include the late failure record in a corrected external catalogue, verify all source/archive bytes, then typed-recover the original Root lease with the production root_handoff_note protocol. Preserve the failed original child. Do not modify old files or forge success.",
+      "required_code_fix": "Handle metadata settling only for a newly generated catalogue whose exact bytes are already known. Keep runtime/primary file_record integrity strict. Verify the fix on servers before using it in a new immutable actor."
+    },
+    "parent_live_current": false,
+    "control_primary_objects_archived": true,
+    "late_Root_archive_handoff_complete": false
   },
   "LT_report": {
     "control_commit": "a1e98a90dd2b640c847b3cc19d4228088d8a3fb0",
@@ -565,15 +713,275 @@
       "root_claim_bytes": 33554432,
       "root_claim_still_held": true,
       "automatic_retry_of_a_model": false
+    },
+    {
+      "job": "StockPsi-M40-ClassicRs-PSI25-Train-20261130",
+      "model_calls": 0,
+      "reason": "Existing sha field was passed to the signing helper. Moved exact native-job generation and production validation into the Git preparation step before launch.",
+      "archive": {
+        "catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/StockPsi-M40-ClassicRs-PSI25-Train-20261130-prelaunch-failure.json",
+          "sha256": "264714970833792353af4be61a5c1ae70a3a7bef055df2eef47067d50227c1f3",
+          "size": 1159
+        },
+        "recovered": [
+          {
+            "registry": "resource-reservations-native34-aux-20261129.sqlite3",
+            "token": "78c4ae68-7cb6-4393-ac3b-bad5b38e10c9"
+          },
+          {
+            "registry": "resource-reservations-disk2tb.sqlite3",
+            "token": "b999861e-c9d6-4792-bfeb-03218224ecaf"
+          },
+          {
+            "registry": "root-volume-reservations.sqlite3",
+            "token": "aeb49710-5b5d-4984-ab9e-9b66012ccab3"
+          }
+        ],
+        "native_model_calls": 0
+      },
+      "all_three_reservations_typed_recovered": true
     }
   ],
   "next_actions": [
-    "Re-poll the exact live Gen/PSI parent; require54 native owners and its admission coordinator closed, archive handoff accepted, then confirm primary fence and actual first Train kernel binding.",
+    "Follow the exact live M40 PSI2.5 Train binding; do not restart it or change its runtime. On closure audit actual full primary, archive a compact lossless bundle and continue real calibration/frozen Test.",
+    "Recover only the late .12 Root publication after54 already valid controls; preserve original exit1 and all source files. Require corrected catalogue coverage including failure.json, then typed root recovery with production protocol. No repeat54.",
+    "Start first Classic Gen through the existing .12 shared admission after its archive ownership is repaired. Keep all other stock conditions explicit and separate platform comparisons from independent trainings.",
+    "Archive and evaluate the audited actual Branch Ns model; inspect existing .14 frozen-DATA capabilities and exact workload. Current MSBuild nodes alone do not prove active build or idle capacity.",
+    "Confirm causes of both closed Classic Ns process_error cases before classifying them; neither is a scientific failure of the normalization algorithm.",
     "Keep the five other stock cases explicit; arrange next batches from their declared conditions after proper admission. Do not turn repeated deterministic controls into independent trainings.",
     "Archive the new SDK source/runtime and all required control/training primary; preserve separate archival-pending flags until verified.",
     "Measure publication overhead separately: _archive_store currently invokes a whole-output tree scan and fixed-input hashing for every member. Preserve byte checks and immutable namespace evidence; do not change running actor or infer archive-only cost from whole-lifetime process IO.",
     "Run recorded export-cost5 with the real bound780MB corpus and sufficient memory on an actually admitted executor; uncommitted Pulse membership optimization is not deployed or measured.",
     "Build/verify the observer artifact-output correction in a new immutable runtime; do not modify running Gen/PSI or earlier SDKs.",
     "Finish every residual stage1–12, native mode/profile and independent frozen evaluation coverage, maintained Classic/Branch DOCX and remaining figure QA; current8/8 or Exact are not prerequisites."
-  ]
+  ],
+  "latest_scientific_observation_UTC": "2026-11-29T22:56:08.891994+00:00",
+  "M40_PSI25_Train": {
+    "job_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2",
+    "control_commit": "c360bb1f24530437556ebe97e1be910cecf1fe1b",
+    "preparation_parent_commit": "b1c879bce20ce97c88c8267136f0b29b54246e0f",
+    "control_git_sync_to_local_verified": true,
+    "request_sha256": "6ab117b1f51a41342cbb04536c7a54a92cc92ae8313eb136b067acb87cfff050",
+    "native_job_sha256": "10b0adc8bc1ed240ce783c5d9d91a5ca2600d2e5bbefed6939b48bff662714bb",
+    "Python_actor": "0a0d7c2344512fa214e89adb254b2c562fec1e71",
+    "CPP_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+    "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+    "admission": "Original closed M40 six preflights plus48 physical controls; production data re-audit repeated without a new model calculation. Only Train run_id changed in the new signed job.",
+    "controller": {
+      "execution": "running",
+      "all_processes_closed": false,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "87c1d483eca88979b0e40df662050b1a3e2457eb3151dafd6cd136e5fa784cea",
+        "unit": "timelearner-b05b865c-98de-4bd7-a3f1-38cb8d5e6c05.service",
+        "invocation_id": "0518373d81c44505b390acdc2b9bee90",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b05b865c-98de-4bd7-a3f1-38cb8d5e6c05.service",
+        "initial_main_pid": 4045960,
+        "initial_start_ticks": "506810422",
+        "sha256": "d3665cc1bd84d3a96ae355d3bab71e4daee71b5dcd2b79c92d404180ce1d4e7c"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "4045960",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b05b865c-98de-4bd7-a3f1-38cb8d5e6c05.service",
+        "MemoryMax": "1073741824",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt b05b865c-98de-4bd7-a3f1-38cb8d5e6c05",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "0518373d81c44505b390acdc2b9bee90"
+      },
+      "memory_max": 1073741824,
+      "tasks_max": 128,
+      "scientific_verdict": null
+    },
+    "native": {
+      "execution": "running",
+      "all_processes_closed": false,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "9de04b10ff44b09f81e202daf6f40f59c059e21e2e51fa6817764dd74bec5365",
+        "unit": "timelearner-64e1e155-e7e0-4ee2-88d7-37fda56d4c10.service",
+        "invocation_id": "23c0c9a7a9c54531a7ffda32fed0418a",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-64e1e155-e7e0-4ee2-88d7-37fda56d4c10.service",
+        "initial_main_pid": 4046707,
+        "initial_start_ticks": "506811413",
+        "sha256": "15f95611092edec4fe268c8afbae9524fdeb7ec231e2c419c18965ceda371c5a"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "4046707",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-64e1e155-e7e0-4ee2-88d7-37fda56d4c10.service",
+        "MemoryMax": "8589934592",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt 64e1e155-e7e0-4ee2-88d7-37fda56d4c10",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "23c0c9a7a9c54531a7ffda32fed0418a"
+      },
+      "memory_max": 8589934592,
+      "tasks_max": 128,
+      "scientific_verdict": null
+    },
+    "raw_probes_asof_observation": 26,
+    "initial_graph_verified": {
+      "initial_state": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/native/initial-state.json",
+        "sha256": "9352d18eb60a02a69010d290e019c06edcef396b00860abca3851a42ae5d6902",
+        "size": 222388
+      },
+      "admitted_revision": "458ebc2de6ad6f70798c2588feac1a0377e9c4f721271448ace31c38fdf53d66"
+    },
+    "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2",
+    "data": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2",
+    "capacity": "Existing aux10GiB/1slot;9GiB covers bounded Python1GiB+native8GiB. Main Count queue uses its unchanged separate pool.",
+    "full_primary_audit_deferred": true,
+    "calibration_run": false,
+    "Test_run": false,
+    "scientific_verdict": null,
+    "resource_release": "Retain memory/root/Data2 leases until bound worker and all native groups close; data/root also need a verified external archive handoff. This worker is production-contained, so typed closed-worker recovery is available.",
+    "Python_runtime_context_note": "Python runtime control_commit names the preparation parent b1c879; its app_ini hashes the final6ab117 request. Prepared control c360bb also records the immutable native job. Preserve both commits; no source/configuration was changed after launch."
+  },
+  "M40_BranchNs_closed_audit": {
+    "control_commit": "1efd2d48c61de8c2b2c8c188c307d2f3e3a74248",
+    "request_sha256": "f6591dce37446fcc874523a6ebacd3c335f3ef7e8ec1eacbb3ec2a72b2597b18",
+    "result": {
+      "execution": "completed",
+      "full_primary_data_audit_passed": true,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "c76ba7286fdc542668b4d18d21e38803dc8d391dec0d352b66f738b3696cef20",
+      "actual_model_epoch": 23,
+      "expected_native_probes": 372,
+      "expected_frames": 1339572,
+      "DATA": {
+        "kind": "timelearner_physical_DATA_projection",
+        "schema_version": 1,
+        "source": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Count-geometry-policy-M40-fr1433/candidate-Branch-Ns-legacy/native/train_stopped_state.json",
+          "sha256": "8ed343725d7486b186ff6373f0e003f96f8996f49e47b946a7d557f13b7eebcf",
+          "size": 315700864
+        },
+        "output": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/actual-solo-DATA.json",
+          "sha256": "f52fe7c668ceec06d0a987fb7f2c8b0d88fc84fe0d4d35ab3bfd2596fe7e008e",
+          "size": 8773043
+        },
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "schema_version": 8,
+          "state_kind": "diagnostic",
+          "sha256": "7a20e54a98994f900ff665863da413b6a28fb250ec6918a3cd5688b70bc90ff3",
+          "model_revision": "c76ba7286fdc542668b4d18d21e38803dc8d391dec0d352b66f738b3696cef20"
+        },
+        "model_revision": "c76ba7286fdc542668b4d18d21e38803dc8d391dec0d352b66f738b3696cef20",
+        "physical_model_data_sha256": "c2eafc7ae4e5effa867db7f3d2ba1d99d31e8fa3c51904ce099d9c6d42dd943d",
+        "source_unchanged": true,
+        "source_history_retained_separately": true,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "scientific_verdict": null
+      },
+      "origin_closure_proof_sha256": "79cbf0c4d19b002745c9112e2b342f51bd8ae6725a61af1ffb7bd8b42f9dce61",
+      "origin_kernel_reobserved_here": false,
+      "native_execution_verified": false,
+      "source_unchanged": true,
+      "MemoryPeak": "2133258240",
+      "new_native_model_calls": 0,
+      "classification_assessed": false,
+      "external_archival_pending": true,
+      "scientific_verdict": null
+    },
+    "records": {
+      "terminal.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/terminal.json",
+        "sha256": "ecd5ceb9b7def8d4916bc9473fe2b1f1c6d8982206a285e07af8209cf693c6ef",
+        "size": 2116
+      },
+      "actual-DATA-projection.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/actual-DATA-projection.json",
+        "sha256": "1f4c65eca7d466b7c46edeb7ad218f60a419403be652a3020380d392134cee8d",
+        "size": 1349
+      },
+      "production-training-audit.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/production-training-audit.json",
+        "sha256": "d280d1e4ddabf244e47fb77b9449662c4832949ab4c091ad4a99887aed5ae0c3",
+        "size": 66539
+      },
+      "actual-solo-DATA.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/actual-solo-DATA.json",
+        "sha256": "f52fe7c668ceec06d0a987fb7f2c8b0d88fc84fe0d4d35ab3bfd2596fe7e008e",
+        "size": 8773043
+      },
+      "owner.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchNs-closed-audit4-20261130/owner.json",
+        "sha256": "549bfca411af51776942dabf1c59ccf8e6c501be5147c33d49820d140ebd4e14",
+        "size": 313
+      }
+    },
+    "memory_slot_lease_released": true,
+    "actual_parameters": [
+      {
+        "length": 241,
+        "resistance": 86000000,
+        "synapses": 13
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      }
+    ],
+    "controls": {
+      "controller_version": 2,
+      "calculate_mode": 0,
+      "structure_build_mode": 1
+    },
+    "measured_groups": {
+      "reference4": 4,
+      "search_input3": 27,
+      "search_input2": 9,
+      "search_input1": 9,
+      "search_input0": 9,
+      "final4": 4
+    },
+    "search_decisions_replayed": false,
+    "parameter_change_cost_recomputed": false,
+    "rejection_reasons_of_controller_replayed": false,
+    "current_search_derived_from_cold_configuration": false,
+    "interpretation": "Full native traces, measurement closure and package/DATA projection audited. This does not certify convergence, replay every controller decision, attest native import, or assess classification. Source budget_exhausted remains unchanged.",
+    "next": "Archive complete primary and evaluate the actual Ns model. Check .14 existing frozen-DATA runtime capabilities/resource ownership before requiring a complete new Windows SDK."
+  }
 }
