@@ -36,14 +36,17 @@ def run(controls):
     data = Path(q['data_root'])
     output = Path(q['output'])
     metadata = Path(q['metadata'])
-    assert sys.platform == 'linux' and base == Path('/home/user/timelearner-refactor')
-    assert controls.parent == base/'controls' and metadata.parent == base/'readbacks'
+    version = q.get('schema_version')
+    assert type(version) is int and version in (1,2)
+    assert sys.platform == 'linux' and base in (Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'))
+    assert version == 2 or base == Path('/home/user/timelearner-refactor')
+    assert controls.parent == base/('controls'if version==1 else'requests') and metadata.parent == base/'readbacks'
     assert data == Path('/mnt/disk2tb/Nmsdk-StructTrainExpData')
     assert data.resolve(strict=True) == data
     marker = load(data/'data.root.json')
     assert marker['storage_id'] == '53aa6baa-14da-4688-b16c-7bbd52b8dae3'
     assert marker['not_an_archive_root_alias']
-    assert q['kind'] == 'timelearner_linux_cold_mode_matrix' and q['schema_version'] == 1
+    assert q['kind'] == 'timelearner_linux_cold_mode_matrix'
     assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{1,79}', q['job_id'])
     assert q['job_id'] == controls.name and q['unit'] == 'timelearner-'+controls.name
     assert output.parent == data/'experiments/timelearner'
@@ -162,14 +165,15 @@ def run(controls):
             time.sleep(10)
         runtimes = {k:load(Path(v)) for k,v in q['runtimes'].items()}
         sources = {k:Path(v) for k,v in q['sources'].items()}
-        assert set(sources) == set(runtimes) == {'baseline','candidate'}
+        assert set(sources) == set(runtimes) == ({'baseline','candidate'}if version==1 else{'candidate'})
         expected = {}
         for v,sdk in sources.items():
             verify_runtime(runtimes[v])
             assert source_closure(sdk) == runtimes[v]['source_closure']
             expected[v] = load(Path(q['source_namespaces'][v]))
             assert namespace(sdk) == expected[v]
-        assert len(q['cases']) == 6 and len({r['name'] for r in q['cases']}) == 6
+        expected_names=({'candidate-Classic-Rs','baseline-Classic-Rs','candidate-Branch-Rs','baseline-Branch-Rs','candidate-Classic-Ns','candidate-Branch-Ns'}if version==1 else{'candidate-'+topology+'-Ns-'+policy for topology in ['Classic','Branch']for policy in ['legacy','geometry2']})
+        assert len(q['cases'])==len(expected_names) and {r['name']for r in q['cases']}==expected_names
         jobs = {}
         common_signature = None
         for row in q['cases']:
@@ -182,7 +186,11 @@ def run(controls):
             assert row['variant'] in sources
             assert row['variant'] in row['name']
             assert job['configuration']['model']['branch'] == ('Branch' in row['name'])
-            assert job['configuration']['model']['normalization'] == ('N0' if row['name'].endswith('-Ns') else 'N1')
+            assert job['configuration']['model']['normalization'] == ('N0' if version==2 or row['name'].endswith('-Ns') else 'N1')
+            if version==2:
+                policy=0 if row['name'].endswith('-legacy')else 2
+                assert row['n0_length_proposals']==policy
+                assert job['configuration']['search'].get('maximum_n0_length_proposals',0)==policy
             signature = deepcopy(job)
             for key in ['sha256','owner_class']:
                 signature.pop(key)
@@ -225,7 +233,7 @@ def run(controls):
         # A real factor control confirms that an Ns intervention builds extra synapses.
         from Scripts.StructTrain.TimeLearner.prepared_count_training import factor_control_job
         for topology in ['Classic','Branch']:
-            row = next(r for r in q['cases'] if r['name'] == 'candidate-'+topology+'-Ns')
+            row = next(r for r in q['cases'] if jobs[r['name']]['configuration']['model']['normalization']=='N0'and jobs[r['name']]['configuration']['model']['branch']==(topology=='Branch'))
             control = factor_control_job(jobs[row['name']]); job_path = metadata/(topology+'-Ns2-control.json');write(job_path,control)
             p = stage_directory(topology+'-Ns2-control');children.append(p/'process/contained')
             result = run_job('preflight',job_path,None,Path(q['runtimes']['candidate']),p,q['preflight_wall_seconds'],process_policy=dict(kind='timelearner_native_process_policy',schema_version=1,backend='bound_cgroup',memory_bytes=q['native_memory_bytes'],tasks=128,cooperative_capture=True))
@@ -234,7 +242,9 @@ def run(controls):
             assert initial['parameters'][0]['synapses']==2
             assert len(initial['identity']['model']['nodes'])>len(identities[topology]['identity']['model']['nodes'])
             finish_stage()
-        write(metadata/'preflight-accepted.json',dict(cold_identities=identities,all_six_version_and_normalization_cold_graphs_matched=True,two_native_Ns2_controls_verified=True,training_started=False,scientific_verdict=None))
+        write(metadata/'preflight-accepted.json',dict(cold_identities=identities,
+            **({'all_six_version_and_normalization_cold_graphs_matched':True}if version==1 else{'all_four_count_policy_cold_graphs_matched':True}),
+            two_native_Ns2_controls_verified=True,training_started=False,scientific_verdict=None))
         results=[]
         for row in q['cases']:
             name=row['name'];p=stage_directory(name);p.mkdir();write(p/'job.json',jobs[name]);children.append(p/'process/contained')
