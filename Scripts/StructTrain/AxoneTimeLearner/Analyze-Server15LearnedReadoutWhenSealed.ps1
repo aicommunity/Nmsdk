@@ -4,16 +4,16 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$producer="$control\Analyze-Server15LearnedReadout-v1.py";$seal="$control\Seal-Server15Attempt-learned-readout-v23.py"
-$managed="$control\Analyze-Server15ManagedTraining-v3.py";$network="$control\Analyze-Server15NetworkArchive-v3.py"
-$readout="$control\Analyze-Server15NativeReadout-v3.py";$probe="$control\Analyze-Server15AxoneNativeProbe-v4.py"
+$producer="$control\Analyze-Server15LearnedReadout-v2.py";$seal="$control\Seal-Server15Attempt-learned-readout-v23.py"
+$managed="$control\Analyze-Server15ManagedTraining-v3.py";$network="$control\Analyze-Server15NetworkArchive-v4.py"
+$readout="$control\Analyze-Server15NativeReadout-v4.py";$probe="$control\Analyze-Server15AxoneNativeProbe-v4.py"
 $auditor="$control\native_evidence-axone-v8.py"
 foreach($entry in @(
-    @{path=$producer;sha='0E77DF958FC554A2106F7004CB87B12829B65AD7BE2BE70F2F92B86E7D165D40'},
+    @{path=$producer;sha='E79EC4776A3CDA291BA83730BBD93F14C92B211EC2422571C3BD4EAFBCC0CB42'},
     @{path=$seal;sha='E2EDA426BFB85647DF73235F5127428C0F8AC52DAF6F4D31B1502C52B1A2FAE4'},
     @{path=$managed;sha='7E56A6587E31F8D3E49E89635C786E4EAF3393075C6858283F91E1F45C3FAE40'},
-    @{path=$network;sha='FC6C64671C302E996F0E0B9822ADD84933F7A210A02AD8AE2DB4603A10E428FC'},
-    @{path=$readout;sha='13BEE3A199043B122D247EF2B307E2F5F16558EC2C332521B59FF0573ADB166F'},
+    @{path=$network;sha='BDA38655ADC5C2CFEFE7707B666179779384FCF0698A6EAECA22948B147A5D2B'},
+    @{path=$readout;sha='D0A6EFD3820F58A63B452F89A743D23B2F6CEC2853D568BE1C1A89E21ACA57A3'},
     @{path=$probe;sha='2DE8BC2F756F7566A5C012AEE75B479CBC795E4827C0FB3CDF07D3FE698234AB'},
     @{path=$auditor;sha='6A14CB83DB36A11E14E96362F0756682495A5D343DA03B6B0B1FB4D30F0AE97C'})){
     if((Get-FileHash -LiteralPath $entry.path).Hash -ne $entry.sha){throw 'Learned readout analysis dependency changed'}
@@ -47,7 +47,7 @@ foreach($entry in @(@{producer=$producer;suffix='analysis-01'},@{producer=$netwo
         '--archive-adapter',$seal,'--archive-adapter-sha256','e2eda426bfb85647df73235f5127428c0f8ac52daf6f4d31b1502c52b1a2fae4','--output',$output)
     if($entry.producer -in @($producer,$probe)){$arguments+=@('--auditor',$auditor,'--auditor-sha256','6a14cb83db36a11e14e96362f0756682495a5d343da03b6b0b1fb4d30f0ae97c')}
     if($entry.producer -eq $producer){$arguments+=@('--managed-helper',$managed,'--managed-helper-sha256','7e56a6587e31f8d3e49e89635c786e4eaf3393075c6858283f91e1f45c3fae40')}
-    if($entry.producer -in @($producer,$network)){$arguments+=@('--readout-helper',$readout,'--readout-helper-sha256','13bee3a199043b122d247ef2b307e2f5f16558ec2c332521b59ff0573adb166f')}
+    if($entry.producer -in @($producer,$network)){$arguments+=@('--readout-helper',$readout,'--readout-helper-sha256','d0a6efd3820f58a63b452f89a743d23b2f6cec2853d568be1c1a89e21aca57a3')}
     & $python @arguments;$analysisExit=$LASTEXITCODE
     Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1"
     & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt $output --role analysis --seal-id $id

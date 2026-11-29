@@ -54,11 +54,11 @@ def passive_readout(path,isi,canonical,helper,audit_identity,archive_nodes):
         all(e['end_tick']-e['onset_tick']==2 and not e['right_censored'] and e['peak']==1. for e in source),'learned_source_not_actual')
     terminal=[helper.events([r[key] for r in rows],.5) for key in ('path1','path2')]
     neuron=helper.events([r['neuron_output'] for r in rows],.5)
-    require(terminal==value['terminal_events'] and neuron==value['neuron_events'] and
-        all(len(events)==len(isi) and all(not e['right_censored'] and e['onset_tick']>=t for e,t in zip(events,ticks)) for events in terminal),
-        'learned_terminal_events_not_complete_actual_packet')
+    require(terminal==value['terminal_events'] and neuron==value['neuron_events'],'learned_reported_output_events_not_actual')
     return {'case':path.parent.name,'artifact':path.stem,'csv_sha256':sha(path.with_suffix('.csv')),'metadata_sha256':sha(path),
         'samples':601,'source_event_count':len(source),'terminal_counts':[len(events) for events in terminal],
+        'terminal_event_deficits':[len(source)-len(events) for events in terminal],
+        'right_censored_terminal_events':[sum(e['right_censored'] for e in events) for events in terminal],
         'neuron_event_count':len(neuron),'models':{label:identity[label+'_sha256'] for label in ('tree','receiver')}}
 
 def package(path,report_sha,canonical,audit_snapshot,images,classes,isi=(.01,.08)):
@@ -143,7 +143,7 @@ def main():
             status['process_evidence']['runtime_provenance']=='loaded_files_captured' and status['process_evidence']['cooperative_capture']=='completed',
             'full_captured_learned_replay_gate_required')
         gate=data/pointer['attempt_relative'];runtime=read(gate/'runtime.json');contract=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        require(contract['kind']=='axone_learned_readout_contract' and contract['protocol_id']=='P6-learned-readout-v1' and
+        require(contract['kind']=='axone_learned_readout_contract' and contract['protocol_id']=='P6-learned-readout-v2' and
             verdict['expected_cases']==len(contract['expected_test_ids'])==58 and len(contract['cases'])==3,'learned_full_inventory')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure

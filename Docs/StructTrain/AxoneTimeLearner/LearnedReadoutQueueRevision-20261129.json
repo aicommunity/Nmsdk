@@ -1,0 +1,22 @@
+{
+  "kind": "axone_learned_readout_source_queue_revision",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T07:07:15.6085766Z",
+  "old_source_commit": "12f609a20be886d66da98ef562f1c750219731db",
+  "old_protocol": "P6-learned-readout-v1",
+  "new_protocol": "P6-learned-readout-v2",
+  "reason": "Preserve missing, additional and censored terminal outcomes in passive replay rather than requiring successful conduction of a novel packet.",
+  "sdk_created": false,
+  "build_created": false,
+  "native_execution_performed": false,
+  "compiler_failure_observed": false,
+  "stopped_controllers": [
+    {"pid": 17236, "created_utc": "2026-11-29T07:03:37.4583850Z", "role": "pending_source_initialization"},
+    {"pid": 5852, "created_utc": "2026-11-29T07:03:56.5053070Z", "role": "pending_independent_analysis"}
+  ],
+  "running_m4_process_retained": 6680,
+  "native_case_inventory_changed": false,
+  "physical_conditions_changed": false,
+  "raw_byte_replay_requirement_retained": true,
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data"
+}

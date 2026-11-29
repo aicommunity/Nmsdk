@@ -244,7 +244,10 @@ protected:
         AxoneNativeReadout readout;readout.Begin(physical,std::move(request));
         for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(readout.Observe(),"learned_readout_observation_failed");environment->IncreaseModelTimeByStep();}
         const auto result=readout.Finish();Need(result.captureComplete && result.samples==601 && result.reasons.empty(),"learned_readout_incomplete_window");
-        QJsonArray terminals;for(const auto& events:result.terminalEvents){Need(events.size()==isi.size(),"learned_readout_whole_packet_lost");terminals.append(LearnedEvents(events));}
+        // A novel packet may lose, add or censor terminal events. Preserve
+        // those physical outcomes; passive replay must not demand training's
+        // complete-packet admission or invent an ordinal correspondence.
+        QJsonArray terminals;for(const auto& events:result.terminalEvents)terminals.append(LearnedEvents(events));
         LearnedPassiveCapture capture;capture.raw=QByteArray::fromStdString(raw.str());capture.metadata={{"kind","axone_native_readout_check"},{"schema_version",1},
             {"capture_complete",result.captureComplete},{"samples",int(result.samples)},{"identity",result.identity},{"stimulus",result.stimulus},
             {"tree_model_identity",result.treeModelIdentity},{"receiver_model_identity",result.receiverModelIdentity},

@@ -42,7 +42,7 @@ $closed="$data\Seals\$analysis\pointer.archive.json"
 if($LASTEXITCODE){throw 'Local acceptance readback failed'}
 if((Get-Content -LiteralPath $closed -Raw | ConvertFrom-Json).status.analysis_complete -ne $true){throw 'Local acceptance was not complete'}
 try{
-    & $controller -RootCommit $RootCommit -StudyId 'learned-readout' -ProtocolFile 'P6-learned-readout-v1.json' `
+    & $controller -RootCommit $RootCommit -StudyId 'learned-readout' -ProtocolFile 'P6-learned-readout-v2.json' `
         -SmokeCase 'AxoneLearnedReadoutCheck.ManagedExactSurvivesDetachAndSameStorageReplay' `
         -PreflightTargets @(
             'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedTraining.cpp.obj',
