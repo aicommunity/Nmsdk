@@ -138,9 +138,12 @@ class PhysicalExportDispatch(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='timelearner-edit-dispatch-') as directory:
             base = Path(directory).resolve(strict=True)
             source = base/'source.json';source.write_text('{}', encoding='utf-8')
+            runtime = base/'runtime.json'
+            runtime.write_text('{"administrative_dispatch_fixture":true}', encoding='utf-8')
             c = coordinator.Coordinator.__new__(coordinator.Coordinator)
             c.base = base;c.sdk = base;c.metadata = base/'metadata';c.metadata.mkdir()
-            c.q = dict(job_id='private-dispatch', resource_registry=str(base/'resource-reservations-aux.sqlite3'))
+            c.q = dict(job_id='private-dispatch', resource_registry=str(base/'resource-reservations-aux.sqlite3'),
+                       runtime_manifest=coordinator.file_record(runtime))
             c.edit_roots = [];c.guard = Mock();c._wait_capacity = Mock()
             for phase, threshold in (('conversion', None), ('threshold', 101.5)):
                 name = c.q['job_id']+'-0-'+phase
