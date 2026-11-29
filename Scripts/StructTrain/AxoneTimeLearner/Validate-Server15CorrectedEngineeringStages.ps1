@@ -1,5 +1,6 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit)
+param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
+      [ValidatePattern('^[a-z0-9-]+\.json$')][string]$ResumeRecipeFile)
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
@@ -11,8 +12,19 @@ foreach($entry in $dependencies.entries){$path=Join-Path $control $entry.stage_f
     if((Get-FileHash $path).Hash.ToLowerInvariant() -ne $entry.sha256){throw "Changed corrected-stage dependency: $($entry.role)"}
     $roles[$entry.role]=@{path=$path;sha=$entry.sha256}}
 $seal=$roles['seal'].path;$sealSha=$roles['seal'].sha
+$resume=$null;$resumePath=$null
+if($ResumeRecipeFile){
+    $resumePath=Join-Path $control $ResumeRecipeFile;$resume=Get-Content $resumePath -Raw | ConvertFrom-Json
+    if($resume.kind -ne 'axone_corrected_analysis_continuation' -or $resume.native_source_commit -ne $RootCommit -or
+       (Get-FileHash $dependencyPath).Hash.ToLowerInvariant() -ne $resume.native_dependencies_sha256){throw 'Matching frozen analysis continuation required'}
+    foreach($entry in $resume.entries){$path=Join-Path $control $entry.stage_file
+        if((Get-FileHash $path).Hash.ToLowerInvariant() -ne $entry.sha256){throw 'Continuation dependency changed'}
+        if($entry.role -eq 'calibration'){$roles['calibration']=@{path=$path;sha=$entry.sha256}}}
+}
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32;C:\Windows'
-foreach($id in @('aux-integrated-init-01','aux-probe-cost-input-id-01','aux-probe-cost-input-id-01-cost-analysis-01')){
+$prerequisites=@('aux-integrated-init-01','aux-probe-cost-input-id-01','aux-probe-cost-input-id-01-cost-analysis-01')
+if($resume){$prerequisites+=@($resume.prerequisites)}
+foreach($id in $prerequisites){
     $pointer="$data\Seals\$id\pointer.archive.json"
     & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer $pointer
     if($LASTEXITCODE){throw 'Corrected-stage prerequisite readback failed'}
@@ -20,16 +32,17 @@ foreach($id in @('aux-integrated-init-01','aux-probe-cost-input-id-01','aux-prob
     if(($status.role -eq 'native' -and $status.native_checks_passed -ne $true) -or
        ($status.role -eq 'analysis' -and $status.analysis_complete -ne $true)){throw 'Successful auxiliary prerequisite required; still not full SDK acceptance'}
 }
-$summaryId="corrected-engineering-$short-01";$summary="$data\Experiments\$summaryId"
+$summaryId=if($resume){$resume.summary_id}else{"corrected-engineering-$short-01"};$summary="$data\Experiments\$summaryId"
 if(Test-Path $summary){throw 'Fresh corrected-stage identity required'}
 $null=New-Item -ItemType Directory -Path $summary
 Copy-Item -LiteralPath $PSCommandPath -Destination "$summary\controller-producer.ps1"
 Copy-Item -LiteralPath $dependencyPath -Destination "$summary\dependencies.json"
+if($resume){Copy-Item -LiteralPath $resumePath -Destination "$summary\continuation-recipe.json"}
 $complete=$false;$failure=$null;$completed=@()
-function Analyze-ClosedCorrectedGate([string]$GateId,[string[]]$AnalysisRoles){
+function Analyze-ClosedCorrectedGate([string]$GateId,[string[]]$AnalysisRoles,[string]$AttemptSuffix='01'){
     $failed=@()
     foreach($role in $AnalysisRoles){
-        $id="$GateId-$role-analysis-01";$output="$data\Experiments\$id"
+        $id="$GateId-$role-analysis-$AttemptSuffix";$output="$data\Experiments\$id"
         $arguments=@('-I','-S','-B',$roles[$role].path,'--data-root',$data,'--archive-id',$archive,
             '--gate-pointer',"$data\Seals\$GateId\pointer.archive.json",'--archive-adapter',$seal,'--archive-adapter-sha256',$sealSha,'--output',$output)
         if($role -in @('calibration','learned','probe')){$arguments+=@('--auditor',$roles['primary_auditor'].path,'--auditor-sha256',$roles['primary_auditor'].sha)}
@@ -40,6 +53,7 @@ function Analyze-ClosedCorrectedGate([string]$GateId,[string[]]$AnalysisRoles){
         & $python @arguments;$analysisExit=$LASTEXITCODE
         if(!(Test-Path "$output\result.json")){throw 'Corrected analysis has no terminal result'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1"
+        if($resume){Copy-Item -LiteralPath $resumePath -Destination "$output\continuation-recipe.json"}
         & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt $output --role analysis --seal-id $id
         if($LASTEXITCODE){throw 'Corrected analysis sealing failed'}
         & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$id\pointer.archive.json"
@@ -49,6 +63,10 @@ function Analyze-ClosedCorrectedGate([string]$GateId,[string[]]$AnalysisRoles){
     if($failed.Count){throw ('Failed independent analyses preserved: '+($failed -join ', '))}
 }
 try{
+    if($resume){
+        Analyze-ClosedCorrectedGate "threshold-calibration-full-$short-01" @('calibration') $resume.calibration_analysis_suffix
+        $completed+='calibration63'
+    }else{
     & $roles['native_controller'].path -RootCommit $RootCommit -StudyId 'threshold-calibration' -ProtocolFile 'P6-threshold-calibration-v3.json' `
         -SmokeCase 'AxoneCalibrationCheck.IntegratedComparatorIsNotReplacedByItsRawInput' -PreflightTargets @(
             'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedTraining.cpp.obj',
@@ -58,6 +76,7 @@ try{
         -RootBranch 'work/axone_timelearner/07-threshold-calibration' -ModuleWorkBranch 'work/axone_timelearner/07-threshold-calibration' `
         -InitializerFile 'Initialize-Server15-managed-v2.ps1' -InitializerSha256 '511682B5643FCC2CDB28AB17A5B8C0682C4D8572BA0AB292238DDF04DEA179B5'
     Analyze-ClosedCorrectedGate "threshold-calibration-full-$short-01" @('calibration','learned','archive','readout','probe');$completed+='calibration63'
+    }
     & $roles['existing_controller'].path -RootCommit $RootCommit -StudyId 'native-probe-cost' -ProtocolFile 'P2-native-probe-cost-v3.json' `
         -SmokeCase 'AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork' -WallSeconds 1800
     Analyze-ClosedCorrectedGate "native-probe-cost-full-$short-01" @('cost');$completed+='cost13';$complete=$true
