@@ -132,7 +132,10 @@ protected:
         else Construct<NNeuronTimeLearner>(false,hz,length,true);
     }
     void Artifact(const std::string& suffix,const QByteArray& bytes) {
-        if(const char* output=std::getenv("TIMELEARNER_EXECUTION_OUTPUT")) {
+        // Use the production gate's declared artifact directory. The former
+        // TIMELEARNER_EXECUTION_OUTPUT was not in ARTIFACT_ENVIRONMENT, so a
+        // successful gate retained assertions/timings but no detailed traces.
+        if(const char* output=std::getenv("TIMELEARNER_PROBE_OUTPUT")) {
             const auto directory=QString::fromLocal8Bit(output);ASSERT_TRUE(QDir().mkpath(directory));
             QFile file(directory+"/"+QString::fromStdString(profileName+suffix));
             ASSERT_TRUE(file.open(QIODevice::WriteOnly|QIODevice::NewOnly));
