@@ -128,7 +128,7 @@ try {
                 if($result.configure_exit) { throw "Configure failed: $($result.configure_exit)" }
             }
             if($Action -in @('build','all')) {
-                $preflightIndex=0
+                $preflightIndex=0;$preflightFailures=@()
                 foreach($target in $PreflightTargets){
                     $preflightIndex++
                     $ErrorActionPreference='Continue'
@@ -137,8 +137,9 @@ try {
                     $code=$LASTEXITCODE
                     $ErrorActionPreference='Stop'
                     $result.preflight_exits+=@{target=$target;exit_code=$code}
-                    if($code){throw "Object preflight failed: $target ($code)"}
+                    if($code){$preflightFailures+="$target ($code)"}
                 }
+                if($preflightFailures.Count){throw ('Object preflight failed: '+($preflightFailures -join ', '))}
                 $arguments = @('--build',$BuildRoot,'--parallel',"$Jobs",'--target') + $Targets
                 $ErrorActionPreference = 'Continue'
                 & $CMakeExecutable @arguments 2>&1 | ForEach-Object { $_.ToString() } |

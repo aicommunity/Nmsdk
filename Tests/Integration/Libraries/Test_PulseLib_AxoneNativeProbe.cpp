@@ -86,7 +86,8 @@ protected:
     void Record(const AxoneNativeProbeResult& value,const std::string& name){
         NativeProbeResult transport;transport.status=value.captureComplete && value.packetPreserved?NativeProbeStatus::Completed:NativeProbeStatus::Rejected;
         transport.prepared=value.evidence.prepared;transport.observation=value.evidence.observation;transport.currentBaseRevision=value.evidence.prepared.baseModelRevision;
-        transport.reasons=value.reasons;transport.requiresFreshVerification=true;
+        transport.requestedSpecification=value.requestedSpecification;transport.reasons=value.reasons;
+        transport.requiresFreshVerification=!value.captureComplete || !value.packetPreserved || !value.evidence.observation.valid;
         QJsonArray sourceEvents,outputs,reasons;for(const auto& event:value.sourceEvents)sourceEvents.append(int(event.onsetTick));
         for(const auto& events:value.terminalEvents){QJsonArray ticks;for(const auto& event:events)ticks.append(int(event.onsetTick));outputs.append(ticks);}
         for(const auto& reason:value.reasons)reasons.append(QString::fromStdString(reason));
@@ -108,6 +109,8 @@ TEST_F(AxoneNativeProbeCheck, CapturesCompletePacketsAndMeasuredWavesWithoutRout
     const auto sourceOwner=source->GetOwner(),treeOwner=tree->GetOwner(),receiverOwner=receiver->GetOwner();
     const auto result=Run(Request());Record(result,"complete");ASSERT_TRUE(result.captureComplete);ASSERT_TRUE(result.packetPreserved);
     ASSERT_TRUE(result.evidence.observation.valid);EXPECT_EQ(result.evidence.observation.sampleCount,601u);
+    EXPECT_EQ(result.requestedSpecification.runId,result.evidence.observation.specification.runId);
+    EXPECT_DOUBLE_EQ(result.requestedSpecification.begin,0.);EXPECT_DOUBLE_EQ(result.requestedSpecification.end,.3);
     ASSERT_EQ(result.sourceEvents.size(),2u);EXPECT_EQ(result.sourceEvents[0].onsetTick,20u);EXPECT_EQ(result.sourceEvents[1].onsetTick,180u);
     ASSERT_EQ(result.evidence.observation.burstAssignments.size(),2u);
     for(const auto& channel:result.evidence.observation.burstAssignments)EXPECT_EQ(channel.waves.size(),2u);
