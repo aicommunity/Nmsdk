@@ -129,7 +129,8 @@ def terminal(attempt, role):
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
                                         "axone_unified_validation_summary", "axone_native_probe_cost_figures",
-                                        "axone_passive_network_figures", "axone_auxiliary_probe_cost_analysis") and
+                                        "axone_passive_network_figures", "axone_auxiliary_probe_cost_analysis",
+                                        "axone_auxiliary_calculation_logging_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
