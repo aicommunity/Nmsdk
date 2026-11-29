@@ -29,6 +29,7 @@ OBSERVATION_COUNTS = {
     "axone_recovery_alternative_confirmation_contract": 60,
     "axone_managed_training_contract": 34,
     "axone_recovery_convergence_contract": 18,
+    "axone_managed_m4_pilot_contract": 6,
 }
 
 
