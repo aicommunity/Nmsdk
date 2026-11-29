@@ -2,14 +2,14 @@
 param([string]$GateId='recovery-followup-full-e275cdf7-01',[string]$AnalysisSuffix='analysis-01')
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
-if($env:COMPUTERNAME -ne 'AQUA3060' -or $GateId -notmatch '^recovery-(followup|alternative|confirmation)-full-[0-9a-f]{8}-[0-9]+$' -or
+if($env:COMPUTERNAME -ne 'AQUA3060' -or $GateId -notmatch '^recovery-(followup|alternative|confirmation|convergence)-full-[0-9a-f]{8}-[0-9]+$' -or
    $AnalysisSuffix -notmatch '^analysis-[0-9]+$'){throw 'Invalid server or attempt identity'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data'
 $control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$analysis="$control\Analyze-Server15RecoveryFollowup-v3.py"
+$analysis="$control\Analyze-Server15RecoveryFollowup-v4.py"
 $seal="$control\Seal-Server15Attempt-followup-v9.py"
-if((Get-FileHash $analysis -Algorithm SHA256).Hash -ne '94EFE4C795E81BE63720A2AAF3104F1E04EB1E6E1F1FC85C1965963E62149B84'){throw 'Analysis producer changed'}
+if((Get-FileHash $analysis -Algorithm SHA256).Hash -ne '74D0465E01786379589C0AF9CFAB181F523902538804CEDEDA7B98A3FE71875F'){throw 'Analysis producer changed'}
 if((Get-FileHash $seal -Algorithm SHA256).Hash -ne 'D6D27609300F3FC12EDFFE97BC02EDDBB5023550645519D705B2CD4DB1E86615'){throw 'Archive producer changed'}
 $pointer="$data\Seals\$GateId\pointer.archive.json"
 $deadline=[DateTime]::UtcNow.AddHours(4)

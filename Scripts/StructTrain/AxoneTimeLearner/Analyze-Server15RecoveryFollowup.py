@@ -80,7 +80,8 @@ def main():
         gate=(data/pointer['attempt_relative']).resolve(strict=True)
         verdict=read(gate/'result.json');protocol=read(gate/'source-protocol.json');runtime=read(gate/'runtime.json')
         declared_counts={'axone_recovery_followup_burst_contract':72,'axone_recovery_alternative_screen_contract':12,
-                         'axone_recovery_alternative_confirmation_contract':60}
+                         'axone_recovery_alternative_confirmation_contract':60,
+                         'axone_recovery_convergence_contract':18}
         require(protocol['kind'] in declared_counts and protocol['schema_version']==1 and
                 verdict['expected_cases']==len(protocol['cases'])==declared_counts[protocol['kind']],'full_declared_followup_inventory_required')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
