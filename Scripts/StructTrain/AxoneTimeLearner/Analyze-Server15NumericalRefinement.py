@@ -112,7 +112,9 @@ def main():
                         values=[keyed[carrier,pattern,f,3,ordinal][metric] for f in frequencies]
                         axis.plot([f/1000 for f in frequencies],[1000*v if v is not None else float('nan') for v in values],marker='o',label=f'Импульс {ordinal+1}')
                     axis.set_xscale('log');axis.set_xticks([f/1000 for f in frequencies],[str(f//1000) for f in frequencies]);axis.grid(alpha=.25)
-                    axis.set(title=titles[pattern]+' / '+carrier,xlabel='Частота расчёта, кГц',ylabel='мс');axis.legend(frameon=False,fontsize=8)
+                    axis.set(title=titles[pattern]+' / '+carrier,xlabel='Частота расчёта, кГц',ylabel='мс')
+            figure.legend(handles=[Line2D([],[],color=f'C{i}',marker='o',label=f'Импульс {i+1}') for i in range(4)],
+                          loc='outside right center',title='Номер в пачке',frameon=False,fontsize=9)
             figure.suptitle(title+'; три узла, неизменные физика и входная декларация')
             figure.supxlabel('Показаны измеренные конечные сетки; непрерывный предел и порядок сходимости не назначаются.',fontsize=10);save(figure,name)
         colors=plt.get_cmap('viridis')
