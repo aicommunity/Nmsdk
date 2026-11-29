@@ -113,7 +113,7 @@ def validate_request(q):
             limits['native_memory_bytes'] == 8*GIB and 64 <= limits['native_tasks'] <= 128 and
             16 <= limits['controller_tasks'] <= 256 and limits['maximum_stage_bytes'] <= 4*GIB and
             limits['maximum_total_data_bytes'] >= limits['maximum_stage_bytes'] and
-            4*GIB <= limits['maximum_root_new_bytes'] <= 32*GIB and
+            (128*1024**2 if q['operation']=='admission' else 4*GIB) <= limits['maximum_root_new_bytes'] <= 32*GIB and
             limits['minimum_root_free_bytes'] >= (16 if q['execution_root']=='/media/user/Data/TimeLearnerRefactor' else 32)*GIB and
             min(limits['minimum_data_free_bytes'],limits['archive_min_free_bytes']) >= 16*GIB,
             'stock_psi_coordinator_limit_contract')

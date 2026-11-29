@@ -183,9 +183,22 @@ Root metadata и outputs conversion/threshold дополнительно пок�
 capacity.disk_bytes существующего primary pool. Координатор открывает этот
 реестр только через `Reservations.open_existing`; pool не мигрируется.
 Для текущего M40 primary disk pool32GiB используется отдельный bounded
-root ledger4GiB и maximum_root_new_bytes4GiB; fixture8GiB больше не
+root ledger4GiB; для cases minimum maximum_root_new_bytes остаётся4GiB.
+В admission-only минимум maximum_root_new_bytes составляет128MiB,
+прежний admission с4GiB также допустим. Fixture8GiB больше не
 используется. Slots=0 не объявляется: штатный
 schema4 принимает ровно `{disk_bytes: ...}`.
+
+Для дополнительного M40 admission parent dispatcher непрерывно удерживает
+собственный32MiB root claim от первой записи bootstrap/controller binding
+до подтверждённого закрытия child и завершения своих записей. Science claim
+128MiB берётся в том же existing root ledger4GiB: суммарно160MiB, без
+изменения capacity. Namespaces parent и37 science scopes не пересекаются;
+controller binding находится вне37 свежих science directories. Формула
+root_volume_demand, freshness и physical-capacity guards не менялись.
+В M40 auxiliary RAM policy отдельно оплачены parent1GiB + controller1GiB +
+native8GiB =10GiB. Этот административный writer не подменяет kernel binding
+controller и не передаёт ему фиктивное владение.
 
 До первого mkdir и записи приватного metadata резервируются37 заранее
 определённых directory scopes: основной metadata плюс controls/inputs/output
@@ -373,6 +386,13 @@ admission1ГиБ против cases16ГиБ, совместимость преж
 reservation9ГиБ с отказом capacity8ГиБ, административная независимость
 shared matrix identity от controller/pool. Эти новые тесты локально не
 выполнялись; их серверная проверка pending. Они не запускают native/model.
+
+Следующее узкое изменение добавляет ещё два теста, всего45 объявлений:
+admission root128MiB с сохранением cases4GiB и отказом ниже минимума;
+настоящий schema4 SQLite ledger4GiB одновременно учитывает parent32MiB
+и science128MiB, отвергает пересечение namespaces и сохраняет parent claim
+после освобождения science. Эти два теста локально не выполнялись,
+серверная проверка45 pending; модели и новые ledgers для science не запускались.
 
 Однократная серверная подготовка root ledger использует существующий API
 (в текущей задаче этот код не выполнялся):

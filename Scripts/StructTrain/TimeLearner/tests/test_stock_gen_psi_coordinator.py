@@ -137,6 +137,14 @@ class TrustedRequest(unittest.TestCase):
                 self.assertEqual(subject.validate_request(q),before)
                 self.assertEqual(q['limits']['controller_memory_bytes'],16*GIB)
 
+    def test_small_admission_root_budget_does_not_relax_full_history_cases(self):
+        q=request('admission');q['limits']['maximum_root_new_bytes']=128*1024**2
+        self.assertEqual(subject.validate_request(q)['limits']['maximum_root_new_bytes'],128*1024**2)
+        q['limits']['maximum_root_new_bytes']-=1
+        with self.assertRaisesRegex(EvidenceError,'limit_contract'):subject.validate_request(q)
+        q=request();q['limits']['maximum_root_new_bytes']=128*1024**2
+        with self.assertRaisesRegex(EvidenceError,'limit_contract'):subject.validate_request(q)
+
     def test_existing_pool_filename_is_direct_narrow_and_not_a_volume_role(self):
         for name in ('resource-reservations.sqlite3','resource-reservations-GenPsi_aux-20261129.sqlite3'):
             q=request('admission');q['resource_registry']=BASE+'/'+name
@@ -286,6 +294,48 @@ class SerialControlFlow(unittest.TestCase):
 
 
 class ResourceScopes(unittest.TestCase):
+    def test_parent_and_admission_root_claims_share_one_unchanged_volume_pool(self):
+        from ..resource_reservations import Reservations,ReservationError
+        with tempfile.TemporaryDirectory() as folder:
+            base=Path(folder)
+            for name in ('requests','readbacks'):(base/name).mkdir()
+            q=request('admission');q['execution_root']=str(base)
+            q['limits']['maximum_root_new_bytes']=128*1024**2
+            roots=subject.root_output_roots(q);parent=base/'readbacks'/'StockGenPsi-bootstrap-fixture'
+            self.assertEqual(len(roots),37);self.assertTrue(all(not p.exists() for p in roots))
+            self.assertTrue(all(not p.is_relative_to(parent) and not parent.is_relative_to(p) for p in roots))
+            registry=Reservations(base/'root-volume-reservations.sqlite3',
+                capacity=dict(disk_bytes=4*GIB),disk_root=base)
+            before=registry.capacity
+            bootstrap=registry.reserve('StockGenPsi-bootstrap-fixture',
+                [dict(path=str(parent),access='write')],ttl_seconds=600,demands=dict(disk_bytes=32*1024**2))
+            try:
+                parent.mkdir();(parent/'administrative-owner.json').write_text('{}\n')
+                with self.assertRaisesRegex(ReservationError,'resource_conflict'):
+                    registry.reserve('StockGenPsi-overlap-rejected',[dict(path=str(parent),access='write')],
+                        ttl_seconds=600,demands=dict(disk_bytes=128*1024**2))
+                science=registry.reserve(q['job_id']+'-root',
+                    [dict(path=str(p),access='write') for p in roots],ttl_seconds=600,
+                    demands=subject.root_volume_demand(q['limits']['maximum_root_new_bytes'],
+                        dict(disk_bytes=4*GIB),registry.capacity))
+                try:
+                    state=registry.inspect();held={v['token']:v for v in state['leases'] if v['state']=='held'}
+                    self.assertEqual(state['schema_version'],4);self.assertEqual(registry.capacity,before)
+                    self.assertEqual(set(held),{bootstrap['token'],science['token']})
+                    self.assertEqual(held[bootstrap['token']]['demands'],dict(disk_bytes=32*1024**2))
+                    self.assertEqual(held[science['token']]['demands'],dict(disk_bytes=128*1024**2))
+                    self.assertEqual(len(held[science['token']]['resources']),37)
+                    self.assertEqual(state['reserved'],dict(disk_bytes=160*1024**2))
+                    self.assertEqual(state['available'],dict(disk_bytes=4*GIB-160*1024**2))
+                finally:
+                    registry.release(science['token'],note='Administrative science claim test completed; no native execution.')
+                self.assertEqual(registry.inspect()['reserved'],dict(disk_bytes=32*1024**2))
+                (parent/'administrative-terminal.json').write_text('{}\n')
+            finally:
+                registry.release(bootstrap['token'],note='Administrative parent writer test completed after science claim closure.')
+            self.assertEqual(registry.inspect()['reserved'],dict(disk_bytes=0))
+            self.assertEqual(registry.capacity,before)
+
     def test_admission_reserves_nine_GiB_and_rejects_smaller_actual_pool(self):
         from ..resource_reservations import Reservations
         with tempfile.TemporaryDirectory() as folder:
