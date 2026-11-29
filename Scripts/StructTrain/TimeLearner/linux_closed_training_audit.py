@@ -154,7 +154,7 @@ def run(controls):
         if monitor is not None:
             monitor.join(15)
         if lease is not None:
-            io.release(lease['token'])
+            io.release(lease['token'], note='Closed primary-data audit controller has stopped its monitor; no model process was launched.')
 
 
 if __name__ == '__main__':

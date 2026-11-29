@@ -150,7 +150,7 @@ def run(controls):
     finally:
         stop.set()
         if thread is not None:thread.join(15)
-        if lease is not None:io.release(lease['token'])
+        if lease is not None:io.release(lease['token'],note='Closed Windows archive reader has stopped its monitor; no model process was launched.')
 
 
 if __name__=='__main__':
