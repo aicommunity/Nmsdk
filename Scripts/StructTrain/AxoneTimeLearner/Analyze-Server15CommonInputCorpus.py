@@ -57,8 +57,8 @@ def main():
     result={'kind':'axone_common_input_corpus_analysis','schema_version':1,'analysis_complete':False,
         'model_executed':False,'scientific_verdict':None,'producer_sha256':sha(Path(__file__).read_bytes())}
     try:
-        gate,contract,pointer=helper.native_gate(data,args.gate_pointer,10,adapter,args)
-        require(contract['kind']=='axone_common_input_corpus_contract' and contract['protocol_id']=='P4-P6-common-inputs-v1',
+        gate,contract,pointer=helper.native_gate(data,args.gate_pointer,14,adapter,args)
+        require(contract['kind']=='axone_common_conditions_contract' and contract['protocol_id']=='P3-P6-common-conditions-v1',
             'common_input_native_contract_changed')
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure

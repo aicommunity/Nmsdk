@@ -170,6 +170,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneRegenerationDiagnostic.cpp
     Test_PulseLib_AxoneHistoricalSourceClock.cpp
     Test_PulseLib_AxoneCommonInputCorpus.cpp
+    Test_PulseLib_AxoneReceiverKernel.cpp
     Test_PulseLib_AxoneBurstDiagnostic.cpp
     Test_PulseLib_AxoneManualSynchronization.cpp
     Test_PulseLib_AxoneTimeLearner.cpp
