@@ -1,8 +1,10 @@
+[CmdletBinding()]
+param([ValidatePattern('^auxiliary-calculation-logging-v[0-9]+\.json$')][string]$RecipeFile='auxiliary-calculation-logging-v3.json')
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$recipePath="$control\auxiliary-calculation-logging-v1.json";$recipe=Get-Content $recipePath -Raw | ConvertFrom-Json;$roles=@{}
+$recipePath=Join-Path $control $RecipeFile;$recipe=Get-Content $recipePath -Raw | ConvertFrom-Json;$roles=@{}
 foreach($entry in $recipe.analysis_dependencies){$path=Join-Path $control $entry.stage_file
     if((Get-FileHash $path).Hash.ToLowerInvariant() -ne $entry.sha256){throw 'Logging analysis dependency changed'}
     $roles[$entry.role]=@{path=$path;sha=$entry.sha256}}
@@ -18,7 +20,7 @@ foreach($id in $recipe.prerequisites){
 }
 # No compiler/model/rendering overlap: the relinker and its owned native job
 # acquire the common worker lock. Invoke this foreground controller serially.
-& "$control\Run-Server15AuxiliaryStudy-v1.ps1" -RecipeFile 'auxiliary-calculation-logging-v1.json'
+& "$control\Run-Server15AuxiliaryStudy-v1.ps1" -RecipeFile $RecipeFile
 $gate=$recipe.id;$gatePointer="$data\Seals\$gate\pointer.archive.json"
 if((Get-Content $gatePointer -Raw | ConvertFrom-Json).status.native_checks_passed -ne $true){throw 'Failed logging diagnostic preserved'}
 $id="$gate-cost-analysis-01";$output="$data\Experiments\$id"
