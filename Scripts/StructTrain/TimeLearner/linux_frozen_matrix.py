@@ -83,6 +83,9 @@ def run(controls):
                 write(c/(phase+'-design.json'),design)
                 write(c/(phase+'-condition.json'),binding)
         assert len(prepared) == 32
+        expected_fingerprints = q.get('expected_condition_fingerprints')
+        if expected_fingerprints is not None:
+            assert expected_fingerprints == {p:v['condition_fingerprint'] for p,v in prepared.items()}, 'matrix_batch_condition_identity_changed'
         for args in [('add','.'),('commit','-qm','Freeze all32 cadence conditions before Calculate')]:
             subprocess.run(['git','-C',str(c),*args],check=True,capture_output=True)
         commit = subprocess.check_output(['git','-C',str(c),'rev-parse','HEAD']).decode().strip()

@@ -1,0 +1,1291 @@
+{
+  "kind": "timelearner_frozen_cadence_interim_evidence",
+  "schema_version": 1,
+  "scope": "Every completed condition summarized; four imperfect cases checked against all8 primary event records. Full primary archival, temporal figures and independent all-case reading remain pending.",
+  "summaries": {
+    "12": {
+      "observed_utc": "2026-11-29T02:01:55.174817+00:00",
+      "summary": {
+        "declared_conditions": 32,
+        "accepted_conditions": 7,
+        "all_declared_conditions_valid": false,
+        "missing_phases": [
+          "long-r2-reset",
+          "long-r2-preserve",
+          "long-r3-reset",
+          "long-r3-preserve",
+          "long-r4-reset",
+          "long-r4-preserve",
+          "long-r5-reset",
+          "long-r5-preserve",
+          "long-r6-reset",
+          "long-r6-preserve",
+          "long-r7-reset",
+          "long-r7-preserve",
+          "short-r1-preserve",
+          "short-r2-reset",
+          "short-r2-preserve",
+          "short-r3-reset",
+          "short-r3-preserve",
+          "short-r4-reset",
+          "short-r4-preserve",
+          "short-r5-reset",
+          "short-r5-preserve",
+          "short-r6-reset",
+          "short-r6-preserve",
+          "short-r7-reset",
+          "short-r7-preserve"
+        ],
+        "rejected_phases": {},
+        "extra_control_count": 0,
+        "counts_by_phase": {
+          "long-r0-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          }
+        },
+        "imperfect_conditions": {
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          }
+        },
+        "perfect_conditions": 6,
+        "all_accepted_conditions_perfect": false,
+        "scientific_verdict": null
+      }
+    },
+    "8": {
+      "observed_utc": "2026-11-29T02:01:55.735644+00:00",
+      "summary": {
+        "declared_conditions": 32,
+        "accepted_conditions": 23,
+        "all_declared_conditions_valid": false,
+        "missing_phases": [
+          "short-r3-preserve",
+          "short-r4-reset",
+          "short-r4-preserve",
+          "short-r5-reset",
+          "short-r5-preserve",
+          "short-r6-reset",
+          "short-r6-preserve",
+          "short-r7-reset",
+          "short-r7-preserve"
+        ],
+        "rejected_phases": {},
+        "extra_control_count": 1,
+        "counts_by_phase": {
+          "long-r0-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r2-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r2-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r3-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r3-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r4-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r4-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r5-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r5-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r6-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r6-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r7-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r7-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r1-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r2-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r2-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r3-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          }
+        },
+        "imperfect_conditions": {
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r1-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r2-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          }
+        },
+        "perfect_conditions": 20,
+        "all_accepted_conditions_perfect": false,
+        "scientific_verdict": null
+      }
+    },
+    "14": {
+      "observed_utc": "2026-11-29T01:58:03.270037+00:00",
+      "summary": {
+        "declared_conditions": 32,
+        "accepted_conditions": 4,
+        "all_declared_conditions_valid": false,
+        "missing_phases": [
+          "long-r2-reset",
+          "long-r2-preserve",
+          "long-r3-reset",
+          "long-r3-preserve",
+          "long-r4-reset",
+          "long-r4-preserve",
+          "long-r5-reset",
+          "long-r5-preserve",
+          "long-r6-reset",
+          "long-r6-preserve",
+          "long-r7-reset",
+          "long-r7-preserve",
+          "short-r0-reset",
+          "short-r0-preserve",
+          "short-r1-reset",
+          "short-r1-preserve",
+          "short-r2-reset",
+          "short-r2-preserve",
+          "short-r3-reset",
+          "short-r3-preserve",
+          "short-r4-reset",
+          "short-r4-preserve",
+          "short-r5-reset",
+          "short-r5-preserve",
+          "short-r6-reset",
+          "short-r6-preserve",
+          "short-r7-reset",
+          "short-r7-preserve"
+        ],
+        "rejected_phases": {},
+        "extra_control_count": 0,
+        "counts_by_phase": {
+          "long-r0-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          }
+        },
+        "imperfect_conditions": {},
+        "perfect_conditions": 4,
+        "all_accepted_conditions_perfect": true,
+        "scientific_verdict": null
+      }
+    }
+  },
+  "verified_imperfect_conditions": [
+    {
+      "host": "12",
+      "phase": "short-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "all_eight_primary_records_match_counts": true,
+      "rows": [
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-0",
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "begin": 0,
+          "end": 0.69,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.01,
+          "relative_stimulus_times": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.4835
+          ],
+          "spike_count": 1,
+          "reset_policy": "reset_per_trial",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-1",
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "begin": 0.6905,
+          "end": 1.3805,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.7005,
+          "relative_stimulus_times": [
+            0,
+            0.24,
+            0.4,
+            0.4800000000000001
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-2",
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "begin": 1.381,
+          "end": 2.0709999999999997,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 1.391,
+          "relative_stimulus_times": [
+            0,
+            0.15999999999999992,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-3",
+          "sample_id": "phasea-row-3",
+          "label": "foil",
+          "begin": 2.0715,
+          "end": 2.7615,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.0815,
+          "relative_stimulus_times": [
+            0,
+            0.1599999999999997,
+            0.31999999999999984,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-4",
+          "sample_id": "phasea-row-4",
+          "label": "foil",
+          "begin": 2.762,
+          "end": 3.452,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.772,
+          "relative_stimulus_times": [
+            0,
+            0.020000000000000018,
+            0.2400000000000002,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.24350000000000005
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-5",
+          "sample_id": "phasea-row-5",
+          "label": "foil",
+          "begin": 3.4525,
+          "end": 4.1425,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 3.4625,
+          "relative_stimulus_times": [
+            0,
+            0.2400000000000002,
+            0.45999999999999996,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-6",
+          "sample_id": "phasea-row-6",
+          "label": "foil",
+          "begin": 4.143,
+          "end": 4.833,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.153,
+          "relative_stimulus_times": [
+            0,
+            0.040000000000000036,
+            0.08000000000000007,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        },
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-7",
+          "sample_id": "phasea-row-7",
+          "label": "foil",
+          "begin": 4.8335,
+          "end": 7.324,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.8435,
+          "relative_stimulus_times": [
+            0,
+            0.40000000000000036,
+            0.4400000000000004,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+          "model_after": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa"
+        }
+      ]
+    },
+    {
+      "host": "8",
+      "phase": "short-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "all_eight_primary_records_match_counts": true,
+      "rows": [
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-0",
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "begin": 0,
+          "end": 0.69,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.01,
+          "relative_stimulus_times": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.4825
+          ],
+          "spike_count": 1,
+          "reset_policy": "reset_per_trial",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-1",
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "begin": 0.6905,
+          "end": 1.3805,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.7005,
+          "relative_stimulus_times": [
+            0,
+            0.24,
+            0.4,
+            0.4800000000000001
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-2",
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "begin": 1.381,
+          "end": 2.0709999999999997,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 1.391,
+          "relative_stimulus_times": [
+            0,
+            0.15999999999999992,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-3",
+          "sample_id": "phasea-row-3",
+          "label": "foil",
+          "begin": 2.0715,
+          "end": 2.7615,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.0815,
+          "relative_stimulus_times": [
+            0,
+            0.1599999999999997,
+            0.31999999999999984,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-4",
+          "sample_id": "phasea-row-4",
+          "label": "foil",
+          "begin": 2.762,
+          "end": 3.452,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.772,
+          "relative_stimulus_times": [
+            0,
+            0.020000000000000018,
+            0.2400000000000002,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.24250000000000016
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-5",
+          "sample_id": "phasea-row-5",
+          "label": "foil",
+          "begin": 3.4525,
+          "end": 4.1425,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 3.4625,
+          "relative_stimulus_times": [
+            0,
+            0.2400000000000002,
+            0.45999999999999996,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-6",
+          "sample_id": "phasea-row-6",
+          "label": "foil",
+          "begin": 4.143,
+          "end": 4.833,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.153,
+          "relative_stimulus_times": [
+            0,
+            0.040000000000000036,
+            0.08000000000000007,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r0-preserve/rotation-0/position-7",
+          "sample_id": "phasea-row-7",
+          "label": "foil",
+          "begin": 4.8335,
+          "end": 7.324,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.8435,
+          "relative_stimulus_times": [
+            0,
+            0.40000000000000036,
+            0.4400000000000004,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        }
+      ]
+    },
+    {
+      "host": "8",
+      "phase": "short-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "all_eight_primary_records_match_counts": true,
+      "rows": [
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-0",
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "begin": 0,
+          "end": 0.69,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.01,
+          "relative_stimulus_times": [
+            0,
+            0.24,
+            0.39999999999999997,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "reset_per_trial",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-1",
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "begin": 0.6905,
+          "end": 1.3805,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.7005,
+          "relative_stimulus_times": [
+            0,
+            0.16000000000000003,
+            0.24,
+            0.4800000000000001
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-2",
+          "sample_id": "phasea-row-3",
+          "label": "foil",
+          "begin": 1.381,
+          "end": 2.0709999999999997,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 1.391,
+          "relative_stimulus_times": [
+            0,
+            0.15999999999999992,
+            0.32000000000000006,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-3",
+          "sample_id": "phasea-row-4",
+          "label": "foil",
+          "begin": 2.0715,
+          "end": 2.7615,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.0815,
+          "relative_stimulus_times": [
+            0,
+            0.020000000000000018,
+            0.23999999999999977,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.24249999999999972
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-4",
+          "sample_id": "phasea-row-5",
+          "label": "foil",
+          "begin": 2.762,
+          "end": 3.452,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.772,
+          "relative_stimulus_times": [
+            0,
+            0.2400000000000002,
+            0.4600000000000004,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-5",
+          "sample_id": "phasea-row-6",
+          "label": "foil",
+          "begin": 3.4525,
+          "end": 4.1425,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 3.4625,
+          "relative_stimulus_times": [
+            0,
+            0.040000000000000036,
+            0.08000000000000007,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-6",
+          "sample_id": "phasea-row-7",
+          "label": "foil",
+          "begin": 4.143,
+          "end": 4.833,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.153,
+          "relative_stimulus_times": [
+            0,
+            0.40000000000000036,
+            0.4400000000000004,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r1-preserve/rotation-1/position-7",
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "begin": 4.8335,
+          "end": 7.324,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.8435,
+          "relative_stimulus_times": [
+            0,
+            0.08000000000000007,
+            0.2400000000000002,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [
+            0.48249999999999993
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        }
+      ]
+    },
+    {
+      "host": "8",
+      "phase": "short-r2-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "all_eight_primary_records_match_counts": true,
+      "rows": [
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-0",
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "begin": 0,
+          "end": 0.69,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.01,
+          "relative_stimulus_times": [
+            0,
+            0.16,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "reset_per_trial",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-1",
+          "sample_id": "phasea-row-3",
+          "label": "foil",
+          "begin": 0.6905,
+          "end": 1.3805,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 0.7005,
+          "relative_stimulus_times": [
+            0,
+            0.16000000000000003,
+            0.31999999999999995,
+            0.4800000000000001
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-2",
+          "sample_id": "phasea-row-4",
+          "label": "foil",
+          "begin": 1.381,
+          "end": 2.0709999999999997,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 1.391,
+          "relative_stimulus_times": [
+            0,
+            0.020000000000000018,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.24249999999999994
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-3",
+          "sample_id": "phasea-row-5",
+          "label": "foil",
+          "begin": 2.0715,
+          "end": 2.7615,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.0815,
+          "relative_stimulus_times": [
+            0,
+            0.23999999999999977,
+            0.45999999999999996,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-4",
+          "sample_id": "phasea-row-6",
+          "label": "foil",
+          "begin": 2.762,
+          "end": 3.452,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 2.772,
+          "relative_stimulus_times": [
+            0,
+            0.040000000000000036,
+            0.08000000000000007,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-5",
+          "sample_id": "phasea-row-7",
+          "label": "foil",
+          "begin": 3.4525,
+          "end": 4.1425,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 3.4625,
+          "relative_stimulus_times": [
+            0,
+            0.3999999999999999,
+            0.43999999999999995,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-6",
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "begin": 4.143,
+          "end": 4.833,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.153,
+          "relative_stimulus_times": [
+            0,
+            0.08000000000000007,
+            0.2400000000000002,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [
+            0.4825000000000008
+          ],
+          "spike_count": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        },
+        {
+          "trial_id": "win8-branch-rs-cadence-fr1228/short-r2-preserve/rotation-2/position-7",
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "begin": 4.8335,
+          "end": 7.324,
+          "complete": true,
+          "valid": true,
+          "stimulus_onset": 4.8435,
+          "relative_stimulus_times": [
+            0,
+            0.2400000000000002,
+            0.40000000000000036,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [],
+          "spike_count": 0,
+          "reset_policy": "preserve_neuron_dynamics",
+          "model_before": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373",
+          "model_after": "170627d022391624946f8527270a93ac62e9fbfbbbefdfba35071c69834c8373"
+        }
+      ]
+    }
+  ],
+  "source_file_bindings": {
+    "12": {
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/terminal.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/terminal.json",
+        "sha256": "7e46af5cf82a0f3ad5a062dccd19c30022d1abb6c0daef4e4836804ce3450284",
+        "size": 9383
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-0.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-0.json",
+        "sha256": "c0f03e625d6ccb59c1745cdb9f1c17707f3691a61e397686d982459b54474611",
+        "size": 598959
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-1.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-1.json",
+        "sha256": "13bf737557df71b7316a1f0e66ec63fac6d2119b2dd6e1015d4e69ff198b7496",
+        "size": 641917
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-2.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-2.json",
+        "sha256": "4df9a960e9913d6751f4597e172f7246a723d0b5041d94bc8ce7b6dc80473508",
+        "size": 641056
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-3.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-3.json",
+        "sha256": "c0449e269585c2558f91057dbc5ea6deb64a73c91198e4b589ea04cbb89d9a4f",
+        "size": 641541
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-4.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-4.json",
+        "sha256": "e7c01fccf3c60843cf4b7bdf93b643fbd15ba2dda8e4eb0ef873de721124be37",
+        "size": 641369
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-5.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-5.json",
+        "sha256": "08eb1ce72ace870205f3fc103f17af145e88703525c51cb38471c8157a6a5d88",
+        "size": 642023
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-6.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-6.json",
+        "sha256": "b3da1ca16410ea09a2b80f25fd6ffe55551f1bc669476b2b8497c70e8cab7b7e",
+        "size": 641045
+      },
+      "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-7.json": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/short-r0-preserve/run/native/trial-7.json",
+        "sha256": "8f907df97fa042081af0e4fca8b6696046a1ed8b9073e611c3184ef9ad8bcfeb",
+        "size": 2314213
+      }
+    },
+    "8": {
+      "short-r0-preserve": {
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\terminal.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\terminal.json",
+          "sha256": "c3f26dae72ac914b1f6704083ccf7959678ad1f4b1f847f2c2f2c73308d927ae",
+          "size": 1150
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-0.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-0.json",
+          "sha256": "f5e0df3f3f5b9156490fd4ab7ce743cc5dac153cbd57f802476aa50204e42b92",
+          "size": 454111
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-1.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-1.json",
+          "sha256": "33a2f780a1f5785a8b273e971dfa5b4f57238fd592b033b69ee476c4e9dbb421",
+          "size": 476745
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-2.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-2.json",
+          "sha256": "96533e437d6a3f234a0ba6857fdf1888afa63db5d894ac981b1ccccca187fe16",
+          "size": 476171
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-3.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-3.json",
+          "sha256": "6aef8cde5431380eec383119fb5db73711a30f5bb1ff4e66461cdeac521e8edc",
+          "size": 476675
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-4.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-4.json",
+          "sha256": "bd7f7bbb5bc2b6786363a81dcfeab4199466007c23fef8c009f8b800fc3c6115",
+          "size": 476380
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-5.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-5.json",
+          "sha256": "a2a702f9e8c6292571fa0c61e726347db6d1cb41bef25eb3027a497b1bab9c82",
+          "size": 476873
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-6.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-6.json",
+          "sha256": "7691398c61028f54fdce031a783bc7c998a0b40360bb549454700dd698b28ed1",
+          "size": 476601
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-7.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r0-preserve\\native\\trial-7.json",
+          "sha256": "b3a384709b57b98dbbe58a8d48953fa13c362b199c960ed1eda1423baca69c94",
+          "size": 1723438
+        }
+      },
+      "short-r1-preserve": {
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\terminal.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\terminal.json",
+          "sha256": "5129a30c198531c1200d965651ee7d6dd14c8da2895ccec371c87d1d02431a27",
+          "size": 1150
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-0.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-0.json",
+          "sha256": "f8d6a3e479b469ce9de92c9d0a89d4477c7131854af55dc799d1b588a963809f",
+          "size": 445364
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-1.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-1.json",
+          "sha256": "8cf168d01737eb7ac018ede37cdbd1b96cae4e7d70cb832d861e98f61b2156f4",
+          "size": 444458
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-2.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-2.json",
+          "sha256": "054259f9cb9e7257a0fbf5b36d9f49ac4c9b676c38aa7715824f3c204c8ef67a",
+          "size": 444853
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-3.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-3.json",
+          "sha256": "24856dbadbfe848c513cd9dab4f74f389ca86c36dd16863a6da17d4723390c8d",
+          "size": 463948
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-4.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-4.json",
+          "sha256": "1958cb12f58a7730e3cb65d96838f82c4eb7a12fff7039d61bb3d322b79b0818",
+          "size": 475474
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-5.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-5.json",
+          "sha256": "359dbf8eacb07cf1b677493e9f82c09f9543bf63807ee7b837637d2566c91f83",
+          "size": 475221
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-6.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-6.json",
+          "sha256": "8e4d43def9d1cf28d8701c9642358b3e67620f61b20b762c2223e23126b25add",
+          "size": 475966
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-7.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r1-preserve\\native\\trial-7.json",
+          "sha256": "ff8f23dfbfbe52ecce6e4bd0371ab4d0cd9bb965ec10e8a89a3f53bc079efae1",
+          "size": 1717659
+        }
+      },
+      "short-r2-preserve": {
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\terminal.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\terminal.json",
+          "sha256": "4494e6b3052bbe6f5750b4796ca67dad296564edd61f2104f730b341793aa9da",
+          "size": 1150
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-0.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-0.json",
+          "sha256": "8247df25cee9821628b8ee2acc3ce6ba43e2cb246d8668b11d3601d3a34f8f45",
+          "size": 445085
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-1.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-1.json",
+          "sha256": "d771c0f1eb3cbce3a842d9d71fea06c739a4bee669ed8aa80eb8119c8b1aa1ae",
+          "size": 444871
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-2.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-2.json",
+          "sha256": "e6b4cb2eb9afbdf78f5c147eafc5805259437753d51df10f422641e8010186ab",
+          "size": 464804
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-3.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-3.json",
+          "sha256": "e03f14702b0212023799771191f8f7b64dbbdcb5cf2f46f047bee691704b5df5",
+          "size": 476876
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-4.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-4.json",
+          "sha256": "3d37bbda1a9b2e57986eb80987296fae5071cc152fa030c16f9d81aa63193db5",
+          "size": 476585
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-5.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-5.json",
+          "sha256": "1fe629b1615f34ac55596a3e11ea73bf6532c966d5a6b5d3b5f2661304a6f005",
+          "size": 477348
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-6.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-6.json",
+          "sha256": "b408a4e38bba14cf459a8f7d917a0f1745354fe5936182aeb93adff56f73b7bf",
+          "size": 476060
+        },
+        "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-7.json": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-branch-rs-cadence-fr1228-short-r2-preserve\\native\\trial-7.json",
+          "sha256": "fab4043905b228c26964aa8c40b614fda1cb5741a7ad9a5624aac51d18b4a83c",
+          "size": 1723093
+        }
+      }
+    }
+  },
+  "previous_reporting_error": "Prior status sampled one row and incorrectly described every condition as1TP/7TN. Primary measurements and per-case production scoring were unchanged.",
+  "full_mode_matrix_accepted": false,
+  "all_conditions_complete": false,
+  "scientific_verdict": null
+}
