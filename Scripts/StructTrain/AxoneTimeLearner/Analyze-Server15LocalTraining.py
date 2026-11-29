@@ -164,6 +164,8 @@ def audit_attempt(folder,case,output,auditor,canonical):
             require(all(r[f'feedback{i+1}']==(rows[tick-4]['feedback_origin'] if tick>=4 else 0.) for tick,r in enumerate(rows)),
                 'local_feedback_full_signal_not_fifo')
         diagnostics=wave_diagnostics(rows,observation,auditor,m)
+        require(observation['valid']==all(d['validity']=='valid' for d in diagnostics),
+            'local_observation_validity_not_primary_derived')
         projection=output/f'{folder.name}-projection{index}.csv'
         with projection.open('x',encoding='utf-8',newline='') as target:
             writer=csv.writer(target);writer.writerow(['time','stimulus',*(f'soma{i}' for i in range(m))])
@@ -201,6 +203,12 @@ def audit_attempt(folder,case,output,auditor,canonical):
         all(c['entry']['epoch']==0 for c in captures[:m]) and
         len({c['entry']['model_revision'] for c in captures[-m:]})==1,'local_reference_or_final_epoch')
     exact=False;certificate=report.get('final_certificate')
+    initial_valid=all(c['valid'] for c in captures[:m]);final_valid=all(c['valid'] for c in captures[-m:])
+    if not initial_valid:
+        require(certificate is None and report['state']=='MissingInitialReference','local_missing_initial_reference_claim')
+    elif final_valid:
+        require(certificate is not None and report['state'] in ('Exact','OutsideTolerance'),'local_missing_fresh_final_certificate')
+    else:require(report['state']=='InvalidObservation','local_invalid_final_pass_claim')
     if certificate:
         require(all(c['valid'] for c in captures[:m]+captures[-m:]) and certificate['model_revision']==report['current_model_revision'] and
             certificate['model_epoch']==epoch and certificate['reference_model_revision']==captures[0]['entry']['model_revision'] and
