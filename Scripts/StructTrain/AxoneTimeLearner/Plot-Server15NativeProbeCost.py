@@ -73,7 +73,7 @@ def main():
             axes[2].set_ylabel('LT-вход, мВ')
             if min(r['lt_input'] for r in rows)<=1.<=max(r['lt_input'] for r in rows):
                 axes[2].axhline(1000.,ls='--',color='#777777',label='Фиксированный порог 1 В')
-            else:axes[2].text(.01,.9,'Фиксированный порог 1 В; за пределами диапазона фактического сигнала',transform=axes[2].transAxes,fontsize=8,va='top')
+            else:axes[2].text(1.015,.72,'Фиксированный порог 1 В\nвне диапазона оси',transform=axes[2].transAxes,fontsize=8,va='top')
             axes[3].step(times,[r['neuron_output'] for r in rows],where='post',color='#b2182b',label='Выход нейрона');axes[3].set_ylim(-.1,1.1)
             axes[3].set_ylabel('Выход');axes[3].set_xlabel('Время от начала окна, мс')
             for axis in axes:
@@ -88,12 +88,12 @@ def main():
         positions=list(range(6));calculate=[r['phase_ms']['calculate_ns'] for r in analysis['rows']];observe=[r['phase_ms']['observe_ns'] for r in analysis['rows']]
         axes[0].bar(positions,calculate,label='Calculate');axes[0].bar(positions,observe,bottom=calculate,label='Observe с записью CSV')
         axes[0].set_xticks(positions,[f'Пара {i//2+1}: '+('без таймеров' if i%2==0 else 'с таймерами') for i in positions],rotation=13,ha='right')
-        axes[0].set_ylabel('Сумма за окно, мс');axes[0].legend();axes[0].grid(axis='y',alpha=.2)
+        axes[0].set_ylabel('Сумма за окно, мс');axes[0].legend(loc='lower left',bbox_to_anchor=(0.,1.01),ncol=2,frameon=False);axes[0].grid(axis='y',alpha=.2)
         timed=[r for r in analysis['rows'] if r['timers_enabled']];bottom=[0.,0.,0.]
         for key,label in (('context_ns','Контекст и lifecycle'),('tree_revision_ns','Ревизия дерева'),
             ('receiver_revision_ns','Ревизия получателя'),('pattern_ns','Паттерн и источник')):
             values=[r['check_ms'][key] for r in timed];axes[1].bar(range(3),values,bottom=bottom,label=label);bottom=[a+b for a,b in zip(bottom,values)]
-        axes[1].set_xticks(range(3),['Пара 1','Пара 2','Пара 3']);axes[1].set_ylabel('Проверки Observe + Finish, мс');axes[1].grid(axis='y',alpha=.2);axes[1].legend(ncol=2,fontsize=8)
+        axes[1].set_xticks(range(3),['Пара 1','Пара 2','Пара 3']);axes[1].set_ylabel('Проверки Observe + Finish, мс');axes[1].grid(axis='y',alpha=.2);axes[1].legend(loc='lower left',bbox_to_anchor=(0.,1.01),ncol=2,fontsize=8,frameon=False)
         counters=timed[0]['counters']
         fig.text(.09,.035,f"Check в каждом измеренном окне: {counters['checks']}. Первое измеренное окно: полных чтений дерева {counters['tree_full_reads']}, получателя {counters['receiver_full_reads']}.\n"
             +('Вспомогательная перелинковка одного теста; полная группа 13 не принята. Это профиль до оптимизации.' if args.auxiliary_profile else
