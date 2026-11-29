@@ -36,11 +36,9 @@ def run(controls):
     source, out, actor = Path(q['source']), Path(q['output']), Path(q['actor'])
     assert source.parent == out.parent == base/'readbacks' and source != out and not out.exists()
     archive = Path('/mnt/disk4tb/Nmsdk-StructTrainExpArchive')
-    data = Path('/mnt/disk2tb/Nmsdk-StructTrainExpData')
     assert load(archive/'archive.root.json')['authoritative_root'] == '/media/user/Data/Nmsdk-StructTrainExpArchive'
-    assert load(data/'data.root.json')['storage_id'] == '53aa6baa-14da-4688-b16c-7bbd52b8dae3'
     cache = Path(q['cache'])
-    assert cache.parent == data/'cache/timelearner' and not cache.exists()
+    assert cache == out/'packed-primary' and not cache.exists()
     terminal = load(source/'terminal.json')
     assert terminal['execution'] == 'completed' and terminal['validity'] == 'valid'
     assert terminal['completed_cadence_cases'] == len(terminal['rows']) == 8 and terminal['accepted_observations'] == 64
@@ -72,23 +70,23 @@ def run(controls):
             mode = p.lstat().st_mode
             assert stat.S_ISDIR(mode) or stat.S_ISREG(mode) or stat.S_ISLNK(mode)
         primary = Reservations.open_existing(base/'resource-reservations.sqlite3')
-        registry = Reservations(base/'artifact-io-reservations.sqlite3', capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_metadata_bytes']))
+        registry = Reservations(base/'closed-primary-io-reservations.sqlite3', capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
         def guard():
             assert not monitor_errors, str(monitor_errors)
             assert not (out/'cancel.request').exists(), 'matrix_archive_cancel_requested'
             p = primary.inspect()
             assert p['reserved']['memory_bytes'] + q['memory_bytes'] <= p['capacity']['memory_bytes'], 'matrix_archive_combined_memory_budget'
+            assert p['reserved']['disk_bytes'] + q['maximum_local_output_bytes'] <= p['capacity']['disk_bytes'], 'matrix_archive_combined_local_disk_budget'
             memory = {x.split(':',1)[0]:int(x.split()[1])*1024 for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')}
             assert memory['MemAvailable'] >= q['minimum_available_memory_bytes'], 'matrix_archive_available_memory'
             assert shutil.disk_usage(base).free >= q['minimum_root_free_bytes'], 'matrix_archive_root_floor'
-            assert shutil.disk_usage(data).free >= q['minimum_data_free_bytes'], 'matrix_archive_data_floor'
             assert shutil.disk_usage(archive).free >= q['minimum_archive_free_bytes'], 'matrix_archive_archive_floor'
-            assert _allocated_output_bytes(out) <= q['maximum_metadata_bytes'], 'matrix_archive_metadata_ceiling'
+            assert _allocated_output_bytes(out) <= q['maximum_local_output_bytes'], 'matrix_archive_local_output_ceiling'
             if cache.exists():
                 assert _allocated_output_bytes(cache) <= q['maximum_cache_bytes'], 'matrix_archive_cache_ceiling'
         guard()
-        lease = registry.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(actor,'read'),(source,'read'),(controls,'read'),(out,'write'),(cache,'write')]],
-            ttl_seconds=600,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_metadata_bytes']))
+        lease = registry.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(actor,'read'),(source,'read'),(controls,'read'),(out,'write')]],
+            ttl_seconds=600,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
         write(out/'reservation.json',lease)
         def monitor():
             while not done.wait(5):
@@ -112,10 +110,9 @@ def run(controls):
         manifest = dict(kind='timelearner_closed_primary_bundle',schema_version=1,base=str(base),roots=[root],closed_units=units,
             bounds=dict(maximum_file_bytes=q['maximum_source_file_bytes'],maximum_total_bytes=q['maximum_source_bytes'],maximum_archive_bytes=q['maximum_archive_bytes']),scientific_verdict=None)
         write(out/'primary-bundle-manifest.json',manifest)
-        cache.mkdir()
-        bundle = collect(manifest,cache/'packed-primary',guard,lambda name,value:write(out/name,value))
+        bundle = collect(manifest,cache,guard,lambda name,value:write(out/name,value))
         guard()
-        refs={name:store(cache/'packed-primary'/name,archive)for name in ['primary.tar.xz','bundle.json']}
+        refs={name:store(cache/name,archive)for name in ['primary.tar.xz','bundle.json']}
         refs['primary-bundle-proof.json']=store(out/'primary-bundle-proof.json',archive)
         assert _source_snapshot(actor,q['actor_commit']) == before
         write(out/'source-after.json',before)
