@@ -34,7 +34,7 @@ try{
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneBurstDiagnostic.cpp.obj') `
       -WallSeconds 1800 -PrerequisiteAnalysisId '' -PrerequisiteNativeGateId 'measured-verification-full-e39490ff-01'
     foreach($study in @(
-      @{id='external-probe';protocol='P2-external-probe-v2.json';smoke='AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits'},
+      @{id='external-probe';protocol='P2-external-probe-v3.json';smoke='AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits'},
       @{id='recovery-alternative';protocol='P1-recovery-alternative-screen-v1.json';smoke='P1RecoveryAlternative/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_single'})){
         foreach($scope in @('smoke','full')){
             $id="$($study.id)-$scope-$short-01"
