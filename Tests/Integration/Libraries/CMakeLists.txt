@@ -179,6 +179,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneNativeProbe.cpp
     Test_PulseLib_AxoneManagedTraining.cpp
     Test_PulseLib_AxoneManagedPilot.cpp
+    Test_PulseLib_AxoneNodeStorageProfile.cpp
     Test_PulseLib_FinalVerification.cpp
     Test_PulseLib_DeclaredWindowBasinAssignment.cpp
     Test_PulseLib_MatchedOmissionEvidence.cpp
