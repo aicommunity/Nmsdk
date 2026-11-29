@@ -45,7 +45,7 @@ def main():
         require(copied['all_raw_bytes_equal'] is True and child['all_raw_bytes_equal'] is True and len(set(replay_hashes))==1,'passive_replay_not_four_equal_windows')
         groups=[('passive',readout['rows'][0],'AxoneNativeProbe','Пассивное наблюдение: три входных импульса и два пути',
                  'Задержки фиксированы вручную; обучение и распознавание не выполнялись.'),
-            ('archive',copied['before'],'AxoneNetworkArchive','Архив полной неоднородной схемы и холодный повтор',
+            ('archive',copied['before'],'AxoneNativeProbe','Архив полной неоднородной схемы и холодный повтор',
              'Четыре полные таблицы до/после импорта и в новом процессе побайтово совпали; показана исходная.\n'
              'Индивидуальные параметры: Delay1 первого пути 7 мс; C первого канала 2,5 нФ; R второго синапса 43 МОм.')]
         os.environ['MPLCONFIGDIR']=str(data/'PythonPackageCache/matplotlib3107')
