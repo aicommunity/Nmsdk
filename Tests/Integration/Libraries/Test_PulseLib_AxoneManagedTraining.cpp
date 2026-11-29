@@ -6,6 +6,7 @@
 #include "TimeLearner/ModelIdentity.h"
 #include "TimeLearner/AxoneNativeReadout.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
+#include "TimeLearner/AxoneThresholdCalibration.h"
 #include "NPulseLTZone.h"
 #include "NPulseSynapseCommon.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
@@ -20,6 +21,7 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
+#include <algorithm>
 #include <cstdlib>
 #include <cmath>
 #include <iomanip>
@@ -312,5 +314,129 @@ TEST_F(AxoneLearnedReadoutCheck, FreshProcessReplaysLearnedPhysicsWithThreeSourc
         {"evaluation_archive_sha256",archive["sha256"]},{"parent_csv_sha256",LearnedBytesSha(observed.raw)},
         {"child_csv_sha256",LearnedBytesSha(LearnedRead(actual))},{"all_actual_samples_equal",LearnedRead(actual)==observed.raw},
         {"training_complete_before_detach",true},{"restored_training_certificate",false},{"classification_evaluated",false}}).toJson());
+}
+
+class AxoneCalibrationCheck:public AxoneLearnedReadoutCheck {
+protected:
+    std::ostringstream calibrationCsv;unsigned calibrationSamples=0;double largestInputDecisionDifference=0.;
+    NativeRecognitionTrialRequest RecognitionRequest(const std::string& id,const std::string& label,double second){
+        NativeRecognitionTrialRequest q;q.runId="declared_calibration_template";q.trialId=id;q.sampleId=id;q.label=label;
+        q.pattern.Assign(2,1,0.);q.pattern(0,0)=.01;q.pattern(1,0)=second;
+        q.patternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{.01,second}).toStdString();
+        q.duration=.3;q.maximumSamples=601;q.recordThresholdPotential=true;q.resetPolicy=RecognitionResetPolicy::PerTrial;return q;
+    }
+    AxoneThresholdCalibrationConfig CalibrationConfig(unsigned budget=32,double lower=1e-9,double upper=1.){
+        AxoneThresholdCalibrationConfig c;c.runId=::testing::UnitTest::GetInstance()->current_test_info()->name();
+        c.trainingPatternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{.01,.08}).toStdString();
+        c.trials={RecognitionRequest("target","target",.08),RecognitionRequest("foil40","foil",.04),RecognitionRequest("foil120","foil",.12)};
+        c.maximumPresentations=budget;c.minimumThreshold=lower;c.maximumThreshold=upper;
+        c.window.anchor=CalibrationAnchor::LastStimulus;c.window.beginOffset=0.;c.window.endOffset.reset();c.window.rejectTargetOutsideWindow=true;
+        c.onSample=RecognitionSink();return c;
+    }
+    AxoneRecognitionCapture::Sink RecognitionSink(){return [this](const AxoneNativeSample& raw,const NativeRecognitionTrialSample& native){
+        Need(raw.tick==calibrationSamples++,"calibration_fixture_tick");
+        largestInputDecisionDifference=std::max(largestInputDecisionDifference,std::abs(raw.decisionPotential-native.thresholdPotential));
+        calibrationCsv<<raw.tick<<','<<raw.time<<','<<raw.source;for(double v:raw.terminals)calibrationCsv<<','<<v;
+        for(double v:raw.somas)calibrationCsv<<','<<v;calibrationCsv<<','<<raw.decisionPotential<<','<<native.thresholdPotential<<','<<native.ltOutput<<','<<raw.neuronOutput<<'\n';};}
+    void PreparePattern(const NativeRecognitionTrialRequest& q){
+        const auto marker=model->OperationFailureSequence();dataset->MaxSpikesPerFeature=q.pattern.GetRows();dataset->MatrixData=q.pattern;dataset->Build();
+        Need(dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true)==source,"calibration_fixture_source_replaced");
+        model->Init();model->Reset();Need(!model->HasOperationFailureSince(marker),"calibration_fixture_source_preparation");
+        calibrationSamples=0;calibrationCsv.str("");calibrationCsv.clear();calibrationCsv.imbue(std::locale::classic());
+        calibrationCsv<<std::setprecision(17)<<"tick,time,source,path1,path2,soma1,soma2,lt_input,lt_decision,lt_output,neuron_output\n";
+    }
+    void RecordRecognition(const std::string& name,const std::string& purpose,double threshold,const AxoneRecognitionCaptureResult& result){
+        Need(result.physical.captureComplete && result.observation.complete && result.observation.valid && calibrationSamples==601,
+            "calibration_fixture_incomplete_native_observation");
+        Save(name+".csv",QByteArray::fromStdString(calibrationCsv.str()));
+        Save(name+".json",QJsonDocument(QJsonObject{{"kind","axone_calibration_native_capture"},{"schema_version",1},
+            {"purpose",QString::fromStdString(purpose)},{"threshold",threshold},{"observation",NativeRecognitionTrialJson(result.observation)},
+            {"physical_identity",result.physical.identity},{"tree_model_identity",result.physical.treeModelIdentity},
+            {"receiver_model_identity",result.physical.receiverModelIdentity},{"tree_model_identity_after",result.physical.treeModelIdentityAfter},
+            {"receiver_model_identity_after",result.physical.receiverModelIdentityAfter},{"source_events",LearnedEvents(result.physical.sourceEvents)},
+            {"neuron_output_events",LearnedEvents(result.physical.neuronEvents)}}).toJson());
+    }
+    QJsonObject Calibrate(AxoneThresholdCalibrationConfig config){
+        AxoneThresholdCalibration calibration(physical,config);unsigned count=0;
+        while(const auto presentation=calibration.Next()){
+            Need(count<config.maximumPresentations,"calibration_fixture_budget");PreparePattern(presentation->request);calibration.Begin();
+            for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(calibration.Observe(),"calibration_fixture_observation");environment->IncreaseModelTimeByStep();}
+            auto measured=calibration.Finish();RecordRecognition("calibration-probe"+std::to_string(count++),presentation->purpose,presentation->threshold,measured);
+        }
+        // Explicit source restoration is outside the observer and is not an
+        // uncounted evaluation. The selected model has a fresh resting source.
+        PreparePattern(config.trials[0]);const auto report=calibration.Report();Save("calibration.json",QJsonDocument(report).toJson());
+        Need(report["actual_presentations"].toInt()==int(count) && report["completed_observations"].toInt()==int(count),"calibration_fixture_actual_counts");return report;
+    }
+    std::pair<std::vector<QByteArray>,QJsonObject> IndependentMatrix(const std::string& phase){
+        std::vector<NativeRecognitionTrialRequest> requests{RecognitionRequest("test_target","target",.08),
+            RecognitionRequest("test_foil60","foil",.06),RecognitionRequest("test_foil100","foil",.10)};
+        std::vector<NativeRecognitionTrialObservation> observations;std::vector<QByteArray> raw;
+        environment->GetTime().SetTime(0);AxoneRecognitionCapture capture;
+        for(auto& q:requests){q.runId=phase;PreparePattern(q);capture.Begin(physical,q,RecognitionSink());
+            for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(capture.Observe(),"calibration_fixture_independent_observation");environment->IncreaseModelTimeByStep();}
+            auto measured=capture.Finish();const auto threshold=receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold.GetData();
+            RecordRecognition(phase+"_"+q.sampleId,"independent_frozen_test",threshold,measured);
+            raw.push_back(QByteArray::fromStdString(calibrationCsv.str()));observations.push_back(std::move(measured.observation));
+        }
+        const auto assessment=AssessNativeThresholdResponses(requests,observations,requests[0].patternHash,CalibrationConfig().window);
+        Save(phase+"-assessment.json",QJsonDocument(assessment.evidence).toJson());return {raw,assessment.evidence};
+    }
+};
+TEST_F(AxoneCalibrationCheck, SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation){
+    Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());const auto original=Detach(trained,true);
+    const auto calibration=Calibrate(CalibrationConfig());ASSERT_TRUE(calibration["calibration_complete"].toBool());EXPECT_TRUE(calibration["export_ready"].toBool());
+    EXPECT_EQ(calibration["actual_presentations"].toInt(),9);EXPECT_DOUBLE_EQ(largestInputDecisionDifference,0.);
+    const double threshold=calibration["proposed_threshold"].toDouble();EXPECT_GT(threshold,0.);EXPECT_LT(threshold,1.);
+    const auto archived=NmsdkTools::ExportAxoneNetworkArchive(physical,lineage);Save("calibrated-archive.json",QJsonDocument(archived).toJson());
+    EXPECT_EQ(archived["physical_identity"].toObject()["tree_sha256"],original["physical_identity"].toObject()["tree_sha256"]);
+    EXPECT_NE(archived["physical_identity"].toObject()["receiver_sha256"],original["physical_identity"].toObject()["receiver_sha256"]);
+    const auto before=IndependentMatrix("heldout_before");ColdImport(archived);const auto after=IndependentMatrix("heldout_after");
+    ASSERT_EQ(before.first.size(),3u);EXPECT_EQ(before.first,after.first);
+    EXPECT_EQ(before.second["pooled_counts"],after.second["pooled_counts"]);
+    Save("calibration-replay.json",QJsonDocument(QJsonObject{{"kind","axone_calibrated_frozen_replay"},{"schema_version",1},
+        {"original_archive_sha256",original["sha256"]},{"calibrated_archive_sha256",archived["sha256"]},
+        {"calibration_report_sha256",LearnedBytesSha(QJsonDocument(calibration).toJson())},{"all_test_csv_bytes_equal",before.first==after.first},
+        {"pooled_counts",before.second["pooled_counts"]},{"engineering_only",true},{"main_M4_test_performed",false},
+        {"restored_training_certificate",false}}).toJson());
+}
+TEST_F(AxoneCalibrationCheck, RestrictedHighThresholdKeepsNoMeasuredGapAsAnHonestOutcome){
+    Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());Detach(trained,true);
+    const auto calibration=Calibrate(CalibrationConfig(32,1.,1.));EXPECT_EQ(calibration["state"],QJsonValue("NoMeasuredGap"));
+    EXPECT_FALSE(calibration["calibration_complete"].toBool());EXPECT_EQ(calibration["actual_presentations"].toInt(),3);
+    EXPECT_TRUE(calibration["threshold_edit"].toObject().isEmpty());EXPECT_DOUBLE_EQ(calibration["expected_current_threshold"].toDouble(),1.);
+}
+TEST_F(AxoneCalibrationCheck, ReservesTheCompleteCandidateAndConfirmationInsideItsOwnBudget){
+    Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());Detach(trained,true);
+    const auto calibration=Calibrate(CalibrationConfig(3));EXPECT_EQ(calibration["state"],QJsonValue("BudgetExhausted"));
+    EXPECT_FALSE(calibration["calibration_complete"].toBool());EXPECT_EQ(calibration["actual_presentations"].toInt(),3);
+    EXPECT_TRUE(calibration["threshold_edit"].toObject().isEmpty());EXPECT_DOUBLE_EQ(calibration["expected_current_threshold"].toDouble(),1.);
+}
+TEST_F(AxoneCalibrationCheck, RejectsAnUnrelatedSynapticEditBeforeCharacterization){
+    Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());Detach(trained,true);
+    const auto before=InspectAxoneNativeModel(physical);const auto beforeFull=NmsdkTools::IdentifyModel(model.Get());
+    AxoneThresholdCalibration calibration(physical,CalibrationConfig());auto synapse=receiver->GetComponentL<NPulseSynapseCommon>("Dendrite1_1.ExcSynapse1",true);
+    ASSERT_TRUE(synapse);synapse->Resistance=43e6;EXPECT_THROW(calibration.Next(),std::invalid_argument);EXPECT_FALSE(calibration.Confirmed());
+    const auto report=calibration.Report();EXPECT_EQ(report["state"],QJsonValue("InvalidObservation"));EXPECT_EQ(report["actual_presentations"].toInt(),0);
+    Save("calibration-invalid.json",QJsonDocument(report).toJson());
+    Save("calibration-invalid-edit.json",QJsonDocument(QJsonObject{{"kind","axone_calibration_foreign_edit"},{"schema_version",1},
+        {"before",before},{"after",InspectAxoneNativeModel(physical)},{"before_full_identity",beforeFull},
+        {"after_full_identity",NmsdkTools::IdentifyModel(model.Get())},{"resistance_before",86e6},{"resistance_after",synapse->Resistance.GetData()},
+        {"presentations_after_edit",0},{"calibration_complete",calibration.Confirmed()}}).toJson());
+}
+TEST_F(AxoneCalibrationCheck, IntegratedComparatorIsNotReplacedByItsRawInput){
+    auto old=receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(old);
+    auto zone=dynamic_pointer_cast<NPulseLTZone>(storage->TakeObject("NPLTZone"));ASSERT_TRUE(zone);
+    zone->SetEnvironment(environment);zone->SetGlobalTimeStep(2000);zone->Threshold=1.;zone->ThresholdOff=0.;
+    zone->UseAveragePotential=old->UseAveragePotential.GetData();zone->NumChannelsInGroup=old->NumChannelsInGroup.GetData();
+    zone->UseLTZIntegtation=true;zone->UseSpikeStabilizer=true;zone->TimeConstant=.00144;zone->PulseAmplitude=1.;zone->PulseLength=.001;
+    zone->Init();zone->Reset();const std::string imageName="AxoneCalibrationIntegrated_Comparator";UEPtr<UContainer> image=zone;
+    RegisterClassImage(storage,imageName,image);storage->ReturnObject(zone);receiver->LTZoneClassName=imageName;receiver->Build();model->Init();model->Reset();
+    ASSERT_TRUE(receiver->GetComponentL<NPulseLTZone>("LTZone",true));Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());
+    Detach(trained,true);const auto calibration=Calibrate(CalibrationConfig());ASSERT_TRUE(calibration["calibration_complete"].toBool());
+    EXPECT_EQ(calibration["actual_presentations"].toInt(),9);EXPECT_GT(largestInputDecisionDifference,1e-8);
+    Save("integrated-calibration-check.json",QJsonDocument(QJsonObject{{"kind","axone_integrated_calibration_check"},{"schema_version",1},
+        {"largest_raw_input_decision_difference",largestInputDecisionDifference},{"receiver_lt_class",QString::fromStdString(imageName)},
+        {"time_constant_s",.00144},{"calibration_complete",true},{"separate_engineering_profile",true}}).toJson());
 }
 }

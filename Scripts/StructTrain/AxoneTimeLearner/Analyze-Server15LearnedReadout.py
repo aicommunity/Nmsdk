@@ -61,7 +61,7 @@ def passive_readout(path,isi,canonical,helper,audit_identity,archive_nodes):
         'right_censored_terminal_events':[sum(e['right_censored'] for e in events) for events in terminal],
         'neuron_event_count':len(neuron),'models':{label:identity[label+'_sha256'] for label in ('tree','receiver')}}
 
-def package(path,report_sha,canonical,audit_snapshot,images,classes,isi=(.01,.08)):
+def package(path,report_sha,canonical,audit_snapshot,images,classes,isi=(.01,.08),threshold=1.):
     value=read(path);expected={'kind','schema_version','dynamic_checkpoint','training_attested','lineage_role','lineage',
         'graph','class_definitions','image_definitions_sha256','bindings','physical_identity','sha256'}
     require(set(value)==expected and value['kind']=='axone_network_archive' and value['schema_version']==1 and
@@ -97,7 +97,7 @@ def package(path,report_sha,canonical,audit_snapshot,images,classes,isi=(.01,.08
             for channel in ('ExcChannel','InhChannel'):number(membrane+'.'+channel,'Capacity',1e-9)
             number(membrane,'FeedbackGain',2.)
         number(f'$.Neuron.Dendrite{i}_1.ExcSynapse1','Resistance',86e6)
-    number('$.Neuron.LTZone','Threshold',1.)
+    number('$.Neuron.LTZone','Threshold',threshold)
     return value,nodes
 
 def audit_transition(folder,exact,canonical,audit_identity,audit_snapshot,images,classes):
@@ -143,8 +143,9 @@ def main():
             status['process_evidence']['runtime_provenance']=='loaded_files_captured' and status['process_evidence']['cooperative_capture']=='completed',
             'full_captured_learned_replay_gate_required')
         gate=data/pointer['attempt_relative'];runtime=read(gate/'runtime.json');contract=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        require(contract['kind']=='axone_learned_readout_contract' and contract['protocol_id']=='P6-learned-readout-v2' and
-            verdict['expected_cases']==len(contract['expected_test_ids'])==58 and len(contract['cases'])==3,'learned_full_inventory')
+        counts={'axone_learned_readout_contract':58,'axone_threshold_calibration_contract':63}
+        require(contract['kind'] in counts and verdict['expected_cases']==len(contract['expected_test_ids'])==counts[contract['kind']],
+            'learned_full_inventory')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
@@ -213,7 +214,7 @@ def main():
         require(len(result['training_rows'])==7 and len(result['readout_rows'])==5,'learned_audit_inventory')
         require(source_closure(source)==runtime['source_closure'],'learned_analysis_changed_sdk')
         result.update(analysis_complete=True,transitions=transitions,input_manifest_sha256=pointer['manifest']['sha256'],source_commit=verdict['source_commit'],
-            native_group_cases=58,shared_fresh_child_window_count=1,
+            native_group_cases=counts[contract['kind']],shared_fresh_child_window_count=1,
             scope='Seven complete engineering training attempts, three independently bound trainer-removal transitions, five passive windows and one identical child window. Exact report-file lineage, full typed physical parameters and all replay bytes checked. Past pointers, private-image absence and process creation remain native assertion scope. No restored certificate, threshold calibration, classification or full P6 acceptance.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     with (output/'result.json').open('x',encoding='utf-8',newline='\n') as stream:
