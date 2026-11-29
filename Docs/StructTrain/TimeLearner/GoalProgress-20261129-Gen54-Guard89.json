@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_active_goal_progress_checkpoint",
   "schema_version": 1,
-  "UTC": "2026-11-29T19:32:10.021103+00:00",
+  "UTC": "2026-11-29T19:37:41.422295+00:00",
   "full_goal_still_active": true,
   "plan": "Docs/StructTrain/TimeLearner/RefactoringPlan.ru.md",
   "full_scope_reference": "Docs/StructTrain/TimeLearner/PlanRemainingWork-20261123.ru.md",
@@ -52,8 +52,8 @@
       "unit": "timelearner-f021c772-5ce9-4752-b8a8-b8c61d701444.service",
       "invocation_id": "a0658e4bce6244289bd39413fe27e357"
     },
-    "last_observation_UTC": "2026-11-29T19:29:13.964082+00:00",
-    "publication_pending": true,
+    "last_observation_UTC": "2026-11-29T19:34:29.213790+00:00",
+    "publication_pending": false,
     "no_automatic_native_retry": true,
     "request": {
       "size": 4869,
@@ -70,7 +70,53 @@
     },
     "Elder_success_or_archival_is_not_a_scientific_precondition": true,
     "old_Elder_claims_preserved": true,
-    "temporal_figures_and_external_full_primary_readback_open": true
+    "temporal_figures_and_external_full_primary_readback_open": true,
+    "producer_publication_complete": true,
+    "all54_native_kernel_groups_closed": true,
+    "parent_and_child_closed": true,
+    "all_own_quantity_and_IO_released": true,
+    "publication_index": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/StockGenPsi-admission54-M40-20261129.json",
+      "sha256": "57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "size": 2593
+    },
+    "publication_index_reference": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/57/57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "sha256": "57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "bytes": 2593
+    },
+    "closed_proof_reference": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/19/19f12f9149723a58c337a8c13e8951ee9c35803d615b5a836a01b95e1b11975c",
+      "sha256": "19f12f9149723a58c337a8c13e8951ee9c35803d615b5a836a01b95e1b11975c",
+      "bytes": 339816
+    },
+    "source_control_commit": "112d2e83d0eaa635212fe4adfabd6522873e9706",
+    "archive_control_commit": "267eb875cad5c29de77267ab81391e573810c98b",
+    "handoff_catalogue_references": {
+      "root-volume-reservations.sqlite3/fdaca05f-431f-426c-9ed9-698fe383dbb8": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 58790,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/e8/e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be",
+        "schema_version": 1,
+        "sha256": "e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be"
+      },
+      "root-volume-reservations.sqlite3/cd7a8466-2de9-4c77-95e8-b6612608a7d6": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 130780,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6",
+        "schema_version": 1,
+        "sha256": "27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6"
+      }
+    },
+    "independent_full_primary_restore_pending": true
   },
   "workflow_guard89": {
     "host": "10.245.1.4",
@@ -142,7 +188,7 @@
   "closed_four_audit": {
     "host": "10.245.1.4",
     "job_id": "Closed4-full-audit-DATA-worker4-20261129-r2",
-    "last_observation_UTC": "2026-11-29T19:29:13.971392+00:00",
+    "last_observation_UTC": "2026-11-29T19:33:31.923447+00:00",
     "owner": {
       "pid": 2613774,
       "start_ticks": "297764165",
@@ -192,10 +238,54 @@
         "completed_boundary": false
       }
     ],
-    "previous_12GiB_attempt_declined_before_private_writes": true
+    "previous_12GiB_attempt_declined_before_private_writes": true,
+    "first_case_full_audit_and_projection": {
+      "case": "candidate-Branch-Rs-2000Hz",
+      "status": "full_primary_audit_passed",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Closed4-full-audit-DATA-worker4-20261129-r2/candidate-Branch-Rs-2000Hz/production-training-audit.json",
+        "sha256": "183be36d3abf361d57215c031b2e70242b2f0ee762caf3d019123860406a8c10",
+        "size": 77239
+      },
+      "DATA": {
+        "kind": "timelearner_physical_DATA_projection",
+        "schema_version": 1,
+        "source": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-frequency-Classic-Branch-Rs-fr1516/candidate-Branch-Rs-2000Hz/native/train_stopped_state.json",
+          "sha256": "2d13dbce01f821b78846429e252a21208a7c7ef52df6b4a3f7e25a77974e59a1",
+          "size": 113040859
+        },
+        "output": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Closed4-full-audit-DATA-worker4-20261129-r2/candidate-Branch-Rs-2000Hz/actual-solo-DATA.json",
+          "sha256": "e1a5856d38e770815a36d19cf0da8801e149fccd3e38478d8c84b06d1df0c656",
+          "size": 666568
+        },
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "schema_version": 8,
+          "state_kind": "diagnostic",
+          "sha256": "561fda3a028622f0f34ff7c450f2ba41fbd8b0966a20d1acde07e3fe97641c8f",
+          "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+        },
+        "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "physical_model_data_sha256": "2080d13663bb24edbbc4289970240c002b9c7e9ceffe21aaf1e0f17939fdc1b3",
+        "source_unchanged": true,
+        "source_history_retained_separately": true,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "scientific_verdict": null
+      },
+      "native_model_calls": 0,
+      "classification_assessed": false,
+      "scientific_verdict": null
+    }
   },
   "remaining_next_actions": [
-    "Follow existing Gen54 publisher and verify typed whole-group closure and handoffs without rerunning models.",
+    "Independently verify all published Gen54 primary object bytes and produce readable soma/stimulus plots without rerunning the 54 model calls; existing owner groups are closed and claims released.",
     "Follow existing worker4 four-case full audit and actual DATA projections; preserve invalid_model and budget_exhausted separately.",
     "Resume Elder from existing conversion and baseline after checked partial preservation using runtime-tested workflow_guard; no new Train, conversion or baseline.",
     "Resolve actual cases-mode controller ownership and quantity admission before new Gen/PSI Train: current hard minimum is16GiB controller+8GiB native and4GiB Root, incompatible with existing M40 auxiliary10GiB and Root4GiB with retained claims.",
