@@ -2,7 +2,7 @@
 
 #if defined(NMSDK_RECORDED_MODEL_INPUT_TESTS)
 #include "../Support/ConsoleLikeInit.h"
-#include "NPulseGeneratorTransit.h"
+#include "NPulseGenerator.h"
 #include "TimeLearner/CandidateWindowPortableTrainingProof.h"
 #include "TimeLearner/NativeLearnedState.h"
 #include "TimeLearner/NativeModelBuilder.h"
