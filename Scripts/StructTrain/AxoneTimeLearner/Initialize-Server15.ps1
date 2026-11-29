@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
     [string]$RootBranch = 'work/axone_timelearner/02-server-validation',
+    [ValidatePattern('^work/axone_timelearner/[a-z0-9-]+$')][string]$ModuleWorkBranch = 'work/axone_timelearner/01-axon-lifecycle',
     [string]$CloneRoot = 'C:\Projects\nmsdk-axone-timelearner',
     [string]$VcpkgRoot = 'C:\Projects\vcpkg-5cad',
     [string]$DataRoot = 'E:\Nmsdk-AxoneTimeLearner-Data',
@@ -45,7 +46,7 @@ if(Test-Path -LiteralPath $statePath) { throw 'Use a fresh initialization eviden
 $state = [ordered]@{kind='axone_server15_initialization';schema_version=1;
     created_utc=[DateTime]::UtcNow.ToString('o');pid=$PID;computer=$env:COMPUTERNAME;
     clone_root=$CloneRoot;data_root=$dataAbsolute;volume_serial=$ExpectedVolumeSerial;
-    root_commit=$RootCommit;root_branch=$RootBranch;vcpkg_commit='5cad485d1ddb649c8fa1022bf0b3908555e6e6ba';
+    root_commit=$RootCommit;root_branch=$RootBranch;module_work_branch=$ModuleWorkBranch;vcpkg_commit='5cad485d1ddb649c8fa1022bf0b3908555e6e6ba';
     current_step='preflight';steps=@();completed=$false;error=$null}
 function Save-State {
     $temporary = Join-Path $EvidenceRoot 'initialization.json.tmp'
@@ -197,7 +198,7 @@ try {
             if($relative -eq 'Rdk') {
                 Native-Step 'select-rdk-base' $git @('-C',$target,'switch','axone_timelearner')
             } else {
-                $work = 'work/axone_timelearner/01-axon-lifecycle'
+                $work = $ModuleWorkBranch
                 & $git -C $target show-ref --verify --quiet ('refs/heads/'+$work)
                 if($LASTEXITCODE) {
                     Native-Step 'select-prepared-module' $git @('-C',$target,'switch','--create',$work,$pinned)
@@ -211,7 +212,7 @@ try {
                     }
                 }
                 Native-Step 'track-prepared-module' $git @('-C',$target,'branch',
-                    '--set-upstream-to=origin/work/axone_timelearner/01-axon-lifecycle','work/axone_timelearner/01-axon-lifecycle')
+                    ('--set-upstream-to=origin/'+$work),$work)
             }
             if((& $git -C $target rev-parse HEAD).Trim() -ne $pinned) { throw 'Prepared module branch differs from root gitlink.' }
         }

@@ -7,7 +7,11 @@ param(
     [Parameter(Mandatory=$true)][string[]]$PreflightTargets,
     [ValidateRange(1,86400)][int]$WallSeconds=10800,
     [string]$PrerequisiteAnalysisId='ideal-receiver-full-9784afe3-01-analysis-01',
-    [string]$PrerequisiteNativeGateId=''
+    [string]$PrerequisiteNativeGateId='',
+    [ValidatePattern('^work/axone_timelearner/[a-z0-9-]+$')][string]$RootBranch='work/axone_timelearner/02-server-validation',
+    [ValidatePattern('^work/axone_timelearner/[a-z0-9-]+$')][string]$ModuleWorkBranch='work/axone_timelearner/01-axon-lifecycle',
+    [ValidatePattern('^[A-Za-z0-9-]+\.ps1$')][string]$InitializerFile='Initialize-Server15-922da286.ps1',
+    [ValidatePattern('^[0-9a-fA-F]{64}$')][string]$InitializerSha256='3B970F9C58A351A122BB5C64154D56804E59A2418DD9A93BD04E68FEC97AC43D'
 )
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
@@ -18,10 +22,10 @@ $sdk="C:\Projects\nmsdk-axone-sdks\$short"
 $build="C:\Projects\nmsdk-axone-builds\$short-release-01"
 $runtime="$data\Runtime\$short-release-01"
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$initializer='C:\Projects\nmsdk-axone-control\Initialize-Server15-922da286.ps1'
+$initializer=Join-Path 'C:\Projects\nmsdk-axone-control' $InitializerFile
 $seal='C:\Projects\nmsdk-axone-control\Seal-Server15Attempt-profile-v8.py'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-if((Get-FileHash -LiteralPath $initializer -Algorithm SHA256).Hash -ne '3B970F9C58A351A122BB5C64154D56804E59A2418DD9A93BD04E68FEC97AC43D'){throw 'Initializer changed'}
+if((Get-FileHash -LiteralPath $initializer -Algorithm SHA256).Hash -ne $InitializerSha256){throw 'Initializer changed'}
 if((Get-FileHash -LiteralPath $seal -Algorithm SHA256).Hash -ne 'C9142DC754F7F54B7A17B8A631AEC5DAE7FDC50519D5F322F48C4E144D7952CB'){throw 'Archive adapter changed'}
 if(!$SmokeCase -or !$PreflightTargets.Count){throw 'An exact smoke case and object preflight are required'}
 if($PrerequisiteAnalysisId){
@@ -55,12 +59,16 @@ if($PrerequisiteNativeGateId){
 }
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32;C:\Windows'
 $setup="$data\Setup\prepare-$short-01"
-& $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017'
+$initArguments=@{RootCommit=$RootCommit;CloneRoot=$sdk;EvidenceRoot=$setup;ExpectedVolumeSerial='CC129017';RootBranch=$RootBranch}
+if($InitializerFile -ne 'Initialize-Server15-922da286.ps1'){$initArguments.ModuleWorkBranch=$ModuleWorkBranch}
+elseif($ModuleWorkBranch -ne 'work/axone_timelearner/01-axon-lifecycle'){throw 'Legacy initializer does not support the declared module branch'}
+& $initializer @initArguments
 if($LASTEXITCODE){throw 'Source initialization failed'}
 Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1" -ErrorAction Stop
 @{kind='axone_native_study_validation_invocation';schema_version=1;root_commit=$RootCommit;study_id=$StudyId;
   protocol_file=$ProtocolFile;smoke_case=$SmokeCase;preflight_targets=$PreflightTargets;wall_seconds=$WallSeconds;
   prerequisite_analysis=$PrerequisiteAnalysisId;prerequisite_native_gate=$PrerequisiteNativeGateId;
+  root_branch=$RootBranch;module_work_branch=$ModuleWorkBranch;initializer_file=$InitializerFile;initializer_sha256=$InitializerSha256;
   producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash;
   data_root=$data;source_root=$sdk;runtime=$runtime;build=$build;started_utc=[DateTime]::UtcNow.ToString('o')} |
   ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$setup\controller-invocation.json" -Encoding UTF8

@@ -93,6 +93,7 @@ protected:
         for(const auto& reason:value.reasons)reasons.append(QString::fromStdString(reason));
         Save(name+".json",QJsonDocument(QJsonObject{{"kind","axone_external_probe_check"},{"schema_version",1},{"capture_complete",value.captureComplete},
             {"packet_preserved",value.packetPreserved},{"identity",value.identity},{"integration_admission",value.integrationAdmission},
+            {"tree_model_identity",value.treeModelIdentity},{"receiver_model_identity",value.receiverModelIdentity},
             {"evidence",EncodeNativeProbeEvidence(transport)},{"source_onset_ticks",sourceEvents},{"terminal_onset_ticks",outputs},{"reasons",reasons},
             {"training",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)}}).toJson());
     }
