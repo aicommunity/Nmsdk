@@ -25,6 +25,8 @@ def module(path,expected,name):
 def scalar(node,name):
     data=node['parameters'][name]['data']
     if data['type']=='binary64':return struct.unpack('>d',bytes.fromhex(data['value']))[0]
+    if data['type']=='boolean':
+        require(type(data['value']) is bool,'pilot_boolean_parameter_type');return data['value']
     require(data['type']=='signed_integer','pilot_parameter_type');return int(data['value'])
 
 def protected_tree(identity):
@@ -108,7 +110,13 @@ def audit_case(folder,case,source,output,auditor,canonical):
         protected=(protected_tree(value['tree_model_identity']),protected_receiver(value['receiver_model_identity']),identity['source'],identity['root_order'],identity['paths'])
         if baseline is None:baseline=protected
         require(protected==baseline and identity['frequency_hz']==frequency,'pilot_unowned_physics_or_source_changed')
+        require(identity['root_order']==['DatasetMatrix','Axon','Neuron','Trainer'] and
+                identity['paths']==[{'id':f'axon_p{i}','port':f'p{i}','bank':f'Dendrite{i}_1','soma':f'Soma{i}'} for i in range(1,5)],
+                'pilot_declared_order_or_paths_changed')
         tn={n['path']:n for n in value['tree_model_identity']['model']['nodes']};rn={n['path']:n for n in value['receiver_model_identity']['model']['nodes']}
+        require(scalar(rn['$.LTZone'],'Threshold')==1. and
+                {p for p in rn if re.fullmatch(r'\$\.Dendrite[0-9]+_[0-9]+',p)}=={f'$.Dendrite{i}_1' for i in range(1,5)},
+                'pilot_receiver_threshold_or_short_structure_changed')
         parameters=[]
         for i in range(1,M+1):
             bank=f'$.Dendrite{i}_1';ns=scalar(rn[bank],'NumExcitatorySynapses');require(1<=ns<=128,'pilot_synapse_count_domain')
@@ -120,14 +128,18 @@ def audit_case(folder,case,source,output,auditor,canonical):
                 synapse=copy.deepcopy(rn[bank+f'.ExcSynapse{k}']);del synapse['path']
                 require(synapse==templates[i] and scalar(rn[bank+f'.ExcSynapse{k}'],'Resistance')==86e6,'pilot_synapse_physics_changed')
             parameters.append({'delay_ticks':math.floor(delay*frequency),'synapses':ns,'resistance':86e6})
-            require(scalar(rn[f'$.Soma{i}.ExcChannel'],'Capacity')==case['receiver']['channel_capacity_f'] and
-                    scalar(rn[f'$.Soma{i}.InhChannel'],'Capacity')==case['receiver']['channel_capacity_f'],'pilot_receiver_capacity_changed')
+            for membrane in (f'$.Soma{i}',bank):
+                require(scalar(rn[membrane+'.ExcChannel'],'Capacity')==case['receiver']['channel_capacity_f'] and
+                        scalar(rn[membrane+'.InhChannel'],'Capacity')==case['receiver']['channel_capacity_f'] and
+                        scalar(rn[membrane],'FeedbackGain')==2.,'pilot_receiver_capacity_or_feedback_changed')
         require(parameters[-1]=={'delay_ticks':40,'synapses':1,'resistance':86e6},'pilot_fixed_reference_changed')
         for section,count in [('Stem',1),*((f'Leaf{i}',3) for i in range(1,5))]:
             for node in range(1,count+1):
                 prefix=f'$.{section}.Segment{node}';zone=tn[prefix+'.LTZone']
                 require(scalar(tn[prefix+'.Soma.ExcChannel'],'Capacity')==25e-12 and scalar(tn[prefix+'.Soma.InhChannel'],'Capacity')==25e-12 and
-                        scalar(zone,'TimeConstant')==.00144 and scalar(zone,'Threshold')==.02,'pilot_axon_node_profile_changed')
+                        scalar(zone,'TimeConstant')==.00144 and scalar(zone,'Threshold')==.02 and scalar(zone,'ThresholdOff')==0. and
+                        scalar(zone,'PulseAmplitude')==1. and scalar(zone,'UseLTZIntegtation') is True and
+                        scalar(zone,'UseSpikeStabilizer') is True,'pilot_axon_node_profile_changed')
         admission=value['integration_admission'];require(admission['valid'] is True,'pilot_integration_not_admitted')
         projection=output/(case['id']+'_'+primary.name)
         with primary.open(encoding='utf-8',newline='') as stream:reader=csv.DictReader(stream);rows=list(reader)
