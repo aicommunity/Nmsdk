@@ -31,6 +31,7 @@ OBSERVATION_COUNTS = {
     "axone_recovery_convergence_contract": 18,
     "axone_managed_m4_pilot_contract": 6,
     "axone_native_probe_cost_contract": 13,
+    "axone_native_probe_cost_logging_contract": 14,
     "axone_qt_json_immutability_contract": 13,
     "axone_uniform_node_profile_contract": 4,
     "axone_native_readout_contract": 16,

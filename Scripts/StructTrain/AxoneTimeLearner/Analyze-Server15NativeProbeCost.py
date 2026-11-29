@@ -112,6 +112,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','reference-pointer','archive-adapter','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--logging-regression',action='store_true')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     adapter=module(args.archive_adapter,args.archive_adapter_sha256);data,_,_=adapter.root_identity(args.data_root,args.archive_id)
@@ -120,9 +121,10 @@ def main():
     result={'kind':'axone_native_probe_cost_analysis','schema_version':1,'analysis_complete':False,
         'scientific_verdict':None,'model_executed':False,'producer_sha256':sha(Path(__file__))}
     try:
-        gate,contract,pointer=native_gate(data,args.gate_pointer,13,adapter,args)
+        gate,contract,pointer=native_gate(data,args.gate_pointer,14 if args.logging_regression else 13,adapter,args)
         reference,reference_contract,reference_pointer=native_gate(data,args.reference_pointer,6,adapter,args)
-        require(contract['kind']=='axone_native_probe_cost_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v1','P2-native-probe-cost-v2','P2-native-probe-cost-v3') and
+        require(((args.logging_regression and contract['kind']=='axone_native_probe_cost_logging_contract' and contract['protocol_id']=='P2-native-probe-cost-v4') or
+            (not args.logging_regression and contract['kind']=='axone_native_probe_cost_contract' and contract['protocol_id'] in ('P2-native-probe-cost-v1','P2-native-probe-cost-v2','P2-native-probe-cost-v3'))) and
             reference_contract['kind']=='axone_managed_m4_pilot_contract' and
             reference_pointer['attempt_relative']=='NativeChecks/managed-m4-pilot-full-ec479435-01','cost_declared_reference_changed')
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
@@ -156,6 +158,24 @@ def main():
             disabled,enabled=rows[2*pair:2*pair+2]
             paired.append({'pair':pair,'observe_ratio_enabled_over_disabled':
                 enabled['phase_ms']['observe_ns']/disabled['phase_ms']['observe_ns']})
+        if args.logging_regression:
+            folder=gate/'native-gate/native/AxoneManagedPilot/calculate_logging_cost'
+            require({p.name for p in folder.iterdir()}=={'initial-identity.json','cost.json',*[f'run{i}.csv' for i in range(6)]},
+                'logging_regression_primary_inventory_changed')
+            require(read(folder/'initial-identity.json')==initial,'logging_regression_initial_physics_changed')
+            logging_report=read(folder/'cost.json');logging_csvs={f'run{i}':(folder/f'run{i}.csv').read_bytes() for i in range(6)}
+            logging_rows=check_payload(logging_report,logging_csvs,reference_bytes,logging_contrast=True)
+            for label,change in (
+                ('foreign_logger_mask',lambda value:value['runs'][1].__setitem__('logger_system_mask',0)),
+                ('missing_guard_call',lambda value:value['runs'][1].__setitem__('checks','3001')),
+                ('disabled_logging_timer',lambda value:value['runs'][1].__setitem__('timers_enabled',False)),
+                ('missing_tree_read',lambda value:value['runs'][1].__setitem__('tree_full_reads','0'))):
+                changed=copy.deepcopy(logging_report);change(changed)
+                try:check_payload(changed,logging_csvs,reference_bytes,logging_contrast=True)
+                except RuntimeError as error:mutations.append({'name':label,'rejected':True,'reason':str(error)})
+                else:raise RuntimeError('logging_regression_mutation_not_rejected:'+label)
+            result.update(logging_rows=logging_rows,all_twelve_full_windows_equal_to_accepted_prefix=True,
+                clean_sdk_logging_regression=True)
         require(source_closure(source)==runtime['source_closure'],'cost_analysis_changed_sdk')
         result.update(analysis_complete=True,rows=rows,pairs=paired,mutation_controls=mutations,
             input_manifest_sha256=pointer['manifest']['sha256'],reference_manifest_sha256=reference_pointer['manifest']['sha256'],
