@@ -1,7 +1,9 @@
+[CmdletBinding()]
+param([ValidatePattern('^closed-engineering-figures-v[0-9]+\.json$')][string]$RecipeFile='closed-engineering-figures-v1.json')
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$recipeFile="$control\closed-engineering-figures-v1.json";$recipe=Get-Content $recipeFile -Raw | ConvertFrom-Json
+$recipeFile=Join-Path $control $RecipeFile;$recipe=Get-Content $recipeFile -Raw | ConvertFrom-Json
 if($recipe.kind -ne 'axone_closed_engineering_figure_recipe' -or $recipe.schema_version -ne 1){throw 'Explicit continuation figure recipe required'}
 $roles=@{}
 foreach($entry in $recipe.entries){$path=Join-Path $control $entry.stage_file
