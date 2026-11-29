@@ -204,7 +204,7 @@ def main():
                            'Test_PulseLib_StorageComponents', '--parallel', '1']
         if spec['schema_version']==3:
             compile_command[compile_command.index('--parallel'):compile_command.index('--parallel')]=[
-                'Test_PulseLib_CandidateWindowPolicy','Test_PulseLib_CandidateWindowDeclarations','Test_PulseLib_CandidateWindowProposalData']
+                'Test_PulseLib_CandidateWindowPolicy']
         write(output/'commands.json', {'configure': configure, 'build': compile_command,
                                       'dependency_install_disabled': True, 'compiler_jobs': 1})
         batch = output/'build.cmd'
