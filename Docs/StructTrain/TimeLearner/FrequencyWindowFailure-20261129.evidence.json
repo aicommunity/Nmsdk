@@ -140,5 +140,22 @@
       "bytes": 3359,
       "sha256": "36ec7aeefa26336e660858f977518f0900bb8038aada0b0d932b86cab494ae60"
     }
+  },
+  "frequency_feature_budget": {
+    "graph_budget_independent_of_frequency": true,
+    "original_fr1516_scaled_capacity": [
+      4096,
+      40960
+    ],
+    "actual_no_C0_feature_terms": 12,
+    "new_constant_capacity": 4096,
+    "metadata_preparation_cases": 2,
+    "exact_metadata_roundtrip": true,
+    "native_or_numeric_tests": false,
+    "reference": {
+      "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-frequency-feature-budget-check-fr1579.json",
+      "bytes": 4144,
+      "sha256": "12ffe78cd841d80f857ec3dd03aeb3c70a5acb5b81779f9d88017b459501b6e2"
+    }
   }
 }

@@ -44,7 +44,8 @@ def retime_declared_cold_job(job, frequency_hz, run_id):
     limits['maximum_total_samples']=limits['maximum_native_probes']*new_samples
     composite['maximum_total_primary_bytes']=frames(composite['maximum_total_primary_bytes'])
     policy=composite['candidate_window_policy'];assert policy['schema_version'] in (1,2)
-    policy['maximum_feature_terms']=frames(policy['maximum_feature_terms'])
+    # L/Ns/Rs terms and retained C0 maps describe graph features, not samples.
+    # Their capacity must not become a second intervention when the clock changes.
     expected={'delay_frames_per_segment','base_left_guard_frames','base_right_guard_frames',
               'length_guard_frames','synapse_count_guard_frames','resistance_change_guard_frames',
               'capacitance_change_guard_frames','hard_first_frame','hard_last_frame','maximum_window_frames'}
@@ -57,7 +58,7 @@ def retime_declared_cold_job(job, frequency_hz, run_id):
     changed['maximum_model_ticks']=math.ceil(c['maximum_model_seconds']*frequency_hz)+2
     changed['sha256']=digest({k:v for k,v in changed.items()if k!='sha256'})
     validate_job('train',changed)
-    report=dict(kind='timelearner_cold_frequency_intervention',schema_version=1,
+    report=dict(kind='timelearner_cold_frequency_intervention',schema_version=2,
         original_job_sha256=job['sha256'],changed_job_sha256=changed['sha256'],
         original_frequency_hz=old_frequency,frequency_hz=frequency_hz,
         original_maximum_samples=old_samples,maximum_samples=new_samples,
@@ -65,6 +66,7 @@ def retime_declared_cold_job(job, frequency_hz, run_id):
         physical_context_radius_seconds=context['comparison_radius_ticks']/frequency_hz,
         storage_profile_definitions_unchanged=changed['profile_archives']==job['profile_archives'],
         primary_byte_capacity_ratio=dict(numerator=ratio.numerator,denominator=ratio.denominator),
+        graph_feature_term_budget_unchanged=policy['maximum_feature_terms']==before['composite_measurement']['candidate_window_policy']['maximum_feature_terms'],
         native_effective_frequency_readback_still_required=True,scientific_verdict=None)
     return changed,report
 
