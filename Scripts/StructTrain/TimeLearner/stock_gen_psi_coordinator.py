@@ -18,7 +18,7 @@ import time
 import traceback
 
 sys.dont_write_bytecode = True
-from .native_evidence import load, number, require
+from .native_evidence import load, load_json, number, require
 from .runtime import file_record
 from .stock_gen_psi_matrix import CASE_IDS, TOPOLOGIES, PROFILE_FAMILY_INTERVENTION
 
@@ -139,6 +139,11 @@ def validate_patterns(rows, target):
             [r['pattern_isi'] for r in rows if r['label']=='target']==[target] and
             all((r['pattern_isi']==target)==(r['label']=='target') for r in rows), 'stock_psi_pattern_target_binding')
     return rows
+
+
+def load_bound_patterns(record, target):
+    """Read the hash-bound eight-pattern JSON array through the strict reader."""
+    return validate_patterns(load_json(_bound(record)), target)
 
 
 def eligible_training(execution, audited):
@@ -449,8 +454,8 @@ class Coordinator:
         self.jobs,self.declaration=declare_matrix(raw,q['matrix_id'],
             profile_family_intervention=q['profile_family_intervention'],
             expected_source_file_sha256={k:v['sha256'] for k,v in q['source_jobs'].items()})
-        self.patterns=load(_bound(q['patterns']))
-        validate_patterns(self.patterns,self.jobs[CASE_IDS[0]]['configuration']['model']['initial_isi'])
+        self.patterns=load_bound_patterns(q['patterns'],
+            self.jobs[CASE_IDS[0]]['configuration']['model']['initial_isi'])
         self.job_paths={}
         for name,job in self.jobs.items():
             path=self.metadata/(name+'.json');_write(path,job);self.job_paths[name]=path

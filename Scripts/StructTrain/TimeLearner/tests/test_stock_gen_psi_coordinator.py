@@ -196,6 +196,41 @@ class TrustedRequest(unittest.TestCase):
 
 
 class DeclaredPatternProtocol(unittest.TestCase):
+    def test_bound_eight_pattern_array_is_read_from_exact_file_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder).resolve(strict=True)/'pattern8.json';rows=patterns();before=deepcopy(rows)
+            path.write_text(json.dumps(rows,allow_nan=False),encoding='utf-8')
+            record=subject.file_record(path)
+            self.assertEqual(subject.load_bound_patterns(record,rows[0]['pattern_isi']),rows)
+            self.assertEqual(subject.file_record(path),record);self.assertEqual(rows,before)
+
+    def test_bound_patterns_reject_an_object_instead_of_the_declared_array(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder).resolve(strict=True)/'object.json';rows=patterns()
+            path.write_text(json.dumps(dict(patterns=rows),allow_nan=False),encoding='utf-8')
+            with self.assertRaises(EvidenceError):
+                subject.load_bound_patterns(subject.file_record(path),rows[0]['pattern_isi'])
+
+    def test_bound_patterns_reject_duplicate_keys_NaN_bad_hash_and_changed_bytes(self):
+        rows=patterns();target=rows[0]['pattern_isi'];good=json.dumps(rows,allow_nan=False).encode()
+        duplicate=good.replace(b'"sample_id": "metadata-pattern-0"',
+            b'"sample_id": "metadata-pattern-0", "sample_id": "duplicate"',1)
+        nonfinite=deepcopy(rows);nonfinite[1]['pattern_isi'][1]=float('nan')
+        bad_hash=deepcopy(rows);bad_hash[1]['pattern_hash']='0'*64
+        cases=(('duplicate',duplicate,'duplicate_json_key'),
+               ('NaN',json.dumps(nonfinite).encode(),'nonfinite_json_token'),
+               ('hash',json.dumps(bad_hash,allow_nan=False).encode(),'eight_pattern_contract'))
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve(strict=True)
+            for name,raw,reason in cases:
+                path=root/(name+'.json');path.write_bytes(raw)
+                with self.subTest(name=name),self.assertRaisesRegex(EvidenceError,reason):
+                    subject.load_bound_patterns(subject.file_record(path),target)
+            path=root/'changed.json';path.write_bytes(good);record=subject.file_record(path)
+            path.write_bytes(good+b'\n')
+            with self.assertRaisesRegex(EvidenceError,'bound_input_changed'):
+                subject.load_bound_patterns(record,target)
+
     def test_eight_rows_keep_exact_target_and_hashes_without_synthetic_waveform(self):
         rows=patterns();before=deepcopy(rows)
         self.assertEqual(subject.validate_patterns(rows,rows[0]['pattern_isi']),before)
