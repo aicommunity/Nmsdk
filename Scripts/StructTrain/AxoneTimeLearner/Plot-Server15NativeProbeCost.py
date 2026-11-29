@@ -69,11 +69,11 @@ def main():
                 axes[0].step(times,[r[key]+1.5*index for r in rows],where='post',color=colors[index],label='Источник' if index==0 else f'Терминаль {index}')
             axes[0].set_yticks([.5+1.5*i for i in range(5)],['И','1','2','3','4']);axes[0].set_ylabel('Импульсы\n(разнесены)')
             for i in range(1,5):axes[1].plot(times,[r[f'soma{i}']*1000 for r in rows],color=colors[i],label=f'Сома {i}')
-            axes[1].set_ylabel('Сома, мВ');axes[2].plot(times,[r['lt_input']*1000 for r in rows],color='#252525',label='Фактический LT-вход')
-            axes[2].set_ylabel('LT-вход, мВ')
+            axes[1].set_ylabel('Сома, 10⁻³ ед. модели');axes[2].plot(times,[r['lt_input']*1000 for r in rows],color='#252525',label='Фактический LT-вход')
+            axes[2].set_ylabel('LT-вход, 10⁻³ ед. модели')
             if min(r['lt_input'] for r in rows)<=1.<=max(r['lt_input'] for r in rows):
-                axes[2].axhline(1000.,ls='--',color='#777777',label='Фиксированный порог 1 В')
-            else:axes[2].text(1.015,.72,'Фиксированный порог 1 В\nвне диапазона оси',transform=axes[2].transAxes,fontsize=8,va='top')
+                axes[2].axhline(1000.,ls='--',color='#777777',label='Фиксированный порог 1 ед. модели')
+            else:axes[2].text(1.015,.72,'Порог 1 ед. модели\nвне диапазона оси',transform=axes[2].transAxes,fontsize=8,va='top')
             axes[3].step(times,[r['neuron_output'] for r in rows],where='post',color='#b2182b',label='Выход нейрона');axes[3].set_ylim(-.1,1.1)
             axes[3].set_ylabel('Выход');axes[3].set_xlabel('Время от начала окна, мс')
             for axis in axes:
