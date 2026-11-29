@@ -38,12 +38,12 @@ def difference(first,second,path='$'):
     return result
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stderr',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--trace',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
-    data=Path(r'E:\Nmsdk-AxoneTimeLearner-Data').resolve(strict=True);source=args.stderr.resolve(strict=True);output=args.output.resolve()
+    data=Path(r'E:\Nmsdk-AxoneTimeLearner-Data').resolve(strict=True);source=args.trace.resolve(strict=True);output=args.output.resolve()
     require(source.is_relative_to(data/'NativeChecks') and output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_external_trace_summary_required')
     attempt=source.parents[2]
-    require(source==attempt/'native-gate/process/stderr.log','native_comparison_stderr_required')
+    require(source.parent==attempt/'native-gate/process' and source.name in ('stdout.log','stderr.log'),'native_comparison_log_required')
     adapter_path=Path(r'C:\Projects\nmsdk-axone-control\Seal-Server15Attempt-profile-v8.py')
     require(hashlib.sha256(adapter_path.read_bytes()).hexdigest()=='c9142dc754f7f54b7a17b8a631aec5dae7fdc50519d5f322f48c4e144d7952cb','trace_archive_adapter_changed')
     spec=importlib.util.spec_from_file_location('trace_archive',adapter_path);adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter)
