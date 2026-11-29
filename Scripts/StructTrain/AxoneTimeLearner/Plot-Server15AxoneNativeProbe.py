@@ -52,7 +52,7 @@ def main():
         plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.titlesize':11,'svg.fonttype':'none'})
         times=[1000*(float(row['time'])-origin) for row in rows];files=[]
         for full in (True,False):
-            figure,(potential,events)=plt.subplots(2,1,figsize=(10,6),sharex=True,gridspec_kw={'height_ratios':[3,1]},layout='constrained')
+            figure,(potential,events)=plt.subplots(2,1,figsize=(10,7),sharex=True,gridspec_kw={'height_ratios':[3,1]},layout='constrained')
             for column,label,color,style in [('soma1','Участок сомы 1','#2878a0','-'),('soma2','Участок сомы 2','#df7a26','--'),
                                               ('lt_input','Вход LT-зоны','#333333',':')]:
                 potential.plot(times,[float(row[column]) for row in rows],color=color,linestyle=style,lw=1.6,label=label)
@@ -64,7 +64,7 @@ def main():
                 potential.axvline(1000*(stimulus['time']-origin),color='#777777',lw=.8,alpha=.5)
             potential.margins(y=.25);potential.grid(alpha=.2)
             potential.set_ylabel('Потенциал, условные единицы модели')
-            potential.legend(frameon=False,ncol=2,loc='upper right',fontsize=9)
+            potential.legend(frameon=False,ncol=3,loc='lower center',bbox_to_anchor=(.5,1.11),fontsize=9)
             tracks=[[1000*(event['time']-origin) for event in observation['stimuli']],
                     *[[1000*(tick/2000-origin) for tick in ticks] for ticks in document['terminal_onset_ticks']]]
             for level,points in enumerate(tracks):events.vlines(points,level-.23,level+.23,color=('#222222','#2878a0','#df7a26')[level],lw=1.8)
