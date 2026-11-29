@@ -4,6 +4,9 @@ These are declaration/failure tests. Production numerical/native contracts are
 covered by their own suites; no synthetic model is scored or exported here.
 """
 from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -155,6 +158,23 @@ class ActualFrequencySource(unittest.TestCase):
 
 
 class ExactClosedOwner(unittest.TestCase):
+    def test_backend_loaded_modules_are_read_as_a_strict_array(self):
+        rows=[record(BASE+'/runtime/NeuroModelerConsole.exe'),record('C:/Windows/System32/kernel32.dll')]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'loaded-files.json';path.write_text(json.dumps(rows),encoding='utf8')
+            self.assertEqual(subject.loaded_runtime_records(path),rows)
+
+    def test_loaded_module_object_duplicates_or_corrupt_numbers_are_rejected(self):
+        samples=[{},[],[record(BASE+'/runtime/NeuroModelerConsole.exe')]*2,
+                 [dict(record(BASE+'/runtime/NeuroModelerConsole.exe'),size=True)]]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'loaded-files.json'
+            for value in samples:
+                path.write_text(json.dumps(value),encoding='utf8')
+                with self.subTest(value=value), self.assertRaises(EvidenceError):subject.loaded_runtime_records(path)
+            path.write_text('[{"path":"D:/x.dll","size":1,"size":2,"sha256":"'+'a'*64+'"}]',encoding='utf8')
+            with self.assertRaises(EvidenceError):subject.loaded_runtime_records(path)
+
     def native_request(self):
         q, matrix, _, owner, _, runtime = metadata()
         output = MATRIX+'/'+q['case_name']

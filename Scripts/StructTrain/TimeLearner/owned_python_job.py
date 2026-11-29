@@ -13,11 +13,12 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
 
-from .collector_provenance import _canonical, _frozen, _git_blob, _json, frozen_digest
+from .collector_provenance import _canonical, _frozen, _json, _relative, frozen_digest
 from .contained_process import inspect
 from .contained_runner import execute
 from .native_evidence import EvidenceError, require
@@ -135,23 +136,95 @@ def _display(value):
 
 def _source_snapshot(root, commit):
     root = _canonical(Path(root))
+    environment = {**os.environ, 'GIT_NO_LAZY_FETCH': '1', 'GIT_OPTIONAL_LOCKS': '0'}
     def git(*args):
         return subprocess.check_output(['git', '-C', str(root), *args],
-            env={**os.environ, 'GIT_NO_LAZY_FETCH': '1', 'GIT_OPTIONAL_LOCKS': '0'},
+            env=environment,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-    require(git('rev-parse', 'HEAD').decode().strip() == commit and
-            not git('status', '--porcelain', '--untracked-files=all', '--ignore-submodules=all').strip(),
-            'owned_job_source_epoch_or_status')
-    result = {}
-    for path in sorted((root/'Scripts').rglob('*')):
-        if path.is_dir() and not path.is_symlink():
+    def epoch():
+        require(git('rev-parse', 'HEAD').decode().strip() == commit and
+                not git('status', '--porcelain', '--untracked-files=all', '--ignore-submodules=all').strip(),
+                'owned_job_source_epoch_or_status')
+    def paths():
+        return [p for p in sorted((root/'Scripts').rglob('*'))
+                if not (p.is_dir() and not p.is_symlink())]
+    epoch()
+    selected = paths()
+    require(selected, 'owned_job_source_projection_empty')
+    # Preserve the materialized-only scope: an unmaterialized sparse-checkout
+    # entry is not a new source obligation. Keep names encoded until selection.
+    tree = git('ls-tree', '-r', '-z', commit, '--', 'Scripts')
+    require(not tree or tree.endswith(b'\0'), 'collector_git_blob_missing')
+    entries = {}
+    for entry in tree.split(b'\0'):
+        if not entry:
             continue
-        relative = path.relative_to(root).as_posix()
-        raw, record = _frozen(path, 64*1024**2)
-        git_raw, git_record = _git_blob(root, commit, relative, 64*1024**2)
-        require(raw == git_raw, 'owned_job_source_bytes_changed')
-        result[relative] = {**record, 'git_blob': git_record['git_blob']}
-    require(result, 'owned_job_source_projection_empty')
+        pieces = entry.split(b'\t', 1)
+        require(len(pieces) == 2 and pieces[1] not in entries, 'collector_git_regular_blob_required')
+        header, name = pieces
+        metadata = header.split()
+        require(len(metadata) == 3, 'collector_git_regular_blob_required')
+        entries[name] = metadata
+    result = {}
+    arguments = ['git', '-C', str(root), 'cat-file', '--batch']
+    # Never leave stderr undrained beside a pipe, or retain all blob bodies.
+    # A failed read kills/reaps this private reader before returning the error.
+    with tempfile.TemporaryFile() as errors:
+        process = subprocess.Popen(arguments, env=environment, stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=errors,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        try:
+            for path in selected:
+                relative = _relative(path.relative_to(root).as_posix())
+                raw, record = _frozen(path, 64*1024**2)
+                metadata = entries.get(relative.encode('utf-8'))
+                require(metadata is not None, 'collector_git_blob_missing')
+                mode, kind, oid = metadata
+                require(mode in (b'100644', b'100755') and kind == b'blob' and
+                        len(oid) in (40, 64) and all(c in b'0123456789abcdef' for c in oid),
+                        'collector_git_regular_blob_required')
+                # One request/one response avoids the two-pipe deadlock that
+                # writing every OID before reading large blob bodies can cause.
+                process.stdin.write(oid+b'\n');process.stdin.flush()
+                header = process.stdout.readline(256)
+                require(header.endswith(b'\n') and len(header) < 256, 'collector_git_blob_size_changed')
+                fields = header[:-1].split()
+                require(fields != [oid, b'missing'], 'collector_git_blob_missing')
+                require(len(fields) == 3 and fields[0] == oid and fields[1] == b'blob' and
+                        fields[2].isdigit(), 'collector_git_regular_blob_required')
+                size = int(fields[2])
+                require(size <= 64*1024**2, 'collector_git_blob_size_budget')
+                require(size == len(raw), 'owned_job_source_bytes_changed')
+                offset = 0
+                view = memoryview(raw)
+                while offset < size:
+                    chunk = process.stdout.read(min(1024**2, size-offset))
+                    require(chunk, 'collector_git_blob_size_changed')
+                    require(view[offset:offset+len(chunk)] == chunk, 'owned_job_source_bytes_changed')
+                    offset += len(chunk)
+                require(process.stdout.read(1) == b'\n', 'collector_git_blob_size_changed')
+                result[relative] = {**record, 'git_blob': oid.decode('ascii')}
+                del view, raw
+            process.stdin.close()
+            require(process.stdout.read(1) == b'', 'collector_git_blob_size_changed')
+            try:
+                code = process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                require(False, 'owned_job_git_batch_exit_timeout')
+            if code:
+                errors.seek(0)
+                raise subprocess.CalledProcessError(code, arguments, stderr=errors.read(64*1024))
+        finally:
+            if process.poll() is None:
+                process.kill()
+            for stream in (process.stdin, process.stdout):
+                try:
+                    stream.close()
+                except OSError:
+                    pass
+            process.wait()
+    require(paths() == selected, 'owned_job_source_namespace_changed')
+    epoch()
     return {'root_commit': commit, 'files': result, 'SDK_gitlinks_materialized_or_verified': False,
             'scope': 'all materialized Scripts files only; not full SDK/build provenance'}
 

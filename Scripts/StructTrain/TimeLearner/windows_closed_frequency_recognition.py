@@ -18,7 +18,7 @@ import traceback
 
 sys.dont_write_bytecode = True
 
-from .native_evidence import load, require
+from .native_evidence import load, load_json, require
 from .runtime import file_record
 
 SOURCE = Path(__file__).resolve().parents[3]
@@ -287,6 +287,15 @@ def _files(roots):
     return files
 
 
+def loaded_runtime_records(path):
+    """The backend's loaded-files document is a strict JSON array, not an object."""
+    rows = load_json(Path(path))
+    require(type(rows) is list and rows and all(_record(row) for row in rows) and
+            len({PureWindowsPath(row['path']) for row in rows}) == len(rows),
+            'closed_frequency_loaded_modules_missing_or_invalid')
+    return rows
+
+
 def _pack(q, files, name):
     from .portable_primary import create_native_bundle
     from .external_archive import store
@@ -350,8 +359,7 @@ def primary_worker(request):
     files['adapter-declaration/request.json'] = Path(request)
     files['original-case-closure.json'] = output.parent/(q['case_name']+'-closed.json')
     for key in RECORDS: files['declaration/'+key+'.json'] = Path(q[key]['path'])
-    loaded = load(output/'process/loaded-files.json')
-    require(type(loaded) is list and bool(loaded), 'closed_frequency_loaded_modules_missing')
+    loaded = loaded_runtime_records(output/'process/loaded-files.json')
     for i, record in enumerate(loaded):
         path = _bound(record); files['actual-loaded-runtime/'+str(i).zfill(3)+'-'+path.name] = path
     write(prepared/'primary-archive.json', _pack(q, files, 'source-primary'))
