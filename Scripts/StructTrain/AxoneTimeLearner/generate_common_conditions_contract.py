@@ -41,7 +41,7 @@ def main():
         for span in (25,50,100,200,480) for policy in ('rewind','monotonic')]
     kernel_ids=[f'P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/{topology}_{capacity}'
         for topology in ('independent','branch') for capacity in ('c1000pf','c25pf')]
-    value={'kind':'axone_common_conditions_contract','schema_version':1,'protocol_id':'P3-P6-common-conditions-v1',
+    value={'kind':'axone_common_conditions_contract','schema_version':1,'protocol_id':'P3-P6-common-conditions-v2',
         'status':'source_prepared','test_target':'Test_PulseLib_StorageComponents','source_records':records,
         'expected_test_ids':source_ids+kernel_ids,'source_readback_cases':10,'receiver_reference_cases':4,
         'declared_source_windows':2800,'unique_test_foils':1280,'unique_calibration_foils':80,
@@ -53,7 +53,7 @@ def main():
         'training':False,'classification_evaluated':False,'scientific_result':None,
         'native_execution_performed':False,'maximum_wall_seconds':3600,'maximum_memory_bytes':2147483648,
         'maximum_expected_primary_bytes':1073741824,'actual_source_identity_required':True}
-    path=ROOT/BASE/'protocols/P3-P6-common-conditions-v1.json'
+    path=ROOT/BASE/'protocols/P3-P6-common-conditions-v2.json'
     raw=(json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode()
     if path.exists() and path.read_bytes().replace(b'\r\n',b'\n')!=raw:
         raise FileExistsError('freeze a new common conditions contract version')

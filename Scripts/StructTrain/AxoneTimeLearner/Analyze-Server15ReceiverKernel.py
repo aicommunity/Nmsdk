@@ -54,6 +54,18 @@ def check_record(report,raw,branch,capacity,canonical):
         report['classification_evaluated'] is False,'receiver_kernel_native_scope_changed')
     identity=report['model_identity'];require(identity['valid'] is True and identity['diagnostics']==[] and
         identity['sha256']==canonical(identity['model']),'receiver_kernel_invalid_typed_model')
+    require(report['checked_dynamic_source_controls']==['$.DatasetMatrix.Generator1.Frequency','$.DatasetMatrix.Generator1.Delay'],
+        'receiver_kernel_dynamic_control_scope_changed')
+    for value in (identity,report['model_identity_after']):
+        require(value['valid'] is True and value['diagnostics']==[] and value['sha256']==canonical(value['model']),
+            'receiver_kernel_invalid_final_identity')
+        fixed=copy.deepcopy(value['model']);sources=0
+        for node in fixed['nodes']:
+            if node['path']=='$.DatasetMatrix.Generator1':
+                for name in ('Frequency','Delay'):
+                    require(name in node['parameters'],'receiver_kernel_missing_native_control');del node['parameters'][name]
+                sources+=1
+        require(sources==1 and canonical(fixed)==report['fixed_model_sha256'],'receiver_kernel_fixed_physics_changed')
     readback=report['membrane_readback'];require(len(readback)==2*count,'receiver_kernel_readback_inventory')
     require({r['path'] for r in readback}=={p for i in range(1,count+1) for p in (f'Soma{i}',f'Dendrite{i}_1')},
         'receiver_kernel_short_paths_changed')
@@ -98,7 +110,7 @@ def main():
         'model_executed':False,'scientific_verdict':None,'producer_sha256':sha(Path(__file__).read_bytes())}
     try:
         gate,contract,pointer=helper.native_gate(data,args.gate_pointer,14,adapter,args)
-        require(contract['kind']=='axone_common_conditions_contract' and contract['protocol_id']=='P3-P6-common-conditions-v1',
+        require(contract['kind']=='axone_common_conditions_contract' and contract['protocol_id']=='P3-P6-common-conditions-v2',
             'receiver_kernel_native_contract_changed')
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure

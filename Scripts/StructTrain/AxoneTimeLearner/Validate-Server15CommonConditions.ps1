@@ -5,10 +5,10 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$native="$control\Validate-Server15NativeStudy-v3.ps1";$seal="$control\Seal-Server15Attempt-common-conditions-v1.py"
+$native="$control\Validate-Server15NativeStudy-v3.ps1";$seal="$control\Seal-Server15Attempt-common-conditions-v2.py"
 if((Get-FileHash $native).Hash -ne 'BA011B2D79D7AC5100DA6C3AD6565D34C1E871AC2E70B63EA385F10242BCA477'){throw 'Native controller changed'}
 if((Get-FileHash $seal).Hash -ne $SealSha256){throw 'Declared common conditions archive adapter changed'}
-& $native -RootCommit $RootCommit -StudyId 'common-conditions' -ProtocolFile 'P3-P6-common-conditions-v1.json' `
+& $native -RootCommit $RootCommit -StudyId 'common-conditions' -ProtocolFile 'P3-P6-common-conditions-v2.json' `
     -SmokeCase 'P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span25_rewind' `
     -PreflightTargets @('Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCommonInputCorpus.cpp.obj',
                        'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneReceiverKernel.cpp.obj') `

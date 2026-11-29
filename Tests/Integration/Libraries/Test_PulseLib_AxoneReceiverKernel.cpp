@@ -29,6 +29,16 @@ constexpr unsigned Frequency=20000,LastTick=8000;
 void Need(bool value,const char* reason){if(!value)throw std::runtime_error(reason);}
 double Scalar(const MDMatrix<double>& value){Need(value.GetSize()==1 && std::isfinite(value(0,0)),"receiver_kernel_scalar");return value(0,0);}
 struct KernelCase {bool branch;double capacity;std::string id;};
+QJsonObject FixedModel(const QJsonObject& identity){
+    Need(identity["valid"].toBool(),"receiver_kernel_invalid_identity");
+    auto model=identity["model"].toObject();auto nodes=model["nodes"].toArray();unsigned sources=0;
+    for(int i=0;i<nodes.size();++i){auto node=nodes[i].toObject();
+        if(node["path"]!=QJsonValue("$.DatasetMatrix.Generator1"))continue;
+        auto parameters=node["parameters"].toObject();Need(parameters.contains("Frequency") && parameters.contains("Delay"),"receiver_kernel_missing_source_controls");
+        parameters.remove("Frequency");parameters.remove("Delay");node["parameters"]=parameters;nodes[i]=node;++sources;
+    }
+    Need(sources==1,"receiver_kernel_source_not_unique");model["nodes"]=nodes;return model;
+}
 QJsonObject Features(const std::vector<ResponseSample>& values){
     const auto extracted=ExtractMeasuredResponse(values,values.front().rawPotential,1e-9);
     Need(extracted.validity==ResponseFeatureValidity::Valid && extracted.globalMaximum && !extracted.globalMaximumClipped,"receiver_kernel_peak_incomplete");
@@ -110,20 +120,31 @@ TEST_P(AxoneReceiverKernel, MeasuresCommonShortPathBeforeAnyDelaySearch){
     }
     const auto identity=NmsdkTools::IdentifyModel(model.Get());ASSERT_TRUE(identity["valid"].toBool());
     NmsdkTools::ModelRevisionObserver observer;ASSERT_EQ(observer.Read(model.Get()),identity["sha256"].toString());
+    const auto fixed=FixedModel(identity);auto lastRawSha=identity["sha256"].toString();
     std::vector<std::vector<ResponseSample>> values(count);std::vector<ResponseSample> lt;
     std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source";
     for(unsigned i=0;i<count;++i)csv<<",soma"<<i+1;csv<<",lt_input,lt_decision,lt_output,neuron_output\n";
     std::vector<unsigned> fronts;bool high=false;const auto marker=model->OperationFailureSequence();
     for(unsigned tick=0;tick<=LastTick;++tick){
         model->Calculate();ASSERT_FALSE(model->HasOperationFailureSince(marker));const double time=environment->GetTime().GetDoubleTime();
-        ASSERT_LE(std::abs(time-double(tick)/Frequency),1e-12);ASSERT_EQ(observer.Read(model.Get()),identity["sha256"].toString());
+        ASSERT_LE(std::abs(time-double(tick)/Frequency),1e-12);
+        const auto revision=observer.Read(model.Get());
+        if(revision!=lastRawSha){ASSERT_EQ(FixedModel(NmsdkTools::IdentifyModel(model.Get())),fixed);lastRawSha=revision;}
+        // Verify the actual native one-shot controls on every frame.
+        ASSERT_EQ(source->Delay.GetData(),0.);
+        const double expectedFrequency=!dataset->ResetDelay.GetData() && dataset->GetOneShotEndTime(0)>0.?1./source->PulseLength.GetData():0.;
+        ASSERT_EQ(source->Frequency.GetData(),expectedFrequency);
+        ASSERT_EQ(dataset->StateGeneration.GetData(),2);ASSERT_EQ(dataset->NumFeatures.GetData(),1);ASSERT_EQ(dataset->NumSamples.GetData(),1);
+        ASSERT_EQ(dataset->MatrixData.GetRows(),1);ASSERT_EQ(dataset->MatrixData.GetCols(),1);ASSERT_EQ(dataset->MatrixData(0,0),.01);
+        ASSERT_EQ(dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true),source);
         const double src=Scalar(source->Output.GetData());ASSERT_TRUE(src==0. || src==1.);if(src==1. && !high)fronts.push_back(tick);high=src==1.;
         csv<<tick<<','<<time<<','<<src;for(unsigned i=0;i<count;++i){const double value=Scalar(somas[i]->SumPotential.GetData());values[i].push_back({time,value});csv<<','<<value;}
         const double raw=zone->GetNeuralPotential(),decision=zone->Potential.GetData();ASSERT_TRUE(std::isfinite(raw));ASSERT_TRUE(std::isfinite(decision));
         const double out=Scalar(zone->Output.GetData()),neuronOut=Scalar(neuron->Output.GetData());ASSERT_EQ(out,0.);ASSERT_EQ(neuronOut,0.);
         lt.push_back({time,decision});csv<<','<<raw<<','<<decision<<','<<out<<','<<neuronOut<<'\n';environment->IncreaseModelTimeByStep();
     }
-    ASSERT_EQ(fronts,(std::vector<unsigned>{200}));ASSERT_FALSE(high);ASSERT_EQ(NmsdkTools::IdentifyModel(model.Get()),identity);
+    ASSERT_EQ(fronts,(std::vector<unsigned>{200}));ASSERT_FALSE(high);
+    const auto identityAfter=NmsdkTools::IdentifyModel(model.Get());ASSERT_EQ(FixedModel(identityAfter),fixed);
     QJsonArray features;for(const auto& samples:values)features.append(Features(samples));
     const auto raw=QByteArray::fromStdString(csv.str());Save("single-pulse.csv",raw);
     const NmsdkTools::ModelBoundarySources ports{{&source->Output,"burst"}};
@@ -138,6 +159,8 @@ TEST_P(AxoneReceiverKernel, MeasuresCommonShortPathBeforeAnyDelaySearch){
         {"samples",int(LastTick+1)},{"source_onset_tick",200},{"source_isi_s",QJsonArray{.01}},{"source_pulse_width_s",.001},
         {"somas",int(count)},{"short_attachment",1},{"initial_threshold",1.},{"membrane_readback",membraneReadback},
         {"soma_features",features},{"lt_features",Features(lt)},{"model_identity",identity},
+        {"model_identity_after",identityAfter},{"fixed_model_sha256",NmsdkTools::CanonicalModelDataSha256(fixed)},
+        {"checked_dynamic_source_controls",QJsonArray{"$.DatasetMatrix.Generator1.Frequency","$.DatasetMatrix.Generator1.Delay"}},
         {"receiver_neuron_class",QString::fromStdString(images.neuronClass)},
         {"receiver_archive_sha256",QString::fromLatin1(QCryptographicHash::hash(archiveBytes,QCryptographicHash::Sha256).toHex())},
         {"receiver_archive_model_sha256",receiverArchive["graph"].toObject()["identity"].toObject()["sha256"]},
