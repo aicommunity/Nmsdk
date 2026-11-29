@@ -195,6 +195,75 @@ class TrustedRequest(unittest.TestCase):
         self.assertNotIn('case_subset',subject.validate_request(q))
 
 
+class ContinuousControllerOwnership(unittest.TestCase):
+    def test_opt_in_is_explicit_and_cannot_change_a_legacy_admission_request(self):
+        old=request();before=deepcopy(old)
+        new=deepcopy(old);new['resource_policy']=subject.CONTINUOUS_CONTROLLER
+        self.assertEqual(subject.validate_request(new),new)
+        self.assertEqual(subject.stage_demands(old)['memory_bytes'],24*GIB)
+        self.assertEqual(subject.stage_demands(new)['memory_bytes'],8*GIB)
+        self.assertEqual(subject.stage_demands(new,edit=True)['memory_bytes'],9*GIB)
+        self.assertEqual(subject._matrix_input(old),subject._matrix_input(new))
+        self.assertEqual(old,before)
+        admission=request('admission');admission['resource_policy']=subject.CONTINUOUS_CONTROLLER
+        with self.assertRaisesRegex(EvidenceError,'continuous_controller_cases_only'):
+            subject.validate_request(admission)
+
+    def fixture(self,base):
+        from ..resource_reservations import Reservations
+        c=subject.Coordinator.__new__(subject.Coordinator);c.q=request()
+        c.q['resource_policy']=subject.CONTINUOUS_CONTROLLER
+        c.registry=Reservations(base/'quantity.sqlite3',capacity=dict(slots=2,memory_bytes=25*GIB,disk_bytes=4*GIB))
+        c.controller_lease=c.registry.reserve(c.q['job_id']+'-controller',
+            [dict(path=str(base/'controller-lane'),access='write')],ttl_seconds=600,
+            demands=dict(slots=1,memory_bytes=16*GIB,disk_bytes=0))
+        c.leases=[(c.registry,c.controller_lease)];c.retained_primary_leases=[c.controller_lease['token']]
+        c.metadata=base;c.mutex=threading.RLock();c.active=base/'native'
+        return c
+
+    def test_retained_python_RSS_stays_covered_across_train_edit_and_Test(self):
+        # Real ledger transitions, no model/synthetic scientific observations.
+        with tempfile.TemporaryDirectory() as folder:
+            c=self.fixture(Path(folder));capacity=deepcopy(c.registry.capacity)
+            for label,edit in [('Train',False),('conversion',True),('Test',False)]:
+                child=c.registry.reserve(label,[dict(path=str(Path(folder)/label),access='write')],
+                    ttl_seconds=600,demands=subject.stage_demands(c.q,edit=edit))
+                c.leases.append((c.registry,child))
+                self.assertEqual(c.registry.inspect()['reserved']['memory_bytes'],(25 if edit else 24)*GIB)
+                with patch.object(subject,'_resident_bytes',return_value=3*GIB):
+                    c._finish_native_lease(child,Path(folder)/label,closed=True,postprocess=lambda r:r)
+                self.assertEqual(c.registry.inspect()['reserved'],dict(slots=1,memory_bytes=16*GIB,disk_bytes=0))
+                self.assertEqual(c.retained_primary_leases,[c.controller_lease['token']])
+            self.assertEqual(c.registry.capacity,capacity)
+            self.assertEqual(c._controller_resident_limit(),16*GIB)
+
+    def test_a_live_or_unknown_native_group_keeps_both_quantities(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c=self.fixture(Path(folder))
+            child=c.registry.reserve('unknown-child',[dict(path=str(Path(folder)/'native'),access='write')],
+                demands=subject.stage_demands(c.q));c.leases.append((c.registry,child))
+            c._finish_native_lease(child,Path(folder)/'native',closed=False,postprocess=None)
+            self.assertEqual(c.registry.inspect()['reserved']['memory_bytes'],24*GIB)
+            self.assertIn((c.registry,child),c.leases)
+
+    def test_a_missing_or_released_controller_cannot_authorize_child_release(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c=self.fixture(Path(folder))
+            child=c.registry.reserve('closed-child',[dict(path=str(Path(folder)/'native'),access='write')],
+                demands=subject.stage_demands(c.q));c.leases.append((c.registry,child))
+            c.registry.release(c.controller_lease['token'],note='Injected ownership loss; metadata fixture only.')
+            with self.assertRaisesRegex(EvidenceError,'controller_quantity_changed'):
+                c._finish_native_lease(child,Path(folder)/'native',closed=True,postprocess=None)
+            self.assertEqual(c.registry.inspect()['reserved']['memory_bytes'],8*GIB)
+            c.controller_lease=None
+            with self.assertRaisesRegex(EvidenceError,'controller_quantity_missing'):c._require_controller_coverage()
+
+    def test_a_different_controller_demand_cannot_cover_retained_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c=self.fixture(Path(folder));c.q['limits']['controller_memory_bytes']=17*GIB
+            with self.assertRaisesRegex(EvidenceError,'controller_quantity_changed'):c._require_controller_coverage()
+
+
 class DeclaredPatternProtocol(unittest.TestCase):
     def test_bound_eight_pattern_array_is_read_from_exact_file_bytes(self):
         with tempfile.TemporaryDirectory() as folder:

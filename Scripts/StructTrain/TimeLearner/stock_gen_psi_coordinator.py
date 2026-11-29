@@ -40,6 +40,19 @@ FIELDS = {'kind', 'schema_version', 'job_id', 'matrix_id', 'actor_commit', 'pyth
 FIELDS.add('operation')
 RECORD_ROLES = ('runtime_manifest', 'patterns', 'data_marker', 'archive_marker')
 GATE_FILES = {'specification.json', 'runtime.json', 'native.xml', 'result.json'}
+CONTINUOUS_CONTROLLER = 'whole_controller_pool_v2'
+
+
+def controller_covered(q):
+    """Opt-in ownership policy; legacy immutable requests keep their semantics."""
+    return q['resource_policy'] == CONTINUOUS_CONTROLLER
+
+
+def stage_demands(q, *, edit=False):
+    limits=q['limits']
+    memory=9*GIB if edit else limits['native_memory_bytes']+(
+        0 if controller_covered(q) else limits['controller_memory_bytes'])
+    return dict(slots=1,memory_bytes=memory,disk_bytes=(256 if edit else 128)*1024**2)
 
 
 def _hex(value, n):
@@ -70,7 +83,7 @@ def validate_request(q):
     resource_registry = PurePosixPath(q['resource_registry'])
     require(resource_registry.parent == base and
             re.fullmatch(r'resource-reservations(?:-[A-Za-z0-9_-]+)?\.sqlite3',resource_registry.name) is not None and
-            q['resource_policy'] == 'existing_pool_v2' and
+            q['resource_policy'] in ('existing_pool_v2',CONTINUOUS_CONTROLLER) and
             q['profile_family_intervention'] == PROFILE_FAMILY_INTERVENTION and
             type(q['case_order']) is list and q['case_order'] == list(CASE_IDS),
             'stock_psi_coordinator_fixed_matrix')
@@ -79,6 +92,8 @@ def validate_request(q):
               q.get('case_subset') is None) or
              (q['operation']=='cases' and q['shared_admission'] is not None and q['prior_batches'])),
             'stock_psi_separate_admission_and_case_attempts')
+    require(not controller_covered(q) or q['operation']=='cases',
+            'stock_psi_continuous_controller_cases_only')
     subset=q.get('case_subset')
     require(subset is None or type(subset) is list and 1<=len(subset)<=6 and all(type(v) is str for v in subset) and
             len(set(subset))==len(subset) and all(v in CASE_IDS for v in subset) and
@@ -439,13 +454,36 @@ class Coordinator:
         self.native_roots=[];self.edit_roots=[];self.waited_seconds=0.
         self.leases=[];self.retained_primary_leases=[];self.active=None;self.errors=[]
         self.stop_event=threading.Event();self.mutex=threading.RLock();self.request_record=file_record(self.request)
+        self.controller_lease=None
+        if controller_covered(q):
+            # The Python allocator may retain the audited full history. Cover
+            # this owner once for its entire lifetime, not once per native call.
+            require(self.registry.capacity['slots']>=2 and
+                    self.registry.capacity['memory_bytes']>=q['limits']['controller_memory_bytes']+9*GIB,
+                    'stock_psi_controller_and_edit_quantity_capacity_too_small')
+            self.controller_lease=self.registry.reserve(q['job_id']+'-controller',
+                [dict(path=str(SOURCE),access='read'),dict(path=str(self.controls),access='read'),
+                 dict(path=str(self.base/'stock-gen-psi-controller-lane'),access='write')],
+                ttl_seconds=600,demands=dict(slots=1,memory_bytes=q['limits']['controller_memory_bytes'],disk_bytes=0))
+            self.leases.append((self.registry,self.controller_lease))
+            self.retained_primary_leases.append(self.controller_lease['token'])
         # Schema4 reserves actual persistent bytes before the first private
         # root directory/file. No second root write lease is taken per stage.
-        self.root_lease=self.root_volume.reserve(q['job_id']+'-root',
-            [dict(path=str(p),access='write') for p in self.metadata_roots],ttl_seconds=600,demands=root_demand)
+        try:
+            self.root_lease=self.root_volume.reserve(q['job_id']+'-root',
+                [dict(path=str(p),access='write') for p in self.metadata_roots],ttl_seconds=600,demands=root_demand)
+        except BaseException:
+            if self.controller_lease is not None:
+                self.registry.release(self.controller_lease['token'],
+                    note='Root admission refused before private output, history loading or any native call.')
+            raise
         self.leases.append((self.root_volume,self.root_lease))
         self.metadata.mkdir();self.created_output=True;self.output.mkdir()
         _write(self.metadata/'whole-root-reservation.json',self.root_lease)
+        if self.controller_lease is not None:
+            _write(self.metadata/'whole-controller-reservation.json',dict(lease=self.controller_lease,
+                release_policy='external_recovery_after_exact_controller_and_all_children_close',
+                native_and_edit_quantities_reserved_separately=True,scientific_verdict=None))
         _write(self.metadata/'owner.json',dict(pid=os.getpid(),controller_directory=q['controller_directory'],
             controller_binding=state['binding'],request=self.request_record))
         self._admission_gate()
@@ -647,6 +685,7 @@ class Coordinator:
         from .owned_python_job import _allocated_output_bytes
         with self.mutex:
             require(not self.errors,'stock_psi_monitor_failed')
+            if controller_covered(self.q):self._require_controller_coverage()
             pending=self.postprocessing_pending
             if pending is not None and pending.exists() and self.postprocessing_started is None:
                 if load(pending).get('all_processes_closed') is True:
@@ -700,9 +739,7 @@ class Coordinator:
 
     def _wait_capacity(self, *, edit=False):
         limits=self.q['limits']
-        memory=9*GIB if edit else limits['controller_memory_bytes']+limits['native_memory_bytes']
-        disk=256*1024**2 if edit else 128*1024**2
-        wanted=dict(slots=1,memory_bytes=memory,disk_bytes=disk)
+        wanted=stage_demands(self.q,edit=edit);memory=wanted['memory_bytes']
         if self.registry.managed_units:wanted['tasks']=limits['controller_tasks']+limits['native_tasks']
         while True:
             self.guard();state=self.registry.inspect();available=state['available']
@@ -741,7 +778,8 @@ class Coordinator:
             if self.postprocessing_started is None:self._begin_postprocessing(time.monotonic())
         try:
             self.guard();value=callback(result);gc.collect()
-            require(_resident_bytes()<=GIB,'stock_psi_release_full_history_before_native_export')
+            require(_resident_bytes()<=self._controller_resident_limit(),
+                    'stock_psi_release_full_history_before_native_export')
             self.guard();return value
         finally:self._finish_postprocessing()
 
@@ -773,16 +811,34 @@ class Coordinator:
             if postprocess is not None:self._finish_postprocessing()
             closed=not (output/'process/contained/request.json').exists() or inspect(output/'process/contained')['all_processes_closed']
             if closed and postprocess is not None:gc.collect()
-            if closed and (postprocess is None or _resident_bytes()<=GIB):
-                with self.mutex:
-                    self.registry.release(lease['token'],note='Own native group closed; original outcomes retained.')
-                    self.leases.remove((self.registry,lease));self.active=None
-            elif closed:
-                self.retained_primary_leases.append(lease['token'])
-                _write(self.metadata/(output.name+'-controller-lease-retained.json'),dict(token=lease['token'],
-                    native_group_closed=True,controller_RSS_bytes=_resident_bytes(),
-                    reason='Heavy controller remains quantity-covered until owner exits and explicit recovery.',
-                    controller_exit_and_primary_recovery_required=True,scientific_verdict=None))
+            self._finish_native_lease(lease,output,closed=closed,postprocess=postprocess)
+
+    def _controller_resident_limit(self):
+        return self.q['limits']['controller_memory_bytes'] if controller_covered(self.q) else GIB
+
+    def _require_controller_coverage(self):
+        lease=self.controller_lease
+        require(lease is not None and (self.registry,lease) in self.leases,
+                'stock_psi_controller_quantity_missing')
+        rows=[r for r in self.registry.inspect()['leases'] if r['token']==lease['token']]
+        require(len(rows)==1 and rows[0]['state']=='held' and rows[0]['owner']==lease['owner'] and
+                rows[0]['job_id']==self.q['job_id']+'-controller' and
+                rows[0]['demands']==dict(slots=1,memory_bytes=self.q['limits']['controller_memory_bytes'],disk_bytes=0),
+                'stock_psi_controller_quantity_changed')
+
+    def _finish_native_lease(self,lease,output,*,closed,postprocess):
+        if not closed:return
+        if controller_covered(self.q):self._require_controller_coverage()
+        if controller_covered(self.q) or postprocess is None or _resident_bytes()<=GIB:
+            with self.mutex:
+                self.registry.release(lease['token'],note='Own native group closed; original outcomes retained.')
+                self.leases.remove((self.registry,lease));self.active=None
+        else:
+            self.retained_primary_leases.append(lease['token'])
+            _write(self.metadata/(output.name+'-controller-lease-retained.json'),dict(token=lease['token'],
+                native_group_closed=True,controller_RSS_bytes=_resident_bytes(),
+                reason='Heavy controller remains quantity-covered until owner exits and explicit recovery.',
+                controller_exit_and_primary_recovery_required=True,scientific_verdict=None))
 
     def admission(self):
         from .stock_gen_psi_matrix import application_probe_jobs,audit_preflight,audit_dynamic_controls
@@ -828,10 +884,10 @@ class Coordinator:
         from .physical_model_data_evidence import audit_physical_model_data
         from .contained_process import inspect
         self.guard();gc.collect();self._wait_capacity(edit=True)
-        # The existing export worker reserves 9GiB for its 8GiB native child
-        # and <=1GiB Python caller. Full Train trees must not survive this phase.
+        # The legacy policy requires <=1GiB RSS here. The opt-in whole-owner
+        # lease covers retained Python allocations through this edit as well.
         rss=_resident_bytes()
-        require(rss<=GIB,'stock_psi_release_full_history_before_native_export')
+        require(rss<=self._controller_resident_limit(),'stock_psi_release_full_history_before_native_export')
         name=self.q['job_id']+'-'+str(CASE_IDS.index(case_id))+'-'+phase
         output=self.base/'readbacks'/name;self.edit_roots.append(output)
         controls=self.base/'requests'/name;inputs=self.base/'readbacks'/(name+'-inputs')
