@@ -3,7 +3,7 @@ param([ValidatePattern('^closed-engineering-figures-v[0-9]+\.json$')][string]$Re
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$recipeFile=Join-Path $control $RecipeFile;$recipe=Get-Content $recipeFile -Raw | ConvertFrom-Json
+$recipePath=Join-Path $control $RecipeFile;$recipe=Get-Content $recipePath -Raw | ConvertFrom-Json
 if($recipe.kind -ne 'axone_closed_engineering_figure_recipe' -or $recipe.schema_version -ne 1){throw 'Explicit continuation figure recipe required'}
 $roles=@{}
 foreach($entry in $recipe.entries){$path=Join-Path $control $entry.stage_file
@@ -42,7 +42,7 @@ try{
         & $python @arguments;$plotExit=$LASTEXITCODE
         if(!(Test-Path "$output\result.json")){throw 'Figure producer did not leave a terminal record'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1"
-        Copy-Item -LiteralPath $recipeFile -Destination "$output\figure-recipe.json"
+        Copy-Item -LiteralPath $recipePath -Destination "$output\figure-recipe.json"
         & $stdlib -I -S -B $seal --data-root $data --archive-id $archive --attempt $output --role analysis --seal-id $id
         if($LASTEXITCODE){throw 'Figure sealing failed'}
         & $stdlib -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$id\pointer.archive.json"
