@@ -5,9 +5,9 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 is required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
-$producer="$control\Analyze-Server15ManagedM4Pilot-v1.py";$seal="$control\Seal-Server15Attempt-managed-figures-v16.py"
+$producer="$control\Analyze-Server15ManagedM4Pilot-v2.py";$seal="$control\Seal-Server15Attempt-managed-figures-v16.py"
 $auditor="$control\native_evidence-axone-v8.py"
-if((Get-FileHash -LiteralPath $producer).Hash -ne '902D8DCC9A6FA83F6817FDDF872CA291A6C5B03CF104A950CB57870EE1B184B1'){throw 'M4 analysis changed'}
+if((Get-FileHash -LiteralPath $producer).Hash -ne 'E6631C98064063DB5AE1E9E1C1BBB3AF52690CD2CBA446C50954D1079D120F2E'){throw 'M4 analysis changed'}
 if((Get-FileHash -LiteralPath $seal).Hash -ne '85D4995BC8EF39CD46AA4D34EE030D3A85EA1F31BD7DBB32F92070D425FB940F'){throw 'Archive adapter changed'}
 if((Get-FileHash -LiteralPath $auditor).Hash -ne '6A14CB83DB36A11E14E96362F0756682495A5D343DA03B6B0B1FB4D30F0AE97C'){throw 'Primary auditor changed'}
 $pointer="$data\Seals\$GateId\pointer.archive.json";$deadline=[DateTime]::UtcNow.AddHours(8)
