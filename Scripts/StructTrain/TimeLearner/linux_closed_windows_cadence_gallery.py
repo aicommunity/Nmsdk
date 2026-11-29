@@ -46,7 +46,10 @@ def run(controls):
     def guard():
         state=pool.inspect();assert not errors and not(out/'cancel.request').exists()
         assert state['available']['memory_bytes']>=q['memory_bytes']and state['available']['disk_bytes']>=q['maximum_output_bytes']
-        assert shutil.disk_usage(base).free>=q['minimum_free_bytes']and _allocated_output_bytes(out)<=q['maximum_output_bytes']
+        assert shutil.disk_usage(base).free>=q['minimum_free_bytes']
+        cache=nas/q['cache']
+        used=_allocated_output_bytes(out)+(_allocated_output_bytes(cache)if cache.exists()else 0)
+        assert used<=q['maximum_output_bytes']
 
     def bound(name,qualified):
         p=controls/name;assert file_record(p)['sha256']==q['helpers'][name]
