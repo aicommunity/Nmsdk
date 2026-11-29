@@ -57,7 +57,7 @@ def run(controls):
     write(out/'owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()[19],
         boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip()))
     sys.path.insert(0, str(actor))
-    from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution
+    from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution, _artifact_records
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.candidate_window_contract import calculate_window
@@ -137,13 +137,15 @@ def run(controls):
                 proposed_last=peak['last_sample']+p['base_right_guard_frames'], hard_first=p['hard_first_frame'], hard_last=p['hard_last_frame'],
                 diagnostic_only=True, reference_seed_from_verified_primary=True, native_seed_replay_attested=False, **result))
         write(out/'window-arithmetic-diagnostics.json', diagnostics)
+        final_artifacts = _artifact_records(native, execution)
         assert digest(native/'execution.json') == execution_hash and digest(package_path) == package_hash
         assert _source_snapshot(actor, q['actor_commit']) == before and not failures
         write(out/'source-after.json', before)
         write(out/'terminal.json', dict(kind='timelearner_closed_training_audit_result', schema_version=1,
             execution='completed', UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(), source_case=str(source),
             execution_file_sha256=execution_hash, package_file_sha256=package_hash, production_audit=audit,
-            arithmetic_diagnostics=diagnostics, source_and_primary_unchanged=True, new_Train=False, scientific_verdict=None))
+            arithmetic_diagnostics=diagnostics, final_artifacts_rehashed=len(final_artifacts),
+            source_and_primary_unchanged=True, new_Train=False, scientific_verdict=None))
     except BaseException as error:
         write(out/'failure.json', dict(error=str(error), traceback=traceback.format_exc(), new_Train=False))
         raise
