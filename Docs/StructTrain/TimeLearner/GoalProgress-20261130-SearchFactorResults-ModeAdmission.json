@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_goal_progress",
   "schema_version": 1,
-  "UTC": "2026-11-30T09:32:54.669535+00:00",
+  "UTC": "2026-11-30T09:35:32.443286+00:00",
   "previous_checkpoint": "GoalProgress-20261130-SixFrozenCases-TwoSearchTerminals.json",
   "full_goal_active": true,
   "full_goal_complete": false,
@@ -9809,5 +9809,17 @@
     },
     "source_unchanged": true,
     "UTC": "2026-11-30T09:23:41.669395+00:00"
+  },
+  "Branch_Rs_PSI25_independent_full_Train_archive_replay": {
+    "dispatch": {
+      "control_commit": "30c003fb6049f8c464e04aecf74df9092d0d8362",
+      "request_sha256": "d822e2885275ce915686c2baaeed3cc499e20a1542cc265d4d52bd9d9ea5e7ea",
+      "unit": "timelearner-M40-BranchRsPSI25-complete-Train-replay4-20261130",
+      "state": "MainPID=3019362\nActiveState=active\nSubState=running\nInvocationID=656dbdac96c64c52891e18e039d813be\n"
+    },
+    "completed": false,
+    "new_native_model_calls": 0,
+    "archive_members_expected": 7610,
+    "original_Train_outcome": "budget_exhausted"
   }
 }
