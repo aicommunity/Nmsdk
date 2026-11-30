@@ -21,6 +21,26 @@ def require(value, reason):
         raise RuntimeError(reason)
 
 
+# These exact implementations record OutputPulseTimes only AFTER the complete
+# window. NPulseGenerator clears that cache when the one-shot driver turns its
+# Frequency off. The complete event ledger is observation.stimuli / the raw CSV.
+# An unlabelled field from any other producer is NOT silently reinterpreted.
+LEGACY_END_CACHE_SOURCES = {
+    'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp': '9cc9ecd0d61288c63d04546780c1450df869dcc830e1f24de6a6bbf601083416',
+    'Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp': 'fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972',
+    'Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp': '00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0',
+}
+
+
+def end_history_cache(metadata, key, last_front, pulse_width, window_end, legacy_registered):
+    scope = metadata.get(key+'_scope')
+    require(scope == 'native_cache_at_window_end' or (scope is None and legacy_registered),
+            'p5_unregistered_or_unknown_history_cache_scope')
+    require(math.isfinite(last_front) and math.isfinite(pulse_width) and pulse_width > 0.
+            and last_front+pulse_width < window_end, 'p5_history_cache_not_after_one_shot_stop')
+    require(metadata[key] == [], 'p5_inactive_generator_end_cache_not_empty')
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -130,9 +150,11 @@ def main():
     parser.add_argument('--all-spans', action='store_true')
     parser.add_argument('--cold-pointer', type=Path)
     parser.add_argument('--temporary-projections', action='store_true', help='Use declared E: scratch for shared-reader projections; retain complete native primary data.')
+    parser.add_argument('--reader-source-commit', help='Independent registered reader revision; does not replace the native model source revision.')
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
+    require(args.reader_source_commit is None or (len(args.reader_source_commit)==40 and all(c in '0123456789abcdef' for c in args.reader_source_commit)), 'p5_reader_revision_format')
     import hashlib
     require(hashlib.sha256(args.archive_adapter.read_bytes()).hexdigest() == args.archive_adapter_sha256
             and hashlib.sha256(args.gate_helper.read_bytes()).hexdigest() == args.gate_helper_sha256, 'p5_analysis_dependency_changed')
@@ -141,9 +163,11 @@ def main():
     output = args.output.resolve()
     require(output.is_relative_to(data / 'Experiments') and not output.exists(), 'p5_fresh_analysis_required')
     output.mkdir(parents=True)
+    shutil.copyfile(Path(__file__),output/'analysis-producer.py')
     result = {'kind': 'axone_all_spans_local_m4_training_analysis' if args.all_spans else 'axone_local_m4_training_analysis', 'schema_version': 1, 'analysis_complete': False,
               'scientific_verdict': None, 'classification_evaluated': False, 'model_executed': False,
-              'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+              'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'reader_source_commit': args.reader_source_commit}
     scratch = None
     try:
         native_count = 11 if args.all_spans else 12
@@ -165,6 +189,12 @@ def main():
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
         from Scripts.StructTrain.TimeLearner import native_evidence as auditor
         require(source_closure(source) == runtime['source_closure'], 'p5_sdk_changed')
+        history_sources = {name: hashlib.sha256((source/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+                           for name in LEGACY_END_CACHE_SOURCES}
+        legacy_history = history_sources == LEGACY_END_CACHE_SOURCES
+        result['history_cache_semantics'] = {'scope':'native_cache_at_window_end', 'legacy_exact_code_registered':legacy_history,
+            'code_records':history_sources, 'cumulative_source_events':'observation.stimuli cross-checked against complete raw source fronts',
+            'source_rows_validated':0, 'teacher_rows_validated':0}
         if args.all_spans:
             require(args.cold_pointer is not None, 'p5_all_spans_cold_pointer_required')
             adapter.verify(argparse.Namespace(data_root=data, archive_id=args.archive_id, verify_pointer=args.cold_pointer,
@@ -349,7 +379,11 @@ def main():
                 nodes = {node['path']: node for node in metadata['tree_model_identity']['model']['nodes']}
                 before = [math.floor(managed.scalar(nodes[f'$.Leaf{i}.Delay1'], 'DelayTime') * 20000) for i in range(1, 5)]
                 require(before == metadata['delay_before_ticks'] and before[-1] == 40, 'p5_delay_readback_or_fixed_anchor_changed')
-                local.near_vector(metadata['source_history'], [tick / 20000 for tick in fronts['source']], 'p5_source_history_not_actual')
+                local.near_vector([event['time'] for event in observation['stimuli']], [tick / 20000 for tick in fronts['source']], 'p5_cumulative_source_events_not_actual')
+                local.near_vector([event['relative_to_trial_start'] for event in observation['stimuli']], [tick / 20000 for tick in fronts['source']], 'p5_cumulative_source_relative_events_not_actual')
+                end_history_cache(metadata, 'source_history', fronts['source'][-1]/20000,
+                    case['source']['pulse_width_s'], rows[-1]['time'], legacy_history)
+                result['history_cache_semantics']['source_rows_validated'] += 1
                 if number == 0:
                     require(identity == initial_feedforward, 'p5_initial_snapshot_not_first_measured_model')
                     first_raw = raw
@@ -393,7 +427,10 @@ def main():
                     require(by_name.get(record['feedback_trace']['path']) == record['feedback_trace'], 'p5_feedback_artifact_not_bound')
                     augmented, origin = feedback_rows(codec.payload(folder, record['feedback_trace']), rows, case, local)
                     if 'teacher_history' in metadata:
-                        local.near_vector(metadata['teacher_history'], [tick / 20000 for tick in origin], 'p5_teacher_history_not_actual')
+                        require(len(origin)==1, 'p5_teacher_origin_count')
+                        end_history_cache(metadata, 'teacher_history', origin[-1]/20000,
+                            case['source']['pulse_width_s'], rows[-1]['time'], legacy_history)
+                        result['history_cache_semantics']['teacher_rows_validated'] += 1
                     if number < len(journal):
                         entry = journal[number]
                         require(entry['purpose'] == metadata['purpose'] and entry['input_index'] == metadata['input_index']
@@ -482,7 +519,10 @@ def main():
             ('false_local_event_increment', lambda: local.audit_rule(mutation_rows, changed_entry['local_events'], mutation_rules, 4)),
             ('false_raw_source', lambda: codec.trace(mutated_csv, mutation_case, 0.)),
             ('false_actual_batch_readback', lambda: batch(changed_edit, mutation_delta, mutation_edit['before_latent_ticks'],
-                mutation_edit['before_ticks'], mutation_enabled, mutation_edit['before_epoch'], local))):
+                mutation_edit['before_ticks'], mutation_enabled, mutation_edit['before_epoch'], local)),
+            ('stale_nonempty_source_end_cache', lambda: end_history_cache({'source_history':[.01]}, 'source_history', .49, .001, 1.5, True)),
+            ('unknown_history_cache_scope', lambda: end_history_cache({'source_history':[], 'source_history_scope':'whole_window'}, 'source_history', .49, .001, 1.5, True)),
+            ('unregistered_unlabelled_history_cache', lambda: end_history_cache({'source_history':[]}, 'source_history', .49, .001, 1.5, False))):
             try:
                 action()
             except (RuntimeError, ValueError):
