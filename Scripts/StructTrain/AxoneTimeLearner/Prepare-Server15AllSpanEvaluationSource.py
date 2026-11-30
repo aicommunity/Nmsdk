@@ -8,6 +8,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -78,7 +79,7 @@ def main():
         training=gen.h.read(source/first_case['training_source_configuration_record']['workspace_path']);corpus=gen.h.read(source/first_case['corpus_workspace_path'])
         for label,mutate in (
             ('changed_duration',lambda c:c.update(span_ms=50)),
-            ('changed_input_last_bit',lambda c:c['source_isi_s'].__setitem__(0,c['source_isi_s'][0]+1e-15)),
+            ('changed_input_last_bit',lambda c:c['source_isi_s'].__setitem__(0,math.nextafter(c['source_isi_s'][0],math.inf))),
             ('Test_used_for_selection',lambda c:c.update(test_used_for_selection=True))):
             changed=deepcopy(first_case);mutate(changed)
             try:gen.validate(changed,training,corpus,True)

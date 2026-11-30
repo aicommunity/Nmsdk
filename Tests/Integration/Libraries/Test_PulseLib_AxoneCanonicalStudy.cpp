@@ -677,7 +677,8 @@ TEST(AxoneAllSpanEvaluationPlan, TrueFlagDoesNotTurnASourceDeclarationIntoARunti
 TEST(AxoneAllSpanEvaluationPlan, RejectsChangedSpanAndCopiedInputVector){
     const auto e=LocalEvaluationExampleAt(0);auto changed=e.condition;changed["span_ms"]=50;
     EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Source(changed,e.training,e.corpus),std::runtime_error);
-    changed=e.condition;auto isi=changed["source_isi_s"].toArray();isi[0]=isi[0].toDouble()+1e-15;changed["source_isi_s"]=isi;
+    changed=e.condition;auto isi=changed["source_isi_s"].toArray();
+    isi[0]=std::nextafter(isi[0].toDouble(),std::numeric_limits<double>::infinity());changed["source_isi_s"]=isi;
     EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Source(changed,e.training,e.corpus),std::runtime_error);
 }
 TEST(AxoneAllSpanEvaluationPlan, RejectsUnboundRuntimeProjectionBeforeNetworkConstruction){
