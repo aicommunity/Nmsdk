@@ -1,0 +1,128 @@
+{
+    "kind":  "server15_recovered_sequences_checkpoint",
+    "schema_version":  1,
+    "recorded_utc":  "2026-11-30T12:49:19.1484026Z",
+    "checkpoint_only":  true,
+    "validations":  [
+                        {
+                            "kind":  "axone_post_foundation_sequence",
+                            "schema_version":  1,
+                            "finished":  true,
+                            "complete":  false,
+                            "process_id":  2784,
+                            "started_utc":  "2026-11-30T12:48:08.2299349Z",
+                            "status":  "validated_without_execution",
+                            "producer_sha256":  "b6bc2bf6c21853c5748d2d45f52621dffd11fadb43e30bae345cab40c7cad9e6",
+                            "stages":  [
+
+                                       ],
+                            "foundation_analysis":  "foundation-full-6d672d96-01-integration-analysis-01",
+                            "retries_allowed":  false,
+                            "main_matrix_execution_allowed":  false,
+                            "validation_only":  true,
+                            "validation_complete":  true,
+                            "finished_utc":  "2026-11-30T12:48:08.2798354Z"
+                        },
+                        {
+                            "kind":  "axone_main_admission_execution",
+                            "schema_version":  1,
+                            "root_commit":  "4fcba71cc677c04eb3eaba8c8c6ea5996b4d76ef",
+                            "process_id":  2784,
+                            "started_utc":  "2026-11-30T12:48:08.3064132Z",
+                            "finished":  true,
+                            "complete":  false,
+                            "status":  "validated_without_execution",
+                            "validation_only":  true,
+                            "validation_complete":  true,
+                            "native_controller_started":  false,
+                            "model_training_allowed":  false,
+                            "producer_sha256":  "8a20953fab103877fc67911955ff565a4994365208e9e4849a6dc1951f5a9a7f",
+                            "finished_utc":  "2026-11-30T12:48:08.3170098Z"
+                        },
+                        {
+                            "kind":  "main_followup_admission_execution",
+                            "schema_version":  1,
+                            "root_commit":  "56a2e2efd062f4aeb34d2f28f63d2f113faf4efa",
+                            "process_id":  2784,
+                            "started_utc":  "2026-11-30T12:48:08.3537941Z",
+                            "finished":  true,
+                            "complete":  false,
+                            "status":  "validated_without_execution",
+                            "validation_only":  true,
+                            "validation_complete":  true,
+                            "native_controller_started":  false,
+                            "model_training_allowed":  false,
+                            "native_stages":  [
+
+                                              ],
+                            "producer_sha256":  "f22969b6c7b9f1c4ae4e1c0cc003dba5f4454e1eed3ee1d142a14e03bb0b7b74",
+                            "finished_utc":  "2026-11-30T12:48:08.7037344Z"
+                        }
+                    ],
+    "states":  [
+                   {
+                       "kind":  "axone_post_foundation_sequence",
+                       "schema_version":  1,
+                       "finished":  false,
+                       "complete":  false,
+                       "process_id":  3164,
+                       "started_utc":  "2026-11-30T12:48:08.9692960Z",
+                       "status":  "running_local-m4",
+                       "producer_sha256":  "b6bc2bf6c21853c5748d2d45f52621dffd11fadb43e30bae345cab40c7cad9e6",
+                       "stages":  [
+                                      {
+                                          "id":  "local-m4",
+                                          "root_commit":  "f86f527e85da25524032f8d880b27d33019f5eb2",
+                                          "controller":  "Validate-Server15LocalM4Study-foundation-v3.ps1",
+                                          "controller_sha256":  "ff591706dfb55fa3b30f089580bd0ce9d0844bc830e12ce9e7021c93066097cb",
+                                          "analysis_id":  "local-m4-full-f86f527e-01-analysis-01",
+                                          "started_utc":  "2026-11-30T12:48:09.2836305Z",
+                                          "started_controller":  true,
+                                          "complete":  false
+                                      }
+                                  ],
+                       "foundation_analysis":  "foundation-full-6d672d96-01-integration-analysis-01",
+                       "retries_allowed":  false,
+                       "main_matrix_execution_allowed":  false,
+                       "validation_only":  false,
+                       "validation_complete":  false,
+                       "foundation_verified_utc":  "2026-11-30T12:48:09.2495320Z"
+                   },
+                   {
+                       "kind":  "axone_main_admission_execution",
+                       "schema_version":  1,
+                       "root_commit":  "4fcba71cc677c04eb3eaba8c8c6ea5996b4d76ef",
+                       "process_id":  16520,
+                       "started_utc":  "2026-11-30T12:48:09.0001954Z",
+                       "finished":  false,
+                       "complete":  false,
+                       "status":  "waiting_for_post_foundation_sequence",
+                       "validation_only":  false,
+                       "validation_complete":  false,
+                       "native_controller_started":  false,
+                       "model_training_allowed":  false,
+                       "producer_sha256":  "8a20953fab103877fc67911955ff565a4994365208e9e4849a6dc1951f5a9a7f"
+                   },
+                   {
+                       "kind":  "main_followup_admission_execution",
+                       "schema_version":  1,
+                       "root_commit":  "56a2e2efd062f4aeb34d2f28f63d2f113faf4efa",
+                       "process_id":  1900,
+                       "started_utc":  "2026-11-30T12:48:09.0101692Z",
+                       "finished":  false,
+                       "complete":  false,
+                       "status":  "waiting_for_main_axone_admission",
+                       "validation_only":  false,
+                       "validation_complete":  false,
+                       "native_controller_started":  false,
+                       "model_training_allowed":  false,
+                       "native_stages":  [
+
+                                         ],
+                       "producer_sha256":  "f22969b6c7b9f1c4ae4e1c0cc003dba5f4454e1eed3ee1d142a14e03bb0b7b74"
+                   }
+               ],
+    "active_native_processes":  [
+
+                                ]
+}
