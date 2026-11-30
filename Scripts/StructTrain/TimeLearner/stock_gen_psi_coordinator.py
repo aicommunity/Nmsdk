@@ -1094,6 +1094,33 @@ class Coordinator:
             self.leases.remove((self.volume,self.volume_lease))
         return file_record(handoff_path)
 
+    def _archive_generated_catalogue(self,path,raw):
+        """Bound metadata settling to our newly written, byte-known catalogue.
+
+        CIFS can change a just-closed file's metadata during its first read.
+        Every attempt still uses the strict provenance/archive path. Neither
+        other source files nor changed catalogue bytes may enter this retry.
+        """
+        import hashlib
+        expected=self.archive/'staging'/(self.q['job_id']+'-root-placement-'+self.request_record['sha256'][:16]+'.json')
+        require(type(raw) is bytes and path==expected and path.resolve(strict=True)==path and
+                not path.is_symlink(),'stock_psi_generated_catalogue_scope')
+        digest=hashlib.sha256(raw).hexdigest()
+        metadata_error='file changed during provenance capture: '+str(path)
+        for attempt in range(6):
+            self.generated_catalogue_capture_attempts=attempt+1
+            self.guard()
+            require(path.read_bytes()==raw,'stock_psi_generated_catalogue_bytes_changed')
+            try:
+                before,reference=self._archive_store(path)
+            except RuntimeError as error:
+                if str(error)!=metadata_error or attempt==5:raise
+                time.sleep(2)
+                continue
+            require(before['sha256']==digest and before['size']==len(raw) and path.read_bytes()==raw,
+                    'stock_psi_generated_catalogue_bytes_changed')
+            return before,reference
+
     def _publish_root_handoff(self):
         """Archive the late terminal/handoff before releasing private root bytes.
 
@@ -1137,7 +1164,7 @@ class Coordinator:
                 self.archive_published_bytes+=len(raw);self.archive_inflight_bytes=0
         finally:
             with self.mutex:self.archive_inflight_bytes=0
-        _,reference=self._archive_store(path)
+        _,reference=self._archive_generated_catalogue(path,raw)
         require(load(resolve(reference,self.archive))==catalogue,'stock_psi_root_catalogue_roundtrip')
         current=_archive_files(roots)
         require(set(current)==set(original) and all(
