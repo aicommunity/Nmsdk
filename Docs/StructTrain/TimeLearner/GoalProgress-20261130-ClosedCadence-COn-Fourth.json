@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_closed_cadence_COn_and_fourth_progress",
   "schema_version": 1,
-  "UTC": "2026-11-30T16:05:31.588824+00:00",
+  "UTC": "2026-11-30T16:16:24.440804+00:00",
   "goal_complete": false,
   "accepted_stages": [
     0
@@ -335,10 +335,15 @@
       "independent_positive_holdout": false,
       "training_completion_claimed": false,
       "figure_job": {
-        "id": "classic-nsgen-all33-Soma-LT-gallery-win8-20261130",
+        "id": "classic-nsgen-all33-Soma-LT-gallery-win8-20261130-r2",
         "intended_observations": 283,
-        "execution": "dispatched; awaiting terminal readback",
-        "source_primary_not_changed": true
+        "execution": "new batched attempt dispatched; awaiting terminal",
+        "source_primary_not_changed": true,
+        "batch_observation_counts": [
+          256,
+          27
+        ],
+        "previous_attempt_failure": "283 observations exceed renderer maximum256; no model recalculated"
       }
     },
     "14": {
@@ -1060,9 +1065,16 @@
         "independent_restore_pending": true
       },
       "figures": {
-        "job": "COn-frozen-Test-Soma-LT-gallery-12-20261130",
-        "execution": "dispatched; awaiting terminal readback",
-        "new_native_calls": 0
+        "execution": "completed;8 full Soma/input figures and8 LT trials rendered and archived",
+        "catalogue": {
+          "relative": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+          "sha256": "79fdf341b6c2b1e51feabd8373451a63933b461ddfbf43454f883dbd73d134dc",
+          "size": 1837
+        },
+        "figures_rerun_for_metadata_failure": false,
+        "new_native_calls": 0,
+        "complete_visual_QA": false,
+        "shared_cache": null
       }
     },
     "17": {
@@ -1434,9 +1446,25 @@
         "independent_restore_pending": true
       },
       "figures": {
-        "job": "COn-frozen-Test-Soma-LT-gallery-17-20261130-r2",
-        "execution": "dispatched; awaiting terminal readback",
-        "new_native_calls": 0
+        "execution": "completed;8 full Soma/input figures and8 LT trials rendered and archived",
+        "catalogue": {
+          "relative": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+          "sha256": "2b2dcf06e2758a93b06fcd02fb6db95e1446c8678eeac14a6bef380ba05d894d",
+          "size": 1870
+        },
+        "figures_rerun_for_metadata_failure": false,
+        "new_native_calls": 0,
+        "complete_visual_QA": false,
+        "shared_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/COn-closed-figure-publication-17-20261130/index.html",
+        "manual_QA": [
+          {
+            "image": "con-17-0.png",
+            "bytes": 116002,
+            "sha256": "55335d66619475cdd6ca5803cc1d7ee573d6908e0c545154cee131e2ae2f35c1",
+            "scope": "Only first Soma figure inspected; readable full window and positive response scale, input impulses and LT event visible. Remaining Soma and LT figures still pending.",
+            "visually_checked": true
+          }
+        ]
       }
     }
   },
@@ -3540,7 +3568,7 @@
     "Determine measured C contexts and residuals per logical group; final selected C0 is not evidence of absent C interventions.",
     "Remainder of visual QA and DOCX revision6; no claim that current caches are publication ready.",
     "Remaining plan stages1–12 and full mode/physics matrix; N1/Rs C-On science not yet run.",
-    "Independent restore of both now published C-On complete primary bundles; figure generation and visual review.",
+    "Independent restore of both now published C-On complete primary bundles; complete visual review of the now rendered figures.",
     "Actual per-context search allocation analysis before any broader statement about C-trim; explore explicit candidate-budget control without changing captured references or tolerances."
   ],
   "mechanism_Ns_1_to_32": {
@@ -3859,6 +3887,21 @@
       "scope": "Win14 matrix independent reader4 first attempt",
       "reason": "watchdog interruption; original condition not retained, not a proven primary-data or Git mismatch",
       "resolution": "fresh r2 reuses closed restore with full byte verification and explicit watchdog diagnostics"
+    },
+    {
+      "scope": "C-On figure publication12",
+      "reason": "Worker had no declared disk2tb reservation database; figure rendering completed.",
+      "resolution": "Published existing complete figures in M40 archive without creating or bypassing a volume ledger."
+    },
+    {
+      "scope": "C-On figure publication17",
+      "reason": "Immediate metadata identity read of a newly copied CIFS cache file was unstable.",
+      "resolution": "New publication checked already rendered image hashes, archived them and verified new cache copies against known source SHA through bounded settled reads. No Native or figure rerun."
+    },
+    {
+      "scope": "Win8 full33-condition gallery",
+      "reason": "283 exceeds production renderer limit256.",
+      "resolution": "Fresh attempt predeclares two batches256 cadence observations and27 new-foil observations; full condition set retained."
     }
   ]
 }
