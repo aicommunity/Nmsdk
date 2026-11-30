@@ -31,11 +31,23 @@ class CapacitanceTrainingDeclarationTest(unittest.TestCase):
                 expected = project_training_configuration(original['configuration'])
                 actual.pop('capacitance_history')
                 self.assertEqual(actual.pop('capacitance_search'), factor()['search'])
+                self.assertEqual(actual['search']['n0_candidate_repeats'],
+                                 expected['search'].get('n0_candidate_repeats', 1))
+                if 'n0_candidate_repeats' not in expected['search']:
+                    actual['search'].pop('n0_candidate_repeats')
                 actual['schema_version'] = expected['schema_version']
                 actual['run_id'] = expected['run_id']
                 self.assertEqual(actual, expected)
                 self.assertEqual(original, before)
                 self.assertTrue(validate_job('preflight', declared)['native_configuration_validation_required'])
+
+    def test_implicit_repeat_default_becomes_an_explicit_native_base4_field(self):
+        original = job(cold7())
+        original['configuration']['search'].pop('n0_candidate_repeats', None)
+        original['sha256'] = digest({k: v for k, v in original.items() if k != 'sha256'})
+        declared = declare_job(original, 'native-base4-explicit-repeat', factor())
+        self.assertEqual(declared['configuration']['search']['n0_candidate_repeats'], 1)
+        self.assertNotIn('n0_candidate_repeats', original['configuration']['search'])
 
     def test_terminal_wrapper_and_control_mode_are_retained(self):
         original = job(cold7())

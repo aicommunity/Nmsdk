@@ -49,6 +49,9 @@ def declare_job(original, run_id, factor):
             config['schema_version'] = 4
         config['capacitance_history'] = dict(record=True, maximum_relative_change=limit)
         config['capacitance_search'] = deepcopy(factor['search'])
+        # Native base4 requires the explicit repeat count even when base1 used
+        # its implicit value. Preserve that value when upgrading the codec.
+        config['search'].setdefault('n0_candidate_repeats', 1)
     job['sha256'] = digest({key: value for key, value in job.items() if key != 'sha256'})
     validate_job('train', job)
     return job
