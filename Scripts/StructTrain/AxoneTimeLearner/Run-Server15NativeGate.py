@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_long_stream_readout_contract": 10,
     "axone_main_training_admission_contract": 9,
     "axone_main_evaluation_contract": 260,
     "axone_all_spans_local_m4_evaluation_contract": 50,

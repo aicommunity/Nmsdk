@@ -386,6 +386,25 @@ TEST_F(AxoneReadoutCheck, LongWindowsRequireAnExplicitBoundBeforeObserving){
     const auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);EXPECT_EQ(result.samples,0u);
     EXPECT_EQ(environment->GetTime().GetTime(),clock);RecordReadout(result,"explicit_long_window_not_executed");
 }
+TEST_F(AxoneReadoutCheck, CapturesThirtyTwoEventsPastOriginalLimitWithOneReset){
+    model->SetGlobalTimeStep(20000);std::vector<double> isi;
+    for(unsigned block=0;block<8;++block){isi.push_back(block?3.:.01);isi.push_back(.08);isi.push_back(.16);isi.push_back(.24);}
+    MDMatrix<double> pattern;pattern.Assign(32,1,0.);for(int i=0;i<32;++i)pattern(i,0)=isi[i];
+    dataset->MaxSpikesPerFeature=32;dataset->MatrixData=pattern;dataset->Build();
+    source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+    dataset->StateGeneration=2;dataset->Delay=100.;dataset->LoopSamples=false;dataset->AdvanceSampleAfterBurst=false;
+    source->Amplitude=1.;source->PulseLength=.001;source->FrequencyDeviation=0.;source->UseTransitSignal=false;source->UsePatternOutput=false;
+    const auto marker=model->OperationFailureSequence();model->Init();Reset();ASSERT_FALSE(model->HasOperationFailureSince(marker));
+    auto request=EvaluationRequest();request.sourceIsi=isi;request.endTick=527000;request.maximumSamples=527001;
+    const auto before=InspectAxoneNativeModel(bindings);
+    const auto result=RunReadout(request,"eight_bursts_one_continuous_capture");
+    ASSERT_TRUE(result.captureComplete);ASSERT_EQ(result.sourceEvents.size(),32u);EXPECT_EQ(result.samples,527001u);
+    const unsigned within[]={200,1800,5000,9800};
+    for(unsigned block=0;block<8;++block)for(unsigned pulse=0;pulse<4;++pulse)
+        EXPECT_EQ(result.sourceEvents[4*block+pulse].onsetTick,69600u*block+within[pulse]);
+    EXPECT_EQ(result.treeModelIdentity,result.treeModelIdentityAfter);EXPECT_EQ(result.receiverModelIdentity,result.receiverModelIdentityAfter);
+    EXPECT_EQ(InspectAxoneNativeModel(bindings),before);
+}
 TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
     EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
     const auto result=RunReadout(EvaluationRequest(),"three_source_two_paths");

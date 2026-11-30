@@ -62,15 +62,25 @@ def main():
         modules = {name: git(ROOT, 'ls-tree', a.root_commit, name).decode().split()[2]
             for name in ('Bin', 'Libraries/Nmsdk-PulseLib', 'Rdk')}
         git(ROOT/'Bin', 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
+        git(ROOT/'Libraries/Nmsdk-PulseLib', 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
         source = out/'source'
         source.mkdir()
         names = [SCRIPTS+name for name in ('Prepare-Server15RobustnessSource.py',
             'generate_all_span_robustness_source.py', 'test_all_span_robustness_source.py', 'generate_common_input_corpus.py')]
         names += ['Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span'+str(span)+'_f20000.json'
             for span in (25, 50, 100, 200, 480)]
+        names += ['CMakeLists.txt', 'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp',
+            SCRIPTS+'Run-Server15NativeGate.py',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp']
         records = []
         for name in names:
-            repo, head, relative = (ROOT/'Bin', modules['Bin'], name[4:]) if name.startswith('Bin/') else (ROOT, a.root_commit, name)
+            repo, head, relative = ROOT, a.root_commit, name
+            for prefix, module_head in modules.items():
+                if name.startswith(prefix+'/'):
+                    repo, head, relative = ROOT/prefix, module_head, name[len(prefix)+1:]
+                    break
             raw = git(repo, 'show', head+':'+relative)
             path = source/name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -84,8 +94,8 @@ def main():
         tests = load(source/SCRIPTS/'test_all_span_robustness_source.py', 'p7_source_independent_checks')
         first = gen.generate(source, out/'generated')
         second = gen.generate(source, out/'replay')
-        need(first == second and len(first) == 6, 'P7_nonreproducible_source_configs')
-        result['checks'].append({'id': 'reproduce_five_corpora_and_manifest_exact_bytes', 'passed': True})
+        need(first == second and len(first) == 7, 'P7_nonreproducible_source_configs')
+        result['checks'].append({'id': 'reproduce_five_corpora_manifest_and_native_contract_exact_bytes', 'passed': True})
         for span in gen.SPANS:
             corpus = json.loads(first[gen.OUTPUT+f'/span{span}_f20000.json'])
             original = json.loads((source/(gen.BASE+f'/P6/main-inputs-v1/span{span}_f20000.json')).read_bytes())
@@ -94,7 +104,19 @@ def main():
             if span == 25:
                 result['checks'].extend(tests.mutation_checks(corpus, original))
         manifest = json.loads(first[gen.OUTPUT+'/manifest.json'])
-        result.update(analysis_complete=True, python_ast_checked=4, source_records=records, source_modules=modules,
+        native = json.loads(first[gen.ENGINEERING_PATH])
+        cpp = (source/'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp').read_text(encoding='utf-8')
+        declared = ['AxoneReadoutCheck.'+name for name in re.findall(r'TEST_F\(AxoneReadoutCheck,\s*(\w+)\)', cpp)]
+        need(declared == native['expected_test_ids'] and len(declared) == 10, 'P7_native_inventory_not_actual_cpp')
+        gate = load(source/SCRIPTS/'Run-Server15NativeGate.py', 'p7_native_gate_source_checks')
+        need(gate.declared_tests(native, '', 'all') == declared, 'P7_native_gate_does_not_accept_contract')
+        result['checks'].append({'id': 'ten_declared_native_ids_match_actual_cpp_and_gate', 'passed': True})
+        for record in native['source_records']:
+            raw = (source/record['workspace_path']).read_bytes().replace(b'\r\n', b'\n')
+            need(len(raw) == record['canonical_lf_bytes'] and hashlib.sha256(raw).hexdigest() == record['canonical_lf_sha256'],
+                'P7_native_code_declaration_mismatch')
+        result['checks'].append({'id': 'native_contract_binds_exact_source_bytes_without_executing_cpp', 'passed': True})
+        result.update(analysis_complete=True, python_ast_checked=5, source_records=records, source_modules=modules,
             source_files=len(first), corpora=manifest['corpora'], spans_ms=manifest['spans_ms'],
             stream_conditions=240, stream_pattern_presentations_per_family_of_five_models=1920,
             finite_grid_unique_inputs_at_25ms_0_5percent=24, repeated_presentations_are_independent_samples=False)

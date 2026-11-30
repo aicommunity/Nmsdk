@@ -21,6 +21,21 @@ LEVELS_BP = (50, 100, 200, 500)
 F = 20000
 MINIMUM = 40
 TAIL = 30000
+ENGINEERING_PATH = BASE+'/protocols/P7-long-stream-readout-v1.json'
+ENGINEERING_TESTS = ['AxoneReadoutCheck.'+name for name in (
+    'ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues',
+    'LongWindowsRequireAnExplicitBoundBeforeObserving',
+    'CapturesThirtyTwoEventsPastOriginalLimitWithOneReset',
+    'CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths',
+    'SilentReceiverIsACompleteObservationWithNoRecognitionClaim',
+    'RejectsChangedFrozenReceiverBeforeObservation', 'DetectsPatternMutationDuringReadout',
+    'DetectsFrozenAxonEditDuringReadout', 'DetectsMissingTickAndRootReset',
+    'IncompleteWindowSinkFailureAndReusedTrialRemainInvalid')]
+CODE = ['CMakeLists.txt', 'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp',
+    'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp']
 
 
 def need(value, reason):
@@ -273,6 +288,19 @@ def generate(source, output):
         'new_dendritic_training_or_cross_method_comparison': False,
         'source_preparation_is_not_native_admission_or_P7_completion': True}
     files[OUTPUT+'/manifest.json'] = encoded(manifest)
+    records = []
+    for name in CODE:
+        raw = (source/name).read_bytes().replace(b'\r\n', b'\n')
+        records.append({'workspace_path': name, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': sha(raw)})
+    files[ENGINEERING_PATH] = encoded({'kind': 'axone_long_stream_readout_contract', 'schema_version': 1,
+        'protocol_id': 'P7-long-stream-readout-v1', 'test_target': 'Test_PulseLib_StorageComponents',
+        'runtime_execution_allowed': True, 'expected_test_ids': ENGINEERING_TESTS,
+        'source_records': records, 'maximum_wall_seconds': 1800, 'maximum_memory_bytes': 4294967296,
+        'maximum_expected_primary_bytes': 536870912, 'native_execution_performed': False,
+        'scientific_result': None, 'training': False, 'classification': False,
+        'long_stream': {'source_event_count': 32, 'frequency_hz': 20000, 'end_tick': 527000,
+            'maximum_samples': 527001, 'reset_during_capture': False, 'learned_paths': 2},
+        'claim_scope': 'Readout engineering and regression only; no new training, calibrated classifier or full P7 result.'})
     for name, raw in files.items():
         need(len(raw) <= 1024**2, 'P7_source_file_exceeds_1MiB')
         path = output/name
