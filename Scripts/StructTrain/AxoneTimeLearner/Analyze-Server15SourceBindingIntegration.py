@@ -1,0 +1,265 @@
+"""Audit joint source/binding identity checks against immutable physical baselines."""
+from __future__ import annotations
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import socket
+import sys
+import traceback
+
+
+def require(value, reason):
+    if not value:
+        raise RuntimeError(reason)
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def module(path, expected, name):
+    require(sha(path.read_bytes()) == expected, 'source_guard_dependency_changed')
+    spec = importlib.util.spec_from_file_location(name, path)
+    value = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(value)
+    return value
+
+
+def check_control(value, expected):
+    require(value == expected, 'source_guard_control_changed')
+
+
+def check_frozen(raw, reference):
+    require(raw == reference, 'source_guard_frozen_window_not_byte_equal')
+    value = json.loads(raw)
+    require(value['kind'] == 'native_recognition_trial' and value['schema_version'] == 2
+            and value['armed'] is True and value['complete'] is True and value['valid'] is True
+            and value['censored'] is False and value['evaluation_verdict'] is None
+            and value['model_before'] == value['model_after'], 'source_guard_frozen_window_invalid')
+    frequency = value['frequency_hz']
+    require(frequency == 2000 and len(value['samples']) == 601, 'source_guard_frozen_window_incomplete')
+    for index, frame in enumerate(value['samples']):
+        require(abs(frame['time'] - value['begin'] - index / frequency) <= 1e-12,
+                'source_guard_frozen_clock_changed')
+        numbers = [frame['time'], frame['stimulus'], frame['lt_output'], frame['lt_potential'],
+                   *frame['soma'], *frame['stimulus_history'], *frame['spike_history']]
+        require(all(type(number) in (int, float) and math.isfinite(number) for number in numbers),
+                'source_guard_frozen_nonfinite_frame')
+    return {'frames': len(value['samples']), 'sha256': sha(raw),
+            'source_events': value['stimulus_times'], 'spikes': value['spike_times'],
+            'model_revision': value['model_before']}
+
+
+def reject_mutant(label, callback):
+    try:
+        callback()
+    except (RuntimeError, ValueError):
+        return {'id': label, 'rejected': True}
+    raise RuntimeError('source_guard_mutation_not_rejected:' + label)
+
+
+def compare_legacy_payloads(gate, baseline, expected_files):
+    expected = sorted(p for p in (baseline/'native-gate/native').rglob('*') if p.is_file())
+    require(len(expected) == expected_files == 150, 'joint_legacy_payload_inventory')
+    matches, actual = {}, {}
+    for path in expected:
+        relative = path.relative_to(baseline).as_posix()
+        current = gate/relative
+        require(current.is_file() and current.read_bytes() == path.read_bytes(), 'joint_legacy_payload_changed:' + relative)
+        matches[relative] = {'bytes': path.stat().st_size, 'sha256': sha(path.read_bytes())}
+        actual[relative] = {'bytes': current.stat().st_size, 'sha256': sha(current.read_bytes())}
+    check_legacy_inventory(actual, matches)
+    return matches
+
+
+def check_legacy_inventory(actual, expected):
+    require(actual == expected, 'joint_legacy_payload_inventory_changed')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('data-root', 'gate-pointer', 'pilot-pointer', 'dendritic-pointer',
+                 'archive-adapter', 'gate-helper', 'output'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    for name in ('archive-id', 'archive-adapter-sha256', 'gate-helper-sha256'):
+        parser.add_argument('--' + name, required=True)
+    parser.add_argument('--combined-foundation', action='store_true')
+    args = parser.parse_args()
+    sys.dont_write_bytecode = True
+    require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
+    adapter = module(args.archive_adapter, args.archive_adapter_sha256, 'source_guard_archive')
+    helper = module(args.gate_helper, args.gate_helper_sha256, 'source_guard_cost')
+    data, _, _ = adapter.root_identity(args.data_root, args.archive_id)
+    output = args.output.resolve()
+    require(output.is_relative_to(data / 'Experiments') and not output.exists(), 'fresh_source_guard_analysis_required')
+    output.mkdir(parents=True)
+    result = {'kind': 'axone_source_binding_integration_analysis', 'schema_version': 1,
+              'analysis_complete': False, 'scientific_verdict': None, 'model_executed': False,
+              'producer_sha256': sha(Path(__file__).read_bytes())}
+    try:
+        native_count = 143 if args.combined_foundation else 107
+        gate, contract, pointer = helper.native_gate(data, args.gate_pointer, native_count, adapter, args)
+        input_protocol_id = contract['protocol_id']
+        runtime = read(gate / 'runtime.json')
+        source = Path(runtime['windows_source_root']).resolve(strict=True)
+        if args.combined_foundation:
+            scope_path = Path(__file__).with_name('foundation_contract.py')
+            scopes = module(scope_path, sha(scope_path.read_bytes()), 'foundation_source_scope')
+            contract = scopes.scope_contract(contract, 'source_binding', source)
+        pilot, _, pilot_pointer = helper.native_gate(data, args.pilot_pointer, 6, adapter, args)
+        dendrite, dendritic_contract, dendritic_pointer = helper.native_gate(data, args.dendritic_pointer, 36, adapter, args)
+        require(contract['kind'] == 'axone_source_binding_integration_contract'
+                and contract['protocol_id'] == ('P2-P8-foundation-integration-v2/source_binding'
+                    if args.combined_foundation else 'P2-P8-source-binding-integration-v7')
+                and contract['guard_skipping'] is False and contract['actual_value_checks_every_sample'] is True
+                and contract['deferred_values'] == ['Frequency', 'Delay'], 'source_guard_contract_changed')
+        require(pilot_pointer['attempt_relative'] == 'NativeChecks/managed-m4-pilot-full-ec479435-01'
+                and dendritic_pointer['attempt_relative'] == 'NativeChecks/passive-transfer-full-9db86b41-01'
+                and dendritic_contract['kind'] == 'passive_dendritic_transfer_contract'
+                and dendritic_contract['protocol_id'] == 'P3-passive-transfer-v5', 'source_guard_baseline_changed')
+        sys.path.insert(0, str(source))
+        from Scripts.StructTrain.TimeLearner.runtime import source_closure
+        require(source_closure(source) == runtime['source_closure'], 'source_guard_sdk_changed')
+        for record in contract['source_records']:
+            path = (source/record['workspace_path']).resolve(strict=True)
+            require(path.is_relative_to(source), 'joint_source_outside_sdk')
+            raw = path.read_bytes().replace(b'\r\n', b'\n')
+            require(len(raw) == record['canonical_lf_bytes'] and sha(raw) == record['canonical_lf_sha256'], 'joint_declared_source_changed')
+        regression = contract['regression']
+        baseline_pointer_path = data/'Seals'/regression['baseline_native_id']/'pointer.archive.json'
+        baseline, baseline_contract, baseline_pointer = helper.native_gate(data, baseline_pointer_path, 53, adapter, args)
+        require(baseline_pointer['manifest']['sha256'] == regression['baseline_native_manifest_sha256'] and
+                set(baseline_contract['expected_test_ids']).issubset(contract['expected_test_ids']), 'joint_wrong_legacy_group')
+        baseline_analysis_pointer_path = data/'Seals'/regression['baseline_analysis_id']/'pointer.archive.json'
+        adapter.verify(argparse.Namespace(data_root=data, archive_id=args.archive_id,
+            verify_pointer=baseline_analysis_pointer_path, maximum_bytes=4*1024**3, maximum_files=20000))
+        baseline_analysis_pointer = read(baseline_analysis_pointer_path)
+        require(baseline_analysis_pointer['status']['role'] == 'analysis' and baseline_analysis_pointer['status']['analysis_complete'] is True,
+                'joint_legacy_analysis_not_complete')
+        baseline_analysis = read(data/baseline_analysis_pointer['attempt_relative']/'result.json')
+        require(baseline_analysis['kind'] == 'axone_local_training_analysis' and baseline_analysis['analysis_complete'] is True and
+                baseline_analysis['input_manifest_sha256'] == baseline_pointer['manifest']['sha256'], 'joint_legacy_analysis_lineage')
+        legacy_payloads = compare_legacy_payloads(gate, baseline, regression['primary_native_artifact_files'])
+        for record in contract['source_records']:
+            raw = (source / record['workspace_path']).read_bytes().replace(b'\r\n', b'\n')
+            require(len(raw) == record['canonical_lf_bytes'] and sha(raw) == record['canonical_lf_sha256'],
+                    'source_guard_declared_source_changed')
+        pilot_raw = (pilot / 'native-gate/native/AxoneManagedPilot/span25_c25pf/probe0.csv').read_bytes()
+        pilot_identity = read(pilot / 'native-gate/native/AxoneManagedPilot/span25_c25pf/probe0.json')['identity']
+        reference = b''.join(pilot_raw.splitlines(keepends=True)[:3002])
+        cost = {}
+        reports = {}
+        for folder, logging in (('probe_cost', False), ('calculate_logging_cost', True)):
+            root = gate / 'native-gate/native/AxoneManagedPilot' / folder
+            require({p.name for p in root.iterdir()} == {'initial-identity.json', 'cost.json', *[f'run{i}.csv' for i in range(6)]},
+                    'source_guard_cost_inventory_changed')
+            report = read(root / 'cost.json')
+            initial = read(root / 'initial-identity.json')
+            for key in ('kind', 'schema_version', 'source', 'frequency_hz', 'root_order', 'paths'):
+                require(initial[key] == pilot_identity[key], 'source_guard_initial_layout_or_source_changed')
+            csvs = {f'run{i}': (root / f'run{i}.csv').read_bytes() for i in range(6)}
+            cost[folder] = helper.check_payload(report, csvs, reference, logging_contrast=logging)
+            reports[folder] = (report, csvs)
+        controls = {}
+        expectations = {
+            'TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues': ('typed-source-reset.json', 'native_reset_and_deferred_values'),
+            'TypedSourceGuardReadsExactSemanticAndPresentationParameters': ('typed-source-values.json', 'exact_values'),
+            'TypedSourceGuardFreezesEvenDeferredValueBindingsAndPropertyMasks': ('typed-source-bindings.json', 'bindings_and_masks'),
+            'TypedSourceGuardRejectsRemovedSourceWithoutReadingStaleProperties': ('typed-source-removed.json', 'removed_source')}
+        for test, (filename, case) in expectations.items():
+            expected = {'kind': 'axone_typed_source_guard_control', 'case': case, 'source_calculated': False, 'valid': True}
+            if case == 'exact_values':
+                expected['rejected'] = ['amplitude_one_ulp', 'unused_interval_one_ulp', 'pattern_mode', 'calculation_limit',
+                                        'diagnostic_limit', 'diagnostic_mask', 'coordinate', 'nonfinite_amplitude']
+            actual = read(gate / 'native-gate/native/AxoneNativeProbe' / test / filename)
+            check_control(actual, expected)
+            controls[test] = actual
+        for test, filename, expected in (
+            ('TypedSourceGuardDistinguishesUnInitFromNativeReset', 'typed-source-uninit.json',
+             {'case': 'uninit_identity', 'same_model_readback': True, 'native_reset_preserved': True,
+              'old_guard_rejected': True, 'fresh_capture_accepted': True}),
+            ('TypedSourceGuardRejectsSourceAndDriverOwnerRoundTrips', 'typed-source-owners.json',
+             {'case': 'owner_round_trips', 'same_model_readback': True, 'source_round_trip_rejected': True,
+              'driver_round_trip_rejected': True, 'fresh_capture_accepted': True}),
+            ('TypedSourceGuardRejectsActualStorageReuseAtTheSameAddress', 'typed-source-pool.json',
+             {'case': 'native_storage_same_address', 'same_address': True, 'owner_lifecycle_current': True,
+              'same_model_readback': True, 'old_guard_rejected': True, 'fresh_capture_accepted': True})):
+            expected.update(kind='axone_typed_source_binding_control', source_calculated=False)
+            actual = read(gate/'native-gate/native/AxoneNativeProbe'/test/filename)
+            check_control(actual, expected)
+            controls[test] = actual
+        for suite, test in (('probe', 'ProbeRejectsOneUlpSourceMutationAndUnexpectedDeferredValues'),
+                            ('readout', 'ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues')):
+            for case in ('one_ulp_source', 'wrong_frequency', 'wrong_delay'):
+                actual = read(gate / 'native-gate/native/AxoneNativeProbe' / test / (case + '.json'))
+                require(actual['capture_complete'] is False and actual['reasons'], 'source_guard_consumer_missed_mutation')
+                controls[suite + ':' + case] = {'capture_complete': False, 'reasons': actual['reasons']}
+        frozen = {}
+        frozen_raw = None
+        frozen_reference = None
+        for method in ('classic', 'branch'):
+            relative = Path('native-gate/native-composite/package6-recognition') / method / 'whole-target-trial.json'
+            raw, prior = (gate / relative).read_bytes(), (dendrite / relative).read_bytes()
+            frozen[method] = check_frozen(raw, prior)
+            frozen_raw, frozen_reference = raw, prior
+            negative = read(gate / 'native-gate/native-composite/typed-source-guard' / method / 'one-ulp-source.json')
+            require(negative['valid'] is False and negative['complete'] is False
+                    and negative['reason'] == 'recognition_stimulus_control_changed', 'source_guard_recognition_missed_mutation')
+        report, csvs = reports['probe_cost']
+        resigned = copy.deepcopy(report)
+        changed_csvs = dict(csvs)
+        lines = changed_csvs['run0'].splitlines(keepends=True)
+        cells = lines[1].decode().strip().split(',')
+        cells[2] = '0.125'
+        lines[1] = (','.join(cells) + '\n').encode()
+        changed_csvs['run0'] = b''.join(lines)
+        resigned['runs'][0]['csv_sha256'] = sha(changed_csvs['run0'])
+        changed_frozen = json.loads(frozen_raw)
+        changed_frozen['samples'][0]['stimulus_history'] = [123.]
+        changed_control = copy.deepcopy(next(iter(controls.values())))
+        original_control = copy.deepcopy(changed_control)
+        changed_control['valid'] = False
+        mutations = [
+            reject_mutant('resigned_false_raw_sample', lambda: helper.check_payload(resigned, changed_csvs, reference)),
+            reject_mutant('false_source_history', lambda: check_frozen(json.dumps(changed_frozen).encode(), frozen_reference)),
+            reject_mutant('false_control_status', lambda: check_control(changed_control, original_control))]
+        for mutation in ('missing_legacy_file', 'changed_legacy_bytes', 'changed_legacy_hash'):
+            altered = copy.deepcopy(legacy_payloads)
+            first = next(iter(altered))
+            if mutation == 'missing_legacy_file':
+                del altered[first]
+            elif mutation == 'changed_legacy_bytes':
+                altered[first]['bytes'] += 1
+            else:
+                altered[first]['sha256'] = '0'*64
+            mutations.append(reject_mutant(mutation, lambda: check_legacy_inventory(altered, legacy_payloads)))
+        require(source_closure(source) == runtime['source_closure'], 'joint_analysis_changed_sdk')
+        result.update(analysis_complete=True, native_cases=native_count, audited_scope_cases=107,
+                      input_protocol_id=input_protocol_id, scope_protocol_id=contract['protocol_id'], all_cost_windows=12,
+                      cost_samples=12 * 3001, frozen_windows=frozen, controls=controls,
+                      cost=cost, mutation_checks=mutations,
+                      input_manifest_sha256=pointer['manifest']['sha256'],
+                      pilot_manifest_sha256=pilot_pointer['manifest']['sha256'],
+                      dendritic_manifest_sha256=dendritic_pointer['manifest']['sha256'],
+                      legacy_native_manifest_sha256=baseline_pointer['manifest']['sha256'],
+                      legacy_analysis_manifest_sha256=baseline_analysis_pointer['manifest']['sha256'],
+                      unchanged_legacy_payloads=legacy_payloads, P8_complete=False,
+                      speedup_claimed=False, training_performed=False)
+    except Exception:
+        result['failure'] = traceback.format_exc()
+    (output / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    print(json.dumps({'analysis_complete': result['analysis_complete'], 'output': str(output)}))
+    return 0 if result['analysis_complete'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
