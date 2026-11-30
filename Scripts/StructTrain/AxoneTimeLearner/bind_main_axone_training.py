@@ -181,7 +181,8 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
     names = {r['workspace_path'] for r in old['source_records']}
     names.update(r['workspace_path'] for r in configurations.values())
     names.update(SCRIPTS+n for n in ('main_execution_budget.py', 'main_capacity.py', 'bind_main_axone_training.py',
-                                   'run_main_axone_canonical_case.py'))
+                                   'run_main_axone_canonical_case.py', 'main_training_audit.py',
+                                   'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
     records = []
     for name in sorted(names):
         path = output/name if (output/name).exists() else source/name
