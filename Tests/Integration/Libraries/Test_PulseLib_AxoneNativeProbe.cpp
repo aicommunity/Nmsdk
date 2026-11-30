@@ -179,6 +179,11 @@ TEST_F(AxoneDependencyCheck, StablePublicAliasesResolveToTheActualSectionOutput)
     auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon","first");AllBanks(other,"Axon","last");InitDependencies();
     const auto first=Audit("First"),last=Audit("Last");ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);
     EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+    tree->DelPropertyAlias("first");ASSERT_TRUE(tree->AddPropertyAlias("first","Last","Output",ptOutput|ptPubState));
+    const auto redirected=DiscoverAxoneTreeDependencies(*model,*tree,{tree->GetComponent("First",true)});
+    EXPECT_FALSE(redirected.complete);EXPECT_FALSE(redirected.feedForwardSafe);
+    ASSERT_FALSE(redirected.reasons.empty());EXPECT_EQ(redirected.reasons.front(),"dependency_port_alias_mismatch");
+    Save("redirected-alias.json",QJsonDocument(redirected.evidence).toJson());
 }
 TEST_F(AxoneDependencyCheck, ForeignBankConnectionAddsARecipientToTheAffectedSet){
     auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon.Last");
@@ -489,7 +494,7 @@ protected:
         Save("direct.csv",QByteArray::fromStdString(csv.str()));return csv.str();
     }
     void JointScale(unsigned count){
-        const auto b=Arbor(count);const auto direct=DirectJoint(b);const auto result=RunJoint(b,JointRequest(b,"full"),"full");
+        const auto b=Arbor(count);const auto direct=DirectJoint(b);Reset();const auto result=RunJoint(b,JointRequest(b,"full"),"full");
         ASSERT_TRUE(result.captureComplete);EXPECT_EQ(result.samples,601u);EXPECT_EQ(result.receivers.size(),count);EXPECT_EQ(lastJointCsv,direct);
         ASSERT_EQ(result.sourceEvents.size(),2u);EXPECT_EQ(result.sourceEvents[0].onsetTick,20u);EXPECT_EQ(result.sourceEvents[1].onsetTick,180u);
         for(const auto& item:result.receivers)EXPECT_EQ(item.modelBefore,item.modelAfter);

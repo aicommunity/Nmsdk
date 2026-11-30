@@ -60,10 +60,10 @@ def native_case(data,path,seal,phase,case_id=None):
     prefix=('P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/' if phase=='training' else
             'P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/')
     kind='axone_main_training_contract' if phase=='training' else 'axone_main_evaluation_contract'
-    protocol_id='P4-main-axone-training-v2' if phase=='training' else 'P6-main-axone-evaluation-v3'
+    protocols=('P4-main-axone-training-v2','P4-main-axone-training-v3') if phase=='training' else ('P6-main-axone-evaluation-v3',)
     selected=result.get('selected_test_id')
     need(result.get('complete') is True and result.get('native_checks_passed') is True and result.get('expected_cases')==1 and
-        protocol.get('kind')==kind and protocol.get('protocol_id')==protocol_id and protocol.get('runtime_execution_allowed') is True and
+        protocol.get('kind')==kind and protocol.get('protocol_id') in protocols and protocol.get('runtime_execution_allowed') is True and
         isinstance(selected,str) and selected.startswith(prefix) and selected in protocol['expected_test_ids'],'main_eval_wrong_native_scope')
     actual_id=selected[len(prefix):]
     need(actual_id and '/' not in actual_id and '\\' not in actual_id and '..' not in actual_id and

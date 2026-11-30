@@ -233,6 +233,9 @@ def run(args) -> dict:
         main_condition = None
         study_limits = None
         condition_path = getattr(args, 'main_condition', None)
+        phase_path=getattr(args,'main_canonical_phase',None)
+        require(phase_path is None or recipe.get('protocol_id')=='P4-main-axone-training-v3',
+                'main_canonical_phase_requires_main_training_v3')
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
                 'axone_all_spans_local_m4_evaluation_contract') or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
@@ -269,6 +272,14 @@ def run(args) -> dict:
             write_new(output/'capacity-admission.json', capacity)
             external_inputs = list(main_condition['external_data_inputs'])
             external_inputs.append(dict(name='main_capacity_ticket', path=str(ticket_path), **capacity_record(ticket_path)))
+            if recipe.get('protocol_id')=='P4-main-axone-training-v3':
+                from Scripts.StructTrain.AxoneTimeLearner import main_canonical_phase as phase
+                require(any(r['workspace_path']==phase.NAME for r in recipe['source_records']),'main_phase_verifier_not_declared')
+                adapter=phase.h.load('main_gate_phase_seal',source/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+                admitted=phase.require_phase(source,args.expected_root_commit,data,main_condition['id'],phase_path,adapter)
+                if admitted is not None:
+                    write_new(output/'canonical-phase-admission.json',admitted)
+                    external_inputs+=admitted['external_inputs']
             write_new(output/'main-condition.json', main_condition)
         if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
                                   'axone_all_spans_local_m4_span_training_contract'):
@@ -385,6 +396,7 @@ def main() -> int:
     parser.add_argument("--wall-seconds", type=int, default=1800)
     parser.add_argument("--memory-bytes", type=int, default=2 * 1024**3)
     parser.add_argument("--main-condition", type=Path, help="Exact declared runnable main condition with external inputs and output guard.")
+    parser.add_argument('--main-canonical-phase',type=Path,help='Sealed sixty-case canonical phase required for heterogeneous main AX training.')
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
     args = parser.parse_args()

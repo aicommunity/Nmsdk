@@ -47,7 +47,7 @@ def analyze(data,pointer,archive_id,adapter,output):
         selected=terminal['selected_test_id'];expected_prefix='P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'
         need(terminal['complete'] is True and terminal['native_checks_passed'] is True and terminal['expected_cases']==1 and
             isinstance(selected,str) and selected.startswith(expected_prefix) and selected in contract['expected_test_ids'] and
-            contract['kind']=='axone_main_training_contract' and contract['protocol_id']=='P4-main-axone-training-v2' and
+            contract['kind']=='axone_main_training_contract' and contract['protocol_id'] in ('P4-main-axone-training-v2','P4-main-axone-training-v3') and
             contract['runtime_execution_allowed'] is True,'main_training_wrong_gate_scope')
         tests=list(ET.parse(gate/'native-gate/native.xml').iter('testcase'))
         need(len(tests)==1 and tests[0].get('status')=='run' and tests[0].get('result')=='completed' and
@@ -87,6 +87,14 @@ def analyze(data,pointer,archive_id,adapter,output):
             return read(source/name)
         binding=read(source/(base+'P4/main-axone-training-index.json'))
         config=source_record(binding['configurations'][case_id]);condition=source_record(config['source_condition_record'])
+        if contract['protocol_id']=='P4-main-axone-training-v3':
+            from Scripts.StructTrain.AxoneTimeLearner.main_canonical_phase import require_phase
+            phase_file=gate/'canonical-phase-admission.json'
+            heterogeneous=condition['initial_state']['seed_index'] is not None
+            need(phase_file.exists()==heterogeneous,'main_training_canonical_phase_admission_scope')
+            phase_path=data/read(phase_file)['phase_pointer']['archive_relative'] if heterogeneous else None
+            admitted=require_phase(source,runtime['source_closure']['root']['head'],data,case_id,phase_path,adapter)
+            need(not heterogeneous or admitted==read(phase_file),'main_training_canonical_phase_admission_changed')
         corpus=source_record(condition['corpus_record']);case=audit.main_domain(config,condition,corpus)
         need(document('configuration.json')==config and document('input-condition.json')==condition and
             document('binding-index.json')==binding,'main_training_native_config_changed')

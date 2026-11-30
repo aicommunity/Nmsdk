@@ -22,9 +22,9 @@ BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 INPUTS = BASE+'/P4/main-matrix-inputs-v1/manifest.json'
 PROTOTYPES = BASE+'/P4/main-axone-training-source-v1'
-CONFIGS = BASE+'/P4/main-axone-training-v2'
+CONFIGS = BASE+'/P4/main-axone-training-v3'
 INDEX = BASE+'/P4/main-axone-training-index.json'
-PROTOCOL = BASE+'/protocols/P4-main-axone-training-v2.json'
+PROTOCOL = BASE+'/protocols/P4-main-axone-training-v3.json'
 ARCHIVE = '7d37d9df-beda-4bdd-9cc2-7068e364f154'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 ANALYSES = ('foundation-full-6d672d96-01-integration-analysis-01',
@@ -74,7 +74,7 @@ def declaration_admission(source, objects, root_commit, data, pointer_path, seal
     declared, terminal = read(folder/'source-protocol.json'), read(folder/'result.json')
     expected = read(source/BASE/'protocols/P4-main-axone-admission-v1.json')['expected_test_ids']
     need(declared['kind'] == 'axone_main_training_admission_contract' and
-         declared['protocol_id'] in ('P4-main-axone-admission-v4', 'P4-main-axone-admission-v5') and declared['expected_test_ids'] == expected and
+         declared['protocol_id'] in ('P4-main-axone-admission-v4', 'P4-main-axone-admission-v5','P4-main-axone-admission-v6') and declared['expected_test_ids'] == expected and
          len(expected) == 9 and terminal['native_checks_passed'] is True and terminal['expected_cases'] == 9 and
          terminal['selected_test_id'] is None, 'main_binding_requires_full_nine_case_admission')
     pointer = verified_pointer(seal, data, pointer_path, 'native')
@@ -174,7 +174,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
         need(len(files) == 6, 'main_binding_external_input_count')
         value['external_data_inputs'] = files
         configurations[case_id] = write(CONFIGS+'/'+case_id+'.json', value); ids.append(case_id)
-    write(INDEX, {'kind': 'axone_main_training_index', 'schema_version': 1, 'protocol_id': 'P4-main-axone-training-v2',
+    write(INDEX, {'kind': 'axone_main_training_index', 'schema_version': 1, 'protocol_id': 'P4-main-axone-training-v3',
         'runtime_execution_allowed': True, 'configurations': configurations,
         'declaration_native_gate_pointer': {'archive_relative': admission_path.relative_to(data).as_posix(), **record(admission_path)},
         'models_executed': False})
@@ -182,7 +182,8 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
     names = {r['workspace_path'] for r in old['source_records']}
     names.update(r['workspace_path'] for r in configurations.values())
     names.update(SCRIPTS+n for n in ('main_execution_budget.py', 'main_capacity.py', 'bind_main_axone_training.py',
-                                   'run_main_axone_canonical_case.py', 'main_training_audit.py',
+                                   'run_main_axone_canonical_case.py','run_main_axone_case.py','main_canonical_phase.py',
+                                   'main_evaluation_lineage.py','main_training_audit.py',
                                    'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
     records = []
     for name in sorted(names):
@@ -190,11 +191,13 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
         raw = path.read_bytes().replace(b'\r\n', b'\n')
         records.append({'workspace_path': name, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     write(PROTOCOL, {'kind': 'axone_main_training_contract', 'schema_version': 1,
-        'protocol_id': 'P4-main-axone-training-v2', 'runtime_execution_allowed': True,
+        'protocol_id': 'P4-main-axone-training-v3', 'runtime_execution_allowed': True,
         'test_target': 'Test_PulseLib_StorageComponents', 'source_records': records,
         'expected_test_ids': ['P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+case_id for case_id in ids],
         'admission_evidence': admission_evidence, 'resource_forecast_basis': basis,
         'one_guarded_condition_per_process_required': True, 'canonical_before_heterogeneous': True,
+        'canonical_phase_expected_cases':60,'heterogeneous_expected_cases':200,
+        'canonical_phase_analysis_kind':'axone_main_canonical_phase_analysis',
         'models_executed_by_binder': False, 'scientific_result': None, 'full_matrix_complete': False})
     return {'conditions_bound': 260, 'generated_files': 262, 'models_executed': False,
             'native_admission_manifest_sha256': admitted['manifest']['sha256'], 'resource_forecast_basis': basis}
