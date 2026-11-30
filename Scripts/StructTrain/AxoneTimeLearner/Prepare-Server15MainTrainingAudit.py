@@ -164,7 +164,7 @@ def main():
             'synthetic_binding_scope':'domain validation only; no executable configurations published','mutation_controls':mutants+rs_mutants}
         api=load('main_training_analysis_cli',source/'Analyze-Server15MainTraining.py')
         rejected=tests/'wrong-real-gate';rc=api.analyze(DATA,pointer,ARCHIVE,adapter,rejected)
-        wrong_gate=json.loads((rejected/'analysis.json').read_bytes())
+        wrong_gate=json.loads((rejected/'result.json').read_bytes())
         assert rc==1 and wrong_gate['analysis_complete'] is False and 'main_training_wrong_gate_scope' in wrong_gate['error']
         state['wrong_real_native_gate_rejected']=True
         state['complete']=True
