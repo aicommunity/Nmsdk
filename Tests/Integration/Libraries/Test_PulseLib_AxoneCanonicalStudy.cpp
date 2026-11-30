@@ -2,6 +2,7 @@
 #include "TimeLearner/AxoneNativeModelBuilder.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/AxoneThresholdCalibration.h"
+#include "TimeLearner/AxoneLocalTraining.h"
 #include "TimeLearner/ProbeEvidenceJson.h"
 #include "NPulseLTZone.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
@@ -250,4 +251,149 @@ TEST_F(AxoneCanonicalStudy, TrainArchiveCalibrateAndEvaluateSpan25C25pfNs128){
         summary["scientific_verdict"]=QJsonValue();files.Finish(summary);
     }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
 }
+
+// P5 reuses the accepted complete-window recorder. These conditions measure
+// training only; the prospective Cal/Test corpus is never opened here.
+class AxoneLocalM4Study:public AxoneCanonicalStudy,public ::testing::WithParamInterface<std::string> {
+protected:
+    AxoneLocalFeedbackBindings feedback;
+    std::ostringstream feedbackCsv;
+    template<class T> UEPtr<T> Attach(const std::string& klass,const std::string& name){
+        auto value=dynamic_pointer_cast<T>(storage->TakeObject(klass));Need(bool(value),"p5_factory_missing");
+        value->Name=name;value->SetEnvironment(env);value->SetGlobalTimeStep(Frequency);UEPtr<UContainer> root=value.Get();
+        Need(model->AddComponent(root)!=ForbiddenId,"p5_attach_failed");return value;
+    }
+    QJsonArray Ticks(){QJsonArray out;for(const auto& path:b.paths){
+        const auto leaf=b.tree->GetPortComponent(path.port);Need(bool(leaf),"p5_missing_leaf");
+        const auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);Need(bool(delay),"p5_missing_delay");
+        out.append(int(std::floor(delay->DelayTime.GetData()*Frequency)));}return out;}
+    QJsonArray History(UEPtr<NPulseGeneratorTransit> generator){
+        QJsonArray out;const auto& history=generator->OutputPulseTimes.GetData();Need(history.GetRows()==1,"p5_history_shape");
+        for(int i=0;i<history.GetCols();++i)out.append(history(0,i));return out;
+    }
+    void AddFeedback(const QJsonObject& c){
+        const bool teacher=c["method"]==QJsonValue("physical_teacher");
+        if(teacher){auto data=Attach<NDatasetMatrix>("NDatasetMatrix","Teacher");feedback.teacherDataset=data;
+            data->NumFeatures=1;data->NumSamples=1;data->MaxSpikesPerFeature=1;data->PulseGeneratorClassName="NPulseGeneratorTransit";
+            MDMatrix<double> matrix;matrix.Assign(1,1,c["teacher_first_isi_s"].toDouble());MDMatrix<int> classes;classes.Assign(1,1,1);
+            data->MatrixData=matrix;data->MatrixClasses=classes;data->Iteration=0;data->TimeGeneration=2.;data->Build();
+            data->StateGeneration=2;data->Delay=2.;data->LoopSamples=false;data->AdvanceSampleAfterBurst=false;
+            auto generator=data->GetComponentL<NPulseGeneratorTransit>("Generator1",true);Need(bool(generator),"p5_teacher_generator_missing");
+            generator->Amplitude=1.;generator->PulseLength=.001;generator->FrequencyDeviation=0.;generator->UseTransitSignal=false;generator->UsePatternOutput=false;
+        }
+        for(unsigned i=0;i<4;++i){const auto name="Feedback"+std::to_string(i+1);auto route=Attach<NAxoneDelay>("NAxoneDelay",name);
+            route->DelayTime=c["feedback_delay_s"].toDouble();route->Build();feedback.routes.push_back(route);
+            Need(model->CreateLink(teacher?"Teacher.Generator1":"Neuron","Output",name,"Input"),"p5_feedback_link_failed");}
+        Need(model->SetComponentPosition("Trainer",model->GetNumComponents()-1),"p5_trainer_last_required");
+    }
+    void StartLocalCsv(){feedbackCsv.str("");feedbackCsv.clear();feedbackCsv.imbue(std::locale::classic());
+        feedbackCsv<<std::setprecision(17)<<"tick,time,feedback_origin,feedback1,feedback2,feedback3,feedback4\n";}
+    void LocalSample(const AxoneLocalSample& sample){
+        const auto& out=zone->Output.GetData();Need(out.GetSize()==1 && sample.feedback.size()==4,"p5_local_sample_shape");
+        Sample(sample.physical,zone->Potential.GetData(),out(0,0));
+        feedbackCsv<<sample.physical.tick<<','<<sample.physical.time<<','<<sample.feedbackOrigin;
+        for(double x:sample.feedback){Need(std::isfinite(x),"p5_nonfinite_feedback");feedbackCsv<<','<<x;}feedbackCsv<<'\n';
+    }
+    VerificationProtocol Protocol(const QJsonObject& c){
+        VerificationProtocol p;p.schemaVersion=3;p.routing=ProbeRouting::AxoneFullBurst;p.revision="p5_local_m4_v1";
+        p.sampleId=GetParam();p.originStimulusId="pulse0";
+        std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());
+        p.patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(isi)).toStdString();p.maximumSampleGap=1./Frequency;
+        p.stimulusProfile=StimulusProfile{source->GetCompClassName(),1.,.001,double(Frequency),0.,false,false};
+        for(unsigned i=0;i<4;++i){const auto stimulus="pulse"+std::to_string(i);p.inputs.push_back({b.paths[i].id,stimulus});p.stimulusIds.push_back(stimulus);}
+        p.waveAssignment=WaveAssignmentPolicy::OrderedWholeBurst;p.peakSelection=PeakSelectionPolicy::AssignedBurstWave;return p;
+    }
+};
+TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
+    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4/"+GetParam());
+    QJsonObject summary{{"kind","axone_local_m4_training_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
+        {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
+    try{
+        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+        const auto conditionRaw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
+        const auto c=Json(conditionRaw);Need(c["kind"]==QJsonValue("axone_local_m4_condition") && c["schema_version"].toInt()==1 &&
+            c["id"]==QString::fromStdString(GetParam()) && c["frequency_hz"].toInt()==int(Frequency) && c["end_tick"].toInt()==int(EndTick),"p5_frozen_condition_changed");
+        files.Write("condition.json",conditionRaw,false);const auto reference=c["receiver_reference"].toObject();
+        const auto archiveRaw=Read(QDir(c["data_root"].toString()).filePath(reference["archive_relative"].toString()));
+        Need(Sha(archiveRaw)==reference["archive_sha256"].toString(),"p5_receiver_reference_changed");
+        NmsdkTools::PrepareModelArchive(Json(archiveRaw),storage,env,"axone-common-receiver-kernel-v1");
+        const std::string nodeClass="AxoneCanonicalM4_IntegratedNode";
+        if(!storage->CheckClass(nodeClass)){auto node=dynamic_pointer_cast<NPulseLTZone>(storage->TakeObject("NPLTZone"));Need(bool(node),"p5_node_factory");
+            node->SetEnvironment(env);node->SetGlobalTimeStep(Frequency);node->Threshold=.02;node->ThresholdOff=0.;node->UseSpikeStabilizer=true;
+            node->UseLTZIntegtation=true;node->TimeConstant=.00144;node->PulseAmplitude=1.;node->Init();node->Reset();
+            UEPtr<UContainer> image=node.Get();RegisterClassImage(storage,nodeClass,image);storage->ReturnObject(node);}
+        std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());Need(isi.size()==4,"p5_four_source_events_required");
+        const unsigned maximum=unsigned(c["maximum_presentations"].toInt());const bool managed=c["method"]==QJsonValue("managed");
+        AxoneNativeModelSpec spec;spec.receiver.frequencyHz=Frequency;spec.receiver.neuronClass=reference["neuron_class"].toString().toStdString();
+        spec.receiver.initialIsi=isi;spec.receiver.inputs.assign(4,NativeInitialInput{1,1,86e6});spec.receiver.allocatedCableLengths={1,1,1,1};
+        spec.receiver.editPolicy.maximumCableLength=1;spec.nodeLtZoneClass=nodeClass;spec.maximumPresentations=maximum;
+        auto built=ConstructAxoneLearnerModel(*model,spec);Need(built.status==NativeModelBuildStatus::Constructed,"p5_cold_construction_failed");
+        b=built.bindings;trainer=built.trainer;built.trainer=0;built.bindings={};Refresh();
+        const auto initial=c["initial_delay_ticks"].toArray();Need(initial.size()==4,"p5_initial_delay_shape");
+        for(unsigned i=0;i<4;++i){auto delay=b.tree->GetPortComponent(b.paths[i].port)->GetComponentL<NAxoneDelay>("Delay1",true);
+            Need(bool(delay),"p5_initial_delay_missing");delay->DelayTime=double(initial[int(i)].toInt())/Frequency;delay->Build();}
+        trainer->ControllerVersion=managed?2:3;trainer->MaximumPresentations=int(maximum);if(!managed)AddFeedback(c);
+        const auto marker=model->OperationFailureSequence();model->Init();model->Reset();
+        Need(!model->HasOperationFailureSince(marker) && model->IsReady() && model->IsInit() && Ticks()==initial,"p5_initial_readback_failed");
+        const auto initialIdentity=NmsdkTools::IdentifyModel(model.Get());Need(initialIdentity["valid"].toBool(),"p5_invalid_initial_graph");
+        files.Json("initial-model.json",initialIdentity);files.Json("initial-feedforward.json",InspectAxoneNativeModel(b));
+        const auto protocol=Protocol(c);const VerificationTolerances tolerance{0.,.01,.0001};
+        if(managed){AxoneManagedTrainingConfig config;config.protocol=protocol;config.sourceIsi=isi;config.endTick=EndTick;
+            config.maximumPresentations=maximum;config.maximumDelayTicks=12000;config.normalization=Normalization::SynapseCount;
+            config.maximumSynapses=1;config.minimumResistance=86e6;config.maximumResistance=86e6;config.tolerances=tolerance;
+            config.onSample=[this](const AxoneNativeSample& sample){const auto& out=zone->Output.GetData();Need(out.GetSize()==1,"p5_lt_scalar");
+                Sample(sample,zone->Potential.GetData(),out(0,0));};trainer->BeginManagedTraining(GetParam(),config);
+        }else{AxoneLocalTrainingConfig config;config.protocol=protocol;config.sourceIsi=isi;config.endTick=EndTick;config.maximumPresentations=maximum;
+            config.maximumDelayTicks=12000;config.learningPresentations=unsigned(c["learning_presentations"].toInt());config.plasticityEnabled=c["plasticity_enabled"].toBool();
+            config.feedbackMode=c["method"]==QJsonValue("physical_teacher")?AxoneLocalFeedbackMode::PhysicalTeacher:AxoneLocalFeedbackMode::ReceiverActivity;
+            config.teacherFirstIsi=c["teacher_first_isi_s"].toDouble();config.tolerances=tolerance;const auto rule=c["rule"].toObject();
+            config.rules.assign(4,AxoneLocalTimingParameters{rule["trace_time_constant_s"].toDouble(),rule["learning_rate_s"].toDouble(),
+                rule["desired_lead_s"].toDouble(),rule["declared_feedback_latency_s"].toDouble()});
+            config.onSample=[this](const AxoneLocalSample& sample){LocalSample(sample);};trainer->BeginLocalTraining(GetParam(),feedback,config);
+        }
+        unsigned n=0;QJsonArray index;while(true){
+            std::string purpose;std::size_t input=0;
+            if(managed){const auto next=trainer->NextManagedPresentation();if(!next)break;purpose=next->purpose;input=next->inputIndex;}
+            else{const auto next=trainer->NextLocalPresentation();if(!next)break;purpose=next->purpose;input=next->inputIndex;}
+            Need(n<maximum,"p5_presentation_limit_exceeded");env->GetTime().SetTime(0);model->Reset();StartCsv();StartLocalCsv();const auto before=Ticks();
+            if(managed)trainer->BeginManagedPresentation();else trainer->BeginLocalPresentation();Calculate();
+            const auto result=managed?trainer->FinishManagedPresentation():trainer->FinishLocalPresentation();const auto name="train"+std::to_string(n++);
+            NativeProbeResult transport;transport.status=result.captureComplete && result.packetPreserved?NativeProbeStatus::Completed:NativeProbeStatus::Rejected;
+            transport.prepared=result.evidence.prepared;transport.observation=result.evidence.observation;transport.currentBaseRevision=result.evidence.prepared.baseModelRevision;
+            transport.requestedSpecification=result.requestedSpecification;transport.reasons=result.reasons;
+            transport.requiresFreshVerification=!result.captureComplete || !result.packetPreserved || !result.evidence.observation.valid;
+            const auto trace=files.Write(name+".csv",QByteArray::fromStdString(csv.str()));
+            QJsonObject metadata{{"purpose",QString::fromStdString(purpose)},{"input_index",int(input)},{"evidence",EncodeNativeProbeEvidence(transport)},
+                {"identity",result.identity},{"integration_admission",result.integrationAdmission},{"tree_model_identity",result.treeModelIdentity},
+                {"receiver_model_identity",result.receiverModelIdentity},{"capture_complete",result.captureComplete},{"packet_preserved",result.packetPreserved},
+                {"delay_before_ticks",before},{"delay_after_ticks",Ticks()},{"source_history",History(source)}};
+            if(feedback.teacherDataset)metadata["teacher_history"]=History(feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true));
+            const auto evidence=files.Json(name+".json",metadata);QJsonObject row{{"id",QString::fromStdString(name)},{"phase","Train"},{"trace",trace},{"evidence",evidence}};
+            if(!managed)row["feedback_trace"]=files.Write(name+"-feedback.csv",QByteArray::fromStdString(feedbackCsv.str()));index.append(row);
+            Need(sampled==EndTick+1 && result.captureComplete,"p5_incomplete_raw_training_window");
+            CheckSource(QJsonObject{{"expected_source_ticks",c["expected_source_ticks"]}},result.sourceEvents);
+        }
+        const auto report=managed?trainer->ManagedTrainingReport():trainer->LocalTrainingReport();const bool trained=trainer->IsTrained();
+        const auto reportRaw=QJsonDocument(report).toJson();files.Write("training.json",reportRaw);Need(n>0 && report["actual_presentations"].toInt()==int(n),"p5_actual_count_mismatch");
+        summary["training_complete"]=trained;summary["training_state"]=report["state"];summary["training_presentations"]=int(n);
+        summary["final_delay_ticks"]=Ticks();summary["index"]=index;
+        if(c["role"]==QJsonValue("prealigned_frozen_control"))Need(trained && n==9,"p5_prealigned_control_not_fresh_exact");
+        const auto before=InspectAxoneNativeModel(b);trainer->CancelSession("p5_freeze");model->DelComponent("Trainer",true);trainer=0;
+        for(unsigned i=0;i<feedback.routes.size();++i){const auto name="Feedback"+std::to_string(i+1);
+            Need(model->BreakLink(feedback.teacherDataset?"Teacher.Generator1":"Neuron","Output",name,"Input"),"p5_feedback_unlink_failed");
+            feedback.routes[i]->Input.DetachFrom();model->DelComponent(name,true);}feedback.routes.clear();
+        if(feedback.teacherDataset){model->DelComponent("Teacher",true);feedback.teacherDataset=0;}
+        model->Init();model->Reset();auto permitted=before;permitted["root_order"]=QJsonArray{"DatasetMatrix","Axon","Neuron"};
+        Need(InspectAxoneNativeModel(b)==permitted,"p5_freeze_modified_feedforward_model");
+        files.Json("final-feedforward.json",InspectAxoneNativeModel(b));
+        const auto frozen=NmsdkTools::ExportAxoneNetworkArchive(b,QJsonObject{{"run_id",QString::fromStdString(GetParam())},{"training_report_sha256",Sha(reportRaw)}});
+        files.Json("evaluation-source-archive.json",frozen);
+        summary["complete"]=true;summary["prospective_corpus_workspace_path"]=c["evaluation_corpus_workspace_path"];
+        summary["prospective_corpus_sha256"]=c["evaluation_corpus_sha256"];summary["scientific_verdict"]=QJsonValue();files.Finish(summary);
+    }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
+}
+INSTANTIATE_TEST_SUITE_P(P5LocalM4,AxoneLocalM4Study,::testing::Values(
+    "uniform_managed","uniform_teacher_plastic","uniform_teacher_frozen","uniform_activity_plastic","uniform_activity_frozen",
+    "hetero_managed","hetero_teacher_plastic","hetero_teacher_frozen","hetero_activity_plastic","hetero_activity_frozen","aligned_teacher_frozen"),
+    [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
 }

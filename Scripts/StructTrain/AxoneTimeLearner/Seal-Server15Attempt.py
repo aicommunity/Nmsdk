@@ -135,7 +135,8 @@ def terminal(attempt, role):
                                         "axone_canonical_study_analysis", "axone_canonical_study_figures",
                                         "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
                                         "axone_typed_source_guard_analysis", "passive_dendritic_transfer_analysis",
-                                        "passive_dendritic_transfer_figures") and
+                                        "passive_dendritic_transfer_figures",
+                                        "axone_local_m4_training_analysis", "axone_local_m4_shared_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
