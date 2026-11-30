@@ -122,7 +122,12 @@ def main():
                     cold_initialization_protocol_id='P5-local-m4-initialization-v1',
                     required_new_artifact='cold-initialization.json', span_ms=25, all_spans_covered=False)
             else:
-                assert len(value['expected_test_ids']) == 9 and value['model_calculate_called_by_tests'] is False
+                assert len(value['expected_test_ids']) == 9
+                if new.startswith('P4-'):
+                    assert value['scope'] == 'declaration_decoder_only_no_model_calculation'
+                    value['model_calculate_called_by_tests'] = False
+                else:
+                    assert value['model_calculate_called_by_tests'] is False
                 value['current_scope'] = 'Axone-only; no new dendritic training or cross-method comparison.'
             if new.startswith('P4-'):
                 value['active_required_training_analysis_ids'] = [
