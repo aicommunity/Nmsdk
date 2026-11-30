@@ -14,6 +14,13 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <cstdlib>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <iomanip>
+#include <locale>
+#include <sstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -198,4 +205,163 @@ TEST(NativeAdditionalStorageProfileFreshImport,TauH0C25e11F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalTauH0C25e11F2000",2.5e-10,true,.001));}
 TEST(NativeAdditionalStorageProfileFreshImport,SymInhC1e9F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalSymInhC1e9F2000",1e-9,false,.005));}
+
+using ProfileFrame=std::array<double,8>;
+
+QJsonArray BodyPhysics(UEPtr<NPulseNeuron> neuron)
+{
+    QJsonArray rows;
+    std::vector<NameT> names;neuron->GetComponentsList(names);
+    for(const auto& name:names)
+    {
+        const auto m=dynamic_pointer_cast<NPulseMembrane>(neuron->GetComponent(name,true));
+        if(!m)continue;
+        QJsonArray row{QString::fromStdString(name),double(m->GetTimeStep()),
+            m->FeedbackGain.GetData(),m->UseAveragePotential.GetData()};
+        for(const auto& role:{std::string("Exc"),std::string("Inh")})
+        {
+            const auto c=m->GetComponentL<NPulseChannel>(role+"Channel",true);
+            if(!c)throw std::runtime_error("profile waveform channel unavailable");
+            row.append(QJsonArray{double(c->GetTimeStep()),c->Capacity.GetData(),
+                c->Resistance.GetData(),c->RestingResistance.GetData(),
+                c->FBResistance.GetData(),c->Type.GetData()});
+            const auto count=role=="Exc"?m->GetNumExcitatorySynapses():m->GetNumInhibitorySynapses();
+            row.append(int(count));
+            for(unsigned i=1;i<=count;++i)
+            {
+                const auto s=m->GetComponentL<NPulseSynapse>(role+"Synapse"+std::to_string(i),true);
+                if(!s)throw std::runtime_error("profile waveform synapse unavailable");
+                row.append(QJsonArray{double(s->GetTimeStep()),s->Resistance.GetData(),
+                    s->SecretionTC.GetData(),s->DissociationTC.GetData(),
+                    s->TypicalPulseDuration.GetData(),s->PulseAmplitude.GetData(),
+                    s->UsePulseSignal.GetData(),s->UsePresynapticInhibition.GetData(),
+                    s->InhibitionCoeff.GetData(),s->Type.GetData()});
+            }
+        }
+        rows.append(row);
+    }
+    return rows;
+}
+
+std::vector<ProfileFrame> ProfileWaveform(UEPtr<NPulseNeuron> neuron,bool branch,int protocol)
+{
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();
+    const auto before=BodyPhysics(neuron);
+    core.environment->DestroyModel();
+    if(!core.environment->CreateModel("NModel"))throw std::runtime_error("profile model unavailable");
+    const auto model=dynamic_pointer_cast<UNet>(core.environment->GetModel());
+    if(!model || model->AddComponent(neuron)==ForbiddenId)
+        throw std::runtime_error("profile model attachment failed");
+    model->SetEnvironment(core.environment);model->SetGlobalTimeStep(2000);model->Init();
+    // This is a declared subthreshold characterization, not threshold selection.
+    neuron->LTZone->Threshold=100.;model->Reset();core.environment->GetTime().SetTime(0);
+    if(BodyPhysics(neuron)!=before)throw std::runtime_error("model Init/Reset changed body physics");
+    auto soma=neuron->GetComponentL<NPulseMembrane>("Soma1",true);
+    if(!soma)throw std::runtime_error("profile soma unavailable");
+    auto exc=soma->GetComponentL<NPulseChannel>("ExcChannel",true);
+    auto inh=soma->GetComponentL<NPulseChannel>("InhChannel",true);
+    std::vector<UEPtr<NPulseSynapse>> excitatory,inhibitory;
+    std::vector<NameT> names;neuron->GetComponentsList(names);
+    for(const auto& name:names)
+    {
+        const auto m=dynamic_pointer_cast<NPulseMembrane>(neuron->GetComponent(name,true));
+        if(!m)continue;
+        for(const auto& role:{std::string("Exc"),std::string("Inh")})
+        {
+            const auto count=role=="Exc"?m->GetNumExcitatorySynapses():m->GetNumInhibitorySynapses();
+            for(unsigned i=1;i<=count;++i)
+            {
+                auto s=m->GetComponentL<NPulseSynapse>(role+"Synapse"+std::to_string(i),true);
+                if(s->Input.IsConnected())throw std::runtime_error("unexpected external stimulus binding");
+                s->Input.Assign(1,1,0.);
+            }
+        }
+    }
+    for(unsigned i=1;i<=4;++i)
+    {
+        const auto point=branch?"Dendrite1_"+std::to_string(i):
+            "Dendrite"+std::to_string(i)+"_"+std::to_string(i);
+        auto e=neuron->GetComponentL<NPulseSynapse>(point+".ExcSynapse1",true);
+        auto h=neuron->GetComponentL<NPulseSynapse>(point+".InhSynapse1",true);
+        if(!e || !h)throw std::runtime_error("profile attachment point unavailable");
+        excitatory.push_back(e);inhibitory.push_back(h);
+    }
+    std::vector<ProfileFrame> frames;frames.reserve(2000);
+    for(unsigned tick=0;tick<2000;++tick)
+    {
+        // Integer ticks define exactly two samples per 1-ms input pulse.
+        const bool e=(tick>=20 && tick<22) || (protocol>0 &&
+            ((tick>=180 && tick<182)||(tick>=500 && tick<502)||(tick>=980 && tick<982)));
+        const bool h=protocol==2 && ((tick>=100 && tick<102)||(tick>=580 && tick<582));
+        for(auto s:excitatory)s->Input.Assign(1,1,double(e));
+        for(auto s:inhibitory)s->Input.Assign(1,1,double(h));
+        const double time=core.environment->GetTime().GetDoubleTime();
+        if(!std::isfinite(time)||std::abs(time-double(tick)/2000)>1e-12)
+            throw std::runtime_error("profile native clock mismatch");
+        model->Calculate();
+        ProfileFrame frame{time,excitatory.front()->Input(0,0),inhibitory.front()->Input(0,0),
+            soma->SumPotential(0,0),exc->Output(0,0),inh->Output(0,0),
+            neuron->LTZone->Potential(0,0),neuron->LTZone->Output(0,0)};
+        for(const auto value:frame)if(!std::isfinite(value))throw std::runtime_error("nonfinite profile waveform");
+        if(frame[1]!=double(e)||frame[2]!=double(h))throw std::runtime_error("profile actual input mismatch");
+        frames.push_back(frame);core.environment->IncreaseModelTimeByStep();
+    }
+    model->DelComponent(neuron->GetName(),false);core.environment->DestroyModel();
+    return frames;
+}
+
+void CompareLegacyWaveforms(StorageProfileSpec recipe,const char* legacy,bool branch)
+{
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();
+    const auto profile=RegisterStorageProfile(core.storage,core.environment,recipe);
+    auto original=dynamic_pointer_cast<NPulseNeuron>(core.storage->TakeObject(legacy));
+    auto rebuilt=dynamic_pointer_cast<NPulseNeuron>(core.storage->TakeObject(profile.neuronClass));
+    ASSERT_TRUE(original);ASSERT_TRUE(rebuilt);
+    for(auto neuron:{original,rebuilt})
+    {
+        neuron->SetEnvironment(core.environment);neuron->SetGlobalTimeStep(2000);
+        neuron->StructureBuildMode=2;neuron->NumSomaMembraneParts=1;
+        neuron->NumDendriteMembranePartsVec=branch?std::vector<int>{4}:std::vector<int>{1,2,3,4};
+        neuron->Build();neuron->Init();CheckTreeFrequency(neuron,2000);
+        ASSERT_FALSE(neuron->GetComponent("LTMembrane",true));
+    }
+    CheckPhysics(rebuilt,recipe);
+    ASSERT_EQ(BodyPhysics(original),BodyPhysics(rebuilt))<<"legacy and private-image parameters differ";
+    for(int protocol=0;protocol<3;++protocol)
+    {
+        const auto a=ProfileWaveform(original,branch,protocol),b=ProfileWaveform(rebuilt,branch,protocol);
+        ASSERT_EQ(a.size(),b.size());ASSERT_EQ(a.size(),2000u);
+        double error=0.,peak=0.;
+        for(std::size_t tick=0;tick<a.size();++tick)
+            for(std::size_t column=0;column<a[tick].size();++column)
+            {
+                error=std::max(error,std::abs(a[tick][column]-b[tick][column]));
+                if(column==3)peak=std::max(peak,std::abs(a[tick][column]-a.front()[column]));
+            }
+        EXPECT_GT(peak,1e-6);EXPECT_LE(error,1e-12)<<"protocol="<<protocol;
+        if(const auto* output=std::getenv("TIMELEARNER_PROFILE_TEST_DIR"))
+            for(int version=0;version<2;++version)
+            {
+                const auto& frames=version?b:a;std::ostringstream text;text.imbue(std::locale::classic());
+                text<<std::setprecision(17)<<"time,actual_exc,actual_inh,soma,exc_output,inh_output,lt_potential,lt_output\n";
+                for(const auto& row:frames){for(std::size_t c=0;c<row.size();++c)text<<(c?",":"")<<row[c];text<<'\n';}
+                const auto name=recipe.name+(branch?"-Branch-":"-Classic-")+std::to_string(protocol)+(version?"-private.csv":"-legacy.csv");
+                QFile file(QDir(QString::fromLocal8Bit(output)).filePath(QString::fromStdString(name)));
+                ASSERT_TRUE(file.open(QIODevice::WriteOnly|QIODevice::NewOnly));const auto bytes=QByteArray::fromStdString(text.str());
+                ASSERT_EQ(file.write(bytes),bytes.size());
+            }
+    }
+    core.storage->ReturnObject(original);core.storage->ReturnObject(rebuilt);
+}
+
+class AdditionalProfileWaveform:public ::testing::TestWithParam<bool>{};
+TEST_P(AdditionalProfileWaveform,AsymRm)
+{CompareLegacyWaveforms(Recipe("TLAdditionalAsymRmD001C1e9F2000",1e-9,true,.001),"NSPNeuronGenAsymRmD001C1e9",GetParam());}
+TEST_P(AdditionalProfileWaveform,TauH0)
+{CompareLegacyWaveforms(Recipe("TLAdditionalTauH0C25e11F2000",2.5e-10,true,.001),"NSPNeuronGenAsymRmD001C25e11TauH0_S100",GetParam());}
+TEST_P(AdditionalProfileWaveform,SymInh)
+{CompareLegacyWaveforms(Recipe("TLAdditionalSymInhC1e9F2000",1e-9,false,.005),"NSPNeuronGenSymInhC1e9",GetParam());}
+TEST_P(AdditionalProfileWaveform,Fast3)
+{CompareLegacyWaveforms(Recipe("TLAdditionalFast3WaveformF2000",2.5e-10,false,.002),"NSPNeuronGenD002C25e11",GetParam());}
+INSTANTIATE_TEST_SUITE_P(ClassicAndBranch,AdditionalProfileWaveform,::testing::Values(false,true));
 }
