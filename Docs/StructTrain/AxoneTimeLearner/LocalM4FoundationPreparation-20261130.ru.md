@@ -37,3 +37,20 @@ P6. Он не компилирует и не считает модели. Сбо
 выполняется отдельно. Локальная серия ждёт закрытый успешный итоговый
 анализ foundation-full-6d672d96-01-integration-analysis-01.
 Новая приёмка этой подготовки ещё не проводилась.
+
+Подготовка local-m4-foundation-source-preparation-01 затем прошла
+на .15 для исходного корня 9ef27e2809e027df7489671c96a92007d56944cd:
+81 файл, AST, PowerShell, отдельные P5/P6 классы и инстанцирования,
+12 случаев P5. Несвязанное исходное объявление P6 отвергнуто штатным
+нативным диспетчером: unsupported_axon_native_contract. Модели и сборка
+этой серии не запускались. Полная запись —
+LocalM4FoundationSourcePreparation-20261130.json.
+
+В Bin опубликованы P5-local-m4-training-v2.json:
+811bfee6c95e827e35ccc5c1aa17bcbca6e2034ace32eda615e1072f487605e2;
+P6-local-m4-evaluation-source-v2.json:
+0df614638008c9536d53e737990ad02f94eb7232cbbdbd229176d16366723f20.
+Validate-P5: 404a5207c7a878ffe9a7392b7d6866ed22156da90e970edfb5795ff985142881;
+Validate-P6: 1e2a4a55409cd5c5bc3a9a32b43750b483a0436e261c92829b44f8eaba73693c;
+Seal обоих: 4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf43815e15447d34fce.
+Это подготовка к исполнению, а не принятие результатов обучения.
