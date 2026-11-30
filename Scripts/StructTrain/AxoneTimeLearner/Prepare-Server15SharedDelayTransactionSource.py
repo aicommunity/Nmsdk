@@ -60,7 +60,7 @@ def main():
         first=gen.generate(source,out/'generated');second=gen.generate(source,out/'replay');need(first==second,'shared_delay_transaction_contract_not_reproducible')
         result['checks'].append({'id':'reproduce_shared_delay_transaction_contract_exact_bytes','passed':True})
         gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','shared_delay_transaction_native_declarations');contracts=[]
-        for raw,name,count in zip(first,(gen.OUTPUT,gen.FOUNDATIONS_OUTPUT),(13,90),strict=True):
+        for raw,name,count in zip(first,(gen.OUTPUT,gen.FOUNDATIONS_OUTPUT),(14,91),strict=True):
             contract=json.loads(raw)
             need(gate.declared_tests(contract,'','all')==contract['expected_test_ids'] and len(contract['expected_test_ids'])==count,'shared_delay_transaction_full_case_gate_inventory')
             contracts.append({'workspace_path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'native_case_count':count})
@@ -70,7 +70,7 @@ def main():
             need(len(raw)==record['canonical_lf_bytes'] and hashlib.sha256(raw).hexdigest()==record['canonical_lf_sha256'],'shared_delay_transaction_code_hash_changed')
         result['checks'].append({'id':'exact_registered_code_records_match_published_blobs','passed':True})
         result.update(analysis_complete=True,python_ast_checked=4,source_records=records,source_modules=modules,
-            contracts=contracts,native_case_count=90,production_status='uncompiled child branch; declaration checks are not native execution')
+            contracts=contracts,native_case_count=91,production_status='uncompiled child branch; declaration checks are not native execution')
     except Exception:result.update(analysis_complete=False,failure=traceback.format_exc())
     (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({'analysis_complete':result['analysis_complete'],'checks':len(result['checks']),'models_executed':False,'failure':result.get('failure')}))

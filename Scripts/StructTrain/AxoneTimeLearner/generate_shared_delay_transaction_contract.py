@@ -29,7 +29,7 @@ def need(value,reason):
 def generate(source,output):
     old=[name for group in _old.inventory(source).values() for name in group]
     names=re.findall(r'TEST_F\(AxoneSharedDelayTransactionCheck,\s*(\w+)\)',(source/_old.CPP).read_text(encoding='utf-8'))
-    need(len(names)==len(set(names))==13 and len(old)==77,'shared_transaction_actual_cpp_inventory')
+    need(len(names)==len(set(names))==14 and len(old)==77,'shared_transaction_actual_cpp_inventory')
     ids=['AxoneSharedDelayTransactionCheck.'+name for name in names];records=[]
     for name in CODE:
         raw=(source/name).read_bytes().replace(b'\r\n',b'\n')

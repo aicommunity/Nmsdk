@@ -639,6 +639,18 @@ TEST_F(AxoneSharedDelayTransactionCheck, StrictBaselineCriterionCannotBeSilently
     auto q=TransactionConfig(b);q.requireCorrectBaseline=true;AxoneSharedDelayTransaction tx(model.Get());EXPECT_FALSE(tx.Evaluate(b,q));
     EXPECT_TRUE(tx.Report()["candidate_quality_evaluated"].toBool());EXPECT_FALSE(tx.Report()["baseline_all_correct"].toBool());EXPECT_FALSE(tx.Report()["physical_commit_performed"].toBool());TransactionReport(tx);
 }
+TEST_F(AxoneSharedDelayTransactionCheck, PooledAccuracyCannotHideTheLossOfAPreviouslyCorrectTarget){
+    const auto b=Arbor(2);for(const auto& item:b.receivers)item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold=1e-6;
+    InitDependencies();Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());auto q=TransactionConfig(b);
+    q.edits={{"First.Delay1",1.},{"Last.Delay1",1.}};
+    for(auto& criterion:q.criteria){criterion.response.anchor=CalibrationAnchor::Onset;criterion.response.rejectTargetOutsideWindow=false;}
+    AxoneSharedDelayTransaction tx(model.Get());EXPECT_FALSE(tx.Evaluate(b,q));const auto report=tx.Report();
+    ASSERT_TRUE(report["candidate_quality_evaluated"].toBool());EXPECT_FALSE(report["no_previously_correct_trial_lost"].toBool());
+    const auto baseline=report["baseline"].toArray(),candidate=report["candidate"].toArray();ASSERT_EQ(baseline.size(),4);ASSERT_EQ(candidate.size(),4);
+    for(int i=0;i<2;++i){EXPECT_TRUE(baseline[i].toObject()["correct"].toBool());EXPECT_FALSE(candidate[i].toObject()["correct"].toBool());
+        EXPECT_FALSE(baseline[i+2].toObject()["correct"].toBool());EXPECT_TRUE(candidate[i+2].toObject()["correct"].toBool());}
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_FALSE(report["live_write_attempted"].toBool());TransactionReport(tx);
+}
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
