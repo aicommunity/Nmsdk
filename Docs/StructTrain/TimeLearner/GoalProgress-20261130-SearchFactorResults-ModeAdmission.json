@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_goal_progress",
   "schema_version": 1,
-  "UTC": "2026-11-30T09:11:33.789284+00:00",
+  "UTC": "2026-11-30T09:18:10.943129+00:00",
   "previous_checkpoint": "GoalProgress-20261130-SixFrozenCases-TwoSearchTerminals.json",
   "full_goal_active": true,
   "full_goal_complete": false,
@@ -258,7 +258,14 @@
       "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-ClassicRs-Gen-complete-Train-primary-20261130.json",
       "sha256": "23efd82155fe03119997d2e6ea56d68733b11cae5e85d13a43c9c0259082dc67",
       "size": 1212
-    }
+    },
+    "independent_production_reader_dispatch": {
+      "control_commit": "114bc779ae523c98e68fcdcf3e3fc67a61ce6391",
+      "request_sha256": "41877dc35bc39cd78cb385f75d5125e893d4a67164bf31aafb7e813649f5e6e1",
+      "unit": "timelearner-Jump12-ClassicRsGen-archived-Train-native-audit4-20261130",
+      "state": "MainPID=3010110\nActiveState=active\nSubState=running\nInvocationID=6d7361db49224e6da7e0b8b520c09d8f\n"
+    },
+    "independent_production_reader_completed": false
   },
   "Classic_Gen_frozen_archive": {
     "receipt": {
@@ -608,7 +615,52 @@
         "unit": "timelearner-M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130",
         "state": "MainPID=3005719\nActiveState=active\nSubState=running\nInvocationID=c7f3373473ca4ad79f150cc79bbde62a\n"
       },
-      "complete": false
+      "complete": true,
+      "result": {
+        "terminal.json": {
+          "execution": "completed",
+          "validity": "all8_primary_observations_audited_and_rendered",
+          "catalogue": {
+            "size": 1796,
+            "sha256": "5f2fff85982bfe89c3833ac7681ac79c98e95ac959d1ab01de97c3514b17afeb"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "source_Train_outcome": "budget_exhausted",
+          "protocol": "historical_same_matrix",
+          "training_certificate_transferred": false,
+          "observations": 8,
+          "primary_members_verified": 6762,
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130",
+          "html_viewer": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130/index.html",
+          "cache_files": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130/cache-files.json",
+            "sha256": "c233b06b751eb6b71ab862b18215caa5d21e9408d159de8eddf9109c3a56c6f9",
+            "size": 61654
+          },
+          "visual_review_complete": false,
+          "source_unchanged": true,
+          "new_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "owner.json": {
+          "pid": 3005719,
+          "start_ticks": "302681765",
+          "unit": "timelearner-M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130",
+          "control_group": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130.service",
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df"
+        }
+      }
     }
   },
   "visual_QA": {
@@ -2775,7 +2827,7 @@
     ]
   },
   "next_actions": [
-    "Observe the original M40 Branch Ns PSI10 Train and Win8 Classic Ns PSI10 recognition; never relaunch live jobs.",
+    "Observe the original M40 Branch Ns PSI10 Train; collect it after genuine closure. Finish the archive of the already closed Win8 Classic Ns PSI10 confirmation/frozen Test, then build its all8 figures.",
     "Finish the four-case Win14 current-SDK platform/candidate-budget queue; independently audit the already closed Classic cap8.",
     "Read the Jump12 geometry2 search history and actual factor activation after closure; keep cross-runtime comparison qualified.",
     "Finish Elder six-case immutable primary audits using disk2tb; recover capacity before new native assignments.",
@@ -4453,19 +4505,18 @@
     "independent_reader_control_commit": "199518d49443fba0cfdf18eb461535b269887b44",
     "independent_reader_request_sha256": "fa4d7fc881d0add758f5d6635ce65e19b754b90d920c9926afbe2b4e11288823",
     "independent_reader": {
-      "progress.json": {
-        "stage": "full-closed-primary-audit",
-        "case": "candidate-Classic-Rs",
-        "completed": 0,
-        "new_native_model_calls": 0
-      },
       "owner.json": {
         "pid": 993561,
         "start_ticks": "559916608",
         "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
         "unit": "timelearner-Elder-closed-quota-six-full-primary-audit-20261130-r3"
       },
-      "unit": "MainPID=993561\nActiveState=active\n"
+      "progress.json": {
+        "stage": "full-closed-primary-audit",
+        "case": "baseline-Classic-Rs",
+        "completed": 1,
+        "new_native_model_calls": 0
+      }
     },
     "root_disk_free_GiB_approx": 4.2,
     "new_native_jobs_not_assigned_for_disk_capacity": true,
@@ -4476,7 +4527,7 @@
     "conditions": 12,
     "cold_Train_terminal": 11,
     "full_Train_audits_complete": 11,
-    "actual_recognition_and_confirmation_complete": 10,
+    "actual_recognition_and_confirmation_complete": 11,
     "Branch_Ns_Gen_recognition_confirmed_live": false,
     "Classic_Ns_PSI25_Train_confirmed_live": false,
     "other_Ns_PSI_cases_not_yet_started": [],
@@ -4490,7 +4541,7 @@
     "Branch_Ns_PSI25_recognition_confirmed_live": false,
     "Classic_Ns_PSI10_Train_confirmed_live": false,
     "Branch_Ns_PSI10_Train_confirmed_live": true,
-    "Classic_Ns_PSI10_recognition_running": true
+    "Classic_Ns_PSI10_recognition_running": false
   },
   "Branch_Ns_PSI25": {
     "source_job": "stockpsi25-ns-branch-m40-20261130",
@@ -6833,7 +6884,7 @@
       "native_model_phases_expected": 5
     },
     "recognition_job": "classicns-psi10-m40-win8-diagnostic-recognition-20261130",
-    "recognition_complete": false,
+    "recognition_complete": true,
     "recognition_current_readback": {
       "owner.json": {
         "pid": 7380,
@@ -6918,7 +6969,1254 @@
         }
       }
     },
-    "source_Train_full_archive_pending": true
+    "source_Train_full_archive_pending": true,
+    "recognition_owner_closed": true,
+    "recognition_closed_readback": {
+      "controller-terminal.json": {
+        "execution": "completed",
+        "stages": [
+          {
+            "phase": "conversion",
+            "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-conversion",
+            "terminal": {
+              "native_process_completed": true,
+              "physical_roundtrip_verified": true,
+              "portable_model_audit": {
+                "kind": "physical_model_data_audit",
+                "schema_version": 1,
+                "data_only": true,
+                "model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+                "pattern_size": 4,
+                "branch": false,
+                "frequency_hz": 2000.0,
+                "threshold_path": "$.LTZone",
+                "threshold_classes": [
+                  "NPulseLTZoneThreshold"
+                ],
+                "effective_threshold": 100.0,
+                "source_training_evidence_checked": false,
+                "native_import_verified": false,
+                "training_certificate_transferred": false,
+                "calibration_confirmed": false,
+                "evaluation_verdict": null,
+                "explicit_conversion_data": true,
+                "native_conversion_verified": false
+              },
+              "model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+              "model_sha256": "84b05015d3375953a6bf0d74dce3858b2abae67904653e4a3d99d8b094dceb27",
+              "source_package_sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+              "source_evidence_included": false,
+              "explicit_conversion": true,
+              "explicit_threshold_candidate": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "original_execution_reclassified": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "baseline",
+            "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-baseline",
+            "terminal": {
+              "kind": "timelearner_initial_windows_physical_evaluation",
+              "schema_version": 1,
+              "execution": "completed",
+              "validity": "valid",
+              "native_execution_verified": true,
+              "frozen_model_verified": true,
+              "replay_equality_claimed": false,
+              "model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+              "source_model_data_sha256": "84b05015d3375953a6bf0d74dce3858b2abae67904653e4a3d99d8b094dceb27",
+              "threshold": 100.0,
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 1,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 0.0,
+                "foil_response_rate": 0.0
+              },
+              "complete_observations": 8,
+              "native_execution": {
+                "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-baseline\\native\\execution.json",
+                "sha256": "cd700450764826574345c491159cdd531638c03f9e1f13cc954138311e48882c",
+                "size": 3357
+              },
+              "source_training_outcome_unchanged": true,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "threshold",
+            "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-threshold",
+            "terminal": {
+              "native_process_completed": true,
+              "physical_roundtrip_verified": true,
+              "portable_model_audit": {
+                "kind": "physical_model_data_audit",
+                "schema_version": 1,
+                "data_only": true,
+                "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+                "pattern_size": 4,
+                "branch": false,
+                "frequency_hz": 2000.0,
+                "threshold_path": "$.LTZone",
+                "threshold_classes": [
+                  "NPulseLTZoneThreshold"
+                ],
+                "effective_threshold": 0.03723513437208162,
+                "source_training_evidence_checked": false,
+                "native_import_verified": false,
+                "training_certificate_transferred": false,
+                "calibration_confirmed": false,
+                "evaluation_verdict": null,
+                "explicit_conversion_data": false,
+                "native_conversion_verified": false,
+                "explicit_threshold_candidate_data": true,
+                "native_threshold_candidate_verified": false
+              },
+              "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+              "model_sha256": "27a134224c66ecde834561faa1b7837010b2087dcee21053f056ecb4a0399b41",
+              "source_package_sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+              "source_evidence_included": false,
+              "explicit_conversion": false,
+              "explicit_threshold_candidate": true,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "original_execution_reclassified": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "confirmation",
+            "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation",
+            "terminal": {
+              "kind": "timelearner_initial_windows_physical_evaluation",
+              "schema_version": 1,
+              "execution": "completed",
+              "validity": "valid",
+              "native_execution_verified": true,
+              "frozen_model_verified": true,
+              "replay_equality_claimed": false,
+              "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+              "source_model_data_sha256": "27a134224c66ecde834561faa1b7837010b2087dcee21053f056ecb4a0399b41",
+              "threshold": 0.03723513437208162,
+              "counts": {
+                "TP": 1,
+                "FP": 3,
+                "FN": 0,
+                "TN": 4,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.625,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.42857142857142855
+              },
+              "complete_observations": 8,
+              "native_execution": {
+                "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+                "sha256": "f79fb8ac75feda645ad719c9498ae1e038d23aa2ecd4637e4050b5e91237696d",
+                "size": 3361
+              },
+              "source_training_outcome_unchanged": true,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "frozen-test",
+            "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test",
+            "terminal": {
+              "kind": "timelearner_initial_windows_physical_evaluation",
+              "schema_version": 1,
+              "execution": "completed",
+              "validity": "valid",
+              "native_execution_verified": true,
+              "frozen_model_verified": true,
+              "replay_equality_claimed": false,
+              "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+              "source_model_data_sha256": "27a134224c66ecde834561faa1b7837010b2087dcee21053f056ecb4a0399b41",
+              "threshold": 0.03723513437208162,
+              "counts": {
+                "TP": 1,
+                "FP": 3,
+                "FN": 0,
+                "TN": 4,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.625,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.42857142857142855
+              },
+              "complete_observations": 8,
+              "native_execution": {
+                "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+                "sha256": "7c6c01f7f315c4c7e2aaf21d1ea4c4d42b9eb0cc1d61a239189397fd76d104eb",
+                "size": 3360
+              },
+              "source_training_outcome_unchanged": true,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "scientific_verdict": null
+            }
+          }
+        ],
+        "proposal_status": "candidate",
+        "source_Train_outcome": "budget_exhausted",
+        "source_completed_boundary": false,
+        "new_Train": false,
+        "calibration_protocol": "historical_same_matrix",
+        "evaluation_role": "diagnostic_stopped_Train",
+        "independent_holdout": false,
+        "training_certificate_transferred": false,
+        "complete_primary_archival_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T09:09:49.158610+00:00"
+      },
+      "owner.json": {
+        "pid": 7380,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134405030556989725"
+      },
+      "confirmation-closed.json": {
+        "phase": "confirmation",
+        "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+          "source_model_data_sha256": "27a134224c66ecde834561faa1b7837010b2087dcee21053f056ecb4a0399b41",
+          "threshold": 0.03723513437208162,
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+            "sha256": "f79fb8ac75feda645ad719c9498ae1e038d23aa2ecd4637e4050b5e91237696d",
+            "size": 3361
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "frozen-test-closed.json": {
+        "phase": "frozen-test",
+        "job_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+          "source_model_data_sha256": "27a134224c66ecde834561faa1b7837010b2087dcee21053f056ecb4a0399b41",
+          "threshold": 0.03723513437208162,
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+            "sha256": "7c6c01f7f315c4c7e2aaf21d1ea4c4d42b9eb0cc1d61a239189397fd76d104eb",
+            "size": 3360
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "kernel_live": false
+    },
+    "recognition_production_audit_and_timing": {
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T09:15:51.469344+00:00",
+      "phases": {
+        "confirmation": {
+          "audit": {
+            "frozen_model_verified": true,
+            "data_only": true,
+            "source_training_evidence_checked": false,
+            "metrics": {
+              "schema_version": 1,
+              "criterion": {
+                "anchor": "onset",
+                "begin_offset": 0,
+                "end_offset": null,
+                "id": "post_anchor_target_whole_window_foil_v1",
+                "reject_target_outside_window": true
+              },
+              "evaluation_spec_digest": "5c0c41e959cf19853eb05c5ddfb8ba264756789e5ecd84a298b4609c4b283b2f",
+              "coverage_policy": "per_trial_windows",
+              "run_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation",
+              "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+              "declared_training_outcome": null,
+              "source_training_evidence_checked": false,
+              "calibration": {
+                "candidate_record": {
+                  "algorithm": "explicit-native-threshold-v2",
+                  "calibrated": false,
+                  "ltzone_path": "$.LTZone",
+                  "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+                  "original_threshold": 100,
+                  "schema_version": 1,
+                  "source_model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+                  "source_recognition_sha256": "84b05015d3375953a6bf0d74dce3858b2abae67904653e4a3d99d8b094dceb27",
+                  "threshold": 0.03723513437208162
+                },
+                "ltzone_path": "$.LTZone",
+                "protocol": "threshold-candidate-not-calibrated",
+                "source_solo_sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+                "status": "fixed",
+                "threshold": 0.03723513437208162
+              },
+              "effective_threshold": 0.03723513437208162,
+              "native_execution_verified": false,
+              "evaluation_verdict": null,
+              "invalid_trial_ids": [],
+              "data_only": true,
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+                "schema_version": 8,
+                "sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+                "state_kind": "diagnostic"
+              },
+              "training_completed": null,
+              "training_certificate_present": false,
+              "calibration_evidence_checked": false,
+              "calibration_confirmed": false,
+              "validity": "valid",
+              "reason": "complete_declared_evaluation",
+              "pooled_counts": {
+                "TP": 1,
+                "FP": 3,
+                "FN": 0,
+                "TN": 4,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.625,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.42857142857142855
+              },
+              "by_reset_policy": {
+                "reset_per_trial": {
+                  "TP": 1,
+                  "FP": 3,
+                  "FN": 0,
+                  "TN": 4,
+                  "targets": 1,
+                  "foils": 7,
+                  "target_trials_with_outside_spikes": 0,
+                  "accuracy": 0.625,
+                  "target_hit_rate": 1.0,
+                  "foil_response_rate": 0.42857142857142855,
+                  "criterion_satisfied": false,
+                  "criterion_assessed": true
+                }
+              },
+              "trials": [
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-0",
+                  "sample_id": "phasea-row-0",
+                  "label": "target",
+                  "presentation_index": 0,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 0.01,
+                  "response_end": 2.0,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    0.275
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-1",
+                  "sample_id": "phasea-row-1",
+                  "label": "foil",
+                  "presentation_index": 1,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 2.0105,
+                  "response_end": 4.000500000000001,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-2",
+                  "sample_id": "phasea-row-2",
+                  "label": "foil",
+                  "presentation_index": 2,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 4.011,
+                  "response_end": 6.001,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    4.5145
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-3",
+                  "sample_id": "phasea-row-3",
+                  "label": "foil",
+                  "presentation_index": 3,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 6.0115,
+                  "response_end": 8.0015,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-4",
+                  "sample_id": "phasea-row-4",
+                  "label": "foil",
+                  "presentation_index": 4,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 8.012,
+                  "response_end": 10.002,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    8.2735
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-5",
+                  "sample_id": "phasea-row-5",
+                  "label": "foil",
+                  "presentation_index": 5,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 10.0125,
+                  "response_end": 12.0025,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    10.51
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-6",
+                  "sample_id": "phasea-row-6",
+                  "label": "foil",
+                  "presentation_index": 6,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 12.013,
+                  "response_end": 14.003,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-7",
+                  "sample_id": "phasea-row-7",
+                  "label": "foil",
+                  "presentation_index": 7,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 14.0135,
+                  "response_end": 16.003500000000003,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                }
+              ]
+            },
+            "native_execution_verified": false,
+            "evaluation_verdict": null
+          },
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation",
+            "source_model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 3,
+              "FN": 0,
+              "TN": 4,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.625,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.42857142857142855
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.275
+                ],
+                "spike_times_from_last_input": [
+                  -0.21499999999999997
+                ],
+                "spikes_before_last_input": [
+                  0.275
+                ],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 1,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [
+                  4.5145
+                ],
+                "spike_times_from_last_input": [
+                  0.0235000000000003
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  4.5145
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.2735
+                ],
+                "spike_times_from_last_input": [
+                  -0.21850000000000058
+                ],
+                "spikes_before_last_input": [
+                  8.2735
+                ],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 1,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [
+                  10.51
+                ],
+                "spike_times_from_last_input": [
+                  0.01750000000000007
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  10.51
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [
+              "classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation/trial-0"
+            ],
+            "target_trials_with_at_or_after_last_output": [],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "files_unchanged": true,
+          "files": [
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\job.json",
+              "sha256": "6935591e170314aaecda96697c3663d565cac0d01cf66afae45f19ba76c7b82b",
+              "size": 7198793
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+              "sha256": "f79fb8ac75feda645ad719c9498ae1e038d23aa2ecd4637e4050b5e91237696d",
+              "size": 3361
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\evaluation.json",
+              "sha256": "6251c93a27105cd29110da30bf3f5e4fa2eb2a0c5faba260928613e9932fa58d",
+              "size": 4450
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-0.json",
+              "sha256": "c75a9114afc28015658fce3b66639e0c03c72d4e5f867626c4de982708be82ba",
+              "size": 1840247
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-1.json",
+              "sha256": "28de1f707ee2aede84208f62303f43b681fb41d286c7fd658574c97f08b07802",
+              "size": 1758480
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-2.json",
+              "sha256": "96843b207cbfe8ca8af1c019d07c00b18b8f9ffe16d11101ec07c2f73fc8f8cd",
+              "size": 1832962
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-3.json",
+              "sha256": "dc8df2a667dcf94011989fa4747acea6b798ad040ad3db5b334e10596f3dfab9",
+              "size": 1758341
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-4.json",
+              "sha256": "05a06728573afeb9515a191c28db5f0db534a2ace18bd5d9847d12338eedc0f8",
+              "size": 1844543
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-5.json",
+              "sha256": "5e97d366218dd5e645d883bc401fc62d0446ab45a0c02dd5317662cdae384136",
+              "size": 1834926
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-6.json",
+              "sha256": "a92607fdd49f8d3ee84b298f1f59c566e29ffec3fada96034126cb2e83985469",
+              "size": 1763420
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\trial-7.json",
+              "sha256": "00dbcdf8a58d259b7c72102e52c6d26a198f072ded27d67ea8d1c06d37d941a5",
+              "size": 1763383
+            }
+          ]
+        },
+        "frozen-test": {
+          "audit": {
+            "frozen_model_verified": true,
+            "data_only": true,
+            "source_training_evidence_checked": false,
+            "metrics": {
+              "schema_version": 1,
+              "criterion": {
+                "anchor": "onset",
+                "begin_offset": 0,
+                "end_offset": null,
+                "id": "post_anchor_target_whole_window_foil_v1",
+                "reject_target_outside_window": true
+              },
+              "evaluation_spec_digest": "73eb92864b5df48c760a4238b8acfa72b7c4e700580c2eb7a47255d8e2b46962",
+              "coverage_policy": "per_trial_windows",
+              "run_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test",
+              "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+              "declared_training_outcome": null,
+              "source_training_evidence_checked": false,
+              "calibration": {
+                "candidate_record": {
+                  "algorithm": "explicit-native-threshold-v2",
+                  "calibrated": false,
+                  "ltzone_path": "$.LTZone",
+                  "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+                  "original_threshold": 100,
+                  "schema_version": 1,
+                  "source_model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+                  "source_recognition_sha256": "84b05015d3375953a6bf0d74dce3858b2abae67904653e4a3d99d8b094dceb27",
+                  "threshold": 0.03723513437208162
+                },
+                "ltzone_path": "$.LTZone",
+                "protocol": "threshold-candidate-not-calibrated",
+                "source_solo_sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+                "status": "fixed",
+                "threshold": 0.03723513437208162
+              },
+              "effective_threshold": 0.03723513437208162,
+              "native_execution_verified": false,
+              "evaluation_verdict": null,
+              "invalid_trial_ids": [],
+              "data_only": true,
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+                "schema_version": 8,
+                "sha256": "b9662b0be256da7bb3ce4f5c982db68b26066d647b139bffa6ddf4cbf2364e60",
+                "state_kind": "diagnostic"
+              },
+              "training_completed": null,
+              "training_certificate_present": false,
+              "calibration_evidence_checked": false,
+              "calibration_confirmed": false,
+              "validity": "valid",
+              "reason": "complete_declared_evaluation",
+              "pooled_counts": {
+                "TP": 1,
+                "FP": 3,
+                "FN": 0,
+                "TN": 4,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.625,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.42857142857142855
+              },
+              "by_reset_policy": {
+                "reset_per_trial": {
+                  "TP": 1,
+                  "FP": 3,
+                  "FN": 0,
+                  "TN": 4,
+                  "targets": 1,
+                  "foils": 7,
+                  "target_trials_with_outside_spikes": 0,
+                  "accuracy": 0.625,
+                  "target_hit_rate": 1.0,
+                  "foil_response_rate": 0.42857142857142855,
+                  "criterion_satisfied": false,
+                  "criterion_assessed": true
+                }
+              },
+              "trials": [
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-0",
+                  "sample_id": "phasea-row-0",
+                  "label": "target",
+                  "presentation_index": 0,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 0.01,
+                  "response_end": 2.0,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    0.275
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-1",
+                  "sample_id": "phasea-row-1",
+                  "label": "foil",
+                  "presentation_index": 1,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 2.0105,
+                  "response_end": 4.000500000000001,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-2",
+                  "sample_id": "phasea-row-2",
+                  "label": "foil",
+                  "presentation_index": 2,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 4.011,
+                  "response_end": 6.001,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    4.5145
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-3",
+                  "sample_id": "phasea-row-3",
+                  "label": "foil",
+                  "presentation_index": 3,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 6.0115,
+                  "response_end": 8.0015,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-4",
+                  "sample_id": "phasea-row-4",
+                  "label": "foil",
+                  "presentation_index": 4,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 8.012,
+                  "response_end": 10.002,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    8.2735
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-5",
+                  "sample_id": "phasea-row-5",
+                  "label": "foil",
+                  "presentation_index": 5,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 10.0125,
+                  "response_end": 12.0025,
+                  "spike_count": 1,
+                  "window_spikes": [
+                    10.51
+                  ],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "FP"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-6",
+                  "sample_id": "phasea-row-6",
+                  "label": "foil",
+                  "presentation_index": 6,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 12.013,
+                  "response_end": 14.003,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                },
+                {
+                  "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-7",
+                  "sample_id": "phasea-row-7",
+                  "label": "foil",
+                  "presentation_index": 7,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 14.0135,
+                  "response_end": 16.003500000000003,
+                  "spike_count": 0,
+                  "window_spikes": [],
+                  "early_spikes": [],
+                  "late_spikes": [],
+                  "classification": "TN"
+                }
+              ]
+            },
+            "native_execution_verified": false,
+            "evaluation_verdict": null
+          },
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test",
+            "source_model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 3,
+              "FN": 0,
+              "TN": 4,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.625,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.42857142857142855
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.275
+                ],
+                "spike_times_from_last_input": [
+                  -0.21499999999999997
+                ],
+                "spikes_before_last_input": [
+                  0.275
+                ],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 1,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [
+                  4.5145
+                ],
+                "spike_times_from_last_input": [
+                  0.0235000000000003
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  4.5145
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.2735
+                ],
+                "spike_times_from_last_input": [
+                  -0.21850000000000058
+                ],
+                "spikes_before_last_input": [
+                  8.2735
+                ],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 1,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [
+                  10.51
+                ],
+                "spike_times_from_last_input": [
+                  0.01750000000000007
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  10.51
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [
+              "classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test/trial-0"
+            ],
+            "target_trials_with_at_or_after_last_output": [],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "files_unchanged": true,
+          "files": [
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\job.json",
+              "sha256": "25359f4cfa8de1a45c6c59f9649d2ebbcc11529417cdadb2c07b1bd7df5b530f",
+              "size": 7198776
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+              "sha256": "7c6c01f7f315c4c7e2aaf21d1ea4c4d42b9eb0cc1d61a239189397fd76d104eb",
+              "size": 3360
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\evaluation.json",
+              "sha256": "a6892843abe6a461dd6dbef6fbc47b213a2c82a5f42551ff049d82a75e6e1f84",
+              "size": 4441
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-0.json",
+              "sha256": "a98166173a045c1ecf8e975a9c67085a997b425b47f1376b62ca4d0b750b1e46",
+              "size": 1840245
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-1.json",
+              "sha256": "d6ec0aee459826be7ce8b6a0f1156415951759ee0ef971a1a8d481e24369322c",
+              "size": 1758478
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-2.json",
+              "sha256": "b265d815ae15bfbe37eb9e3b923775087d9107354913a2b5cbce758f46689b6f",
+              "size": 1832960
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-3.json",
+              "sha256": "42f38f220402a2ed7b47f5e4513136d4877762c9071b6f603b5758620f3cf967",
+              "size": 1758339
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-4.json",
+              "sha256": "43da6191e550477a89cb5e58b0cb572ac2b690ad8aef94329e7aa7afdfaecae2",
+              "size": 1844541
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-5.json",
+              "sha256": "983036353eaa5ae5b332adb7bb80d81425206abafd210e74155654f8eb0f7439",
+              "size": 1834924
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-6.json",
+              "sha256": "d9b1e97b42e718a1ae405d2b8ce0d32745507c6d852cc047310ac1a5ee7c97a7",
+              "size": 1763418
+            },
+            {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicns-psi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-7.json",
+              "sha256": "2c05f6ca006c86a943ad97513b35a6c6ef19a5c20eb86d4ddbe0d45c63e08de4",
+              "size": 1763381
+            }
+          ]
+        }
+      }
+    },
+    "recognition_full_primary_archival_pending": true,
+    "recognition_archive_dispatch": {
+      "control_commit": "fdf6f58b5d2b9cb239439637c6ab7791553e9789",
+      "request_sha256": "5928e45d6e21886686c69ab7e2362deeb0bd3e8f876442ad69b74a7e2fd86dc0",
+      "Task": "TimeLearner-classicns-psi10-m40-win8-primary-20261130",
+      "Task_mode": "InteractiveToken=3/Highest=1",
+      "Task_registration_output": "4",
+      "new_native_model_calls": 0
+    },
+    "recognition_archive_job": "classicns-psi10-m40-win8-primary-20261130",
+    "full_pattern_recognition_proven": false,
+    "target_spike_before_last_input_seconds": 0.215
   },
   "Branch_Ns_PSI10": {
     "job": "stockpsi10-ns-branch-m40-20261130",
