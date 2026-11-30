@@ -15,7 +15,7 @@ $active=Get-CimInstance Win32_Process -Filter "Name='Test_PulseLib_StorageCompon
     Where-Object {$_.CommandLine -and $_.CommandLine -match 'nmsdk-axone'}
 if($active){throw 'An axon native/build process is active; no local M4 build or model was started'}
 foreach($prerequisite in @('canonical-pilot-full-379222ec-01-analysis-03','canonical-metadata-full-34e5817d-01-analysis-01',
-    'uniform-node-profile-full-ec479435-01-analysis-01','foundation-full-ad8168a2-01-integration-analysis-01')){
+    'uniform-node-profile-full-ec479435-01-analysis-01','foundation-full-6d672d96-01-integration-analysis-01')){
     $pointer="$data\Seals\$prerequisite\pointer.archive.json"
     if(!(Test-Path -LiteralPath $pointer)){throw 'A prerequisite has not closed'}
     & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer $pointer
@@ -27,7 +27,7 @@ if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){thro
     -SmokeCase 'AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork' `
     -PreflightTargets @('Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj') `
     -WallSeconds 21600 -MemoryBytes 4294967296 `
-    -PrerequisiteAnalysisId 'foundation-full-ad8168a2-01-integration-analysis-01' `
+    -PrerequisiteAnalysisId 'foundation-full-6d672d96-01-integration-analysis-01' `
     -PrerequisiteNativeGateId 'canonical-pilot-full-379222ec-01' `
     -RootBranch 'work/axone_timelearner/19-local-m4-foundation' -ModuleWorkBranch 'work/axone_timelearner/19-local-m4-foundation' `
     -InitializerFile 'Initialize-Server15-managed-v3.ps1' -InitializerSha256 'D2F3065BEA185B28DC1A42BF6BBC4B46DD28E18E414DC5A691719CD8069DBD26'
