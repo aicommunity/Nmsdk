@@ -23,8 +23,20 @@ from .runtime import file_record
 
 
 SOURCE = Path(__file__).resolve().parents[3]
-BASES = (Path('/media/user/Data/TimeLearnerRefactor'), Path('/home/user/timelearner-refactor'))
+PROVIDED_WORKSPACE = Path('/home/user/Nmsdk-experiments')
+BASES = (Path('/media/user/Data/TimeLearnerRefactor'), Path('/home/user/timelearner-refactor'),
+         PROVIDED_WORKSPACE)
 MODULE = 'Scripts.StructTrain.TimeLearner.linux_count_training'
+
+
+def sdk_in_workspace(sdk, base):
+    """Reuse the supplied project or its existing private SDK on .4/.12.
+
+    The actual Git closure and every runtime file are still verified below.
+    This admits no filesystem alias, arbitrary external tree or unbound input.
+    """
+    return sdk.is_relative_to(base) or (base == PROVIDED_WORKSPACE and
+        (sdk == Path('/home/user/Nmsdk') or sdk.parent == Path('/home/user/Nmsdk-operators')))
 
 
 def _write(path, value):
@@ -106,7 +118,7 @@ def context(request_path):
     from .native_pipeline_worker import validate_job
     validate_job('train', job);validate_job('preflight', factor)
     sdk = Path(spec['sdk_source'])
-    require(sdk.is_absolute() and sdk.is_relative_to(base) and sdk.resolve(strict=True) == sdk and
+    require(sdk.is_absolute() and sdk_in_workspace(sdk, base) and sdk.resolve(strict=True) == sdk and
             source_closure(sdk) == runtime['source_closure'], 'count_linux_sdk_changed')
     verify_runtime(runtime)
     limits = spec['limits']
@@ -126,6 +138,7 @@ def context(request_path):
     disk = spec['disk']
     require(type(disk) is dict and set(disk) == {'minimum_free_bytes','maximum_output_bytes'} and
             all(type(v) is int and v > 0 for v in disk.values()) and
+            (base != PROVIDED_WORKSPACE or disk['minimum_free_bytes'] >= 32*1024**3) and
             shutil.disk_usage(base).free >= disk['minimum_free_bytes']+disk['maximum_output_bytes'],
             'count_linux_capacity_preflight')
     return dict(spec=spec, request_path=request_path, request_sha256=file_record(request_path)['sha256'],
