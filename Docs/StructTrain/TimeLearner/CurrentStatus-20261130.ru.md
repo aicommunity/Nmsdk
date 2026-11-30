@@ -1,5 +1,14 @@
 # Состояние выполнения плана TimeLearner на 30 ноября 2026 года
 
+Позднейший срез: [поиск и зависимость от третьего импульса](SearchPolicyAndPulseDependence-20261130.ru.md),
+[проверенные источники](GoalProgress-20261130-SearchPolicies-PulseDependence-Load.json).
+Закрыты ещё6 комплектов confirmation8/Test8: пара Classic на одном runtime .12,
+Classic round-robin, Branch geometry2, Branch cap32 и Classic cap8 на .14. Classic cap32 повторил
+исходные8 реакций, но ответил на все7 изменённых положений третьего импульса.
+Увеличение Ns до32 не разделило ранние слившиеся пики в двух контрольных
+геометриях; при64 Native отказал до измерения по численной устойчивости.
+Этапы1–12 ещё не приняты. Ниже сохранены прежние срезы.
+
 Позднейший срез: [новые аудиты и реальные Test](GoalProgress-20261130-NewVariantAudits-ActualTests.json).
 Четыре Win14 и два M40 пакета прошли полный аудит; Classic Ns/Gen
 cap32 на .14 дал1TP/4FP/0FN/3TN. Сходимость не подтверждена.

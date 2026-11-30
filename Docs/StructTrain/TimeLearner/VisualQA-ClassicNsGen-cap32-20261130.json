@@ -1,0 +1,97 @@
+{
+  "kind": "timelearner_manual_actual_frozen_Test_visual_QA",
+  "schema_version": 1,
+  "UTC": "2026-11-30T12:42:27.021097+00:00",
+  "catalogue": {
+    "relative_path": "experiments/2026-11-30/Win14-ClassicNs-Gen-cap32-actual-frozen-Test-20261130.json",
+    "size": 1809,
+    "sha256": "0c17382e1ed366534aad0ce6194aa504f4b8f0b962b3fd0dc82b77639ebb181b"
+  },
+  "views": [
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0000-lt-decision/overview.png",
+      "size": 151369,
+      "sha256": "543137ad3d7c795538c583d4657a38b83cee3d2bb1d86118ce336906411106a5",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "size": 187791,
+      "sha256": "d77f001e0f5c8b1980e07febb5e59e0cf6d81eb9555a5bcd15106500fd7bf663",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+      "size": 181736,
+      "sha256": "1a42466a06c228973a19ce60a5f3d1851a3050968c9b701f96423aa57307f686",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+      "size": 183670,
+      "sha256": "0b111b15ec5959ae9263b46c1b04242ab9abaae481280b133fc2e137e9e93288",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+      "size": 181708,
+      "sha256": "4f2f614552625fb0e2d47d1de7a04b4aac1f349527c0142826ea021ac92f375b",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+      "size": 184475,
+      "sha256": "033d3168f2d98fcace3049097f22cbde0fc2cbb82056d8463497de9e2daccb0f",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+      "size": 183629,
+      "sha256": "ee611e6430a57cd3b4b33792c1db5684536bdb533963785534fa261da30197eb",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+      "size": 185532,
+      "sha256": "e4a2a252824027eb5a485ad050d5967171a70e43d425d8abf2e20e0b233daa59",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/LT-views/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+      "size": 186957,
+      "sha256": "54b2a119397d175c49b170a40f9b5608f6a143d6598e2212faec7a57e10e913c",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    },
+    {
+      "cache_relative": "cache/timelearner/Win14-ClassicNsGen-cap32-independent-Soma-LT-gallery4-20261130/figures/win14-classicns-gen-cap32-frozen-0-positive-full.png",
+      "size": 192497,
+      "sha256": "d596836fac1c3610ee54e55c348036a68e088b6b721e1f908e4274828a199bec",
+      "manually_viewed": true,
+      "actual_stimulus_and_recorded_signal_readable": true
+    }
+  ],
+  "all8_LT_positive_overviews_manually_viewed": true,
+  "target_full_recovery_and_positive_Soma_view_manually_viewed": true,
+  "remaining_Soma_and_detail_views_pending": true,
+  "actual_target_spike_after_last_input_seconds": 0.013,
+  "counts": {
+    "TP": 1,
+    "FP": 4,
+    "FN": 0,
+    "TN": 3
+  },
+  "finding": "Actual LT events, not individual Soma maxima, support the verdict. Foils4 and6 each have two actual spike events. Positive detail clips the recovery only for display; the ordinary full-range target view was also checked.",
+  "frozen_model_verified_by_primary_auditor": true,
+  "not_an_independent_holdout": true,
+  "not_proof_of_all_four_impulse_necessity": true,
+  "scientific_verdict": null
+}
