@@ -154,6 +154,8 @@ def main():
             'current_receiving_synapses': 1, 'positive_control': True, 'fresh_verification_required_for_exact': True,
             'native_manifest_sha256': 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02',
             'learned_archive_raw_sha256': '3ed00efbc6485821fb0ccf05a848744aa59acd4e65d05d12cf20baf3ad5aa5cc',
+            'parameter_readback_workspace_path': 'Docs/StructTrain/AxoneTimeLearner/CanonicalControlParameterReadback-20261130.json',
+            'parameter_readback_sha256': '48678f052c0d46df1f479a5bb1a2a9b2c3b614d973af72ffe9f88cdfdd9673f0',
             'maximum_presentations': 9, 'frozen_parameters_required': True},
         'status': 'source_prepared', 'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': ids,
         'source_records': records, 'condition_networks': 11, 'managed_conditions': 2,
