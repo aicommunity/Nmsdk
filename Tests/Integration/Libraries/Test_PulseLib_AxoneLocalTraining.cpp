@@ -172,9 +172,14 @@ TEST_F(AxoneLocalPhysicalCheck, CoordinatorMustResetActualFeedbackNodesBeforeEac
     Save("missing-feedback-reset.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
 }
 TEST_F(AxoneLocalPhysicalCheck, LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry){
-    Prepare();trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->UnInit();
+    Prepare();trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->Reset();
+    // Exercise the shared lease registry at a quiescent boundary. The extra
+    // controller is not part of the declared local-training network: do not
+    // calculate that network or start another local presentation after adding it.
     auto other=Attach<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","OtherTrainer");other->ControllerVersion=1;other->PathBindings=trainer->PathBindings.GetData();
-    other->MaximumInternodeDelay=.1;model->Init();model->Reset();EXPECT_THROW(other->BeginSession("conflicting_terminal_owner"),std::invalid_argument);
+    other->MaximumInternodeDelay=.1;other->Init();other->Reset();
+    try{other->BeginSession("conflicting_terminal_owner");FAIL()<<"A second controller acquired an occupied terminal delay";}
+    catch(const std::invalid_argument& error){EXPECT_STREQ(error.what(),"another_controller_owns_terminal_delay");}
     trainer->CancelSession("release_for_control");EXPECT_NO_THROW(other->BeginSession("terminal_owner_after_release"));other->CancelSession("control_done");
 }
 TEST_F(AxoneLocalPhysicalCheck, FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification){

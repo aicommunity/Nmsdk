@@ -113,7 +113,7 @@ def terminal(attempt, role):
                 "scientific_verdict": None}
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",
@@ -134,7 +134,8 @@ def terminal(attempt, role):
                                         "axone_receiver_kernel_analysis", "axone_receiver_kernel_figures",
                                         "axone_canonical_study_analysis", "axone_canonical_study_figures",
                                         "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
-                                        "passive_dendritic_transfer_analysis", "passive_dendritic_transfer_figures") and
+                                        "axone_typed_source_guard_analysis", "passive_dendritic_transfer_analysis",
+                                        "passive_dendritic_transfer_figures") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
