@@ -6,8 +6,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\arbor-attachment-engineering-01"
-$producer="$control\Validate-Server15ArborAttachment-v1.ps1"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\arbor-attachment-engineering-02"
+$producer="$control\Validate-Server15ArborAttachment-v2.ps1"
 if(Test-Path -LiteralPath $output){throw 'Fresh arbor-attachment admission namespace required'}
 if((Get-FileHash -LiteralPath $producer).Hash -ne $ControllerSha256){throw 'Arbor attachment controller changed'}
 if((Get-FileHash -LiteralPath "$control\Seal-Server15Attempt-arbor-attachment-v1.py").Hash -ne $SealSha256){throw 'Arbor attachment archive adapter changed'}

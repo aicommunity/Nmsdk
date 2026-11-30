@@ -33,7 +33,7 @@ try {
     if((Get-Volume -DriveLetter E).SizeRemaining -lt 20GB){throw 'Reserve 20 GiB on E before arbor-attachment admission'}
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch 'work/axone_timelearner/49-prepared-arbor-attachment' -ModuleWorkBranch 'work/axone_timelearner/49-prepared-arbor-attachment'
+            -RootBranch 'work/axone_timelearner/50-p5-resume' -ModuleWorkBranch 'work/axone_timelearner/50-p5-resume'
         if($LASTEXITCODE){throw 'Arbor attachment SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         & "$sdk\Scripts\StructTrain\AxoneTimeLearner\Build-Server15.ps1" -Action all `
@@ -41,7 +41,20 @@ try {
             -CMakeExecutable 'C:\Qt\Tools\CMake_64\bin\cmake.exe' -NinjaExecutable 'C:\Qt\Tools\Ninja\ninja.exe' `
             -BuildRoot $build -RuntimeRoot $runtime -DependencyRoot 'C:\Projects\nmsdk-axone-deps\v143-5cad-localqt-tests' `
             -EvidenceRoot $buildEvidence -PythonExecutable $python -Jobs 6 `
-            -PreflightTargets @('Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj')
+            -PreflightTargets @(
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj',
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneTimeLearner.cpp.obj',
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneLocalTraining.cpp.obj',
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronAxoneTimeLearner.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NAxoneTreeChain.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneDelayAuthority.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneTreeDependencies.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborSandbox.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborReadout.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneSharedDelayTransaction.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborAttachment.cpp.obj')
         if($LASTEXITCODE){throw 'Arbor attachment C++ build failed'}
     } finally {
         foreach($x in @(@{path=$setup;id="prepare-$short-01";role='setup';terminal='initialization.json'},
@@ -57,7 +70,7 @@ try {
     $id="arbor-attachment-full-$short-01"
     & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
         --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" `
-        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P8-arbor-foundations-v3.json" `
+        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P8-arbor-foundations-v4.json" `
         --data-root $data --output "$data\NativeChecks\$id" --archive-id $archive --expected-root-commit $RootCommit `
         --partition all --wall-seconds 3600 --memory-bytes 4294967296
     $nativeExit=$LASTEXITCODE

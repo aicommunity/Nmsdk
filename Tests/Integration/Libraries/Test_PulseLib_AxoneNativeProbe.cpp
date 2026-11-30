@@ -8,6 +8,7 @@
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
 #include "TimeLearner/AxoneArborAttachment.h"
+#include "TimeLearner/NativeOperationChecks.h"
 #include "TimeLearner/AxoneDelayAuthority.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
@@ -390,7 +391,9 @@ TEST_F(AxoneArborSandboxCheck, ReloadRequiresClearAndInvalidatesOnlyTheOldPrivat
 }
 TEST_F(AxoneArborSandboxCheck, EnforcesSampleBudgetAndCalculateAdvanceOrder){
     const auto b=Arbor(1);AxoneArborSandbox sandbox;sandbox.Load(NmsdkTools::ExportAxoneArborArchive(b),b);sandbox.BeginWindow(3);
-    EXPECT_THROW(sandbox.AdvanceTime(),std::invalid_argument);sandbox.Calculate();EXPECT_THROW(sandbox.Calculate(),std::invalid_argument);
+    EXPECT_THROW(sandbox.AdvanceTime(),std::invalid_argument);
+    sandbox.Calculate();
+    EXPECT_THROW(sandbox.Calculate(),std::invalid_argument);
     sandbox.AdvanceTime();for(int i=1;i<3;++i){sandbox.Calculate();sandbox.AdvanceTime();}
     EXPECT_THROW(sandbox.Calculate(),std::invalid_argument);const auto result=sandbox.FinishWindow();EXPECT_TRUE(result["complete"].toBool());
     EXPECT_EQ(result["samples"].toInt(),3);EXPECT_FALSE(result["classification_attested"].toBool());Save("budget.json",QJsonDocument(result).toJson());
