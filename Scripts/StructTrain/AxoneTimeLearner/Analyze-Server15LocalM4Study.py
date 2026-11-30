@@ -109,7 +109,8 @@ def feedback_rows(raw, core, case, local):
     require(len(rows) == len(core), 'p5_feedback_window_incomplete')
     origin = local.fronts([row['feedback_origin'] for row in rows])
     if case['method'] == 'physical_teacher':
-        require(origin == ([600], [620]), 'p5_teacher_not_declared_ordinary_pulse')
+        expected = case.get('expected_teacher_front_ticks', {'rising': [600], 'falling': [620]})
+        require(origin == (expected['rising'], expected['falling']), 'p5_teacher_not_declared_ordinary_pulse')
     else:
         require(all(row['feedback_origin'] == row['neuron_output'] for row in rows), 'p5_receiver_feedback_not_actual_output')
     for i in range(1, 5):
@@ -124,6 +125,8 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     for name in ('archive-id', 'archive-adapter-sha256', 'gate-helper-sha256'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--all-spans', action='store_true')
+    parser.add_argument('--cold-pointer', type=Path)
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
@@ -135,15 +138,22 @@ def main():
     output = args.output.resolve()
     require(output.is_relative_to(data / 'Experiments') and not output.exists(), 'p5_fresh_analysis_required')
     output.mkdir(parents=True)
-    result = {'kind': 'axone_local_m4_training_analysis', 'schema_version': 1, 'analysis_complete': False,
+    result = {'kind': 'axone_all_spans_local_m4_training_analysis' if args.all_spans else 'axone_local_m4_training_analysis', 'schema_version': 1, 'analysis_complete': False,
               'scientific_verdict': None, 'classification_evaluated': False, 'model_executed': False,
               'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
-        gate, contract, pointer = helper.native_gate(data, args.gate_pointer, 12, adapter, args)
+        native_count = 11 if args.all_spans else 12
+        gate, contract, pointer = helper.native_gate(data, args.gate_pointer, native_count, adapter, args)
         prior, _, prior_pointer = helper.native_gate(data, args.canonical_pointer, 2, adapter, args)
-        require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] in
-                ('P5-local-m4-training-v4', 'P5-local-m4-training-v5', 'P5-local-m4-training-v6')
-                and prior_pointer['manifest']['sha256'] == 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02', 'p5_contract_or_reference_changed')
+        span = contract.get('span_ms', 25) if args.all_spans else 25
+        if args.all_spans:
+            require(span in (25, 50, 100, 200, 480) and
+                    contract['kind'] == 'axone_all_spans_local_m4_span_training_contract' and
+                    contract['protocol_id'] == f'P5-all-spans-local-m4-training-span{span}-v1', 'p5_all_spans_runtime_contract_required')
+        else:
+            require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] in
+                    ('P5-local-m4-training-v4', 'P5-local-m4-training-v5', 'P5-local-m4-training-v6', 'P5-local-m4-training-v7'), 'p5_pilot_runtime_contract_required')
+        require(prior_pointer['manifest']['sha256'] == 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02', 'p5_reference_changed')
         runtime = read(gate / 'runtime.json')
         source = Path(runtime['windows_source_root']).resolve(strict=True)
         sys.path.insert(0, str(source))
@@ -151,6 +161,19 @@ def main():
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
         from Scripts.StructTrain.TimeLearner import native_evidence as auditor
         require(source_closure(source) == runtime['source_closure'], 'p5_sdk_changed')
+        if args.all_spans:
+            require(args.cold_pointer is not None, 'p5_all_spans_cold_pointer_required')
+            adapter.verify(argparse.Namespace(data_root=data, archive_id=args.archive_id, verify_pointer=args.cold_pointer,
+                maximum_bytes=8*1024**3, maximum_files=20000))
+            cold_pointer = read(args.cold_pointer)
+            cold = read(data/cold_pointer['attempt_relative']/'result.json')
+            require(cold_pointer['status']['role'] == 'analysis' and cold_pointer['status']['analysis_complete'] is True and
+                    cold['kind'] == 'axone_all_spans_local_m4_initialization_analysis' and cold['analysis_complete'] is True and
+                    cold['native_cases'] == 50 and cold['windows_source_root'] == str(source) and
+                    cold['source_closure'] == runtime['source_closure'] and
+                    cold['construction_coverage'] == {str(s): 10 for s in (25, 50, 100, 200, 480)},
+                    'p5_all_spans_same_sdk_cold_fifty_not_accepted')
+            result['cold_analysis_pointer_sha256'] = hashlib.sha256(args.cold_pointer.read_bytes()).hexdigest()
         for record in contract['source_records']:
             raw = (source / record['workspace_path']).read_bytes().replace(b'\r\n', b'\n')
             require(len(raw) == record['canonical_lf_bytes'] and hashlib.sha256(raw).hexdigest() == record['canonical_lf_sha256'], 'p5_declared_source_changed')
@@ -159,20 +182,26 @@ def main():
         local = load(scripts / 'Analyze-Server15LocalTraining.py', 'p5_local_math')
         managed = load(scripts / 'Analyze-Server15CanonicalTraining.py', 'p5_managed_math')
         base = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner'
-        manifest = read(source / base / 'P5/local-m4-v1/conditions.json')
-        corpus = read(source / base / 'P5/local-m4-v1/corpus.json')
-        old_corpus = read(source / base / 'P6/common-inputs-v1/span25_f20000.json')
+        manifest = read(source / base / ('P5/all-spans-local-m4-runtime-v1/conditions.json' if args.all_spans else 'P5/local-m4-v1/conditions.json'))
+        corpus = read(source / base / (f'P6/main-inputs-v1/span{span}_f20000.json' if args.all_spans else 'P5/local-m4-v1/corpus.json'))
+        old_corpus = read(source / base / f'P6/common-inputs-v1/span{span}_f20000.json')
         excluded = {tuple(row['expected_source_ticks']) for name in ('historical_matrix', 'calibration_foils', 'independent_test_foils')
                     for row in old_corpus[name]}
         require(corpus['target'] == old_corpus['target'] and corpus['historical_matrix'] == old_corpus['historical_matrix'], 'p5_historical_source_changed')
+        if args.all_spans and span == 25:
+            previous_p5 = read(source / base / 'P5/local-m4-v1/corpus.json')
+            for group in ('calibration_foils', 'independent_test_foils'):
+                excluded.update(tuple(row['expected_source_ticks']) for row in previous_p5[group])
         sampler = load(scripts / 'generate_common_input_corpus.py', 'p5_prospective_sampler')
         for group, role, count, seed, trace_name in (
             ('calibration_foils', 'calibration_foil', 16, 0x4158503500000019, 'calibration'),
             ('independent_test_foils', 'test_foil', 256, 0x4158503510000019, 'test')):
-            expected, trace = sampler.sample_group(25, role, count, seed, corpus['target']['historical_isi_decimal_s'][0],
+            if args.all_spans:
+                seed = (0x41584D3600000000 if trace_name == 'calibration' else 0x41584D3610000000) + span
+            expected, trace = sampler.sample_group(span, role, count, seed, corpus['target']['historical_isi_decimal_s'][0],
                                                    corpus['target']['expected_source_ticks'], excluded, 40)
             for row in expected:
-                row['id'] = 'p5v1_' + row['id']
+                row['id'] = ('mainv1_' if args.all_spans else 'p5v1_') + row['id']
             require(corpus[group] == expected and corpus['sampler'][trace_name] == trace, 'p5_prospective_corpus_not_declared_disjoint_draw')
         old_folder = prior / 'native-gate/native/AxoneCanonicalStudy/span25_c25pf_ns_b128'
         old_study = read(old_folder / 'study.json')
@@ -183,10 +212,19 @@ def main():
         expected_receiver = old_meta['receiver_model_identity']
         summaries, first_by_seed = [], {}
         mutation_rows = mutation_entry = mutation_rules = mutation_core = None
-        mutation_edit = mutation_delta = mutation_enabled = None
-        for config_path in manifest['condition_paths']:
+        mutation_edit = mutation_delta = mutation_enabled = mutation_case = None
+        config_paths = manifest['condition_paths']
+        if args.all_spans:
+            require(len(config_paths) == len(set(config_paths)) == 50, 'p5_all_spans_runtime_manifest_incomplete')
+            config_paths = [name for name in config_paths if Path(name).name.startswith(f'span{span}_')]
+            require(len(config_paths) == 10 and set(contract['expected_test_ids']) == {
+                'AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork', *[
+                'P5AllSpansLocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/'+Path(name).stem for name in config_paths]},
+                'p5_all_spans_native_configuration_inventory_changed')
+        for config_path in config_paths:
             case = read(source / config_path)
-            folder = gate / 'native-gate/native/AxoneLocalM4' / case['id']
+            case_base_id = Path(case['source_prototype_workspace_path']).stem if args.all_spans else case['id']
+            folder = gate / ('native-gate/native/AxoneAllSpansLocalM4' if args.all_spans else 'native-gate/native/AxoneLocalM4') / case['id']
             study = read(folder / 'study.json')
             require(study['complete'] is True and study['classification_evaluated'] is False and study['training_attestation_transferred'] is False, 'p5_study_not_complete')
             by_name = {record['path']: record for record in study['artifacts']}
@@ -203,7 +241,7 @@ def main():
             initial_model = json.loads(raw_file('initial-model.json'))
             require(initial_model['valid'] is True and canonical(initial_model['model']) == initial_model['sha256'], 'p5_initial_full_model_invalid')
             is_managed = case['method'] == 'managed'
-            if contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6'):
+            if args.all_spans or contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6', 'P5-local-m4-training-v7'):
                 cold = json.loads(raw_file('cold-initialization.json'))
                 if is_managed:
                     require(cold == {}, 'p5_managed_unexpected_feedback_initialization')
@@ -228,7 +266,7 @@ def main():
             index = study['index']
             expected_files = {'condition.json', 'initial-model.json.zlib', 'initial-feedforward.json.zlib',
                               'training.json.zlib', 'final-feedforward.json.zlib', 'evaluation-source-archive.json.zlib'}
-            if contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6'):
+            if args.all_spans or contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6', 'P5-local-m4-training-v7'):
                 expected_files.add('cold-initialization.json.zlib')
             expected_files |= {f'train{i}.{extension}.zlib' for i in range(len(index)) for extension in ('csv', 'json')}
             if not is_managed:
@@ -286,7 +324,7 @@ def main():
                         require(raw == first_by_seed[seed], 'p5_rule_conditions_initial_samples_differ')
                     else:
                         first_by_seed[seed] = raw
-                    if case['id'].startswith('uniform_'):
+                    if span == 25 and case_base_id.startswith('uniform_'):
                         require(raw == old_trace, 'p5_uniform_initial_samples_differ_from_accepted_canonical')
                 projection = projected / f'probe{number}.csv'
                 with projection.open('x', encoding='utf-8', newline='') as stream:
@@ -336,7 +374,8 @@ def main():
                                 mutation_rows, mutation_entry, mutation_rules = augmented, entry, report['rules']
                                 mutation_core = raw
                                 mutation_edit, mutation_delta, mutation_enabled = edit, delta, case['plasticity_enabled']
-                            if case['id'].startswith('uniform_'):
+                                mutation_case = case
+                            if case_base_id.startswith('uniform_'):
                                 require(all(row['path1'] == row['path2'] == row['path3'] for row in augmented)
                                         and edit['increments_s'][0] == edit['increments_s'][1] == edit['increments_s'][2]
                                         and actual[0] == actual[1] == actual[2], 'p5_unexplained_local_symmetry_break')
@@ -354,7 +393,7 @@ def main():
                 comparison = projected / 'managed-comparison'
                 comparison.mkdir()
                 detailed = managed.audit_case(projected, {'id': case['id'], 'frequency_hz': 20000, 'maximum_synapses': 1,
-                    'initial_delay_ticks': case['initial_delay_ticks'], 'historical_recipe': base + '/P2/historical-patterns/span25ms.json',
+                    'initial_delay_ticks': case['initial_delay_ticks'], 'historical_recipe': base + f'/P2/historical-patterns/span{span}ms.json',
                     'receiver': {'channel_capacity_f': 25e-12}}, source, comparison, auditor, canonical, (0., .01, .0001))
                 require(detailed['normalization_edits'] == 0, 'p5_managed_changed_receiving_bank')
             else:
@@ -385,7 +424,7 @@ def main():
             graph_nodes = {node['path']: node for node in graph['model']['nodes']}
             archive_ticks = [math.floor(managed.scalar(graph_nodes[f'$.Axon.Leaf{i}.Delay1'], 'DelayTime') * 20000) for i in range(1, 5)]
             require(archive_ticks == last_ticks, 'p5_archive_delay_overlay_not_actual_final_values')
-            summaries.append({'id': case['id'], 'method': case['method'], 'role': case['role'], 'presentations': len(index),
+            summaries.append({'id': case['id'], 'span_ms': span, 'method': case['method'], 'role': case['role'], 'presentations': len(index),
                               'state': report['state'], 'exact': exact, 'initial_ticks': case['initial_delay_ticks'], 'final_ticks': last_ticks,
                               'details': detailed, 'first_trace_sha256': hashlib.sha256(first_raw).hexdigest()})
         changed_entry = copy.deepcopy(mutation_entry)
@@ -397,7 +436,7 @@ def main():
         mutations = []
         for name, action in (
             ('false_local_event_increment', lambda: local.audit_rule(mutation_rows, changed_entry['local_events'], mutation_rules, 4)),
-            ('false_raw_source', lambda: codec.trace(mutated_csv, case, 0.)),
+            ('false_raw_source', lambda: codec.trace(mutated_csv, mutation_case, 0.)),
             ('false_actual_batch_readback', lambda: batch(changed_edit, mutation_delta, mutation_edit['before_latent_ticks'],
                 mutation_edit['before_ticks'], mutation_enabled, mutation_edit['before_epoch'], local))):
             try:
@@ -406,7 +445,7 @@ def main():
                 mutations.append({'id': name, 'rejected': True})
             else:
                 raise RuntimeError('p5_mutation_not_rejected:' + name)
-        result.update(analysis_complete=True, native_cases=12, conditions=summaries, mutation_checks=mutations,
+        result.update(analysis_complete=True, native_cases=native_count, span_ms=span, conditions=summaries, mutation_checks=mutations,
                       actual_training_windows=sum(row['presentations'] for row in summaries),
                       actual_training_samples=sum(row['presentations'] for row in summaries)*30001,
                       native_manifest_sha256=pointer['manifest']['sha256'],

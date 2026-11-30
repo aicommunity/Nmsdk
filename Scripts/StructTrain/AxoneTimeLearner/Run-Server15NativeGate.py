@@ -18,6 +18,8 @@ OBSERVATION_COUNTS = {
     "axone_main_training_admission_contract": 9,
     "axone_main_evaluation_contract": 260,
     "axone_local_m4_initialization_contract": 11,
+    "axone_all_spans_local_m4_initialization_contract": 50,
+    "axone_all_spans_local_m4_span_training_contract": 11,
     "axone_main_training_contract": 260,
     "axone_dendritic_policy_contract": 223,
     "axone_foundation_integration_contract": 143,
@@ -214,6 +216,7 @@ def run(args) -> dict:
             require(args.case_id in expected, "selected_case_not_in_declared_partition")
             expected = [args.case_id]
         main_condition = None
+        study_limits = None
         condition_path = getattr(args, 'main_condition', None)
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract') or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
@@ -251,6 +254,36 @@ def run(args) -> dict:
             external_inputs = list(main_condition['external_data_inputs'])
             external_inputs.append(dict(name='main_capacity_ticket', path=str(ticket_path), **capacity_record(ticket_path)))
             write_new(output/'main-condition.json', main_condition)
+        if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
+                                  'axone_all_spans_local_m4_span_training_contract'):
+            require(main_condition is None, 'p5_span_gate_cannot_use_main_condition_selector')
+            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits
+            from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity, record as capacity_record
+            from Scripts.StructTrain.TimeLearner.native_gate_inputs import valid_windows_declarations
+            study_limits = recipe['execution_limits']; validate_limits(study_limits)
+            require(args.wall_seconds == study_limits['maximum_wall_seconds'] and
+                    args.memory_bytes == study_limits['maximum_memory_bytes'], 'p5_span_process_limits_disagree')
+            external_inputs = list(recipe['external_data_inputs'])
+            require(valid_windows_declarations(external_inputs) and len(external_inputs) == 4 and
+                    {r['name'] for r in external_inputs} == {'archive_marker', 'receiver_archive',
+                        'cold_analysis_pointer', 'cold_native_pointer'} and
+                    all(Path(r['path']).resolve(strict=True).is_relative_to(data) for r in external_inputs),
+                    'p5_span_external_inputs_not_declared')
+            ticket_path = getattr(args, 'study_capacity_reservation', None)
+            require(ticket_path is not None, 'p5_span_requires_quantity_reservation')
+            ticket_path = ticket_path.resolve(strict=True)
+            require(ticket_path.is_relative_to(data/'Reservations'/'MainDisk') and not ticket_path.is_symlink() and
+                    not ticket_path.is_junction(), 'p5_span_capacity_ticket_path')
+            policy = recipe['capacity_policy']; registry = Path(policy['registry_directory']).resolve(strict=True)
+            require(registry.is_relative_to(Path(r'C:\Projects\nmsdk-axone-control')) and
+                    capacity_record(registry/'capability.json') == policy['capability_record'], 'p5_span_capacity_policy_changed')
+            pool = DiskCapacity(registry)
+            require(Path(pool.capability['disk_root']).resolve(strict=True) == data and
+                    pool.capability['volume_serial'] == marker['volume_serial'], 'p5_span_capacity_wrong_volume')
+            capacity = pool.admit(ticket_path, case_id=recipe['capacity_case_id'], root_commit=args.expected_root_commit,
+                storage_id=args.archive_id, minimum_bytes=study_limits['maximum_primary_bytes']+1024**3)
+            write_new(output/'capacity-admission.json', capacity)
+            external_inputs.append(dict(name='p5_span_capacity_ticket', path=str(ticket_path), **capacity_record(ticket_path)))
         closure = source_closure(source)
         before = inventory(runtime)
         require(before and "Test_PulseLib_StorageComponents.exe" in before and
@@ -294,6 +327,10 @@ def run(args) -> dict:
             specification.update(schema_version=8, data_inputs=external_inputs)
             output_guard = OutputBudgetGuard(output, output/'resource-cancel.json', main_condition['execution_limits'])
             write_new(output/'resource-preflight.json', output_guard.preflight())
+        elif study_limits is not None:
+            specification.update(schema_version=8, data_inputs=external_inputs)
+            output_guard = OutputBudgetGuard(output, output/'resource-cancel.json', study_limits)
+            write_new(output/'resource-preflight.json', output_guard.preflight())
         write_new(output / "gate-specification.json", specification)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
@@ -333,6 +370,7 @@ def main() -> int:
     parser.add_argument("--memory-bytes", type=int, default=2 * 1024**3)
     parser.add_argument("--main-condition", type=Path, help="Exact declared runnable main condition with external inputs and output guard.")
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
+    parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,

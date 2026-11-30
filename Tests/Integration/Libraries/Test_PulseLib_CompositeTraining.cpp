@@ -5733,4 +5733,6 @@ TEST(NativeDeclaredEnvelopeFoundation,Branch2000Rs){DeclaredEnvelopeNativeFounda
 TEST(NativeDeclaredEnvelopeFoundation,Classic20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(20000,false);}
 TEST(NativeDeclaredEnvelopeFoundation,Branch20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(20000,false);}
 
-#include "../Support/DendriticMainTraining.inc"
+// The new paired dendritic matrix is deferred by the axone-only research
+// scope. Its unaccepted source remains in Support/DendriticMainTraining.inc;
+// it is not part of this executable. Existing composite checks above remain.

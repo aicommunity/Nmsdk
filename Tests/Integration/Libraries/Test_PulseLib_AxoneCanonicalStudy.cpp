@@ -264,6 +264,36 @@ protected:
     AxoneLocalFeedbackBindings feedback;
     QJsonObject coldInitialization;
     std::ostringstream feedbackCsv;
+    bool AllSpans()const{return GetParam().rfind("span",0)==0;}
+    QString ConditionPath()const{return "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/"+
+        QString(AllSpans()?"all-spans-local-m4-runtime-v1/":"local-m4-v1/")+QString::fromStdString(GetParam())+".json";}
+    QJsonObject ReadCondition(const QDir& root,QByteArray& raw){
+        raw=Read(root.filePath(ConditionPath()));auto c=Json(raw);
+        Need(c["schema_version"].toInt()==1 && c["id"].toString()==QString::fromStdString(GetParam()) &&
+            c["frequency_hz"].toInt()==int(Frequency) && c["end_tick"].toInt()==int(EndTick) &&
+            c["maximum_delay_ticks"].toInt()==12000,"p5_frozen_condition_changed");
+        if(!AllSpans()){Need(c["kind"]==QJsonValue("axone_local_m4_condition"),"p5_pilot_condition_kind");return c;}
+        Need(c["kind"]==QJsonValue("axone_all_spans_local_m4_condition") &&
+            c["runtime_execution_allowed"]==QJsonValue(true),"p5_all_spans_source_is_not_executable");
+        const auto record=c["source_configuration_record"].toObject();
+        const auto path="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/"+
+            QString::fromStdString(GetParam())+".json";
+        Need(record["workspace_path"].toString()==path,"p5_all_spans_source_path_changed");const auto declaredRaw=Read(root.filePath(path));
+        Need(record["bytes"].toDouble()==declaredRaw.size() && record["sha256"].toString()==Sha(declaredRaw),"p5_all_spans_source_bytes_changed");
+        const auto declared=Json(declaredRaw);auto projected=c;
+        for(const auto& key:{"source_configuration_record","cold_initialization_reference","expected_teacher_front_ticks","runtime_contract_id"})projected.remove(key);
+        projected["kind"]=declared["kind"];projected["runtime_execution_allowed"]=false;
+        Need(projected==declared && declared["runtime_execution_allowed"]==QJsonValue(false),"p5_all_spans_runtime_changed_physical_inputs");
+        const auto reference=c["cold_initialization_reference"].toObject();const auto relative=reference["analysis_pointer_archive_relative"].toString();
+        Need(relative.startsWith("Seals/cold-feedback-full-") && relative.endsWith("-analysis-01/pointer.archive.json") &&
+            !relative.contains("..") && !relative.contains('\\'),"p5_all_spans_cold_reference_path");
+        const auto pointerRaw=Read(QDir(c["data_root"].toString()).filePath(relative));const auto pointer=Json(pointerRaw);
+        Need(Sha(pointerRaw)==reference["analysis_pointer_sha256"].toString() && pointer["archive_id"]==c["archive_id"] &&
+            pointer["volume_serial"]==QJsonValue("CC129017") &&
+            pointer["status"].toObject()["role"]==QJsonValue("analysis") &&
+            pointer["status"].toObject()["analysis_complete"]==QJsonValue(true),"p5_all_spans_cold_reference_not_accepted");
+        return c;
+    }
     template<class T> UEPtr<T> Attach(const std::string& klass,const std::string& name){
         auto value=dynamic_pointer_cast<T>(storage->TakeObject(klass));Need(bool(value),"p5_factory_missing");
         value->Name=name;value->SetEnvironment(env);value->UnInit();value->SetGlobalTimeStep(Frequency);UEPtr<UContainer> root=value.Get();
@@ -343,7 +373,8 @@ protected:
         for(double x:sample.feedback){Need(std::isfinite(x),"p5_nonfinite_feedback");feedbackCsv<<','<<x;}feedbackCsv<<'\n';
     }
     VerificationProtocol Protocol(const QJsonObject& c){
-        VerificationProtocol p;p.schemaVersion=3;p.routing=ProbeRouting::AxoneFullBurst;p.revision="p5_local_m4_v1";
+        VerificationProtocol p;p.schemaVersion=3;p.routing=ProbeRouting::AxoneFullBurst;
+        p.revision=AllSpans()?"p5_all_spans_local_m4_v1":"p5_local_m4_v1";
         p.sampleId=GetParam();p.originStimulusId="pulse0";
         std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());
         p.patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(isi)).toStdString();p.maximumSampleGap=1./Frequency;
@@ -353,13 +384,12 @@ protected:
     }
 };
 TEST_P(AxoneLocalM4Study, ConstructsCompleteColdGraphWithoutCalculation){
-    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4Initialization/"+GetParam());
+    NmsdkTests::AxoneStudyArtifacts files(std::string(AllSpans()?"AxoneAllSpansLocalM4Initialization/":"AxoneLocalM4Initialization/")+GetParam());
     QJsonObject summary{{"kind","axone_local_m4_initialization_observation"},{"schema_version",1},
         {"id",QString::fromStdString(GetParam())},{"complete",false},{"model_calculate_calls",0},{"training_performed",false}};
     try{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
-        const auto raw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
-        const auto c=Json(raw);Need(c["id"]==QString::fromStdString(GetParam()),"p5_cold_condition_identity");
+        QByteArray raw;const auto c=ReadCondition(root,raw);if(AllSpans())summary["span_ms"]=c["span_ms"];
         const auto time=env->GetTime().GetTime();const auto seconds=env->GetTime().GetDoubleTime();
         const auto identity=ConstructCold(c);
         summary["time_before_s"]=seconds;summary["time_after_s"]=env->GetTime().GetDoubleTime();
@@ -374,14 +404,12 @@ TEST_P(AxoneLocalM4Study, ConstructsCompleteColdGraphWithoutCalculation){
     }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
 }
 TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
-    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4/"+GetParam());
+    NmsdkTests::AxoneStudyArtifacts files(std::string(AllSpans()?"AxoneAllSpansLocalM4/":"AxoneLocalM4/")+GetParam());
     QJsonObject summary{{"kind","axone_local_m4_training_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
         {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
     try{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
-        const auto conditionRaw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
-        const auto c=Json(conditionRaw);Need(c["kind"]==QJsonValue("axone_local_m4_condition") && c["schema_version"].toInt()==1 &&
-            c["id"]==QString::fromStdString(GetParam()) && c["frequency_hz"].toInt()==int(Frequency) && c["end_tick"].toInt()==int(EndTick),"p5_frozen_condition_changed");
+        QByteArray conditionRaw;const auto c=ReadCondition(root,conditionRaw);if(AllSpans())summary["span_ms"]=c["span_ms"];
         files.Write("condition.json",conditionRaw,false);
         std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());Need(isi.size()==4,"p5_four_source_events_required");
         const unsigned maximum=unsigned(c["maximum_presentations"].toInt());const bool managed=c["method"]==QJsonValue("managed");
@@ -449,6 +477,16 @@ TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
 INSTANTIATE_TEST_SUITE_P(P5LocalM4,AxoneLocalM4Study,::testing::Values(
     "uniform_managed","uniform_teacher_plastic","uniform_teacher_frozen","uniform_activity_plastic","uniform_activity_frozen",
     "hetero_managed","hetero_teacher_plastic","hetero_teacher_frozen","hetero_activity_plastic","hetero_activity_frozen","aligned_teacher_frozen"),
+    [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
+
+static std::vector<std::string> AllSpanLocalM4CaseIds(){
+    std::vector<std::string> ids;
+    for(unsigned span:{25u,50u,100u,200u,480u})for(const auto method:{"uniform_managed","uniform_teacher_plastic","uniform_teacher_frozen",
+        "uniform_activity_plastic","uniform_activity_frozen","hetero_managed","hetero_teacher_plastic","hetero_teacher_frozen",
+        "hetero_activity_plastic","hetero_activity_frozen"})ids.push_back("span"+std::to_string(span)+"_"+method);
+    return ids;
+}
+INSTANTIATE_TEST_SUITE_P(P5AllSpansLocalM4,AxoneLocalM4Study,::testing::ValuesIn(AllSpanLocalM4CaseIds()),
     [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
 
 class AxoneLocalM4Evaluation:public AxoneCanonicalStudy,public ::testing::WithParamInterface<std::string> {

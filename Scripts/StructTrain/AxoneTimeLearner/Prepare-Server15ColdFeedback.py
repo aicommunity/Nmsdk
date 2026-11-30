@@ -16,17 +16,18 @@ import zipfile
 ROOT = Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH = 'work/axone_timelearner/36-all-span-local-rules'
+BRANCH = 'work/axone_timelearner/37-all-span-local-runtime'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 OWN = [SCRIPTS+n for n in ('Prepare-Server15ColdFeedback.py', 'Validate-Server15ColdFeedback.ps1',
     'Analyze-Server15ColdFeedback.py', 'Analyze-Server15LocalM4Study.py', 'bind_main_axone_training.py',
     'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/ColdFeedbackInitializationProtocol.ru.md',
-        'Rdk/Core/Engine/UContainer.cpp']
-PAIRS = [('P5-local-m4-training-v5', 'P5-local-m4-training-v6'),
-         ('P4-main-axone-admission-v2', 'P4-main-axone-admission-v3'),
-         ('P6-main-axone-evaluation-admission-v5', 'P6-main-axone-evaluation-admission-v6')]
+        'Rdk/Core/Engine/UContainer.cpp', 'Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp',
+        SCRIPTS+'generate_all_span_local_m4_runtime.py']
+PAIRS = [('P5-local-m4-training-v6', 'P5-local-m4-training-v7'),
+         ('P4-main-axone-admission-v3', 'P4-main-axone-admission-v4'),
+         ('P6-main-axone-evaluation-admission-v6', 'P6-main-axone-evaluation-admission-v7')]
 
 
 def encoded(value):
@@ -118,8 +119,8 @@ def main():
             value['source_records'] = [records[n] for n in sorted({r['workspace_path'] for r in recipe['source_records']} | set(OWN))]
             if new.startswith('P5-'):
                 assert len(value['expected_test_ids']) == 12
-                value.update(revision='Preserve late feedback correction; record seconds using the native GetDoubleTime API.',
-                    cold_initialization_protocol_id='P5-local-m4-initialization-v2',
+                value.update(revision='Keep deferred paired dendritic study out of the AX target; compile five-span P5 support without executing unbound configurations.',
+                    cold_initialization_protocol_id='P5-local-m4-initialization-v3',
                     required_new_artifact='cold-initialization.json', span_ms=25, all_spans_covered=False)
             else:
                 assert len(value['expected_test_ids']) == 9
@@ -140,9 +141,9 @@ def main():
         ids = [s.replace('MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph',
                          'ConstructsCompleteColdGraphWithoutCalculation') for s in p5['expected_test_ids'] if s.startswith('P5LocalM4/')]
         assert len(ids) == len(set(ids)) == 11
-        save('P5-local-m4-initialization-v2', {
+        save('P5-local-m4-initialization-v3', {
             'kind': 'axone_local_m4_initialization_contract', 'schema_version': 1,
-            'protocol_id': 'P5-local-m4-initialization-v2', 'test_target': 'Test_PulseLib_StorageComponents',
+            'protocol_id': 'P5-local-m4-initialization-v3', 'test_target': 'Test_PulseLib_StorageComponents',
             'source_records': [records[n] for n in sorted({r['workspace_path'] for r in p5['source_records']} | set(OWN))],
             'expected_test_ids': ids, 'preparation_source_commit': a.root_commit,
             'runtime_execution_allowed': True, 'model_calculate_called_by_tests': False,

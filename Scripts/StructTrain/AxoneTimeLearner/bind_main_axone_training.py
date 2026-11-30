@@ -73,7 +73,7 @@ def declaration_admission(source, objects, root_commit, data, pointer_path, seal
     folder = data/pointer['attempt_relative']
     declared, terminal = read(folder/'source-protocol.json'), read(folder/'result.json')
     expected = read(source/BASE/'protocols/P4-main-axone-admission-v1.json')['expected_test_ids']
-    need(declared['kind'] == 'axone_main_training_admission_contract' and declared['protocol_id']=='P4-main-axone-admission-v3' and declared['expected_test_ids'] == expected and
+    need(declared['kind'] == 'axone_main_training_admission_contract' and declared['protocol_id']=='P4-main-axone-admission-v4' and declared['expected_test_ids'] == expected and
          len(expected) == 9 and terminal['native_checks_passed'] is True and terminal['expected_cases'] == 9 and
          terminal['selected_test_id'] is None, 'main_binding_requires_full_nine_case_admission')
     pointer = verified_pointer(seal, data, pointer_path, 'native')
