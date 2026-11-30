@@ -275,7 +275,7 @@ TEST_F(AxoneArborArchiveCheck, RoundtripsTwoReceivers){Roundtrip(2);}
 TEST_F(AxoneArborArchiveCheck, RoundtripsFourReceivers){Roundtrip(4);}
 TEST_F(AxoneArborArchiveCheck, RoundtripsEightReceivers){Roundtrip(8);}
 TEST_F(AxoneArborArchiveCheck, RoundtripsSixteenReceivers){Roundtrip(16);}
-TEST_F(AxoneArborArchiveCheck, PreservesIndividualLearnedDelayAndReceiverResistance){Roundtrip(2,true);}
+TEST_F(AxoneArborArchiveCheck, PreservesIndividualDelayAndReceiverResistance){Roundtrip(2,true);}
 TEST_F(AxoneArborArchiveCheck, PreservesPrimaryTreeOutputInsteadOfRewiringItToAnAlias){Roundtrip(2,false,true);}
 TEST_F(AxoneArborArchiveCheck, ExportLeavesEveryLiveRootAndTheClockUnchanged){
     const auto b=Arbor(2);const auto before=NmsdkTools::IdentifyModel(model.Get());const auto life=model->ObserveLifecycle();
