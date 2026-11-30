@@ -179,7 +179,9 @@ TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsSourceAndDriverOwnerRoundTr
 }
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsActualStorageReuseAtTheSameAddress){
     const std::string image="AxoneGuardPool_"+std::string(::testing::UnitTest::GetInstance()->current_test_info()->name());
-    RegisterClassImage(storage,image,UEPtr<UContainer>(source.Get()));
+    auto prototype=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject("NPulseGeneratorTransit"));ASSERT_TRUE(prototype);
+    prototype->SetEnvironment(environment);prototype->SetGlobalTimeStep(2000);prototype->Init();prototype->Reset();
+    RegisterClassImage(storage,image,UEPtr<UContainer>(prototype.Get()));storage->ReturnObject(prototype);prototype=0;
     const auto attach=[&](UEPtr<NPulseGeneratorTransit> node){
         node->Name="PooledGuardSource";node->SetEnvironment(environment);node->SetGlobalTimeStep(2000);
         UEPtr<UContainer> base=node.Get();Need(model->AddComponent(base)!=ForbiddenId,"guard_pool_attach");
@@ -220,13 +222,16 @@ TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsRemovedSourceWithoutReading
 }
 TEST_F(AxoneNativeProbeCheck, ProbeRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
     const auto amplitude=source->Amplitude.GetData();
+    const auto frequency=source->Frequency.GetData(),delay=source->Delay.GetData();
     probe.Begin(bindings,Request());source->Amplitude=std::nextafter(amplitude,2.);
     model->Calculate();EXPECT_FALSE(probe.Observe());auto result=probe.Finish();Record(result,"one_ulp_source");
     EXPECT_FALSE(result.captureComplete);source->Amplitude=amplitude;
     Reset();probe.Begin(bindings,Request());model->Calculate();source->Frequency=17.;
     EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_frequency");EXPECT_FALSE(result.captureComplete);
+    source->Frequency=frequency;
     Reset();probe.Begin(bindings,Request());model->Calculate();source->Delay=.1;
     EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_delay");EXPECT_FALSE(result.captureComplete);
+    source->Delay=delay;
 }
 TEST_F(AxoneNativeProbeCheck, CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits){
     const auto sourceOwner=source->GetOwner(),treeOwner=tree->GetOwner(),receiverOwner=receiver->GetOwner();
@@ -353,13 +358,16 @@ protected:
 };
 TEST_F(AxoneReadoutCheck, ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
     EvaluationPattern();Reset();const auto old=source->AvgInterval.GetData();ASSERT_GT(old,0.);
+    const auto frequency=source->Frequency.GetData(),delay=source->Delay.GetData();
     readout.Begin(bindings,EvaluationRequest());model->Calculate();
     source->AvgInterval=std::nextafter(old,std::numeric_limits<double>::infinity());
     EXPECT_FALSE(readout.Observe());auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"one_ulp_source");
     source->AvgInterval=old;Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Frequency=17.;
     EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_frequency");
+    source->Frequency=frequency;
     Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Delay=.1;
     EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_delay");
+    source->Delay=delay;
 }
 TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
     EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
