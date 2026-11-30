@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_goal_progress_additional_profiles_and_Rs_C_comparison",
   "schema_version": 1,
-  "UTC": "2026-11-30T20:51:39.604401+00:00",
+  "UTC": "2026-11-30T20:58:25.764150+00:00",
   "fully_closed_stages": [
     0
   ],
@@ -697,7 +697,7 @@
     "state": "MainPID=2448934\nActiveState=active\nSubState=running\nInvocationID=3e0ee27a905540d0ad413ab162d7e49e\n"
   },
   "pending": [
-    "Branch Rs C-On/C-Off recognition independent complete archived readback, 24 C-On Soma/LT temporal figures and independent report restoration/QA; C-Off Test completed with transferred fixed threshold and no refit",
+    "Branch Rs C-On/C-Off recognition independent all-primary readback still required for C-Off; 24 C-On Soma/LT reactions rendered and independently restored as cache407 files; two target Soma views inspected; remaining visual QA, HTML link audit and C-Off figures pending",
     "Classic Rs C-Off and sequential versus round-robin-q4 completion",
     "Remaining target positions and matched reset controls; full temporal figures for new positions",
     "Historical-to-private-profile waveform equivalence, actual profile reference capture, training and recognition",
@@ -711,7 +711,9 @@
     "Branch pair archive r1 duplicate reservation resource; r2 coalesces resources, no repetition of Train",
     "Threshold native model created and signed, process observer failed with ENODEV after capture; original failure retained, no baseline/Train/threshold-export rerun; new independent confirmation and frozen Test import existing audited candidate",
     "32 server cgroup regression tests passed; first immediate Samba catalogue read failed the stability check. Re-read settled catalogue and verified both canonical objects in separate recovery record; no tests repeated",
-    "24-observation gallery first declaration used uppercase case IDs disallowed by existing schema; r2 fixes IDs and reuses the already verified restoration. No model run or plotting was repeated."
+    "24-observation gallery first declaration used uppercase case IDs disallowed by existing schema; r2 fixes IDs and reuses the already verified restoration. No model run or plotting was repeated.",
+    "Shared report cache first failed disk admission before write; byte-verified old build/bundle duplicates retired, unique primary retained",
+    "Shared report cache second failed mismatched secondary-ledger demand dimensions; third uses existing disk_bytes-only volume capacity, all407 files restored; no model/plot rerun"
   ],
   "followup_dispatches": {
     "BranchRs-COn-native-recognition-jump12-20261130": {
@@ -1278,5 +1280,248 @@
       "general_suite_without_external_archives_skips_explicit_import_cases": true
     }
   },
-  "test_guard_source_commit": "4dfce7fb0cc327566f82d3c22f5b061aa6a832e8"
+  "test_guard_source_commit": "4dfce7fb0cc327566f82d3c22f5b061aa6a832e8",
+  "Branch_Rs_COff_primary_archive": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COff_actual_Test_with_fixed_threshold_from_COn",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/a1/a1c29b50a2414f22bb189ff67b4c7c486358e54132cdbf1dd0e057eda270fff6",
+          "sha256": "a1c29b50a2414f22bb189ff67b4c7c486358e54132cdbf1dd0e057eda270fff6",
+          "bytes": 31610
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/5c/5c6495871b529d99a68e3d44405376c48a54b6e5287ca79636d0c8961630130e",
+          "sha256": "5c6495871b529d99a68e3d44405376c48a54b6e5287ca79636d0c8961630130e",
+          "bytes": 21547416
+        },
+        "members": 185,
+        "expanded_bytes": 114072775,
+        "source_directories": [
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130-conversion-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-primary"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 3,
+        "SDK_included": false,
+        "SDK_dependency": {
+          "catalogue": "experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+          "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+          "source_member_prefix": "source-2/"
+        },
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COff-transferred-fixed-threshold-Test-primary-20261130.json",
+        "sha256": "83c06bf7cc725b2efacc5f5c5118fba229466da36c0bc44c7380faa695c5050d",
+        "size": 2717
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:51:00.262282+00:00"
+    }
+  },
+  "baseline_rotation3_primary_archive": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Classic_Rs_baseline_short_rotation3_actual_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/7d/7d411680605833b02317091b5271ef55b2e860386bdfb50060be741e5cbb0f4d",
+          "sha256": "7d411680605833b02317091b5271ef55b2e860386bdfb50060be741e5cbb0f4d",
+          "bytes": 16017
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/73/73276dcae6e62e307d38ed8194ef7ab3bc3b128cc95906a4988a09bd805eceee",
+          "sha256": "73276dcae6e62e307d38ed8194ef7ab3bc3b128cc95906a4988a09bd805eceee",
+          "bytes": 23301484
+        },
+        "members": 88,
+        "expanded_bytes": 474629561,
+        "source_directories": [
+          "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation3-m40-20261130",
+          "/media/user/Data/TimeLearnerRefactor/requests/rs-baseline-short-continuous-rotation3-m40-20261130",
+          "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation3-m40-20261130-native"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 1,
+        "SDK_included": false,
+        "SDK_dependency": {
+          "catalogue": "experiments/2026-11-30/ClassicRs-baseline-short-rotations0-2-full-primary-20261130.json",
+          "sha256": "5ab270c2cfc29ed08c8689f9bd7e074f1fef038c3fef963cd60db6e7eed14fb6",
+          "member_prefix": "source-6/"
+        },
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-rotation3-full-primary-20261130.json",
+        "sha256": "5c899a15f9b87f78ed669dd84cec3ca1309f627e6409c661a259f855dc3c72f3",
+        "size": 1825
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:50:10.929536+00:00"
+    }
+  },
+  "Branch_Rs_24_temporal_report": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COn_24_actual_observations_Soma_LT_report",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1c/1ca967737d30edd0806b34db129e7891404e64d452f3b850d6fa1fa334c00ae5",
+          "sha256": "1ca967737d30edd0806b34db129e7891404e64d452f3b850d6fa1fa334c00ae5",
+          "bytes": 80616
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e6/e63cf1d99a101262a49319ac8de0bf0b0c89a241d8885b50aa4baa2ff69a18d6",
+          "sha256": "e63cf1d99a101262a49319ac8de0bf0b0c89a241d8885b50aa4baa2ff69a18d6",
+          "bytes": 15783528
+        },
+        "members": 407,
+        "expanded_bytes": 58956398,
+        "source_catalogues": {
+          "primary": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130.json",
+            "sha256": "009c580abcd3fefde0479476b856d626288737d7731093b868e83064c4ed2eb3",
+            "size": 3045
+          }
+        },
+        "source_primary_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130.json",
+          "sha256": "009c580abcd3fefde0479476b856d626288737d7731093b868e83064c4ed2eb3",
+          "size": 3045
+        },
+        "production_primary_audits_included": true,
+        "Soma_trials": 24,
+        "LT_trials": 24,
+        "archive_members_verified": 285,
+        "all_source_actual_loaded_bytes_verified": true,
+        "manual_visual_QA_pending": true,
+        "independent_report_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2.json",
+        "sha256": "fe8059304604e1493edc2f7ef0340b681832982e00b6facacf2bffe4f196231c",
+        "size": 1812
+      },
+      "local_viewer": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2/index.html",
+      "manual_visual_QA_pending": true,
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:50:13.903344+00:00"
+    },
+    "rendered_png": 48
+  },
+  "Branch_Rs_24_shared_report_cache": {
+    "terminal.json": {
+      "execution": "completed",
+      "source_catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2.json",
+        "sha256": "fe8059304604e1493edc2f7ef0340b681832982e00b6facacf2bffe4f196231c",
+        "size": 1812
+      },
+      "archive_members_verified": 407,
+      "Soma_trials": 24,
+      "LT_trials": 24,
+      "viewer_relative": "cache/timelearner/BranchRs-COn-24-observations-20261130/restored/report/index.html",
+      "viewer_UNC": "//10.245.1.15/E/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-COn-24-observations-20261130/restored/report/index.html",
+      "canonical_source_unchanged": true,
+      "manual_visual_QA_pending": true,
+      "source_Train_still_budget_exhausted": true,
+      "new_native_calls": 0
+    },
+    "example_PNG": [
+      "branch-rs-con-baseline-0-positive-full.png",
+      "branch-rs-con-baseline-0.png",
+      "branch-rs-con-baseline-1-positive-full.png",
+      "branch-rs-con-baseline-1.png"
+    ]
+  },
+  "Branch_Rs_actual_target_events": {
+    "C-On": {
+      "inputs": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spikes": [
+        0.0935
+      ],
+      "offset_from_last_input": [
+        -0.39649999999999996
+      ]
+    },
+    "C-Off": {
+      "inputs": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spikes": [
+        0.0935
+      ],
+      "offset_from_last_input": [
+        -0.39649999999999996
+      ]
+    }
+  },
+  "selected_visual_QA": [
+    {
+      "member": "report/figures/branch-rs-con-baseline-0-positive-full.png",
+      "sha256": "d3559151790fc2512622ccdcae8bd1c30e178166a1df7c12ae241c84481b95d4",
+      "bytes": 100597,
+      "scope": "selected target positive-full Soma figure; all-trial visual QA remains open",
+      "readable_time_amplitude_and_input_overlay": true
+    },
+    {
+      "member": "report/figures/branch-rs-con-frozen-test-0-positive-full.png",
+      "sha256": "52dde169b601ecde5ff9a9d1391db0388165b480b93dce10e46b3985feba6294",
+      "bytes": 101673,
+      "scope": "selected target positive-full Soma figure; all-trial visual QA remains open",
+      "readable_time_amplitude_and_input_overlay": true
+    }
+  ]
 }
