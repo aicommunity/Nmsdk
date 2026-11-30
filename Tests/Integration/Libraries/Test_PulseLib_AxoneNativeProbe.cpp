@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/AxoneNativeProbe.h"
 #include "TimeLearner/AxoneNativeReadout.h"
+#include "TimeLearner/AxoneTreeDependencies.h"
+#include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
@@ -27,6 +29,7 @@
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <set>
 
 namespace {
 using namespace RDK;using namespace NMSDK;using namespace NMSDK::TimeLearner;
@@ -115,6 +118,100 @@ protected:
         auto value=probe.Finish();Record(value,artifact);Save(artifact+".csv",QByteArray::fromStdString(csv.str()));return value;
     }
 };
+class AxoneDependencyCheck:public AxoneNativeProbeCheck {
+protected:
+    UEPtr<NPulseNeuron> AddReceiver(const std::string& name){
+        NmsdkTools::ModelBoundarySources sources{{&tree->GetPortComponent("first")->Output,"first"},
+            {&tree->GetPortComponent("last")->Output,"last"}};
+        auto copy=dynamic_pointer_cast<NPulseNeuron>(NmsdkTools::ClonePhysicalGraphForEdit(receiver.Get(),sources));
+        Need(bool(copy),"dependency_clone_receiver");copy->Name=name;UEPtr<UContainer> child=copy;
+        Need(model->AddComponent(child)!=ForbiddenId,"dependency_attach_receiver");return copy;
+    }
+    void AllBanks(UEPtr<NPulseNeuron> target,const std::string& sourcePath,const std::string& property="Output"){
+        for(int bank=1;bank<=2;++bank){const auto path=target->GetName()+".Dendrite"+std::to_string(bank)+"_1.ExcSynapse1";
+            auto synapse=model->GetComponentL<NPulseSynapseCommon>(path,true);Need(bool(synapse),"dependency_bank");
+            Need(model->BreakLink(bank==1?"Axon.First":"Axon.Last","Output",path,"Input"),"dependency_remove_original_bank_link");
+            synapse->Input.DetachFrom();Need(model->CreateLink(sourcePath,property,path,"Input"),"dependency_bind_bank");}
+    }
+    void InitDependencies(){
+        const auto marker=model->OperationFailureSequence();model->Init();Reset();
+        Need(!model->HasOperationFailureSince(marker),"dependency_fixture_init");
+    }
+    AxoneTreeDependencyResult Audit(const std::string& section){
+        auto object=tree->GetComponent(section,true);Need(bool(object),"dependency_changed_section");
+        auto result=DiscoverAxoneTreeDependencies(*model,*tree,{object});
+        Save(section+"-dependencies.json",QJsonDocument(result.evidence).toJson());return result;
+    }
+    std::set<std::string> Names(const AxoneTreeDependencyResult& result){
+        std::set<std::string> out;for(const auto& item:result.affectedReceivers)out.insert(item->GetName());return out;
+    }
+    void Scale(unsigned count){
+        for(unsigned i=2;i<=count;++i)AddReceiver("Receiver"+std::to_string(i));InitDependencies();
+        const auto result=Audit("Stem");ASSERT_TRUE(result.complete);EXPECT_TRUE(result.feedForwardSafe);
+        EXPECT_EQ(result.affectedReceivers.size(),count);EXPECT_EQ(Names(result).size(),count);
+        EXPECT_EQ(result.evidence["receivers_discovered"].toInt(),int(count));
+    }
+};
+TEST_F(AxoneDependencyCheck, PrivateSectionsFindActualRecipientsWithoutACallerList){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon.Last");InitDependencies();
+    const auto before=NmsdkTools::IdentifyModel(model.Get());const auto clock=environment->GetTime().GetTime();
+    const auto first=Audit("First"),last=Audit("Last"),stem=Audit("Stem");
+    ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);ASSERT_TRUE(stem.complete);
+    EXPECT_TRUE(first.feedForwardSafe);EXPECT_TRUE(last.feedForwardSafe);EXPECT_TRUE(stem.feedForwardSafe);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+    EXPECT_EQ(Names(stem),(std::set<std::string>{"Neuron","ReceiverB"}));
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_EQ(environment->GetTime().GetTime(),clock);
+}
+TEST_F(AxoneDependencyCheck, PrimaryTreeOutputIncludesTheKnownCopyFromTheLastSection){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon");InitDependencies();
+    const auto first=Audit("First"),last=Audit("Last");ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, StablePublicAliasesResolveToTheActualSectionOutput){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon","first");AllBanks(other,"Axon","last");InitDependencies();
+    const auto first=Audit("First"),last=Audit("Last");ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, ForeignBankConnectionAddsARecipientToTheAffectedSet){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon.Last");
+    auto synapse=receiver->GetComponentL<NPulseSynapseCommon>("Dendrite1_1.ExcSynapse1",true);ASSERT_TRUE(synapse);
+    ASSERT_TRUE(model->BreakLink("Axon.First","Output","Neuron.Dendrite1_1.ExcSynapse1","Input"));
+    synapse->Input.DetachFrom();ASSERT_TRUE(model->CreateLink("Axon.Last","Output","Neuron.Dendrite1_1.ExcSynapse1","Input"));InitDependencies();
+    const auto last=Audit("Last");ASSERT_TRUE(last.complete);EXPECT_EQ(Names(last),(std::set<std::string>{"Neuron","ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, ReceiverFeedbackIsReportedInsteadOfGrantingFeedForwardSafety){
+    auto soma=tree->GetComponentL<NPulseMembrane>("Stem.Segment1.Soma",true);ASSERT_TRUE(soma);
+    const auto bank=soma->NumExcitatorySynapses.GetData()+1;soma->NumExcitatorySynapses=bank;soma->Build();
+    ASSERT_TRUE(model->CreateLink("Neuron","Output","Axon.Stem.Segment1.Soma.ExcSynapse"+std::to_string(bank),"Input"));InitDependencies();
+    const auto result=Audit("First");ASSERT_TRUE(result.complete);EXPECT_FALSE(result.feedForwardSafe);
+    EXPECT_TRUE(result.evidence["has_receiver_feedback_to_axon_or_source"].toBool());
+}
+TEST_F(AxoneDependencyCheck, MismatchedPhysicalAttachmentCannotBeHiddenByTheTopologyString){
+    auto leaf=tree->GetComponentL<NAxoneChainAndDelay>("First",true);ASSERT_TRUE(leaf);leaf->Input.DetachFrom();
+    ASSERT_TRUE(model->CreateLink("Axon.Last.Segment3","Output","Axon.First","Input"));InitDependencies();
+    const auto result=Audit("First");EXPECT_FALSE(result.complete);EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+}
+TEST_F(AxoneDependencyCheck, UnsupportedAdditionalPhysicalRootsRejectTheWholeAudit){
+    auto object=dynamic_pointer_cast<NAxoneTreeChain>(storage->TakeObject("NAxoneTreeChain"));ASSERT_TRUE(object);
+    object->Name="OtherTree";object->SetEnvironment(environment);object->SetGlobalTimeStep(2000);UEPtr<UContainer> child=object;
+    ASSERT_NE(model->AddComponent(child),ForbiddenId);InitDependencies();const auto result=Audit("Stem");
+    EXPECT_FALSE(result.complete);EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+}
+TEST_F(AxoneDependencyCheck, InvalidChangeScopesNeverReturnAPartialParticipantList){
+    auto first=tree->GetComponent("First",true);ASSERT_TRUE(first);
+    for(const auto& objects:std::vector<std::vector<UEPtr<UContainer>>>{{},{receiver.Get()},{first,first}}){
+        const auto result=DiscoverAxoneTreeDependencies(*model,*tree,objects);EXPECT_FALSE(result.complete);
+        EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+    }
+    Save("invalid-scopes.json",QJsonDocument(QJsonObject{{"kind","axone_dependency_invalid_scope_check"},
+        {"empty_rejected",true},{"non_axon_rejected",true},{"duplicate_rejected",true},{"model_calculated",false}}).toJson());
+}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyOneReceiver){Scale(1);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyTwoReceivers){Scale(2);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyFourReceivers){Scale(4);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyEightReceivers){Scale(8);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlySixteenReceivers){Scale(16);}
+
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
     guard.Capture(source.Get());ASSERT_TRUE(guard.Unchanged(source.Get()));
