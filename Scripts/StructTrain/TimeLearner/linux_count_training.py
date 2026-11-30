@@ -56,12 +56,13 @@ def _file(record, root):
 def declared_count_job(original, spec):
     """Apply only declared search factors; preserve the original cold source."""
     version = spec['schema_version']
-    require(type(version) is int and version in (1, 2, 3), 'count_linux_request_version')
+    require(type(version) is int and version in (1, 2, 3, 4), 'count_linux_request_version')
     require(('input_traversal' in spec) == (version == 3) and
-            ('maximum_n0_length_proposals' in spec) == (version >= 2),
+            ('maximum_n0_length_proposals' in spec) == (version in (2, 3)) and
+            ('capacitance_factor' in spec) == (version == 4),
             'count_linux_request_factor_version')
     job = matched_count_job(original, spec['run_id'], maximum_synapses=spec['maximum_synapses'])
-    if version >= 2:
+    if version in (2, 3):
         from .n0_length_policy import declare_n0_length_job
         job = declare_n0_length_job(job, spec['run_id'], spec['maximum_n0_length_proposals'])
     if version == 3:
@@ -77,6 +78,9 @@ def declared_count_job(original, spec):
             maximum_seed_elements=wire['maximum_seed_elements'])
         require(job['configuration']['search'][FIELD] == spec[FIELD],
                 'count_linux_traversal_not_applied')
+    if version == 4:
+        from .capacitance_training import declare_job
+        job = declare_job(job, spec['run_id'], spec['capacitance_factor'])
     return job
 
 
@@ -89,9 +93,10 @@ def context(request_path):
             'execution_root','tool_commit','sdk_source','original_job','original_initial_state',
             'runtime','run_id','maximum_synapses','operation','limits','disk'} |
                 ({'maximum_n0_length_proposals'} if spec.get('schema_version') in (2, 3) else set()) |
-                ({'input_traversal'} if spec.get('schema_version') == 3 else set()) and
+                ({'input_traversal'} if spec.get('schema_version') == 3 else set()) |
+                ({'capacitance_factor'} if spec.get('schema_version') == 4 else set()) and
             spec['kind'] == 'timelearner_linux_matched_count_training' and
-            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2, 3) and
+            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2, 3, 4) and
             sys.platform == 'linux', 'count_linux_request_schema')
     base = Path(spec['execution_root'])
     require(base in BASES and base.resolve(strict=True) == base and SOURCE.is_relative_to(base) and
