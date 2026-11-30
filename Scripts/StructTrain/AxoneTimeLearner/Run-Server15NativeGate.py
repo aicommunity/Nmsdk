@@ -15,6 +15,12 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_main_training_admission_contract": 9,
+    "axone_main_training_contract": 260,
+    "axone_dendritic_policy_contract": 223,
+    "axone_foundation_integration_contract": 143,
+    "axone_source_binding_integration_contract": 107,
+    "axone_binding_identity_contract": 74,
     "axone_event_assignment_contract": 10, "axone_factory_diagnostic_contract": 9,
     "axone_local_timing_rule_contract": 11, "axone_regeneration_comparison_contract": 54,
     "axone_historical_source_clock_contract": 15, "axone_stabilized_burst_contract": 60,
@@ -35,10 +41,13 @@ OBSERVATION_COUNTS = {
     "axone_common_input_corpus_contract": 10,
     "axone_common_conditions_contract": 14,
     "axone_canonical_pilot_contract": 2,
+    "axone_local_m4_training_contract": 12,
+    "axone_local_m4_evaluation_contract": 12,
     "axone_canonical_metadata_contract": 1,
     "passive_dendritic_transfer_contract": 36,
     "axone_qt_json_immutability_contract": 13,
     "axone_uniform_node_profile_contract": 4,
+    "axone_typed_source_guard_contract": 40,
     "axone_native_readout_contract": 16,
     "axone_native_readout_v2_contract": 17,
     "axone_network_archive_contract": 47,
@@ -51,6 +60,10 @@ OBSERVATION_COUNTS = {
 def require(condition: bool, reason: str) -> None:
     if not condition:
         raise RuntimeError(reason)
+
+
+def require_executable_recipe(recipe: dict) -> None:
+    require(recipe.get("runtime_execution_allowed", True) is True, "source_declaration_is_not_executable")
 
 
 def write_new(path: Path, value: object) -> None:
@@ -158,6 +171,7 @@ def run(args) -> dict:
               "selected_test_id": args.case_id,
               "archive_id": args.archive_id, "scientific_verdict": None,
               "complete": False, "native_checks_passed": False}
+    output_guard = None
     try:
         require(not any(path.is_symlink() or path.is_junction() for path in
                         (data, source, runtime, output)), "axon_gate_reparse_root")
@@ -174,6 +188,7 @@ def run(args) -> dict:
 
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
+        require_executable_recipe(recipe)
         if recipe.get("kind") in OBSERVATION_COUNTS:
             for record in recipe["source_records"]:
                 declared = (source / record["workspace_path"]).resolve(strict=True)
@@ -193,6 +208,46 @@ def run(args) -> dict:
         if args.case_id is not None:
             require(args.case_id in expected, "selected_case_not_in_declared_partition")
             expected = [args.case_id]
+        main_condition = None
+        condition_path = getattr(args, 'main_condition', None)
+        require(recipe.get('kind') != 'axone_main_training_contract' or condition_path is not None,
+                'main_training_requires_one_guarded_condition')
+        if condition_path is not None:
+            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits
+            from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity, record as capacity_record
+            condition_path = condition_path.resolve(strict=True)
+            require(condition_path.is_relative_to(source), 'main_condition_outside_frozen_sdk')
+            relative = condition_path.relative_to(source).as_posix()
+            require(any(r['workspace_path'] == relative for r in recipe['source_records']), 'main_condition_not_declared_by_protocol')
+            main_condition = json.loads(condition_path.read_bytes())
+            require(recipe['kind'] == 'axone_main_training_contract' and main_condition['kind'] == 'axone_main_training_configuration' and
+                    main_condition['runtime_execution_allowed'] is True and args.case_id ==
+                    'P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+main_condition['id'], 'main_condition_selection_mismatch')
+            limits = main_condition['execution_limits']; validate_limits(limits)
+            require(args.wall_seconds == limits['maximum_wall_seconds'] and args.memory_bytes == limits['maximum_memory_bytes'],
+                    'main_condition_process_limits_disagree')
+            require(main_condition['archive_id'] == args.archive_id and Path(main_condition['data_root']).resolve(strict=True) == data,
+                    'main_condition_data_root_disagrees')
+            ticket_path = getattr(args, 'capacity_reservation', None)
+            require(ticket_path is not None, 'main_condition_requires_quantity_reservation')
+            ticket_path = ticket_path.resolve(strict=True)
+            require(ticket_path.is_relative_to(data/'Reservations'/'MainDisk') and not ticket_path.is_symlink() and
+                    not ticket_path.is_junction(), 'main_capacity_ticket_path')
+            ticket = json.loads(ticket_path.read_bytes()); policy = main_condition['capacity_policy']
+            registry = Path(policy['registry_directory']).resolve(strict=True)
+            require(registry == Path(ticket['registry_directory']).resolve(strict=True) and
+                    registry.is_relative_to(Path(r'C:\Projects\nmsdk-axone-control')),
+                    'main_capacity_registry_binding')
+            require(capacity_record(registry/'capability.json') == policy['capability_record'], 'main_capacity_capability_binding')
+            pool = DiskCapacity(registry)
+            require(Path(pool.capability['disk_root']).resolve(strict=True) == data and
+                    pool.capability['volume_serial'] == marker['volume_serial'], 'main_capacity_wrong_data_volume')
+            capacity = pool.admit(ticket_path, case_id=main_condition['id'], root_commit=args.expected_root_commit,
+                                  storage_id=args.archive_id, minimum_bytes=limits['maximum_primary_bytes']+1024**3)
+            write_new(output/'capacity-admission.json', capacity)
+            external_inputs = list(main_condition['external_data_inputs'])
+            external_inputs.append(dict(name='main_capacity_ticket', path=str(ticket_path), **capacity_record(ticket_path)))
+            write_new(output/'main-condition.json', main_condition)
         closure = source_closure(source)
         before = inventory(runtime)
         require(before and "Test_PulseLib_StorageComponents.exe" in before and
@@ -232,8 +287,16 @@ def run(args) -> dict:
             "process_limits": {"memory_bytes": args.memory_bytes, "maximum_processes": 8},
             "worker_lock": str(data / "Locks" / "native-worker.lock"), "artifact_directories": {},
         }
+        if main_condition is not None:
+            specification.update(schema_version=8, data_inputs=external_inputs)
+            output_guard = OutputBudgetGuard(output, output/'resource-cancel.json', main_condition['execution_limits'])
+            write_new(output/'resource-preflight.json', output_guard.preflight())
         write_new(output / "gate-specification.json", specification)
-        gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
+        if output_guard is None:
+            gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
+        else:
+            gate = run_native_gate(output / "gate-specification.json", output / "native-gate",
+                                   monitor=output_guard, cancel_file=output_guard.cancel)
         after = inventory(runtime)
         write_new(output / "runtime-files-after.json", after)
         require(after == before and source_closure(source) == closure, "native_runtime_or_source_changed")
@@ -246,6 +309,11 @@ def run(args) -> dict:
     except BaseException as error:
         result.update(error=str(error), traceback=traceback.format_exc())
     finally:
+        if output_guard is not None:
+            try:
+                write_new(output/'resource-guard.json', output_guard.report())
+            except Exception as error:
+                result['resource_guard_report_error'] = str(error)
         write_new(output / "result.json", result)
     return result
 
@@ -260,6 +328,8 @@ def main() -> int:
     parser.add_argument("--case-id", help="One exact test identity already present in the declared partition.")
     parser.add_argument("--wall-seconds", type=int, default=1800)
     parser.add_argument("--memory-bytes", type=int, default=2 * 1024**3)
+    parser.add_argument("--main-condition", type=Path, help="Exact declared runnable main condition with external inputs and output guard.")
+    parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,
