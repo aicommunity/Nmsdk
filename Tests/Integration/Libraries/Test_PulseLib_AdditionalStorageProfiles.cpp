@@ -301,7 +301,7 @@ std::vector<ProfileFrame> ProfileWaveform(UEPtr<NPulseNeuron> neuron,bool branch
         model->Calculate();
         ProfileFrame frame{time,excitatory.front()->Input(0,0),inhibitory.front()->Input(0,0),
             soma->SumPotential(0,0),exc->Output(0,0),inh->Output(0,0),
-            neuron->LTZone->Potential(0,0),neuron->LTZone->Output(0,0)};
+            neuron->LTZone->Potential.GetData(),neuron->LTZone->Output(0,0)};
         for(const auto value:frame)if(!std::isfinite(value))throw std::runtime_error("nonfinite profile waveform");
         if(frame[1]!=double(e)||frame[2]!=double(h))throw std::runtime_error("profile actual input mismatch");
         frames.push_back(frame);core.environment->IncreaseModelTimeByStep();
