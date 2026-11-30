@@ -70,7 +70,7 @@ else:
   if not k.GetSystemTimes(*[ctypes.byref(v)for v in values]):raise ctypes.WinError(ctypes.get_last_error())
   return [(v.dwHighDateTime<<32)|v.dwLowDateTime for v in values]
  def windows_processes():
-  ps="$names=@('NeuroModelerConsole','Test_PulseLib_StorageComponents','Test_PulseLib_CandidateWindowPolicy','cmake','ninja','cl');$rows=@(Get-Process -Name $names -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{pid=$_.Id;name=$_.ProcessName;executable=$_.Path;start_identity=[string]$_.StartTime.ToUniversalTime().ToFileTimeUtc();cpu_seconds=[double]$_.CPU;resident_bytes=$_.WorkingSet64} });ConvertTo-Json -InputObject $rows -Compress"
+  ps="$names=@('cmake','ninja','cl');$rows=@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -like 'NeuroModelerCon*' -or $_.ProcessName -like 'Test_PulseLib_*' -or $_.ProcessName -in $names } | ForEach-Object { [pscustomobject]@{pid=$_.Id;name=$_.ProcessName;executable=$_.Path;start_identity=[string]$_.StartTime.ToUniversalTime().ToFileTimeUtc();cpu_seconds=[double]$_.CPU;resident_bytes=$_.WorkingSet64} });ConvertTo-Json -InputObject $rows -Compress"
   p=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',ps],capture_output=True,text=True,timeout=15,creationflags=0x08000000)
   if p.returncode:raise RuntimeError('process_inventory_failed')
   values=json.loads(p.stdout or '[]');values=[values]if type(values)is dict else values
@@ -98,7 +98,8 @@ for pid,record in process1.items():
  processes.append(record)
 active=[];owner_errors=0
 roots=[base/'readbacks',base/'jobs',base/'controls']
-if kind=='linux'and base==Path('/home/user/Nmsdk'):roots.extend([Path('/home/user/Nmsdk-experiments/readbacks'),Path('/home/user/Nmsdk-experiments/jobs')])
+if kind=='linux'and base==Path('/home/user/Nmsdk'):
+ roots.extend([Path('/home/user')/name/role for name in ('Nmsdk-experiments','Nmsdk-operators')for role in ('readbacks','jobs')])
 for root in roots:
  if not root.is_dir():continue
  for d in root.iterdir():
