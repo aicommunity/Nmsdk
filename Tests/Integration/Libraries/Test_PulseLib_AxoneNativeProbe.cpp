@@ -6,6 +6,8 @@
 #include "TimeLearner/AxoneArborArchive.h"
 #include "TimeLearner/AxoneArborSandbox.h"
 #include "TimeLearner/AxoneArborReadout.h"
+#include "TimeLearner/AxoneSharedDelayTransaction.h"
+#include "TimeLearner/AxoneDelayAuthority.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
@@ -33,6 +35,7 @@
 #include <locale>
 #include <sstream>
 #include <set>
+#include <map>
 
 namespace {
 using namespace RDK;using namespace NMSDK;using namespace NMSDK::TimeLearner;
@@ -553,6 +556,88 @@ TEST_F(AxoneArborReadoutCheck, ANewUnlistedReceiverInvalidatesTheArmedRoot){
 TEST_F(AxoneArborReadoutCheck, OneUlpSourceParameterMutationIsNotHiddenByTheJointObserver){
     const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"one_ulp_source"),"one_ulp_source",[&]{
         source->AvgInterval=std::nextafter(source->AvgInterval.GetData(),std::numeric_limits<double>::infinity());});EXPECT_FALSE(result.captureComplete);
+}
+
+class AxoneSharedDelayTransactionCheck:public AxoneArborReadoutCheck {
+protected:
+    std::map<std::string,std::unique_ptr<std::ostringstream>> transactionTraces;
+    AxoneSharedDelayConfig TransactionConfig(const AxoneArborBindings& b){
+        AxoneSharedDelayConfig q;q.runId="shared_delay_engineering";
+        q.edits={{"First.Delay1",std::nextafter(.002,std::numeric_limits<double>::infinity())}};
+        q.trials={{"target","calibration",{.01,.08},{20,180},600},{"foil","calibration",{.01,.04,.08},{20,100,260},600}};
+        const auto target=NmsdkTools::CanonicalModelDataSha256(QJsonArray{.01,.08}).toStdString();
+        for(const auto& item:b.receivers)q.criteria.push_back({item.id,target,{}});
+        q.requireCorrectBaseline=false;q.requireAnyImprovement=false;
+        q.onSample=[&,b](const std::string& phase,const std::string& trial,const AxoneArborSample& sample,const std::vector<NativeRecognitionTrialSample>& frames){
+            EXPECT_EQ(frames.size(),b.receivers.size());const auto key=phase+"_"+trial;auto& stream=transactionTraces[key];
+            if(!stream){stream=std::make_unique<std::ostringstream>();stream->imbue(std::locale::classic());*stream<<std::setprecision(17);JointHeader(b,*stream);}
+            JointRow(sample,*stream);
+        };
+        q.onWindow=[&,b](const std::string& phase,const std::string& trial,const AxoneArborReadoutResult& physical,const std::vector<NativeRecognitionTrialObservation>& native){
+            const auto key=phase+"_"+trial;const auto found=transactionTraces.find(key);
+            if(found!=transactionTraces.end())Save(key+".csv",QByteArray::fromStdString(found->second->str()));ReportJoint(physical,key);
+            for(std::size_t i=0;i<native.size();++i)Save(key+"_"+b.receivers[i].id+"_native.json",QJsonDocument(NativeRecognitionTrialJson(native[i])).toJson());
+        };
+        return q;
+    }
+    void TransactionReport(AxoneSharedDelayTransaction& tx){Save("transaction.json",QJsonDocument(tx.Report()).toJson());}
+    void TransactionScale(unsigned count){
+        const auto b=Arbor(count);Reset();const auto time=environment->GetTime().GetTime();
+        const auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);const auto identity=delay->ObserveIdentity();
+        AxoneSharedDelayTransaction tx(model.Get());const auto q=TransactionConfig(b);ASSERT_TRUE(tx.Evaluate(b,q))<<QJsonDocument(tx.Report()).toJson().constData();
+        ASSERT_TRUE(tx.ReadyToCommit());EXPECT_EQ(delay->DelayTime.GetData(),.002);EXPECT_EQ(environment->GetTime().GetTime(),time);
+        const auto report=tx.Report();ASSERT_EQ(report["baseline"].toArray().size(),int(2*count));ASSERT_EQ(report["candidate"].toArray().size(),int(2*count));
+        EXPECT_TRUE(report["no_previously_correct_trial_lost"].toBool());ASSERT_TRUE(tx.Commit());EXPECT_EQ(delay->DelayTime.GetData(),q.edits[0].delaySeconds);
+        EXPECT_TRUE(identity.IsCurrent());EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_FALSE(tx.Report()["live_replay_verified"].toBool());
+        EXPECT_FALSE(tx.Report()["training_attested"].toBool());AxoneDelayAuthority next(model.Get());EXPECT_TRUE(next.TryAcquire({delay}));TransactionReport(tx);
+    }
+};
+TEST_F(AxoneSharedDelayTransactionCheck, PreservesDiagnosticOutcomesForOneReceiver){TransactionScale(1);}
+TEST_F(AxoneSharedDelayTransactionCheck, PreservesDiagnosticOutcomesForTwoReceivers){TransactionScale(2);}
+TEST_F(AxoneSharedDelayTransactionCheck, PreservesDiagnosticOutcomesForFourReceivers){TransactionScale(4);}
+TEST_F(AxoneSharedDelayTransactionCheck, PreservesDiagnosticOutcomesForEightReceivers){TransactionScale(8);}
+TEST_F(AxoneSharedDelayTransactionCheck, PreservesDiagnosticOutcomesForSixteenReceivers){TransactionScale(16);}
+TEST_F(AxoneSharedDelayTransactionCheck, BusyDelayRejectsBeforePrivateCalculation){
+    const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());const auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);
+    AxoneDelayAuthority other(model.Get());ASSERT_TRUE(other.TryAcquire({delay}));AxoneSharedDelayTransaction tx(model.Get());
+    EXPECT_FALSE(tx.Evaluate(b,TransactionConfig(b)));EXPECT_TRUE(tx.Report()["windows"].toArray().isEmpty());EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, MissingReceiverCriterionRejectsBeforePrivateCalculation){
+    const auto b=Arbor(2);Reset();auto q=TransactionConfig(b);q.criteria.pop_back();AxoneSharedDelayTransaction tx(model.Get());
+    EXPECT_FALSE(tx.Evaluate(b,q));EXPECT_TRUE(tx.Report()["windows"].toArray().isEmpty());EXPECT_EQ(tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->DelayTime.GetData(),.002);TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, IndependentTestCannotSelectTheSharedEdit){
+    const auto b=Arbor(2);Reset();auto q=TransactionConfig(b);q.trials[1].split="test";AxoneSharedDelayTransaction tx(model.Get());
+    EXPECT_FALSE(tx.Evaluate(b,q));EXPECT_TRUE(tx.Report()["windows"].toArray().isEmpty());EXPECT_FALSE(tx.Report()["independent_test_evaluated"].toBool());TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, FailedRawSinkDoesNotChangeTheLiveDelay){
+    const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());auto q=TransactionConfig(b);
+    q.onSample=[](const std::string&,const std::string&,const AxoneArborSample&,const std::vector<NativeRecognitionTrialSample>&){throw std::runtime_error("shared_fixture_raw_sink_failure");};
+    AxoneSharedDelayTransaction tx(model.Get());EXPECT_FALSE(tx.Evaluate(b,q));EXPECT_FALSE(tx.ReadyToCommit());EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+    ASSERT_EQ(tx.Report()["windows"].toArray().size(),1);EXPECT_FALSE(tx.Report()["windows"].toArray()[0].toObject()["capture_complete"].toBool());TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, FailedLiveWriteAuditRollsBackEveryPhysicalParameter){
+    const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());const auto time=environment->GetTime().GetTime();auto q=TransactionConfig(b);
+    q.edits.push_back({"Last.Delay1",std::nextafter(.002,std::numeric_limits<double>::infinity())});
+    q.onCommitEdit=[](std::size_t index,const AxoneSharedDelayEdit&){if(index==0)throw std::runtime_error("shared_fixture_write_audit_failure");};
+    AxoneSharedDelayTransaction tx(model.Get());ASSERT_TRUE(tx.Evaluate(b,q));EXPECT_FALSE(tx.Commit());EXPECT_EQ(tx.Report()["state"].toString(),"RolledBack");
+    EXPECT_TRUE(tx.Report()["physical_rollback_verified"].toBool());EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_EQ(environment->GetTime().GetTime(),time);
+    AxoneDelayAuthority next(model.Get());EXPECT_TRUE(next.TryAcquire({tree->GetComponentL<NAxoneDelay>("First.Delay1",true),tree->GetComponentL<NAxoneDelay>("Last.Delay1",true)}));TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, ChangedWorkingPhysicsRevokesTheMeasuredCandidate){
+    const auto b=Arbor(2);Reset();AxoneSharedDelayTransaction tx(model.Get());ASSERT_TRUE(tx.Evaluate(b,TransactionConfig(b)));
+    auto zone=b.receivers.back().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);zone->Threshold=2.;
+    EXPECT_FALSE(tx.Commit());EXPECT_EQ(zone->Threshold.GetData(),2.);EXPECT_EQ(tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->DelayTime.GetData(),.002);
+    EXPECT_FALSE(tx.Report()["rollback_attempted"].toBool());TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, WorkingRootResetRevokesTheMeasuredCandidate){
+    const auto b=Arbor(2);Reset();AxoneSharedDelayTransaction tx(model.Get());ASSERT_TRUE(tx.Evaluate(b,TransactionConfig(b)));model->Reset();
+    EXPECT_FALSE(tx.Commit());EXPECT_EQ(tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->DelayTime.GetData(),.002);TransactionReport(tx);
+}
+TEST_F(AxoneSharedDelayTransactionCheck, StrictBaselineCriterionCannotBeSilentlyRelaxed){
+    const auto b=Arbor(2);for(const auto& item:b.receivers)item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold=1000.;InitDependencies();Reset();
+    auto q=TransactionConfig(b);q.requireCorrectBaseline=true;AxoneSharedDelayTransaction tx(model.Get());EXPECT_FALSE(tx.Evaluate(b,q));
+    EXPECT_TRUE(tx.Report()["candidate_quality_evaluated"].toBool());EXPECT_FALSE(tx.Report()["baseline_all_correct"].toBool());EXPECT_FALSE(tx.Report()["physical_commit_performed"].toBool());TransactionReport(tx);
 }
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
