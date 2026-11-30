@@ -17,7 +17,9 @@ if($body -cne $launch.wrapper){throw 'Waiter wrapper changed'}
 $parent=Get-CimInstance Win32_Process -Filter 'ProcessId=3292'
 if(!$parent -or $parent.CreationDate.ToUniversalTime() -ne [DateTime]::Parse('2026-11-30T18:39:53.1291580Z').ToUniversalTime()){throw 'Expected still-live long-stream predecessor required'}
 $training=Get-CimInstance Win32_Process -Filter 'ProcessId=3700'
-if(!$training -or $training.CreationDate.ToUniversalTime() -ne [DateTime]::Parse('2026-11-30T17:07:04.594Z').ToUniversalTime()){
+$trainingLaunch=Get-Content -LiteralPath 'C:\Projects\nmsdk-axone-control\all-span-local-sequence-02\launch.json' -Raw|ConvertFrom-Json
+if($trainingLaunch.process_id -ne 3700 -or $trainingLaunch.root_commit -ne '0a8795faaffcb0b01921334ae2c899b70ce8da05' -or
+    !$training -or $training.CreationDate.ToUniversalTime() -ne [DateTime]::Parse($trainingLaunch.process_creation_utc).ToUniversalTime()){
     throw 'Original P5 sequence must still be live; otherwise re-audit admission before cancellation'
 }
 $paths=@('C:\Projects\nmsdk-axone-sdks\0b719d33','C:\Projects\nmsdk-axone-builds\0b719d33-release-01',
