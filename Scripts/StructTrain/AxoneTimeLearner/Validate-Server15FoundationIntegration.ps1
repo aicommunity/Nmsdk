@@ -9,13 +9,13 @@ $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $native="$control\Validate-Server15BoundedStudy-v1.ps1"
-$seal="$control\Seal-Server15Attempt-foundation-v1.py"
+$seal="$control\Seal-Server15Attempt-foundation-v2.py"
 if((Get-FileHash -LiteralPath $native).Hash -ne '8E192288ACF07625D287125BD587AE2D3269FE71740574F0A103AE72B705E443'){throw 'Bounded controller changed'}
 if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'Foundation adapter changed'}
 $active=Get-CimInstance Win32_Process -Filter "Name='Test_PulseLib_StorageComponents.exe' OR Name='ninja.exe' OR Name='cl.exe' OR Name='link.exe'" |
     Where-Object {$_.CommandLine -and $_.CommandLine -match 'nmsdk-axone'}
 if($active){throw 'An axon native/build process is active; no integration build or model was started'}
-foreach($id in @('source-binding-full-b734a998-01-analysis-01','passive-transfer-full-9db86b41-01-analysis-01')){
+foreach($id in @('calculation-logging-full-9ffd322e-01-cost-analysis-01','passive-transfer-full-9db86b41-01-analysis-01')){
     $pointer="$data\Seals\$id\pointer.archive.json"
     if(!(Test-Path -LiteralPath $pointer)){throw "Required audit has not closed: $id"}
     & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer $pointer
@@ -23,7 +23,7 @@ foreach($id in @('source-binding-full-b734a998-01-analysis-01','passive-transfer
     if((Get-Content -LiteralPath $pointer -Raw | ConvertFrom-Json).status.analysis_complete -ne $true){throw 'Foundation prerequisite audit failed'}
 }
 if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB free before the 4 GiB native group'}
-& $native -RootCommit $RootCommit -StudyId 'foundation' -ProtocolFile 'P2-P8-foundation-integration-v1.json' `
+& $native -RootCommit $RootCommit -StudyId 'foundation' -ProtocolFile 'P2-P8-foundation-integration-v2.json' `
     -SmokeCase 'AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry' `
     -PreflightTargets @(
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj',

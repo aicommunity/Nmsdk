@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-PROTOCOL_ID = 'P2-P8-foundation-integration-v1'
+PROTOCOL_ID = 'P2-P8-foundation-integration-v2'
 KIND = 'axone_foundation_integration_contract'
 SCOPES = {
     'source_binding': ('P2-P8-source-binding-integration-v7', 107),
