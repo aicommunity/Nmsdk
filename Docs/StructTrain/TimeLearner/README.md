@@ -1,3 +1,8 @@
+Последнее дополнение30.11: [дополнительные профили и парный подбор Rs/C](AdditionalStorageNativeAcceptance-20261130.ru.md).
+Три полных экспорта, три свежих импорта с ростом и восемь построений
+Classic/Branch прошли независимую проверку. Обе Branch/Rs C-On/C-Off
+закончены по пределу проходов, Test ещё необходим. Ниже — предыдущие срезы.
+
 Последний срез30.11: [Classic/Rs: время четвёртого импульса](ClassicRsFourthResetResults-20261130.ru.md),
 [история бюджета и новые cold Train](RsSearchBudgetAndColdFollowup-20261130.ru.md),
 [квитанции](GoalProgress-20261130-RsCausal-Traversal.json).
