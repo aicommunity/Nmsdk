@@ -8,7 +8,7 @@ $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$output="$control\all-span-local-continuation-01"
 $producer="$control\Resume-Server15AllSpanLocalM4-v1.ps1"
-$plan='C:\Projects\nmsdk-axone-timelearner\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\P5\all-spans-continuation-v1\plan.json'
+$plan="$control\AllSpanLocalContinuation-plan-v1.json"
 $engineering="$control\arbor-attachment-engineering-03"
 if(Test-Path -LiteralPath $output){throw 'Fresh continuation namespace required'}
 if((Get-FileHash -LiteralPath $producer).Hash -ne $ControllerSha256 -or
