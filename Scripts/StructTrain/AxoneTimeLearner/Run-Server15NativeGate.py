@@ -15,6 +15,8 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_main_training_admission_contract": 9,
+    "axone_main_training_contract": 260,
     "axone_dendritic_policy_contract": 223,
     "axone_foundation_integration_contract": 143,
     "axone_source_binding_integration_contract": 107,
@@ -58,6 +60,10 @@ OBSERVATION_COUNTS = {
 def require(condition: bool, reason: str) -> None:
     if not condition:
         raise RuntimeError(reason)
+
+
+def require_executable_recipe(recipe: dict) -> None:
+    require(recipe.get("runtime_execution_allowed", True) is True, "source_declaration_is_not_executable")
 
 
 def write_new(path: Path, value: object) -> None:
@@ -181,6 +187,7 @@ def run(args) -> dict:
 
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
+        require_executable_recipe(recipe)
         if recipe.get("kind") in OBSERVATION_COUNTS:
             for record in recipe["source_records"]:
                 declared = (source / record["workspace_path"]).resolve(strict=True)
