@@ -22,6 +22,8 @@
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
 #include <cstdlib>
+#include <limits>
+#include <cmath>
 #include <iomanip>
 #include <locale>
 #include <sstream>
@@ -113,6 +115,70 @@ protected:
         auto value=probe.Finish();Record(value,artifact);Save(artifact+".csv",QByteArray::fromStdString(csv.str()));return value;
     }
 };
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
+    NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    const auto oldFrequency=source->Frequency.GetData(),oldDelay=source->Delay.GetData();
+    source->Frequency=17.;source->Delay=.25;source->Reset();EXPECT_TRUE(guard.Unchanged(source.Get()));
+    source->Frequency=oldFrequency;source->Delay=oldDelay;EXPECT_TRUE(guard.Unchanged(source.Get()));
+    dataset->Reset();EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Clear();EXPECT_FALSE(guard.Unchanged(source.Get()));
+    Save("typed-source-reset.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","native_reset_and_deferred_values"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardReadsExactSemanticAndPresentationParameters){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());QJsonArray rejected;
+    const auto changed=[&](const char* name,const std::function<void()>& edit,const std::function<void()>& restore){
+        ASSERT_TRUE(guard.Unchanged(source.Get()));edit();EXPECT_FALSE(guard.Unchanged(source.Get()))<<name;
+        rejected.append(name);restore();EXPECT_TRUE(guard.Unchanged(source.Get()))<<name;
+    };
+    const auto amplitude=source->Amplitude.GetData();
+    changed("amplitude_one_ulp",[&]{source->Amplitude=std::nextafter(amplitude,2.);},[&]{source->Amplitude=amplitude;});
+    const auto interval=source->AvgInterval.GetData();
+    changed("unused_interval_one_ulp",[&]{source->AvgInterval=std::nextafter(interval,std::numeric_limits<double>::infinity());},[&]{source->AvgInterval=interval;});
+    const auto pattern=source->UsePatternOutput.GetData();
+    changed("pattern_mode",[&]{source->UsePatternOutput=!pattern;},[&]{source->UsePatternOutput=pattern;});
+    const auto duration=source->MaxCalculationDuration.GetData();
+    changed("calculation_limit",[&]{source->MaxCalculationDuration=duration+1;},[&]{source->MaxCalculationDuration=duration;});
+    const auto diagnostic=source->CalculationDurationThreshold.GetData();
+    changed("diagnostic_limit",[&]{source->CalculationDurationThreshold=diagnostic+1;},[&]{source->CalculationDurationThreshold=diagnostic;});
+    const auto mask=source->DebugSysEventsMask.GetData();
+    changed("diagnostic_mask",[&]{source->DebugSysEventsMask=mask^1u;},[&]{source->DebugSysEventsMask=mask;});
+    const auto coord=source->Coord.GetData();auto moved=coord;moved(0)+=1.;
+    changed("coordinate",[&]{source->Coord=moved;},[&]{source->Coord=coord;});
+    changed("nonfinite_amplitude",[&]{source->Amplitude=std::numeric_limits<double>::quiet_NaN();},[&]{source->Amplitude=amplitude;});
+    Save("typed-source-values.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","exact_values"},{"rejected",rejected},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardFreezesEvenDeferredValueBindingsAndPropertyMasks){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    source->Frequency.SetPointer(0,&source->PatternFrequency);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    source->Frequency.ResetPointer(0,&source->PatternFrequency);EXPECT_TRUE(guard.Unchanged(source.Get()));
+    source->Delay.SetPointer(0,&source->PatternDuration);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    source->Delay.ResetPointer(0,&source->PatternDuration);EXPECT_TRUE(guard.Unchanged(source.Get()));
+    const auto oldType=source->Amplitude.GetType();ASSERT_TRUE(source->ChangeLookupPropertyType("Amplitude",ptPubState));
+    EXPECT_FALSE(guard.Unchanged(source.Get()));ASSERT_TRUE(source->ChangeLookupPropertyType("Amplitude",oldType));
+    EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-bindings.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","bindings_and_masks"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsRemovedSourceWithoutReadingStaleProperties){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());auto oldSource=source.Get();
+    model->BreakLinks();dataset->DelComponent("Generator1",true);source=0;
+    EXPECT_FALSE(guard.Unchanged(oldSource));
+    Save("typed-source-removed.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","removed_source"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, ProbeRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
+    const auto amplitude=source->Amplitude.GetData();
+    probe.Begin(bindings,Request());source->Amplitude=std::nextafter(amplitude,2.);
+    model->Calculate();EXPECT_FALSE(probe.Observe());auto result=probe.Finish();Record(result,"one_ulp_source");
+    EXPECT_FALSE(result.captureComplete);source->Amplitude=amplitude;
+    Reset();probe.Begin(bindings,Request());model->Calculate();source->Frequency=17.;
+    EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_frequency");EXPECT_FALSE(result.captureComplete);
+    Reset();probe.Begin(bindings,Request());model->Calculate();source->Delay=.1;
+    EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_delay");EXPECT_FALSE(result.captureComplete);
+}
 TEST_F(AxoneNativeProbeCheck, CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits){
     const auto sourceOwner=source->GetOwner(),treeOwner=tree->GetOwner(),receiverOwner=receiver->GetOwner();
     const auto result=Run(Request());Record(result,"complete");ASSERT_TRUE(result.captureComplete);ASSERT_TRUE(result.packetPreserved);
@@ -236,6 +302,16 @@ protected:
         const auto result=readout.Finish();lastReadoutCsv=csv.str();Save(artifact+".csv",QByteArray::fromStdString(lastReadoutCsv));RecordReadout(result,artifact);return result;
     }
 };
+TEST_F(AxoneReadoutCheck, ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
+    EvaluationPattern();Reset();const auto old=source->AvgInterval.GetData();ASSERT_GT(old,0.);
+    readout.Begin(bindings,EvaluationRequest());model->Calculate();
+    source->AvgInterval=std::nextafter(old,std::numeric_limits<double>::infinity());
+    EXPECT_FALSE(readout.Observe());auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"one_ulp_source");
+    source->AvgInterval=old;Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Frequency=17.;
+    EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_frequency");
+    Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Delay=.1;
+    EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_delay");
+}
 TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
     EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
     const auto result=RunReadout(EvaluationRequest(),"three_source_two_paths");
