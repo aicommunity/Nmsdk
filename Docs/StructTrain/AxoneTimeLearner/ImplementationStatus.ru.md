@@ -13,6 +13,15 @@ SegmentN, с сохранением профилей и откатом част�
 воспроизведения 15/106 случаев и их Git blobs, синтаксис пяти Python-файлов.
 [Квитанция](ArborAttachmentSourcePreparation-20261201.json) сохраняет
 cpp_compiled=false и actual_native_cases_completed=0.
+Сейчас отдельная сборка и 106 native-случаев запущены для frozen root
+b7b6b8dc65067adb4b5c52170f50f9cc8ccfe943:
+[launch](ArborAttachmentEngineeringLaunch-20261201.json),
+[наблюдение живого процесса](ArborAttachmentEngineeringObservation-20261201.json).
+Прежние зависимые очереди [завершились до своих SDK](P5DependentQueueStop-20261201.json).
+Аудит P5 analysis-03 выполняет отдельный reader ebe73005, с прежней
+расчётной моделью 0a8795fa и без её повторного исполнения:
+[launch](P5HistoryAuditRepairLaunch-20261201.json),
+[проверенный процесс](P5HistoryAuditRepairObservation-20261201.json).
 
 В дочерней ветке 48 подготовлена [транзакция общих задержек](SharedDelayTransactionProtocol.ru.md):
 две частные калибровочные матрицы по всем получателям, реальные native-спайки,
