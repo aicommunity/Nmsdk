@@ -100,7 +100,9 @@ def main():
                             maximum=max(r[k] for r in rows for k in keys)*1000
                             a.set_ylim(-.04*max(maximum,1e-8),1.25*max(maximum,1e-8))
                         for row,label in ((1,'Сома: общий масштаб'),(2,'LT: общий масштаб'),(3,'Сома: положительный масштаб'),(4,'LT: положительный масштаб')):
-                            axes[row,column].set_ylabel(label+'\n10⁻³ ед. модели');axes[row,column].legend(loc='upper right',fontsize=7,framealpha=.85)
+                            axes[row,column].set_ylabel(label+'\n10⁻³ ед. модели')
+                            axes[row,column].legend(loc='lower left',bbox_to_anchor=(0,1.015),ncol=2,
+                                fontsize=7,framealpha=.95,borderaxespad=0,columnspacing=.7,labelspacing=.2)
                         for row in range(5):axes[row,column].set_xlim(0,1500. if full else zoom);axes[row,column].set_xlabel('Время после сброса, мс')
                         axes[3,column].text(.02,.04,f'Наблюдаемый максимум: {f["maximum_observed_raw"]:.5g}',transform=axes[3,column].transAxes,fontsize=8)
                     fig.suptitle(f'Пассивные пути: ёмкость {capacity*1e12:g} пФ; один импульс на каждом из четырёх путей; θ=1\n'
