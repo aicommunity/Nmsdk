@@ -68,9 +68,13 @@ try {
                          @{id='build-6d672d96-01';folder='Builds';role='build'},
                          @{id='foundation-smoke-6d672d96-01';folder='NativeChecks';role='native'},
                          @{id=$id;folder='NativeChecks';role='native'})){
-        if(Test-Path -LiteralPath "$data\Seals\$($attempt.id)"){throw 'Existing seal namespace must be inspected separately'}
-        & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt "$data\$($attempt.folder)\$($attempt.id)" --role $attempt.role --seal-id $attempt.id
-        if($LASTEXITCODE){throw "Sealing failed: $($attempt.id)"}
+        $existing=Test-Path -LiteralPath "$data\Seals\$($attempt.id)"
+        if($existing){
+            if(!(Test-Path -LiteralPath "$data\Seals\$($attempt.id)\pointer.archive.json")){throw 'Incomplete seal namespace must be inspected separately'}
+        }else{
+            & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt "$data\$($attempt.folder)\$($attempt.id)" --role $attempt.role --seal-id $attempt.id
+            if($LASTEXITCODE){throw "Sealing failed: $($attempt.id)"}
+        }
         Verify-Pointer $attempt.id;$state.closed_seals+=$attempt.id;Save-State
     }
     $p=Get-Content -LiteralPath "$data\Seals\$id\pointer.archive.json" -Raw | ConvertFrom-Json
