@@ -41,6 +41,7 @@ OBSERVATION_COUNTS = {
     "axone_common_input_corpus_contract": 10,
     "axone_common_conditions_contract": 14,
     "axone_canonical_pilot_contract": 2,
+    "axone_main_evaluation_admission_contract": 6,
     "axone_local_m4_training_contract": 12,
     "axone_local_m4_evaluation_contract": 12,
     "axone_canonical_metadata_contract": 1,

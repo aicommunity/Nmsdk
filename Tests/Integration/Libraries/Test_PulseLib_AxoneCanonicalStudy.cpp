@@ -711,3 +711,5 @@ TEST_P(AxoneMainStudy,TrainAndExportDeclaredCondition){
 INSTANTIATE_TEST_SUITE_P(P4Main,AxoneMainStudy,::testing::ValuesIn(MainAxoneIds()),
     [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
 }
+
+#include "../Support/AxoneMainEvaluation.inc"
