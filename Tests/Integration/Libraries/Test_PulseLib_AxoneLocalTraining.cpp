@@ -172,9 +172,11 @@ TEST_F(AxoneLocalPhysicalCheck, CoordinatorMustResetActualFeedbackNodesBeforeEac
     Save("missing-feedback-reset.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
 }
 TEST_F(AxoneLocalPhysicalCheck, LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry){
-    Prepare();trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->UnInit();
+    Prepare();model->UnInit();
     auto other=Attach<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","OtherTrainer");other->ControllerVersion=1;other->PathBindings=trainer->PathBindings.GetData();
-    other->MaximumInternodeDelay=.1;model->Init();model->Reset();EXPECT_THROW(other->BeginSession("conflicting_terminal_owner"),std::invalid_argument);
+    other->MaximumInternodeDelay=.1;model->Init();model->Reset();
+    trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->Reset();
+    EXPECT_THROW(other->BeginSession("conflicting_terminal_owner"),std::invalid_argument);
     trainer->CancelSession("release_for_control");EXPECT_NO_THROW(other->BeginSession("terminal_owner_after_release"));other->CancelSession("control_done");
 }
 TEST_F(AxoneLocalPhysicalCheck, FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification){

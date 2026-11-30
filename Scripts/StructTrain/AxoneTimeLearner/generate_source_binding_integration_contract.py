@@ -8,7 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner'
-DESTINATION = BASE + '/protocols/P2-P8-source-binding-integration-v4.json'
+DESTINATION = BASE + '/protocols/P2-P8-source-binding-integration-v5.json'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 SUITES = {
     'AxoneLocalPhysicalCheck': ('Test_PulseLib_AxoneLocalTraining.cpp', 8),
@@ -63,17 +63,22 @@ def main():
         raw = (ROOT/path).read_bytes().replace(b'\r\n', b'\n')
         records.append({'workspace_path': path, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     value = {'kind': 'axone_source_binding_integration_contract', 'schema_version': 1,
-        'protocol_id': 'P2-P8-source-binding-integration-v4', 'status': 'source_prepared',
+        'protocol_id': 'P2-P8-source-binding-integration-v5', 'status': 'source_prepared',
         'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': test_ids(),
         'source_records': records, 'native_execution_performed': False, 'scientific_result': None,
         'integrates_pending_source_preparations': ['P2-typed-source-guard-v2', 'P8-binding-identity-v1'],
         'previous_protocols': ['P2-P8-source-binding-integration-v1', 'P2-P8-source-binding-integration-v2',
-            'P2-P8-source-binding-integration-v3'],
+            'P2-P8-source-binding-integration-v3', 'P2-P8-source-binding-integration-v4'],
         'previous_attempt': {'root_commit': '83c5047c1c23fc8f9dac850721e5e2b952072064',
             'build_id': 'build-83c5047c-01', 'native_id': 'source-binding-full-83c5047c-01',
             'build_completed': True, 'native_model_started': True,
-            'failure': 'Four fixture failures: repeated generic UnInit is a real hook; class-image candidate must be detached; deliberate Frequency faults persisted into two subsequent negative windows.',
-            'revision': 'Observe actual native hooks and a truly inactive no-op; use a detached factory prototype for native pool reuse; explicitly restore deliberate external faults between windows. No production changes or disabled checks.'},
+            'passed_cases': 102, 'failed_cases': 5,
+            'failure': 'Five fixture failures: repeated generic UnInit is a real hook; class-image candidate must be detached; deliberate Frequency faults persisted into two subsequent negative windows; a legacy lease test uninitialized the model after acquiring authority.',
+            'revision': 'Observe actual hooks and a truly inactive no-op; use a detached factory prototype; restore deliberate faults between windows; finish controller attachment before acquiring a local lease, then check exclusivity across ordinary Reset. No production changes or disabled checks.'},
+        'cancelled_repair': {'root_commit': 'a6c55b749340323d4fc6ada3cd3a657715c42a16',
+            'protocol_id': 'P2-P8-source-binding-integration-v4', 'preparation_started': True,
+            'build_started': False, 'native_model_started': False,
+            'reason': 'The fifth failure became known after v4 was frozen; its owned preparation tree was cancelled before compilation.'},
         'actual_value_checks_every_sample': True, 'guard_skipping': False, 'deferred_values': ['Frequency', 'Delay'],
         'source_identity': {'tokens': ['source use identity', 'source driver use identity'],
             'native_source_reset_allowed': True, 'source_uninit_allowed': False,
