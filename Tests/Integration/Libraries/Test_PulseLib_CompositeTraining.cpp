@@ -93,7 +93,7 @@ public:
     std::map<std::string,ValidatedProbeMeasurement> observedScalars;
     std::vector<double> groupBegins;
     unsigned frequency;std::size_t rawSamples=0,preparations=0,serviceAttemptAtConstruction=0;
-    NativeCompositeFixture(unsigned hz=2000,bool merged=false,std::size_t groupBudget=64,bool bindC0=false,bool n0=false,bool connectedNeed=false,std::size_t dimension=2,double wallBudget=0.,bool distinctAttachments=false,double probeDuration=0.,int maximumCableLength=8,int initialFirstInputSynapses=1):frequency(hz) {
+    NativeCompositeFixture(unsigned hz=2000,bool merged=false,std::size_t groupBudget=64,bool bindC0=false,bool n0=false,bool connectedNeed=false,std::size_t dimension=2,double wallBudget=0.,bool distinctAttachments=false,double probeDuration=0.,int maximumCableLength=8,int initialFirstInputSynapses=1,const NativeModelSpec* mainSpec=nullptr,double mainCapacity=0.):frequency(hz) {
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;environment=core.environment;
         environment->DestroyModel();environment->SetUseIndTimeStepFlag(false);environment->GetTime().SetTime(0);
         Require(environment->CreateModel("NModel"),"composite_fixture_model");model=dynamic_pointer_cast<UNet>(environment->GetModel());
@@ -101,6 +101,11 @@ public:
         const auto* test=::testing::UnitTest::GetInstance()->current_test_info();
         StorageProfileSpec profile;profile.name=std::string(test->test_suite_name())+"_"+test->name();
         profile.frequencyHz=hz;profile.neuronBaseClass="NSPNeuronGen";profile.initialThreshold=1.;
+        if(mainSpec){
+            for(auto& ch:profile.name)if(!((ch>='a' && ch<='z') || (ch>='A' && ch<='Z') || (ch>='0' && ch<='9') || ch=='_'))ch='_';
+            Require(mainCapacity==1e-9 || mainCapacity==25e-12,"main_dendritic_capacity");
+            profile.body.feedbackGain=2.;profile.body.excChannel.capacity=mainCapacity;profile.body.inhChannel.capacity=mainCapacity;
+        }
         const auto registered=RegisterStorageProfile(core.storage,environment,profile);
         owner=dynamic_pointer_cast<Owner>(core.storage->TakeObject(branch?"NNeuronTimeLearnerBranch":"NNeuronTimeLearner"));
         Require(bool(owner),"composite_fixture_owner");owner->Name="Learner";owner->SetGlobalTimeStep(hz);
@@ -111,6 +116,8 @@ public:
         s.normalization=n0?Normalization::SynapseCount:Normalization::TipResistance;
         s.editPolicy.normalization=s.normalization;s.editPolicy.maximumCableLength=maximumCableLength;
         for(std::size_t i=0;i<dimension;++i){s.inputs.push_back({distinctAttachments?int(dimension-i):(i+1==dimension?1:2),i?1:initialFirstInputSynapses,{}});s.initialIsi.push_back(i?((merged && i==1)?.001:.08):.01);}
+        if(mainSpec){s=*mainSpec;s.neuronClass=registered.neuronClass;
+            Require(s.branch==branch && s.frequencyHz==hz && s.inputs.size()==dimension,"main_dendritic_fixture_spec");}
         modelSpec=s;
         const auto built=owner->ConstructNativeModel(s);Require(built.status==NativeModelBuildStatus::Constructed,built.reason.c_str());
         model->Init();model->Reset();
@@ -5725,3 +5732,5 @@ TEST(NativeDeclaredEnvelopeFoundation,Classic2000Rs){DeclaredEnvelopeNativeFound
 TEST(NativeDeclaredEnvelopeFoundation,Branch2000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(2000,false);}
 TEST(NativeDeclaredEnvelopeFoundation,Classic20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(20000,false);}
 TEST(NativeDeclaredEnvelopeFoundation,Branch20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(20000,false);}
+
+#include "../Support/DendriticMainTraining.inc"
