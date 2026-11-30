@@ -18,7 +18,7 @@ CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-BRANCH='work/axone_timelearner/26-main-evaluation-audit'
+BRANCH='work/axone_timelearner/28-main-evaluation-lineage'
 
 
 def git(repo,*args,payload=None):
@@ -51,7 +51,8 @@ def main():
         names.update([SCRIPTS+'generate_main_axone_evaluation_source.py',SCRIPTS+'Prepare-Server15MainEvaluationSource.py',
             'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
             'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
-            SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py'])
+            SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py',
+            SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
             repo,commit,relative=ROOT,a.root_commit,name
@@ -108,15 +109,15 @@ def main():
         assert counts=={'ns':130,'rs':130} and len(mutations)==9
         protocol=json.loads((generated/generator.PROTOCOL).read_bytes());admission=json.loads((generated/generator.ADMISSION).read_bytes())
         assert protocol['runtime_execution_allowed'] is False and len(protocol['expected_test_ids'])==260
-        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==6 and admission['model_calculate_called_by_tests'] is False
-        package=out/'main-axone-evaluation-source-v2.zip'
+        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==9 and admission['model_calculate_called_by_tests'] is False
+        package=out/'main-axone-evaluation-source-v3.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED) as archive:
             for name in files:archive.writestr(name[4:],(generated/name).read_bytes())
         state.update(complete=True,generated_files=263,generated_bytes=sum((generated/n).stat().st_size for n in files),
             maximum_file_bytes=max((generated/n).stat().st_size for n in files),bitwise_replay=True,
             domains=counts,unbound_conditions_rejected=260,synthetic_positive_and_negative_training_domains=520,
             mutation_controls=mutations,source_only_scope='Synthetic in-memory binding tests only; no real parent binding or model execution',
-            source_protocol_tests=260,admission_cpp_tests_declared_not_run=6,
+            source_protocol_tests=260,admission_cpp_tests_declared_not_run=9,
             package={'path':str(package),'bytes':package.stat().st_size,'sha256':hashlib.sha256(package.read_bytes()).hexdigest()})
     except Exception:state['failure']=traceback.format_exc()
     full=out/'preparation.json';full.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

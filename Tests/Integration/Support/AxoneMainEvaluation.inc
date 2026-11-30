@@ -30,6 +30,16 @@ TEST(P6MainPlan,RejectsChangedFingerprint){auto e=MainEvaluationDomainFixture();
     EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPlan(e.config,e.input,e.corpus),std::runtime_error);}
 TEST(P6MainPlan,RejectsMissingTrainingAudit){auto e=MainEvaluationDomainFixture();auto b=e.config["training_binding"].toObject();b["analysis_complete"]=false;e.config["training_binding"]=b;
     EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPlan(e.config,e.input,e.corpus),std::runtime_error);}
+// Shape confirmed against accepted analysis manifest d217ae21... on .15.
+// This is a status-schema fixture; it creates no native artifact or model.
+QJsonObject StandardAnalysisStatusFixture(){return QJsonObject{{"role","analysis"},{"analysis_complete",true},
+    {"process_closure","not_captured_for_auxiliary_analysis_process"},{"scientific_verdict",QJsonValue()}};}
+TEST(P6MainPlan,AdmitsStandardAnalysisStatus){const auto s=StandardAnalysisStatusFixture();
+    EXPECT_NO_THROW(NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(s,false));}
+TEST(P6MainPlan,RejectsAnalysisStatusForNative){const auto s=StandardAnalysisStatusFixture();
+    EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(s,true),std::runtime_error);}
+TEST(P6MainPlan,RejectsIncompleteAnalysisStatus){auto s=StandardAnalysisStatusFixture();s["analysis_complete"]=false;
+    EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(s,false),std::runtime_error);}
 
 class AxoneMainEvaluation:public AxoneLocalM4Evaluation {
 protected:
@@ -51,12 +61,10 @@ protected:
             !relative.contains('\\') && QDir::cleanPath(relative)==relative,"main_eval_parent_pointer_path");
         const auto raw=Read(data.filePath(relative));const auto value=Json(raw);const auto status=value["status"].toObject();
         Need(NmsdkTests::MainPlanSha256(record["sha256"].toString()) && Sha(raw)==record["sha256"].toString() &&
-            value["manifest"].toObject()["sha256"]==record["manifest_sha256"] && status["complete"]==QJsonValue(true) &&
+            value["manifest"].toObject()["sha256"]==record["manifest_sha256"] &&
             value["archive_id"]==QJsonValue("7d37d9df-beda-4bdd-9cc2-7068e364f154") && value["volume_serial"]==QJsonValue("CC129017"),
             "main_eval_parent_pointer_changed");
-        if(native)Need(status["role"]==QJsonValue("native") && status["native_checks_passed"]==QJsonValue(true) &&
-            status["process_closure"]==QJsonValue("bound_windows_job_closed"),"main_eval_closed_training_process_required");
-        else Need(status["role"]==QJsonValue("analysis") && status["analysis_complete"]==QJsonValue(true),"main_eval_completed_training_audit_required");
+        NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(status,native);
         return value;
     }
 };
