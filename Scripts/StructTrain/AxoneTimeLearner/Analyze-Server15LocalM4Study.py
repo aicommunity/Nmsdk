@@ -9,8 +9,10 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
 import socket
 import sys
+import tempfile
 import traceback
 
 
@@ -127,6 +129,7 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--all-spans', action='store_true')
     parser.add_argument('--cold-pointer', type=Path)
+    parser.add_argument('--temporary-projections', action='store_true', help='Use declared E: scratch for shared-reader projections; retain complete native primary data.')
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
@@ -141,6 +144,7 @@ def main():
     result = {'kind': 'axone_all_spans_local_m4_training_analysis' if args.all_spans else 'axone_local_m4_training_analysis', 'schema_version': 1, 'analysis_complete': False,
               'scientific_verdict': None, 'classification_evaluated': False, 'model_executed': False,
               'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    scratch = None
     try:
         native_count = 11 if args.all_spans else 12
         gate, contract, pointer = helper.native_gate(data, args.gate_pointer, native_count, adapter, args)
@@ -211,6 +215,18 @@ def main():
         expected_tree = managed.protected_tree(old_meta['tree_model_identity'])
         expected_receiver = old_meta['receiver_model_identity']
         summaries, first_by_seed = [], {}
+        projection_root = output
+        if args.all_spans or args.temporary_projections:
+            scratch_base = data/'AnalysisScratch'; scratch_base.mkdir(exist_ok=True)
+            require(not scratch_base.is_symlink() and not scratch_base.is_junction(), 'p5_scratch_reparse_root')
+            scratch_base = scratch_base.resolve(strict=True)
+            scratch = Path(tempfile.mkdtemp(prefix=output.name+'-', dir=scratch_base)).resolve(strict=True)
+            require(scratch.parent == scratch_base and scratch.is_relative_to(data), 'p5_scratch_outside_own_scope')
+            projection_root = scratch
+            result.update(native_primary_retained=True, auxiliary_projection_inputs_retained=False,
+                temporary_projection_directory=str(scratch), temporary_projections_removed=False,
+                per_condition_projection_budget_bytes=2*1024**3,
+                projection_recipe='Shared-reader CSV removes only lt_decision/lt_output columns; wave CSV selects time/source/soma1..4; native full CSV/JSON and both payload hashes remain in the sealed native archive.')
         mutation_rows = mutation_entry = mutation_rules = mutation_core = None
         mutation_edit = mutation_delta = mutation_enabled = mutation_case = None
         config_paths = manifest['condition_paths']
@@ -223,6 +239,23 @@ def main():
                 'p5_all_spans_native_configuration_inventory_changed')
         for config_path in config_paths:
             case = read(source / config_path)
+            if args.all_spans:
+                require(case['kind'] == 'axone_all_spans_local_m4_condition' and case['runtime_execution_allowed'] is True and
+                        case['span_ms'] == span and case['source_isi_s'] == corpus['target']['isi_s'] and
+                        case['expected_source_ticks'] == corpus['target']['expected_source_ticks'], 'p5_all_spans_config_not_common_target')
+                declared = case['source_configuration_record']; original_raw = (source/declared['workspace_path']).read_bytes()
+                require(len(original_raw) == declared['bytes'] and hashlib.sha256(original_raw).hexdigest() == declared['sha256'],
+                        'p5_all_spans_source_configuration_changed')
+                original = json.loads(original_raw); projected_case = copy.deepcopy(case)
+                for name in ('source_configuration_record', 'cold_initialization_reference', 'expected_teacher_front_ticks', 'runtime_contract_id'):
+                    projected_case.pop(name)
+                projected_case.update(kind=original['kind'], runtime_execution_allowed=False)
+                require(projected_case == original and case['evaluation_corpus_sha256'] == hashlib.sha256(
+                    (source/case['evaluation_corpus_workspace_path']).read_bytes()).hexdigest(), 'p5_all_spans_bound_physics_or_corpus_changed')
+                teacher = case['teacher_first_isi_s']; width = case['source']['pulse_width_s']
+                require(teacher > sum(case['source_isi_s']) and case['expected_teacher_front_ticks'] == {
+                    'rising': [math.ceil(teacher*20000-1e-9)], 'falling': [math.ceil((teacher+width)*20000-1e-9)]},
+                    'p5_all_spans_teacher_projection_changed')
             case_base_id = Path(case['source_prototype_workspace_path']).stem if args.all_spans else case['id']
             folder = gate / ('native-gate/native/AxoneAllSpansLocalM4' if args.all_spans else 'native-gate/native/AxoneLocalM4') / case['id']
             study = read(folder / 'study.json')
@@ -276,11 +309,12 @@ def main():
                     == report['actual_presentations'] == report['requested_presentations']
                     and report['source_isi_s'] == case['source_isi_s'] and report['maximum_delay_ticks'] == 12000,
                     'p5_training_count_or_source_changed')
-            projected = output / case['id']
+            projected = projection_root / case['id']
             projected.mkdir()
             waves_root = projected / 'waves'
             waves_root.mkdir()
             captures, increments, first_raw = [], [], None
+            projection_bytes = 0
             seen_trials = set()
             latent, epoch = list(map(float, case['initial_delay_ticks'])), 0
             edits = [] if is_managed else report['edit_journal']
@@ -346,6 +380,9 @@ def main():
                     writer = csv.writer(stream)
                     writer.writerow(['time', 'stimulus', *[f'soma{i}' for i in range(4)]])
                     writer.writerows([[row['time'], row['source'], *[row[f'soma{i}'] for i in range(1, 5)]] for row in rows])
+                if scratch is not None:
+                    projection_bytes += projection.stat().st_size + projection.with_suffix('.json').stat().st_size + source_projection.stat().st_size
+                    require(projection_bytes <= 2*1024**3, 'p5_temporary_projection_budget_exceeded_primary_preserved')
                 audited = auditor.audit_axone_probe(packet, source_projection)
                 require(audited['valid_observation'] is valid, 'p5_shared_wave_audit_disagrees')
                 capture = {'purpose': metadata['purpose'], 'input': metadata['input_index'], 'valid': valid,
@@ -424,9 +461,16 @@ def main():
             graph_nodes = {node['path']: node for node in graph['model']['nodes']}
             archive_ticks = [math.floor(managed.scalar(graph_nodes[f'$.Axon.Leaf{i}.Delay1'], 'DelayTime') * 20000) for i in range(1, 5)]
             require(archive_ticks == last_ticks, 'p5_archive_delay_overlay_not_actual_final_values')
-            summaries.append({'id': case['id'], 'span_ms': span, 'method': case['method'], 'role': case['role'], 'presentations': len(index),
+            summaries.append({'id': case['id'], 'span_ms': span, 'method': case['method'], 'role': case['role'],
+                              'plasticity_enabled': case['plasticity_enabled'], 'initial_state_id': case_base_id.split('_', 1)[0], 'presentations': len(index),
                               'state': report['state'], 'exact': exact, 'initial_ticks': case['initial_delay_ticks'], 'final_ticks': last_ticks,
                               'details': detailed, 'first_trace_sha256': hashlib.sha256(first_raw).hexdigest()})
+            if scratch is not None:
+                actual = projected.resolve(strict=True)
+                require(actual.parent == scratch and actual.is_relative_to(data/'AnalysisScratch') and
+                        not any(p.is_symlink() or p.is_junction() for p in [actual, *actual.rglob('*')]),
+                        'p5_unsafe_temporary_projection_removal')
+                shutil.rmtree(actual)
         changed_entry = copy.deepcopy(mutation_entry)
         changed_entry['local_events'][0]['delay_increment_s'] += .001
         changed_edit = copy.deepcopy(mutation_edit)
@@ -449,8 +493,15 @@ def main():
                       actual_training_windows=sum(row['presentations'] for row in summaries),
                       actual_training_samples=sum(row['presentations'] for row in summaries)*30001,
                       native_manifest_sha256=pointer['manifest']['sha256'],
+                      native_pointer_archive_relative=args.gate_pointer.relative_to(data).as_posix(),
+                      native_pointer_sha256=hashlib.sha256(args.gate_pointer.read_bytes()).hexdigest(),
+                      windows_source_root=str(source), source_closure=runtime['source_closure'],
                       calibration_and_test_executed=False, prospective_corpus_native_readback_complete=False,
                       graph_import_replay_complete=False, figures_reviewed=False)
+        if scratch is not None:
+            require(scratch.parent == (data/'AnalysisScratch').resolve(strict=True) and not list(scratch.iterdir()) and
+                    not scratch.is_symlink() and not scratch.is_junction(), 'p5_temporary_root_not_empty_or_replaced')
+            scratch.rmdir(); result['temporary_projections_removed'] = True
     except Exception:
         result['failure'] = traceback.format_exc()
     (output / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')

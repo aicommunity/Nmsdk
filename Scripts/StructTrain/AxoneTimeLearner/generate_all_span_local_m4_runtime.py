@@ -8,6 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -21,7 +22,8 @@ OLD_PROTOCOL = BASE+'/protocols/P5-local-m4-training-v6.json'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 OWN = [SCRIPTS+n for n in ('generate_all_span_local_m4_runtime.py', 'Prepare-Server15AllSpanRuntime.py',
     'Validate-Server15AllSpanLocalM4.ps1', 'run_all_span_local_gate.py', 'Analyze-Server15ColdFeedback.py',
-    'Analyze-Server15LocalM4Study.py', 'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py',
+    'Analyze-Server15LocalM4Study.py', 'Analyze-Server15AllSpanLocalM4.py', 'generate_all_span_local_m4_source.py',
+    'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py',
     'main_capacity.py', 'main_execution_budget.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4Protocol.ru.md',
         'Scripts/StructTrain/TimeLearner/native_gate_inputs.py']
@@ -78,6 +80,8 @@ def limits(training):
 
 def generate(a):
     need(socket.gethostname().upper() == 'AQUA3060', 'server15_required')
+    need(re.fullmatch('[0-9a-f]{40}', a.root_commit) is not None, 'all_spans_binding_source_commit')
+    os.environ['PATH'] = str(Path(GIT).parent)+os.pathsep+os.environ.get('PATH', '')
     root = a.source_root.resolve(strict=True); data = a.data_root.resolve(strict=True)
     output = a.output_root.resolve(); need(not output.exists(), 'fresh_all_spans_runtime_output_required')
     for path, expected in ((a.archive_adapter, a.archive_adapter_sha256), (a.gate_helper, a.gate_helper_sha256)):
@@ -114,7 +118,7 @@ def generate(a):
          'all_spans_capacity_pool_wrong_storage')
     with pool.transaction() as db:
         quantities = pool.quantities(db)
-    need(quantities['capacity_bytes']-quantities['reserved_bytes']-quantities['committed_bytes'] >= 3*1024**3,
+    need(quantities['capacity_bytes']-quantities['reserved_bytes']-quantities['committed_bytes'] >= 4*1024**3,
          'all_spans_capacity_has_no_room_for_one_training_batch')
     policy = {'registry_directory': str(pool.directory), 'capability_record': record(pool.directory/'capability.json')}
     manifest = read(root/(SOURCE+'/manifest.json')); rows = manifest['conditions']
@@ -169,6 +173,7 @@ def generate(a):
         ('archive_marker', data/'archive.root.json'), ('receiver_archive', archive),
         ('cold_analysis_pointer', a.cold_analysis_pointer), ('cold_native_pointer', a.cold_native_pointer))]
     common = {'schema_version': 1, 'test_target': 'Test_PulseLib_StorageComponents', 'source_records': records,
+        'archive_id': a.archive_id, 'data_root': str(data),
         'preparation_source_commit': a.root_commit, 'runtime_execution_allowed': True,
         'cold_initialization_reference': reference, 'external_data_inputs': external, 'capacity_policy': policy,
         'runtime_configurations_total': 50, 'classification_evaluated': False, 'scientific_result': None,
