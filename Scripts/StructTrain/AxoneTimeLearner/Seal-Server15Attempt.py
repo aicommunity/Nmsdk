@@ -127,6 +127,7 @@ def terminal(attempt, role):
                                         "axone_network_archive_analysis", "axone_local_training_analysis", "axone_main_training_analysis", "axone_main_evaluation_analysis",
                                         "axone_main_canonical_phase_analysis",
                                         "axone_arbor_archive_sandbox_analysis",
+                                        "axone_arbor_archive_sandbox_figures",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
