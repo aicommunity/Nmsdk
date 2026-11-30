@@ -22,3 +22,16 @@ foundation-v2, local-m4-foundation-v3 и dendritic-policy-v1 прошло.
 производителей. Каждый процесс запускается через Win32_Process.Create
 с собственным файловым журналом. Старые состояния и отказы сохраняются.
 Автоматических повторов научных условий нет.
+
+Три ValidateOnly выполнены на .15, все validation_complete=true.
+Очереди 02 созданы и проверены: post-foundation PID 3164,
+main-axone-admission PID 16520, followup PID 1900. В 12:48:09 UTC
+post-foundation начал контроллер local-m4 для исходного f86f527e.
+Подтверждены подготовка нового SDK и состояние running_local-m4;
+два других процесса ожидают своих новых предшественников. В момент
+контрольного снимка native-модель ещё не стартовала; подготовка
+и сборка P5 не выдаются за выполненный опыт.
+
+Квитанции:
+[SequenceRecoveryLaunch-20261130.json](SequenceRecoveryLaunch-20261130.json),
+[SequenceRecoveryCheckpoint-20261130.json](SequenceRecoveryCheckpoint-20261130.json).
