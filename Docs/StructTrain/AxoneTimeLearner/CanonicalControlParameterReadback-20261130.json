@@ -1,0 +1,51 @@
+{
+  "kind": "axone_canonical_control_parameter_readback",
+  "schema_version": 1,
+  "complete": true,
+  "model_executed": false,
+  "native_manifest_sha256": "e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02",
+  "producer_sha256": "614adf383f842bab07c94453cb3b8b172d64669f95753c3461d571ff45020aeb",
+  "learned_archive_raw_sha256": "3ed00efbc6485821fb0ccf05a848744aa59acd4e65d05d12cf20baf3ad5aa5cc",
+  "graph_identity_sha256": "7a895786dd2ed2d0d783b750a7e574e15e743752ccbf686c1ab6d9b137d641f1",
+  "training_state": "Exact",
+  "actual_training_presentations": 14,
+  "model_epoch": 3,
+  "initial_synapses_per_bank": 1,
+  "maximum_synapses": 128,
+  "maximum_training_presentations": 128,
+  "banks": [
+    {
+      "path": "$.Neuron.Dendrite1_1",
+      "synapses": 1,
+      "resistance_ohm": 86000000.0,
+      "capacity_f": 2.5e-11,
+      "internode_delay_s": 0.027000000000000003,
+      "internode_delay_ticks": 540
+    },
+    {
+      "path": "$.Neuron.Dendrite2_1",
+      "synapses": 1,
+      "resistance_ohm": 86000000.0,
+      "capacity_f": 2.5e-11,
+      "internode_delay_s": 0.022750000000000003,
+      "internode_delay_ticks": 455
+    },
+    {
+      "path": "$.Neuron.Dendrite3_1",
+      "synapses": 1,
+      "resistance_ohm": 86000000.0,
+      "capacity_f": 2.5e-11,
+      "internode_delay_s": 0.014650000000000002,
+      "internode_delay_ticks": 293
+    },
+    {
+      "path": "$.Neuron.Dendrite4_1",
+      "synapses": 1,
+      "resistance_ohm": 86000000.0,
+      "capacity_f": 2.5e-11,
+      "internode_delay_s": 0.002,
+      "internode_delay_ticks": 40
+    }
+  ],
+  "conclusion": "Both initial and final receiving banks have Ns=1; 128 is a limit, not an initial count. Preserve the fresh Exact requirement for the frozen positive control."
+}
