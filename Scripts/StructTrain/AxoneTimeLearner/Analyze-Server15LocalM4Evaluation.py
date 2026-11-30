@@ -116,7 +116,7 @@ def main():
               'model_executed': False, 'scientific_verdict': None, 'producer_sha256': sha(Path(__file__).read_bytes())}
     try:
         gate, contract, pointer = helper.native_gate(data, args.gate_pointer, 12, adapter, args)
-        require(contract['kind'] == 'axone_local_m4_evaluation_contract' and contract['protocol_id'] == 'P6-local-m4-evaluation-v3'
+        require(contract['kind'] == 'axone_local_m4_evaluation_contract' and contract['protocol_id'] == 'P6-local-m4-evaluation-v4'
                 and contract['model_execution_allowed'] is True, 'm4_eval_runnable_contract_required')
         runtime = read(gate / 'runtime.json')
         source = Path(runtime['windows_source_root']).resolve(strict=True)
@@ -143,7 +143,7 @@ def main():
         parent_analysis = read(data / read(parent_analysis_pointer)['attempt_relative'] / 'result.json')
         require(parent_native['manifest']['sha256'] == inputs['native_manifest_sha256']
                 and parent_contract['kind'] == 'axone_local_m4_training_contract'
-                and parent_contract['protocol_id'] == 'P5-local-m4-training-v3'
+                and parent_contract['protocol_id'] == 'P5-local-m4-training-v4'
                 and read(parent_analysis_pointer)['manifest']['sha256'] == inputs['analysis_manifest_sha256']
                 and parent_analysis['kind'] == 'axone_local_m4_training_analysis'
                 and parent_analysis['analysis_complete'] is True and parent_analysis['native_manifest_sha256'] == inputs['native_manifest_sha256'],

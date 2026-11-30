@@ -50,6 +50,7 @@ def source_paths():
             'Tests/Integration/Libraries/CMakeLists.txt',
             'Scripts/StructTrain/AxoneTimeLearner/generate_local_m4_contract.py',
             'Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15LocalM4Foundation.py',
+            'Scripts/StructTrain/AxoneTimeLearner/Read-Server15CanonicalControlParameters.py',
             'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py',
             'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py',
             'Scripts/StructTrain/AxoneTimeLearner/Validate-Server15LocalM4Study.ps1',
@@ -63,6 +64,8 @@ def source_paths():
             core + 'TimeLearner/ModelIdentity.h',
             'Scripts/StructTrain/TimeLearner/native_evidence.py',
             'Docs/StructTrain/AxoneTimeLearner/LocalM4ComparisonProtocol.ru.md',
+            'Docs/StructTrain/AxoneTimeLearner/CanonicalControlParameterCorrection-20261130.ru.md',
+            'Docs/StructTrain/AxoneTimeLearner/CanonicalControlParameterReadback-20261130.json',
             *[core + name for name in ('NNeuronAxoneTimeLearner.cpp', 'NDatasetMatrix.cpp', 'NDatasetBase.cpp',
                 'NPulseGenerator.cpp', 'TimeLearner/AxoneLocalTraining.h', 'TimeLearner/AxoneLocalTraining.cpp',
                 'TimeLearner/AxoneLocalTimingRule.h', 'TimeLearner/AxoneLocalTimingRule.cpp',
@@ -140,14 +143,17 @@ def main():
         records.append({'workspace_path': path, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     ids = ['AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork']
     ids += ['P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/' + row[0] for row in conditions()]
-    freeze(BASE + '/protocols/P5-local-m4-training-v3.json', {
-        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v3',
-        'previous_protocol_id': 'P5-local-m4-training-v2',
+    freeze(BASE + '/protocols/P5-local-m4-training-v4.json', {
+        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v4',
+        'previous_protocol_id': 'P5-local-m4-training-v3',
         'foundation_root_commit': '6d672d96bee3cc0e0ed0d1794a9b192e39e8b386',
         'required_foundation_analysis_id': 'foundation-full-6d672d96-01-integration-analysis-01',
-        'revision': 'Keep every physical condition and training rule; remove the unsupported success assumption for the historical-delay control transferred from Ns=128 to Ns=1. A fresh certificate alone determines Exact; negative outcomes remain data.',
-        'historical_delay_control': {'source_training_initial_synapses': 128, 'current_receiving_synapses': 1,
-            'positive_result_assumed': False, 'fresh_verification_required_for_exact': True,
+        'revision': 'Correct the unexecuted v3 interpretation: the accepted Train archive has initial and final Ns=1, not 128. Restore the frozen positive control with mandatory fresh Exact; physical conditions and learning rules remain unchanged.',
+        'historical_delay_control': {'source_training_initial_synapses': 1, 'source_training_final_synapses': [1, 1, 1, 1],
+            'source_training_maximum_synapses': 128, 'source_training_maximum_presentations': 128,
+            'current_receiving_synapses': 1, 'positive_control': True, 'fresh_verification_required_for_exact': True,
+            'native_manifest_sha256': 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02',
+            'learned_archive_raw_sha256': '3ed00efbc6485821fb0ccf05a848744aa59acd4e65d05d12cf20baf3ad5aa5cc',
             'maximum_presentations': 9, 'frozen_parameters_required': True},
         'status': 'source_prepared', 'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': ids,
         'source_records': records, 'condition_networks': 11, 'managed_conditions': 2,

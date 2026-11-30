@@ -378,10 +378,10 @@ TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
         const auto reportRaw=QJsonDocument(report).toJson();files.Write("training.json",reportRaw);Need(n>0 && report["actual_presentations"].toInt()==int(n),"p5_actual_count_mismatch");
         summary["training_complete"]=trained;summary["training_state"]=report["state"];summary["training_presentations"]=int(n);
         summary["final_delay_ticks"]=Ticks();summary["index"]=index;
-        // Historical delays came from a different receiving synapse count.
-        // Preserve their measured outcome here; their success is not assumed.
-        if(c["role"]==QJsonValue("prealigned_frozen_control"))
-            Need(n<=9 && (report["state"]==QJsonValue("InvalidObservation") || n==9),"p5_historical_delay_control_window_count");
+        // The accepted frozen Train archive retains Ns=1 and Rs=86 MOhm
+        // on every receiving bank. Its delays form a positive control here;
+        // the local trainer still needs its own fresh certificate.
+        if(c["role"]==QJsonValue("prealigned_frozen_control"))Need(trained && n==9,"p5_prealigned_control_not_fresh_exact");
         const auto before=InspectAxoneNativeModel(b);trainer->CancelSession("p5_freeze");model->DelComponent("Trainer",true);trainer=0;
         for(unsigned i=0;i<feedback.routes.size();++i){const auto name="Feedback"+std::to_string(i+1);
             Need(model->BreakLink(feedback.teacherDataset?"Teacher.Generator1":"Neuron","Output",name,"Input"),"p5_feedback_unlink_failed");
