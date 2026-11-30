@@ -21,7 +21,7 @@ LEVELS_BP = (50, 100, 200, 500)
 F = 20000
 MINIMUM = 40
 TAIL = 30000
-ENGINEERING_PATH = BASE+'/protocols/P7-long-stream-readout-v1.json'
+ENGINEERING_PATH = BASE+'/protocols/P7-long-stream-readout-v2.json'
 ENGINEERING_TESTS = ['AxoneReadoutCheck.'+name for name in (
     'ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues',
     'LongWindowsRequireAnExplicitBoundBeforeObserving',
@@ -33,6 +33,8 @@ ENGINEERING_TESTS = ['AxoneReadoutCheck.'+name for name in (
     'IncompleteWindowSinkFailureAndReusedTrialRemainInvalid')]
 CODE = ['CMakeLists.txt', 'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp',
     'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py',
+    'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LongStreamReadout.py',
+    'Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp']
@@ -293,7 +295,7 @@ def generate(source, output):
         raw = (source/name).read_bytes().replace(b'\r\n', b'\n')
         records.append({'workspace_path': name, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': sha(raw)})
     files[ENGINEERING_PATH] = encoded({'kind': 'axone_long_stream_readout_contract', 'schema_version': 1,
-        'protocol_id': 'P7-long-stream-readout-v1', 'test_target': 'Test_PulseLib_StorageComponents',
+        'protocol_id': 'P7-long-stream-readout-v2', 'test_target': 'Test_PulseLib_StorageComponents',
         'runtime_execution_allowed': True, 'expected_test_ids': ENGINEERING_TESTS,
         'source_records': records, 'maximum_wall_seconds': 1800, 'maximum_memory_bytes': 4294967296,
         'maximum_expected_primary_bytes': 536870912, 'native_execution_performed': False,

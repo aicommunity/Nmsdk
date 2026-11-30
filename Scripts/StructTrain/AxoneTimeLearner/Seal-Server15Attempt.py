@@ -140,6 +140,7 @@ def terminal(attempt, role):
                                         "axone_all_spans_local_m4_training_analysis", "axone_all_spans_local_m4_initialization_analysis",
                                         "axone_all_spans_local_m4_training_summary",
                                         "axone_local_feedback_m4_control_analysis",
+                                        "axone_long_stream_readout_analysis", "axone_all_spans_robustness_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_summary",
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
