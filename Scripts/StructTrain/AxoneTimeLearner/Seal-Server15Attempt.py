@@ -113,7 +113,7 @@ def terminal(attempt, role):
                 "scientific_verdict": None}
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",
