@@ -55,7 +55,9 @@ passive-transfer-full-9db86b41-01. В объявленных 36 тестах э�
 Пассивная часть независимо обработана без нового расчёта:
 analysis_complete=true, audited_scope_cases=36, проверены все
 600020 фактических отсчётов. Её архив также запечатан и повторно
-проверен. Совместная приёмка 143 случаев остаётся открытой до
-исправления сравнения полных замороженных откликов и успешного join.
+проверен. После двух исторических контролей и явной корректировки
+протокола source-analysis-03 и итоговый join прошли. Совместный аудит
+143 случаев завершён без повторения интеграционной модели.
+Подробности — [HistoricalRecognitionReferenceProtocol.ru.md](HistoricalRecognitionReferenceProtocol.ru.md).
 Компактная серверная сводка —
 [FoundationClosureRecovery-20261130.json](FoundationClosureRecovery-20261130.json).
