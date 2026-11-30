@@ -85,6 +85,59 @@ def check_legacy_inventory(actual, expected):
     require(actual == expected, 'joint_legacy_payload_inventory_changed')
 
 
+def corrected_recognition_reference(args,data,adapter,helper,native_pointer,dendrite,dendritic_pointer):
+    require(args.combined_foundation and args.recognition_reference_pointer and args.correction_protocol,
+            'recognition_correction_requires_explicit_combined_scope')
+    correction=read(args.correction_protocol)
+    require(correction.get('kind')=='axone_foundation_recognition_reference_correction' and
+            correction.get('schema_version')==1 and
+            correction.get('protocol_id')=='P2-foundation-recognition-reference-correction-v1' and
+            correction.get('corrected_auditor_sha256')==sha(Path(__file__).read_bytes()) and
+            correction.get('foundation_native_manifest_sha256')==native_pointer['manifest']['sha256'] and
+            correction.get('previous_reference_manifest_sha256')==dendritic_pointer['manifest']['sha256'] and
+            correction.get('posthoc_protocol_correction') is True and
+            correction.get('full_passive_reexecution_allowed') is False,
+            'recognition_correction_declaration_changed')
+    prior=correction['failed_original_source_analysis']
+    require(prior['archive_relative']=='Seals/foundation-full-6d672d96-01-source-analysis-01/pointer.archive.json',
+            'recognition_correction_wrong_original_failure')
+    failed_path=data/prior['archive_relative']
+    require(sha(failed_path.read_bytes())==prior['sha256'],'recognition_correction_original_failure_changed')
+    adapter.verify(argparse.Namespace(data_root=data,archive_id=args.archive_id,verify_pointer=failed_path,
+                                     maximum_bytes=4*1024**3,maximum_files=20000))
+    failed=read(failed_path)
+    require(failed['status']['role']=='analysis' and failed['status']['analysis_complete'] is False and
+            failed['manifest']['sha256']==prior['manifest_sha256'],'recognition_correction_original_not_failed')
+    missing=['native-gate/native-composite/package6-recognition/'+family+'/whole-target-trial.json'
+             for family in ('classic','branch')]
+    old_manifest=read(data/dendritic_pointer['manifest_relative'])
+    require(correction['missing_previous_members']==missing and
+            all(name not in old_manifest['files'] and not (dendrite/name).exists() for name in missing),
+            'recognition_correction_missing_reference_not_demonstrated')
+    declared=correction['replacement_reference']
+    require(declared['archive_relative']=='Seals/historical-recognition-reference-full-9db86b41-01/pointer.archive.json' and
+            args.recognition_reference_pointer.resolve(strict=True)==(data/declared['archive_relative']).resolve(strict=True) and
+            sha(args.recognition_reference_pointer.read_bytes())==declared['sha256'],
+            'recognition_correction_replacement_pointer_changed')
+    reference,recipe,pointer=helper.native_gate(data,args.recognition_reference_pointer,2,adapter,args)
+    require(pointer['manifest']['sha256']==declared['manifest_sha256'] and
+            recipe['kind']=='axone_historical_recognition_reference_contract' and
+            recipe['protocol_id']=='P2-historical-recognition-reference-v1' and
+            recipe['expected_test_ids']==[
+                'NativeCandidateWindowSource6Recognition.ClassicFrozenWholePatternKeepsSourceExactSeparate',
+                'NativeCandidateWindowSource6Recognition.BranchFrozenWholePatternKeepsSourceExactSeparate'] and
+            recipe['reference_source_commit']=='9db86b414e900878efb9d8de376d986e8d8aedd5' and
+            recipe['reference_capture_producer_sha256']==correction['reference_capture_producer_sha256'],
+            'recognition_correction_replacement_scope_changed')
+    previous=read(dendrite/'result.json');new=read(reference/'result.json')
+    require(new['source_commit']==previous['source_commit']=='9db86b414e900878efb9d8de376d986e8d8aedd5' and
+            new['runtime_fingerprint']==previous['runtime_fingerprint'] and
+            read(reference/'runtime.json')['source_closure']==read(dendrite/'runtime.json')['source_closure'],
+            'recognition_correction_previous_sdk_or_runtime_not_identical')
+    return reference,{'declaration_sha256':sha(args.correction_protocol.read_bytes()),
+                      'declaration':correction,'replacement_manifest_sha256':pointer['manifest']['sha256']}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('data-root', 'gate-pointer', 'pilot-pointer', 'dendritic-pointer',
@@ -93,6 +146,8 @@ def main():
     for name in ('archive-id', 'archive-adapter-sha256', 'gate-helper-sha256'):
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--combined-foundation', action='store_true')
+    parser.add_argument('--recognition-reference-pointer',type=Path)
+    parser.add_argument('--correction-protocol',type=Path)
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
@@ -112,7 +167,7 @@ def main():
         runtime = read(gate / 'runtime.json')
         source = Path(runtime['windows_source_root']).resolve(strict=True)
         if args.combined_foundation:
-            scope_path = Path(__file__).with_name('foundation_contract.py')
+            scope_path = source/'Scripts/StructTrain/AxoneTimeLearner/foundation_contract.py'
             scopes = module(scope_path, sha(scope_path.read_bytes()), 'foundation_source_scope')
             contract = scopes.scope_contract(contract, 'source_binding', source)
         pilot, _, pilot_pointer = helper.native_gate(data, args.pilot_pointer, 6, adapter, args)
@@ -126,6 +181,10 @@ def main():
                 and dendritic_pointer['attempt_relative'] == 'NativeChecks/passive-transfer-full-9db86b41-01'
                 and dendritic_contract['kind'] == 'passive_dendritic_transfer_contract'
                 and dendritic_contract['protocol_id'] == 'P3-passive-transfer-v5', 'source_guard_baseline_changed')
+        recognition_reference=dendrite;correction=None
+        if args.recognition_reference_pointer is not None or args.correction_protocol is not None:
+            recognition_reference,correction=corrected_recognition_reference(
+                args,data,adapter,helper,pointer,dendrite,dendritic_pointer)
         sys.path.insert(0, str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         require(source_closure(source) == runtime['source_closure'], 'source_guard_sdk_changed')
@@ -208,7 +267,7 @@ def main():
         frozen_reference = None
         for method in ('classic', 'branch'):
             relative = Path('native-gate/native-composite/package6-recognition') / method / 'whole-target-trial.json'
-            raw, prior = (gate / relative).read_bytes(), (dendrite / relative).read_bytes()
+            raw, prior = (gate / relative).read_bytes(), (recognition_reference / relative).read_bytes()
             frozen[method] = check_frozen(raw, prior)
             frozen_raw, frozen_reference = raw, prior
             negative = read(gate / 'native-gate/native-composite/typed-source-guard' / method / 'one-ulp-source.json')
@@ -253,6 +312,7 @@ def main():
                       legacy_native_manifest_sha256=baseline_pointer['manifest']['sha256'],
                       legacy_analysis_manifest_sha256=baseline_analysis_pointer['manifest']['sha256'],
                       unchanged_legacy_payloads=legacy_payloads, P8_complete=False,
+                      recognition_reference_correction=correction,
                       speedup_claimed=False, training_performed=False)
     except Exception:
         result['failure'] = traceback.format_exc()
