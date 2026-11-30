@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_closed_cadence_COn_and_fourth_progress",
   "schema_version": 1,
-  "UTC": "2026-11-30T16:16:24.440804+00:00",
+  "UTC": "2026-11-30T16:26:14.168768+00:00",
   "goal_complete": false,
   "accepted_stages": [
     0
@@ -3903,5 +3903,940 @@
       "reason": "283 exceeds production renderer limit256.",
       "resolution": "Fresh attempt predeclares two batches256 cadence observations and27 new-foil observations; full condition set retained."
     }
-  ]
+  ],
+  "Elder_saved_Classic_Rs_pair": {
+    "execution": "completed",
+    "same_matrix": true,
+    "new_cold_Train_claimed": false,
+    "training_outcome_not_reclassified": true,
+    "recognition": {
+      "terminal.json": {
+        "execution": "completed",
+        "cases": 2,
+        "result": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/result.json",
+          "sha256": "9b3479643c3e1dedf1a3325a10456b28691070be43d1aa5552f178baf4c983d6",
+          "size": 44664
+        },
+        "external_primaries": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4",
+        "UTC": "2026-11-30T16:06:15.519663+00:00",
+        "scientific_verdict": null
+      },
+      "cases": [
+        {
+          "case": "candidate-Classic-Rs",
+          "original_training_outcome": "budget_exhausted",
+          "phases": [
+            {
+              "phase": "baseline",
+              "execution": "completed",
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 1,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 0.0,
+                "foil_response_rate": 0.0
+              },
+              "model_revision": "b1257b5e423d6654dec2af0a22ad953fc8f37f2c6db8c96a26c461c7eaca2a7e",
+              "threshold": 100.0,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-baseline/native/execution.json",
+                "sha256": "33d8df624f7d8a46cbd87a09b8317aabc9b50ba2532cbb41cd97f8c8d9df99fd",
+                "size": 3383
+              }
+            },
+            {
+              "phase": "threshold"
+            },
+            {
+              "phase": "confirmation",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+              "threshold": 0.025281886382090682,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-confirmation/native/execution.json",
+                "sha256": "db1547a03afd6a7177e297d5d765f164a3cc524e40593eaa4273919c95470e27",
+                "size": 3387
+              }
+            },
+            {
+              "phase": "frozen-test",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+              "threshold": 0.025281886382090682,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test/native/execution.json",
+                "sha256": "726e981ef394ad0fc56b08556d16e091d16d99d91879ace3c3a86d436c315b24",
+                "size": 3386
+              }
+            }
+          ]
+        },
+        {
+          "case": "baseline-Classic-Rs",
+          "original_training_outcome": "budget_exhausted",
+          "phases": [
+            {
+              "phase": "baseline",
+              "execution": "completed",
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 1,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 0.0,
+                "foil_response_rate": 0.0
+              },
+              "model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
+              "threshold": 100.0,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-baseline/native/execution.json",
+                "sha256": "50838fb7c39c9952cc87722ff378991105850517b373e7cad8b70f3b98ac1fb3",
+                "size": 3382
+              }
+            },
+            {
+              "phase": "threshold"
+            },
+            {
+              "phase": "confirmation",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+              "threshold": 0.014648689129358891,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-confirmation/native/execution.json",
+                "sha256": "0469606aa3f4a81aae7cea86b5d5e2bfbacf53a3b918608f5f41e90b7c28c763",
+                "size": 3386
+              }
+            },
+            {
+              "phase": "frozen-test",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+              "threshold": 0.014648689129358891,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test/native/execution.json",
+                "sha256": "df0ce7c68b33b3d8c69e6744a80838661499b25b3b9a5400eeba7d5a7648da34",
+                "size": 3385
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "actual_physics_and_timing": {
+      "cases": [
+        {
+          "case": "candidate-Classic-Rs",
+          "parameters": [
+            {
+              "length": 241,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            {
+              "length": 201,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+          "threshold": 0.025281886382090682,
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "target_stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "target_spike_times": [
+            0.493
+          ],
+          "target_first_event_minus_last_input": 0.0030000000000000027,
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test",
+            "source_model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.493
+                ],
+                "spike_times_from_last_input": [
+                  0.0030000000000000027
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  0.493
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.4945
+                ],
+                "spike_times_from_last_input": [
+                  0.0015000000000000568
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  12.4945
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_with_at_or_after_last_output": [
+              "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "source_execution": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test/native/execution.json",
+            "sha256": "726e981ef394ad0fc56b08556d16e091d16d99d91879ace3c3a86d436c315b24",
+            "size": 3386
+          }
+        },
+        {
+          "case": "baseline-Classic-Rs",
+          "parameters": [
+            {
+              "length": 238,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 198,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+          "threshold": 0.014648689129358891,
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "target_stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "target_spike_times": [
+            0.4935
+          ],
+          "target_first_event_minus_last_input": 0.003500000000000003,
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test",
+            "source_model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.4935
+                ],
+                "spike_times_from_last_input": [
+                  0.003500000000000003
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  0.4935
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.496
+                ],
+                "spike_times_from_last_input": [
+                  0.0030000000000001137
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  12.496
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_with_at_or_after_last_output": [
+              "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "source_execution": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test/native/execution.json",
+            "sha256": "df0ce7c68b33b3d8c69e6744a80838661499b25b3b9a5400eeba7d5a7648da34",
+            "size": 3385
+          }
+        }
+      ],
+      "new_Native_calls": 0,
+      "source_request": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/request.json",
+        "sha256": "9ad53844a5234f831c0de0a19e56ebeb0a46f02414a1c4917c58b3277f05085c",
+        "size": 1395
+      },
+      "runtime": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
+      "runtime_sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f",
+      "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
+      "source_Train_evidence_not_reclassified": true
+    },
+    "full_Test_primary_archive": {
+      "job": "Elder-ClassicRs-pair-actual-Test-primary-20261130",
+      "state": "dispatched; awaiting archive publication",
+      "original_Train_primary_closure_not_claimed": true
+    },
+    "causal_necessity_of_fourth_pulse_not_proved": true,
+    "order_ITI_robustness_not_proved": true,
+    "all_patterns_Soma_LT_gallery_pending": true
+  },
+  "latest_fleet": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-11-30T16:18:12.187675+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:14.122037+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 8.69033047735618,
+            "used_logical_cores": 0.6952264381884945,
+            "sample_seconds": 1.0012304363772273,
+            "load_average": [
+              1.30810546875,
+              1.11083984375,
+              1.27587890625
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 29395132416
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 3470516224,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.3971015000024636
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:13.026517+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 8.868999186330349,
+            "used_logical_cores": 1.0642799023596419,
+            "sample_seconds": 1.0002095587551594,
+            "load_average": [
+              1.14111328125,
+              1.0908203125,
+              1.0751953125
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45076619264
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 19429789696,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.4856666999985464
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:09.930675+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 12.098930481283423,
+            "used_logical_cores": 1.9358288770053478,
+            "sample_seconds": 1.846022800076753,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 17067151360
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 872036392960,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.902601599998889
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "live_controller_or_analysis",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:13.905697+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 18.04123711340206,
+            "used_logical_cores": 2.88659793814433,
+            "sample_seconds": 1.302493799943477,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 23298387968
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 458507739136,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-nsgen-all33-Soma-LT-gallery-win8-20261130-r2",
+              "pid": 10628,
+              "progress": {
+                "phase": "LT-figures",
+                "completed_conditions": 3,
+                "declared_conditions": 33,
+                "full_soma_trials": 283
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 3.6888795999984723
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:12.576508+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 7.288965715932008,
+            "used_logical_cores": 2.3324690290982426,
+            "sample_seconds": 1.0009424732998013,
+            "load_average": [
+              3.70849609375,
+              2.541015625,
+              2.38818359375
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 36032241664
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 123401400320,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.9735952000010002
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:12.936043+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 17.456359102244388,
+            "used_logical_cores": 0.6982543640897755,
+            "sample_seconds": 1.000800035893917,
+            "load_average": [
+              0.90380859375,
+              0.86279296875,
+              0.9521484375
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 17142972416
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 168294793216,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.39361640000061
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
+  },
+  "next_scientific_priority": "Saved Classic/Rs models with1FP: validate role of fourth impulse and order/ITI with frozen thresholds; distinguish replay from new cold learning. Complete current primary publication and plots without recalculating finished observations."
 }

@@ -1,3 +1,7 @@
+Поздний срез30.11: [Elder, два сохранённых Classic/Rs с1FP и6TN](ElderClassicRsSavedPairRecognition-20261130.ru.md).
+Оба подтвердили исходный target после последнего импульса; независимая
+проверка порядка/интервалов, графики и архивная приёмка ещё открыты.
+
 Срез30.11.2026: [актуальное состояние](CurrentStatus-20261130.ru.md),
 [Classic/Ns: порядок, интервалы и роль четвёртого импульса](ClassicNsGenFrozenCadence-20261130.ru.md),
 [проверяемые источники](GoalProgress-20261130-ClosedCadence-COn-Fourth.json).
