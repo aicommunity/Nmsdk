@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_source_binding_integration_contract": 107,
     "axone_binding_identity_contract": 74,
     "axone_event_assignment_contract": 10, "axone_factory_diagnostic_contract": 9,
     "axone_local_timing_rule_contract": 11, "axone_regeneration_comparison_contract": 54,

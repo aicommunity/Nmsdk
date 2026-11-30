@@ -150,6 +150,55 @@ TEST_F(AxoneNativeProbeCheck, TypedSourceGuardReadsExactSemanticAndPresentationP
     Save("typed-source-values.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
         {"case","exact_values"},{"rejected",rejected},{"source_calculated",false},{"valid",true}}).toJson());
 }
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardDistinguishesUnInitFromNativeReset){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    const auto identity=source->ObserveIdentity();const auto ownerLife=dataset->ObserveLifecycle();
+    const auto before=NmsdkTools::IdentifyModel(source.Get());
+    source->Reset();source->Build();EXPECT_TRUE(identity.IsCurrent());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    source->UnInit();source->Init();source->Reset();
+    ASSERT_TRUE(identity.IsAlive());ASSERT_FALSE(identity.IsCurrent());ASSERT_TRUE(ownerLife.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-uninit.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","uninit_identity"},{"source_calculated",false},{"same_model_readback",true},
+        {"native_reset_preserved",true},{"old_guard_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsSourceAndDriverOwnerRoundTrips){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    const auto before=NmsdkTools::IdentifyModel(source.Get());
+    const auto ownerLife=dataset->ObserveLifecycle();source->SetOwner(0);source->SetOwner(dataset.Get());
+    ASSERT_TRUE(ownerLife.IsCurrent());ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);
+    EXPECT_FALSE(guard.Unchanged(source.Get()));guard.Capture(source.Get());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    const auto sourceIdentity=source->ObserveIdentity();dataset->SetOwner(0);dataset->SetOwner(model.Get());
+    ASSERT_TRUE(ownerLife.IsCurrent());ASSERT_TRUE(sourceIdentity.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-owners.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","owner_round_trips"},{"source_calculated",false},{"same_model_readback",true},
+        {"source_round_trip_rejected",true},{"driver_round_trip_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsActualStorageReuseAtTheSameAddress){
+    const std::string image="AxoneGuardPool_"+std::string(::testing::UnitTest::GetInstance()->current_test_info()->name());
+    RegisterClassImage(storage,image,UEPtr<UContainer>(source.Get()));
+    const auto attach=[&](UEPtr<NPulseGeneratorTransit> node){
+        node->Name="PooledGuardSource";node->SetEnvironment(environment);node->SetGlobalTimeStep(2000);
+        UEPtr<UContainer> base=node.Get();Need(model->AddComponent(base)!=ForbiddenId,"guard_pool_attach");
+        node->Build();node->Init();node->Reset();
+    };
+    auto pooled=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject(image));ASSERT_TRUE(pooled);attach(pooled);
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(pooled.Get());
+    const auto address=pooled.Get();const auto identity=pooled->ObserveIdentity();
+    const auto ownerLife=model->ObserveLifecycle();const auto before=NmsdkTools::IdentifyModel(pooled.Get());
+    model->DelComponent(pooled.Get(),true);pooled=0;
+    ASSERT_TRUE(identity.IsAlive());ASSERT_FALSE(identity.IsCurrent());ASSERT_TRUE(ownerLife.IsCurrent());
+    auto reused=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject(image));ASSERT_TRUE(reused);
+    ASSERT_EQ(reused.Get(),address);attach(reused);ASSERT_TRUE(ownerLife.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(reused.Get()),before);EXPECT_FALSE(guard.Unchanged(reused.Get()));
+    guard.Capture(reused.Get());EXPECT_TRUE(guard.Unchanged(reused.Get()));
+    Save("typed-source-pool.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","native_storage_same_address"},{"source_calculated",false},{"same_address",true},
+        {"owner_lifecycle_current",true},{"same_model_readback",true},{"old_guard_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardFreezesEvenDeferredValueBindingsAndPropertyMasks){
     NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
     source->Frequency.SetPointer(0,&source->PatternFrequency);EXPECT_FALSE(guard.Unchanged(source.Get()));
