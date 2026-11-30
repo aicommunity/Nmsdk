@@ -84,3 +84,24 @@ Seal обоих остаётся 4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf
 не закрытый результат и не архивная приёмка. Его анализы и P5 ещё
 не запускались. Namespace данных:
 E:\Nmsdk-AxoneTimeLearner-Data\NativeChecks\foundation-full-6d672d96-01.
+
+Чтение закрытого канонического архива восстановило точное основание
+положительного контроля: initial_synapses_per_bank=1, конечные Ns=1
+и Rs=86 МОм во всех банках, ёмкости 25 пФ. Число 128 обозначает
+пределы поиска и предъявлений. Ошибочная v3 не исполнялась и не
+используется. Подробности и воспроизводимое доказательство:
+CanonicalControlParameterCorrection-20261130.ru.md и
+CanonicalControlParameterReadback-20261130.json.
+
+Подготовка 03 версии v4 прошла на .15 для исходного корня
+e68402ad6e3842f8aab413a8687c1e2f76e255bd: 84 файла, AST, PowerShell,
+12 случаев P5 и отказ запуска несвязанного P6. Требование собственного
+свежего Exact для положительного контроля восстановлено.
+P5 v4: 7fa21083e41fa914b83db4034ab05f1a014b764aeaca93328f8a3a4a451ee74d;
+P6 source v4: 79f47ae217bb690504c8ed46943c2a42620f6c57ddb724a2ccd3386d66876377.
+Оба конфига опубликованы в Bin до исполнения; точная запись —
+LocalM4FoundationSourcePreparationV4-20261130.json.
+Validate-P5-v3: ff591706dfb55fa3b30f089580bd0ce9d0844bc830e12ce9e7021c93066097cb;
+Validate-P6-v4: 1fa3abafc0e9593d216d0a8f569d119bda580fdc25c98bfe9eb2857266523daa;
+Seal обоих: 4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf43815e15447d34fce.
+На момент фиксации P5 v4 и новые P6 не собирались и не исполнялись.
