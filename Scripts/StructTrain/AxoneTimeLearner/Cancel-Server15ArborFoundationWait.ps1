@@ -27,11 +27,20 @@ $paths=@('C:\Projects\nmsdk-axone-sdks\0b719d33','C:\Projects\nmsdk-axone-builds
     'E:\Nmsdk-AxoneTimeLearner-Data\Setup\prepare-0b719d33-01','E:\Nmsdk-AxoneTimeLearner-Data\Builds\build-0b719d33-01',
     'E:\Nmsdk-AxoneTimeLearner-Data\NativeChecks\arbor-foundations-full-0b719d33-01')
 foreach($path in $paths){if(Test-Path -LiteralPath $path){throw 'Build/model has started; cancellation not permitted'}}
-if(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($launch.process_id)"){throw 'Waiter has children; inspect instead of terminating'}
+$consoleHosts=@()
+foreach($child in @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($launch.process_id)")){
+    if($child.Name -ine 'conhost.exe' -or $child.ExecutablePath -ine "$env:SystemRoot\System32\conhost.exe" -or
+        $child.CommandLine -ine '\??\C:\Windows\system32\conhost.exe 0x4' -or $child.CreationDate -lt $process.CreationDate -or
+        (Get-CimInstance Win32_Process -Filter "ParentProcessId=$($child.ProcessId)")){
+        throw 'A non-console child exists; inspect instead of terminating'
+    }
+    $consoleHosts+=@{process_id=$child.ProcessId;creation_utc=$child.CreationDate.ToUniversalTime().ToString('o');
+        executable=$child.ExecutablePath;command_line=$child.CommandLine;explicitly_terminated=$false}
+}
 $evidence=@{kind='axone_arbor_foundations_wait_cancellation';schema_version=1;reason='superseded_before_build_by_registered_91_case_transaction_scope';
     cancelled_utc=[DateTime]::UtcNow.ToString('o');process_id=$launch.process_id;process_creation_utc=$launch.process_creation_utc;
     root_commit=$launch.root_commit;exact_creation_and_wrapper_verified=$true;builds_started=$false;models_executed=$false;
-    native_cases_executed=0;original_state_preserved=$true;source_producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant();
+    native_cases_executed=0;original_state_preserved=$true;console_hosts=$consoleHosts;source_producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant();
     launch_sha256=(Get-FileHash -LiteralPath "$control\launch.json").Hash.ToLowerInvariant();
     state_sha256=(Get-FileHash -LiteralPath "$control\state.json").Hash.ToLowerInvariant()}
 Stop-Process -Id $launch.process_id -Force
