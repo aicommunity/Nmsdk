@@ -61,7 +61,7 @@ def main():
         gate, protocol, pointer = helper.native_gate(data, a.gate_pointer, count, adapter, a)
         need(protocol['kind'] == ('axone_all_spans_local_m4_initialization_contract' if a.all_spans else 'axone_local_m4_initialization_contract') and
              protocol['protocol_id'] in (('P5-all-spans-local-m4-initialization-v1',) if a.all_spans else
-                 ('P5-local-m4-initialization-v1', 'P5-local-m4-initialization-v2', 'P5-local-m4-initialization-v3')) and
+                 ('P5-local-m4-initialization-v1', 'P5-local-m4-initialization-v2', 'P5-local-m4-initialization-v3', 'P5-local-m4-initialization-v4')) and
              protocol['model_calculate_called_by_tests'] is False, 'cold_protocol_required')
         runtime = read(gate/'runtime.json'); source = Path(runtime['windows_source_root']).resolve(strict=True)
         sys.path.insert(0, str(source))

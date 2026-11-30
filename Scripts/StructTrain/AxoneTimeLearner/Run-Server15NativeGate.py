@@ -59,6 +59,8 @@ OBSERVATION_COUNTS = {
     "axone_native_readout_v2_contract": 17,
     "axone_network_archive_contract": 47,
     "axone_local_training_contract": 53,
+    "axone_local_feedback_observer_contract": 61,
+    "axone_local_m4_observer_control_contract": 1,
     "axone_learned_readout_contract": 58,
     "axone_threshold_calibration_contract": 63,
 }
