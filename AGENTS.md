@@ -1,5 +1,14 @@
 # Аксонное направление TimeLearner
 
+Уточнение пользователя 30.11.2026: текущая программа обучает и исследует
+только аксонные методы. Новые дендритные обучения Classic/Branch и
+межметодное сравнение отложены до завершения обоих самостоятельных планов.
+Не возобновлять прежнюю дендритную очередь и не создавать фиктивные
+аудиты для обхода её устаревшей зависимости в аксонном запускателе.
+Сохранить общие исторические входы; в аксонном обучении сразу охватить
+25/50/100/200/480 мс. См. Docs/StructTrain/AxoneTimeLearner/AxoneOnlyScope-20261130.ru.md
+и Docs/StructTrain/AxoneTimeLearner/SharedPatternInputsContract.ru.md.
+
 В clone `nmsdk-axone-timelearner` для аксонной программы действуют
 [согласованный план](Docs/StructTrain/AxoneTimeLearner/Plan.ru.md) и
 [правила направления](Docs/StructTrain/AxoneTimeLearner/AGENTS.md).
