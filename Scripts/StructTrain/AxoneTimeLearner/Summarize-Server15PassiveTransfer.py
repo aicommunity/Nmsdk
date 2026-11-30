@@ -32,7 +32,8 @@ def main():
     assert analysis['kind']=='passive_dendritic_transfer_analysis' and analysis['analysis_complete'] is True
     assert analysis['input_manifest_sha256']==native['manifest']['sha256']
     assert analysis['producer_sha256']=='1091a81ed596133f6f7d73e7d4985c54a1f9297c37ffbac8b71de211fe56aa11'
-    assert len(analysis['rows'])==20 and analysis['all_actual_samples_checked'] is True
+    assert len(analysis['rows'])==20 and analysis['source_windows']==20
+    assert type(analysis['all_actual_samples_checked']) is int and analysis['all_actual_samples_checked']==600020
     rows=[]
     for record in analysis['rows']:
         assert len(record['soma'])==4 and all(s==record['soma'][0] for s in record['soma'])
