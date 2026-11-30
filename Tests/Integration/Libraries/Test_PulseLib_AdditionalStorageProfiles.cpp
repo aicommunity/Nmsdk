@@ -206,7 +206,7 @@ TEST(NativeAdditionalStorageProfileFreshImport,TauH0C25e11F2000)
 TEST(NativeAdditionalStorageProfileFreshImport,SymInhC1e9F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalSymInhC1e9F2000",1e-9,false,.005));}
 
-using ProfileFrame=std::array<double,8>;
+using ProfileFrame=std::vector<double>;
 
 QJsonArray BodyPhysics(UEPtr<NPulseNeuron> neuron)
 {
@@ -256,10 +256,17 @@ std::vector<ProfileFrame> ProfileWaveform(UEPtr<NPulseNeuron> neuron,bool branch
     // This is a declared subthreshold characterization, not threshold selection.
     neuron->LTZone->Threshold=100.;model->Reset();core.environment->GetTime().SetTime(0);
     if(BodyPhysics(neuron)!=before)throw std::runtime_error("model Init/Reset changed body physics");
-    auto soma=neuron->GetComponentL<NPulseMembrane>("Soma1",true);
-    if(!soma)throw std::runtime_error("profile soma unavailable");
-    auto exc=soma->GetComponentL<NPulseChannel>("ExcChannel",true);
-    auto inh=soma->GetComponentL<NPulseChannel>("InhChannel",true);
+    std::vector<UEPtr<NPulseMembrane>> somas;
+    std::vector<std::array<UEPtr<NPulseChannel>,2>> channels;
+    for(int i=1;i<=neuron->NumSomaMembraneParts.GetData();++i)
+    {
+        auto soma=neuron->GetComponentL<NPulseMembrane>("Soma"+std::to_string(i),true);
+        if(!soma)throw std::runtime_error("profile soma unavailable");
+        auto exc=soma->GetComponentL<NPulseChannel>("ExcChannel",true);
+        auto inh=soma->GetComponentL<NPulseChannel>("InhChannel",true);
+        if(!exc||!inh)throw std::runtime_error("profile soma channels unavailable");
+        somas.push_back(soma);channels.push_back({exc,inh});
+    }
     std::vector<UEPtr<NPulseSynapse>> excitatory,inhibitory;
     std::vector<NameT> names;neuron->GetComponentsList(names);
     for(const auto& name:names)
@@ -299,9 +306,12 @@ std::vector<ProfileFrame> ProfileWaveform(UEPtr<NPulseNeuron> neuron,bool branch
         if(!std::isfinite(time)||std::abs(time-double(tick)/2000)>1e-12)
             throw std::runtime_error("profile native clock mismatch");
         model->Calculate();
-        ProfileFrame frame{time,excitatory.front()->Input(0,0),inhibitory.front()->Input(0,0),
-            soma->SumPotential(0,0),exc->Output(0,0),inh->Output(0,0),
-            neuron->LTZone->Potential.GetData(),neuron->LTZone->Output(0,0)};
+        ProfileFrame frame{time,excitatory.front()->Input(0,0),inhibitory.front()->Input(0,0)};
+        for(std::size_t i=0;i<somas.size();++i)
+            frame.insert(frame.end(),{somas[i]->SumPotential(0,0),
+                channels[i][0]->Output(0,0),channels[i][1]->Output(0,0)});
+        frame.push_back(neuron->LTZone->Potential.GetData());
+        frame.push_back(neuron->LTZone->Output(0,0));
         for(const auto value:frame)if(!std::isfinite(value))throw std::runtime_error("nonfinite profile waveform");
         if(frame[1]!=double(e)||frame[2]!=double(h))throw std::runtime_error("profile actual input mismatch");
         frames.push_back(frame);core.environment->IncreaseModelTimeByStep();
@@ -320,7 +330,7 @@ void CompareLegacyWaveforms(StorageProfileSpec recipe,const char* legacy,bool br
     for(auto neuron:{original,rebuilt})
     {
         neuron->SetEnvironment(core.environment);neuron->SetGlobalTimeStep(2000);
-        neuron->StructureBuildMode=2;neuron->NumSomaMembraneParts=1;
+        neuron->StructureBuildMode=2;neuron->NumSomaMembraneParts=branch?1:4;
         neuron->NumDendriteMembranePartsVec=branch?std::vector<int>{4}:std::vector<int>{1,2,3,4};
         neuron->Build();neuron->Init();CheckTreeFrequency(neuron,2000);
         ASSERT_FALSE(neuron->GetComponent("LTMembrane",true));
@@ -334,6 +344,8 @@ void CompareLegacyWaveforms(StorageProfileSpec recipe,const char* legacy,bool br
     {
         const auto a=ProfileWaveform(original,branch,protocol),b=ProfileWaveform(rebuilt,branch,protocol);
         ASSERT_EQ(a.size(),b.size());ASSERT_EQ(a.size(),2000u);
+        ASSERT_EQ(a.front().size(),std::size_t(branch?8:17));
+        ASSERT_EQ(a.front().size(),b.front().size());
         double error=0.,peak=0.;
         for(std::size_t tick=0;tick<a.size();++tick)
             for(std::size_t column=0;column<a[tick].size();++column)
@@ -346,7 +358,10 @@ void CompareLegacyWaveforms(StorageProfileSpec recipe,const char* legacy,bool br
             for(int version=0;version<2;++version)
             {
                 const auto& frames=version?b:a;std::ostringstream text;text.imbue(std::locale::classic());
-                text<<std::setprecision(17)<<"time,actual_exc,actual_inh,soma,exc_output,inh_output,lt_potential,lt_output\n";
+                text<<std::setprecision(17)<<"time,actual_exc,actual_inh";
+                for(int i=1;i<=(branch?1:4);++i)
+                    text<<",soma"<<i<<",exc_output"<<i<<",inh_output"<<i;
+                text<<",lt_potential,lt_output\n";
                 for(const auto& row:frames){for(std::size_t c=0;c<row.size();++c)text<<(c?",":"")<<row[c];text<<'\n';}
                 const auto name=recipe.name+(branch?"-Branch-":"-Classic-")+std::to_string(protocol)+(version?"-private.csv":"-legacy.csv");
                 QFile file(QDir(QString::fromLocal8Bit(output)).filePath(QString::fromStdString(name)));
