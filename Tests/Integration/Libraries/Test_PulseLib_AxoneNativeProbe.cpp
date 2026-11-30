@@ -136,10 +136,16 @@ protected:
         Need(model->AddComponent(child)!=ForbiddenId,"dependency_attach_receiver");return copy;
     }
     void AllBanks(UEPtr<NPulseNeuron> target,const std::string& sourcePath,const std::string& property="Output"){
+        auto origin=sourcePath,signal=property;
+        if(sourcePath=="Axon" && property!="Output"){
+            const auto resolved=tree->ResolvePortPath(property);const auto dot=resolved.rfind('.');
+            Need(dot!=std::string::npos && tree->ResolveAlias(property)==resolved,"dependency_fixture_port_resolution");
+            origin+="."+resolved.substr(0,dot);signal=resolved.substr(dot+1);
+        }
         for(int bank=1;bank<=2;++bank){const auto path=target->GetName()+".Dendrite"+std::to_string(bank)+"_1.ExcSynapse1";
             auto synapse=model->GetComponentL<NPulseSynapseCommon>(path,true);Need(bool(synapse),"dependency_bank");
             Need(model->BreakLink(bank==1?"Axon.First":"Axon.Last","Output",path,"Input"),"dependency_remove_original_bank_link");
-            synapse->Input.DetachFrom();Need(model->CreateLink(sourcePath,property,path,"Input"),"dependency_bind_bank");}
+            synapse->Input.DetachFrom();Need(model->CreateLink(origin,signal,path,"Input"),"dependency_bind_bank");}
     }
     void InitDependencies(){
         const auto marker=model->OperationFailureSequence();model->Init();Reset();

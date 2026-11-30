@@ -6,8 +6,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\arbor-attachment-engineering-03"
-$producer="$control\Validate-Server15ArborAttachment-v3.ps1"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\arbor-attachment-engineering-04"
+$producer="$control\Validate-Server15ArborAttachment-v4.ps1"
 if(Test-Path -LiteralPath $output){throw 'Fresh arbor-attachment admission namespace required'}
 if((Get-FileHash -LiteralPath $producer).Hash -ne $ControllerSha256){throw 'Arbor attachment controller changed'}
 if((Get-FileHash -LiteralPath "$control\Seal-Server15Attempt-arbor-attachment-v1.py").Hash -ne $SealSha256){throw 'Arbor attachment archive adapter changed'}
@@ -19,11 +19,12 @@ $wrapper=@'
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 $output='__OUTPUT__'
 $state=@{kind='axone_arbor_attachment_engineering_sequence';schema_version=1;root_commit='__ROOT__';
-    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString('o');complete=$false;finished=$false;native_execution_only=$true;independent_analysis_complete=$false;full_P8_completed=$false}
+    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString('o');complete=$false;finished=$false;native_execution_only=$false;independent_analysis_complete=$false;full_P8_completed=$false;m4_independent_analysis_complete=$null}
 $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$output\state.json" -Encoding UTF8
 try {
     & '__PRODUCER__' -RootCommit '__ROOT__' -SealSha256 '__SEAL__' *> "$output\controller.log"
     $state.complete=$true
+    $state.m4_independent_analysis_complete=$true
 } catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath "$output\controller.log"}
 finally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString('o');
     $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$output\state.json" -Encoding UTF8}

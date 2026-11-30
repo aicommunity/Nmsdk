@@ -13,6 +13,19 @@ if((Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6B
 $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_0='0'
 $env:GIT_CONFIG_KEY_1='maintenance.auto';$env:GIT_CONFIG_VALUE_1='false'
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+$env:PATH
+$previous="$control\all-span-local-evaluation-admission-02";$deadline=[DateTime]::UtcNow.AddDays(7)
+while($true){
+    $prior=Get-Content -LiteralPath "$previous\state.json" -Raw|ConvertFrom-Json
+    $owner=Get-Content -LiteralPath "$previous\launch.json" -Raw|ConvertFrom-Json
+    if($prior.root_commit -ne '73fcb55b2439c7c1717393b53e7c42ffbcd570a6' -or
+       $prior.process_id -ne $owner.process_id -or $owner.root_commit -ne $prior.root_commit){throw 'P6 admission owner replaced'}
+    $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'P6 admission PID reused'}
+    if($prior.finished -eq $true -and !$process){break}
+    if(!$process -and $prior.finished -ne $true){throw 'P6 owner disappeared without terminal state; no repair SDK started'}
+    if([DateTime]::UtcNow -gt $deadline){throw 'P6 owner is still live; no repair SDK started'}
+    Start-Sleep -Seconds 15
+}
 # Independent engineering admission. Full P5/P6/P7 scientific acceptance is
 # deliberately not claimed by running these fixture-level P8 regressions.
 $parentId='p5-local-span25-full-0a8795fa-01'
@@ -33,7 +46,7 @@ try {
     if((Get-Volume -DriveLetter E).SizeRemaining -lt 20GB){throw 'Reserve 20 GiB on E before arbor-attachment admission'}
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch 'work/axone_timelearner/50-p5-resume' -ModuleWorkBranch 'work/axone_timelearner/50-p5-resume'
+            -RootBranch 'work/axone_timelearner/52-main-phase-dispatch' -ModuleWorkBranch 'work/axone_timelearner/52-main-phase-dispatch'
         if($LASTEXITCODE){throw 'Arbor attachment SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         & "$sdk\Scripts\StructTrain\AxoneTimeLearner\Build-Server15.ps1" -Action all `
@@ -67,20 +80,36 @@ try {
             }
         }
     }
-    $id="arbor-attachment-full-$short-01"
-    & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
-        --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" `
-        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P8-arbor-foundations-v5.json" `
-        --data-root $data --output "$data\NativeChecks\$id" --archive-id $archive --expected-root-commit $RootCommit `
-        --partition all --wall-seconds 3600 --memory-bytes 4294967296
-    $nativeExit=$LASTEXITCODE
-    if(!(Test-Path -LiteralPath "$data\NativeChecks\$id\result.json")){throw 'Arbor attachment native terminal record missing'}
-    & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt "$data\NativeChecks\$id" --role native --seal-id $id
-    if($LASTEXITCODE){throw 'Arbor attachment native sealing failed'}
-    & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$id\pointer.archive.json"
-    if($LASTEXITCODE -or $nativeExit){throw 'Arbor attachment native gate failed; preserve original attempt'}
-    $verdict=Get-Content -LiteralPath "$data\NativeChecks\$id\result.json" -Raw|ConvertFrom-Json
-    if($verdict.complete -ne $true -or $verdict.native_checks_passed -ne $true -or $verdict.expected_cases -ne 106 -or $verdict.selected_test_id){throw 'Complete 106-case native execution required'}
+    function Invoke-RepairGate([string]$Id,[string]$Protocol,[int]$Cases,[int]$Wall){
+        & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
+            --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" `
+            --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\$Protocol.json" `
+            --data-root $data --output "$data\NativeChecks\$Id" --archive-id $archive --expected-root-commit $RootCommit `
+            --partition all --wall-seconds $Wall --memory-bytes 4294967296
+        $nativeExit=$LASTEXITCODE
+        if(!(Test-Path -LiteralPath "$data\NativeChecks\$Id\result.json")){throw "Missing terminal native record: $Id"}
+        & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt "$data\NativeChecks\$Id" --role native --seal-id $Id
+        if($LASTEXITCODE){throw "Repair native sealing failed: $Id"}
+        & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$Id\pointer.archive.json"
+        if($LASTEXITCODE -or $nativeExit){throw "Repair native gate failed; preserve original attempt: $Id"}
+        $verdict=Get-Content -LiteralPath "$data\NativeChecks\$Id\result.json" -Raw|ConvertFrom-Json
+        if($verdict.complete -ne $true -or $verdict.native_checks_passed -ne $true -or $verdict.expected_cases -ne $Cases -or $verdict.selected_test_id){throw "Incomplete native inventory: $Id"}
+    }
+    Invoke-RepairGate "main-axone-admission-full-$short-01" 'P4-main-axone-admission-v6' 9 600
+    $m4="local-m4-observer-control-full-$short-01";Invoke-RepairGate $m4 'P5-local-m4-observer-control-v2' 1 3600
+    $analysisId="$m4-analysis-01";$analysis="$data\Experiments\$analysisId"
+    & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Analyze-Server15LocalFeedbackM4Control.py" `
+        --data-root $data --archive-id $archive --gate-pointer "$data\Seals\$m4\pointer.archive.json" `
+        --baseline-pointer "$data\Seals\local-m4-smoke-076e0260-01\pointer.archive.json" `
+        --archive-adapter $seal --archive-adapter-sha256 $SealSha256 --output $analysis
+    $auditExit=$LASTEXITCODE
+    if(!(Test-Path -LiteralPath "$analysis\result.json")){throw 'M4 independent audit has no terminal record'}
+    Copy-Item -LiteralPath $PSCommandPath -Destination "$analysis\controller-producer.ps1"
+    & $python -I -S -B $seal --data-root $data --archive-id $archive --attempt $analysis --role analysis --seal-id $analysisId
+    if($LASTEXITCODE){throw 'M4 independent audit sealing failed'}
+    & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$analysisId\pointer.archive.json"
+    if($LASTEXITCODE -or $auditExit){throw 'M4 regression audit failed; preserve native and analysis attempts'}
+    Invoke-RepairGate "arbor-attachment-full-$short-01" 'P8-arbor-foundations-v6' 106 3600
     # Native execution alone does not accept P8. Independent raw-trace analysis,
     # M=4 regression, attachment and shared-edit rollback remain explicit work.
 } finally {if($lock){$lock.Dispose()}}
