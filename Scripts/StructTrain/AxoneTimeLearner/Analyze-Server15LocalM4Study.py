@@ -141,7 +141,7 @@ def main():
     try:
         gate, contract, pointer = helper.native_gate(data, args.gate_pointer, 12, adapter, args)
         prior, _, prior_pointer = helper.native_gate(data, args.canonical_pointer, 2, adapter, args)
-        require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] == 'P5-local-m4-training-v1'
+        require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] == 'P5-local-m4-training-v2'
                 and prior_pointer['manifest']['sha256'] == 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02', 'p5_contract_or_reference_changed')
         runtime = read(gate / 'runtime.json')
         source = Path(runtime['windows_source_root']).resolve(strict=True)

@@ -103,7 +103,9 @@ def main():
     test_ids = ['AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork']
     test_ids += ['P6LocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/' + name for name in IDS]
     value = {'kind': 'axone_local_m4_evaluation_contract' if bound else 'axone_local_m4_evaluation_source_declaration',
-             'schema_version': 1, 'protocol_id': 'P6-local-m4-evaluation-v1' if bound else 'P6-local-m4-evaluation-source-v1',
+             'schema_version': 1, 'protocol_id': 'P6-local-m4-evaluation-v2' if bound else 'P6-local-m4-evaluation-source-v2',
+             'previous_source_protocol_id': 'P6-local-m4-evaluation-source-v1',
+             'required_training_protocol_id': 'P5-local-m4-training-v2',
              'status': 'declared_with_audited_training_inputs' if bound else 'awaiting_training_outputs',
              'test_target': 'Test_PulseLib_StorageComponents', 'source_records': records,
              'expected_test_ids': test_ids, 'requires_bound_training_inputs': True,
@@ -119,7 +121,7 @@ def main():
     if bound:
         value.update(parent_native_manifest_sha256=inputs['native_manifest_sha256'],
                      parent_analysis_manifest_sha256=inputs['analysis_manifest_sha256'])
-    filename = 'P6-local-m4-evaluation-v1.json' if bound else 'P6-local-m4-evaluation-source-v1.json'
+    filename = 'P6-local-m4-evaluation-v2.json' if bound else 'P6-local-m4-evaluation-source-v2.json'
     freeze(BASE + '/protocols/' + filename, value)
     print(json.dumps({'declared_conditions': 11, 'model_execution_allowed': bound,
                       'maximum_evaluation_windows': 3487, 'models_executed': False}))

@@ -49,6 +49,7 @@ def source_paths():
             'Tests/Integration/Support/AxoneStudyArtifacts.h', 'Tests/Integration/Support/ConsoleLikeInit.h',
             'Tests/Integration/Libraries/CMakeLists.txt',
             'Scripts/StructTrain/AxoneTimeLearner/generate_local_m4_contract.py',
+            'Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15LocalM4Foundation.py',
             'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py',
             'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py',
             'Scripts/StructTrain/AxoneTimeLearner/Validate-Server15LocalM4Study.ps1',
@@ -57,6 +58,9 @@ def source_paths():
             'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalTraining.py',
             'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py',
             'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeProbeCost.py',
+            BASE + '/protocols/P2-P8-foundation-integration-v1.json',
+            'Rdk/Core/Engine/UModule.h', 'Rdk/Core/Engine/UModule.cpp',
+            core + 'TimeLearner/ModelIdentity.h',
             'Scripts/StructTrain/TimeLearner/native_evidence.py',
             'Docs/StructTrain/AxoneTimeLearner/LocalM4ComparisonProtocol.ru.md',
             *[core + name for name in ('NNeuronAxoneTimeLearner.cpp', 'NDatasetMatrix.cpp', 'NDatasetBase.cpp',
@@ -136,8 +140,12 @@ def main():
         records.append({'workspace_path': path, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     ids = ['AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork']
     ids += ['P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/' + row[0] for row in conditions()]
-    freeze(BASE + '/protocols/P5-local-m4-training-v1.json', {
-        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v1',
+    freeze(BASE + '/protocols/P5-local-m4-training-v2.json', {
+        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v2',
+        'previous_protocol_id': 'P5-local-m4-training-v1',
+        'foundation_root_commit': 'ad8168a2740de2affb3fecbe8b985bf4ea8655bf',
+        'required_foundation_analysis_id': 'foundation-full-ad8168a2-01-integration-analysis-01',
+        'revision': 'Compose unchanged P5 conditions and P6 source fixtures with typed source and use identity guards; require the closed 143-case physical foundation. No new scientific conditions or changed training rule.',
         'status': 'source_prepared', 'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': ids,
         'source_records': records, 'condition_networks': 11, 'managed_conditions': 2,
         'local_comparison_conditions': 8, 'prealigned_frozen_controls': 1,
