@@ -5,8 +5,8 @@
   "models_executed": false,
   "native_controller_started": false,
   "runtime_binding_created": false,
-  "root_commit": "35ffc452e57a5028fd4af91cc3bcbbb34084bea3",
-  "producer_sha256": "66856788170c04a2e6b4d7b2f042f048fa7b4f8a168c9d314f32ffed557cf6ab",
+  "root_commit": "102393ec7c572229f5269ead14f3d1c6d184e7e1",
+  "producer_sha256": "8cb1c50e38d2b7ae1c71256ba75e231f737556fc8093f2907b1f96891e6a8be5",
   "checks": [
     {
       "id": "replay_fifty_P6_configs_manifest_and_two_contracts",
@@ -37,6 +37,34 @@
       "passed": true
     },
     {
+      "id": "runtime_projection_retains_exact_source_design",
+      "passed": true
+    },
+    {
+      "id": "runtime_projection_preserves_one_ULP_input_change",
+      "passed": true
+    },
+    {
+      "id": "reject_missing_named_runtime_training_configuration",
+      "passed": true
+    },
+    {
+      "id": "aggregate_fifty_metric_rows_preserving_forty_negative_training_units",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_missing_condition",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_duplicate_condition",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_negative_training_promoted",
+      "passed": true
+    },
+    {
       "id": "reject_real_closed_canonical_two_as_P5_span_batch",
       "passed": true
     },
@@ -50,12 +78,13 @@
     }
   ],
   "source_modules": {
-    "Bin": "06b2cde89bea6065137db3ad323ff96500cc3799",
+    "Bin": "14cc0da805eb5467bcf1bcaca62d6d3c3c0e7db6",
     "Libraries/Nmsdk-PulseLib": "f5ff1200417b9f8aafddcaec2f40c399b9d63e56",
     "Rdk": "9e7767776cb70afbccdd725597b0aa9fca7efb0b"
   },
-  "parsed_python": 15,
-  "tests_run": 10,
+  "parsed_python": 16,
+  "parsed_powershell": 2,
+  "tests_run": 17,
   "skipped": 0,
   "errors": 0,
   "condition_count": 50,
@@ -117,8 +146,8 @@
   ],
   "replay_bytewise_equal": true,
   "bundle": {
-    "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-source-02\\all-span-local-evaluation-source-v1.zip",
-    "bytes": 78698,
-    "sha256": "3ee1a45b3e0ca1201610fbb95e1095ceb87127afe884e27d63468d1334517aa0"
+    "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-source-04\\all-span-local-evaluation-source-v1.zip",
+    "bytes": 79056,
+    "sha256": "c14c56b74ca4577b40914dd60fbddeef38e44b839bf33bf2432cebcf5ceaddcc"
   }
 }
