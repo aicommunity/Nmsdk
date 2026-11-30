@@ -241,7 +241,7 @@ TEST_F(AxoneTimeLearner,NativeDetachAndReattachRevokesDelayBinding){
     auto delay=chain->GetComponentL<NAxoneDelay>("Delay1",true);ASSERT_TRUE(delay);
     const auto original=delay->ObserveIdentity();const auto name=delay->GetName();
     std::vector<NameT> order;chain->GetComponentsList(order);
-    chain->DelComponent(delay.Get(),false);ASSERT_FALSE(original.IsCurrent());
+    chain->DelComponent(name,false);ASSERT_FALSE(original.IsCurrent());
     UEPtr<UContainer> base=delay.Get();ASSERT_NE(chain->AddComponent(base),ForbiddenId);
     for(std::size_t i=0;i<order.size();++i)ASSERT_TRUE(chain->SetComponentPosition(order[i],int(i)));
     ASSERT_EQ(chain->GetComponentL<NAxoneDelay>(name,true),delay);

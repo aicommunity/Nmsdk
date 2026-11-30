@@ -189,7 +189,7 @@ TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsActualStorageReuseAtTheSame
     NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(pooled.Get());
     const auto address=pooled.Get();const auto identity=pooled->ObserveIdentity();
     const auto ownerLife=model->ObserveLifecycle();const auto before=NmsdkTools::IdentifyModel(pooled.Get());
-    model->DelComponent(pooled.Get(),true);pooled=0;
+    const auto pooledName=pooled->GetName();model->DelComponent(pooledName,true);pooled=0;
     ASSERT_TRUE(identity.IsAlive());ASSERT_FALSE(identity.IsCurrent());ASSERT_TRUE(ownerLife.IsCurrent());
     auto reused=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject(image));ASSERT_TRUE(reused);
     ASSERT_EQ(reused.Get(),address);attach(reused);ASSERT_TRUE(ownerLife.IsCurrent());

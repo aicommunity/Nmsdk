@@ -23,7 +23,7 @@ foreach($prerequisite in @('passive-transfer-full-9db86b41-01-analysis-01','calc
     if((Get-Content -LiteralPath $pointer -Raw | ConvertFrom-Json).status.analysis_complete -ne $true){throw 'Baseline audit failed'}
 }
 if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB free before the 4 GiB native group'}
-& $native -RootCommit $RootCommit -StudyId 'source-binding' -ProtocolFile 'P2-P8-source-binding-integration-v1.json' `
+& $native -RootCommit $RootCommit -StudyId 'source-binding' -ProtocolFile 'P2-P8-source-binding-integration-v2.json' `
     -SmokeCase 'AxoneNativeProbeCheck.TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues' `
     -PreflightTargets @(
         'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj',
