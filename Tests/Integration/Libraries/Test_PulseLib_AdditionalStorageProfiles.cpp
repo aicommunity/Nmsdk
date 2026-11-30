@@ -2,6 +2,7 @@
 #include "TimeLearner/StorageProfiles.h"
 #include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/ModelInspection.h"
+#include "TimeLearner/ModelIdentity.h"
 #include "NPulseNeuron.h"
 #include "NPulseMembrane.h"
 #include "NPulseChannel.h"
@@ -171,8 +172,8 @@ void ImportIntoFreshStorageAndGrow(const StorageProfileSpec& recipe)
     auto neuron=dynamic_pointer_cast<NPulseNeuron>(imported);
     ASSERT_TRUE(neuron);
     EXPECT_TRUE(core.storage->CheckClass(className));
-    EXPECT_EQ(NmsdkTools::InspectModel(neuron)["sha256"],
-        archive["graph"].toObject()["identity"].toObject()["sha256"]);
+    EXPECT_TRUE(NmsdkTools::VerifyModelIdentity(
+        archive["graph"].toObject()["identity"].toObject(),neuron)["match"].toBool());
     CheckPhysics(neuron,recipe);
     EXPECT_EQ(neuron->StructureBuildMode.GetData(),2);
     // The exported instance ended at L=2. Growth must use the imported private
