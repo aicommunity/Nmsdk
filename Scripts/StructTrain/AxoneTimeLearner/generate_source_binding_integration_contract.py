@@ -8,7 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner'
-DESTINATION = BASE + '/protocols/P2-P8-source-binding-integration-v2.json'
+DESTINATION = BASE + '/protocols/P2-P8-source-binding-integration-v3.json'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 SUITES = {
     'AxoneLocalPhysicalCheck': ('Test_PulseLib_AxoneLocalTraining.cpp', 8),
@@ -63,14 +63,15 @@ def main():
         raw = (ROOT/path).read_bytes().replace(b'\r\n', b'\n')
         records.append({'workspace_path': path, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     value = {'kind': 'axone_source_binding_integration_contract', 'schema_version': 1,
-        'protocol_id': 'P2-P8-source-binding-integration-v2', 'status': 'source_prepared',
+        'protocol_id': 'P2-P8-source-binding-integration-v3', 'status': 'source_prepared',
         'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': test_ids(),
         'source_records': records, 'native_execution_performed': False, 'scientific_result': None,
         'integrates_pending_source_preparations': ['P2-typed-source-guard-v2', 'P8-binding-identity-v1'],
-        'previous_attempt': {'root_commit': '34f49c2471f139f25cb332c3c0e2924177918c9f',
-            'build_id': 'build-34f49c24-01', 'native_model_started': False,
-            'failure': 'Two tests used the protected pointer overload of UContainer::DelComponent.',
-            'revision': 'Use the public name overload; preserve the native detach/free operations and all 107 checks.'},
+        'previous_protocols': ['P2-P8-source-binding-integration-v1', 'P2-P8-source-binding-integration-v2'],
+        'previous_attempt': {'root_commit': '2a777eb2880248fb6ae88e23d877af3733ae3f7e',
+            'build_id': 'build-2a777eb2-01', 'native_model_started': False,
+            'failure': 'Two Rdk tests instantiated abstract UComponent without New().',
+            'revision': 'Use a minimal concrete UComponent fixture and preflight its object; keep public-name native deletion fixes and all 107 checks.'},
         'actual_value_checks_every_sample': True, 'guard_skipping': False, 'deferred_values': ['Frequency', 'Delay'],
         'source_identity': {'tokens': ['source use identity', 'source driver use identity'],
             'native_source_reset_allowed': True, 'source_uninit_allowed': False,
