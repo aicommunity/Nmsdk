@@ -9,9 +9,11 @@ import hashlib
 import html
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import textwrap
+from urllib.parse import quote
 
 
 def _digest(path):
@@ -42,7 +44,10 @@ def physical_trial_title(observation):
     return labels[label]+' · '+policies[policy]+' · '+(values+' мс' if values else 'один импульс')
 
 
-def _index(output, records):
+def _index(output, records, *, observation_root=None):
+    from ..native_evidence import require
+    output = Path(output).resolve(strict=True)
+    root = Path(observation_root if observation_root is not None else output.parent).resolve(strict=True)
     response_ru={'TP':'Правильное обнаружение','FP':'Ложное срабатывание',
                  'TN':'Правильное отклонение','FN':'Пропуск целевого паттерна'}
     sections=[];sources=[]
@@ -93,12 +98,19 @@ def _index(output, records):
             '<details><summary>Полная перезарядка и временное увеличение</summary><a href="'+complete+'"><img src="'+complete+
             '" alt="Полный диапазон потенциала и временное увеличение"></a></details>'
             '</section>')
-        observation=row['source_observation']['path']
+        reference=row['source_observation'];relative=Path(reference['path'])
+        require(not relative.is_absolute() and '..' not in relative.parts,
+                'local_observation_path_required')
+        observation=(root/relative).resolve(strict=True)
+        require(observation.is_relative_to(root) and observation.is_file() and
+                observation.stat().st_size==reference['bytes'] and
+                _digest(observation)==reference['sha256'], 'figure_observation_bytes_changed')
+        observation_href=quote(Path(os.path.relpath(observation,output)).as_posix(),safe='/')
         source=('Данные опыта '+row['case_id']+'. Проба '+row['trial_id']+', паттерн '+row['sample_id']+
                 '. Частота регистрации '+format(row['frequency_hz'],'.8g')+' Гц. Архив первичных данных: '+
                 row['source_primary']['object']+'. SHA-256: '+row['source_primary']['sha256']+'. ')
         sources.append('<li id="source-'+str(i)+'">'+html.escape(source)+
-                       '<a href="../'+html.escape(observation,quote=True)+'">Исходное наблюдение</a>.</li>')
+                       '<a href="'+html.escape(observation_href,quote=True)+'">Исходное наблюдение</a>.</li>')
     text='''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Фактические реакции: временные графики</title><style>
 body{max-width:1100px;margin:24px auto;padding:0 16px;font:17px/1.5 system-ui;color:#18222e}
@@ -299,7 +311,7 @@ def render(specification, output, *, matplotlib_libs=None):
         matplotlib_version=matplotlib.__version__,scientific_verdict=None,
         classification_recomputed=False,archive_provenance_reaudited_by_renderer=False,
         visually_reviewed=False)
-    result['html_viewer']=_index(output,records)
+    result['html_viewer']=_index(output,records,observation_root=root)
     (output/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',
                                       encoding='utf-8',newline='\n')
     return result
