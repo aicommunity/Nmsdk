@@ -57,6 +57,21 @@ def main():
         require(matplotlib.__version__=='3.10.7','passive_plot_renderer_changed')
         plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.grid':True,'grid.alpha':.2})
         def save(fig,stem):
+            fig.canvas.draw();renderer=fig.canvas.get_renderer();legend_count=0
+            for axis in fig.axes:
+                legend=axis.get_legend()
+                if legend is None:continue
+                box=legend.get_window_extent(renderer);legend_count+=1
+                for panel in fig.axes:
+                    require(not box.overlaps(panel.bbox),'passive_plot_legend_overlaps_data_panel')
+                    labels=[panel.title,panel.xaxis.label,panel.yaxis.label,
+                        panel.xaxis.get_offset_text(),panel.yaxis.get_offset_text(),
+                        *panel.get_xticklabels(),*panel.get_yticklabels()]
+                    for label in labels:
+                        if label.get_visible() and label.get_text().strip():
+                            require(not box.overlaps(label.get_window_extent(renderer)),
+                                'passive_plot_legend_overlaps_axis_text')
+            result.setdefault('legend_geometry_checks',[]).append({'stem':stem,'legends':legend_count,'overlap_free':True})
             for extension in ('png','svg'):
                 path=output/(stem+'.'+extension);fig.savefig(path,dpi=160,bbox_inches='tight',pad_inches=.18)
                 result['files'].append({'name':path.name,'sha256':sha(path.read_bytes()),'bytes':path.stat().st_size})
@@ -81,7 +96,7 @@ def main():
                 soma_limits=limits([f'soma{i}' for i in range(1,5)]);zone_limits=limits(['lt_input','lt_decision'])
                 for full in (True,False):
                     fig,axes=plt.subplots(5,5,figsize=(24,18),gridspec_kw={'height_ratios':[.8,1.3,1.3,1.3,1.3]})
-                    fig.subplots_adjust(left=.07,right=.985,bottom=.045,top=.925,wspace=.43,hspace=.43)
+                    fig.subplots_adjust(left=.07,right=.985,bottom=.045,top=.925,wspace=.43,hspace=.58)
                     for column,(record,rows) in enumerate(panels):
                         x=[1000*r['time'] for r in rows];f=record['soma'][0]
                         zoom=min(1500.,max(25.,1000*f.get('half_fall',f['maximum_observed_time'])+max(5.,1000*f.get('fwhm_s',.05))))
@@ -101,7 +116,7 @@ def main():
                             a.set_ylim(-.04*max(maximum,1e-8),1.25*max(maximum,1e-8))
                         for row,label in ((1,'Сома: общий масштаб'),(2,'LT: общий масштаб'),(3,'Сома: положительный масштаб'),(4,'LT: положительный масштаб')):
                             axes[row,column].set_ylabel(label+'\n10⁻³ ед. модели')
-                            axes[row,column].legend(loc='lower left',bbox_to_anchor=(0,1.015),ncol=2,
+                            axes[row,column].legend(loc='lower left',bbox_to_anchor=(0,1.08),ncol=2,
                                 fontsize=7,framealpha=.95,borderaxespad=0,columnspacing=.7,labelspacing=.2)
                         for row in range(5):axes[row,column].set_xlim(0,1500. if full else zoom);axes[row,column].set_xlabel('Время после сброса, мс')
                         axes[3,column].text(.02,.04,f'Наблюдаемый максимум: {f["maximum_observed_raw"]:.5g}',transform=axes[3,column].transAxes,fontsize=8)
