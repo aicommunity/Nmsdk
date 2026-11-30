@@ -92,6 +92,7 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     for name in ('archive-id', 'archive-adapter-sha256', 'gate-helper-sha256'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--combined-foundation', action='store_true')
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
@@ -105,19 +106,26 @@ def main():
               'analysis_complete': False, 'scientific_verdict': None, 'model_executed': False,
               'producer_sha256': sha(Path(__file__).read_bytes())}
     try:
-        gate, contract, pointer = helper.native_gate(data, args.gate_pointer, 107, adapter, args)
+        native_count = 143 if args.combined_foundation else 107
+        gate, contract, pointer = helper.native_gate(data, args.gate_pointer, native_count, adapter, args)
+        input_protocol_id = contract['protocol_id']
+        runtime = read(gate / 'runtime.json')
+        source = Path(runtime['windows_source_root']).resolve(strict=True)
+        if args.combined_foundation:
+            scope_path = Path(__file__).with_name('foundation_contract.py')
+            scopes = module(scope_path, sha(scope_path.read_bytes()), 'foundation_source_scope')
+            contract = scopes.scope_contract(contract, 'source_binding', source)
         pilot, _, pilot_pointer = helper.native_gate(data, args.pilot_pointer, 6, adapter, args)
         dendrite, dendritic_contract, dendritic_pointer = helper.native_gate(data, args.dendritic_pointer, 36, adapter, args)
         require(contract['kind'] == 'axone_source_binding_integration_contract'
-                and contract['protocol_id'] == 'P2-P8-source-binding-integration-v7'
+                and contract['protocol_id'] == ('P2-P8-foundation-integration-v1/source_binding'
+                    if args.combined_foundation else 'P2-P8-source-binding-integration-v7')
                 and contract['guard_skipping'] is False and contract['actual_value_checks_every_sample'] is True
                 and contract['deferred_values'] == ['Frequency', 'Delay'], 'source_guard_contract_changed')
         require(pilot_pointer['attempt_relative'] == 'NativeChecks/managed-m4-pilot-full-ec479435-01'
                 and dendritic_pointer['attempt_relative'] == 'NativeChecks/passive-transfer-full-9db86b41-01'
                 and dendritic_contract['kind'] == 'passive_dendritic_transfer_contract'
                 and dendritic_contract['protocol_id'] == 'P3-passive-transfer-v5', 'source_guard_baseline_changed')
-        runtime = read(gate / 'runtime.json')
-        source = Path(runtime['windows_source_root']).resolve(strict=True)
         sys.path.insert(0, str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         require(source_closure(source) == runtime['source_closure'], 'source_guard_sdk_changed')
@@ -235,7 +243,8 @@ def main():
                 altered[first]['sha256'] = '0'*64
             mutations.append(reject_mutant(mutation, lambda: check_legacy_inventory(altered, legacy_payloads)))
         require(source_closure(source) == runtime['source_closure'], 'joint_analysis_changed_sdk')
-        result.update(analysis_complete=True, native_cases=107, all_cost_windows=12,
+        result.update(analysis_complete=True, native_cases=native_count, audited_scope_cases=107,
+                      input_protocol_id=input_protocol_id, scope_protocol_id=contract['protocol_id'], all_cost_windows=12,
                       cost_samples=12 * 3001, frozen_windows=frozen, controls=controls,
                       cost=cost, mutation_checks=mutations,
                       input_manifest_sha256=pointer['manifest']['sha256'],
