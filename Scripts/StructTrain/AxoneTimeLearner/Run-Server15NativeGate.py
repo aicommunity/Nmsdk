@@ -16,6 +16,7 @@ import traceback
 
 OBSERVATION_COUNTS = {
     "axone_main_training_admission_contract": 9,
+    "axone_main_evaluation_contract": 260,
     "axone_main_training_contract": 260,
     "axone_dendritic_policy_contract": 223,
     "axone_foundation_integration_contract": 143,
@@ -213,19 +214,17 @@ def run(args) -> dict:
             expected = [args.case_id]
         main_condition = None
         condition_path = getattr(args, 'main_condition', None)
-        require(recipe.get('kind') != 'axone_main_training_contract' or condition_path is not None,
-                'main_training_requires_one_guarded_condition')
+        require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract') or condition_path is not None,
+                'main_study_requires_one_guarded_condition')
         if condition_path is not None:
-            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits
+            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits, guarded_selection
             from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity, record as capacity_record
             condition_path = condition_path.resolve(strict=True)
             require(condition_path.is_relative_to(source), 'main_condition_outside_frozen_sdk')
             relative = condition_path.relative_to(source).as_posix()
             require(any(r['workspace_path'] == relative for r in recipe['source_records']), 'main_condition_not_declared_by_protocol')
             main_condition = json.loads(condition_path.read_bytes())
-            require(recipe['kind'] == 'axone_main_training_contract' and main_condition['kind'] == 'axone_main_training_configuration' and
-                    main_condition['runtime_execution_allowed'] is True and args.case_id ==
-                    'P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+main_condition['id'], 'main_condition_selection_mismatch')
+            guarded_selection(recipe,main_condition,args.case_id)
             limits = main_condition['execution_limits']; validate_limits(limits)
             require(args.wall_seconds == limits['maximum_wall_seconds'] and args.memory_bytes == limits['maximum_memory_bytes'],
                     'main_condition_process_limits_disagree')

@@ -23,6 +23,28 @@ def need(value, reason):
 
 def resource_limits(presentations, basis):
     need(type(presentations) is int and presentations in (128, 512, 2048), 'main_resource_training_budget')
+    return _resource_limits(presentations,basis,'canonical-whole-process-proxy-wall3-plus900-bytes8-plus1GiB-v1')
+
+
+def evaluation_resource_limits(basis):
+    value=_resource_limits(317,basis,'canonical-whole-process-proxy-wall3-plus900-bytes8-plus1GiB-P6-317-v1')
+    value.update(maximum_evaluation_windows=317,maximum_evaluation_samples=317*30001)
+    return value
+
+
+def guarded_selection(recipe,condition,selected_id):
+    scopes={'axone_main_training_contract':('axone_main_training_configuration','P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'),
+            'axone_main_evaluation_contract':('axone_main_evaluation_configuration','P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/')}
+    need(recipe.get('kind') in scopes,'main_condition_requires_guarded_protocol')
+    kind,prefix=scopes[recipe['kind']]
+    need(isinstance(condition,dict) and condition.get('kind')==kind and condition.get('runtime_execution_allowed') is True and
+         isinstance(condition.get('id'),str) and condition['id'] and selected_id==prefix+condition['id'],
+         'main_condition_selection_mismatch')
+    if recipe['kind']=='axone_main_evaluation_contract':
+        need(condition['id'] in recipe.get('bound_condition_ids',[]),'main_eval_condition_not_bound_by_protocol')
+
+
+def _resource_limits(presentations,basis,rule):
     need(basis['complete_windows'] == 331 and type(basis['total_bytes']) is int and basis['total_bytes'] > 0,
          'main_resource_basis_scope')
     wall = basis['whole_process_wall_seconds']
@@ -38,7 +60,7 @@ def resource_limits(presentations, basis):
         'guard_poll_seconds': 1., 'uncapped_wall_forecast_seconds': proposed_wall,
         'wall_forecast_capped': proposed_wall > 86400,
         'raw_forecast_primary_bytes': str(proposed_bytes),
-        'resource_rule': 'canonical-whole-process-proxy-wall3-plus900-bytes8-plus1GiB-v1',
+        'resource_rule': rule,
         'forecast_is_measurement_of_current_condition': False,
         'primary_limit_semantics': 'sampled_stop_threshold_not_atomic_byte_ceiling'}
 
