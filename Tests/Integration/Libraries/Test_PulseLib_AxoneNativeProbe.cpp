@@ -369,6 +369,23 @@ TEST_F(AxoneReadoutCheck, ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferre
     EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_delay");
     source->Delay=delay;
 }
+TEST_F(AxoneReadoutCheck, LongWindowsRequireAnExplicitBoundBeforeObserving){
+    EvaluationPattern();Reset();const auto before=InspectAxoneNativeModel(bindings);
+    const auto clock=environment->GetTime().GetTime();auto request=EvaluationRequest();request.endTick=200001;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);EXPECT_FALSE(readout.Running());
+    request.maximumSamples=200001;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);
+    request.maximumSamples=AxoneNativeReadoutRequest::HardMaximumSamples+1;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);
+    EXPECT_EQ(environment->GetTime().GetTime(),clock);EXPECT_EQ(InspectAxoneNativeModel(bindings),before);
+    // The one-shot generator must also cover the declared long window.
+    dataset->Delay=102.;const auto marker=model->OperationFailureSequence();model->Init();Reset();
+    ASSERT_FALSE(model->HasOperationFailureSince(marker));request=EvaluationRequest();request.endTick=200001;request.maximumSamples=200002;
+    readout.Begin(bindings,request);ASSERT_TRUE(readout.Running());
+    // Arming a large window does not fabricate completed samples or run it.
+    const auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);EXPECT_EQ(result.samples,0u);
+    EXPECT_EQ(environment->GetTime().GetTime(),clock);RecordReadout(result,"explicit_long_window_not_executed");
+}
 TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
     EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
     const auto result=RunReadout(EvaluationRequest(),"three_source_two_paths");
