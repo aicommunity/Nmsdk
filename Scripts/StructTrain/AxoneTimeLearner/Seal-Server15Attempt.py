@@ -140,6 +140,7 @@ def terminal(attempt, role):
                                         "axone_all_spans_local_m4_training_analysis", "axone_all_spans_local_m4_initialization_analysis",
                                         "axone_all_spans_local_m4_training_summary",
                                         "axone_local_feedback_m4_control_analysis",
+                                        "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
                                         "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")

@@ -10,6 +10,7 @@
 #include "../Support/ConsoleLikeInit.h"
 #include "../Support/AxoneStudyArtifacts.h"
 #include "../Support/AxoneMainTrainingPlan.h"
+#include "../Support/AxoneLocalEvaluationPlan.h"
 #include "NPulseMembrane.h"
 #include "NPulseChannel.h"
 #include <QJsonArray>
@@ -21,6 +22,7 @@
 #include <iomanip>
 #include <locale>
 #include <limits>
+#include <map>
 #include <sstream>
 #include <stdexcept>
 
@@ -491,6 +493,14 @@ INSTANTIATE_TEST_SUITE_P(P5AllSpansLocalM4,AxoneLocalM4Study,::testing::ValuesIn
 
 class AxoneLocalM4Evaluation:public AxoneCanonicalStudy,public ::testing::WithParamInterface<std::string> {
 protected:
+    bool AllSpans()const{return GetParam().rfind("span",0)==0;}
+    QByteArray Declared(const QDir& root,const QJsonObject& record){
+        const auto path=record["workspace_path"].toString();
+        Need(path.startsWith("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/") && QDir::cleanPath(path)==path &&
+            !path.contains("..") && !path.contains('\\'),"all_span_eval_declared_path");
+        const auto raw=Read(root.filePath(path));Need(raw.size()==record["canonical_lf_bytes"].toInt() &&
+            Sha(raw)==record["canonical_lf_sha256"].toString(),"all_span_eval_declared_bytes_changed");return raw;
+    }
     QByteArray ParentPayload(const QDir& data,const QJsonObject& record){
         const auto relative=record["data_relative_path"].toString();
         Need(!relative.isEmpty() && !QDir::isAbsolutePath(relative) && QDir::cleanPath(relative)==relative &&
@@ -506,20 +516,31 @@ protected:
     }
 };
 TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome){
-    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4Evaluation/"+GetParam());
+    NmsdkTests::AxoneStudyArtifacts files(std::string(AllSpans()?"AxoneAllSpansLocalM4Evaluation/":"AxoneLocalM4Evaluation/")+GetParam());
     QJsonObject summary{{"kind","axone_local_m4_evaluation_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
         {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
     try{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto base="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/";
-        const auto conditionRaw=Read(root.filePath(QString::fromLatin1(base)+"P6/local-m4-evaluation-v1/"+QString::fromStdString(GetParam())+".json"));
-        const auto condition=Json(conditionRaw);Need(condition["kind"]==QJsonValue("axone_local_m4_evaluation_condition") &&
+        const auto conditionRaw=Read(root.filePath(QString::fromLatin1(base)+
+            (AllSpans()?"P6/all-spans-local-m4-evaluation-v1/":"P6/local-m4-evaluation-v1/")+QString::fromStdString(GetParam())+".json"));
+        const auto condition=Json(conditionRaw);
+        if(AllSpans()){
+            NmsdkTests::AxoneLocalEvaluationPlan::Runtime(condition);
+            const auto training=Json(Declared(root,condition["training_source_configuration_record"].toObject()));
+            const auto corpus=Json(Declared(root,condition["corpus_record"].toObject()));
+            NmsdkTests::AxoneLocalEvaluationPlan::Design(condition,training,corpus);
+            Need(Declared(root,condition["training_condition_record"].toObject()).size()>0,"all_span_eval_training_condition_missing");
+        }
+        Need(condition["kind"]==QJsonValue(AllSpans()?"axone_all_spans_local_m4_evaluation_condition":"axone_local_m4_evaluation_condition") &&
             condition["schema_version"].toInt()==1 && condition["id"]==QString::fromStdString(GetParam()) &&
             condition["frequency_hz"].toInt()==int(Frequency) && condition["end_tick"].toInt()==int(EndTick),"m4_eval_frozen_condition_changed");
         files.Write("condition.json",conditionRaw,false);
         const auto inputRaw=Read(root.filePath(condition["training_inputs_workspace_path"].toString()));const auto inputs=Json(inputRaw);
-        Need(inputs["kind"]==QJsonValue("axone_local_m4_evaluation_inputs") && inputs["schema_version"].toInt()==1 &&
-            inputs["training_protocol_id"]==QJsonValue("P5-local-m4-training-v1") && inputs["parent_analysis_complete"].toBool() &&
-            inputs["cases"].toArray().size()==11,"m4_eval_bound_training_inputs_required");
+        if(AllSpans())Need(inputRaw==Declared(root,condition["training_inputs_record"].toObject()),"all_span_eval_training_inputs_changed");
+        const auto trainingProtocol=AllSpans()?"P5-all-spans-local-m4-training-span"+QString::number(condition["span_ms"].toInt())+"-v1":QString("P5-local-m4-training-v1");
+        Need(inputs["kind"]==QJsonValue(AllSpans()?"axone_all_spans_local_m4_evaluation_inputs":"axone_local_m4_evaluation_inputs") && inputs["schema_version"].toInt()==1 &&
+            inputs["training_protocol_id"]==QJsonValue(trainingProtocol) && inputs["parent_analysis_complete"]==QJsonValue(true) &&
+            inputs["cases"].toArray().size()==(AllSpans()?10:11),"m4_eval_bound_training_inputs_required");
         const QDir data(condition["data_root"].toString());
         const auto nativePointer=Json(Read(data.filePath(inputs["native_pointer_relative"].toString())));
         const auto analysisPointer=Json(Read(data.filePath(inputs["analysis_pointer_relative"].toString())));
@@ -527,6 +548,15 @@ TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome
             nativePointer["status"].toObject()["native_checks_passed"].toBool() &&
             analysisPointer["manifest"].toObject()["sha256"]==inputs["analysis_manifest_sha256"] &&
             analysisPointer["status"].toObject()["analysis_complete"].toBool(),"m4_eval_parent_pointer_changed");
+        if(AllSpans()){
+            const auto ns=nativePointer["status"].toObject(),as=analysisPointer["status"].toObject(),e=ns["process_evidence"].toObject();
+            Need(Sha(Read(data.filePath(inputs["native_pointer_relative"].toString())))==inputs["native_pointer_sha256"].toString() &&
+                Sha(Read(data.filePath(inputs["analysis_pointer_relative"].toString())))==inputs["analysis_pointer_sha256"].toString() &&
+                ns["role"]==QJsonValue("native") && ns["complete"]==QJsonValue(true) && ns["validity"]==QJsonValue("valid") &&
+                ns["process_closure"]==QJsonValue("bound_windows_job_closed") && e["runtime_provenance"]==QJsonValue("loaded_files_captured") &&
+                e["cooperative_capture"]==QJsonValue("completed") && as["role"]==QJsonValue("analysis") &&
+                inputs["span_ms"]==condition["span_ms"],"all_span_eval_complete_parent_scope_required");
+        }
         QJsonObject entry;unsigned matches=0;for(const auto& value:inputs["cases"].toArray())
             if(value.toObject()["id"]==QString::fromStdString(GetParam())){entry=value.toObject();++matches;}
         Need(matches==1 && entry["condition_sha256"]==condition["training_condition_sha256"] &&
@@ -590,6 +620,8 @@ TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome
         const auto historical=corpus["historical_matrix"].toArray();Need(historical.size()==8,"m4_eval_historical_inventory");
         for(int i=0;i<historical.size();++i)evaluate(historical[i].toObject(),"historical"+std::to_string(i),"historical_matrix");
         ColdImport(evaluationArchive);const auto replay=evaluate(target,"target-replay","cold_target_replay");Need(firstTarget==replay,"m4_eval_cold_target_not_bit_equal");
+        if(AllSpans()){summary["kind"]="axone_all_spans_local_m4_evaluation_observation";summary["span_ms"]=condition["span_ms"];
+            summary["actual_source_presentations"]=index.size();summary["complete_sample_windows"]=index.size();}
         summary["complete"]=true;summary["classification_evaluated"]=true;summary["source_training_complete"]=trainingComplete;
         summary["source_training_state"]=entry["training_state"];summary["method"]=condition["method"];summary["role"]=condition["role"];
         summary["classifier_accepted_before_test"]=accepted;summary["diagnostic_evaluation"]=!accepted;summary["calibration_complete"]=confirmed;
@@ -603,6 +635,55 @@ INSTANTIATE_TEST_SUITE_P(P6LocalM4,AxoneLocalM4Evaluation,::testing::Values(
     "uniform_managed","uniform_teacher_plastic","uniform_teacher_frozen","uniform_activity_plastic","uniform_activity_frozen",
     "hetero_managed","hetero_teacher_plastic","hetero_teacher_frozen","hetero_activity_plastic","hetero_activity_frozen","aligned_teacher_frozen"),
     [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
+INSTANTIATE_TEST_SUITE_P(P6AllSpansLocalM4,AxoneLocalM4Evaluation,::testing::ValuesIn(AllSpanLocalM4CaseIds()),
+    [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
+
+// These declaration checks allocate no network and never call Calculate.
+// Positive runtime provenance must come from actual P5 archives, not fixtures.
+QJsonObject LocalEvaluationDeclared(const QDir& root,const QJsonObject& record){
+    const auto path=record["workspace_path"].toString();
+    Need(path.startsWith("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/") && QDir::cleanPath(path)==path &&
+        !path.contains("..") && !path.contains('\\'),"all_span_eval_declaration_path");
+    auto raw=Read(root.filePath(path));raw.replace("\r\n","\n");
+    Need(raw.size()==record["canonical_lf_bytes"].toInt() && Sha(raw)==record["canonical_lf_sha256"].toString(),
+        "all_span_eval_declaration_bytes_changed");return Json(raw);
+}
+struct LocalEvaluationExample {QJsonObject condition,training,corpus;};
+QJsonArray LocalEvaluationSourceRecords(){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+    const auto manifest=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v1/manifest.json")));
+    Need(manifest["kind"]==QJsonValue("axone_all_spans_local_m4_evaluation_source_manifest") &&
+        manifest["runtime_execution_allowed"]==QJsonValue(false),"all_span_eval_source_manifest_required");return manifest["condition_records"].toArray();
+}
+LocalEvaluationExample LocalEvaluationExampleAt(int index){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto rows=LocalEvaluationSourceRecords();
+    Need(index>=0 && index<rows.size(),"all_span_eval_source_case_index");const auto c=LocalEvaluationDeclared(root,rows[index].toObject());
+    return {c,LocalEvaluationDeclared(root,c["training_source_configuration_record"].toObject()),
+        LocalEvaluationDeclared(root,c["corpus_record"].toObject())};
+}
+TEST(AxoneAllSpanEvaluationPlan, DeclaresExactlyFiftyCasesAndMatchingFiveCorpora){
+    const auto rows=LocalEvaluationSourceRecords();ASSERT_EQ(rows.size(),50);std::map<int,unsigned> counts;
+    for(int i=0;i<rows.size();++i){const auto e=LocalEvaluationExampleAt(i);
+        EXPECT_NO_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Source(e.condition,e.training,e.corpus));++counts[e.condition["span_ms"].toInt()];}
+    ASSERT_EQ(counts.size(),5u);for(int span:{25,50,100,200,480})EXPECT_EQ(counts[span],10u);
+}
+TEST(AxoneAllSpanEvaluationPlan, SourceDeclarationsCannotBeExecuted){
+    const auto e=LocalEvaluationExampleAt(0);EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Runtime(e.condition),std::runtime_error);
+}
+TEST(AxoneAllSpanEvaluationPlan, TrueFlagDoesNotTurnASourceDeclarationIntoARuntimeCondition){
+    auto e=LocalEvaluationExampleAt(0);e.condition["runtime_execution_allowed"]=true;
+    EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Runtime(e.condition),std::runtime_error);
+}
+TEST(AxoneAllSpanEvaluationPlan, RejectsChangedSpanAndCopiedInputVector){
+    const auto e=LocalEvaluationExampleAt(0);auto changed=e.condition;changed["span_ms"]=50;
+    EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Source(changed,e.training,e.corpus),std::runtime_error);
+    changed=e.condition;auto isi=changed["source_isi_s"].toArray();isi[0]=isi[0].toDouble()+1e-15;changed["source_isi_s"]=isi;
+    EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Source(changed,e.training,e.corpus),std::runtime_error);
+}
+TEST(AxoneAllSpanEvaluationPlan, RejectsUnboundRuntimeProjectionBeforeNetworkConstruction){
+    auto e=LocalEvaluationExampleAt(0);e.condition["kind"]="axone_all_spans_local_m4_evaluation_condition";e.condition["runtime_execution_allowed"]=true;
+    EXPECT_THROW(NmsdkTests::AxoneLocalEvaluationPlan::Runtime(e.condition),std::runtime_error);
+}
 
 // Main training is deliberately separate from Cal/Test. Each selected case
 // exports its actual final graph even when the training result is negative.

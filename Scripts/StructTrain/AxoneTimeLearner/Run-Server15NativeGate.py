@@ -17,6 +17,8 @@ import traceback
 OBSERVATION_COUNTS = {
     "axone_main_training_admission_contract": 9,
     "axone_main_evaluation_contract": 260,
+    "axone_all_spans_local_m4_evaluation_contract": 50,
+    "axone_all_spans_local_m4_evaluation_admission_contract": 5,
     "axone_local_m4_initialization_contract": 11,
     "axone_all_spans_local_m4_initialization_contract": 50,
     "axone_all_spans_local_m4_span_training_contract": 11,
@@ -220,7 +222,8 @@ def run(args) -> dict:
         main_condition = None
         study_limits = None
         condition_path = getattr(args, 'main_condition', None)
-        require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract') or condition_path is not None,
+        require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
+                'axone_all_spans_local_m4_evaluation_contract') or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
         if condition_path is not None:
             from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits, guarded_selection

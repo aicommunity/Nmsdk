@@ -9,19 +9,20 @@ import re
 def need(value,reason):
     if not value:raise ValueError(reason)
 
-def primary_identity(case_id,binding):
+def primary_identity(case_id,binding,protocol_id='P6-main-axone-evaluation-v3'):
     need(isinstance(case_id,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,160}',case_id) and
          isinstance(binding,dict) and binding.get('case_id')==case_id,'main_eval_claim_case_identity')
     manifest=binding['native_pointer']['manifest_sha256'];archive=binding['archive']['raw_sha256']
     need(all(isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value) for value in (manifest,archive)),
          'main_eval_claim_parent_identity')
-    identity={'protocol_id':'P6-main-axone-evaluation-v3','condition_id':case_id,
+    need(protocol_id in ('P6-main-axone-evaluation-v3','P6-all-spans-local-m4-evaluation-v1'),'main_eval_claim_protocol')
+    identity={'protocol_id':protocol_id,'condition_id':case_id,
               'training_native_manifest_sha256':manifest,'training_archive_raw_sha256':archive}
     raw=json.dumps(identity,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
     return hashlib.sha256(raw).hexdigest(),identity
 
-def acquire(directory,case_id,binding,root_commit,attempt_id):
-    key,identity=primary_identity(case_id,binding)
+def acquire(directory,case_id,binding,root_commit,attempt_id,protocol_id='P6-main-axone-evaluation-v3'):
+    key,identity=primary_identity(case_id,binding,protocol_id)
     need(re.fullmatch('[0-9a-f]{40}',root_commit) is not None and
          re.fullmatch('[a-z0-9-]{1,100}',attempt_id) is not None,'main_eval_claim_dispatch_identity')
     directory=Path(directory)
