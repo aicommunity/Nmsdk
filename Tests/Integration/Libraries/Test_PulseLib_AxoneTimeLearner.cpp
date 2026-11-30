@@ -9,6 +9,8 @@
 #include "NPulseGenerator.h"
 #include "NDatasetMatrix.h"
 #include "TimeLearner/NativeModelBuilder.h"
+#include "TimeLearner/AxoneDelayAuthority.h"
+#include "TimeLearner/ModelIdentity.h"
 #include "TimeLearner/StorageProfiles.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
@@ -188,6 +190,87 @@ TEST_F(AxoneTimeLearner,TerminalDelayLeaseIsExclusiveAndReleasedByCancellation){
     EXPECT_THROW(second->BeginSession("conflicting_owner"),std::invalid_argument);
     trainer->CancelSession("handoff_private_terminal");EXPECT_NO_THROW(second->BeginSession("second_owner"));
     second->CancelSession("test_complete");EXPECT_EQ(tree->GetOwner(),model);EXPECT_EQ(neuron->GetOwner(),model);
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityAndTrainerUseTheSameRegistry){
+    Physical();auto coordinator=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","Coordinator");coordinator->Init();
+    auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    AxoneDelayAuthority common(coordinator.Get());trainer->BeginSession("private_first");
+    EXPECT_FALSE(common.TryAcquire({first}));EXPECT_EQ(common.Size(),0u);
+    trainer->CancelSession("explicit_handoff");ASSERT_TRUE(common.TryAcquire({first}));
+    EXPECT_THROW(trainer->BeginSession("common_is_busy"),std::invalid_argument);
+    EXPECT_TRUE(common.IsCurrent());common.Release();
+    EXPECT_NO_THROW(trainer->BeginSession("private_again"));trainer->CancelSession("complete");
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"private_blocks_common",true},{"common_blocks_private",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityAcquiresAllOrNone){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);
+    auto last=tree->GetComponentL<NAxoneDelay>("Last.Delay1",true);ASSERT_TRUE(first);ASSERT_TRUE(last);
+    auto other=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","Coordinator");other->Init();
+    auto third=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","ThirdCoordinator");third->Init();
+    AxoneDelayAuthority occupied(trainer.Get()),candidate(other.Get()),witness(third.Get());
+    ASSERT_TRUE(occupied.TryAcquire({first}));EXPECT_FALSE(candidate.TryAcquire({last,first}));
+    EXPECT_EQ(candidate.Size(),0u);EXPECT_TRUE(occupied.IsCurrent());ASSERT_TRUE(witness.TryAcquire({last}));
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"failed_batch_claimed_nothing",true},{"previous_owner_unchanged",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityTokensCannotAliasThroughTheSameOwner){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    AxoneDelayAuthority a(trainer.Get()),b(trainer.Get());ASSERT_TRUE(a.TryAcquire({first}));
+    EXPECT_FALSE(b.TryAcquire({first}));b.Release();EXPECT_TRUE(a.Owns(first.Get()));
+    a.Release();ASSERT_TRUE(b.TryAcquire({first}));a.Release();EXPECT_TRUE(b.IsCurrent());
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"same_owner_distinct_tokens_exclusive",true},{"unrelated_release_preserves_claim",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityResetAndIdenticalReacquisitionPreserveTheClaim){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);
+    auto last=tree->GetComponentL<NAxoneDelay>("Last.Delay1",true);ASSERT_TRUE(first);ASSERT_TRUE(last);
+    AxoneDelayAuthority authority(trainer.Get());ASSERT_TRUE(authority.TryAcquire({first,last}));ResetPhysical();
+    EXPECT_TRUE(authority.IsCurrent());EXPECT_TRUE(authority.TryAcquire({last,first}));EXPECT_EQ(authority.Size(),2u);
+    EXPECT_FALSE(authority.TryAcquire({first}));EXPECT_EQ(authority.Size(),2u);EXPECT_TRUE(authority.Owns(last.Get()));
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"reset_preserves_claim",true},{"same_scope_idempotent",true},{"scope_change_requires_release",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityStaleDelayCannotEraseItsNewOwner){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    auto other=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","Coordinator");other->Init();
+    auto third=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","ThirdCoordinator");third->Init();
+    AxoneDelayAuthority old(trainer.Get()),fresh(other.Get()),witness(third.Get());ASSERT_TRUE(old.TryAcquire({first}));
+    const auto value=first->DelayTime.GetData();first->UnInit();first->Init();EXPECT_FALSE(old.IsCurrent());
+    ASSERT_TRUE(fresh.TryAcquire({first}));old.Release();EXPECT_TRUE(fresh.IsCurrent());EXPECT_FALSE(witness.TryAcquire({first}));
+    EXPECT_EQ(first->DelayTime.GetData(),value);
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"identical_delay_reinit_revokes_old_claim",true},{"stale_release_preserves_new_owner",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityStaleOwnerRequiresAFreshToken){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    auto coordinator=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","Coordinator");coordinator->Init();
+    AxoneDelayAuthority old(coordinator.Get());ASSERT_TRUE(old.TryAcquire({first}));coordinator->UnInit();coordinator->Init();
+    EXPECT_FALSE(old.IsCurrent());EXPECT_FALSE(old.TryAcquire({first}));
+    AxoneDelayAuthority fresh(coordinator.Get());ASSERT_TRUE(fresh.TryAcquire({first}));old.Release();EXPECT_TRUE(fresh.IsCurrent());
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"owner_reinit_revokes_old_claim",true},{"fresh_owner_identity_required",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityRejectsMalformedScopesWithoutChangingItsCurrentClaim){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    AxoneDelayAuthority authority(trainer.Get());ASSERT_TRUE(authority.TryAcquire({first}));
+    EXPECT_THROW(authority.TryAcquire({}),std::invalid_argument);
+    EXPECT_THROW(authority.TryAcquire({first,first}),std::invalid_argument);
+    EXPECT_THROW(authority.TryAcquire({UEPtr<NAxoneDelay>()}),std::invalid_argument);
+    EXPECT_TRUE(authority.IsCurrent());EXPECT_EQ(authority.Size(),1u);
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"malformed_scope_preserves_existing_claim",true},{"training_performed",false}}).toJson());
+}
+TEST_F(AxoneTimeLearner,SharedAuthorityLifetimeLeavesPhysicsAndClockUnchanged){
+    Physical();auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(first);
+    const auto identity=NmsdkTools::IdentifyModel(model.Get());const auto clock=environment->GetTime().GetTime();
+    {AxoneDelayAuthority authority(trainer.Get());ASSERT_TRUE(authority.TryAcquire({first}));EXPECT_TRUE(authority.IsCurrent());}
+    AxoneDelayAuthority after(trainer.Get());EXPECT_TRUE(after.TryAcquire({first}));after.Release();
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),identity);EXPECT_EQ(environment->GetTime().GetTime(),clock);
+    EXPECT_EQ(tree->GetOwner(),model);EXPECT_EQ(neuron->GetOwner(),model);EXPECT_EQ(first,tree->GetComponentL<NAxoneDelay>("First.Delay1",true));
+    Save("authority.json",QJsonDocument(QJsonObject{{"kind","axone_shared_delay_authority_check"},
+        {"physical_identity_before",identity},{"physical_identity_after",NmsdkTools::IdentifyModel(model.Get())},
+        {"clock_unchanged",true},{"destructor_releases_permission_only",true},{"training_performed",false}}).toJson());
 }
 TEST_F(AxoneTimeLearner,RequiresExternalResetAndRejectsResetInsideObservation){
     Physical();trainer->BeginSession("reset_contract");
