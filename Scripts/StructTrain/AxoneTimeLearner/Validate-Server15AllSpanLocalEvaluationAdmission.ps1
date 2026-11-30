@@ -13,12 +13,15 @@ if((Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6B
 $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_0='0'
 $env:GIT_CONFIG_KEY_1='maintenance.auto';$env:GIT_CONFIG_VALUE_1='false'
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+$env:PATH
-$previous="$control\all-span-local-sequence-02";$deadline=[DateTime]::UtcNow.AddDays(7)
+$previous="$control\all-span-local-continuation-01";$deadline=[DateTime]::UtcNow.AddDays(7)
 while($true){
     $state=Get-Content -LiteralPath "$previous\state.json" -Raw|ConvertFrom-Json
     $launch=Get-Content -LiteralPath "$previous\launch.json" -Raw|ConvertFrom-Json
-    if($state.root_commit -ne '0a8795faaffcb0b01921334ae2c899b70ce8da05' -or $state.process_id -ne $launch.process_id -or
-       $launch.root_commit -ne $state.root_commit){throw 'P5 parent controller identity changed'}
+    if($state.kind -ne 'axone_all_spans_local_continuation_sequence' -or $state.process_id -ne $launch.process_id -or
+       $launch.plan_sha256 -ne 'd4bb99ce05a690ad366e9d055786cfd4ca86861ae2464e62054a1c8ae8de9608' -or
+       (Get-FileHash -LiteralPath "$previous\plan.json").Hash.ToLowerInvariant() -ne $launch.plan_sha256 -or
+       [string]::Join(',',$state.remaining_spans_ms) -ne '50,100,200,480' -or
+       $state.completed_25_ms_reexecuted -ne $false -or $state.new_dendritic_training -ne $false){throw 'P5 continuation identity changed'}
     $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($state.process_id)";$alive=$false
     if($process -and $process.CommandLine -match ' -EncodedCommand ([A-Za-z0-9+/=]+)$'){
         $body=[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($Matches[1]));$alive=($body -ceq $launch.wrapper)
@@ -53,7 +56,7 @@ try {
     if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB free before building'}
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch 'work/axone_timelearner/41-five-duration-evaluation' -ModuleWorkBranch 'work/axone_timelearner/41-five-duration-evaluation'
+            -RootBranch 'work/axone_timelearner/51-p5-reader-lineage' -ModuleWorkBranch 'work/axone_timelearner/51-p5-reader-lineage'
         if($LASTEXITCODE){throw 'Evaluation SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         & "$sdk\Scripts\StructTrain\AxoneTimeLearner\Build-Server15.ps1" -Action all `
@@ -77,7 +80,7 @@ try {
     $id="p6-local-evaluation-admission-full-$short-01"
     & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
         --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" `
-        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P6-all-spans-local-m4-evaluation-admission-v1.json" `
+        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P6-all-spans-local-m4-evaluation-admission-v2.json" `
         --data-root $data --output "$data\NativeChecks\$id" --archive-id $archive --expected-root-commit $RootCommit `
         --partition all --wall-seconds 600 --memory-bytes 4294967296
     $nativeExit=$LASTEXITCODE

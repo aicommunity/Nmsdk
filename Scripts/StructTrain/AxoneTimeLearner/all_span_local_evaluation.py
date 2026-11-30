@@ -20,9 +20,9 @@ from main_execution_budget import evaluation_resource_limits
 
 BASE=h.BASE;SCRIPTS=h.SCRIPTS;SPANS=(25,50,100,200,480)
 TRAIN=BASE+'P5/all-spans-local-m4-source-v1/'
-SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v1/'
-RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v1/'
-PROTOCOL='P6-all-spans-local-m4-evaluation-v1'
+SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v2/'
+RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v2/'
+PROTOCOL='P6-all-spans-local-m4-evaluation-v2'
 SOURCE_KIND='axone_all_spans_local_m4_evaluation_source_configuration'
 RUNTIME_KIND='axone_all_spans_local_m4_evaluation_condition'
 TEST_PREFIX='P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
@@ -30,6 +30,7 @@ PLAN_TESTS=('DeclaresExactlyFiftyCasesAndMatchingFiveCorpora','SourceDeclaration
     'TrueFlagDoesNotTurnASourceDeclarationIntoARuntimeCondition','RejectsChangedSpanAndCopiedInputVector',
     'RejectsUnboundRuntimeProjectionBeforeNetworkConstruction')
 OWN=[SCRIPTS+n for n in ('all_span_local_evaluation.py','Prepare-Server15AllSpanEvaluationSource.py',
+    'p5_reader_registration.py','Test-Server15P5ReaderRegistration.py',
     'Analyze-Server15AllSpanLocalEvaluation.py','Analyze-Server15AllSpanLocalEvaluationSummary.py',
     'run_all_span_local_evaluation_case.py','main_evaluation_claim.py',
     'main_evaluation_lineage.py','main_evaluation_audit.py','main_training_audit.py','main_capacity.py','main_execution_budget.py',
@@ -149,12 +150,12 @@ def generate(root,output):
     for name in sorted(set(names)):declared.append(source_record(output if name in files else root,name))
     common={'schema_version':1,'test_target':'Test_PulseLib_StorageComponents','source_records':declared,
             'condition_count':50,'spans_ms':list(SPANS),'models_executed':False,'scientific_result':None}
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v1.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v1',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v2.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v2',
         runtime_execution_allowed=False,expected_test_ids=[TEST_PREFIX+c['id'] for c in cases],
         maximum_evaluation_windows_per_condition=317,maximum_evaluation_windows=15850,full_matrix_execution_allowed=False))
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v1.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v1',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v2.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v2',
         runtime_execution_allowed=True,model_calculate_called_by_tests=False,scope='declaration_decoder_only_no_model_calculation',
         expected_test_ids=['AxoneAllSpanEvaluationPlan.'+name for name in PLAN_TESTS],maximum_wall_seconds=600,
         maximum_memory_bytes=4*1024**3,maximum_expected_primary_bytes=128*1024**2))
@@ -177,9 +178,10 @@ def parent(data,native_path,analysis_path,cold_path,seal):
     h.need(analysis['kind']=='axone_all_spans_local_m4_training_analysis' and analysis['analysis_complete'] is True and
         analysis['span_ms']==protocol['span_ms'] and analysis['native_cases']==11 and len(analysis['conditions'])==10 and
         analysis['native_manifest_sha256']==pointer['manifest']['sha256'] and analysis['native_pointer_sha256']==record(native_path)['sha256'] and
-        analysis['source_closure']==runtime['source_closure'] and analysis['calibration_and_test_executed'] is False and
-        analysis['producer_sha256']==record(source/(SCRIPTS+'Analyze-Server15LocalM4Study.py'))['sha256'],
+        analysis['source_closure']==runtime['source_closure'] and analysis['calibration_and_test_executed'] is False,
         'local_eval_parent_analysis_scope_or_producer')
+    from p5_reader_registration import validate_reader_provenance
+    reader=validate_reader_provenance(analysis,analysis_folder,source,runtime['source_closure'],record(native_path)['sha256'])
     cp=h.verified_pointer(data,cold_path,seal,False);cold=h.read(h.member(data,cp['attempt_relative'])/'result.json')
     h.need(cold['kind']=='axone_all_spans_local_m4_initialization_analysis' and cold['analysis_complete'] is True and cold['native_cases']==50 and
         cold['construction_coverage']=={str(s):10 for s in SPANS} and cold['source_closure']==runtime['source_closure'] and
@@ -187,7 +189,8 @@ def parent(data,native_path,analysis_path,cold_path,seal):
     h.need({r['id'] for r in analysis['conditions']}=={s.rsplit('/',1)[-1] for s in protocol['expected_test_ids'] if s.startswith('P5AllSpansLocalM4/')},
            'local_eval_parent_scientific_inventory')
     return {'span':protocol['span_ms'],'native':native,'analysis_pointer':ap,'analysis_path':Path(analysis_path).resolve(strict=True),
-            'analysis_folder':analysis_folder,'analysis':analysis,'source':source,'cold_path':Path(cold_path).resolve(strict=True),'cold_pointer':cp}
+            'analysis_folder':analysis_folder,'analysis':analysis,'source':source,'cold_path':Path(cold_path).resolve(strict=True),
+            'cold_pointer':cp,'reader_provenance':reader}
 
 def pointer_record(data,path,pointer):
     return {'archive_relative':Path(path).resolve(strict=True).relative_to(data).as_posix(),**record(path),'manifest_sha256':pointer['manifest']['sha256']}
@@ -218,7 +221,7 @@ def admission(source,objects,commit,data,path,seal):
     pointer=h.verified_pointer(data,path,seal,True);folder=h.member(data,pointer['attempt_relative'])
     protocol=h.read(folder/'source-protocol.json');verdict=h.read(folder/'result.json');expected={'AxoneAllSpanEvaluationPlan.'+n for n in PLAN_TESTS}
     h.need(protocol['kind']=='axone_all_spans_local_m4_evaluation_admission_contract' and
-        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v1' and protocol['model_calculate_called_by_tests'] is False and
+        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v2' and protocol['model_calculate_called_by_tests'] is False and
         verdict['expected_cases']==5 and verdict['selected_test_id'] is None and set(protocol['expected_test_ids'])==expected,
         'local_eval_full_five_case_declaration_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))

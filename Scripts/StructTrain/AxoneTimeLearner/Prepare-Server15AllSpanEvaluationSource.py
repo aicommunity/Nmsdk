@@ -21,7 +21,7 @@ import zipfile
 
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner');CONTROL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/41-five-duration-evaluation';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
+BRANCH='work/axone_timelearner/51-p5-reader-lineage';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 def need(value,reason):
     if not value:raise RuntimeError(reason)
@@ -92,12 +92,12 @@ def main():
             else:raise RuntimeError('P6_mutation_accepted:'+label)
             result['checks'].append({'id':'reject_'+label,'passed':True})
         gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','all_span_eval_source_gate')
-        declaration=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v1.json'])
+        declaration=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v2.json'])
         try:gate.require_executable_recipe(declaration)
         except RuntimeError as error:need(str(error)=='source_declaration_is_not_executable','P6_source_wrong_refusal')
         else:raise RuntimeError('P6_source_declaration_was_executable')
         result['checks'].append({'id':'reject_source_declaration_before_native_dispatch','passed':True})
-        admission=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v1.json'])
+        admission=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v2.json'])
         need(len(gate.declared_tests(admission,'','all'))==5,'P6_five_metadata_checks_not_declared')
         result['checks'].append({'id':'declare_five_Cpp_decoder_checks_without_model','passed':True})
         # Runtime-schema and aggregation unit data below contain no fabricated
@@ -166,11 +166,19 @@ def main():
         except ValueError as error:need(str(error)=='main_eval_primary_already_claimed_no_retry','P6_claim_wrong_refusal')
         else:raise RuntimeError('P6_metadata_change_released_primary_claim')
         result['checks'].append({'id':'metadata_change_cannot_repeat_local_P6_primary_unit','passed':True})
-        need(len(result['checks'])==17 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
-        bundle=out/'all-span-local-evaluation-source-v1.zip'
+        reader_check=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'Test-Server15P5ReaderRegistration.py'),
+            '--output',str(out/'registered-reader-check.json')],capture_output=True,text=True,timeout=600)
+        need(reader_check.returncode==0,'P6_registered_reader_check_failed:'+reader_check.stdout[-1000:]+reader_check.stderr[-3000:])
+        reader_result=json.loads((out/'registered-reader-check.json').read_bytes())
+        need(reader_result['analysis_complete'] is True and reader_result['models_executed'] is False and
+            len(reader_result['checks'])==14,'P6_registered_reader_check_incomplete')
+        result['checks'].append({'id':'actual_repaired_span25_parent_and_twelve_provenance_mutations','passed':True})
+        result['registered_reader_lineage_check']=reader_result
+        need(len(result['checks'])==18 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
+        bundle=out/'all-span-local-evaluation-source-v2.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)
-        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,parsed_powershell=parsed_powershell,tests_run=17,skipped=0,errors=0,
+        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,parsed_powershell=parsed_powershell,tests_run=18,skipped=0,errors=0,
             condition_count=50,maximum_evaluation_windows=15850,files=sorted(first),replay_bytewise_equal=True,
             bundle={'path':str(bundle),'bytes':bundle.stat().st_size,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest()})
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())

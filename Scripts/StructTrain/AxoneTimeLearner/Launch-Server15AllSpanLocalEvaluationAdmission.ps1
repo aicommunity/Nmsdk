@@ -6,8 +6,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\all-span-local-evaluation-admission-01"
-$producer="$control\Validate-Server15AllSpanLocalEvaluationAdmission-v1.ps1"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\all-span-local-evaluation-admission-02"
+$producer="$control\Validate-Server15AllSpanLocalEvaluationAdmission-v2.ps1"
 if(Test-Path -LiteralPath $output){throw 'Fresh evaluation admission namespace required'}
 if((Get-FileHash -LiteralPath $producer).Hash -ne $ControllerSha256){throw 'Evaluation admission controller changed'}
 if((Get-FileHash -LiteralPath "$control\Seal-Server15Attempt-local-evaluation-v1.py").Hash -ne $SealSha256){throw 'Evaluation archive adapter changed'}
