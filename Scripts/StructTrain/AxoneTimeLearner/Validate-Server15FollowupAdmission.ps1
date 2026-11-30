@@ -71,7 +71,7 @@ try {
     Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1";Save-State
     if($ValidateOnly){$state.validation_complete=$true;$state.status='validated_without_execution';return}
     $state.status='waiting_for_main_axone_admission';Save-State
-    $predecessor="$control\main-axone-admission-sequence-01\state.json";$deadline=[DateTime]::UtcNow.AddHours(18)
+    $predecessor="$control\main-axone-admission-sequence-02\state.json";$deadline=[DateTime]::UtcNow.AddHours(18)
     while($true){
         Assert-Data;$prior=$null
         try{$prior=Get-Content -LiteralPath $predecessor -Raw | ConvertFrom-Json}catch{}

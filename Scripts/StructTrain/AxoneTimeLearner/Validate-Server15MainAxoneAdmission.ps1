@@ -42,7 +42,7 @@ try {
     Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1";Save-State
     if($ValidateOnly){$state.validation_complete=$true;$state.status='validated_without_execution';return}
     $state.status='waiting_for_post_foundation_sequence';Save-State
-    $predecessor="$control\post-foundation-sequence-01\state.json";$deadline=[DateTime]::UtcNow.AddHours(18)
+    $predecessor="$control\post-foundation-sequence-02\state.json";$deadline=[DateTime]::UtcNow.AddHours(18)
     while($true){
         Assert-Data
         $prior=$null
