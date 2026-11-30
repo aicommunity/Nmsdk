@@ -18,7 +18,7 @@ SOURCE = BASE+'/P5/all-spans-local-m4-source-v1'
 OUTPUT = BASE+'/P5/all-spans-local-m4-runtime-v1'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 SPANS = (25, 50, 100, 200, 480)
-OLD_PROTOCOL = BASE+'/protocols/P5-local-m4-training-v6.json'
+OLD_PROTOCOL = BASE+'/protocols/P5-local-m4-training-v7.json'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 OWN = [SCRIPTS+n for n in ('generate_all_span_local_m4_runtime.py', 'Prepare-Server15AllSpanRuntime.py',
     'Validate-Server15AllSpanLocalM4.ps1', 'run_all_span_local_gate.py', 'Analyze-Server15ColdFeedback.py',
