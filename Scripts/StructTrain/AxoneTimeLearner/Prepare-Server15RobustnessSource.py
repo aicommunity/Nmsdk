@@ -78,7 +78,8 @@ def main():
             if name.endswith('.py'):
                 ast.parse(raw, filename=name)
             records.append({'workspace_path': name, 'repository_commit': head, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
-        need((source/SCRIPTS/Path(__file__).name).read_bytes() == Path(__file__).read_bytes(), 'P7_uncommitted_preparation_producer')
+        need((source/SCRIPTS/'Prepare-Server15RobustnessSource.py').read_bytes() == Path(__file__).read_bytes(),
+            'P7_uncommitted_preparation_producer')
         gen = load(source/SCRIPTS/'generate_all_span_robustness_source.py', 'p7_source_generator')
         tests = load(source/SCRIPTS/'test_all_span_robustness_source.py', 'p7_source_independent_checks')
         first = gen.generate(source, out/'generated')
