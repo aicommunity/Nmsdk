@@ -67,13 +67,14 @@ def main():
         for name,action,prefix in (
             ('reject_P4_as_P6_admission',lambda:evaluation.declaration_admission(SDK,ROOT,OLD,DATA,p4,seal,generator),'main_eval_binding_full_nine_case_admission_required'),
             ('reject_P6_as_P4_admission',lambda:training.declaration_admission(SDK,ROOT,OLD,DATA,p6,seal),'main_binding_wrong_declaration_admission'),
-            ('reject_old_P6_for_changed_CPP',lambda:evaluation.declaration_admission(CANDIDATE,ROOT,'fb3d668121eb8342a1738aab334d40469a2c33fd',DATA,p6,seal,generator),
-             'main_eval_binding_admitted_cpp_changed:')):
+            ('reject_old_P6_for_changed_library_tree',lambda:evaluation.declaration_admission(CANDIDATE,ROOT,'fb3d668121eb8342a1738aab334d40469a2c33fd',DATA,p6,seal,generator),
+             'main_eval_binding_library_tree_changed:Libraries/Nmsdk-PulseLib')):
             try:
                 with redirect_stdout(io.StringIO()):action()
-            except (RuntimeError,ValueError) as error:need(str(error).startswith(prefix),'wrong_rejection_reason:'+name+':'+str(error))
+            except (RuntimeError,ValueError) as error:
+                need(str(error)==prefix,'wrong_rejection_reason:'+name+':'+str(error));rejection=str(error)
             else:raise RuntimeError('incorrect_real_admission_accepted:'+name)
-            result['checks'].append({'id':name,'passed':True})
+            result['checks'].append({'id':name,'passed':True,'rejection':rejection})
         # Filesystem-only unit data: these are not fabricated native parents.
         registry=out/'unit-claims';registry.mkdir()
         binding={'case_id':'unit_case','native_pointer':{'manifest_sha256':'1'*64},'archive':{'raw_sha256':'2'*64}}

@@ -20,7 +20,7 @@ ROOT = Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH = 'work/axone_timelearner/38-all-span-runtime-binding'
+BRANCH = 'work/axone_timelearner/39-local-feedback-observer'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner'
 
@@ -53,11 +53,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root-commit', required=True); p.add_argument('--output', type=Path, required=True)
     p.add_argument('--source-only', action='store_true')
+    p.add_argument('--source-branch', default=BRANCH)
     p.add_argument('--capacity-directory', type=Path, default=CONTROL/'main-capacity-v1')
     p.add_argument('--cold-native-pointer', type=Path, default=DATA/'Seals/cold-feedback-full-076e0260-01/pointer.archive.json')
     p.add_argument('--cold-analysis-pointer', type=Path, default=DATA/'Seals/cold-feedback-full-076e0260-01-analysis-01/pointer.archive.json')
     a = p.parse_args(); sys.dont_write_bytecode = True
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}', a.root_commit), 'server15_and_exact_commit_required')
+    need(re.fullmatch(r'work/axone_timelearner/[a-z0-9-]+', a.source_branch), 'declared_axone_source_branch_required')
     os.environ['PATH'] = str(Path(GIT).parent)+os.pathsep+os.environ.get('PATH', '')
     out = a.output.resolve(); need(out.is_relative_to(CONTROL) and not out.exists(), 'fresh_source_preparation_required')
     out.mkdir()
@@ -66,11 +68,12 @@ def main():
         'models_executed': False, 'native_build_started': False, 'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
         need(Path(git(ROOT, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == ROOT.resolve(), 'root_git_alias')
-        git(ROOT, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
+        git(ROOT, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', a.source_branch)
+        git(ROOT, 'merge-base', '--is-ancestor', a.root_commit, 'origin/'+a.source_branch)
         modules = {}
         for prefix in ('Bin', 'Libraries/Nmsdk-PulseLib', 'Rdk'):
             need(Path(git(ROOT/prefix, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == (ROOT/prefix).resolve(), 'module_git_alias')
-            git(ROOT/prefix, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
+            git(ROOT/prefix, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', a.source_branch)
             modules[prefix] = git(ROOT, 'ls-tree', a.root_commit, prefix).decode().split()[2]
         source = out/'source'; source.mkdir()
 
