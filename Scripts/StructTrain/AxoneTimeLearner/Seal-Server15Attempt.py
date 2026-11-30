@@ -136,7 +136,7 @@ def terminal(attempt, role):
                                         "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
                                         "axone_typed_source_guard_analysis", "passive_dendritic_transfer_analysis",
                                         "passive_dendritic_transfer_figures",
-                                        "axone_local_m4_training_analysis", "axone_local_m4_shared_reader_analysis",
+                                        "axone_local_m4_training_analysis", "axone_local_m4_initialization_analysis", "axone_local_m4_shared_reader_analysis",
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
                                         "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")

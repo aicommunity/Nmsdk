@@ -262,10 +262,11 @@ TEST_F(AxoneCanonicalStudy, TrainArchiveCalibrateAndEvaluateSpan25C25pfNs128){
 class AxoneLocalM4Study:public AxoneCanonicalStudy,public ::testing::WithParamInterface<std::string> {
 protected:
     AxoneLocalFeedbackBindings feedback;
+    QJsonObject coldInitialization;
     std::ostringstream feedbackCsv;
     template<class T> UEPtr<T> Attach(const std::string& klass,const std::string& name){
         auto value=dynamic_pointer_cast<T>(storage->TakeObject(klass));Need(bool(value),"p5_factory_missing");
-        value->Name=name;value->SetEnvironment(env);value->SetGlobalTimeStep(Frequency);UEPtr<UContainer> root=value.Get();
+        value->Name=name;value->SetEnvironment(env);value->UnInit();value->SetGlobalTimeStep(Frequency);UEPtr<UContainer> root=value.Get();
         Need(model->AddComponent(root)!=ForbiddenId,"p5_attach_failed");return value;
     }
     QJsonArray Ticks(){QJsonArray out;for(const auto& path:b.paths){
@@ -277,6 +278,10 @@ protected:
         for(int i=0;i<history.GetCols();++i)out.append(history(0,i));return out;
     }
     void AddFeedback(const QJsonObject& c){
+        Need(model->IsReady() && model->IsInit(),"p5_feedback_requires_initialized_feedforward_graph");
+        const auto datasetIdentity=b.dataset->ObserveIdentity(),sourceIdentity=source->ObserveIdentity();
+        const auto treeIdentity=b.tree->ObserveIdentity(),receiverIdentity=b.receiver->ObserveIdentity();
+        auto expected=InspectAxoneNativeModel(b);
         const bool teacher=c["method"]==QJsonValue("physical_teacher");
         if(teacher){auto data=Attach<NDatasetMatrix>("NDatasetMatrix","Teacher");feedback.teacherDataset=data;
             data->NumFeatures=1;data->NumSamples=1;data->MaxSpikesPerFeature=1;data->PulseGeneratorClassName="NPulseGeneratorTransit";
@@ -290,35 +295,22 @@ protected:
             route->DelayTime=c["feedback_delay_s"].toDouble();route->Build();feedback.routes.push_back(route);
             Need(model->CreateLink(teacher?"Teacher.Generator1":"Neuron","Output",name,"Input"),"p5_feedback_link_failed");}
         Need(model->SetComponentPosition("Trainer",model->GetNumComponents()-1),"p5_trainer_last_required");
+        // ConstructAxoneLearnerModel has already initialized the root. Init()
+        // of that root returns immediately and cannot initialize late children.
+        const auto marker=model->OperationFailureSequence();QJsonArray newRoots;
+        if(teacher){newRoots.append(QString::fromStdString(feedback.teacherDataset->GetName()));feedback.teacherDataset->Init();
+            Need(feedback.teacherDataset->IsReady() && feedback.teacherDataset->IsInit(),"p5_teacher_initialization_failed");}
+        for(const auto& route:feedback.routes){newRoots.append(QString::fromStdString(route->GetName()));route->Init();
+            Need(route->IsReady() && route->IsInit() && route->GetTimeStep()==Frequency,"p5_feedback_initialization_failed");}
+        Need(!model->HasOperationFailureSince(marker) && datasetIdentity.IsCurrent() && sourceIdentity.IsCurrent() &&
+            treeIdentity.IsCurrent() && receiverIdentity.IsCurrent(),"p5_late_feedback_reinitialized_feedforward_nodes");
+        const auto actual=InspectAxoneNativeModel(b);expected["root_order"]=actual["root_order"];
+        Need(actual==expected,"p5_late_feedback_changed_feedforward_physics");
+        coldInitialization={{"root_was_already_initialized",true},{"new_feedback_roots",newRoots},
+            {"new_roots_initialized_explicitly",true},{"feedforward_identities_preserved",true},{"feedforward_physics_preserved",true}};
     }
-    void StartLocalCsv(){feedbackCsv.str("");feedbackCsv.clear();feedbackCsv.imbue(std::locale::classic());
-        feedbackCsv<<std::setprecision(17)<<"tick,time,feedback_origin,feedback1,feedback2,feedback3,feedback4\n";}
-    void LocalSample(const AxoneLocalSample& sample){
-        const auto& out=zone->Output.GetData();Need(out.GetSize()==1 && sample.feedback.size()==4,"p5_local_sample_shape");
-        Sample(sample.physical,zone->Potential.GetData(),out(0,0));
-        feedbackCsv<<sample.physical.tick<<','<<sample.physical.time<<','<<sample.feedbackOrigin;
-        for(double x:sample.feedback){Need(std::isfinite(x),"p5_nonfinite_feedback");feedbackCsv<<','<<x;}feedbackCsv<<'\n';
-    }
-    VerificationProtocol Protocol(const QJsonObject& c){
-        VerificationProtocol p;p.schemaVersion=3;p.routing=ProbeRouting::AxoneFullBurst;p.revision="p5_local_m4_v1";
-        p.sampleId=GetParam();p.originStimulusId="pulse0";
-        std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());
-        p.patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(isi)).toStdString();p.maximumSampleGap=1./Frequency;
-        p.stimulusProfile=StimulusProfile{source->GetCompClassName(),1.,.001,double(Frequency),0.,false,false};
-        for(unsigned i=0;i<4;++i){const auto stimulus="pulse"+std::to_string(i);p.inputs.push_back({b.paths[i].id,stimulus});p.stimulusIds.push_back(stimulus);}
-        p.waveAssignment=WaveAssignmentPolicy::OrderedWholeBurst;p.peakSelection=PeakSelectionPolicy::AssignedBurstWave;return p;
-    }
-};
-TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
-    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4/"+GetParam());
-    QJsonObject summary{{"kind","axone_local_m4_training_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
-        {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
-    try{
-        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
-        const auto conditionRaw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
-        const auto c=Json(conditionRaw);Need(c["kind"]==QJsonValue("axone_local_m4_condition") && c["schema_version"].toInt()==1 &&
-            c["id"]==QString::fromStdString(GetParam()) && c["frequency_hz"].toInt()==int(Frequency) && c["end_tick"].toInt()==int(EndTick),"p5_frozen_condition_changed");
-        files.Write("condition.json",conditionRaw,false);const auto reference=c["receiver_reference"].toObject();
+    QJsonObject ConstructCold(const QJsonObject& c){
+        const auto reference=c["receiver_reference"].toObject();
         const auto archiveRaw=Read(QDir(c["data_root"].toString()).filePath(reference["archive_relative"].toString()));
         Need(Sha(archiveRaw)==reference["archive_sha256"].toString(),"p5_receiver_reference_changed");
         NmsdkTools::PrepareModelArchive(Json(archiveRaw),storage,env,"axone-common-receiver-kernel-v1");
@@ -340,8 +332,61 @@ TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
         trainer->ControllerVersion=managed?2:3;trainer->MaximumPresentations=int(maximum);if(!managed)AddFeedback(c);
         const auto marker=model->OperationFailureSequence();model->Init();model->Reset();
         Need(!model->HasOperationFailureSince(marker) && model->IsReady() && model->IsInit() && Ticks()==initial,"p5_initial_readback_failed");
-        const auto initialIdentity=NmsdkTools::IdentifyModel(model.Get());Need(initialIdentity["valid"].toBool(),"p5_invalid_initial_graph");
-        files.Json("initial-model.json",initialIdentity);files.Json("initial-feedforward.json",InspectAxoneNativeModel(b));
+        return NmsdkTools::IdentifyModel(model.Get());
+    }
+    void StartLocalCsv(){feedbackCsv.str("");feedbackCsv.clear();feedbackCsv.imbue(std::locale::classic());
+        feedbackCsv<<std::setprecision(17)<<"tick,time,feedback_origin,feedback1,feedback2,feedback3,feedback4\n";}
+    void LocalSample(const AxoneLocalSample& sample){
+        const auto& out=zone->Output.GetData();Need(out.GetSize()==1 && sample.feedback.size()==4,"p5_local_sample_shape");
+        Sample(sample.physical,zone->Potential.GetData(),out(0,0));
+        feedbackCsv<<sample.physical.tick<<','<<sample.physical.time<<','<<sample.feedbackOrigin;
+        for(double x:sample.feedback){Need(std::isfinite(x),"p5_nonfinite_feedback");feedbackCsv<<','<<x;}feedbackCsv<<'\n';
+    }
+    VerificationProtocol Protocol(const QJsonObject& c){
+        VerificationProtocol p;p.schemaVersion=3;p.routing=ProbeRouting::AxoneFullBurst;p.revision="p5_local_m4_v1";
+        p.sampleId=GetParam();p.originStimulusId="pulse0";
+        std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());
+        p.patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(isi)).toStdString();p.maximumSampleGap=1./Frequency;
+        p.stimulusProfile=StimulusProfile{source->GetCompClassName(),1.,.001,double(Frequency),0.,false,false};
+        for(unsigned i=0;i<4;++i){const auto stimulus="pulse"+std::to_string(i);p.inputs.push_back({b.paths[i].id,stimulus});p.stimulusIds.push_back(stimulus);}
+        p.waveAssignment=WaveAssignmentPolicy::OrderedWholeBurst;p.peakSelection=PeakSelectionPolicy::AssignedBurstWave;return p;
+    }
+};
+TEST_P(AxoneLocalM4Study, ConstructsCompleteColdGraphWithoutCalculation){
+    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4Initialization/"+GetParam());
+    QJsonObject summary{{"kind","axone_local_m4_initialization_observation"},{"schema_version",1},
+        {"id",QString::fromStdString(GetParam())},{"complete",false},{"model_calculate_calls",0},{"training_performed",false}};
+    try{
+        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+        const auto raw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
+        const auto c=Json(raw);Need(c["id"]==QString::fromStdString(GetParam()),"p5_cold_condition_identity");
+        const auto time=env->GetTime().GetTime();const auto identity=ConstructCold(c);
+        summary["time_before_s"]=time;summary["time_after_s"]=env->GetTime().GetTime();
+        summary["physical_samples_observed"]=double(sampled);
+        files.Write("condition.json",raw,false);files.Json("initial-model.json",identity);files.Json("cold-initialization.json",coldInitialization);
+        Need(identity["valid"]==QJsonValue(true) && identity["diagnostics"].toArray().isEmpty(),"p5_cold_graph_invalid");
+        Need(env->GetTime().GetTime()==time && sampled==0,"p5_cold_construction_calculated_or_advanced_time");
+        if(c["method"]!=QJsonValue("managed"))Need(coldInitialization["new_feedback_roots"].toArray().size()==
+            (c["method"]==QJsonValue("physical_teacher")?5:4) &&
+            coldInitialization["feedforward_identities_preserved"]==QJsonValue(true),"p5_cold_feedback_coverage");
+        files.Json("initial-feedforward.json",InspectAxoneNativeModel(b));summary["complete"]=true;files.Finish(summary);
+    }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
+}
+TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
+    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4/"+GetParam());
+    QJsonObject summary{{"kind","axone_local_m4_training_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
+        {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
+    try{
+        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+        const auto conditionRaw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
+        const auto c=Json(conditionRaw);Need(c["kind"]==QJsonValue("axone_local_m4_condition") && c["schema_version"].toInt()==1 &&
+            c["id"]==QString::fromStdString(GetParam()) && c["frequency_hz"].toInt()==int(Frequency) && c["end_tick"].toInt()==int(EndTick),"p5_frozen_condition_changed");
+        files.Write("condition.json",conditionRaw,false);
+        std::vector<double> isi;for(const auto& value:c["source_isi_s"].toArray())isi.push_back(value.toDouble());Need(isi.size()==4,"p5_four_source_events_required");
+        const unsigned maximum=unsigned(c["maximum_presentations"].toInt());const bool managed=c["method"]==QJsonValue("managed");
+        const auto initialIdentity=ConstructCold(c);files.Json("initial-model.json",initialIdentity);
+        Need(initialIdentity["valid"].toBool(),"p5_invalid_initial_graph");
+        files.Json("cold-initialization.json",coldInitialization);files.Json("initial-feedforward.json",InspectAxoneNativeModel(b));
         const auto protocol=Protocol(c);const VerificationTolerances tolerance{0.,.01,.0001};
         if(managed){AxoneManagedTrainingConfig config;config.protocol=protocol;config.sourceIsi=isi;config.endTick=EndTick;
             config.maximumPresentations=maximum;config.maximumDelayTicks=12000;config.normalization=Normalization::SynapseCount;
@@ -621,8 +666,8 @@ TEST_P(AxoneMainStudy,TrainAndExportDeclaredCondition){
         const auto execution=config["execution_limits"].toObject();
         Need(execution["maximum_wall_seconds"].toDouble()>0. && execution["maximum_memory_bytes"].toDouble()>0. &&
             execution["maximum_primary_bytes"].toDouble()>0.,"main_execution_resource_limits_unbound");
-        const auto prerequisites=config["prerequisite_analysis_pointers"].toObject();Need(prerequisites.size()==4,"main_training_prerequisite_scope");
-        for(const auto name:{"foundation-full-6d672d96-01-integration-analysis-01","dendritic-policy-full-8bc08af9-01-analysis-01",
+        const auto prerequisites=config["prerequisite_analysis_pointers"].toObject();Need(prerequisites.size()==3,"main_training_prerequisite_scope");
+        for(const auto name:{"foundation-full-6d672d96-01-integration-analysis-01",
             "passive-transfer-full-9db86b41-01-analysis-01","common-conditions-full-89d084b1-01-kernel-analysis-01"}){
             const auto record=prerequisites[name].toObject();const auto relative="Seals/"+QString(name)+"/pointer.archive.json";
             Need(record["archive_relative"]==relative && NmsdkTests::MainPlanSha256(record["sha256"].toString()),"main_training_prerequisite_unbound");

@@ -17,6 +17,7 @@ import traceback
 OBSERVATION_COUNTS = {
     "axone_main_training_admission_contract": 9,
     "axone_main_evaluation_contract": 260,
+    "axone_local_m4_initialization_contract": 11,
     "axone_main_training_contract": 260,
     "axone_dendritic_policy_contract": 223,
     "axone_foundation_integration_contract": 143,

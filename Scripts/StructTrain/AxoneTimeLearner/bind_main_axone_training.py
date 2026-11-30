@@ -28,7 +28,7 @@ PROTOCOL = BASE+'/protocols/P4-main-axone-training-v2.json'
 ARCHIVE = '7d37d9df-beda-4bdd-9cc2-7068e364f154'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 ANALYSES = ('foundation-full-6d672d96-01-integration-analysis-01',
-    'dendritic-policy-full-8bc08af9-01-analysis-01', 'passive-transfer-full-9db86b41-01-analysis-01',
+    'passive-transfer-full-9db86b41-01-analysis-01',
     'common-conditions-full-89d084b1-01-kernel-analysis-01')
 CANONICAL = 'canonical-pilot-full-379222ec-01'
 CANONICAL_MANIFEST = 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02'
@@ -73,7 +73,7 @@ def declaration_admission(source, objects, root_commit, data, pointer_path, seal
     folder = data/pointer['attempt_relative']
     declared, terminal = read(folder/'source-protocol.json'), read(folder/'result.json')
     expected = read(source/BASE/'protocols/P4-main-axone-admission-v1.json')['expected_test_ids']
-    need(declared['kind'] == 'axone_main_training_admission_contract' and declared['expected_test_ids'] == expected and
+    need(declared['kind'] == 'axone_main_training_admission_contract' and declared['protocol_id']=='P4-main-axone-admission-v2' and declared['expected_test_ids'] == expected and
          len(expected) == 9 and terminal['native_checks_passed'] is True and terminal['expected_cases'] == 9 and
          terminal['selected_test_id'] is None, 'main_binding_requires_full_nine_case_admission')
     pointer = verified_pointer(seal, data, pointer_path, 'native')
@@ -170,7 +170,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
         files = [external('archive_marker', data/'archive.root.json'), external('declaration_admission', admission_path),
             external('receiver_archive', archive_path)]
         files += [external('required_analysis_'+str(i), data/r['archive_relative']) for i, r in enumerate(prerequisites.values())]
-        need(len(files) == 7, 'main_binding_external_input_count')
+        need(len(files) == 6, 'main_binding_external_input_count')
         value['external_data_inputs'] = files
         configurations[case_id] = write(CONFIGS+'/'+case_id+'.json', value); ids.append(case_id)
     write(INDEX, {'kind': 'axone_main_training_index', 'schema_version': 1, 'protocol_id': 'P4-main-axone-training-v2',
