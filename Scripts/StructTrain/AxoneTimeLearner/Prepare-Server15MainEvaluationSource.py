@@ -118,7 +118,11 @@ def main():
             source_protocol_tests=260,admission_cpp_tests_declared_not_run=6,
             package={'path':str(package),'bytes':package.stat().st_size,'sha256':hashlib.sha256(package.read_bytes()).hexdigest()})
     except Exception:state['failure']=traceback.format_exc()
-    (out/'preparation.json').write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    full=out/'preparation.json';full.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    receipt={k:v for k,v in state.items() if k!='source_records'}
+    receipt['source_record_count']=len(state.get('source_records',[]))
+    receipt['full_preparation']={'path':str(full),'bytes':full.stat().st_size,'sha256':hashlib.sha256(full.read_bytes()).hexdigest()}
+    (out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:state.get(k) for k in ('complete','generated_files','generated_bytes','maximum_file_bytes','bitwise_replay','domains',
         'unbound_conditions_rejected','synthetic_positive_and_negative_training_domains','mutation_controls','package','failure')}))
     return 0 if state['complete'] else 1

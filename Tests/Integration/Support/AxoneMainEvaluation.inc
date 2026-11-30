@@ -31,6 +31,18 @@ TEST(P6MainPlan,RejectsMissingTrainingAudit){auto e=MainEvaluationDomainFixture(
 
 class AxoneMainEvaluation:public AxoneLocalM4Evaluation {
 protected:
+    unsigned actualSourcePresentations=0,completeSampleWindows=0;
+    bool currentWindowSawSource=false,currentWindowOpen=false;
+    AxoneRecognitionCapture::Sink Sink(){
+        const auto base=AxoneCanonicalStudy::Sink();
+        return [this,base](const AxoneNativeSample& sample,const NativeRecognitionTrialSample& decision){
+            if(sample.tick==0){currentWindowSawSource=false;currentWindowOpen=true;}
+            if(sample.source>.5 && !currentWindowSawSource){currentWindowSawSource=true;++actualSourcePresentations;
+                Need(actualSourcePresentations<=317,"main_eval_actual_presentation_budget_exceeded");}
+            base(sample,decision);
+            if(sample.tick==EndTick){++completeSampleWindows;currentWindowOpen=false;}
+        };
+    }
     QJsonObject ClosedPointer(const QDir& data,const QJsonObject& record,bool native){
         const auto relative=record["archive_relative"].toString();
         Need(relative.startsWith("Seals/") && relative.endsWith("/pointer.archive.json") && !relative.contains("..") &&
@@ -50,6 +62,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
     NmsdkTests::AxoneStudyArtifacts files("AxoneMainEvaluation/"+GetParam());
     QJsonObject summary{{"kind","axone_main_evaluation_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
         {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
+    QJsonArray index;
     try{
         Need(std::getenv("COMPUTERNAME") && std::string(std::getenv("COMPUTERNAME"))=="AQUA3060","main_eval_server15_required");
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto example=MainEvaluationSource(GetParam());
@@ -95,7 +108,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
             {"parent_training_manifest_sha256",inputs["native_manifest_sha256"]},{"parent_training_analysis_sha256",inputs["analysis_manifest_sha256"]}};
         // Shared evaluation sequence is copied from the admitted P5/P6 recorder:
         // Cal only, immutable pre-Test lock, all Test/history rows, cold replay.
-        QJsonArray index,calibrationRows;calibrationRows.append(target);for(const auto& value:corpus["calibration_foils"].toArray())calibrationRows.append(value);
+        QJsonArray calibrationRows;calibrationRows.append(target);for(const auto& value:corpus["calibration_foils"].toArray())calibrationRows.append(value);
         Need(calibrationRows.size()==17,"main_eval_calibration_inventory");bool confirmed=false;unsigned calCount=0;
         {
             AxoneThresholdCalibrationConfig c;c.runId=GetParam()+"/cal";c.trainingPatternHash=patternHash;c.maximumPresentations=51;
@@ -143,8 +156,16 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         summary["calibration_presentations"]=int(calCount);summary["evaluation_threshold"]=threshold;summary["index"]=index;
         summary["independent_test_windows"]=257;summary["historical_windows"]=8;summary["cold_target_replay_all_samples_equal"]=true;
         summary["parent_native_manifest_sha256"]=inputs["native_manifest_sha256"];summary["parent_analysis_manifest_sha256"]=inputs["analysis_manifest_sha256"];
+        Need(actualSourcePresentations==completeSampleWindows && actualSourcePresentations==unsigned(index.size()) &&
+            actualSourcePresentations<=317,"main_eval_actual_and_saved_window_counts_disagree");
+        summary["actual_source_presentations"]=int(actualSourcePresentations);summary["complete_sample_windows"]=int(completeSampleWindows);
+        summary["logger_system_mask"]=double(logger->GetDebugSysEventsMask());summary["logger_debug_enabled"]=logger->GetDebugMode();
         summary["scientific_verdict"]=QJsonValue();files.Finish(summary);
-    }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
+    }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());summary["index"]=index;
+        summary["actual_source_presentations"]=int(actualSourcePresentations);summary["complete_sample_windows"]=int(completeSampleWindows);
+        if(currentWindowOpen){summary["interrupted_window_samples"]=int(sampled);summary["interrupted_window_saw_source"]=currentWindowSawSource;
+            files.Write("interrupted-window.csv",QByteArray::fromStdString(csv.str()));}
+        files.Finish(summary);throw;}
 }
 INSTANTIATE_TEST_SUITE_P(P6Main,AxoneMainEvaluation,::testing::ValuesIn(MainAxoneIds()),
     [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
