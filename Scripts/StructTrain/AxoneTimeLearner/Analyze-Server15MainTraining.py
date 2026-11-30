@@ -128,7 +128,7 @@ def analyze(data,pointer,archive_id,adapter,output):
             source_domain=case,full_native_index=index,
             scope='Independent Train/graph audit only; native cold import is not an independent classification replay. Negative closed training is retained.')
     except Exception:result.update(error=traceback.format_exc())
-    (output/'analysis.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','native_execution_verified','case_id','error')}))
     return 0 if result['analysis_complete'] else 1
 
