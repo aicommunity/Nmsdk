@@ -138,10 +138,13 @@ def _loader_environment(spec, runtime):
     return {name: runtime['loader_environment'].get(name) for name in names}
 
 
-def run_native_gate(specification, output):
+def run_native_gate(specification, output, *, monitor=None, cancel_file=None):
     specification = Path(specification).resolve(strict=True)
     spec = load(specification)
     require(supported_specification(spec), "unknown_native_gate_specification")
+    require(monitor is None or callable(monitor), 'invalid_native_gate_monitor')
+    require((monitor is None and cancel_file is None) or spec['schema_version'] in (4, 7, 8),
+            'native_gate_monitor_requires_windows_job')
     require(spec['schema_version'] not in (4, 7, 8) or (os.name == 'nt' and spec['asan_options'] == ''),
             'windows_native_gate_platform_or_asan_mismatch')
     expected = spec["expected_test_ids"]
@@ -207,7 +210,9 @@ def run_native_gate(specification, output):
             def runner(manifest, arguments, cwd, destination, wall, **options):
                 return windows_execute(manifest, arguments, cwd, destination, maximum_wall_seconds=wall,
                                        lock_file=lock, **options)
-            limits = spec['process_limits']
+            limits = dict(spec['process_limits'])
+            if monitor is not None or cancel_file is not None:
+                limits.update(monitor=monitor, cancel_file=cancel_file)
         result = runner(runtime, [test_filter,
                                   "--gtest_output=xml:"+str(output/"native.xml")],
                          executable.parent, output/"process", wall,
