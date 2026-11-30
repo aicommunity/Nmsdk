@@ -139,7 +139,7 @@ def main():
             scopes=module(Path(__file__).with_name('foundation_contract.py'),'foundation_passive_scope')
             contract=scopes.scope_contract(contract,'passive_transfer',source)
         require(contract['kind']=='passive_dendritic_transfer_contract' and contract['protocol_id']==
-            ('P2-P8-foundation-integration-v1/passive_transfer' if args.combined_foundation else 'P3-passive-transfer-v5'),'passive_contract_changed')
+            ('P2-P8-foundation-integration-v2/passive_transfer' if args.combined_foundation else 'P3-passive-transfer-v5'),'passive_contract_changed')
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
         from Scripts.StructTrain.TimeLearner.native_evidence import measured_wave_plateaus

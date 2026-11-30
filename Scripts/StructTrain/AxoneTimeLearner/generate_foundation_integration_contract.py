@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/'
-DESTINATION = BASE + 'P2-P8-foundation-integration-v1.json'
+DESTINATION = BASE + 'P2-P8-foundation-integration-v2.json'
 BASELINES = {
     'source_binding': ('P2-P8-source-binding-integration-v7', 107),
     'passive_transfer': ('P3-passive-transfer-v5', 36),
@@ -40,7 +40,7 @@ def main():
         assert baseline['protocol_id'] == identifier and len(baseline['expected_test_ids']) == count
         derived = {key: copy.deepcopy(value) for key, value in baseline.items()
                    if key not in ('source_records', 'protocol_id')}
-        derived['protocol_id'] = 'P2-P8-foundation-integration-v1/' + role
+        derived['protocol_id'] = 'P2-P8-foundation-integration-v2/' + role
         derived['baseline_protocol_id'] = identifier
         scopes[role] = {'baseline_workspace_path': path,
                        'baseline_canonical_lf_sha256': hashlib.sha256(raw).hexdigest(), 'contract': derived}
@@ -52,7 +52,15 @@ def main():
         records.append({'workspace_path': name, 'canonical_lf_bytes': len(raw),
                         'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     value = {'kind': 'axone_foundation_integration_contract', 'schema_version': 1,
-             'protocol_id': 'P2-P8-foundation-integration-v1', 'status': 'declared_before_model_execution',
+             'protocol_id': 'P2-P8-foundation-integration-v2', 'status': 'declared_before_model_execution',
+             'previous_protocol_id': 'P2-P8-foundation-integration-v1',
+             'unexecuted_previous_root': 'ad8168a2740de2affb3fecbe8b985bf4ea8655bf',
+             'previous_native_smoke': {'root_commit': 'b734a9988cea93dd2d2b59c4e8b4700f60cdc19e',
+                 'native_id': 'source-binding-smoke-b734a998-01', 'expected_cases': 1, 'passed_cases': 0,
+                 'failure': 'The expected exclusive lease rejection and explicit handoff worked; the assertion omitted the NNeuronAxoneTimeLearner exception prefix.',
+                 'full_107_started': False, 'revision': 'Match the complete existing exception string; production code unchanged.'},
+             'standalone_source_repeat_required': False,
+             'source_acceptance': 'All 107 cases and their independent audit are included in this single 143-case execution, without omitting or weakening a case.',
              'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': ids,
              'scope_contracts': scopes, 'source_records': records,
              'maximum_wall_seconds': 28800, 'maximum_memory_bytes': 4294967296,

@@ -179,7 +179,7 @@ TEST_F(AxoneLocalPhysicalCheck, LocalAndTerminalControllersUseTheSameExclusiveLe
     auto other=Attach<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","OtherTrainer");other->ControllerVersion=1;other->PathBindings=trainer->PathBindings.GetData();
     other->MaximumInternodeDelay=.1;other->Init();other->Reset();
     try{other->BeginSession("conflicting_terminal_owner");FAIL()<<"A second controller acquired an occupied terminal delay";}
-    catch(const std::invalid_argument& error){EXPECT_STREQ(error.what(),"another_controller_owns_terminal_delay");}
+    catch(const std::invalid_argument& error){EXPECT_STREQ(error.what(),"NNeuronAxoneTimeLearner: another_controller_owns_terminal_delay");}
     trainer->CancelSession("release_for_control");EXPECT_NO_THROW(other->BeginSession("terminal_owner_after_release"));other->CancelSession("control_done");
 }
 TEST_F(AxoneLocalPhysicalCheck, FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification){

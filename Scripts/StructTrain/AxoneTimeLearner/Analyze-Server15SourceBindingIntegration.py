@@ -118,7 +118,7 @@ def main():
         pilot, _, pilot_pointer = helper.native_gate(data, args.pilot_pointer, 6, adapter, args)
         dendrite, dendritic_contract, dendritic_pointer = helper.native_gate(data, args.dendritic_pointer, 36, adapter, args)
         require(contract['kind'] == 'axone_source_binding_integration_contract'
-                and contract['protocol_id'] == ('P2-P8-foundation-integration-v1/source_binding'
+                and contract['protocol_id'] == ('P2-P8-foundation-integration-v2/source_binding'
                     if args.combined_foundation else 'P2-P8-source-binding-integration-v7')
                 and contract['guard_skipping'] is False and contract['actual_value_checks_every_sample'] is True
                 and contract['deferred_values'] == ['Frequency', 'Delay'], 'source_guard_contract_changed')

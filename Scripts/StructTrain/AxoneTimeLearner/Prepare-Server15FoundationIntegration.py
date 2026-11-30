@@ -104,8 +104,8 @@ def main():
             else:
                 raise RuntimeError('foundation_false_contract_accepted')
         staged = []
-        for source, name in (('Validate-Server15FoundationIntegration.ps1', 'Validate-Server15FoundationIntegration-v1.ps1'),
-                             ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-foundation-v1.py')):
+        for source, name in (('Validate-Server15FoundationIntegration.ps1', 'Validate-Server15FoundationIntegration-v2.ps1'),
+                             ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-foundation-v2.py')):
             raw = (output/SCRIPTS/source).read_bytes(); path = CONTROL/name
             if path.exists():
                 assert path.read_bytes() == raw
