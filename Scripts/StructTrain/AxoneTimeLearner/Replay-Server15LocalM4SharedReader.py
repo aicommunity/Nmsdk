@@ -36,6 +36,9 @@ def main():
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     require(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_required')
+    git = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
+    require(git.is_file(), 'shared_reader_profile_git_missing')
+    os.environ['PATH'] = str(git.parent) + os.pathsep + os.environ.get('PATH', '')
     require(hashlib.sha256(args.archive_adapter.read_bytes()).hexdigest() == args.archive_adapter_sha256, 'shared_reader_adapter_changed')
     adapter = load(args.archive_adapter, 'm4_shared_reader_archive')
     archive_id = '7d37d9df-beda-4bdd-9cc2-7068e364f154'
@@ -46,6 +49,7 @@ def main():
     result = {'kind': 'axone_local_m4_shared_reader_analysis', 'schema_version': 1,
               'analysis_complete': False, 'model_executed': False, 'scientific_verdict': None,
               'local_m4_cpp_validated': False, 'classification_evaluated': False,
+              'git_executable': str(git), 'git_sha256': hashlib.sha256(git.read_bytes()).hexdigest(),
               'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
         prep = read(args.preparation_root / 'preparation.json')
