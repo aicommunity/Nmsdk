@@ -8,7 +8,7 @@ if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$native="$control\Validate-Server15BoundedStudy-v1.ps1";$seal="$control\Seal-Server15Attempt-local-m4-foundation-v1.py"
+$native="$control\Validate-Server15BoundedStudy-v1.ps1";$seal="$control\Seal-Server15Attempt-local-m4-foundation-v2.py"
 if((Get-FileHash -LiteralPath $native).Hash -ne '8E192288ACF07625D287125BD587AE2D3269FE71740574F0A103AE72B705E443'){throw 'Bounded controller changed'}
 if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'Declared M4 archive adapter changed'}
 $active=Get-CimInstance Win32_Process -Filter "Name='Test_PulseLib_StorageComponents.exe' OR Name='ninja.exe' OR Name='cl.exe' OR Name='link.exe'" |
@@ -23,8 +23,8 @@ foreach($prerequisite in @('canonical-pilot-full-379222ec-01-analysis-03','canon
     if((Get-Content -LiteralPath $pointer -Raw | ConvertFrom-Json).status.analysis_complete -ne $true){throw 'M4 prerequisite analysis failed'}
 }
 if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB free before the 4 GiB native group'}
-& $native -RootCommit $RootCommit -StudyId 'local-m4' -ProtocolFile 'P5-local-m4-training-v2.json' `
-    -SmokeCase 'AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork' `
+& $native -RootCommit $RootCommit -StudyId 'local-m4' -ProtocolFile 'P5-local-m4-training-v3.json' `
+    -SmokeCase 'P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen' `
     -PreflightTargets @('Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj') `
     -WallSeconds 21600 -MemoryBytes 4294967296 `
     -PrerequisiteAnalysisId 'foundation-full-6d672d96-01-integration-analysis-01' `

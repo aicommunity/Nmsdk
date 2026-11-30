@@ -10,7 +10,7 @@ if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $data='E:\Nmsdk-AxoneTimeLearner-Data';$control='C:\Projects\nmsdk-axone-control'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$native="$control\Validate-Server15BoundedStudy-v1.ps1";$seal="$control\Seal-Server15Attempt-local-m4-evaluation-v2.py"
+$native="$control\Validate-Server15BoundedStudy-v1.ps1";$seal="$control\Seal-Server15Attempt-local-m4-evaluation-v3.py"
 if((Get-FileHash -LiteralPath $native).Hash -ne '8E192288ACF07625D287125BD587AE2D3269FE71740574F0A103AE72B705E443'){throw 'Bounded controller changed'}
 if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'Declared evaluation archive adapter changed'}
 $active=Get-CimInstance Win32_Process -Filter "Name='Test_PulseLib_StorageComponents.exe' OR Name='ninja.exe' OR Name='cl.exe' OR Name='link.exe'" |
@@ -36,7 +36,7 @@ if($LASTEXITCODE){throw 'Evaluation input fetch failed'}
 $binTree=& $git -C $repo ls-tree $RootCommit Bin
 if($LASTEXITCODE -or !$binTree){throw 'Root commit has no Bin identity'}
 $binCommit=($binTree -split '\s+')[2]
-$protocolPath='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-local-m4-evaluation-v2.json'
+$protocolPath='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-local-m4-evaluation-v3.json'
 $protocolRaw=& $git -C "$repo\Bin" show "${binCommit}:$protocolPath"
 if($LASTEXITCODE){throw 'Runnable evaluation contract must be published; the source-only declaration cannot execute'}
 $protocol=($protocolRaw -join "`n") | ConvertFrom-Json
@@ -50,7 +50,7 @@ $inputs=($inputRaw -join "`n") | ConvertFrom-Json
 if($inputs.cases.Count -ne 11 -or $inputs.native_manifest_sha256 -ne $parentNative.manifest.sha256 -or
     $inputs.analysis_manifest_sha256 -ne $parentAudit.manifest.sha256){throw 'Committed training input binding changed'}
 if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB free before the 4 GiB native group'}
-& $native -RootCommit $RootCommit -StudyId 'local-m4-evaluation' -ProtocolFile 'P6-local-m4-evaluation-v2.json' `
+& $native -RootCommit $RootCommit -StudyId 'local-m4-evaluation' -ProtocolFile 'P6-local-m4-evaluation-v3.json' `
     -SmokeCase 'AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork' `
     -PreflightTargets @('Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj') `
     -WallSeconds 21600 -MemoryBytes 4294967296 -PrerequisiteAnalysisId $TrainingAnalysisId -PrerequisiteNativeGateId $TrainingNativeId `

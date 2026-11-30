@@ -63,11 +63,11 @@ def main():
         gate = data / native['attempt_relative']
         contract = read(gate / 'source-protocol.json')
         analysis = read(data / audit['attempt_relative'] / 'result.json')
-        require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] == 'P5-local-m4-training-v2'
+        require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] == 'P5-local-m4-training-v3'
                 and analysis['kind'] == 'axone_local_m4_training_analysis' and analysis['analysis_complete'] is True
                 and analysis['native_manifest_sha256'] == native['manifest']['sha256'], 'evaluation_binding_wrong_training_scope')
         source = args.source_root.resolve(strict=True)
-        declaration_path = source / 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-local-m4-evaluation-source-v2.json'
+        declaration_path = source / 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-local-m4-evaluation-source-v3.json'
         declaration = read(declaration_path)
         require(declaration['kind'] == 'axone_local_m4_evaluation_source_declaration'
                 and declaration['model_execution_allowed'] is False, 'evaluation_binding_source_declaration_required')

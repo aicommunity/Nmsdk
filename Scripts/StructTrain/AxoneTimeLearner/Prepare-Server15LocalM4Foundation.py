@@ -82,8 +82,8 @@ def main():
             if p.returncode:
                 raise RuntimeError(p.stdout+p.stderr)
         gate = load(out/SCRIPTS/'Run-Server15NativeGate.py', 'local_m4_foundation_gate')
-        training = json.loads((out/BASE/'P5-local-m4-training-v2.json').read_bytes())
-        evaluation = json.loads((out/BASE/'P6-local-m4-evaluation-source-v2.json').read_bytes())
+        training = json.loads((out/BASE/'P5-local-m4-training-v3.json').read_bytes())
+        evaluation = json.loads((out/BASE/'P6-local-m4-evaluation-source-v3.json').read_bytes())
         assert len(gate.declared_tests(training, '', 'all')) == 12 and evaluation['model_execution_allowed'] is False
         try:
             gate.declared_tests(evaluation, '', 'all')
@@ -96,10 +96,10 @@ def main():
                       'INSTANTIATE_TEST_SUITE_P(P5LocalM4,', 'INSTANTIATE_TEST_SUITE_P(P6LocalM4,'):
             assert cpp.count(token) == 1
         staged = []
-        for source, target in (('Validate-Server15LocalM4Study.ps1', 'Validate-Server15LocalM4Study-foundation-v1.ps1'),
-                               ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-local-m4-foundation-v1.py'),
-                               ('Validate-Server15LocalM4Evaluation.ps1', 'Validate-Server15LocalM4Evaluation-v2.ps1'),
-                               ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-local-m4-evaluation-v2.py')):
+        for source, target in (('Validate-Server15LocalM4Study.ps1', 'Validate-Server15LocalM4Study-foundation-v2.ps1'),
+                               ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-local-m4-foundation-v2.py'),
+                               ('Validate-Server15LocalM4Evaluation.ps1', 'Validate-Server15LocalM4Evaluation-v3.ps1'),
+                               ('Seal-Server15Attempt.py', 'Seal-Server15Attempt-local-m4-evaluation-v3.py')):
             raw = (out/SCRIPTS/source).read_bytes(); path = CONTROL/target
             if path.exists():
                 assert path.read_bytes() == raw
@@ -107,7 +107,7 @@ def main():
                 path.write_bytes(raw)
             staged.append({'path': str(path), 'sha256': hashlib.sha256(raw).hexdigest()})
         protocols = {name: hashlib.sha256((out/BASE/name).read_bytes()).hexdigest()
-                     for name in ('P5-local-m4-training-v2.json', 'P6-local-m4-evaluation-source-v2.json')}
+                     for name in ('P5-local-m4-training-v3.json', 'P6-local-m4-evaluation-source-v3.json')}
         state.update(complete=True, modules=modules, protocols=protocols, staged=staged,
                      declared_training_cases=12, evaluation_without_training_rejected=rejected)
     except Exception:

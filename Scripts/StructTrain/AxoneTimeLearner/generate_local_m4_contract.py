@@ -140,16 +140,20 @@ def main():
         records.append({'workspace_path': path, 'canonical_lf_bytes': len(raw), 'canonical_lf_sha256': hashlib.sha256(raw).hexdigest()})
     ids = ['AxoneManagedBuilderCheck.RejectsDendriticCableBeforeChangingTheColdNetwork']
     ids += ['P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/' + row[0] for row in conditions()]
-    freeze(BASE + '/protocols/P5-local-m4-training-v2.json', {
-        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v2',
-        'previous_protocol_id': 'P5-local-m4-training-v1',
+    freeze(BASE + '/protocols/P5-local-m4-training-v3.json', {
+        'kind': 'axone_local_m4_training_contract', 'schema_version': 1, 'protocol_id': 'P5-local-m4-training-v3',
+        'previous_protocol_id': 'P5-local-m4-training-v2',
         'foundation_root_commit': '6d672d96bee3cc0e0ed0d1794a9b192e39e8b386',
         'required_foundation_analysis_id': 'foundation-full-6d672d96-01-integration-analysis-01',
-        'revision': 'Compose unchanged P5 conditions and P6 source fixtures with typed source and use identity guards; require the closed 143-case physical foundation. No new scientific conditions or changed training rule.',
+        'revision': 'Keep every physical condition and training rule; remove the unsupported success assumption for the historical-delay control transferred from Ns=128 to Ns=1. A fresh certificate alone determines Exact; negative outcomes remain data.',
+        'historical_delay_control': {'source_training_initial_synapses': 128, 'current_receiving_synapses': 1,
+            'positive_result_assumed': False, 'fresh_verification_required_for_exact': True,
+            'maximum_presentations': 9, 'frozen_parameters_required': True},
         'status': 'source_prepared', 'test_target': 'Test_PulseLib_StorageComponents', 'expected_test_ids': ids,
         'source_records': records, 'condition_networks': 11, 'managed_conditions': 2,
         'local_comparison_conditions': 8, 'prealigned_frozen_controls': 1,
         'maximum_training_windows': 1289, 'maximum_training_samples': 1289 * 30001,
+        'engineering_smoke_maximum_windows': 9, 'engineering_smoke_in_scientific_training_counts': False,
         'maximum_wall_seconds': 21600, 'maximum_memory_bytes': 4 * 1024**3,
         'maximum_expected_primary_bytes': 2 * 1024**3,
         'classification_evaluated': False, 'prospective_evaluation_declared': True,
