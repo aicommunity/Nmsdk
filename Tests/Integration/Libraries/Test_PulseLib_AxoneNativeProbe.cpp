@@ -5,6 +5,7 @@
 #include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/AxoneArborArchive.h"
 #include "TimeLearner/AxoneArborSandbox.h"
+#include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
@@ -412,6 +413,146 @@ TEST_F(AxoneArborSandboxCheck, ChangedWorkingModelInvalidatesTheCandidateBeforeI
     EXPECT_THROW(sandbox.BeginWindow(601),std::invalid_argument);EXPECT_TRUE(use.IsCurrent());
     Save("rejection.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_invalid"},{"working_change_detected",true},
         {"private_window_not_started",true}}).toJson());
+}
+
+class AxoneArborReadoutCheck:public AxoneArborArchiveCheck {
+protected:
+    std::string lastJointCsv;
+    QJsonArray PulseJson(const std::vector<AxonePulseEvent>& events){
+        QJsonArray out;for(const auto& event:events)out.append(QJsonObject{{"onset_tick",int(event.onsetTick)},
+            {"end_tick",int(event.endTick)},{"peak",event.peak},{"right_censored",event.rightCensored}});return out;
+    }
+    void JointHeader(const AxoneArborBindings& b,std::ostream& out){
+        out<<"tick,time,source";for(const auto& item:b.receivers){
+            for(unsigned i=0;i<item.paths.size();++i)out<<','<<item.id<<"_terminal"<<i;
+            for(unsigned i=0;i<item.paths.size();++i)out<<','<<item.id<<"_soma"<<i;
+            out<<','<<item.id<<"_decision,"<<item.id<<"_output";}out<<'\n';
+    }
+    void JointRow(const AxoneArborSample& sample,std::ostream& out){
+        out<<sample.tick<<','<<sample.time<<','<<sample.source;for(const auto& item:sample.receivers){
+            for(const auto value:item.terminals)out<<','<<value;for(const auto value:item.somas)out<<','<<value;
+            out<<','<<item.decisionPotential<<','<<item.neuronOutput;}out<<'\n';
+    }
+    AxoneArborReadoutRequest JointRequest(const AxoneArborBindings& b,const std::string& id){
+        AxoneArborReadoutRequest q;q.runId="joint_arbor_readout";q.trialId=id;q.sourceIsi={.01,.08};q.expectedSourceTicks={20,180};q.endTick=600;
+        q.expectedTreeSha256=NmsdkTools::IdentifyModel(b.tree.Get(),{{&source->Output,"source"}})["sha256"].toString().toStdString();
+        const auto descriptions=NmsdkTools::InspectAxoneArborBindings(b)["receivers"].toArray();
+        for(std::size_t i=0;i<b.receivers.size();++i){const auto& item=b.receivers[i];NmsdkTools::ModelBoundarySources ports;
+            const auto paths=descriptions[int(i)].toObject()["paths"].toArray();
+            for(std::size_t p=0;p<item.paths.size();++p){const auto& path=item.paths[p];
+                const UIProperty* property=paths[int(p)].toObject()["source_endpoint"].toString()=="tree_output"?
+                    static_cast<const UIProperty*>(&b.tree->Output):static_cast<const UIProperty*>(&b.tree->GetPortComponent(path.port)->Output);
+                ports[property]=QString::fromStdString(path.id);}
+            q.expectedReceiverSha256.push_back(NmsdkTools::IdentifyModel(item.receiver.Get(),ports)["sha256"].toString().toStdString());}
+        return q;
+    }
+    void ReportJoint(const AxoneArborReadoutResult& result,const std::string& id){
+        QJsonArray recipients,reasons;for(const auto& item:result.receivers){QJsonArray terminals;
+            for(const auto& events:item.terminalEvents)terminals.append(PulseJson(events));
+            recipients.append(QJsonObject{{"id",QString::fromStdString(item.id)},{"model_before",item.modelBefore},{"model_after",item.modelAfter},
+                {"terminal_events",terminals},{"neuron_events",PulseJson(item.neuronEvents)}});}
+        for(const auto& reason:result.reasons)reasons.append(QString::fromStdString(reason));
+        Save(id+".json",QJsonDocument(QJsonObject{{"kind","axone_arbor_readout_check"},{"schema_version",1},{"capture_complete",result.captureComplete},
+            {"samples",int(result.samples)},{"bindings",result.bindings},{"stimulus",result.stimulus},{"tree_before",result.treeBefore},{"tree_after",result.treeAfter},
+            {"source_events",PulseJson(result.sourceEvents)},{"receivers",recipients},{"reasons",reasons},{"training_performed",false},{"classification_attested",false}}).toJson());
+    }
+    AxoneArborReadoutResult RunJoint(const AxoneArborBindings& b,AxoneArborReadoutRequest q,const std::string& id,
+            const std::function<void()>& afterBegin={},bool badClock=false,bool badSink=false){
+        Reset();std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);JointHeader(b,csv);
+        q.onSample=[&](const AxoneArborSample& sample){if(badSink)throw std::runtime_error("joint_fixture_sink_failure");JointRow(sample,csv);};
+        AxoneArborReadout readout;readout.Begin(b,q);if(afterBegin)afterBegin();
+        for(unsigned tick=0;tick<=q.endTick;++tick){
+            b.network->Calculate();if(!readout.Observe())break;environment->IncreaseModelTimeByStep();
+            if(badClock && tick==0)environment->IncreaseModelTimeByStep();
+        }
+        auto result=readout.Finish();lastJointCsv=csv.str();Save(id+".csv",QByteArray::fromStdString(lastJointCsv));ReportJoint(result,id);return result;
+    }
+    std::string DirectJoint(const AxoneArborBindings& b){
+        Reset();std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);JointHeader(b,csv);
+        const auto scalar=[](const MDMatrix<double>& value){Need(value.GetSize()==1 && std::isfinite(value(0,0)),"joint_direct_scalar");return value(0,0);};
+        for(unsigned tick=0;tick<=600;++tick){model->Calculate();AxoneArborSample sample;sample.tick=tick;
+            sample.time=environment->GetTime().GetDoubleTime();sample.source=scalar(source->Output.GetData());
+            for(const auto& item:b.receivers){AxoneArborReceiverSample value;value.id=item.id;
+                for(const auto& path:item.paths){value.terminals.push_back(scalar(b.tree->GetPortComponent(path.port)->Output.GetData()));
+                    value.somas.push_back(scalar(item.receiver->GetComponentL<NPulseMembrane>(path.somaPath,true)->SumPotential.GetData()));}
+                value.decisionPotential=item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->GetNeuralPotential();
+                value.neuronOutput=scalar(item.receiver->Output.GetData());sample.receivers.push_back(std::move(value));}
+            JointRow(sample,csv);environment->IncreaseModelTimeByStep();
+        }
+        Save("direct.csv",QByteArray::fromStdString(csv.str()));return csv.str();
+    }
+    void JointScale(unsigned count){
+        const auto b=Arbor(count);const auto direct=DirectJoint(b);const auto result=RunJoint(b,JointRequest(b,"full"),"full");
+        ASSERT_TRUE(result.captureComplete);EXPECT_EQ(result.samples,601u);EXPECT_EQ(result.receivers.size(),count);EXPECT_EQ(lastJointCsv,direct);
+        ASSERT_EQ(result.sourceEvents.size(),2u);EXPECT_EQ(result.sourceEvents[0].onsetTick,20u);EXPECT_EQ(result.sourceEvents[1].onsetTick,180u);
+        for(const auto& item:result.receivers)EXPECT_EQ(item.modelBefore,item.modelAfter);
+    }
+};
+TEST_F(AxoneArborReadoutCheck, CapturesOneReceiverInOneSharedWindow){JointScale(1);}
+TEST_F(AxoneArborReadoutCheck, CapturesTwoReceiversInOneSharedWindow){JointScale(2);}
+TEST_F(AxoneArborReadoutCheck, CapturesFourReceiversInOneSharedWindow){JointScale(4);}
+TEST_F(AxoneArborReadoutCheck, CapturesEightReceiversInOneSharedWindow){JointScale(8);}
+TEST_F(AxoneArborReadoutCheck, CapturesSixteenReceiversInOneSharedWindow){JointScale(16);}
+TEST_F(AxoneArborReadoutCheck, PreservesTheActualPrimaryTreeOutputBoundary){
+    const auto b=Arbor(2);
+    for(const auto& item:b.receivers){const auto path=item.receiver->GetName()+".Dendrite2_1.ExcSynapse1";
+        ASSERT_TRUE(model->BreakLink("Axon.Last","Output",path,"Input"));
+        ASSERT_TRUE(model->CreateLink("Axon","Output",path,"Input"));}
+    InitDependencies();const auto result=RunJoint(b,JointRequest(b,"tree_output"),"tree_output");ASSERT_TRUE(result.captureComplete);
+    const auto recipients=result.bindings["receivers"].toArray();for(const auto& value:recipients)
+        EXPECT_EQ(value.toObject()["paths"].toArray()[1].toObject()["source_endpoint"].toString(),"tree_output");
+}
+TEST_F(AxoneArborReadoutCheck, SingleReceiverMatchesTheExistingPassiveReadout){
+    const auto b=Arbor(1);auto q=JointRequest(b,"joint");const auto result=RunJoint(b,q,"joint");ASSERT_TRUE(result.captureComplete);const auto joint=lastJointCsv;
+    Reset();std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);JointHeader(b,csv);
+    AxoneNativeReadoutRequest old;old.runId="old_single";old.trialId="same_window";old.sourceIsi=q.sourceIsi;old.endTick=q.endTick;
+    old.expectedTreeSha256=q.expectedTreeSha256;old.expectedReceiverSha256=q.expectedReceiverSha256[0];
+    old.onSample=[&](const AxoneNativeSample& sample){AxoneArborSample value;value.tick=sample.tick;value.time=sample.time;value.source=sample.source;
+        value.receivers.push_back({"r1",sample.terminals,sample.somas,sample.decisionPotential,sample.neuronOutput});JointRow(value,csv);};
+    AxoneNativeReadout single;single.Begin(bindings,old);for(unsigned tick=0;tick<=600;++tick){model->Calculate();ASSERT_TRUE(single.Observe());environment->IncreaseModelTimeByStep();}
+    const auto legacy=single.Finish();ASSERT_TRUE(legacy.captureComplete);EXPECT_EQ(joint,csv.str());
+    EXPECT_EQ(PulseJson(result.sourceEvents),PulseJson(legacy.sourceEvents));Save("legacy.csv",QByteArray::fromStdString(csv.str()));
+}
+TEST_F(AxoneArborReadoutCheck, DetectsChangesInAnotherReceiversFrozenPhysics){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"receiver_change"),"receiver_change",[&]{
+        b.receivers.back().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold=2.;});EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, DetectsCommonAxonChangesDuringTheWindow){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"axon_change"),"axon_change",[&]{
+        tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->DelayTime=.007;});EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, ChangedExpectedSourceTickDoesNotPromoteActualCoverage){
+    const auto b=Arbor(2);auto q=JointRequest(b,"wrong_source_tick");q.expectedSourceTicks[1]=181;
+    const auto result=RunJoint(b,q,"wrong_source_tick");EXPECT_FALSE(result.captureComplete);EXPECT_EQ(result.samples,601u);
+}
+TEST_F(AxoneArborReadoutCheck, RootResetRevokesTheWholeJointWindow){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"root_reset"),"root_reset",[&]{model->Reset();});EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, MissingClockSampleCannotBecomeACompleteWindow){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"missing_clock"),"missing_clock",{},true);EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, FailedRawSinkLeavesTheCaptureIncomplete){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"sink_failure"),"sink_failure",{},false,true);EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, ScalarAndEventBudgetsAreValidatedBeforeArming){
+    const auto b=Arbor(2);Reset();const auto time=environment->GetTime().GetTime();AxoneArborReadout readout;
+    auto q=JointRequest(b,"bad_budget");q.maximumScalarSamples=1;EXPECT_THROW(readout.Begin(b,q),std::invalid_argument);
+    q=JointRequest(b,"bad_events");q.maximumRecordedEvents=0;EXPECT_THROW(readout.Begin(b,q),std::invalid_argument);
+    EXPECT_FALSE(readout.Running());EXPECT_EQ(environment->GetTime().GetTime(),time);
+    Save("limits.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_readout_invalid_limits"},{"invalid_scalar_budget_rejected",true},
+        {"invalid_event_budget_rejected",true},{"model_calculated",false}}).toJson());
+}
+TEST_F(AxoneArborReadoutCheck, RecordedEventLimitIsEnforcedDuringActualSampling){
+    const auto b=Arbor(2);auto q=JointRequest(b,"event_limit");q.maximumRecordedEvents=1;
+    const auto result=RunJoint(b,q,"event_limit");EXPECT_FALSE(result.captureComplete);EXPECT_LT(result.samples,601u);
+}
+TEST_F(AxoneArborReadoutCheck, ANewUnlistedReceiverInvalidatesTheArmedRoot){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"extra_root"),"extra_root",[&]{AddReceiver("LateReceiver");InitDependencies();});
+    EXPECT_FALSE(result.captureComplete);
+}
+TEST_F(AxoneArborReadoutCheck, OneUlpSourceParameterMutationIsNotHiddenByTheJointObserver){
+    const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"one_ulp_source"),"one_ulp_source",[&]{
+        source->AvgInterval=std::nextafter(source->AvgInterval.GetData(),std::numeric_limits<double>::infinity());});EXPECT_FALSE(result.captureComplete);
 }
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
