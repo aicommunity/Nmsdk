@@ -163,6 +163,7 @@ set_tests_properties(PulseLib_StimulusSubset PROPERTIES
     WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
 
 add_executable(Test_PulseLib_StorageComponents
+    ${CMAKE_SOURCE_DIR}/Rdk/Tests/Unit/Engine/UComponent/Test_UComponent_Lifecycle.cpp
     Test_PulseLib_AxoneLifecycle.cpp
     Test_PulseLib_AxoneConductionObservation.cpp
     Test_PulseLib_AxoneSegmentDiagnostic.cpp

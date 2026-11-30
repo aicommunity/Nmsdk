@@ -4,6 +4,7 @@
 #include "NAxoneDelay.h"
 #include "NPulseLTZone.h"
 #include "NPulseNeuron.h"
+#include "NPulseMembrane.h"
 #include "NPulseSynapseCommon.h"
 #include "NPulseGenerator.h"
 #include "NDatasetMatrix.h"
@@ -201,6 +202,67 @@ TEST_F(AxoneTimeLearner,RejectsSourceProfileMutationDuringObservation){
     source->PulseLength=.002;model->Calculate();
     EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_FALSE(trainer->IsTrained());
     EXPECT_NE(trainer->FailureReason.GetData().find("source_profile_changed"),std::string::npos);
+}
+TEST_F(AxoneTimeLearner,DelayUnInitCannotPreserveAuthorityThroughIdenticalReadback){
+    Physical();trainer->BeginSession("delay_identity");
+    const NmsdkTools::ModelBoundarySources boundary{{&source->Output,"source"}};
+    const auto before=NmsdkTools::IdentifyModel(tree,boundary);
+    auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);
+    const auto original=delay->ObserveIdentity();delay->UnInit();delay->Init();delay->Reset();
+    EXPECT_TRUE(original.IsAlive());EXPECT_FALSE(original.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(tree,boundary),before);
+    ResetPhysical();EXPECT_THROW(trainer->BeginPresentation({20,180},600),std::invalid_argument);
+    EXPECT_EQ(trainer->ActualPresentations.GetData(),0);
+    trainer->CancelSession("explicit_rebind_required");
+    EXPECT_NO_THROW(trainer->BeginSession("new_delay_identity"));
+    ResetPhysical();EXPECT_NO_THROW(trainer->BeginPresentation({20,180},600));
+}
+TEST_F(AxoneTimeLearner,SourceOwnerRoundTripCannotRestoreAnOldBinding){
+    Physical();trainer->BeginSession("source_identity");const auto original=source->ObserveIdentity();
+    const auto before=NmsdkTools::IdentifyModel(tree,{{&source->Output,"source"}});
+    source->SetOwner(0);source->SetOwner(dataset.Get());
+    ASSERT_FALSE(original.IsCurrent());ASSERT_TRUE(original.IsAlive());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(tree,{{&source->Output,"source"}}),before);
+    ResetPhysical();EXPECT_THROW(trainer->BeginPresentation({20,180},600),std::invalid_argument);
+    EXPECT_EQ(trainer->ActualPresentations.GetData(),0);
+}
+TEST_F(AxoneTimeLearner,ReceivingSynapseOwnerRoundTripRequiresRebinding){
+    Physical();trainer->BeginSession("receiving_identity");
+    auto membrane=neuron->GetComponentL<NPulseMembrane>("Dendrite1_1",true);ASSERT_TRUE(membrane);
+    auto synapse=membrane->GetComponentL<NPulseSynapseCommon>("ExcSynapse1",true);ASSERT_TRUE(synapse);
+    const auto original=synapse->ObserveIdentity();synapse->SetOwner(0);synapse->SetOwner(membrane.Get());
+    ASSERT_FALSE(original.IsCurrent());ResetPhysical();
+    EXPECT_THROW(trainer->BeginPresentation({20,180},600),std::invalid_argument);
+    EXPECT_EQ(trainer->ActualPresentations.GetData(),0);
+}
+TEST_F(AxoneTimeLearner,NativeDetachAndReattachRevokesDelayBinding){
+    Physical();trainer->BeginSession("native_delay_detach");
+    auto chain=dynamic_pointer_cast<NAxoneChainAndDelay>(tree->GetPortComponent("first"));ASSERT_TRUE(chain);
+    auto delay=chain->GetComponentL<NAxoneDelay>("Delay1",true);ASSERT_TRUE(delay);
+    const auto original=delay->ObserveIdentity();const auto name=delay->GetName();
+    std::vector<NameT> order;chain->GetComponentsList(order);
+    chain->DelComponent(delay.Get(),false);ASSERT_FALSE(original.IsCurrent());
+    UEPtr<UContainer> base=delay.Get();ASSERT_NE(chain->AddComponent(base),ForbiddenId);
+    for(std::size_t i=0;i<order.size();++i)ASSERT_TRUE(chain->SetComponentPosition(order[i],int(i)));
+    ASSERT_EQ(chain->GetComponentL<NAxoneDelay>(name,true),delay);
+    model->Init();ResetPhysical();
+    EXPECT_THROW(trainer->BeginPresentation({20,180},600),std::invalid_argument);
+}
+TEST_F(AxoneTimeLearner,ResetPreservesLeaseButUnInitAllowsExplicitNewController){
+    Physical();auto second=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","SecondTrainer");
+    auto third=Take<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","ThirdTrainer");
+    second->PathBindings=trainer->PathBindings.GetData();third->PathBindings=trainer->PathBindings.GetData();
+    second->Init();third->Init();trainer->BeginSession("old_owner");ResetPhysical();
+    EXPECT_THROW(second->BeginSession("reset_keeps_lease"),std::invalid_argument);
+    auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);
+    delay->UnInit();delay->Init();
+    // Both private delays belong to the session; revoke the second as well.
+    auto last=tree->GetComponentL<NAxoneDelay>("Last.Delay1",true);ASSERT_TRUE(last);last->UnInit();last->Init();
+    EXPECT_NO_THROW(second->BeginSession("new_owner_after_uninit"));
+    trainer->CancelSession("stale_release_must_not_erase_new_owner");
+    EXPECT_THROW(third->BeginSession("new_owner_still_exclusive"),std::invalid_argument);
+    second->CancelSession("explicit_handoff");EXPECT_NO_THROW(third->BeginSession("third_owner"));
+    third->CancelSession("test_complete");
 }
 TEST_F(AxoneTimeLearner,PresentationBudgetTerminatesBeforeAnotherPhysicalRun){
     Physical();trainer->MaximumPresentations=1;trainer->BeginSession("finite_budget");
