@@ -3,20 +3,22 @@
 #include "AxoneMainEvaluationPlan.h"
 namespace {
 struct MainEvaluationExample {QJsonObject config,input,corpus;};
-MainEvaluationExample MainEvaluationSource(const std::string& id){
+MainEvaluationExample MainEvaluationSource(const std::string& id,bool prototype=false){
     const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
     const auto selector=Json(Read(root.filePath(MainBase+"/P6/main-axone-evaluation-index.json")));
-    MainEvaluationExample e;e.config=MainDeclared(root,selector["configurations"].toObject()[QString::fromStdString(id)].toObject(),MainBase+"/P6/main-axone-evaluation-");
+    MainEvaluationExample e;
+    if(prototype)e.config=Json(Read(root.filePath(MainBase+"/P6/main-axone-evaluation-source-v1/"+QString::fromStdString(id)+".json")));
+    else e.config=MainDeclared(root,selector["configurations"].toObject()[QString::fromStdString(id)].toObject(),MainBase+"/P6/main-axone-evaluation-");
     e.input=MainDeclared(root,e.config["source_condition_record"].toObject(),MainBase+"/P4/main-matrix-inputs-v1/");
     e.corpus=MainDeclared(root,e.config["corpus_record"].toObject(),MainBase+"/P6/main-inputs-v1/");return e;
 }
 MainEvaluationExample MainEvaluationDomainFixture(){
-    auto e=MainEvaluationSource("axone_span25_c25pf_ns_canonical_b128");
+    auto e=MainEvaluationSource("axone_span25_c25pf_ns_canonical_b128",true);
     e.config["kind"]="axone_main_evaluation_configuration";e.config["runtime_execution_allowed"]=true;
     e.config["training_binding"]=QJsonObject{{"analysis_complete",true},{"case_id",e.config["id"]},
         {"training_complete",false},{"source_input_fingerprint_sha256",e.input["input_fingerprint_sha256"]}};return e;
 }
-TEST(P6MainPlan,RejectsUnboundSource){const auto e=MainEvaluationSource("axone_span25_c25pf_ns_canonical_b128");
+TEST(P6MainPlan,RejectsUnboundSource){const auto e=MainEvaluationSource("axone_span25_c25pf_ns_canonical_b128",true);
     EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPlan(e.config,e.input,e.corpus),std::runtime_error);}
 TEST(P6MainPlan,AdmitsAuditedNegativeDomain){const auto e=MainEvaluationDomainFixture();
     EXPECT_NO_THROW(NmsdkTests::ValidateAxoneMainEvaluationPlan(e.config,e.input,e.corpus));}

@@ -18,7 +18,7 @@ CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-BRANCH='work/axone_timelearner/25-main-evaluation-source'
+BRANCH='work/axone_timelearner/26-main-evaluation-audit'
 
 
 def git(repo,*args,payload=None):
@@ -50,7 +50,8 @@ def main():
         names={r['workspace_path'] for r in prior['source_records']};names.add(old)
         names.update([SCRIPTS+'generate_main_axone_evaluation_source.py',SCRIPTS+'Prepare-Server15MainEvaluationSource.py',
             'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
-            'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md'])
+            'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
+            SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py'])
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
             repo,commit,relative=ROOT,a.root_commit,name
@@ -108,7 +109,7 @@ def main():
         protocol=json.loads((generated/generator.PROTOCOL).read_bytes());admission=json.loads((generated/generator.ADMISSION).read_bytes())
         assert protocol['runtime_execution_allowed'] is False and len(protocol['expected_test_ids'])==260
         assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==6 and admission['model_calculate_called_by_tests'] is False
-        package=out/'main-axone-evaluation-source-v1.zip'
+        package=out/'main-axone-evaluation-source-v2.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED) as archive:
             for name in files:archive.writestr(name[4:],(generated/name).read_bytes())
         state.update(complete=True,generated_files=263,generated_bytes=sum((generated/n).stat().st_size for n in files),

@@ -7,8 +7,8 @@ from pathlib import Path
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 OUTPUT=BASE+'P6/main-axone-evaluation-source-v1/'
 INDEX=BASE+'P6/main-axone-evaluation-index.json'
-PROTOCOL=BASE+'protocols/P6-main-axone-evaluation-source-v1.json'
-ADMISSION=BASE+'protocols/P6-main-axone-evaluation-admission-v1.json'
+PROTOCOL=BASE+'protocols/P6-main-axone-evaluation-source-v2.json'
+ADMISSION=BASE+'protocols/P6-main-axone-evaluation-admission-v2.json'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 PLAN_TESTS=['RejectsUnboundSource','AdmitsAuditedNegativeDomain','RejectsChangedCalSize',
             'RejectsTestSelection','RejectsChangedFingerprint','RejectsMissingTrainingAudit']
@@ -67,16 +67,19 @@ def generate(source,output):
     names.update(r['workspace_path'] for r in configurations.values());names.add(INDEX)
     names.update([SCRIPTS+'generate_main_axone_evaluation_source.py',SCRIPTS+'Prepare-Server15MainEvaluationSource.py',
         'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
-        'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md'])
+        'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
+        SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py'])
     records=[]
     for name in sorted(names):
         path=output/name if (output/name).exists() else source/name;raw=path.read_bytes().replace(b'\r\n',b'\n')
         records.append({'workspace_path':name,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()})
     body={'schema_version':1,'test_target':'Test_PulseLib_StorageComponents','source_records':records,
         'maximum_evaluation_windows_per_condition':317,'maximum_evaluation_samples_per_condition':317*30001,
-        'maximum_all_conditions_windows':260*317,'model_execution_performed':False,'scientific_result':None}
-    write(PROTOCOL,dict(body,kind='axone_main_evaluation_source_declaration',protocol_id='P6-main-axone-evaluation-source-v1',
+        'maximum_all_conditions_windows':260*317,'model_execution_performed':False,'scientific_result':None,
+        'source_version':2,'configuration_source_version':1,'previous_source_protocol_id':'P6-main-axone-evaluation-source-v1',
+        'admission_uses_immutable_prototype_not_runtime_selector':True}
+    write(PROTOCOL,dict(body,kind='axone_main_evaluation_source_declaration',protocol_id='P6-main-axone-evaluation-source-v2',
         runtime_execution_allowed=False,expected_test_ids=['P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'+k for k in sorted(configurations)]))
-    write(ADMISSION,dict(body,kind='axone_main_evaluation_admission_contract',protocol_id='P6-main-axone-evaluation-admission-v1',
+    write(ADMISSION,dict(body,kind='axone_main_evaluation_admission_contract',protocol_id='P6-main-axone-evaluation-admission-v2',
         runtime_execution_allowed=True,model_calculate_called_by_tests=False,expected_test_ids=['P6MainPlan.'+name for name in PLAN_TESTS]))
     return files
