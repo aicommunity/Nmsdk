@@ -1,0 +1,3054 @@
+{
+  "kind": "timelearner_full_goal_progress",
+  "schema_version": 1,
+  "UTC": "2026-11-30T02:59:46.150891+00:00",
+  "previous_checkpoint": "GoalProgress-20261130-ActualFrozenResults-RootRecovery.json",
+  "previous_goal_turn_classification": "progress",
+  "this_goal_turn_classification": "progress",
+  "full_goal_active": true,
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "full_goal_complete": false,
+  "Cpp_algorithm_changed_or_redeployed_this_turn": false,
+  "Root_start_commit": "ce1b52eb42e8c9d2c486338d5887c005dc4efc9d",
+  "user_worktree_untouched": "E:/Science-Repo/nmsdk-git",
+  "native_reference_policy_unchanged": "CapturedPerInput; assigned impulse Train; frozen full-window LT and actual spike events Test",
+  "baseline_six_case_Gen_PSI_block": {
+    "cold_Train_terminal_count": 6,
+    "full_independent_data_audits_complete": 5,
+    "full_independent_data_audit_missing": [
+      "Classic Gen on .12"
+    ],
+    "native_confirmation_and_separate_frozen_Test_complete": [
+      "Branch Gen",
+      "Branch PSI2.5",
+      "Classic PSI10",
+      "Branch PSI10"
+    ],
+    "no_Exact_certificates": true,
+    "full_mode_matrix_complete": false
+  },
+  "ClassicPSI10": {
+    "independent_audit": {
+      "terminal.json": {
+        "execution": "completed",
+        "full_primary_data_audit_passed": true,
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+        "actual_model_epoch": 12,
+        "expected_native_probes": 192,
+        "expected_frames": 691392,
+        "DATA": {
+          "kind": "timelearner_physical_DATA_projection",
+          "schema_version": 1,
+          "source": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-ClassicRs-PSI10-Train-20261130/native/train_stopped_state.json",
+            "sha256": "7e37f053928510f45d774bbe45973415d92b3ead7a15d8f1506b0e0d6b50b5b6",
+            "size": 143444562
+          },
+          "output": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/M40-ClassicPSI10-closed-audit4-20261130/actual-solo-DATA.json",
+            "sha256": "5a318c8d234eb62c2234623c3a1da68b03ce240f5922ddfcde7ceaf7c3b78368",
+            "size": 2197680
+          },
+          "source_boundary": {
+            "kind": "timelearner_stopped_state",
+            "schema_version": 8,
+            "state_kind": "diagnostic",
+            "sha256": "e8a9943ba760506e1ea626e717ea7fa3ba269c88e793d439c5c9c93c36dae632",
+            "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a"
+          },
+          "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+          "physical_model_data_sha256": "466d9553d20a87105266dc3d6d1a6595f236c4d80fc6cbae7ea04e7fae507240",
+          "source_unchanged": true,
+          "source_history_retained_separately": true,
+          "source_training_evidence_checked": false,
+          "native_import_verified": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        },
+        "origin_closure_proof_sha256": "911f5ae6d4d43e2bff6f51598f9ea025333f76fdda358d6dcde42fad7817cc65",
+        "origin_kernel_reobserved_here": false,
+        "native_execution_verified": false,
+        "source_unchanged": true,
+        "MemoryPeak": "1029554176",
+        "new_native_model_calls": 0,
+        "classification_assessed": false,
+        "external_archival_pending": true,
+        "scientific_verdict": null
+      },
+      "PSI25_prior_DATA_paths": [
+        "/home/user/Nmsdk-experiments/readbacks/M40-BranchPSI25-closed-audit4-20261130/actual-solo-DATA.json",
+        "/home/user/Nmsdk-experiments/readbacks/M40-PSI25-closed-audit4-20261130/actual-solo-DATA.json"
+      ]
+    },
+    "DATA_archive": {
+      "terminal.json": {
+        "execution": "completed",
+        "receipt": {
+          "kind": "timelearner_actual_Classic_PSI10_DATA_archive",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/0f/0f95f9bde6263053f01569da7856528f1d0b45f38b33fcb2f90d4dfd5b93efd9",
+            "sha256": "0f95f9bde6263053f01569da7856528f1d0b45f38b33fcb2f90d4dfd5b93efd9",
+            "bytes": 1856
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/06/06e7315a7b14c5545d3f22cfbddfe06a024a5e7dedabfed92efd6fe4f5017309",
+            "sha256": "06e7315a7b14c5545d3f22cfbddfe06a024a5e7dedabfed92efd6fe4f5017309",
+            "bytes": 119704
+          },
+          "source_model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+          "actual_model_epoch": 12,
+          "source_DATA_sha256": "5a318c8d234eb62c2234623c3a1da68b03ce240f5922ddfcde7ceaf7c3b78368",
+          "source_training_outcome": "invalid_observation",
+          "source_completed_boundary": false,
+          "full_training_primary_archival_pending": true,
+          "full_training_source_retained": true,
+          "native_import_verified": false,
+          "classification_assessed": false,
+          "training_certificate_transferred": false,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "friendly": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-ClassicRs-PSI10-actual-DATA-20261130.json",
+          "sha256": "c08971825f757d661d9aa6403df18e6e7418f9de0b753c919e56e8e9e5e230c7",
+          "size": 1383
+        },
+        "source_unchanged": true,
+        "UTC": "2026-11-30T02:34:37.348861+00:00"
+      }
+    },
+    "recognition": {
+      "owner": {
+        "pid": 13228,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134404797463436897"
+      },
+      "controller_kernel_live": false,
+      "conversion-closed.json": {
+        "phase": "conversion",
+        "job_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-conversion",
+        "terminal": {
+          "native_process_completed": true,
+          "physical_roundtrip_verified": true,
+          "portable_model_audit": {
+            "kind": "physical_model_data_audit",
+            "schema_version": 1,
+            "data_only": true,
+            "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+            "pattern_size": 4,
+            "branch": false,
+            "frequency_hz": 2000.0,
+            "threshold_path": "$.LTZone",
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "effective_threshold": 100.0,
+            "source_training_evidence_checked": false,
+            "native_import_verified": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": true,
+            "native_conversion_verified": false
+          },
+          "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+          "model_sha256": "045bc64c457e095e99165525327ec3d154b951c695f33aaffd3d625a59d89c6e",
+          "source_package_sha256": "e8a9943ba760506e1ea626e717ea7fa3ba269c88e793d439c5c9c93c36dae632",
+          "source_evidence_included": false,
+          "explicit_conversion": true,
+          "explicit_threshold_candidate": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "original_execution_reclassified": false,
+          "scientific_verdict": null
+        }
+      },
+      "baseline-closed.json": {
+        "phase": "baseline",
+        "job_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+          "source_model_data_sha256": "045bc64c457e095e99165525327ec3d154b951c695f33aaffd3d625a59d89c6e",
+          "threshold": 100.0,
+          "counts": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 1,
+            "TN": 7,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 0.0,
+            "foil_response_rate": 0.0
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline\\native\\execution.json",
+            "sha256": "5a4985caae165da47aa6f666aafde3cf3bf3144107891b90c35f14eafd9839ff",
+            "size": 3354
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "threshold-proposal.json": {
+        "kind": "physical_DATA_same_matrix_threshold_proposal",
+        "schema_version": 1,
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "source_execution": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline\\native\\execution.json",
+          "sha256": "5a4985caae165da47aa6f666aafde3cf3bf3144107891b90c35f14eafd9839ff",
+          "size": 3354
+        },
+        "source_model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+        "source_model_data_sha256": "045bc64c457e095e99165525327ec3d154b951c695f33aaffd3d625a59d89c6e",
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+          "schema_version": 8,
+          "sha256": "e8a9943ba760506e1ea626e717ea7fa3ba269c88e793d439c5c9c93c36dae632",
+          "state_kind": "diagnostic"
+        },
+        "rows": [
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "lt_maximum": 0.03025969638624873,
+            "first_maximum_frame": 1034,
+            "maximum_time": 0.517,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-1",
+            "sample_id": "phasea-row-1",
+            "label": "foil",
+            "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "lt_maximum": 0.029120895630943167,
+            "first_maximum_frame": 875,
+            "maximum_time": 2.438,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-2",
+            "sample_id": "phasea-row-2",
+            "label": "foil",
+            "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "lt_maximum": 0.029074972868196297,
+            "first_maximum_frame": 1034,
+            "maximum_time": 4.518,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-3",
+            "sample_id": "phasea-row-3",
+            "label": "foil",
+            "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "lt_maximum": 0.029063538440484038,
+            "first_maximum_frame": 1034,
+            "maximum_time": 6.5185,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-4",
+            "sample_id": "phasea-row-4",
+            "label": "foil",
+            "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "lt_maximum": 0.03531818375979301,
+            "first_maximum_frame": 109,
+            "maximum_time": 8.0565,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-5",
+            "sample_id": "phasea-row-5",
+            "label": "foil",
+            "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "lt_maximum": 0.03649162577915277,
+            "first_maximum_frame": 1029,
+            "maximum_time": 10.517,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-6",
+            "sample_id": "phasea-row-6",
+            "label": "foil",
+            "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "lt_maximum": 0.03184095833805553,
+            "first_maximum_frame": 1034,
+            "maximum_time": 12.52,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-baseline/trial-7",
+            "sample_id": "phasea-row-7",
+            "label": "foil",
+            "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+            "lt_maximum": 0.03169992545117334,
+            "first_maximum_frame": 952,
+            "maximum_time": 14.4795,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          }
+        ],
+        "status": "candidate",
+        "reason": "",
+        "threshold": 0.02969029600859595,
+        "lower_peak": 0.029120895630943167,
+        "upper_peak": 0.03025969638624873,
+        "full_matrix_peak_margin": -0.00623192939290404,
+        "nonspiking_proxy": {
+          "TP": 1,
+          "FN": 0,
+          "FP": 4,
+          "TN": 3
+        },
+        "protocol": "historical_same_matrix",
+        "maximum_observation_bytes": 67108864,
+        "all_baseline_primary_bytes_verified": true,
+        "frozen_model_verified": true,
+        "source_training_evidence_checked": false,
+        "training_certificate_transferred": false,
+        "calibrated": false,
+        "classification_assessed": false,
+        "actual_native_confirmation_required": true,
+        "native_execution_attested": false,
+        "scientific_verdict": null
+      },
+      "confirmation-closed.json": {
+        "phase": "confirmation",
+        "job_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-confirmation",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "b23e45bb5d4aa829d7a51d72ca1a15c0e33b46a81e793f11792823feda0f77de",
+          "source_model_data_sha256": "e1e65f888fc09355a8a06d3f7edcc02ed912ddfa3d6d3fb723f7d037b51ee67e",
+          "threshold": 0.02969029600859595,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+            "sha256": "b146eeee3cbf51dd9f8bb85f8884c0d33aee7fcf066c69977daee94e4958aa46",
+            "size": 3358
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "frozen-test-closed.json": {
+        "phase": "frozen-test",
+        "job_id": "classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "b23e45bb5d4aa829d7a51d72ca1a15c0e33b46a81e793f11792823feda0f77de",
+          "source_model_data_sha256": "e1e65f888fc09355a8a06d3f7edcc02ed912ddfa3d6d3fb723f7d037b51ee67e",
+          "threshold": 0.02969029600859595,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+            "sha256": "83f4b806bd11181ec92adc6bda72f6eb2dbdc0b01ae4014a66a9204af551e2ea",
+            "size": 3357
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "controller-terminal.json": {
+        "execution": "completed",
+        "proposal_status": "candidate",
+        "source_Train_outcome": "invalid_observation",
+        "source_completed_boundary": false,
+        "new_Train": false,
+        "calibration_protocol": "historical_same_matrix",
+        "evaluation_role": "diagnostic_stopped_Train",
+        "independent_holdout": false,
+        "training_certificate_transferred": false,
+        "complete_primary_archival_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T02:43:45.433813+00:00"
+      },
+      "native_frozen_execution_fields": [
+        "artifacts",
+        "calibration_confirmed",
+        "controller_checkpoint_restored",
+        "data_only",
+        "evaluation_verdict",
+        "execution",
+        "expected_trials",
+        "frequency_hz",
+        "job_sha256",
+        "kind",
+        "model_revision",
+        "model_sha256",
+        "model_ticks",
+        "model_time_begin",
+        "model_time_end",
+        "observed_trials",
+        "run_id",
+        "schema_version",
+        "sha256",
+        "source_boundary",
+        "training_certificate_transferred"
+      ],
+      "native_trial_metadata_names": [
+        "evaluation.json",
+        "job.json",
+        "model-after.json",
+        "model.json",
+        "trial-0.json",
+        "trial-1.json",
+        "trial-2.json",
+        "trial-3.json",
+        "trial-4.json",
+        "trial-5.json",
+        "trial-6.json",
+        "trial-7.json"
+      ]
+    },
+    "timing": {
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+        "sha256": "83f4b806bd11181ec92adc6bda72f6eb2dbdc0b01ae4014a66a9204af551e2ea",
+        "size": 3357
+      },
+      "trials": [
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "spike_count": 1,
+          "spike_times": [
+            0.515
+          ],
+          "relative_spike_times": [
+            0.505
+          ],
+          "stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-0.json",
+            "sha256": "2dd7118949bf270cdafd8e4346d2f38da343fdcbc12c82605f146a59641201d2",
+            "size": 1830090
+          },
+          "top_keys": [
+            "armed",
+            "begin",
+            "censored",
+            "closed_at",
+            "complete",
+            "end",
+            "evaluation_verdict",
+            "frequency_hz",
+            "kind",
+            "label",
+            "maximum_samples",
+            "model_after",
+            "model_before",
+            "pattern_hash",
+            "pattern_isi",
+            "reason",
+            "relative_spike_times",
+            "relative_stimulus_times",
+            "reset_policy",
+            "run_id",
+            "sample_id",
+            "samples",
+            "schema_version",
+            "spike_count",
+            "spike_times",
+            "stimulus_onset",
+            "stimulus_times",
+            "threshold_potential_source",
+            "trial_id",
+            "valid"
+          ]
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "spike_count": 0,
+          "spike_times": [],
+          "relative_spike_times": [],
+          "stimulus_times": [
+            2.0105,
+            2.2505,
+            2.4105,
+            2.4905
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-1.json",
+            "sha256": "088994ce829c4a3fe7b47004c53e2a3f50ba2f5c56b7c1dcfd058c1491304913",
+            "size": 1755766
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "spike_count": 0,
+          "spike_times": [],
+          "relative_spike_times": [],
+          "stimulus_times": [
+            4.011,
+            4.171,
+            4.251,
+            4.491
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-2.json",
+            "sha256": "470643848b14f2dd7f95c4686d72c1835eff690cf8f01411e3fcb3f720d5d55a",
+            "size": 1755766
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-3",
+          "label": "foil",
+          "spike_count": 0,
+          "spike_times": [],
+          "relative_spike_times": [],
+          "stimulus_times": [
+            6.0115,
+            6.1715,
+            6.3315,
+            6.4915
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-3.json",
+            "sha256": "0f36be4a8dd8fc380ffe1439b22e2fe39765b766305afb6c4ec357167d1e4a20",
+            "size": 1755887
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-4",
+          "label": "foil",
+          "spike_count": 2,
+          "spike_times": [
+            8.05,
+            8.519
+          ],
+          "relative_spike_times": [
+            0.038000000000000256,
+            0.5069999999999997
+          ],
+          "stimulus_times": [
+            8.012,
+            8.032,
+            8.252,
+            8.492
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-4.json",
+            "sha256": "de36a2d1a03427382f792089831274ec62577ae90c3422e51dc6cd5eff2c47f9",
+            "size": 1876954
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-5",
+          "label": "foil",
+          "spike_count": 1,
+          "spike_times": [
+            10.51
+          ],
+          "relative_spike_times": [
+            0.4975000000000005
+          ],
+          "stimulus_times": [
+            10.0125,
+            10.2525,
+            10.4725,
+            10.4925
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-5.json",
+            "sha256": "2c19da81ccda056964fb3e3dc21cb236663b80f1697a07cecedc206ec44e890d",
+            "size": 1834979
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-6",
+          "label": "foil",
+          "spike_count": 2,
+          "spike_times": [
+            12.0775,
+            12.516
+          ],
+          "relative_spike_times": [
+            0.06450000000000067,
+            0.5030000000000001
+          ],
+          "stimulus_times": [
+            12.013,
+            12.053,
+            12.093,
+            12.493
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-6.json",
+            "sha256": "014cc3a505074549e7d25352b2a7977fb7512576bbd543a234cc8916efab647b",
+            "size": 1889401
+          },
+          "top_keys": null
+        },
+        {
+          "kind": "native_recognition_trial",
+          "schema_version": 2,
+          "sample_id": "phasea-row-7",
+          "label": "foil",
+          "spike_count": 1,
+          "spike_times": [
+            14.476
+          ],
+          "relative_spike_times": [
+            0.46250000000000036
+          ],
+          "stimulus_times": [
+            14.0135,
+            14.4135,
+            14.4535,
+            14.4935
+          ],
+          "onset": null,
+          "complete": true,
+          "model_revision": null,
+          "record": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi10-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\trial-7.json",
+            "sha256": "276b70386f78edda85ce44538cddcf9c5cc3dae62aa089966c4a8df1517be38a",
+            "size": 1839808
+          },
+          "top_keys": null
+        }
+      ]
+    },
+    "complete_recognition_primary": {
+      "owner": {
+        "pid": 17056,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134404803829649465"
+      },
+      "controller_kernel_live": false,
+      "terminal.json": {
+        "execution": "completed",
+        "receipt": {
+          "kind": "timelearner_actual_ClassicPSI10_diagnostic_frozen_Test_primary",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/2b/2bffef3a10e5aa46fd98fc41e30a649ed9acfc8c2bbbea37657039f83daada0a",
+            "sha256": "2bffef3a10e5aa46fd98fc41e30a649ed9acfc8c2bbbea37657039f83daada0a",
+            "bytes": 1306811
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/39/39d04c537b3ca7de0e398c3f8cae8aa00ad54e1551032b15513b92a6c86d5771",
+            "sha256": "39d04c537b3ca7de0e398c3f8cae8aa00ad54e1551032b15513b92a6c86d5771",
+            "bytes": 118751192
+          },
+          "members": 6764,
+          "expanded_bytes": 1880725670,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "model_revision": "b23e45bb5d4aa829d7a51d72ca1a15c0e33b46a81e793f11792823feda0f77de",
+          "threshold": 0.02969029600859595,
+          "source_Train_outcome": "invalid_observation",
+          "source_actual_model_epoch": 12,
+          "evaluation_role": "diagnostic_stopped_Train",
+          "protocol": "historical_same_matrix",
+          "independent_holdout": false,
+          "actual_recognition_and_evaluation_runtime_retained": true,
+          "full_original_Train_primary_archival_pending": true,
+          "original_Train_source_retained": true,
+          "new_Train": false,
+          "new_native_model_calls": 0,
+          "archive_compression_applied": true,
+          "independent_restore_and_data_audit_pending": true,
+          "scientific_verdict": null
+        },
+        "friendly_record": {
+          "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\M40-ClassicRs-PSI10-Win8-actual-frozen-Test-20261130.json",
+          "sha256": "67106b917ddb8ff6c341a296a6a149143d89456a3109ac24c2e3d9ec1b339a83",
+          "size": 1792
+        },
+        "source_unchanged": true,
+        "UTC": "2026-11-30T02:48:05.327410+00:00"
+      }
+    },
+    "independent_restore_all8_soma_LT": {
+      "terminal.json": {
+        "execution": "completed",
+        "validity": "all8_primary_observations_audited_and_rendered",
+        "catalogue": {
+          "size": 1792,
+          "sha256": "67106b917ddb8ff6c341a296a6a149143d89456a3109ac24c2e3d9ec1b339a83"
+        },
+        "counts": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.5714285714285714
+        },
+        "source_Train_outcome": "invalid_observation",
+        "protocol": "historical_same_matrix",
+        "training_certificate_transferred": false,
+        "observations": 8,
+        "primary_members_verified": 6764,
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130",
+        "html_viewer": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130/index.html",
+        "cache_files": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130/cache-files.json",
+          "sha256": "3f80c16383496418ab2782fa398197ccbd44462a21ed8710836def6210d0dab1",
+          "size": 60032
+        },
+        "visual_review_complete": false,
+        "source_unchanged": true,
+        "new_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "owner.json": {
+        "pid": 2826382,
+        "start_ticks": "300430227",
+        "unit": "timelearner-M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130",
+        "control_group": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130.service",
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df"
+      }
+    },
+    "minimum_working_criterion_met": true,
+    "source_Train_still_invalid_observation": true,
+    "visual_review_complete": false,
+    "full_original_Train_archive_pending": true
+  },
+  "BranchPSI10": {
+    "original_closed_source": {
+      "origin_host": "10.245.1.17",
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-BranchRs-PSI10-Train-20261130",
+      "job": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-BranchRs-PSI10-Train-20261130/native/job.json",
+        "sha256": "86794636f704e1ac84e615b97b8c3444aaa28d4b952d38cbaf4df0eaab53a709",
+        "size": 9499
+      },
+      "execution": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-BranchRs-PSI10-Train-20261130/native/execution.json",
+        "sha256": "39f8db8b1321f003e2627ab744b7f34eb89e710d11e0f4702a9a5011ad1fb17c",
+        "size": 235375
+      },
+      "package": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-BranchRs-PSI10-Train-20261130/native/train_stopped_state.json",
+        "sha256": "d21489f52015518fd05e5735b509f72ed9573c012c378ed6c976a307211922cc",
+        "size": 107166627
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+      "actual_model_epoch": 24,
+      "expected_probes": 372,
+      "expected_frames": 1339572,
+      "native_closure": {
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "bound_unit_and_group_absent",
+        "scientific_verdict": null,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "1bb567da5f44f113357f43bf93b825d01db6601ac5c499d2cd1e1acfbc2b3be2",
+          "unit": "timelearner-16c67c66-b840-4ce6-b5de-1b9ef5dd7292.service",
+          "invocation_id": "5dcb89d356dc4007bb7b953b4d6fbfe2",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-16c67c66-b840-4ce6-b5de-1b9ef5dd7292.service",
+          "initial_main_pid": 289106,
+          "initial_start_ticks": "508069421",
+          "sha256": "cd4a5c10226fa2832440ad4ac245d2fc9d624f9304a08233aa228847f351bdcb"
+        },
+        "state": {
+          "Type": "",
+          "Restart": "no",
+          "RemainAfterExit": "no",
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "",
+          "MemoryMax": "infinity",
+          "TasksMax": "52862",
+          "KillMode": "control-group",
+          "Description": "timelearner-16c67c66-b840-4ce6-b5de-1b9ef5dd7292.service",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "InvocationID": ""
+        }
+      },
+      "native_binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "1bb567da5f44f113357f43bf93b825d01db6601ac5c499d2cd1e1acfbc2b3be2",
+        "unit": "timelearner-16c67c66-b840-4ce6-b5de-1b9ef5dd7292.service",
+        "invocation_id": "5dcb89d356dc4007bb7b953b4d6fbfe2",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-16c67c66-b840-4ce6-b5de-1b9ef5dd7292.service",
+        "initial_main_pid": 289106,
+        "initial_start_ticks": "508069421",
+        "sha256": "cd4a5c10226fa2832440ad4ac245d2fc9d624f9304a08233aa228847f351bdcb"
+      },
+      "controller_closure": {
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "6dca7c246bd000aa820cec1705ec5475e0024228164337e7178a777817fbeed5",
+          "unit": "timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+          "invocation_id": "4adda0c3dcba4b71baf989b9aedd3ab0",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+          "initial_main_pid": 288530,
+          "initial_start_ticks": "508068309",
+          "sha256": "677ee2387676d8f849335a4d24028a53afa56a506a16364dd43aa086aaa0021c"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "1",
+          "ExecMainStatus": "0",
+          "ControlGroup": "",
+          "MemoryMax": "1073741824",
+          "TasksMax": "128",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt a7a1aa7d-a175-40f9-93d7-69947912d276",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "InvocationID": "4adda0c3dcba4b71baf989b9aedd3ab0"
+        },
+        "memory_max": 1073741824,
+        "tasks_max": 128,
+        "scientific_verdict": null
+      }
+    },
+    "Train_dispatch": {
+      "control_commit": "022834a2e1b09ffef2ec3bdb764532f59fe0058f",
+      "preparation_parent_commit": "a84132390750c1e7349ba07c94e3f1bd4de01ec3",
+      "request_sha256": "ba32ba766fee0e8a41f309156ebef33349855562e2ba960a4f0a713621868d6e",
+      "native_job_sha256": "8e6e69877bc0a46e51c4153eaba0f41b950b4c8dde525cff38082236be37c40a",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "6dca7c246bd000aa820cec1705ec5475e0024228164337e7178a777817fbeed5",
+        "unit": "timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+        "invocation_id": "4adda0c3dcba4b71baf989b9aedd3ab0",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+        "initial_main_pid": 288530,
+        "initial_start_ticks": "508068309",
+        "sha256": "677ee2387676d8f849335a4d24028a53afa56a506a16364dd43aa086aaa0021c"
+      },
+      "state": {
+        "execution": "running",
+        "all_processes_closed": false,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "6dca7c246bd000aa820cec1705ec5475e0024228164337e7178a777817fbeed5",
+          "unit": "timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+          "invocation_id": "4adda0c3dcba4b71baf989b9aedd3ab0",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+          "initial_main_pid": 288530,
+          "initial_start_ticks": "508068309",
+          "sha256": "677ee2387676d8f849335a4d24028a53afa56a506a16364dd43aa086aaa0021c"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "288530",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a7a1aa7d-a175-40f9-93d7-69947912d276.service",
+          "MemoryMax": "1073741824",
+          "TasksMax": "128",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt a7a1aa7d-a175-40f9-93d7-69947912d276",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "InvocationID": "4adda0c3dcba4b71baf989b9aedd3ab0"
+        },
+        "memory_max": 1073741824,
+        "tasks_max": 128,
+        "scientific_verdict": null
+      }
+    },
+    "audit_dispatch": {
+      "control_commit": "8b278758fbd99dd230f64075f8d7c7cb3c76fe21",
+      "request_sha256": "90dde1779d2525def7bd663ba2bbd021c10002a67d1cdea841e5a824bd8ac019",
+      "state": "MainPID=2821705\nActiveState=active\nSubState=running\nInvocationID=3a02edd28f1f4a54800e15642e3f6149\n"
+    },
+    "independent_audit": {
+      "terminal.json": {
+        "execution": "completed",
+        "full_primary_data_audit_passed": true,
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false,
+        "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+        "actual_model_epoch": 24,
+        "expected_native_probes": 372,
+        "expected_frames": 1339572,
+        "DATA": {
+          "kind": "timelearner_physical_DATA_projection",
+          "schema_version": 1,
+          "source": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-M40-BranchRs-PSI10-Train-20261130/native/train_stopped_state.json",
+            "sha256": "d21489f52015518fd05e5735b509f72ed9573c012c378ed6c976a307211922cc",
+            "size": 107166627
+          },
+          "output": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchPSI10-closed-audit4-20261130/actual-solo-DATA.json",
+            "sha256": "a092f885527951d80dcaa5262f46a5c1039417c5b51f358ad30cb62cd0ed8cae",
+            "size": 561574
+          },
+          "source_boundary": {
+            "kind": "timelearner_stopped_state",
+            "schema_version": 8,
+            "state_kind": "diagnostic",
+            "sha256": "435db193da914c830fd1bbc8cceaafffa82a0146c1347d06c063e8edc526958d",
+            "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7"
+          },
+          "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+          "physical_model_data_sha256": "8a56df402e47a93907fd9d557ad17dff6c6349313df48444c98c101ccb54a8b7",
+          "source_unchanged": true,
+          "source_history_retained_separately": true,
+          "source_training_evidence_checked": false,
+          "native_import_verified": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        },
+        "origin_closure_proof_sha256": "e4db767ed428db92e8486d9bef58051a813a4bfaded0da9182f3ccac55fa5a5f",
+        "origin_kernel_reobserved_here": false,
+        "native_execution_verified": false,
+        "source_unchanged": true,
+        "MemoryPeak": "783118336",
+        "new_native_model_calls": 0,
+        "classification_assessed": false,
+        "external_archival_pending": true,
+        "scientific_verdict": null
+      },
+      "owner.json": {
+        "pid": 2821705,
+        "start_ticks": "300375598",
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "unit": "timelearner-M40-BranchPSI10-closed-audit4-20261130",
+        "control_group": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-BranchPSI10-closed-audit4-20261130.service"
+      }
+    },
+    "DATA_archive": {
+      "terminal.json": {
+        "execution": "completed",
+        "receipt": {
+          "kind": "timelearner_actual_Branch_PSI10_DATA_archive",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/42/422a00593fb8c42bcc522c8923a7534cd20aaf397ef0419ef3811ad4ff031efa",
+            "sha256": "422a00593fb8c42bcc522c8923a7534cd20aaf397ef0419ef3811ad4ff031efa",
+            "bytes": 1855
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/a1/a14a8788e2fb3831464d6edf1e626a6044ff14b51de3cf8185cbd4a9faf0a2ce",
+            "sha256": "a14a8788e2fb3831464d6edf1e626a6044ff14b51de3cf8185cbd4a9faf0a2ce",
+            "bytes": 115240
+          },
+          "source_model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+          "actual_model_epoch": 24,
+          "source_DATA_sha256": "a092f885527951d80dcaa5262f46a5c1039417c5b51f358ad30cb62cd0ed8cae",
+          "source_training_outcome": "budget_exhausted",
+          "source_completed_boundary": false,
+          "full_training_primary_archival_pending": true,
+          "full_training_source_retained": true,
+          "native_import_verified": false,
+          "classification_assessed": false,
+          "training_certificate_transferred": false,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "friendly": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-BranchRs-PSI10-actual-DATA-20261130.json",
+          "sha256": "dba5b38decf94d3044f59e2c71f87f43ee715dd5273a5a65ffab344036c971c7",
+          "size": 1379
+        },
+        "source_unchanged": true,
+        "UTC": "2026-11-30T02:50:48.790110+00:00"
+      }
+    },
+    "recognition": {
+      "owner": {
+        "pid": 17256,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134404807172087414"
+      },
+      "controller_kernel_live": false,
+      "conversion-closed.json": {
+        "phase": "conversion",
+        "job_id": "branchpsi10-m40-win8-recognition-20261130-conversion",
+        "terminal": {
+          "native_process_completed": true,
+          "physical_roundtrip_verified": true,
+          "portable_model_audit": {
+            "kind": "physical_model_data_audit",
+            "schema_version": 1,
+            "data_only": true,
+            "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+            "pattern_size": 4,
+            "branch": true,
+            "frequency_hz": 2000.0,
+            "threshold_path": "$.LTZone",
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "effective_threshold": 100.0,
+            "source_training_evidence_checked": false,
+            "native_import_verified": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": true,
+            "native_conversion_verified": false
+          },
+          "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+          "model_sha256": "8981ab00426c75ba7035d22f499c22e46959863dbaeebb4de85947c2a865ac8f",
+          "source_package_sha256": "435db193da914c830fd1bbc8cceaafffa82a0146c1347d06c063e8edc526958d",
+          "source_evidence_included": false,
+          "explicit_conversion": true,
+          "explicit_threshold_candidate": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "original_execution_reclassified": false,
+          "scientific_verdict": null
+        }
+      },
+      "baseline-closed.json": {
+        "phase": "baseline",
+        "job_id": "branchpsi10-m40-win8-recognition-20261130-baseline",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+          "source_model_data_sha256": "8981ab00426c75ba7035d22f499c22e46959863dbaeebb4de85947c2a865ac8f",
+          "threshold": 100.0,
+          "counts": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 1,
+            "TN": 7,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 0.0,
+            "foil_response_rate": 0.0
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branchpsi10-m40-win8-recognition-20261130-baseline\\native\\execution.json",
+            "sha256": "eba6a8825428f5bf0882c6d35cf71881cf77458c49f119629b29a21954a2f4da",
+            "size": 3342
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "threshold-proposal.json": {
+        "kind": "physical_DATA_same_matrix_threshold_proposal",
+        "schema_version": 1,
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "source_execution": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branchpsi10-m40-win8-recognition-20261130-baseline\\native\\execution.json",
+          "sha256": "eba6a8825428f5bf0882c6d35cf71881cf77458c49f119629b29a21954a2f4da",
+          "size": 3342
+        },
+        "source_model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+        "source_model_data_sha256": "8981ab00426c75ba7035d22f499c22e46959863dbaeebb4de85947c2a865ac8f",
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "model_revision": "641bc9b614e1797e69f919de0b7f7c63a40161ba2c60ac48879ba612ee6b1ad7",
+          "schema_version": 8,
+          "sha256": "435db193da914c830fd1bbc8cceaafffa82a0146c1347d06c063e8edc526958d",
+          "state_kind": "diagnostic"
+        },
+        "rows": [
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "lt_maximum": 0.036718402297510555,
+            "first_maximum_frame": 234,
+            "maximum_time": 0.117,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-1",
+            "sample_id": "phasea-row-1",
+            "label": "foil",
+            "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "lt_maximum": 0.036718402319764754,
+            "first_maximum_frame": 1034,
+            "maximum_time": 2.5175,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-2",
+            "sample_id": "phasea-row-2",
+            "label": "foil",
+            "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "lt_maximum": 0.036718402319764754,
+            "first_maximum_frame": 554,
+            "maximum_time": 4.278,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-3",
+            "sample_id": "phasea-row-3",
+            "label": "foil",
+            "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "lt_maximum": 0.03660752101338094,
+            "first_maximum_frame": 714,
+            "maximum_time": 6.3585,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-4",
+            "sample_id": "phasea-row-4",
+            "label": "foil",
+            "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "lt_maximum": 0.04709091167972401,
+            "first_maximum_frame": 109,
+            "maximum_time": 8.0565,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-5",
+            "sample_id": "phasea-row-5",
+            "label": "foil",
+            "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "lt_maximum": 0.04709091171009494,
+            "first_maximum_frame": 1029,
+            "maximum_time": 10.517,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-6",
+            "sample_id": "phasea-row-6",
+            "label": "foil",
+            "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "lt_maximum": 0.040195902993882315,
+            "first_maximum_frame": 232,
+            "maximum_time": 12.119,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "branchpsi10-m40-win8-recognition-20261130-baseline/trial-7",
+            "sample_id": "phasea-row-7",
+            "label": "foil",
+            "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+            "lt_maximum": 0.040195902993882315,
+            "first_maximum_frame": 1032,
+            "maximum_time": 14.5195,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          }
+        ],
+        "status": "candidate",
+        "reason": "",
+        "threshold": 0.03666296165544575,
+        "lower_peak": 0.03660752101338094,
+        "upper_peak": 0.036718402297510555,
+        "full_matrix_peak_margin": -0.010372509412584385,
+        "nonspiking_proxy": {
+          "TP": 1,
+          "FN": 0,
+          "FP": 6,
+          "TN": 1
+        },
+        "protocol": "historical_same_matrix",
+        "maximum_observation_bytes": 67108864,
+        "all_baseline_primary_bytes_verified": true,
+        "frozen_model_verified": true,
+        "source_training_evidence_checked": false,
+        "training_certificate_transferred": false,
+        "calibrated": false,
+        "classification_assessed": false,
+        "actual_native_confirmation_required": true,
+        "native_execution_attested": false,
+        "scientific_verdict": null
+      },
+      "confirmation-closed.json": {
+        "phase": "confirmation",
+        "job_id": "branchpsi10-m40-win8-recognition-20261130-confirmation",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "83dc885b27302b0c00407c1618181d550b810d4ada7e0d6f2e14a667e36dfa5c",
+          "source_model_data_sha256": "7b70f533def7632a0c95d2d0a81aa882a86ebcb17fb8e684a264f92817abdf60",
+          "threshold": 0.03666296165544575,
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branchpsi10-m40-win8-recognition-20261130-confirmation\\native\\execution.json",
+            "sha256": "b64d533d0d829dea45414ed6c20dec5b71fc511bf090c8aafe1afcfe6aa36110",
+            "size": 3346
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "frozen-test-closed.json": {
+        "phase": "frozen-test",
+        "job_id": "branchpsi10-m40-win8-recognition-20261130-frozen-test",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "83dc885b27302b0c00407c1618181d550b810d4ada7e0d6f2e14a667e36dfa5c",
+          "source_model_data_sha256": "7b70f533def7632a0c95d2d0a81aa882a86ebcb17fb8e684a264f92817abdf60",
+          "threshold": 0.03666296165544575,
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branchpsi10-m40-win8-recognition-20261130-frozen-test\\native\\execution.json",
+            "sha256": "d12fe9977c20ad54ed2a0952f089d55bdd37691f89f588cec36c5e9d144af3e1",
+            "size": 3345
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "controller-terminal.json": {
+        "execution": "completed",
+        "proposal_status": "candidate",
+        "source_Train_outcome": "budget_exhausted",
+        "source_completed_boundary": false,
+        "new_Train": false,
+        "calibration_protocol": "historical_same_matrix",
+        "independent_holdout": false,
+        "training_certificate_transferred": false,
+        "complete_primary_archival_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T02:54:12.559934+00:00"
+      }
+    },
+    "recognition_dispatch": {
+      "control_commit": "d9355e855c4337d9dbece08646d1ce235e89bfb0",
+      "request_sha256": "d218d385cde324d2c5477a3d4557310e121237fc80e68f65ff36d94b500a7365",
+      "Task": "TimeLearner-branchpsi10-m40-win8-recognition-20261130",
+      "Task_mode": "InteractiveToken=3/Highest=1",
+      "Task_registration_output": "4",
+      "native_started_not_yet_claimed": true
+    },
+    "minimum_working_criterion_met": false,
+    "full_Train_and_recognition_primary_archival_pending": true
+  },
+  "BranchPSI25_complete_original_Train": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_closed_Branch_PSI25_complete_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1b/1b3b1dbde1282c8cce6d7e0c5702382a26bf0ca4dae69cc8b9f4e3e19902bdd7",
+          "sha256": "1b3b1dbde1282c8cce6d7e0c5702382a26bf0ca4dae69cc8b9f4e3e19902bdd7",
+          "bytes": 1427758
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/0b/0b8a61ef5674886bc531cf262cb2e803d1f554237b724fb89e4e3f5d3fc7c151",
+          "sha256": "0b8a61ef5674886bc531cf262cb2e803d1f554237b724fb89e4e3f5d3fc7c151",
+          "bytes": 78083584
+        },
+        "members": 7610,
+        "expanded_bytes": 664208807,
+        "original_Train_outcome": "budget_exhausted",
+        "native_calls_repeated": 0,
+        "full_native_SDK_runtime_and_loaded_files_retained": true,
+        "file_aliases_retained_as_regular_bytes": true,
+        "source_unchanged": true,
+        "independent_restore_pending": true,
+        "classification_assessed": false,
+        "scientific_verdict": null
+      },
+      "friendly": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-BranchRs-PSI25-complete-Train-primary-20261130.json",
+        "sha256": "77716e84c1f762f4f39336be0ad2484ca85755c10caea89b65a6f1ca5a8671d8",
+        "size": 1190
+      },
+      "data_disk_bytes_recovered": 4294967296,
+      "root_disk_bytes_recovered": 134217728,
+      "source_unchanged": true,
+      "new_native_model_calls": 0,
+      "scientific_verdict": null,
+      "UTC": "2026-11-30T02:33:53.920897+00:00"
+    },
+    "input-inventory.json": {
+      "members": 7610,
+      "expanded_bytes": 664208807,
+      "new_native_model_calls": 0
+    }
+  },
+  "Classic_PSI_recovery_budget_evidence": {
+    "source_readback": {
+      "filename": "timelearner-M40-ClassicPSI-recovery-budget-comparison-20261130.json",
+      "bytes": 121659,
+      "sha256": "fa8db9139e13e8fc0adcdc08fa25e9070f5d5e6d57217497a6b93184b99aa901"
+    },
+    "cases": {
+      "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2": {
+        "actual_parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 45,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "reason": "rejected_candidate_window:ambiguous",
+        "search_probes": 28,
+        "applied_edits": 12,
+        "rejections": [
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/18"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/22"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/26"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/30"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/51"
+          }
+        ],
+        "recoveries": [
+          {
+            "accepted_composite_observations": 9,
+            "applied_edits": 4,
+            "issued_probes": 10,
+            "event_id": "70a996dc576ffc8c18685f7aba401213d69645587c840816676d9aff833317da",
+            "transition": {
+              "action_serial": 18,
+              "base_model_revision": "2a2a985050bff94500f98947122c11f92feed9ca936aa11b02351be04cd0b45b",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "2a2a985050bff94500f98947122c11f92feed9ca936aa11b02351be04cd0b45b",
+              "full_parameters": [
+                {
+                  "length": 52,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 1,
+              "invalid_before": 0,
+              "model_epoch": 4,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/18",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 10,
+            "applied_edits": 5,
+            "issued_probes": 12,
+            "event_id": "d7845a2d2470d618139987d87afc684a3bd404871238103ffeffdb8823e1194f",
+            "transition": {
+              "action_serial": 22,
+              "base_model_revision": "267308d1c1c99993907dfa38e530cbe9b419229b5d6b9b58c874c767f4871b1b",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "267308d1c1c99993907dfa38e530cbe9b419229b5d6b9b58c874c767f4871b1b",
+              "full_parameters": [
+                {
+                  "length": 52,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 2,
+              "invalid_before": 1,
+              "model_epoch": 5,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/22",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 11,
+            "applied_edits": 6,
+            "issued_probes": 14,
+            "event_id": "da5aa21fcf14f5c523cd20f51e44dc957a1a13ce285cb86056546a2dbdef05b7",
+            "transition": {
+              "action_serial": 26,
+              "base_model_revision": "1d91a957cd34082bd8b041f152728888e1ea79a9a66b33c9931b9a8eb1fd8836",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "1d91a957cd34082bd8b041f152728888e1ea79a9a66b33c9931b9a8eb1fd8836",
+              "full_parameters": [
+                {
+                  "length": 104,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 3,
+              "invalid_before": 2,
+              "model_epoch": 6,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/26",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 12,
+            "applied_edits": 7,
+            "issued_probes": 16,
+            "event_id": "0cb86e5d6c9e0d6c85014d56b07dcc4491cad8df038940f43896833220f2ec0b",
+            "transition": {
+              "action_serial": 30,
+              "base_model_revision": "5b536c268352197de6d7dc5107e1dc53c90e13e12aad0c4c2d8cafad1d80d84e",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "5b536c268352197de6d7dc5107e1dc53c90e13e12aad0c4c2d8cafad1d80d84e",
+              "full_parameters": [
+                {
+                  "length": 26,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 4,
+              "invalid_before": 3,
+              "model_epoch": 7,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/30",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 23,
+            "applied_edits": 12,
+            "issued_probes": 28,
+            "event_id": "506ac331624effc252c23e0443af6b5645eb3798fd1b558a4322753e38eed776",
+            "transition": {
+              "action_serial": 51,
+              "base_model_revision": "c7f1a1ad1826d7da22651e96b2d259bf85e5d3daaeda912cf123f86f9fd54813",
+              "candidate_input_index": 1,
+              "capacitance": null,
+              "disposition": "invalid_budget_stop",
+              "effective_model_revision": "c7f1a1ad1826d7da22651e96b2d259bf85e5d3daaeda912cf123f86f9fd54813",
+              "full_parameters": [
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 45,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 1,
+              "invalid_after": 5,
+              "invalid_before": 4,
+              "model_epoch": 12,
+              "phase": "input",
+              "reason_after": "rejected_candidate_window:ambiguous",
+              "run_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1",
+              "status_after": "invalid_observation",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2/session/1/search/51",
+              "validity": "ambiguous"
+            }
+          }
+        ],
+        "search_configuration": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "capacitance_search": null,
+          "invalid_measurement_recovery": "advance_rejected_candidate_window",
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "n0_candidate_repeats": 1,
+          "normalization": "N1",
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "scalars": [
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.480000000000004,
+            "timing_high": -0.480000000000004,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "exploration",
+            "model_epoch": 0,
+            "model_revision": "458ebc2de6ad6f70798c2588feac1a0377e9c4f721271448ace31c38fdf53d66"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_low": -0.4830000000000041,
+            "timing_high": -0.4830000000000041,
+            "amplitude_residual": 0.4534098290877271,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 1,
+            "model_revision": "f440ff0c2b26e7ec6c6328e79732f8f7d7da78aaa70ddc2f60af57ec8537bbae"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.47100000000000364,
+            "timing_high": -0.47100000000000364,
+            "amplitude_residual": -0.00771047048178175,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 2,
+            "model_revision": "81ae5cda3dbf70272d2938b09488ef388b3b0a8b51b789b0a4c3ece24b270997"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4615000000000009,
+            "timing_high": -0.4615000000000009,
+            "amplitude_residual": -0.012081621293385858,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 3,
+            "model_revision": "48467305cc00d402288820c7ac76c90b5e25a39af7779fe605039db49285ccb4"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4800000000000182,
+            "timing_high": -0.4800000000000182,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 8,
+            "model_revision": "458ebc2de6ad6f70798c2588feac1a0377e9c4f721271448ace31c38fdf53d66"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4000000000000341,
+            "timing_high": -0.4000000000000341,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "exploration",
+            "model_epoch": 8,
+            "model_revision": "458ebc2de6ad6f70798c2588feac1a0377e9c4f721271448ace31c38fdf53d66"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_low": -0.40299999999996317,
+            "timing_high": -0.40299999999996317,
+            "amplitude_residual": 0.45482018615152364,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 9,
+            "model_revision": "f1e9c836b348e77a77bd3e0a70c7c1780a522f0d6843df7832a56bc935bf206b"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.3909999999999627,
+            "timing_high": -0.3909999999999627,
+            "amplitude_residual": -0.007583686735524231,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 10,
+            "model_revision": "549c2a58ed2c52a85a1e84a5c9195ab36dc70bded3d8c160eecb4c884cd31665"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.382000000000005,
+            "timing_high": -0.382000000000005,
+            "amplitude_residual": -0.011797256604128004,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 11,
+            "model_revision": "9dd51069e0f8c93ed04d18e3c4481f51a6e000db7dbba612f105b1655804f8fd"
+          }
+        ]
+      },
+      "StockPsi-M40-ClassicRs-PSI10-Train-20261130": {
+        "actual_parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 45,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "reason": "rejected_candidate_window:ambiguous",
+        "search_probes": 28,
+        "applied_edits": 12,
+        "rejections": [
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/18"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/22"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/26"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/30"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/51"
+          }
+        ],
+        "recoveries": [
+          {
+            "accepted_composite_observations": 9,
+            "applied_edits": 4,
+            "issued_probes": 10,
+            "event_id": "fa1e878a7ab12279db7a3371f172f21734468185c725d9c4ba19c96132a59432",
+            "transition": {
+              "action_serial": 18,
+              "base_model_revision": "b61b1a6fe1e75a8c9611579c63d8d4bc83d28577576e8766857817e0ff646a28",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "b61b1a6fe1e75a8c9611579c63d8d4bc83d28577576e8766857817e0ff646a28",
+              "full_parameters": [
+                {
+                  "length": 52,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 1,
+              "invalid_before": 0,
+              "model_epoch": 4,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/18",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 10,
+            "applied_edits": 5,
+            "issued_probes": 12,
+            "event_id": "42cfd259d7a8d2f0977403c1772fd4a0b3ac6b2ba01a0bada651a6deb3c7c2a7",
+            "transition": {
+              "action_serial": 22,
+              "base_model_revision": "926601f015c173ce4264a1f16ac055102826c71ccfebc08ba866ba518e01b1f9",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "926601f015c173ce4264a1f16ac055102826c71ccfebc08ba866ba518e01b1f9",
+              "full_parameters": [
+                {
+                  "length": 52,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 2,
+              "invalid_before": 1,
+              "model_epoch": 5,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/22",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 11,
+            "applied_edits": 6,
+            "issued_probes": 14,
+            "event_id": "6225136c3703dc2e07bb6e2fc8e3a29a596b32517af02cc56adf3e38277ad2d5",
+            "transition": {
+              "action_serial": 26,
+              "base_model_revision": "183edef40af77a5ef9b0b65871dbd1fc712594bd74ce5bf9b8e7c25604429b47",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "183edef40af77a5ef9b0b65871dbd1fc712594bd74ce5bf9b8e7c25604429b47",
+              "full_parameters": [
+                {
+                  "length": 104,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 3,
+              "invalid_before": 2,
+              "model_epoch": 6,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/26",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 12,
+            "applied_edits": 7,
+            "issued_probes": 16,
+            "event_id": "d4e55bab5a8a938070cb4638e3b320cdd1a7a39353a12e6828c52290077dcf23",
+            "transition": {
+              "action_serial": 30,
+              "base_model_revision": "4bac9bab2eb1c1be25cbca1362ac2b7a1fdef2beaee71ec3465ccfd31773b2d5",
+              "candidate_input_index": 0,
+              "capacitance": null,
+              "disposition": "cursor_advanced",
+              "effective_model_revision": "4bac9bab2eb1c1be25cbca1362ac2b7a1fdef2beaee71ec3465ccfd31773b2d5",
+              "full_parameters": [
+                {
+                  "length": 26,
+                  "resistance": 2880071.5552629367,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 0,
+              "invalid_after": 4,
+              "invalid_before": 3,
+              "model_epoch": 7,
+              "phase": "input",
+              "reason_after": "",
+              "run_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1",
+              "status_after": "searching",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/30",
+              "validity": "ambiguous"
+            }
+          },
+          {
+            "accepted_composite_observations": 23,
+            "applied_edits": 12,
+            "issued_probes": 28,
+            "event_id": "e8c092c3447b69ecdd42a747284bc294a1b050a9de51727c5fccae76f364f3e6",
+            "transition": {
+              "action_serial": 51,
+              "base_model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+              "candidate_input_index": 1,
+              "capacitance": null,
+              "disposition": "invalid_budget_stop",
+              "effective_model_revision": "2ce63ae3d8c5c4c59aef09ca7ac32c453cc882f53f909ca1e3669b116841d58a",
+              "full_parameters": [
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 45,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "input_index": 1,
+              "invalid_after": 5,
+              "invalid_before": 4,
+              "model_epoch": 12,
+              "phase": "input",
+              "reason_after": "rejected_candidate_window:ambiguous",
+              "run_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1",
+              "status_after": "invalid_observation",
+              "sweep": 0,
+              "trial_id": "StockPsi-M40-ClassicRs-PSI10-Train-20261130/session/1/search/51",
+              "validity": "ambiguous"
+            }
+          }
+        ],
+        "search_configuration": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "capacitance_search": null,
+          "invalid_measurement_recovery": "advance_rejected_candidate_window",
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "n0_candidate_repeats": 1,
+          "normalization": "N1",
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "scalars": [
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4799999999999969,
+            "timing_high": -0.4799999999999969,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "exploration",
+            "model_epoch": 0,
+            "model_revision": "99c05a72e5e93487e764b9c6a4df4005c5cf1d3ea7017e5620ce020becb57114"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_low": -0.4830000000000041,
+            "timing_high": -0.4830000000000041,
+            "amplitude_residual": 0.4569432697339094,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 1,
+            "model_revision": "e5accc4b9562fb7c3b4ced2443983e425d0a6198d444c3025c4757ebec09389c"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.47100000000000364,
+            "timing_high": -0.47100000000000364,
+            "amplitude_residual": -0.0076288848415833055,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 2,
+            "model_revision": "591f8c0943370c37a960ae12e8ef9707e87dc5db564d56232060c1caecc0f4a0"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4615000000000009,
+            "timing_high": -0.4615000000000009,
+            "amplitude_residual": -0.011957081853754548,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 3,
+            "model_revision": "b1f6fc9cde6641df832953d2aa47eadda262c17c920c77439588a1189e4f59a6"
+          },
+          {
+            "input_index": 0,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4800000000000182,
+            "timing_high": -0.4800000000000182,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 8,
+            "model_revision": "99c05a72e5e93487e764b9c6a4df4005c5cf1d3ea7017e5620ce020becb57114"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.4000000000000057,
+            "timing_high": -0.4000000000000057,
+            "amplitude_residual": 0,
+            "within_timing": false,
+            "within_amplitude": true,
+            "measurement_purpose": "exploration",
+            "model_epoch": 8,
+            "model_revision": "99c05a72e5e93487e764b9c6a4df4005c5cf1d3ea7017e5620ce020becb57114"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_low": -0.40299999999996317,
+            "timing_high": -0.40299999999996317,
+            "amplitude_residual": 0.45832852080939557,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 9,
+            "model_revision": "cd9e339a122ce83206b8d09a7df73c94c51f8a736d1c9655af4be8668f8ff964"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.39100000000001955,
+            "timing_high": -0.39100000000001955,
+            "amplitude_residual": -0.007501807834851104,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 10,
+            "model_revision": "43b5d4498444c1c6323df82e3d715121e86249b099cff7a4819bd03a197e74d1"
+          },
+          {
+            "input_index": 1,
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_low": -0.382000000000005,
+            "timing_high": -0.382000000000005,
+            "amplitude_residual": -0.011673905342894808,
+            "within_timing": false,
+            "within_amplitude": false,
+            "measurement_purpose": "exploration",
+            "model_epoch": 11,
+            "model_revision": "e847d6cf004244450954e0e456b2d41ca6f999fc28e9c9d09e0321ab3d808149"
+          }
+        ]
+      }
+    }
+  },
+  "BranchNs_visual_QA": {
+    "main_Soma_PNGs_reviewed": 8,
+    "target_LT_views_reviewed": 2,
+    "additional_views_reviewed": false,
+    "all_gallery_visual_review_complete": false,
+    "source_records": [
+      {
+        "relative_path": "figures/m40-branchns-frozen-0.png",
+        "sha256": "4a2c193e1e6b0df4d2e3d4ed08a9d56022e9984402159932420c4563a3d3012f",
+        "bytes": 112789
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-4.png",
+        "sha256": "1ecb3a9f6bf89efd149da9f99f3aa7f7b482c1d0aca13fb0613f74e3d3aa6668",
+        "bytes": 116724
+      },
+      {
+        "relative_path": "LT-views/trial-0000-lt-decision/overview.png",
+        "sha256": "0711bd23725633246419c5b30f91fb59eb6c3ee55d1e1366cb8479ce36a9960d",
+        "bytes": 150791
+      },
+      {
+        "relative_path": "LT-views/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+        "sha256": "54460928d89950b2114118415489237461ca3ba5b42ab57ea275dd2f8859d045",
+        "bytes": 182582
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-1.png",
+        "sha256": "960d82f7724ff1f651a9cf0ac46f62cafdb0b5a3ff0138c7b56d7c396d25c940",
+        "bytes": 109626
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-2.png",
+        "sha256": "d93915cb3398bc5bfbeccb70a16d739e3aec2d6d596e5d7f37607b7ed230ca82",
+        "bytes": 110099
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-3.png",
+        "sha256": "55f845cbc1e8c86535f516bb6ded413e38902bd8dbe0b557c3428e01643a357d",
+        "bytes": 111007
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-5.png",
+        "sha256": "8c9b417a95a2f7a8674e9cdf810a679d6e5de9dbe16dbcdd1e1928c31c29e544",
+        "bytes": 110292
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-6.png",
+        "sha256": "f1e5750e26cf88e9bae87dcf1edd3bd396f9e63f1a1890a11f0c6dcaddbd8357",
+        "bytes": 114395
+      },
+      {
+        "relative_path": "figures/m40-branchns-frozen-7.png",
+        "sha256": "61f53f41d3f02ba7a59fa0551e55cda1732ac237230e6cc4a048bd4f7a30a187",
+        "bytes": 112787
+      }
+    ]
+  },
+  "Elder_current": {
+    "pid3091076_present": true,
+    "start_ticks": "555181891",
+    "exe": "/home/user/timelearner-refactor/runtime-native-Rs-quota-candidate-fr1335/NeuroModelerConsole",
+    "cwd": "/home/user/timelearner-refactor/runtime-native-Rs-quota-candidate-fr1335",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0affdcdb-5992-4080-acf6-2d6d5bd319b2.service\n",
+    "status": [
+      "State:\tR (running)",
+      "VmPeak:\t 1100980 kB",
+      "VmRSS:\t 1004320 kB"
+    ],
+    "unit": "MainPID=3091076\nMemoryCurrent=1001852928\nCPUUsageNSec=24640035827000\nActiveState=active\nInvocationID=24e9a4ca5137437792571aa196b650ee\n"
+  },
+  "two_search_factor_studies": {
+    "current": {
+      "UTC": "2026-11-30T02:59:09.269412+00:00",
+      "ClassicPSI25-Recovery16-M40-Train-20261130": {
+        "parent": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "1535a8ff7223f980de739c4e451b9b794f31e1f5d414008cc53f7fa07b27cc42",
+            "unit": "timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "invocation_id": "85a4dbc93f0b41a588c7074c9c51fcd1",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "initial_main_pid": 329910,
+            "initial_start_ticks": "508148363",
+            "sha256": "3ce3cdaa51caeb4b498b5c3a946902bca66aab6771b1f978c81966ae4610b47c"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "329910",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "MemoryMax": "1073741824",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 9578d3ba-63e1-4eb7-8edc-dbc180d0585e",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "85a4dbc93f0b41a588c7074c9c51fcd1"
+          },
+          "memory_max": 1073741824,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        },
+        "native": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "5ed01fefa287014acc1e169b5f9a913c264164841ea828c6469a5aa77a36745a",
+            "unit": "timelearner-cc879e52-4bcc-4d8f-8639-2baa45bcbb9c.service",
+            "invocation_id": "0ae12823df5d4da0bae9a9d65520e3b2",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-cc879e52-4bcc-4d8f-8639-2baa45bcbb9c.service",
+            "initial_main_pid": 330678,
+            "initial_start_ticks": "508149353",
+            "sha256": "2e25f1528a08baf4987eba74aec59120e5a3aaef44bf01f77084c3736a62b276"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "330678",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-cc879e52-4bcc-4d8f-8639-2baa45bcbb9c.service",
+            "MemoryMax": "8589934592",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt cc879e52-4bcc-4d8f-8639-2baa45bcbb9c",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "0ae12823df5d4da0bae9a9d65520e3b2"
+          },
+          "memory_max": 8589934592,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        },
+        "actual-initial-graph-verified.json": {
+          "initial_state": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/ClassicPSI25-Recovery16-M40-Train-20261130/native/initial-state.json",
+            "sha256": "868d2d384b719a9356c60302869fed17959b81c357eb1b9b266e84dac70e369a",
+            "size": 222388
+          },
+          "admitted_revision": "458ebc2de6ad6f70798c2588feac1a0377e9c4f721271448ace31c38fdf53d66"
+        }
+      },
+      "BranchPSI25-Candidates32-M40-Train-20261130": {
+        "parent": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "458f663ca1577b7b1ac6b463536ba9717746426ddbd15f4120b70a376a55bc50",
+            "unit": "timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "invocation_id": "cc5ea0d9f8b6418b924814629e89b124",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "initial_main_pid": 362661,
+            "initial_start_ticks": "508207149",
+            "sha256": "8fc48057477f16e5aa4c6004c57a480532829623e52ebf55d6cc9af6a4a31b4b"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "362661",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "MemoryMax": "1073741824",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 756a1d04-35dc-49ff-82c1-121aca296fc3",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "cc5ea0d9f8b6418b924814629e89b124"
+          },
+          "memory_max": 1073741824,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        },
+        "native": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "176cd53e5ef65d27dfbe8627cfa8a0209a8c6f2b438ccc00263ff31f0de49d99",
+            "unit": "timelearner-bbbb29da-2c2d-491a-ad53-518773abb9d9.service",
+            "invocation_id": "97450e5edaf3404ca71c3c1ab8243bef",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-bbbb29da-2c2d-491a-ad53-518773abb9d9.service",
+            "initial_main_pid": 364156,
+            "initial_start_ticks": "508209239",
+            "sha256": "cfaa9a6c20ff2046c4f3f1608739b5314a5ec6135b3ba8ddf7cee266ca1db423"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "364156",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-bbbb29da-2c2d-491a-ad53-518773abb9d9.service",
+            "MemoryMax": "8589934592",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt bbbb29da-2c2d-491a-ad53-518773abb9d9",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "97450e5edaf3404ca71c3c1ab8243bef"
+          },
+          "memory_max": 8589934592,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        },
+        "actual-initial-graph-verified.json": {
+          "initial_state": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/BranchPSI25-Candidates32-M40-Train-20261130/native/initial-state.json",
+            "sha256": "5a2700ae7308b3dc54497c10d6e0eafb67287192652e65184e5bea1d98bafc7a",
+            "size": 72466
+          },
+          "admitted_revision": "1c2511badd52a622e02814e31f74fd89ab0fa99b3b44b4a0e402bb8daea0f356"
+        }
+      }
+    },
+    "Classic_recovery16": {
+      "declaration": {
+        "local_control_directory": "ClassicPSI25-Recovery16-M40-Train-20261130-controls",
+        "request": {
+          "kind": "timelearner_single_search_factor_cold_Train",
+          "schema_version": 1,
+          "job_id": "ClassicPSI25-Recovery16-M40-Train-20261130",
+          "admitted_case": "Classic-Rs-Preinh2_5-2000Hz",
+          "actor": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129",
+          "actor_commit": "0a0d7c2344512fa214e89adb254b2c562fec1e71",
+          "admission_request": "/media/user/Data/TimeLearnerRefactor/requests/StockPsi-admission-M40-20261129-r3/request.json",
+          "runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+          "controller_directory": "/media/user/Data/TimeLearnerRefactor/readbacks/ClassicPSI25-Recovery16-M40-Train-20261130-controller/contained",
+          "worker_sha256": "c3db6f95314fe2cdab6fb17683804d21f400baac7a1bf1778e1cb352de231e38",
+          "bound_inputs": {
+            "shared_admission": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/shared-admission.json",
+              "sha256": "55cec58de65a3bde0f4431dab3a56044482b559ce664726e234753ee85cea190",
+              "size": 18778
+            },
+            "application_report": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/application-controls.json",
+              "sha256": "f89fec6b441f7ada1fc568560a8032c0a8a6ebb2de61eb841876a897d2e29768",
+              "size": 23072
+            },
+            "job_source": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/Classic-Rs-Preinh2_5-2000Hz.json",
+              "sha256": "941278b7ecbb6a40ed78e9ac31fa082840846c75123b58a9fdb7a2c458e3e679",
+              "size": 7651
+            }
+          },
+          "declared_scope": "One-factor budget study:4 to16 recoverable ambiguous observations. Same actual initial physical graph, assigned-impulse rule, tolerances,8 candidates/input,160 probes and native runtime. Not a convergence fix or a replacement baseline.",
+          "native_model_call_allowed": true,
+          "maximum_primary_new_bytes": 2147483648,
+          "resource_declaration": "2GiB new primary cap, same native job/scientific budgets. Preflight all quantity registries before first reserve; fail closed at explicit output bound.",
+          "search_factor": {
+            "path": "configuration.search.maximum_invalid_observations",
+            "baseline": 4,
+            "changed": 16
+          },
+          "baseline_Train": "StockPsi-M40-ClassicRs-PSI25-Train-20261130-r2",
+          "resource_pool": "resource-reservations.sqlite3"
+        },
+        "worker_sha256": "c3db6f95314fe2cdab6fb17683804d21f400baac7a1bf1778e1cb352de231e38"
+      },
+      "dispatch": {
+        "control_commit": "62472dbe52e82e757e5c773f64440ca1da4aaf55",
+        "preparation_parent_commit": "34c4191d536e9bb4f2c4c46d4b4dcc600e841330",
+        "request_sha256": "866f6699790cc3eef652ee4a54cddd13842e96bc5e4b3ec609cd1170e5e3ca5d",
+        "native_job_sha256": "0d30527fd79cb00abac5975972c7ea52b516c8984e753d4285c5e1434dabcaea",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "1535a8ff7223f980de739c4e451b9b794f31e1f5d414008cc53f7fa07b27cc42",
+          "unit": "timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+          "invocation_id": "85a4dbc93f0b41a588c7074c9c51fcd1",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+          "initial_main_pid": 329910,
+          "initial_start_ticks": "508148363",
+          "sha256": "3ce3cdaa51caeb4b498b5c3a946902bca66aab6771b1f978c81966ae4610b47c"
+        },
+        "state": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "1535a8ff7223f980de739c4e451b9b794f31e1f5d414008cc53f7fa07b27cc42",
+            "unit": "timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "invocation_id": "85a4dbc93f0b41a588c7074c9c51fcd1",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "initial_main_pid": 329910,
+            "initial_start_ticks": "508148363",
+            "sha256": "3ce3cdaa51caeb4b498b5c3a946902bca66aab6771b1f978c81966ae4610b47c"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "329910",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9578d3ba-63e1-4eb7-8edc-dbc180d0585e.service",
+            "MemoryMax": "1073741824",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 9578d3ba-63e1-4eb7-8edc-dbc180d0585e",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "85a4dbc93f0b41a588c7074c9c51fcd1"
+          },
+          "memory_max": 1073741824,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        }
+      }
+    },
+    "Branch_candidates32": {
+      "declaration": {
+        "local_control_directory": "BranchPSI25-Candidates32-M40-Train-20261130-controls",
+        "request": {
+          "kind": "timelearner_single_search_factor_cold_Train",
+          "schema_version": 1,
+          "job_id": "BranchPSI25-Candidates32-M40-Train-20261130",
+          "admitted_case": "Branch-Rs-Preinh2_5-2000Hz",
+          "actor": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129",
+          "actor_commit": "0a0d7c2344512fa214e89adb254b2c562fec1e71",
+          "admission_request": "/media/user/Data/TimeLearnerRefactor/requests/StockPsi-admission-M40-20261129-r3/request.json",
+          "runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+          "controller_directory": "/media/user/Data/TimeLearnerRefactor/readbacks/BranchPSI25-Candidates32-M40-Train-20261130-controller/contained",
+          "worker_sha256": "4d57cea6aef8670db45c8ab4473aa3599b81f951de76e6b6aff68f2907938946",
+          "bound_inputs": {
+            "shared_admission": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/shared-admission.json",
+              "sha256": "55cec58de65a3bde0f4431dab3a56044482b559ce664726e234753ee85cea190",
+              "size": 18778
+            },
+            "application_report": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/application-controls.json",
+              "sha256": "f89fec6b441f7ada1fc568560a8032c0a8a6ebb2de61eb841876a897d2e29768",
+              "size": 23072
+            },
+            "job_source": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3/Branch-Rs-Preinh2_5-2000Hz.json",
+              "sha256": "192e02ceca29796798d1062f31a9c2596695848f01a328274d18f969aec91be6",
+              "size": 7622
+            }
+          },
+          "declared_scope": "One-factor Branch budget study:8 to32 candidates per input. Same admitted actual physical graph, assigned-impulse rule, tolerances,160 total probes,4 invalid recoveries and native runtime. Overall budget remains binding; no convergence claim.",
+          "native_model_call_allowed": true,
+          "maximum_primary_new_bytes": 2147483648,
+          "resource_declaration": "2GiB new primary cap, same native job/scientific budgets. Preflight all quantity registries before first reserve; fail closed at explicit output bound.",
+          "search_factor": {
+            "path": "configuration.search.maximum_candidates_per_input",
+            "baseline": 8,
+            "changed": 32
+          },
+          "baseline_Train": "StockPsi-M40-BranchRs-PSI25-Train-20261130",
+          "resource_pool": "resource-reservations-native34-aux-20261129.sqlite3",
+          "closed_memory_donor": "StockPsi-M40-BranchRs-PSI10-Train-20261130"
+        },
+        "worker_sha256": "4d57cea6aef8670db45c8ab4473aa3599b81f951de76e6b6aff68f2907938946"
+      },
+      "dispatch": {
+        "control_commit": "ea83e1175373b378d04fad204127d5f304bf32d5",
+        "preparation_parent_commit": "799e058b45983d0320814ebba1ef195c6e62e95e",
+        "request_sha256": "35d019b157114072d9581e009f51bf3e0f00aab9d7a3baed8ad0fe133ae8fda5",
+        "native_job_sha256": "7050ce96055f8c0b7bdfe063238aa7733f40e05a870a43abbcdfd9509ac805d7",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "458f663ca1577b7b1ac6b463536ba9717746426ddbd15f4120b70a376a55bc50",
+          "unit": "timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+          "invocation_id": "cc5ea0d9f8b6418b924814629e89b124",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+          "initial_main_pid": 362661,
+          "initial_start_ticks": "508207149",
+          "sha256": "8fc48057477f16e5aa4c6004c57a480532829623e52ebf55d6cc9af6a4a31b4b"
+        },
+        "state": {
+          "execution": "running",
+          "all_processes_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "458f663ca1577b7b1ac6b463536ba9717746426ddbd15f4120b70a376a55bc50",
+            "unit": "timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "invocation_id": "cc5ea0d9f8b6418b924814629e89b124",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "initial_main_pid": 362661,
+            "initial_start_ticks": "508207149",
+            "sha256": "8fc48057477f16e5aa4c6004c57a480532829623e52ebf55d6cc9af6a4a31b4b"
+          },
+          "state": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "362661",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-756a1d04-35dc-49ff-82c1-121aca296fc3.service",
+            "MemoryMax": "1073741824",
+            "TasksMax": "128",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 756a1d04-35dc-49ff-82c1-121aca296fc3",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "cc5ea0d9f8b6418b924814629e89b124"
+          },
+          "memory_max": 1073741824,
+          "tasks_max": 128,
+          "scientific_verdict": null
+        }
+      }
+    },
+    "effective_search_factor_readback_pending": true,
+    "no_convergence_or_algorithm_fix_claim": true
+  },
+  "remaining_next_steps": [
+    "Finish actual two one-factor Train studies; verify effective factor and full primary before native export/Test; never restart alive jobs",
+    "Independent full Classic Gen .12 audit, native diagnostic Test; native diagnostic Test of already audited Classic PSI2.5 actual model",
+    "Full primary/runtime archives still needed for original Branch Ns, Gen, PSI10 and new studies; finish remaining recognition bundles",
+    "Visually review new Classic PSI10 all8 Soma/LT views; complete outstanding LT and additional positive views of prior galleries",
+    "Production consolidation of case-specific glue and explicit diagnostic stopped-Train route; preserve default invalid-data rejection",
+    "Complete remaining full stages1-12 requirements: all lifecycle/storage/growth/roundtrip modes, algorithms, PostTune/conversion/calibration/Ctrim, parameter/evidence/migration registries, CLI/queues/fingerprints/publisher, complete acceptance matrix and docs/DOCX",
+    "Perform accepted-stage child-then-root explicit no-ff integration; no stage acceptance inferred merely from positive classification"
+  ],
+  "evidence_readback_records": [
+    {
+      "filename": "timelearner-M40-PSI10-Recovery16-current-20261130.json",
+      "bytes": 8238,
+      "sha256": "2e97eb4e98af5bef4af8de9c7f6ca3fb9d653a528b9ec022023ea0d0105350f4"
+    },
+    {
+      "filename": "timelearner-ClassicPSI10-Win8-current-20261130.json",
+      "bytes": 23161,
+      "sha256": "b6d685799f6b6767989142ea97567c25f2cc569b0401a6729a4e0d411129b1a2"
+    },
+    {
+      "filename": "timelearner-ClassicPSI10-Win8-frozen-timing-20261130.json",
+      "bytes": 7195,
+      "sha256": "0d03f63d7fb68e40d96d253ba2f86521b21509b2a4876722c195a1a8529f2e24"
+    },
+    {
+      "filename": "timelearner-ClassicPSI10-Win8-primary-current-20261130.json",
+      "bytes": 2656,
+      "sha256": "73dcd051a899b259cce737d2c49ffa433e07c1b6ad0f91add38bb966d002ed61"
+    },
+    {
+      "filename": "timelearner-ClassicPSI10-gallery4-current-20261130.json",
+      "bytes": 2278,
+      "sha256": "eedb1c76ad10b05617927f90a1bd48094a27562c1218e7fbb1e40b4af63bb29c"
+    },
+    {
+      "filename": "timelearner-BranchPSI10-Win8-current-20261130.json",
+      "bytes": 22003,
+      "sha256": "7e6030e3016775fa90e40f928e8c3d7a79df551d00a2ba08855b878ccf671ec9"
+    },
+    {
+      "filename": "timelearner-M40-BranchPSI25-fullarchive-current-20261130.json",
+      "bytes": 2086,
+      "sha256": "149ea032c84b224cfdecbd9231407a93e7e9242b317f408d77b8eb452a0d0b79"
+    },
+    {
+      "filename": "timelearner-M40-two-search-factor-studies-current-20261130.json",
+      "bytes": 7341,
+      "sha256": "0f622475d772de89e7d83b2f8ea7023752a04eaff1d2ed7d9afc39e43dcd7219"
+    }
+  ]
+}
