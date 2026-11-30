@@ -295,7 +295,7 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 # Recorded-model cases require hash-bound files staged by the owned gate.
 # They are selected separately, including in builds with the opt-in enabled.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
-    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*)
+    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P6LocalM4/AxoneLocalM4Evaluation.*)
 set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
 
 add_executable(PulseLibIntervalTuner

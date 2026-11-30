@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QFile>
 #include <QDir>
+#include <QtEndian>
 #include <cmath>
 #include <iomanip>
 #include <locale>
@@ -250,4 +251,119 @@ TEST_F(AxoneCanonicalStudy, TrainArchiveCalibrateAndEvaluateSpan25C25pfNs128){
         summary["scientific_verdict"]=QJsonValue();files.Finish(summary);
     }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
 }
+
+class AxoneLocalM4Evaluation:public AxoneCanonicalStudy,public ::testing::WithParamInterface<std::string> {
+protected:
+    QByteArray ParentPayload(const QDir& data,const QJsonObject& record){
+        const auto relative=record["data_relative_path"].toString();
+        Need(!relative.isEmpty() && !QDir::isAbsolutePath(relative) && QDir::cleanPath(relative)==relative &&
+            !relative.startsWith("../") && relative!="..","m4_eval_parent_path_invalid");
+        const auto stored=Read(data.filePath(relative));
+        Need(stored.size()==record["stored_bytes"].toInt() && Sha(stored)==record["stored_sha256"].toString() &&
+            record["encoding"]==QJsonValue("qt-qcompress-zlib-v1") && record["raw_bytes"].toDouble()>0. &&
+            record["raw_bytes"].toDouble()<=512*1024*1024,"m4_eval_parent_stored_payload_changed");
+        Need(stored.size()>4 && qFromBigEndian<quint32>(reinterpret_cast<const uchar*>(stored.constData()))==quint32(record["raw_bytes"].toInt()),
+            "m4_eval_parent_compression_header_changed");
+        const auto raw=qUncompress(stored);
+        Need(raw.size()==record["raw_bytes"].toInt() && Sha(raw)==record["raw_sha256"].toString(),"m4_eval_parent_raw_payload_changed");return raw;
+    }
+};
+TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome){
+    NmsdkTests::AxoneStudyArtifacts files("AxoneLocalM4Evaluation/"+GetParam());
+    QJsonObject summary{{"kind","axone_local_m4_evaluation_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
+        {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
+    try{
+        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto base="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/";
+        const auto conditionRaw=Read(root.filePath(QString::fromLatin1(base)+"P6/local-m4-evaluation-v1/"+QString::fromStdString(GetParam())+".json"));
+        const auto condition=Json(conditionRaw);Need(condition["kind"]==QJsonValue("axone_local_m4_evaluation_condition") &&
+            condition["schema_version"].toInt()==1 && condition["id"]==QString::fromStdString(GetParam()) &&
+            condition["frequency_hz"].toInt()==int(Frequency) && condition["end_tick"].toInt()==int(EndTick),"m4_eval_frozen_condition_changed");
+        files.Write("condition.json",conditionRaw,false);
+        const auto inputRaw=Read(root.filePath(condition["training_inputs_workspace_path"].toString()));const auto inputs=Json(inputRaw);
+        Need(inputs["kind"]==QJsonValue("axone_local_m4_evaluation_inputs") && inputs["schema_version"].toInt()==1 &&
+            inputs["training_protocol_id"]==QJsonValue("P5-local-m4-training-v1") && inputs["parent_analysis_complete"].toBool() &&
+            inputs["cases"].toArray().size()==11,"m4_eval_bound_training_inputs_required");
+        const QDir data(condition["data_root"].toString());
+        const auto nativePointer=Json(Read(data.filePath(inputs["native_pointer_relative"].toString())));
+        const auto analysisPointer=Json(Read(data.filePath(inputs["analysis_pointer_relative"].toString())));
+        Need(nativePointer["manifest"].toObject()["sha256"]==inputs["native_manifest_sha256"] &&
+            nativePointer["status"].toObject()["native_checks_passed"].toBool() &&
+            analysisPointer["manifest"].toObject()["sha256"]==inputs["analysis_manifest_sha256"] &&
+            analysisPointer["status"].toObject()["analysis_complete"].toBool(),"m4_eval_parent_pointer_changed");
+        QJsonObject entry;unsigned matches=0;for(const auto& value:inputs["cases"].toArray())
+            if(value.toObject()["id"]==QString::fromStdString(GetParam())){entry=value.toObject();++matches;}
+        Need(matches==1 && entry["condition_sha256"]==condition["training_condition_sha256"] &&
+            entry["method"]==condition["method"] && entry["role"]==condition["role"],"m4_eval_parent_condition_mismatch");
+        files.Write("training-inputs.json",inputRaw);const auto archiveRaw=ParentPayload(data,entry["archive"].toObject());
+        const auto trainingRaw=ParentPayload(data,entry["training_report"].toObject());const auto training=Json(trainingRaw);
+        Need(training["training_complete"]==entry["training_complete"] && training["state"]==entry["training_state"] &&
+            training["actual_presentations"]==entry["training_presentations"],"m4_eval_parent_training_claim_changed");
+        files.Write("source-archive.json",archiveRaw);files.Write("source-training.json",trainingRaw);
+        const auto corpusRaw=Read(root.filePath(condition["corpus_workspace_path"].toString()));
+        Need(Sha(corpusRaw)==condition["corpus_sha256"].toString() && condition["corpus_sha256"]==inputs["corpus_sha256"],"m4_eval_prospective_corpus_changed");
+        files.Write("corpus.json",corpusRaw);const auto corpus=Json(corpusRaw),target=corpus["target"].toObject();
+        const auto archive=Json(archiveRaw);Need(archive["kind"]==QJsonValue("axone_network_archive") &&
+            archive["training_attested"]==QJsonValue(false) && archive["dynamic_checkpoint"]==QJsonValue(false),"m4_eval_nonportable_training_scope");
+        ColdImport(archive);files.Json("imported-identity.json",InspectAxoneNativeModel(b));
+        const auto sourceTree=InspectAxoneNativeModel(b)["tree_sha256"];const auto sourceReceiver=InspectAxoneNativeModel(b)["receiver_sha256"];
+        Need(sourceTree==archive["physical_identity"].toObject()["tree_sha256"] &&
+            sourceReceiver==archive["physical_identity"].toObject()["receiver_sha256"] && zone->Threshold.GetData()==1.,"m4_eval_import_modified_training_graph");
+        const auto patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(Isi(target))).toStdString();
+        const QJsonObject lineage{{"run_id",QString::fromStdString(GetParam())},{"training_report_sha256",Sha(trainingRaw)},
+            {"parent_training_manifest_sha256",inputs["native_manifest_sha256"]},{"parent_training_analysis_sha256",inputs["analysis_manifest_sha256"]}};
+        QJsonArray index,calibrationRows;calibrationRows.append(target);for(const auto& value:corpus["calibration_foils"].toArray())calibrationRows.append(value);
+        Need(calibrationRows.size()==17,"m4_eval_calibration_inventory");bool confirmed=false;unsigned calCount=0;
+        {
+            AxoneThresholdCalibrationConfig c;c.runId=GetParam()+"/cal";c.trainingPatternHash=patternHash;c.maximumPresentations=51;
+            c.minimumThreshold=1e-9;c.maximumThreshold=1.;c.window.anchor=CalibrationAnchor::LastStimulus;c.window.beginOffset=0.;
+            c.window.endOffset.reset();c.window.rejectTargetOutsideWindow=true;c.onSample=Sink();
+            for(const auto& row:calibrationRows)c.trials.push_back(Request(row.toObject(),GetParam()+"/cal-template",row.toObject()["id"].toString().toStdString()));
+            AxoneThresholdCalibration calibration(b,c);std::vector<QString> hashes;
+            while(const auto next=calibration.Next()){
+                Need(calCount<51,"m4_eval_calibration_limit");QJsonObject row;unsigned found=0;
+                for(const auto& value:calibrationRows)if(value.toObject()["id"].toString().toStdString()==next->request.sampleId){row=value.toObject();++found;}
+                Need(found==1,"m4_eval_calibration_sample_mismatch");Prepare(next->request);calibration.Begin();Calculate([&]{return calibration.Observe();});
+                auto result=calibration.Finish();hashes.push_back(NmsdkTools::CanonicalModelDataSha256(NativeRecognitionTrialJson(result.observation)));
+                index.append(Record(files,"cal"+std::to_string(calCount++),next->purpose,row,result));
+            }
+            Prepare(Request(target,GetParam()+"/cal-restore","target"));auto report=calibration.Report();const auto journal=report["journal"].toArray();
+            Need(journal.size()==int(hashes.size()),"m4_eval_calibration_journal_count");QJsonArray references;
+            for(int i=0;i<journal.size();++i){const auto e=journal[i].toObject();
+                Need(NmsdkTools::CanonicalModelDataSha256(e["observation"])==hashes[i] && e["threshold"]==index[i].toObject()["threshold"],"m4_eval_sampling_threshold_or_observation_changed");
+                references.append(QJsonObject{{"id","cal"+QString::number(i)},{"purpose",e["purpose"]},{"threshold",e["threshold"]},{"observation_sha256",hashes[i]}});}
+            report.remove("journal");report["external_observation_index"]=references;report["full_journal_retained_in_primary_window_files"]=true;
+            files.Json("calibration.json",report);confirmed=calibration.Confirmed();summary["calibration_state"]=report["state"];
+            if(confirmed)Need(calibration.ExportReady(),"m4_eval_calibrated_boundary_not_ready");
+        }
+        const auto evaluationArchive=NmsdkTools::ExportAxoneNetworkArchive(b,lineage);files.Json("evaluation-archive.json",evaluationArchive);ColdImport(evaluationArchive);
+        const auto frozen=InspectAxoneNativeModel(b);const double threshold=zone->Threshold.GetData();
+        Need(frozen["tree_sha256"]==sourceTree,"m4_eval_calibration_changed_axon");
+        const bool trainingComplete=entry["training_complete"].toBool(),accepted=trainingComplete && confirmed;
+        files.Json("pre-test-lock.json",QJsonObject{{"identity",frozen},{"threshold",threshold},{"training_complete",trainingComplete},
+            {"calibration_complete",confirmed},{"classifier_accepted_before_test",accepted},{"diagnostic_evaluation",!accepted},
+            {"parent_native_manifest_sha256",inputs["native_manifest_sha256"]},{"parent_analysis_manifest_sha256",inputs["analysis_manifest_sha256"]}});
+        QByteArray firstTarget;QJsonArray testRows;testRows.append(target);for(const auto& row:corpus["independent_test_foils"].toArray())testRows.append(row);
+        Need(testRows.size()==257,"m4_eval_test_inventory");
+        auto evaluate=[&](const QJsonObject& row,const std::string& name,const std::string& phase){
+            const auto q=Request(row,GetParam()+"/"+phase,name);Prepare(q);AxoneRecognitionCapture capture;capture.Begin(b,q,Sink());Calculate([&]{return capture.Observe();});
+            const auto result=capture.Finish();index.append(Record(files,name,phase,row,result));const auto current=InspectAxoneNativeModel(b);
+            Need(current["tree_sha256"]==frozen["tree_sha256"] && current["receiver_sha256"]==frozen["receiver_sha256"] &&
+                zone->Threshold.GetData()==threshold,"m4_eval_test_adapted_model");return QByteArray::fromStdString(csv.str());};
+        for(int i=0;i<testRows.size();++i){const auto raw=evaluate(testRows[i].toObject(),"test"+std::to_string(i),"independent_Test");if(i==0)firstTarget=raw;}
+        const auto historical=corpus["historical_matrix"].toArray();Need(historical.size()==8,"m4_eval_historical_inventory");
+        for(int i=0;i<historical.size();++i)evaluate(historical[i].toObject(),"historical"+std::to_string(i),"historical_matrix");
+        ColdImport(evaluationArchive);const auto replay=evaluate(target,"target-replay","cold_target_replay");Need(firstTarget==replay,"m4_eval_cold_target_not_bit_equal");
+        summary["complete"]=true;summary["classification_evaluated"]=true;summary["source_training_complete"]=trainingComplete;
+        summary["source_training_state"]=entry["training_state"];summary["method"]=condition["method"];summary["role"]=condition["role"];
+        summary["classifier_accepted_before_test"]=accepted;summary["diagnostic_evaluation"]=!accepted;summary["calibration_complete"]=confirmed;
+        summary["calibration_presentations"]=int(calCount);summary["evaluation_threshold"]=threshold;summary["index"]=index;
+        summary["independent_test_windows"]=257;summary["historical_windows"]=8;summary["cold_target_replay_all_samples_equal"]=true;
+        summary["parent_native_manifest_sha256"]=inputs["native_manifest_sha256"];summary["parent_analysis_manifest_sha256"]=inputs["analysis_manifest_sha256"];
+        summary["scientific_verdict"]=QJsonValue();files.Finish(summary);
+    }catch(const std::exception& error){summary["failure"]=QString::fromUtf8(error.what());files.Finish(summary);throw;}
+}
+INSTANTIATE_TEST_SUITE_P(P6LocalM4,AxoneLocalM4Evaluation,::testing::Values(
+    "uniform_managed","uniform_teacher_plastic","uniform_teacher_frozen","uniform_activity_plastic","uniform_activity_frozen",
+    "hetero_managed","hetero_teacher_plastic","hetero_teacher_frozen","hetero_activity_plastic","hetero_activity_frozen","aligned_teacher_frozen"),
+    [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
 }
