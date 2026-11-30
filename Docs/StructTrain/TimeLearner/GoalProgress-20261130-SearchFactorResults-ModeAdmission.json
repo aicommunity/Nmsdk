@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_goal_progress",
   "schema_version": 1,
-  "UTC": "2026-11-30T09:29:25.384162+00:00",
+  "UTC": "2026-11-30T09:32:54.669535+00:00",
   "previous_checkpoint": "GoalProgress-20261130-SixFrozenCases-TwoSearchTerminals.json",
   "full_goal_active": true,
   "full_goal_complete": false,
@@ -735,6 +735,60 @@
         "request_sha256": "fc806c64229100871210b4d44b986800bdf7cf0f2e6e794d3996d2cbde2eaf4a",
         "unit": "timelearner-M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130",
         "state": "MainPID=3015653\nActiveState=active\nSubState=running\nInvocationID=057ba35fa243470b9b005b4b56469915\n"
+      },
+      "complete": true,
+      "result": {
+        "terminal.json": {
+          "execution": "completed",
+          "validity": "all8_primary_observations_audited_and_rendered",
+          "catalogue": {
+            "size": 1796,
+            "sha256": "69f33463afbb8eeb6fe5206855c35bf300f6f4aae1b4b5106ccf7d07b19cfaa8"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "source_Train_outcome": "budget_exhausted",
+          "protocol": "historical_same_matrix",
+          "training_certificate_transferred": false,
+          "observations": 8,
+          "primary_members_verified": 6764,
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130",
+          "html_viewer": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130/index.html",
+          "cache_files": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130/cache-files.json",
+            "sha256": "8e691af8a82663904f50bb651a9bb692c0caf593eb2204a330a83531d4a7c580",
+            "size": 61654
+          },
+          "visual_review_complete": false,
+          "source_unchanged": true,
+          "new_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "owner.json": {
+          "pid": 3015653,
+          "start_ticks": "302798999",
+          "unit": "timelearner-M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130",
+          "control_group": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130.service",
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df"
+        }
+      }
+    },
+    "Branch_Rs_PSI10_Linux4": {
+      "dispatch": {
+        "control_commit": "efbb8a507a67e3d8691448e86f0137406e0fa636",
+        "request_sha256": "fd3dc38986549443141d432157681380352fa603d66712a388bd55442a08593b",
+        "unit": "timelearner-M40-BranchRsPSI10-independent-Soma-LT-gallery4-20261130",
+        "state": "MainPID=3017538\nActiveState=active\nSubState=running\nInvocationID=b58b38f8b8644c689e717b8d3900cb52\n"
       },
       "complete": false
     }
@@ -8915,7 +8969,54 @@
       "new_Train": false,
       "native_model_phases_expected": 5
     },
-    "recognition_complete": false
+    "recognition_complete": false,
+    "recognition_current_readback": {
+      "owner.json": {
+        "pid": 16724,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134405044315665866"
+      },
+      "conversion-closed.json": {
+        "phase": "conversion",
+        "job_id": "branchns-psi10-m40-win8-diagnostic-recognition-20261130-conversion",
+        "terminal": {
+          "native_process_completed": true,
+          "physical_roundtrip_verified": true,
+          "portable_model_audit": {
+            "kind": "physical_model_data_audit",
+            "schema_version": 1,
+            "data_only": true,
+            "model_revision": "bf55f91895a26b0486c344d604d259f2cee4ee3993d59f70c6174ddbc80cb683",
+            "pattern_size": 4,
+            "branch": true,
+            "frequency_hz": 2000.0,
+            "threshold_path": "$.LTZone",
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "effective_threshold": 100.0,
+            "source_training_evidence_checked": false,
+            "native_import_verified": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": true,
+            "native_conversion_verified": false
+          },
+          "model_revision": "bf55f91895a26b0486c344d604d259f2cee4ee3993d59f70c6174ddbc80cb683",
+          "model_sha256": "a285b59bf7e0e27181eeecc145cf0d15eedfeb474ffc79dbd624a1bddc013f03",
+          "source_package_sha256": "bca707ecda109d05f046ded14cc53c2dd896c323e3f1ea4738db1f77b125995f",
+          "source_evidence_included": false,
+          "explicit_conversion": true,
+          "explicit_threshold_candidate": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "original_execution_reclassified": false,
+          "scientific_verdict": null
+        }
+      },
+      "kernel_live": true
+    }
   },
   "prepared_search_policy_cases": [
     {
@@ -9255,7 +9356,7 @@
   "fleet_load": {
     "kind": "timelearner_fleet_load",
     "schema_version": 1,
-    "UTC": "2026-11-30T09:27:50.540401+00:00",
+    "UTC": "2026-11-30T09:32:54.491860+00:00",
     "workers": [
       {
         "name": "Elder",
@@ -9268,25 +9369,25 @@
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:50.912950+00:00",
+          "UTC": "2026-11-30T09:32:54.621947+00:00",
           "cpu": {
             "logical_cpus": 8,
-            "busy_percent": 16.52490886998785,
-            "used_logical_cores": 1.321992709599028,
-            "sample_seconds": 1.0012000584974885,
+            "busy_percent": 16.46489104116223,
+            "used_logical_cores": 1.3171912832929784,
+            "sample_seconds": 1.0011789305135608,
             "load_average": [
-              1.2978515625,
-              1.37353515625,
-              1.314453125
+              1.3330078125,
+              1.390625,
+              1.3330078125
             ]
           },
           "memory": {
             "total_bytes": 33520996352,
-            "available_bytes": 27449655296
+            "available_bytes": 28295626752
           },
           "disk": {
             "path": "/home/user/timelearner-refactor",
-            "free_bytes": 4516016128,
+            "free_bytes": 4515901440,
             "total_bytes": 502390513664
           },
           "recognized_processes": [],
@@ -9296,8 +9397,8 @@
               "pid": 993561,
               "progress": {
                 "stage": "full-closed-primary-audit",
-                "case": "candidate-Classic-Ns",
-                "completed": 4,
+                "case": "candidate-Branch-Ns",
+                "completed": 5,
                 "new_native_model_calls": 0
               }
             }
@@ -9305,7 +9406,7 @@
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 1.7744529999326915
+        "query_wall_seconds": 1.9271019001025707
       },
       {
         "name": "M40",
@@ -9318,25 +9419,25 @@
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:49.784862+00:00",
+          "UTC": "2026-11-30T09:32:53.389084+00:00",
           "cpu": {
             "logical_cpus": 12,
-            "busy_percent": 11.673469387755102,
-            "used_logical_cores": 1.4008163265306122,
-            "sample_seconds": 1.00020781904459,
+            "busy_percent": 11.419249592169658,
+            "used_logical_cores": 1.3703099510603591,
+            "sample_seconds": 1.0002262676134706,
             "load_average": [
-              1.515625,
-              1.32177734375,
-              1.203125
+              1.38671875,
+              1.35986328125,
+              1.248046875
             ]
           },
           "memory": {
             "total_bytes": 50436325376,
-            "available_bytes": 44670726144
+            "available_bytes": 44660207616
           },
           "disk": {
             "path": "/media/user/Data/TimeLearnerRefactor",
-            "free_bytes": 23909376000,
+            "free_bytes": 23908560896,
             "total_bytes": 3936820731904
           },
           "recognized_processes": [
@@ -9346,16 +9447,16 @@
               "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole",
               "role": "native",
               "start_identity": "510561847",
-              "cpu_seconds": 465.18,
-              "resident_bytes": 424468480,
-              "single_core_percent": 105.97797575833054
+              "cpu_seconds": 779.65,
+              "resident_bytes": 439500800,
+              "single_core_percent": 105.9760210586245
             }
           ],
           "live_recorded_controllers": [],
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 1.7897811001166701
+        "query_wall_seconds": 1.8340384000912309
       },
       {
         "name": "Win14",
@@ -9368,21 +9469,21 @@
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:47.611817+00:00",
+          "UTC": "2026-11-30T09:32:51.552792+00:00",
           "cpu": {
             "logical_cpus": 16,
-            "busy_percent": 19.347545219638242,
-            "used_logical_cores": 3.095607235142119,
-            "sample_seconds": 1.9875173999462277,
+            "busy_percent": 35.05184331797235,
+            "used_logical_cores": 5.608294930875576,
+            "sample_seconds": 2.0339259998872876,
             "load_average": null
           },
           "memory": {
             "total_bytes": 32107872256,
-            "available_bytes": 16367403008
+            "available_bytes": 16254152704
           },
           "disk": {
             "path": "C:\\Projects\\TimeLearnerWorker",
-            "free_bytes": 881766318080,
+            "free_bytes": 881761705984,
             "total_bytes": 2047237681152
           },
           "recognized_processes": [
@@ -9391,10 +9492,10 @@
               "name": "NeuroModelerConsole",
               "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
               "start_identity": "134405026405713642",
-              "cpu_seconds": 1749.234375,
-              "resident_bytes": 445911040,
+              "cpu_seconds": 2053.125,
+              "resident_bytes": 259440640,
               "role": "native",
-              "single_core_percent": 99.84189321078081
+              "single_core_percent": 100.63665050318596
             }
           ],
           "live_recorded_controllers": [
@@ -9411,37 +9512,48 @@
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 3.940619300119579
+        "query_wall_seconds": 4.342897200025618
       },
       {
         "name": "Win8",
         "address": "10.245.1.8",
         "access": "ok",
-        "activity": "live_controller_or_analysis",
+        "activity": "native_computation",
         "minimum_free_bytes": 34359738368,
         "disk_floor_satisfied": true,
-        "native_processes": 0,
+        "native_processes": 1,
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:50.016470+00:00",
+          "UTC": "2026-11-30T09:32:53.601355+00:00",
           "cpu": {
             "logical_cpus": 16,
-            "busy_percent": 20.94211123723042,
-            "used_logical_cores": 3.3507377979568673,
-            "sample_seconds": 1.3351669998373836,
+            "busy_percent": 19.92165640738668,
+            "used_logical_cores": 3.187465025181869,
+            "sample_seconds": 1.352572799893096,
             "load_average": null
           },
           "memory": {
             "total_bytes": 33718480896,
-            "available_bytes": 23735746560
+            "available_bytes": 23704256512
           },
           "disk": {
             "path": "D:\\Projects\\TimeLearnerWorker",
-            "free_bytes": 462845501440,
+            "free_bytes": 462783320064,
             "total_bytes": 510769754112
           },
-          "recognized_processes": [],
+          "recognized_processes": [
+            {
+              "pid": 1804,
+              "name": "NeuroModelerConsole",
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "start_identity": "134405044907320919",
+              "cpu_seconds": 284.359375,
+              "resident_bytes": 82419712,
+              "role": "native",
+              "single_core_percent": 100.50290824327101
+            }
+          ],
           "live_recorded_controllers": [
             {
               "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\branchns-psi10-m40-win8-diagnostic-recognition-20261130",
@@ -9452,7 +9564,7 @@
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 2.629544800147414
+        "query_wall_seconds": 2.667244400130585
       },
       {
         "name": "Jump12",
@@ -9465,25 +9577,25 @@
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:49.620124+00:00",
+          "UTC": "2026-11-30T09:32:53.181333+00:00",
           "cpu": {
             "logical_cpus": 32,
-            "busy_percent": 14.449213161659513,
-            "used_logical_cores": 4.623748211731044,
-            "sample_seconds": 1.0007939655333757,
+            "busy_percent": 10.809248554913294,
+            "used_logical_cores": 3.458959537572254,
+            "sample_seconds": 1.0013450989499688,
             "load_average": [
-              3.64453125,
-              3.845703125,
-              3.6923828125
+              2.7724609375,
+              3.533203125,
+              3.62060546875
             ]
           },
           "memory": {
             "total_bytes": 67253485568,
-            "available_bytes": 35087048704
+            "available_bytes": 35202142208
           },
           "disk": {
             "path": "/home/user/Nmsdk",
-            "free_bytes": 127654449152,
+            "free_bytes": 127660638208,
             "total_bytes": 982818799616
           },
           "recognized_processes": [
@@ -9493,61 +9605,55 @@
               "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
               "role": "native",
               "start_identity": "666465767",
-              "cpu_seconds": 1982.03,
-              "resident_bytes": 724893696,
-              "single_core_percent": 119.90479972173917
+              "cpu_seconds": 2312.7,
+              "resident_bytes": 794361856,
+              "single_core_percent": 119.83880494927902
             }
           ],
           "live_recorded_controllers": [],
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 1.582660699961707
+        "query_wall_seconds": 1.5871252999641001
       },
       {
         "name": "Worker4",
         "address": "10.245.1.4",
         "access": "ok",
-        "activity": "live_controller_or_analysis",
+        "activity": "no_recognized_task",
         "minimum_free_bytes": 17179869184,
         "disk_floor_satisfied": true,
         "native_processes": 0,
         "build_processes": 0,
         "observation": {
           "schema_version": 1,
-          "UTC": "2026-11-30T09:27:49.834928+00:00",
+          "UTC": "2026-11-30T09:32:53.443598+00:00",
           "cpu": {
             "logical_cpus": 4,
-            "busy_percent": 32.67326732673267,
-            "used_logical_cores": 1.3069306930693068,
-            "sample_seconds": 1.0010401848703623,
+            "busy_percent": 17.69041769041769,
+            "used_logical_cores": 0.7076167076167076,
+            "sample_seconds": 1.0013114190660417,
             "load_average": [
-              1.052734375,
-              1.39453125,
-              1.48583984375
+              1.60595703125,
+              1.49609375,
+              1.49365234375
             ]
           },
           "memory": {
             "total_bytes": 33551585280,
-            "available_bytes": 17241985024
+            "available_bytes": 17269530624
           },
           "disk": {
             "path": "/home/user/Nmsdk-experiments",
-            "free_bytes": 188156194816,
+            "free_bytes": 184408674304,
             "total_bytes": 502392610816
           },
           "recognized_processes": [],
-          "live_recorded_controllers": [
-            {
-              "directory": "/home/user/Nmsdk-experiments/readbacks/M40-ClassicNsPSI10-independent-Soma-LT-gallery4-20261130",
-              "pid": 3015653,
-              "progress": null
-            }
-          ],
+          "live_recorded_controllers": [],
           "unreadable_owner_records": 0,
           "process_inventory_is_not_a_reservation_or_SDK_admission": true
         },
-        "query_wall_seconds": 1.837946399813518
+        "query_wall_seconds": 1.8837041000369936
       }
     ],
     "priority_order": [

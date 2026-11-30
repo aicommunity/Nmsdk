@@ -55,7 +55,7 @@ if kind=='linux':
   try:
    if record.get('boot_id')!=boot:return False
    fields=(Path('/proc')/str(record['pid'])/'stat').read_text().rsplit(') ',1)[1].split()
-   return fields[19]==str(record['start_ticks'])
+   return fields[0]not in ('Z','X')and fields[19]==str(record['start_ticks'])
   except (OSError,KeyError,IndexError):return False
 else:
  from ctypes import wintypes as W
@@ -80,12 +80,15 @@ else:
  k.OpenProcess.argtypes=[W.DWORD,W.BOOL,W.DWORD];k.OpenProcess.restype=W.HANDLE
  k.CloseHandle.argtypes=[W.HANDLE];k.CloseHandle.restype=W.BOOL
  k.GetProcessTimes.argtypes=[W.HANDLE,*([ctypes.POINTER(W.FILETIME)]*4)];k.GetProcessTimes.restype=W.BOOL
+ k.GetExitCodeProcess.argtypes=[W.HANDLE,ctypes.POINTER(W.DWORD)];k.GetExitCodeProcess.restype=W.BOOL
  k.QueryFullProcessImageNameW.argtypes=[W.HANDLE,W.DWORD,W.LPWSTR,ctypes.POINTER(W.DWORD)];k.QueryFullProcessImageNameW.restype=W.BOOL
  def owner_live(record):
   if not all(n in record for n in ('pid','creation_filetime','executable')):return False
   handle=k.OpenProcess(0x1000,False,record['pid'])
   if not handle:return False
   try:
+   status=W.DWORD()
+   if not k.GetExitCodeProcess(handle,ctypes.byref(status))or status.value!=259:return False
    values=[W.FILETIME()for _ in range(4)]
    if not k.GetProcessTimes(handle,*[ctypes.byref(v)for v in values])or str((values[0].dwHighDateTime<<32)|values[0].dwLowDateTime)!=str(record['creation_filetime']):return False
    buffer=ctypes.create_unicode_buffer(32768);length=W.DWORD(len(buffer))
