@@ -1,0 +1,136 @@
+{
+  "kind": "axone_arbor_sandbox_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "native_tests_executed": false,
+  "actual_native_cases_completed": 0,
+  "root_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+  "producer_sha256": "3439728532afaa8aa3a79ee6d34194b252058720f02675fca6fca455f45579d9",
+  "checks": [
+    {
+      "id": "reproduce_sandbox_contract_exact_bytes",
+      "passed": true
+    },
+    {
+      "id": "all_12_actual_cpp_declarations_accepted_by_gate_parser",
+      "passed": true
+    },
+    {
+      "id": "exact_registered_code_records_match_published_blobs",
+      "passed": true
+    }
+  ],
+  "python_ast_checked": 3,
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_arbor_sandbox_contract.py",
+      "repository_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+      "bytes": 3833,
+      "sha256": "7e7108f9e15cbaefe4f6e5dbe26283901801d2ebc1eff39c6fbc9d0582808660"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15ArborSandboxSource.py",
+      "repository_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+      "bytes": 5422,
+      "sha256": "3439728532afaa8aa3a79ee6d34194b252058720f02675fca6fca455f45579d9"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "repository_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+      "bytes": 78280,
+      "sha256": "3fb557e0a655f3edd524712a5e762fa665249e952136604a09a155be1d8f9389"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "repository_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+      "bytes": 5539,
+      "sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 2160,
+      "sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.h",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 1563,
+      "sha256": "056548a8770c5fe70064e70d26b8ad3be63c5970e679376233d03852d8283f5e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.cpp",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 8261,
+      "sha256": "a1d40ab2d154f22fc504d80960c8992bd4b568024a3213921c3a15b456ffa141"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborArchive.h",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 1423,
+      "sha256": "c61176acc99b11bd225d91a3f4be27d6cad6fac8ba08595ed6f4c1d08880774b"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 92322,
+      "sha256": "af4b85479b09f432e3fe348f65043debc4f277af1534d45dcf16b9835a48a842"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 35217,
+      "sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalculationPolicy.h",
+      "repository_commit": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+      "bytes": 1894,
+      "sha256": "69cc9839b68680aa27e8e315cda46a838bd8fef32827387678fe56fa676bcaad"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.h",
+      "repository_commit": "4c78844f00de662fa25edf822c29a5482272f0c4",
+      "bytes": 15333,
+      "sha256": "723638b839f378b0dbb535999da9a12c7a704567f5e29a2811cfb0936707f2c5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.cpp",
+      "repository_commit": "4c78844f00de662fa25edf822c29a5482272f0c4",
+      "bytes": 34457,
+      "sha256": "80f58438b04b02ad633acfbedd7c48a6488a4d0064592813bf6cb6303868ffb5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.h",
+      "repository_commit": "4c78844f00de662fa25edf822c29a5482272f0c4",
+      "bytes": 7156,
+      "sha256": "98b26d5f2c33087d5ed7fc646812fac272939cf69d6ef5b06708f399776583cc"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.cpp",
+      "repository_commit": "4c78844f00de662fa25edf822c29a5482272f0c4",
+      "bytes": 9607,
+      "sha256": "4e1b6135bbfe75843368efdae1d8a29030305063b56eb00a75e2e550e6f8f4b2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "repository_commit": "35825274f6d42ca62cbc3a3d7501f69d77b57267",
+      "bytes": 24553,
+      "sha256": "f7b052092a6f26c6f029f916ca3d2c65c89b837420b479ddf973d5576f2d885d"
+    }
+  ],
+  "source_modules": {
+    "Bin": "e9713330e8bee42e889025ba7b1924e97f22b0ad",
+    "Libraries/Nmsdk-PulseLib": "6b48756d9f47c66bb24f2c4f31515f8b061661f7",
+    "Rdk": "4c78844f00de662fa25edf822c29a5482272f0c4"
+  },
+  "contract": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-sandbox-v1.json",
+    "bytes": 5209,
+    "sha256": "3a0d7c37dee73eb1222b9a00727075c78f48ccb9b10fb7bb3374c82dd92ea563"
+  },
+  "native_case_count": 12,
+  "production_status": "uncompiled child branch; declaration checks are not native execution"
+}
