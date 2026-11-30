@@ -117,10 +117,14 @@ def analyze(data,pointer,archive_id,adapter,output):
         (projected/'attempt.json').write_text(json.dumps(projected_report)+'\n',encoding='utf-8')
         comparison=output/'training-comparison';comparison.mkdir()
         checked=audit.audit_case(projected,case,comparison,native_evidence,canonical)
+        reference=config['receiver_reference'];reference_path=data/reference['archive_relative']
+        need(digest(reference_path.read_bytes())==reference['archive_sha256'],'main_receiver_reference_changed')
+        reference_checked=audit.audit_receiver_reference(read(reference_path),checked,canonical)
         archived=audit.audit_archive(document('learned-archive.json'),training_raw,checked,case,canonical)
         result.update(analysis_complete=True,native_execution_verified=True,case_id=case_id,
             input_manifest_sha256=sealed['manifest']['sha256'],input_native_pointer=str(pointer),
-            training={k:v for k,v in checked.items() if k not in ('final_tree','final_receiver','final_identity')},archive=archived,
+            training={k:v for k,v in checked.items() if k not in ('initial_receiver','final_tree','final_receiver','final_identity')},
+            archive=archived,receiver_reference=reference_checked,
             source_domain=case,full_native_index=index,
             scope='Independent Train/graph audit only; native cold import is not an independent classification replay. Negative closed training is retained.')
     except Exception:result.update(error=traceback.format_exc())

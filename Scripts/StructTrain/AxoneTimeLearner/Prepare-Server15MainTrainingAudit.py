@@ -94,13 +94,41 @@ def main():
         result=audit.audit_case(projected,case,comparison,evidence,canonical)
         assert result['presentations']==result['completed_observations']==14 and result['exact'] is True and result['state']=='Exact'
         archive=audit.audit_archive(json.loads(raw('learned-archive.json')),raw('training.json'),result,case,canonical)
-        state['closed_pilot_regression']={k:v for k,v in result.items() if k not in ('trials','final_tree','final_receiver','final_identity')}
+        reference=DATA/'NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json'
+        assert hashlib.sha256(reference.read_bytes()).hexdigest()=='577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726'
+        state['receiver_reference']=audit.audit_receiver_reference(json.loads(reference.read_bytes()),result,canonical)
+        state['closed_pilot_regression']={k:v for k,v in result.items() if k not in ('trials','initial_receiver','final_tree','final_receiver','final_identity')}
         state['closed_pilot_archive']=archive
+        # Meaningful negative controls alter semantic claims and rehash them,
+        # rather than testing only that a stale digest is noticed.
+        archive_mutations=[]
+        learned=json.loads(raw('learned-archive.json'))
+        for label,edit in [('wrong_final_physics',lambda v:v['physical_identity'].__setitem__('tree_sha256','0'*64)),
+                           ('wrong_lineage',lambda v:v['lineage'].__setitem__('training_report_sha256','0'*64))]:
+            changed=copy.deepcopy(learned);edit(changed);changed['sha256']=canonical({k:v for k,v in changed.items() if k!='sha256'})
+            try:audit.audit_archive(changed,raw('training.json'),result,case,canonical)
+            except RuntimeError as error:archive_mutations.append({'name':label,'rejected':True,'reason':str(error)})
+            else:raise AssertionError('changed archive accepted')
+        changed_reference=json.loads(reference.read_bytes())
+        node=next(n for n in changed_reference['graph']['identity']['model']['nodes'] if n['path']=='$.Dendrite1_1.ExcSynapse1')
+        node['parameters']['Resistance']['data']['value']=audit.struct.pack('>d',43e6).hex()
+        changed_reference['graph']['identity']['sha256']=canonical(changed_reference['graph']['identity']['model'])
+        changed_reference['sha256']=canonical({k:v for k,v in changed_reference.items() if k!='sha256'})
+        try:audit.audit_receiver_reference(changed_reference,result,canonical)
+        except RuntimeError as error:archive_mutations.append({'name':'changed_reference_resistance','rejected':True,'reason':str(error)})
+        else:raise AssertionError('changed receiver reference accepted')
+        state['semantic_archive_mutations']=archive_mutations
+        bad_report=copy.deepcopy(projected_report);bad_report['actual_presentations']-=1
+        (projected/'attempt.json').write_text(json.dumps(bad_report)+'\n',encoding='utf-8')
+        try:audit.audit_case(projected,case,comparison,evidence,canonical)
+        except RuntimeError as error:state['counter_mutation']={'rejected':True,'reason':str(error)}
+        else:raise AssertionError('false actual count accepted')
+        finally:(projected/'attempt.json').write_text(json.dumps(projected_report)+'\n',encoding='utf-8')
         # All 260 domains are source fixtures, never executable native evidence.
         bin_commit=git(ROOT,'ls-tree',a.root_commit,'Bin').decode().split()[2]
         git(ROOT/'Bin','fetch','--no-recurse-submodules','origin',branch)
         names=git(ROOT/'Bin','ls-tree','-r','--name-only',bin_commit,'--',BASE+'P4/main-axone-training-source-v1').decode().splitlines()
-        corpus_cache={};counts={'ns':0,'rs':0};mutants=[]
+        corpus_cache={};counts={'ns':0,'rs':0};mutants=[];rs_mutants=[]
         for name in names:
             config=json.loads(git(ROOT/'Bin','show',bin_commit+':'+name))
             def declared(record):
@@ -115,6 +143,15 @@ def main():
             else:raise AssertionError('unbound prototype admitted')
             synthetic=copy.deepcopy(config);synthetic.update(kind='axone_main_training_configuration',runtime_execution_allowed=True)
             audit.main_domain(synthetic,inp,corpus);counts[inp['normalization']]+=1
+            if inp['normalization']=='rs' and not rs_mutants:
+                altered=copy.deepcopy(synthetic);altered['limits']['minimum_resistance_ohm']=86e6
+                try:audit.main_domain(altered,inp,corpus)
+                except RuntimeError as error:rs_mutants.append({'mutation':'rs_range','rejected':True,'reason':str(error)})
+                else:raise AssertionError('changed Rs range accepted')
+                altered_input=copy.deepcopy(inp);altered_input['training']['amplitude_relative_tolerance']=.01
+                try:audit.main_domain(synthetic,altered_input,corpus)
+                except RuntimeError as error:rs_mutants.append({'mutation':'pilot_relative_tolerance_in_main','rejected':True,'reason':str(error)})
+                else:raise AssertionError('main accepted old relative tolerance')
             if len(mutants)<4:
                 for key,change in [('delay',lambda c:c['limits'].__setitem__('maximum_delay_ticks',12000)),
                     ('normalizer',lambda c:c['limits'].__setitem__('maximum_synapses',17))]:
@@ -122,9 +159,14 @@ def main():
                     try:audit.main_domain(altered,inp,corpus)
                     except RuntimeError:mutants.append({'case':inp['id'],'mutation':key,'rejected':True})
                     else:raise AssertionError('changed main domain accepted')
-        assert counts=={'ns':130,'rs':130} and len(mutants)==4
+        assert counts=={'ns':130,'rs':130} and len(mutants)==4 and len(rs_mutants)==2
         state['source_domain_fixtures']={'domains':260,'normalizers':counts,'unbound_prototypes_rejected':260,
-            'synthetic_binding_scope':'domain validation only; no executable configurations published','mutation_controls':mutants}
+            'synthetic_binding_scope':'domain validation only; no executable configurations published','mutation_controls':mutants+rs_mutants}
+        api=load('main_training_analysis_cli',source/'Analyze-Server15MainTraining.py')
+        rejected=tests/'wrong-real-gate';rc=api.analyze(DATA,pointer,ARCHIVE,adapter,rejected)
+        wrong_gate=json.loads((rejected/'analysis.json').read_bytes())
+        assert rc==1 and wrong_gate['analysis_complete'] is False and 'main_training_wrong_gate_scope' in wrong_gate['error']
+        state['wrong_real_native_gate_rejected']=True
         state['complete']=True
     except Exception:state['failure']=traceback.format_exc()
     (out/'preparation.json').write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

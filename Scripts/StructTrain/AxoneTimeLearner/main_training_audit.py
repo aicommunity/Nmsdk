@@ -179,6 +179,8 @@ def audit_case(folder,case,output,auditor,canonical):
         parameters=[]
         for i in range(1,M+1):
             bank=f'$.Dendrite{i}_1';ns=scalar(rn[bank],'NumExcitatorySynapses');require(1<=ns<=maximum_synapses,'pilot_synapse_count_domain')
+            require({p for p in rn if re.fullmatch(re.escape(bank)+r'\.ExcSynapse[1-9][0-9]*',p)}==
+                    {bank+f'.ExcSynapse{k}' for k in range(1,ns+1)},'main_bank_nodes_disagree_with_synapse_count')
             delay=scalar(tn[f'$.Leaf{i}.Delay1'],'DelayTime');require(math.isfinite(delay) and 0<=math.floor(delay*frequency)<=maximum_delay,'pilot_delay_domain')
             if index==0:
                 templates[i]=copy.deepcopy(rn[bank+'.ExcSynapse1']);del templates[i]['path']
@@ -309,6 +311,7 @@ def audit_case(folder,case,output,auditor,canonical):
             'normalization_edits':sum('synapses' in e or 'resistance' in e for e in edits),'report_sha256':sha(folder/'attempt.json'),
             'audit_scope':case['scope'],'normalization':normalization,'tolerances':case['tolerances'],
             'final_revision':captures[-1]['revision'],'final_tree':captures[-1]['value']['tree_model_identity'],
+            'initial_receiver':captures[0]['value']['receiver_model_identity'],
             'final_receiver':captures[-1]['value']['receiver_model_identity'],'final_identity':captures[-1]['value']['identity'],
             'initial_parameters':captures[0]['parameters'],'final_parameters':captures[-1]['parameters'],
             'trials':[{k:c[k] for k in ('primary_sha256','metadata_sha256','terminal_counts','wave_diagnostics','valid','purpose','input')} for c in captures]}
@@ -338,6 +341,16 @@ def main_domain(config,condition,corpus):
             case['receiver']['channel_capacity_f']==config['receiver_reference']['capacity_f'] and
             case['tolerances'][2]==config['receiver_reference']['synchronization_tolerance_s'], 'main_bound_limits_differ_from_input')
     return validate_domain(case)
+
+
+def audit_receiver_reference(value,result,canonical):
+    from Scripts.StructTrain.TimeLearner.composite_source_evidence import audit_snapshot,audit_identity
+    require(value['kind']=='timelearner_model_archive' and value['dynamic_checkpoint'] is False and
+            value['sha256']==canonical({k:v for k,v in value.items() if k!='sha256'}),'main_receiver_reference_digest')
+    reference=audit_snapshot(value['graph']);actual=audit_identity(result['initial_receiver'])
+    require(reference==actual,'main_initial_receiver_differs_from_accepted_reference')
+    return {'reference_sha256':value['sha256'],'identical_typed_nodes':len(actual),
+            'scope':'all receiver nodes, classes, parameters, frequency and child order; boundary links checked by native adapter'}
 
 
 def audit_archive(value,training_raw,result,case,canonical):
