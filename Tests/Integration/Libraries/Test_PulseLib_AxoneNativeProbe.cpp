@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/AxoneNativeProbe.h"
 #include "TimeLearner/AxoneNativeReadout.h"
+#include "TimeLearner/AxoneTreeDependencies.h"
+#include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
@@ -22,9 +24,12 @@
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
 #include <cstdlib>
+#include <limits>
+#include <cmath>
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <set>
 
 namespace {
 using namespace RDK;using namespace NMSDK;using namespace NMSDK::TimeLearner;
@@ -113,6 +118,218 @@ protected:
         auto value=probe.Finish();Record(value,artifact);Save(artifact+".csv",QByteArray::fromStdString(csv.str()));return value;
     }
 };
+class AxoneDependencyCheck:public AxoneNativeProbeCheck {
+protected:
+    UEPtr<NPulseNeuron> AddReceiver(const std::string& name){
+        NmsdkTools::ModelBoundarySources sources{{&tree->GetPortComponent("first")->Output,"first"},
+            {&tree->GetPortComponent("last")->Output,"last"}};
+        auto copy=dynamic_pointer_cast<NPulseNeuron>(NmsdkTools::ClonePhysicalGraphForEdit(receiver.Get(),sources));
+        Need(bool(copy),"dependency_clone_receiver");copy->Name=name;UEPtr<UContainer> child=copy;
+        Need(model->AddComponent(child)!=ForbiddenId,"dependency_attach_receiver");return copy;
+    }
+    void AllBanks(UEPtr<NPulseNeuron> target,const std::string& sourcePath,const std::string& property="Output"){
+        for(int bank=1;bank<=2;++bank){const auto path=target->GetName()+".Dendrite"+std::to_string(bank)+"_1.ExcSynapse1";
+            auto synapse=model->GetComponentL<NPulseSynapseCommon>(path,true);Need(bool(synapse),"dependency_bank");
+            Need(model->BreakLink(bank==1?"Axon.First":"Axon.Last","Output",path,"Input"),"dependency_remove_original_bank_link");
+            synapse->Input.DetachFrom();Need(model->CreateLink(sourcePath,property,path,"Input"),"dependency_bind_bank");}
+    }
+    void InitDependencies(){
+        const auto marker=model->OperationFailureSequence();model->Init();Reset();
+        Need(!model->HasOperationFailureSince(marker),"dependency_fixture_init");
+    }
+    AxoneTreeDependencyResult Audit(const std::string& section){
+        auto object=tree->GetComponent(section,true);Need(bool(object),"dependency_changed_section");
+        auto result=DiscoverAxoneTreeDependencies(*model,*tree,{object});
+        Save(section+"-dependencies.json",QJsonDocument(result.evidence).toJson());return result;
+    }
+    std::set<std::string> Names(const AxoneTreeDependencyResult& result){
+        std::set<std::string> out;for(const auto& item:result.affectedReceivers)out.insert(item->GetName());return out;
+    }
+    void Scale(unsigned count){
+        for(unsigned i=2;i<=count;++i)AddReceiver("Receiver"+std::to_string(i));InitDependencies();
+        const auto result=Audit("Stem");ASSERT_TRUE(result.complete);EXPECT_TRUE(result.feedForwardSafe);
+        EXPECT_EQ(result.affectedReceivers.size(),count);EXPECT_EQ(Names(result).size(),count);
+        EXPECT_EQ(result.evidence["receivers_discovered"].toInt(),int(count));
+    }
+};
+TEST_F(AxoneDependencyCheck, PrivateSectionsFindActualRecipientsWithoutACallerList){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon.Last");InitDependencies();
+    const auto before=NmsdkTools::IdentifyModel(model.Get());const auto clock=environment->GetTime().GetTime();
+    const auto first=Audit("First"),last=Audit("Last"),stem=Audit("Stem");
+    ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);ASSERT_TRUE(stem.complete);
+    EXPECT_TRUE(first.feedForwardSafe);EXPECT_TRUE(last.feedForwardSafe);EXPECT_TRUE(stem.feedForwardSafe);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+    EXPECT_EQ(Names(stem),(std::set<std::string>{"Neuron","ReceiverB"}));
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_EQ(environment->GetTime().GetTime(),clock);
+}
+TEST_F(AxoneDependencyCheck, PrimaryTreeOutputIncludesTheKnownCopyFromTheLastSection){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon");InitDependencies();
+    const auto first=Audit("First"),last=Audit("Last");ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, StablePublicAliasesResolveToTheActualSectionOutput){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon","first");AllBanks(other,"Axon","last");InitDependencies();
+    const auto first=Audit("First"),last=Audit("Last");ASSERT_TRUE(first.complete);ASSERT_TRUE(last.complete);
+    EXPECT_EQ(Names(first),(std::set<std::string>{"Neuron"}));EXPECT_EQ(Names(last),(std::set<std::string>{"ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, ForeignBankConnectionAddsARecipientToTheAffectedSet){
+    auto other=AddReceiver("ReceiverB");AllBanks(receiver,"Axon.First");AllBanks(other,"Axon.Last");
+    auto synapse=receiver->GetComponentL<NPulseSynapseCommon>("Dendrite1_1.ExcSynapse1",true);ASSERT_TRUE(synapse);
+    ASSERT_TRUE(model->BreakLink("Axon.First","Output","Neuron.Dendrite1_1.ExcSynapse1","Input"));
+    synapse->Input.DetachFrom();ASSERT_TRUE(model->CreateLink("Axon.Last","Output","Neuron.Dendrite1_1.ExcSynapse1","Input"));InitDependencies();
+    const auto last=Audit("Last");ASSERT_TRUE(last.complete);EXPECT_EQ(Names(last),(std::set<std::string>{"Neuron","ReceiverB"}));
+}
+TEST_F(AxoneDependencyCheck, ReceiverFeedbackIsReportedInsteadOfGrantingFeedForwardSafety){
+    auto soma=tree->GetComponentL<NPulseMembrane>("Stem.Segment1.Soma",true);ASSERT_TRUE(soma);
+    const auto bank=soma->NumExcitatorySynapses.GetData()+1;soma->NumExcitatorySynapses=bank;soma->Build();
+    ASSERT_TRUE(model->CreateLink("Neuron","Output","Axon.Stem.Segment1.Soma.ExcSynapse"+std::to_string(bank),"Input"));InitDependencies();
+    const auto result=Audit("First");ASSERT_TRUE(result.complete);EXPECT_FALSE(result.feedForwardSafe);
+    EXPECT_TRUE(result.evidence["has_receiver_feedback_to_axon_or_source"].toBool());
+}
+TEST_F(AxoneDependencyCheck, MismatchedPhysicalAttachmentCannotBeHiddenByTheTopologyString){
+    auto leaf=tree->GetComponentL<NAxoneChainAndDelay>("First",true);ASSERT_TRUE(leaf);leaf->Input.DetachFrom();
+    ASSERT_TRUE(model->CreateLink("Axon.Last.Segment3","Output","Axon.First","Input"));InitDependencies();
+    const auto result=Audit("First");EXPECT_FALSE(result.complete);EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+}
+TEST_F(AxoneDependencyCheck, UnsupportedAdditionalPhysicalRootsRejectTheWholeAudit){
+    auto object=dynamic_pointer_cast<NAxoneTreeChain>(storage->TakeObject("NAxoneTreeChain"));ASSERT_TRUE(object);
+    object->Name="OtherTree";object->SetEnvironment(environment);object->SetGlobalTimeStep(2000);UEPtr<UContainer> child=object;
+    ASSERT_NE(model->AddComponent(child),ForbiddenId);InitDependencies();const auto result=Audit("Stem");
+    EXPECT_FALSE(result.complete);EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+}
+TEST_F(AxoneDependencyCheck, InvalidChangeScopesNeverReturnAPartialParticipantList){
+    auto first=tree->GetComponent("First",true);ASSERT_TRUE(first);
+    for(const auto& objects:std::vector<std::vector<UEPtr<UContainer>>>{{},{receiver.Get()},{first,first}}){
+        const auto result=DiscoverAxoneTreeDependencies(*model,*tree,objects);EXPECT_FALSE(result.complete);
+        EXPECT_FALSE(result.feedForwardSafe);EXPECT_TRUE(result.affectedReceivers.empty());
+    }
+    Save("invalid-scopes.json",QJsonDocument(QJsonObject{{"kind","axone_dependency_invalid_scope_check"},
+        {"empty_rejected",true},{"non_axon_rejected",true},{"duplicate_rejected",true},{"model_calculated",false}}).toJson());
+}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyOneReceiver){Scale(1);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyTwoReceivers){Scale(2);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyFourReceivers){Scale(4);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlyEightReceivers){Scale(8);}
+TEST_F(AxoneDependencyCheck, DiscoversExactlySixteenReceivers){Scale(16);}
+
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
+    NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    const auto oldFrequency=source->Frequency.GetData(),oldDelay=source->Delay.GetData();
+    source->Frequency=17.;source->Delay=.25;source->Reset();EXPECT_TRUE(guard.Unchanged(source.Get()));
+    source->Frequency=oldFrequency;source->Delay=oldDelay;EXPECT_TRUE(guard.Unchanged(source.Get()));
+    dataset->Reset();EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Clear();EXPECT_FALSE(guard.Unchanged(source.Get()));
+    Save("typed-source-reset.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","native_reset_and_deferred_values"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardReadsExactSemanticAndPresentationParameters){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());QJsonArray rejected;
+    const auto changed=[&](const char* name,const std::function<void()>& edit,const std::function<void()>& restore){
+        ASSERT_TRUE(guard.Unchanged(source.Get()));edit();EXPECT_FALSE(guard.Unchanged(source.Get()))<<name;
+        rejected.append(name);restore();EXPECT_TRUE(guard.Unchanged(source.Get()))<<name;
+    };
+    const auto amplitude=source->Amplitude.GetData();
+    changed("amplitude_one_ulp",[&]{source->Amplitude=std::nextafter(amplitude,2.);},[&]{source->Amplitude=amplitude;});
+    const auto interval=source->AvgInterval.GetData();
+    changed("unused_interval_one_ulp",[&]{source->AvgInterval=std::nextafter(interval,std::numeric_limits<double>::infinity());},[&]{source->AvgInterval=interval;});
+    const auto pattern=source->UsePatternOutput.GetData();
+    changed("pattern_mode",[&]{source->UsePatternOutput=!pattern;},[&]{source->UsePatternOutput=pattern;});
+    const auto duration=source->MaxCalculationDuration.GetData();
+    changed("calculation_limit",[&]{source->MaxCalculationDuration=duration+1;},[&]{source->MaxCalculationDuration=duration;});
+    const auto diagnostic=source->CalculationDurationThreshold.GetData();
+    changed("diagnostic_limit",[&]{source->CalculationDurationThreshold=diagnostic+1;},[&]{source->CalculationDurationThreshold=diagnostic;});
+    const auto mask=source->DebugSysEventsMask.GetData();
+    changed("diagnostic_mask",[&]{source->DebugSysEventsMask=mask^1u;},[&]{source->DebugSysEventsMask=mask;});
+    const auto coord=source->Coord.GetData();auto moved=coord;moved(0)+=1.;
+    changed("coordinate",[&]{source->Coord=moved;},[&]{source->Coord=coord;});
+    changed("nonfinite_amplitude",[&]{source->Amplitude=std::numeric_limits<double>::quiet_NaN();},[&]{source->Amplitude=amplitude;});
+    Save("typed-source-values.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","exact_values"},{"rejected",rejected},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardDistinguishesUnInitFromNativeReset){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    const auto identity=source->ObserveIdentity();const auto ownerLife=dataset->ObserveLifecycle();
+    const auto before=NmsdkTools::IdentifyModel(source.Get());
+    source->Reset();source->Build();EXPECT_TRUE(identity.IsCurrent());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    source->UnInit();source->Init();source->Reset();
+    ASSERT_TRUE(identity.IsAlive());ASSERT_FALSE(identity.IsCurrent());ASSERT_TRUE(ownerLife.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-uninit.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","uninit_identity"},{"source_calculated",false},{"same_model_readback",true},
+        {"native_reset_preserved",true},{"old_guard_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsSourceAndDriverOwnerRoundTrips){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    const auto before=NmsdkTools::IdentifyModel(source.Get());
+    const auto ownerLife=dataset->ObserveLifecycle();source->SetOwner(0);source->SetOwner(dataset.Get());
+    ASSERT_TRUE(ownerLife.IsCurrent());ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);
+    EXPECT_FALSE(guard.Unchanged(source.Get()));guard.Capture(source.Get());ASSERT_TRUE(guard.Unchanged(source.Get()));
+    const auto sourceIdentity=source->ObserveIdentity();dataset->SetOwner(0);dataset->SetOwner(model.Get());
+    ASSERT_TRUE(ownerLife.IsCurrent());ASSERT_TRUE(sourceIdentity.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(source.Get()),before);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    guard.Capture(source.Get());EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-owners.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","owner_round_trips"},{"source_calculated",false},{"same_model_readback",true},
+        {"source_round_trip_rejected",true},{"driver_round_trip_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsActualStorageReuseAtTheSameAddress){
+    const std::string image="AxoneGuardPool_"+std::string(::testing::UnitTest::GetInstance()->current_test_info()->name());
+    auto prototype=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject("NPulseGeneratorTransit"));ASSERT_TRUE(prototype);
+    prototype->SetEnvironment(environment);prototype->SetGlobalTimeStep(2000);prototype->Init();prototype->Reset();
+    RegisterClassImage(storage,image,UEPtr<UContainer>(prototype.Get()));storage->ReturnObject(prototype);prototype=0;
+    const auto attach=[&](UEPtr<NPulseGeneratorTransit> node){
+        node->Name="PooledGuardSource";node->SetEnvironment(environment);node->SetGlobalTimeStep(2000);
+        UEPtr<UContainer> base=node.Get();Need(model->AddComponent(base)!=ForbiddenId,"guard_pool_attach");
+        node->Build();node->Init();node->Reset();
+    };
+    auto pooled=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject(image));ASSERT_TRUE(pooled);attach(pooled);
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(pooled.Get());
+    const auto address=pooled.Get();const auto identity=pooled->ObserveIdentity();
+    const auto ownerLife=model->ObserveLifecycle();const auto before=NmsdkTools::IdentifyModel(pooled.Get());
+    const auto pooledName=pooled->GetName();model->DelComponent(pooledName,true);pooled=0;
+    ASSERT_TRUE(identity.IsAlive());ASSERT_FALSE(identity.IsCurrent());ASSERT_TRUE(ownerLife.IsCurrent());
+    auto reused=dynamic_pointer_cast<NPulseGeneratorTransit>(storage->TakeObject(image));ASSERT_TRUE(reused);
+    ASSERT_EQ(reused.Get(),address);attach(reused);ASSERT_TRUE(ownerLife.IsCurrent());
+    ASSERT_EQ(NmsdkTools::IdentifyModel(reused.Get()),before);EXPECT_FALSE(guard.Unchanged(reused.Get()));
+    guard.Capture(reused.Get());EXPECT_TRUE(guard.Unchanged(reused.Get()));
+    Save("typed-source-pool.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_binding_control"},
+        {"case","native_storage_same_address"},{"source_calculated",false},{"same_address",true},
+        {"owner_lifecycle_current",true},{"same_model_readback",true},{"old_guard_rejected",true},{"fresh_capture_accepted",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardFreezesEvenDeferredValueBindingsAndPropertyMasks){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());
+    source->Frequency.SetPointer(0,&source->PatternFrequency);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    source->Frequency.ResetPointer(0,&source->PatternFrequency);EXPECT_TRUE(guard.Unchanged(source.Get()));
+    source->Delay.SetPointer(0,&source->PatternDuration);EXPECT_FALSE(guard.Unchanged(source.Get()));
+    source->Delay.ResetPointer(0,&source->PatternDuration);EXPECT_TRUE(guard.Unchanged(source.Get()));
+    const auto oldType=source->Amplitude.GetType();ASSERT_TRUE(source->ChangeLookupPropertyType("Amplitude",ptPubState));
+    EXPECT_FALSE(guard.Unchanged(source.Get()));ASSERT_TRUE(source->ChangeLookupPropertyType("Amplitude",oldType));
+    EXPECT_TRUE(guard.Unchanged(source.Get()));
+    Save("typed-source-bindings.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","bindings_and_masks"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, TypedSourceGuardRejectsRemovedSourceWithoutReadingStaleProperties){
+    NmsdkTools::OneShotPulseSourceGuard guard;guard.Capture(source.Get());auto oldSource=source.Get();
+    model->BreakLinks();dataset->DelComponent("Generator1",true);source=0;
+    EXPECT_FALSE(guard.Unchanged(oldSource));
+    Save("typed-source-removed.json",QJsonDocument(QJsonObject{{"kind","axone_typed_source_guard_control"},
+        {"case","removed_source"},{"source_calculated",false},{"valid",true}}).toJson());
+}
+TEST_F(AxoneNativeProbeCheck, ProbeRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
+    const auto amplitude=source->Amplitude.GetData();
+    const auto frequency=source->Frequency.GetData(),delay=source->Delay.GetData();
+    probe.Begin(bindings,Request());source->Amplitude=std::nextafter(amplitude,2.);
+    model->Calculate();EXPECT_FALSE(probe.Observe());auto result=probe.Finish();Record(result,"one_ulp_source");
+    EXPECT_FALSE(result.captureComplete);source->Amplitude=amplitude;
+    Reset();probe.Begin(bindings,Request());model->Calculate();source->Frequency=17.;
+    EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_frequency");EXPECT_FALSE(result.captureComplete);
+    source->Frequency=frequency;
+    Reset();probe.Begin(bindings,Request());model->Calculate();source->Delay=.1;
+    EXPECT_FALSE(probe.Observe());result=probe.Finish();Record(result,"wrong_delay");EXPECT_FALSE(result.captureComplete);
+    source->Delay=delay;
+}
 TEST_F(AxoneNativeProbeCheck, CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits){
     const auto sourceOwner=source->GetOwner(),treeOwner=tree->GetOwner(),receiverOwner=receiver->GetOwner();
     const auto result=Run(Request());Record(result,"complete");ASSERT_TRUE(result.captureComplete);ASSERT_TRUE(result.packetPreserved);
@@ -236,6 +453,55 @@ protected:
         const auto result=readout.Finish();lastReadoutCsv=csv.str();Save(artifact+".csv",QByteArray::fromStdString(lastReadoutCsv));RecordReadout(result,artifact);return result;
     }
 };
+TEST_F(AxoneReadoutCheck, ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues){
+    EvaluationPattern();Reset();const auto old=source->AvgInterval.GetData();ASSERT_GT(old,0.);
+    const auto frequency=source->Frequency.GetData(),delay=source->Delay.GetData();
+    readout.Begin(bindings,EvaluationRequest());model->Calculate();
+    source->AvgInterval=std::nextafter(old,std::numeric_limits<double>::infinity());
+    EXPECT_FALSE(readout.Observe());auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"one_ulp_source");
+    source->AvgInterval=old;Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Frequency=17.;
+    EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_frequency");
+    source->Frequency=frequency;
+    Reset();readout.Begin(bindings,EvaluationRequest());model->Calculate();source->Delay=.1;
+    EXPECT_FALSE(readout.Observe());result=readout.Finish();EXPECT_FALSE(result.captureComplete);RecordReadout(result,"wrong_delay");
+    source->Delay=delay;
+}
+TEST_F(AxoneReadoutCheck, LongWindowsRequireAnExplicitBoundBeforeObserving){
+    EvaluationPattern();Reset();const auto before=InspectAxoneNativeModel(bindings);
+    const auto clock=environment->GetTime().GetTime();auto request=EvaluationRequest();request.endTick=200001;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);EXPECT_FALSE(readout.Running());
+    request.maximumSamples=200001;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);
+    request.maximumSamples=AxoneNativeReadoutRequest::HardMaximumSamples+1;
+    EXPECT_THROW(readout.Begin(bindings,request),std::invalid_argument);
+    EXPECT_EQ(environment->GetTime().GetTime(),clock);EXPECT_EQ(InspectAxoneNativeModel(bindings),before);
+    // The one-shot generator must also cover the declared long window.
+    dataset->Delay=102.;const auto marker=model->OperationFailureSequence();model->Init();Reset();
+    ASSERT_FALSE(model->HasOperationFailureSince(marker));request=EvaluationRequest();request.endTick=200001;request.maximumSamples=200002;
+    readout.Begin(bindings,request);ASSERT_TRUE(readout.Running());
+    // Arming a large window does not fabricate completed samples or run it.
+    const auto result=readout.Finish();EXPECT_FALSE(result.captureComplete);EXPECT_EQ(result.samples,0u);
+    EXPECT_EQ(environment->GetTime().GetTime(),clock);RecordReadout(result,"explicit_long_window_not_executed");
+}
+TEST_F(AxoneReadoutCheck, CapturesThirtyTwoEventsPastOriginalLimitWithOneReset){
+    model->SetGlobalTimeStep(20000);std::vector<double> isi;
+    for(unsigned block=0;block<8;++block){isi.push_back(block?3.:.01);isi.push_back(.08);isi.push_back(.16);isi.push_back(.24);}
+    MDMatrix<double> pattern;pattern.Assign(32,1,0.);for(int i=0;i<32;++i)pattern(i,0)=isi[i];
+    dataset->MaxSpikesPerFeature=32;dataset->MatrixData=pattern;dataset->Build();
+    source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+    dataset->StateGeneration=2;dataset->Delay=100.;dataset->LoopSamples=false;dataset->AdvanceSampleAfterBurst=false;
+    source->Amplitude=1.;source->PulseLength=.001;source->FrequencyDeviation=0.;source->UseTransitSignal=false;source->UsePatternOutput=false;
+    const auto marker=model->OperationFailureSequence();model->Init();Reset();ASSERT_FALSE(model->HasOperationFailureSince(marker));
+    auto request=EvaluationRequest();request.sourceIsi=isi;request.endTick=527000;request.maximumSamples=527001;
+    const auto before=InspectAxoneNativeModel(bindings);
+    const auto result=RunReadout(request,"eight_bursts_one_continuous_capture");
+    ASSERT_TRUE(result.captureComplete);ASSERT_EQ(result.sourceEvents.size(),32u);EXPECT_EQ(result.samples,527001u);
+    const unsigned within[]={200,1800,5000,9800};
+    for(unsigned block=0;block<8;++block)for(unsigned pulse=0;pulse<4;++pulse)
+        EXPECT_EQ(result.sourceEvents[4*block+pulse].onsetTick,69600u*block+within[pulse]);
+    EXPECT_EQ(result.treeModelIdentity,result.treeModelIdentityAfter);EXPECT_EQ(result.receiverModelIdentity,result.receiverModelIdentityAfter);
+    EXPECT_EQ(InspectAxoneNativeModel(bindings),before);
+}
 TEST_F(AxoneReadoutCheck, CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths){
     EvaluationPattern();const auto before=InspectAxoneNativeModel(bindings);
     const auto result=RunReadout(EvaluationRequest(),"three_source_two_paths");
