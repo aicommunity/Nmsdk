@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$output=\u0027C:\\Projects\\nmsdk-axone-control\\long-stream-readout-admission-01\u0027\n$state=@{kind=\u0027axone_long_stream_readout_sequence\u0027;schema_version=1;root_commit=\u002732ffa4481115d81e721b991b6bee29291c6b8c8b\u0027;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15LongStreamReadout-v1.ps1\u0027 -RootCommit \u002732ffa4481115d81e721b991b6bee29291c6b8c8b\u0027 -SealSha256 \u0027b5f41a387b843851b4a144f7861f35f39b8ac2460c026cc10b1d85348a4a4130\u0027 *\u003e \"$output\\controller.log\"\n    $state.complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_long_stream_readout_launch",
+    "seal_sha256":  "b5f41a387b843851b4a144f7861f35f39b8ac2460c026cc10b1d85348a4a4130",
+    "process_id":  3292,
+    "root_commit":  "32ffa4481115d81e721b991b6bee29291c6b8c8b",
+    "process_creation_utc":  "2026-11-30T18:39:53.1291580Z",
+    "producer_sha256":  "d9d017ae70e5eaf3a9989317286e88bd85b9f060b11e86520fe9edb50a3356ba",
+    "launch_producer_sha256":  "92a832bc4bdbfd46a0e55bed402b542598ace3f90f9e023c9d9bd1de438d5732"
+}
