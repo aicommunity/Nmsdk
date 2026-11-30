@@ -64,7 +64,7 @@ def main():
     out = a.output.resolve(); need(out.is_relative_to(CONTROL) and not out.exists(), 'fresh_source_preparation_required')
     out.mkdir()
     state = {'kind': 'axone_all_spans_local_m4_runtime_preparation', 'schema_version': 1, 'complete': False,
-        'runtime_binding_complete': False, 'source_only': a.source_only, 'root_commit': a.root_commit,
+        'runtime_binding_complete': False, 'source_only': a.source_only, 'root_commit': a.root_commit, 'source_branch': a.source_branch,
         'models_executed': False, 'native_build_started': False, 'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
         need(Path(git(ROOT, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == ROOT.resolve(), 'root_git_alias')
