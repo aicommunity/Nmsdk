@@ -34,3 +34,18 @@ native-composite относительно закрытой основы 143.
 анализ основы 6d672d96. Схема приёмки:
 [DendriticPolicyIntegrationProtocol](DendriticPolicyIntegrationProtocol.ru.md).
 Состав 780 основных попыток, отдельная P5/P6 и полный P7/P8 сохраняются.
+
+Подготовка dendritic-policy-source-preparation-01 затем прошла на .15
+для исходного корня da59d2b21b62fefdb749747e7cc04a1807191c2c:
+853 файла, в том числе весь опубликованный пакет из 825 Python-файлов.
+Проверены AST и PowerShell; существующий набор арифметики окна дал
+testsRun=6, skipped=0, errors=0, failures=0. Инвентаризация содержит
+223 случая. Полная запись — DendriticPolicySourcePreparation-20261130.json.
+
+Контракт P3-P4-dendritic-policy-v1.json опубликован в Bin:
+2f6711ff0a972944b34039e174dd33bf8ec81ae9c0ef378fca25d0c905ce26e7.
+Validate-v1: 1fd4a5762cdb316ddf53b57ece434669a705bc1beeb6268670093dfb7c484d7e;
+Seal-v1: e958206f26a4f2969b615ebe2eec933ce6ee8cd3a273db548eb450305aad9c83.
+Ни компиляция C++ этой версии, ни восемь реальных случаев ещё не
+выполнялись. На момент записи основа 6d672d96 живым процессом 14464
+рассчитывает L=512 при C=1 нФ; новый прогон не запускается параллельно.
