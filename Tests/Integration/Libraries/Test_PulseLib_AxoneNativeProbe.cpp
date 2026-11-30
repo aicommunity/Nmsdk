@@ -4,6 +4,7 @@
 #include "TimeLearner/AxoneTreeDependencies.h"
 #include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/AxoneArborArchive.h"
+#include "TimeLearner/AxoneArborSandbox.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
 #include "TimeLearner/NativeModelEditor.h"
@@ -226,25 +227,33 @@ protected:
         Need(environment->CreateModel("NModel"),"arbor_new_model");model=dynamic_pointer_cast<UNet>(environment->GetModel());
         Need(bool(model),"arbor_new_network");model->SetGlobalTimeStep(2000);environment->GetTime().SetTime(0);
     }
-    std::string Trace(const AxoneArborBindings& b,const std::string& name){
-        auto generator=b.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);Need(bool(generator),"arbor_trace_source");
-        environment->GetTime().SetTime(0);b.network->Reset();const auto marker=b.network->OperationFailureSequence();
-        std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source,first,last";
+    void TraceHeader(const AxoneArborBindings& b,std::ostream& csv){
+        csv<<"tick,time,source,first,last";
         for(const auto& item:b.receivers)csv<<','<<item.id<<"_soma1,"<<item.id<<"_soma2,"<<item.id<<"_decision,"<<item.id<<"_output";
         csv<<'\n';
+    }
+    void TraceRow(const AxoneArborBindings& b,unsigned tick,std::ostream& csv){
+        auto generator=b.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);Need(bool(generator),"arbor_trace_source");
         const auto scalar=[](const MDMatrix<double>& value){Need(value.GetSize()==1 && std::isfinite(value(0,0)),"arbor_trace_scalar");return value(0,0);};
+        csv<<tick<<','<<b.network->GetEnvironment()->GetTime().GetDoubleTime()<<','<<scalar(generator->Output.GetData())
+                <<','<<scalar(b.tree->GetPortComponent("first")->Output.GetData())<<','<<scalar(b.tree->GetPortComponent("last")->Output.GetData());
+        for(const auto& item:b.receivers){
+            for(int index=1;index<=2;++index){auto soma=item.receiver->GetComponentL<NPulseMembrane>("Soma"+std::to_string(index),true);
+                Need(bool(soma),"arbor_trace_soma");csv<<','<<scalar(soma->SumPotential.GetData());}
+            auto zone=item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);Need(bool(zone),"arbor_trace_decision");
+            const double decision=zone->GetNeuralPotential();Need(std::isfinite(decision),"arbor_trace_nonfinite_decision");
+            csv<<','<<decision<<','<<scalar(item.receiver->Output.GetData());
+        }
+        csv<<'\n';
+    }
+    std::string Trace(const AxoneArborBindings& b,const std::string& name,bool reset=true){
+        const auto env=b.network->GetEnvironment();
+        if(reset){env->GetTime().SetTime(0);b.network->Reset();}
+        const auto marker=b.network->OperationFailureSequence();
+        std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);TraceHeader(b,csv);
         for(unsigned tick=0;tick<=600;++tick){
             b.network->Calculate();Need(!b.network->HasOperationFailureSince(marker),"arbor_trace_native_failure");
-            csv<<tick<<','<<environment->GetTime().GetDoubleTime()<<','<<scalar(generator->Output.GetData())
-                <<','<<scalar(b.tree->GetPortComponent("first")->Output.GetData())<<','<<scalar(b.tree->GetPortComponent("last")->Output.GetData());
-            for(const auto& item:b.receivers){
-                for(int index=1;index<=2;++index){auto soma=item.receiver->GetComponentL<NPulseMembrane>("Soma"+std::to_string(index),true);
-                    Need(bool(soma),"arbor_trace_soma");csv<<','<<scalar(soma->SumPotential.GetData());}
-                auto zone=item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);Need(bool(zone),"arbor_trace_decision");
-                const double decision=zone->GetNeuralPotential();Need(std::isfinite(decision),"arbor_trace_nonfinite_decision");
-                csv<<','<<decision<<','<<scalar(item.receiver->Output.GetData());
-            }
-            csv<<'\n';environment->IncreaseModelTimeByStep();
+            TraceRow(b,tick,csv);env->IncreaseModelTimeByStep();
         }
         Save(name+".csv",QByteArray::fromStdString(csv.str()));return csv.str();
     }
@@ -317,6 +326,92 @@ TEST_F(AxoneArborArchiveCheck, RejectsAttestationsAndUnknownSchemaFieldsBeforeLo
     }
     Save("rejection.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_invalid_import"},{"four_invalid_headers_rejected",true},
         {"new_owner_stayed_empty",true}}).toJson());
+}
+
+class AxoneArborSandboxCheck:public AxoneArborArchiveCheck {
+protected:
+    std::string CandidateTrace(AxoneArborSandbox& sandbox){
+        sandbox.BeginWindow(601);std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17);
+        TraceHeader(sandbox.Bindings(),csv);
+        for(unsigned tick=0;tick<=600;++tick){sandbox.Calculate();TraceRow(sandbox.Bindings(),tick,csv);sandbox.AdvanceTime();}
+        const auto result=sandbox.FinishWindow();Need(result["complete"].toBool(),"sandbox_fixture_complete_window_required");
+        Save("sandbox-window.json",QJsonDocument(result).toJson());Save("sandbox-trace.csv",QByteArray::fromStdString(csv.str()));return csv.str();
+    }
+    void Replay(unsigned count){
+        const auto b=Arbor(count);const auto expected=Trace(b,"working_reference");Reset();
+        const auto archive=NmsdkTools::ExportAxoneArborArchive(b);AxoneArborSandbox sandbox;sandbox.Load(archive,b);
+        ASSERT_TRUE(sandbox.Loaded());EXPECT_NE(sandbox.Bindings().network,b.network);
+        EXPECT_NE(sandbox.Bindings().network->GetEnvironment(),environment);
+        EXPECT_EQ(environment->GetModel(),b.network);EXPECT_EQ(environment->GetTime().GetTime(),ULongTime(0));
+        const auto candidate=CandidateTrace(sandbox);EXPECT_EQ(candidate,expected);EXPECT_TRUE(sandbox.WorkingUnchanged());
+        // Preserve the live reset state while the private model advances. A
+        // subsequent WITHOUT-reset replay also detects shared hidden dynamics.
+        const auto liveAfter=Trace(b,"working_without_another_reset",false);EXPECT_EQ(liveAfter,expected);
+        const auto time=environment->GetTime().GetTime();auto privateUse=sandbox.Bindings().network->ObserveIdentity();
+        ASSERT_TRUE(sandbox.Clear());EXPECT_FALSE(privateUse.IsCurrent());EXPECT_EQ(environment->GetModel(),b.network);
+        EXPECT_EQ(environment->GetTime().GetTime(),time);
+        Save("sandbox-replay.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_replay"},{"receivers",int(count)},
+            {"samples_per_window",601},{"private_trace_equal",candidate==expected},{"live_without_reset_trace_equal",liveAfter==expected},
+            {"private_clock_distinct",true},{"working_root_retained",true},{"training_performed",false}}).toJson());
+    }
+};
+TEST_F(AxoneArborSandboxCheck, ReplaysOneReceiverWithoutMovingTheWorkingClock){Replay(1);}
+TEST_F(AxoneArborSandboxCheck, ReplaysTwoReceiversWithoutMovingTheWorkingClock){Replay(2);}
+TEST_F(AxoneArborSandboxCheck, ReplaysFourReceiversWithoutMovingTheWorkingClock){Replay(4);}
+TEST_F(AxoneArborSandboxCheck, ReplaysEightReceiversWithoutMovingTheWorkingClock){Replay(8);}
+TEST_F(AxoneArborSandboxCheck, ReplaysSixteenReceiversWithoutMovingTheWorkingClock){Replay(16);}
+TEST_F(AxoneArborSandboxCheck, CandidateDelayChangesDoNotModifyTheWorkingAxon){
+    const auto b=Arbor(2);const auto archive=NmsdkTools::ExportAxoneArborArchive(b);AxoneArborSandbox sandbox;sandbox.Load(archive,b);
+    auto privateDelay=sandbox.Bindings().tree->GetComponentL<NAxoneDelay>("First.Delay1",true);
+    auto liveDelay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(privateDelay);ASSERT_TRUE(liveDelay);
+    const auto original=liveDelay->DelayTime.GetData();privateDelay->DelayTime=.007;privateDelay->Build();privateDelay->Init();privateDelay->Reset();
+    EXPECT_EQ(liveDelay->DelayTime.GetData(),original);EXPECT_NE(privateDelay,liveDelay);EXPECT_TRUE(sandbox.WorkingUnchanged());
+    CandidateTrace(sandbox);EXPECT_EQ(liveDelay->DelayTime.GetData(),original);EXPECT_TRUE(sandbox.WorkingUnchanged());
+}
+TEST_F(AxoneArborSandboxCheck, StaleArchiveCannotBecomeACandidateOfDifferentWorkingPhysics){
+    const auto b=Arbor(1);const auto archive=NmsdkTools::ExportAxoneArborArchive(b);
+    auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);delay->DelayTime=.007;delay->Build();delay->Init();Reset();
+    const auto before=NmsdkTools::IdentifyModel(model.Get());AxoneArborSandbox sandbox;
+    EXPECT_THROW(sandbox.Load(archive,b),std::invalid_argument);EXPECT_FALSE(sandbox.Loaded());EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+    Save("rejection.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_invalid"},{"stale_archive_rejected",true},{"working_unchanged",true}}).toJson());
+}
+TEST_F(AxoneArborSandboxCheck, ReloadRequiresClearAndInvalidatesOnlyTheOldPrivateIdentity){
+    const auto b=Arbor(1);const auto archive=NmsdkTools::ExportAxoneArborArchive(b);AxoneArborSandbox sandbox;sandbox.Load(archive,b);
+    const auto use=sandbox.Bindings().network->ObserveIdentity();EXPECT_THROW(sandbox.Load(archive,b),std::invalid_argument);
+    EXPECT_TRUE(use.IsCurrent());EXPECT_TRUE(sandbox.WorkingUnchanged());ASSERT_TRUE(sandbox.Clear());EXPECT_FALSE(use.IsCurrent());
+    EXPECT_NO_THROW(sandbox.Load(archive,b));EXPECT_TRUE(sandbox.WorkingUnchanged());
+    Save("lifetime.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_lifetime"},{"explicit_clear_required",true},
+        {"old_private_identity_revoked",true},{"working_unchanged",true}}).toJson());
+}
+TEST_F(AxoneArborSandboxCheck, EnforcesSampleBudgetAndCalculateAdvanceOrder){
+    const auto b=Arbor(1);AxoneArborSandbox sandbox;sandbox.Load(NmsdkTools::ExportAxoneArborArchive(b),b);sandbox.BeginWindow(3);
+    EXPECT_THROW(sandbox.AdvanceTime(),std::invalid_argument);sandbox.Calculate();EXPECT_THROW(sandbox.Calculate(),std::invalid_argument);
+    sandbox.AdvanceTime();for(int i=1;i<3;++i){sandbox.Calculate();sandbox.AdvanceTime();}
+    EXPECT_THROW(sandbox.Calculate(),std::invalid_argument);const auto result=sandbox.FinishWindow();EXPECT_TRUE(result["complete"].toBool());
+    EXPECT_EQ(result["samples"].toInt(),3);EXPECT_FALSE(result["classification_attested"].toBool());Save("budget.json",QJsonDocument(result).toJson());
+}
+TEST_F(AxoneArborSandboxCheck, PartialWindowsRemainIncomplete){
+    const auto b=Arbor(1);AxoneArborSandbox sandbox;sandbox.Load(NmsdkTools::ExportAxoneArborArchive(b),b);sandbox.BeginWindow(10);
+    sandbox.Calculate();sandbox.AdvanceTime();const auto result=sandbox.FinishWindow();EXPECT_FALSE(result["complete"].toBool());
+    EXPECT_EQ(result["samples"].toInt(),1);EXPECT_TRUE(result["working_context_unchanged"].toBool());Save("partial.json",QJsonDocument(result).toJson());
+    EXPECT_THROW(sandbox.FinishWindow(),std::invalid_argument);
+}
+TEST_F(AxoneArborSandboxCheck, RejectsASourceRepeatInsideTheDeclaredWindowBeforeReset){
+    const auto b=Arbor(1);dataset->Delay=.2;InitDependencies();
+    AxoneArborSandbox sandbox;sandbox.Load(NmsdkTools::ExportAxoneArborArchive(b),b);
+    const auto privateRoot=sandbox.Bindings().network;const auto use=privateRoot->ObserveLifecycle();const auto time=privateRoot->GetEnvironment()->GetTime().GetTime();
+    EXPECT_THROW(sandbox.BeginWindow(601),std::invalid_argument);
+    EXPECT_TRUE(use.IsCurrent());EXPECT_EQ(privateRoot->GetEnvironment()->GetTime().GetTime(),time);EXPECT_TRUE(sandbox.WorkingUnchanged());
+    Save("rejection.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_invalid"},{"repeat_inside_window_rejected",true},
+        {"no_private_reset_on_rejection",true},{"working_unchanged",true}}).toJson());
+}
+TEST_F(AxoneArborSandboxCheck, ChangedWorkingModelInvalidatesTheCandidateBeforeItsNextWindow){
+    const auto b=Arbor(1);AxoneArborSandbox sandbox;sandbox.Load(NmsdkTools::ExportAxoneArborArchive(b),b);
+    auto zone=receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(zone);zone->Threshold=2.;
+    EXPECT_FALSE(sandbox.WorkingUnchanged());const auto use=sandbox.Bindings().network->ObserveLifecycle();
+    EXPECT_THROW(sandbox.BeginWindow(601),std::invalid_argument);EXPECT_TRUE(use.IsCurrent());
+    Save("rejection.json",QJsonDocument(QJsonObject{{"kind","axone_arbor_sandbox_invalid"},{"working_change_detected",true},
+        {"private_window_not_started",true}}).toJson());
 }
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
