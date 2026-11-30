@@ -23,7 +23,7 @@ GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Comm
 OWN = [SCRIPTS+n for n in ('generate_all_span_local_m4_runtime.py', 'Prepare-Server15AllSpanRuntime.py',
     'Validate-Server15AllSpanLocalM4.ps1', 'Launch-Server15AllSpanLocalM4.ps1', 'run_all_span_local_gate.py', 'Analyze-Server15ColdFeedback.py',
     'Analyze-Server15LocalM4Study.py', 'Analyze-Server15AllSpanLocalM4.py', 'generate_all_span_local_m4_source.py',
-    'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py',
+    'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py', 'Snapshot-Server15FeedbackObserver.py',
     'main_capacity.py', 'main_execution_budget.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4Protocol.ru.md',
         'Scripts/StructTrain/TimeLearner/native_gate_inputs.py']

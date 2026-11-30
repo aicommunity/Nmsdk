@@ -11,7 +11,7 @@ $producer="$control\Validate-Server15AllSpanLocalM4-after-observer-v1.ps1"
 $output="$control\all-span-local-sequence-02"
 if(Test-Path -LiteralPath $output){throw 'Fresh all-span controller namespace required'}
 if((Get-FileHash -LiteralPath $producer).Hash -ne $ControllerSha256){throw 'All-span controller changed'}
-if((Get-FileHash -LiteralPath "$control\Seal-Server15Attempt-all-spans-v1.py").Hash -ne $SealSha256){throw 'Archive adapter changed'}
+if((Get-FileHash -LiteralPath "$control\Seal-Server15Attempt-after-observer-v1.py").Hash -ne $SealSha256){throw 'Archive adapter changed'}
 $tokens=$null;$errors=$null
 [Management.Automation.Language.Parser]::ParseFile($producer,[ref]$tokens,[ref]$errors)|Out-Null
 if($errors.Count){throw 'All-span controller syntax is invalid'}

@@ -7,7 +7,6 @@ import hashlib
 import importlib.util
 import io
 import json
-import os
 from pathlib import Path
 import socket
 import sys
@@ -28,6 +27,7 @@ def record(path):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--archive-adapter',type=Path,required=True);p.add_argument('--archive-adapter-sha256',required=True)
+    p.add_argument('--allow-completed-analysis-seal-recovery',action='store_true')
     a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060','server15_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_acceptance_snapshot_required');out.mkdir()
@@ -37,10 +37,27 @@ def main():
             'recorded_utc':datetime.now(timezone.utc).isoformat()}
     try:
         state=read(CONTROL/'feedback-observer-sequence-01/state.json')
-        need(state['root_commit']==ROOT and state['finished'] is True and state['complete'] is True,'observer_sequence_not_accepted')
+        need(state['root_commit']==ROOT and state['finished'] is True,'observer_sequence_not_terminal')
         need(record(a.archive_adapter)['sha256']==a.archive_adapter_sha256,'acceptance_archive_adapter_changed')
         spec=importlib.util.spec_from_file_location('observer_snapshot_archive',a.archive_adapter)
         adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter);adapter.root_identity(DATA,ARCHIVE)
+        if state['complete'] is not True:
+            need(a.allow_completed_analysis_seal_recovery and state['error']=='Traceback (most recent call last):',
+                 'explicit_completed_analysis_seal_recovery_required')
+            old_path=CONTROL/'Seal-Server15Attempt-all-spans-v1.py'
+            need(record(old_path)['sha256']=='1f24228d2aaa8b62d3619ce55755cadf4105de735a6f7f599d78de038d3b5706',
+                 'original_archive_adapter_changed')
+            spec0=importlib.util.spec_from_file_location('original_observer_snapshot_archive',old_path)
+            old_adapter=importlib.util.module_from_spec(spec0);spec0.loader.exec_module(old_adapter)
+            folder=DATA/'Experiments/local-m4-observer-control-full-fb3d6681-01-analysis-01'
+            need(read(folder/'result.json')['analysis_complete'] is True,'only_completed_analysis_may_be_sealed')
+            try:old_adapter.terminal(folder,'analysis')
+            except RuntimeError as error:need(str(error)=='analysis_not_terminal','original_failure_was_not_kind_registration')
+            else:raise RuntimeError('original_adapter_accepts_this_report_no_registration_recovery_needed')
+            need(adapter.terminal(folder,'analysis')['analysis_complete'] is True,'corrected_adapter_did_not_register_completed_analysis')
+            result['recovered_only_archive_kind_registration']=True
+        result.update(original_sequence_complete=state['complete'],original_sequence_state=record(CONTROL/'feedback-observer-sequence-01/state.json'),
+                      original_sequence_state_modified=False,analysis_reexecuted=False)
         def verified(attempt_id,native):
             pointer_path=DATA/'Seals'/attempt_id/'pointer.archive.json'
             with redirect_stdout(io.StringIO()):

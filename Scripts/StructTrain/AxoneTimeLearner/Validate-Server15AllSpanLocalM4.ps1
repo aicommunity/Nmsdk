@@ -11,7 +11,7 @@ $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154';$short=$RootCommit.Substring(0,8)
 $sdk="C:\Projects\nmsdk-axone-sdks\$short";$build="C:\Projects\nmsdk-axone-builds\$short-release-01"
 $runtime="$data\Runtime\$short-release-01";$setup="$data\Setup\prepare-$short-01";$buildEvidence="$data\Builds\build-$short-01"
-$seal="$control\Seal-Server15Attempt-all-spans-v1.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
+$seal="$control\Seal-Server15Attempt-after-observer-v1.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
 if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'All-span archive adapter changed'}
 if((Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6BBC4B46DD28E18E414DC5A691719CD8069DBD26'){throw 'Initializer changed'}
 $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_0='0'
@@ -28,12 +28,21 @@ while($true){
         $body=[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($Matches[1]));$alive=($body -ceq $launch.wrapper)
     }
     if($s.finished -eq $true -and !$alive){
-        if($s.complete -ne $true){throw 'Feedback observer prerequisite failed; no all-span SDK or model was started'}
         break
     }
     if(!$alive){throw 'Previous controller handle missing without terminal closure; inspect original attempt'}
     if([DateTime]::UtcNow -gt $deadline){throw 'Previous sequence is still live; no all-span build or model was started'}
     Start-Sleep -Seconds 5
+}
+$snapshot=Get-Content -LiteralPath "$control\feedback-observer-acceptance-01\result.json" -Raw|ConvertFrom-Json
+if($snapshot.kind -ne 'axone_feedback_observer_acceptance_snapshot' -or $snapshot.complete -ne $true -or
+   $snapshot.source_root_commit -ne $s.root_commit -or $snapshot.models_executed -ne $false -or
+   $snapshot.audited_engineering_windows -ne 52 -or $snapshot.M4_windows_bytewise_equal -ne 9 -or
+   $snapshot.native_groups.Count -ne 5 -or $snapshot.analysis_groups.Count -ne 3 -or
+   ($s.complete -ne $true -and ($snapshot.recovered_only_archive_kind_registration -ne $true -or
+     $snapshot.original_sequence_complete -ne $false -or $snapshot.original_sequence_state_modified -ne $false -or
+     $snapshot.analysis_reexecuted -ne $false))){
+    throw 'Full observer acceptance readback required; original controller state is preserved'
 }
 $parent='fb3d6681';$accepted=@{}
 foreach($item in @(
