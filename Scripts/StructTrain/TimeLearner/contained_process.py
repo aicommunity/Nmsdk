@@ -5,6 +5,7 @@ Execution/closure are separate: neither means converged training. No existing
 process-runner schema or live experiment is changed by importing this module.
 """
 from pathlib import Path, PurePosixPath
+import errno
 import json
 import os
 import re
@@ -75,10 +76,19 @@ def _group_path(value):
 
 
 def _populated(group):
-    try:
-        fields = dict(line.split() for line in (group/'cgroup.events').read_text().splitlines())
-    except FileNotFoundError:
-        return False
+    # A cgroup can disappear between opening cgroup.events and reading it.
+    # Re-observe a transient ENODEV; never equate that error with an empty
+    # group. Persistent errors still invalidate the observation.
+    for attempt in range(3):
+        try:
+            fields = dict(line.split() for line in (group/'cgroup.events').read_text().splitlines())
+            break
+        except FileNotFoundError:
+            return False
+        except OSError as error:
+            if error.errno != errno.ENODEV or attempt == 2:
+                raise
+            time.sleep(.01)
     require(fields.get('populated') in ('0', '1'), 'contained_cgroup_events_invalid')
     return fields['populated'] == '1'
 
