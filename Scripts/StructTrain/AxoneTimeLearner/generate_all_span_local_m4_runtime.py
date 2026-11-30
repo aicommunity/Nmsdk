@@ -21,7 +21,7 @@ SPANS = (25, 50, 100, 200, 480)
 OLD_PROTOCOL = BASE+'/protocols/P5-local-m4-training-v7.json'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 OWN = [SCRIPTS+n for n in ('generate_all_span_local_m4_runtime.py', 'Prepare-Server15AllSpanRuntime.py',
-    'Validate-Server15AllSpanLocalM4.ps1', 'run_all_span_local_gate.py', 'Analyze-Server15ColdFeedback.py',
+    'Validate-Server15AllSpanLocalM4.ps1', 'Launch-Server15AllSpanLocalM4.ps1', 'run_all_span_local_gate.py', 'Analyze-Server15ColdFeedback.py',
     'Analyze-Server15LocalM4Study.py', 'Analyze-Server15AllSpanLocalM4.py', 'generate_all_span_local_m4_source.py',
     'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py',
     'main_capacity.py', 'main_execution_budget.py')]
