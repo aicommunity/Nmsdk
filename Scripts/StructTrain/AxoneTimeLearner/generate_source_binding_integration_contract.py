@@ -80,7 +80,7 @@ def main():
             'protocol_id': 'P2-P8-source-binding-integration-v4', 'preparation_started': True,
             'build_started': False, 'native_model_started': False,
             'reason': 'The fifth failure became known after v4 was frozen; its owned preparation tree was cancelled before compilation.'},
-        'unexecuted_source_revision': {'root_commit': '141369b38', 'protocol_id': 'P2-P8-source-binding-integration-v5',
+        'unexecuted_source_revision': {'root_commit': '141369b387bd7628290d038e15028354aa55e8c4', 'protocol_id': 'P2-P8-source-binding-integration-v5',
             'build_started': False, 'native_model_started': False,
             'revision': 'Static review preserved the local controller last in native calculation order after attaching the second passive controller.'},
         'actual_value_checks_every_sample': True, 'guard_skipping': False, 'deferred_values': ['Frequency', 'Delay'],

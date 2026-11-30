@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit)
+# Historical v4 continuation. Its actual run was cancelled before compilation.
+# New source revisions use their own current validation controller directly.
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
+if($RootCommit -ne 'a6c55b749340323d4fc6ada3cd3a657715c42a16'){throw 'This historical continuation only describes the cancelled v4 attempt'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
 $controller="$control\Validate-Server15SourceBindingIntegration-v4.ps1"
 if((Get-FileHash -LiteralPath $controller).Hash -ne '137F840BCAFA7A574131FEA3618C89134715B21109B2CE9844805776B5856CEB'){throw 'Retry controller changed'}
