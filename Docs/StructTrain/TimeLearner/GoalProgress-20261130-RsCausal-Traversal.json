@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_Rs_causal_and_cold_followup_checkpoint",
   "schema_version": 1,
-  "UTC": "2026-11-30T18:06:47.857989+00:00",
+  "UTC": "2026-11-30T18:18:43.907842+00:00",
   "goal_complete": false,
   "accepted_stages": [
     0
@@ -3699,6 +3699,63 @@
       },
       "completed_stream_job": "rs-baseline-short-continuous-target-last-m40-20261130",
       "Native_completion_not_yet_checked": true
+    },
+    "Worker4_source_link_fix": {
+      "deployment": {
+        "control_commit": "ddf2e0912ce812f003450f2e55b83d7da68ddfd3",
+        "request_sha256": "edc1b863e1a524d8558738976dd1cf31e48768fee8589798982a154321ae4ed3",
+        "unit": "timelearner-Win8-all33-temporal-report-source-links-fixed4-20261130",
+        "state": "MainPID=3268117\nActiveState=active\nSubState=running\nInvocationID=0becb2e07fb94645ac26c6e7ec9ecd7c\n"
+      },
+      "terminal": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-temporal-report-source-links-fixed4-20261130.json",
+          "sha256": "4c77da743655e3ead90c3bde252d03699badd820bfdf41920c4f1e337eb7437e",
+          "size": 1574
+        },
+        "receipt": {
+          "kind": "timelearner_Win8_all33_temporal_report_source_links_corrected",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/4e/4e345497ad8d22f9e3cdc7dbb401e3f681323e7f55e2d1a2a3f565b457c8cc58",
+            "sha256": "4e345497ad8d22f9e3cdc7dbb401e3f681323e7f55e2d1a2a3f565b457c8cc58",
+            "bytes": 1057969
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/8e/8e9799cb2b9397afa1e79b600f6b74fe3bffea636b2453eb28efb9deb669dd9f",
+            "sha256": "8e9799cb2b9397afa1e79b600f6b74fe3bffea636b2453eb28efb9deb669dd9f",
+            "bytes": 275891484
+          },
+          "members": 5278,
+          "expanded_bytes": 799791894,
+          "source_catalogue": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicNsGen-Win8-all33-Soma-LT-report-publication-20261130.json",
+            "sha256": "3dfc560142afab218e77ede4e75f643a27b7a4de2d7f5e7b9fbb35fa86a40665",
+            "size": 1750
+          },
+          "source_commit": "66a869be4622363cc57ba444b81cf61b89010be1",
+          "Soma_trials": 283,
+          "LT_trials": 283,
+          "regression_tests": 3,
+          "HTML_local_links_verified": 1985,
+          "all_scientific_figure_and_observation_bytes_preserved": true,
+          "old_failed_report_preserved": true,
+          "manual_visual_QA_complete": false,
+          "independent_new_report_restore_pending": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "local_viewer": "/home/user/Nmsdk-experiments/readbacks/Win8-all33-temporal-report-source-links-fixed4-20261130/report/index.html",
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T18:14:48.640133+00:00"
+      }
     }
   },
   "limits": [
@@ -4724,7 +4781,85 @@
     "reason": "HTML index assumed the prepared primary directory was the direct parent of the figure directory.",
     "figure_and_observation_bytes_unchanged": true,
     "production_fix": "Pass the actual observation root and compute verified relative percent-encoded links.",
-    "server_regression_tests_pending": true,
-    "new_Native_calls_required": false
+    "server_regression_tests_pending": false,
+    "new_Native_calls_required": false,
+    "server_regression_tests": {
+      "testsRun": 3,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "successful": true,
+      "real_archived_fixture": "/home/user/Nmsdk-experiments/readbacks/Win8-all33-temporal-report-independent-reader4-20261130/restored-figures/report"
+    },
+    "fix_source_commit": "66a869be4622363cc57ba444b81cf61b89010be1",
+    "original_failed_publication_retained": true,
+    "corrected_report": {
+      "terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-temporal-report-source-links-fixed4-20261130.json",
+          "sha256": "4c77da743655e3ead90c3bde252d03699badd820bfdf41920c4f1e337eb7437e",
+          "size": 1574
+        },
+        "receipt": {
+          "kind": "timelearner_Win8_all33_temporal_report_source_links_corrected",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/4e/4e345497ad8d22f9e3cdc7dbb401e3f681323e7f55e2d1a2a3f565b457c8cc58",
+            "sha256": "4e345497ad8d22f9e3cdc7dbb401e3f681323e7f55e2d1a2a3f565b457c8cc58",
+            "bytes": 1057969
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/8e/8e9799cb2b9397afa1e79b600f6b74fe3bffea636b2453eb28efb9deb669dd9f",
+            "sha256": "8e9799cb2b9397afa1e79b600f6b74fe3bffea636b2453eb28efb9deb669dd9f",
+            "bytes": 275891484
+          },
+          "members": 5278,
+          "expanded_bytes": 799791894,
+          "source_catalogue": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicNsGen-Win8-all33-Soma-LT-report-publication-20261130.json",
+            "sha256": "3dfc560142afab218e77ede4e75f643a27b7a4de2d7f5e7b9fbb35fa86a40665",
+            "size": 1750
+          },
+          "source_commit": "66a869be4622363cc57ba444b81cf61b89010be1",
+          "Soma_trials": 283,
+          "LT_trials": 283,
+          "regression_tests": 3,
+          "HTML_local_links_verified": 1985,
+          "all_scientific_figure_and_observation_bytes_preserved": true,
+          "old_failed_report_preserved": true,
+          "manual_visual_QA_complete": false,
+          "independent_new_report_restore_pending": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "local_viewer": "/home/user/Nmsdk-experiments/readbacks/Win8-all33-temporal-report-source-links-fixed4-20261130/report/index.html",
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T18:14:48.640133+00:00"
+      },
+      "compression_files": [
+        {
+          "name": "bundle.json",
+          "bytes": 1057969
+        },
+        {
+          "name": "primary.tar.xz",
+          "bytes": 275891484
+        }
+      ]
+    }
+  },
+  "storage_limits": {
+    "M40_last_measured_free_GiB": 16.06201171875,
+    "M40_current_Native_floor_GiB": 16,
+    "do_not_start_additional_main_volume_writes_before_reset_control_closes": true,
+    "next_storage_action": "Verify and retire or offload closed already archived duplicate working outputs before another M40 job. Do not remove unique primary data or active SDK/runtime.",
+    "Jump12_minimum_free_GiB": 32
   }
 }
