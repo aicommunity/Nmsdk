@@ -58,7 +58,7 @@ def main():
     try:
         gate, protocol, pointer = helper.native_gate(data, a.gate_pointer, 11, adapter, a)
         need(protocol['kind'] == 'axone_local_m4_initialization_contract' and
-             protocol['protocol_id'] == 'P5-local-m4-initialization-v1' and
+             protocol['protocol_id'] in ('P5-local-m4-initialization-v1', 'P5-local-m4-initialization-v2') and
              protocol['model_calculate_called_by_tests'] is False, 'cold_protocol_required')
         runtime = read(gate/'runtime.json'); source = Path(runtime['windows_source_root']).resolve(strict=True)
         sys.path.insert(0, str(source))

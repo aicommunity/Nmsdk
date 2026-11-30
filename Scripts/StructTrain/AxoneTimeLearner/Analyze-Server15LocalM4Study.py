@@ -142,7 +142,7 @@ def main():
         gate, contract, pointer = helper.native_gate(data, args.gate_pointer, 12, adapter, args)
         prior, _, prior_pointer = helper.native_gate(data, args.canonical_pointer, 2, adapter, args)
         require(contract['kind'] == 'axone_local_m4_training_contract' and contract['protocol_id'] in
-                ('P5-local-m4-training-v4', 'P5-local-m4-training-v5')
+                ('P5-local-m4-training-v4', 'P5-local-m4-training-v5', 'P5-local-m4-training-v6')
                 and prior_pointer['manifest']['sha256'] == 'e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02', 'p5_contract_or_reference_changed')
         runtime = read(gate / 'runtime.json')
         source = Path(runtime['windows_source_root']).resolve(strict=True)
@@ -203,7 +203,7 @@ def main():
             initial_model = json.loads(raw_file('initial-model.json'))
             require(initial_model['valid'] is True and canonical(initial_model['model']) == initial_model['sha256'], 'p5_initial_full_model_invalid')
             is_managed = case['method'] == 'managed'
-            if contract['protocol_id'] == 'P5-local-m4-training-v5':
+            if contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6'):
                 cold = json.loads(raw_file('cold-initialization.json'))
                 if is_managed:
                     require(cold == {}, 'p5_managed_unexpected_feedback_initialization')
@@ -228,7 +228,7 @@ def main():
             index = study['index']
             expected_files = {'condition.json', 'initial-model.json.zlib', 'initial-feedforward.json.zlib',
                               'training.json.zlib', 'final-feedforward.json.zlib', 'evaluation-source-archive.json.zlib'}
-            if contract['protocol_id'] == 'P5-local-m4-training-v5':
+            if contract['protocol_id'] in ('P5-local-m4-training-v5', 'P5-local-m4-training-v6'):
                 expected_files.add('cold-initialization.json.zlib')
             expected_files |= {f'train{i}.{extension}.zlib' for i in range(len(index)) for extension in ('csv', 'json')}
             if not is_managed:

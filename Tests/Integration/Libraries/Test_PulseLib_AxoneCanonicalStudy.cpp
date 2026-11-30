@@ -360,8 +360,9 @@ TEST_P(AxoneLocalM4Study, ConstructsCompleteColdGraphWithoutCalculation){
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
         const auto raw=Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/"+QString::fromStdString(GetParam())+".json"));
         const auto c=Json(raw);Need(c["id"]==QString::fromStdString(GetParam()),"p5_cold_condition_identity");
-        const auto time=env->GetTime().GetTime();const auto identity=ConstructCold(c);
-        summary["time_before_s"]=time;summary["time_after_s"]=env->GetTime().GetTime();
+        const auto time=env->GetTime().GetTime();const auto seconds=env->GetTime().GetDoubleTime();
+        const auto identity=ConstructCold(c);
+        summary["time_before_s"]=seconds;summary["time_after_s"]=env->GetTime().GetDoubleTime();
         summary["physical_samples_observed"]=double(sampled);
         files.Write("condition.json",raw,false);files.Json("initial-model.json",identity);files.Json("cold-initialization.json",coldInitialization);
         Need(identity["valid"]==QJsonValue(true) && identity["diagnostics"].toArray().isEmpty(),"p5_cold_graph_invalid");
