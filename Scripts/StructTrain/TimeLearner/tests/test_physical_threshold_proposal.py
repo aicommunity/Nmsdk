@@ -4,7 +4,7 @@ import math
 import unittest
 
 from ..native_evidence import EvidenceError
-from ..physical_threshold_proposal import midgap_from_rows
+from ..physical_threshold_proposal import midgap_from_rows, propose_physical_same_matrix_threshold
 
 
 def rows(target=10., foils=(1., 2., 3., 4., 5., 6., 12.)):
@@ -14,6 +14,12 @@ def rows(target=10., foils=(1., 2., 3., 4., 5., 6., 12.)):
 
 
 class PhysicalThresholdProposalTest(unittest.TestCase):
+    def test_observation_reader_budget_is_explicit_and_finite(self):
+        for value in (True, 0, -1, 128*1024**2+1, math.inf, '64MiB'):
+            with self.subTest(value=value), self.assertRaises(EvidenceError):
+                propose_physical_same_matrix_threshold(None, None, None,
+                                                      maximum_observation_bytes=value)
+
     def test_rule_keeps_the_foil_above_target_as_a_proxy_false_positive(self):
         result = midgap_from_rows(rows())
         self.assertEqual(result['status'], 'candidate')
