@@ -85,13 +85,13 @@ def check_legacy_inventory(actual, expected):
     require(actual == expected, 'joint_legacy_payload_inventory_changed')
 
 
-def corrected_recognition_reference(args,data,adapter,helper,native_pointer,dendrite,dendritic_pointer):
+def corrected_recognition_reference(args,data,adapter,helper,native_pointer,dendrite,dendritic_pointer,digest_json):
     require(args.combined_foundation and args.recognition_reference_pointer and args.correction_protocol,
             'recognition_correction_requires_explicit_combined_scope')
     correction=read(args.correction_protocol)
     require(correction.get('kind')=='axone_foundation_recognition_reference_correction' and
             correction.get('schema_version')==1 and
-            correction.get('protocol_id')=='P2-foundation-recognition-reference-correction-v1' and
+            correction.get('protocol_id')=='P2-foundation-recognition-reference-correction-v2' and
             correction.get('corrected_auditor_sha256')==sha(Path(__file__).read_bytes()) and
             correction.get('foundation_native_manifest_sha256')==native_pointer['manifest']['sha256'] and
             correction.get('previous_reference_manifest_sha256')==dendritic_pointer['manifest']['sha256'] and
@@ -130,12 +130,28 @@ def corrected_recognition_reference(args,data,adapter,helper,native_pointer,dend
             recipe['reference_capture_producer_sha256']==correction['reference_capture_producer_sha256'],
             'recognition_correction_replacement_scope_changed')
     previous=read(dendrite/'result.json');new=read(reference/'result.json')
+    previous_runtime=read(dendrite/'runtime.json');new_runtime=read(reference/'runtime.json')
+    old_supervisor=Path(previous_runtime['windows_source_root'])/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py'
+    old_supervisor_sha=sha(old_supervisor.read_bytes());new_supervisor_sha=correction['reference_capture_producer_sha256']
+    permitted={'path':'build_flags.axon_supervisor_sha256','previous_sha256':old_supervisor_sha,
+               'replacement_sha256':new_supervisor_sha}
+    new_identity=copy.deepcopy(new_runtime['runtime_identity']);old_identity=previous_runtime['runtime_identity']
+    require(correction.get('permitted_runtime_identity_difference')==permitted and
+            old_identity['build_flags']['axon_supervisor_sha256']==old_supervisor_sha and
+            new_identity['build_flags']['axon_supervisor_sha256']==new_supervisor_sha and
+            digest_json(old_identity)==previous['runtime_fingerprint']==previous_runtime['runtime_fingerprint'] and
+            digest_json(new_identity)==new['runtime_fingerprint']==new_runtime['runtime_fingerprint'],
+            'recognition_correction_supervisor_difference_not_exactly_declared')
+    new_identity['build_flags']['axon_supervisor_sha256']=old_supervisor_sha
     require(new['source_commit']==previous['source_commit']=='9db86b414e900878efb9d8de376d986e8d8aedd5' and
-            new['runtime_fingerprint']==previous['runtime_fingerprint'] and
-            read(reference/'runtime.json')['source_closure']==read(dendrite/'runtime.json')['source_closure'],
+            new_identity==old_identity and
+            read(reference/'runtime-files-before.json')==read(dendrite/'runtime-files-before.json') and
+            new_runtime['source_closure']==previous_runtime['source_closure'],
             'recognition_correction_previous_sdk_or_runtime_not_identical')
     return reference,{'declaration_sha256':sha(args.correction_protocol.read_bytes()),
-                      'declaration':correction,'replacement_manifest_sha256':pointer['manifest']['sha256']}
+                      'declaration':correction,'replacement_manifest_sha256':pointer['manifest']['sha256'],
+                      'runtime_identity_only_declared_supervisor_changed':True,
+                      'complete_runtime_file_inventory_equal':True,'source_closure_equal':True}
 
 
 def main():
@@ -182,11 +198,11 @@ def main():
                 and dendritic_contract['kind'] == 'passive_dendritic_transfer_contract'
                 and dendritic_contract['protocol_id'] == 'P3-passive-transfer-v5', 'source_guard_baseline_changed')
         recognition_reference=dendrite;correction=None
+        sys.path.insert(0, str(source))
+        from Scripts.StructTrain.TimeLearner.runtime import source_closure,digest_json
         if args.recognition_reference_pointer is not None or args.correction_protocol is not None:
             recognition_reference,correction=corrected_recognition_reference(
-                args,data,adapter,helper,pointer,dendrite,dendritic_pointer)
-        sys.path.insert(0, str(source))
-        from Scripts.StructTrain.TimeLearner.runtime import source_closure
+                args,data,adapter,helper,pointer,dendrite,dendritic_pointer,digest_json)
         require(source_closure(source) == runtime['source_closure'], 'source_guard_sdk_changed')
         for record in contract['source_records']:
             path = (source/record['workspace_path']).resolve(strict=True)

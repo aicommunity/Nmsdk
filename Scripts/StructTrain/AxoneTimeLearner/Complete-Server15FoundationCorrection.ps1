@@ -41,8 +41,8 @@ try {
     if((Get-FileHash -LiteralPath $seal).Hash.ToLowerInvariant() -ne $sealSha -or
        (Get-FileHash -LiteralPath $Auditor).Hash.ToLowerInvariant() -ne $AuditorSha256 -or
        (Get-FileHash -LiteralPath $CorrectionProtocol).Hash.ToLowerInvariant() -ne $CorrectionProtocolSha256){throw 'Declared producer or correction changed'}
-    $sourceOutput="$data\Experiments\$id-source-analysis-02";$joinOutput="$data\Experiments\$id-integration-analysis-01"
-    foreach($p in @($sourceOutput,$joinOutput,"$data\Seals\$id-source-analysis-02","$data\Seals\$id-integration-analysis-01")){
+    $sourceOutput="$data\Experiments\$id-source-analysis-03";$joinOutput="$data\Experiments\$id-integration-analysis-01"
+    foreach($p in @($sourceOutput,$joinOutput,"$data\Seals\$id-source-analysis-03","$data\Seals\$id-integration-analysis-01")){
         if(Test-Path -LiteralPath $p){throw 'Existing analysis namespace requires separate inspection'}
     }
     Copy-Item -LiteralPath $PSCommandPath -Destination "$output\controller-producer.ps1";Save-State
@@ -55,11 +55,11 @@ try {
         --recognition-reference-pointer "$data\Seals\historical-recognition-reference-full-9db86b41-01\pointer.archive.json" `
         --correction-protocol $CorrectionProtocol --archive-adapter $seal --archive-adapter-sha256 $sealSha `
         --gate-helper $helper --gate-helper-sha256 $helperSha --output $sourceOutput
-    Close-Analysis $sourceOutput "$id-source-analysis-02" $LASTEXITCODE
+    Close-Analysis $sourceOutput "$id-source-analysis-03" $LASTEXITCODE
     $state.status='joining_source_and_passive_audits';Save-State
     & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Analyze-Server15FoundationIntegration.py" `
         --data-root $data --archive-id $archive --gate-pointer "$data\Seals\$id\pointer.archive.json" `
-        --source-analysis-pointer "$data\Seals\$id-source-analysis-02\pointer.archive.json" `
+        --source-analysis-pointer "$data\Seals\$id-source-analysis-03\pointer.archive.json" `
         --passive-analysis-pointer "$data\Seals\$id-passive-analysis-01\pointer.archive.json" `
         --archive-adapter $seal --archive-adapter-sha256 $sealSha --gate-helper $helper --gate-helper-sha256 $helperSha --output $joinOutput
     Close-Analysis $joinOutput "$id-integration-analysis-01" $LASTEXITCODE
