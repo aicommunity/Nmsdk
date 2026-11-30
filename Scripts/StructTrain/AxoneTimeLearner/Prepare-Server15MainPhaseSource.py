@@ -8,6 +8,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
@@ -22,6 +23,7 @@ BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/';PROTOCOLS=BASE+'pr
 OWN=[SCRIPTS+n for n in ('Prepare-Server15MainPhaseSource.py','main_canonical_phase.py','run_main_axone_case.py',
     'run_main_axone_canonical_case.py','test_main_phase_dispatch.py','bind_main_axone_training.py',
     'Analyze-Server15MainTraining.py','main_training_audit.py','main_evaluation_lineage.py',
+    'test_main_execution.py','main_execution_budget.py','main_capacity.py',
     'Analyze-Server15LocalFeedbackM4Control.py','Run-Server15NativeGate.py','Seal-Server15Attempt.py')]
 OWN+=['Docs/StructTrain/AxoneTimeLearner/MainPhaseDispatchProtocol.ru.md']
 
@@ -107,7 +109,14 @@ def main():
         env=dict(os.environ,AXONE_MAIN_EXECUTION_TEST_ROOT=str(test_root),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source))
         test=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_main_phase_dispatch.py')],capture_output=True,env=env,timeout=600)
         (out/'unit.stdout.log').write_bytes(test.stdout);(out/'unit.stderr.log').write_bytes(test.stderr)
-        need(test.returncode==0,'main_phase_metadata_units_failed:'+test.stderr.decode(errors='replace')[-4000:])
+        need(test.returncode==0 and b'Ran 10 tests' in test.stderr and b'skipped=' not in test.stderr,
+            'main_phase_metadata_units_failed:'+test.stderr.decode(errors='replace')[-4000:])
+        regression=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_main_execution.py')],
+            capture_output=True,env=env,timeout=600)
+        (out/'resource.stdout.log').write_bytes(regression.stdout);(out/'resource.stderr.log').write_bytes(regression.stderr)
+        count=re.search(rb'Ran (\d+) tests',regression.stderr)
+        need(regression.returncode==0 and count is not None and int(count[1])>0 and b'skipped=' not in regression.stderr,
+            'main_phase_resource_regressions_failed:'+regression.stderr.decode(errors='replace')[-4000:])
         for name,raw in generated.items():
             need(len(raw)<=1024**2,'main_phase_contract_too_large')
             target=out/'generated'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
@@ -115,6 +124,7 @@ def main():
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(generated):z.writestr(name,generated[name])
         result.update(analysis_complete=True,parsed_python=parsed,metadata_unit_tests=10,actual_declared_cases=260,
+            resource_regression_tests=int(count[1]),
             canonical_cases=60,heterogeneous_cases=200,native_declarations_checked=10,
             contracts=[{'workspace_path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for name,raw in generated.items()],
             bundle={'path':str(bundle),'bytes':bundle.stat().st_size,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest()})
