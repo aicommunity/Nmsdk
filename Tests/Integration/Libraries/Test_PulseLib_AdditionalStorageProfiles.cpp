@@ -324,9 +324,12 @@ void CompareLegacyWaveforms(StorageProfileSpec recipe,const char* legacy,bool br
         neuron->NumDendriteMembranePartsVec=branch?std::vector<int>{4}:std::vector<int>{1,2,3,4};
         neuron->Build();neuron->Init();CheckTreeFrequency(neuron,2000);
         ASSERT_FALSE(neuron->GetComponent("LTMembrane",true));
+        ASSERT_TRUE(neuron->LTZone);neuron->LTZone->Threshold=recipe.initialThreshold;
     }
     CheckPhysics(rebuilt,recipe);
-    ASSERT_EQ(BodyPhysics(original),BodyPhysics(rebuilt))<<"legacy and private-image parameters differ";
+    ASSERT_EQ(BodyPhysics(original),BodyPhysics(rebuilt))
+        <<"legacy="<<QJsonDocument(BodyPhysics(original)).toJson(QJsonDocument::Compact).constData()
+        <<" private="<<QJsonDocument(BodyPhysics(rebuilt)).toJson(QJsonDocument::Compact).constData();
     for(int protocol=0;protocol<3;++protocol)
     {
         const auto a=ProfileWaveform(original,branch,protocol),b=ProfileWaveform(rebuilt,branch,protocol);
