@@ -300,7 +300,7 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 # output and frozen input references. Keep their cases in the executable for
 # those gates, without starting hours of experiments through generic CTest.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
-    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*)
+    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*)
 set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
 
 add_executable(PulseLibIntervalTuner

@@ -39,6 +39,7 @@ OBSERVATION_COUNTS = {
     "axone_common_conditions_contract": 14,
     "axone_canonical_pilot_contract": 2,
     "axone_local_m4_training_contract": 12,
+    "axone_local_m4_evaluation_contract": 12,
     "axone_canonical_metadata_contract": 1,
     "passive_dendritic_transfer_contract": 36,
     "axone_qt_json_immutability_contract": 13,
