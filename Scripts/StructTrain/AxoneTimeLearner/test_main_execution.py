@@ -157,7 +157,8 @@ class GateHookForwarding(DirectoryTest):
         source = self.root/'source'; source.mkdir()
         runtime = self.root/'runtime'; runtime.mkdir(); exe = runtime/'never-executed.exe'; exe.write_bytes(b'fixture, not an executable')
         manifest = self.root/'runtime.json'
-        manifest.write_text(json.dumps(dict(windows_source_root=str(source), source_closure={'fixture': True})), encoding='utf-8')
+        manifest.write_text(json.dumps(dict(windows_source_root=str(source), source_closure={'fixture': True},
+            loader_environment={name: os.environ.get(name) for name in ('PATH', 'QT_PLUGIN_PATH', 'QT_QPA_PLATFORM')})), encoding='utf-8')
         spec = dict(kind='timelearner_native_test_gate', schema_version=7, runtime_manifest=str(manifest), source_root=str(source),
             expected_test_ids=['P4MainPlan.AdmitsCanonicalNs'], maximum_wall_seconds=1., asan_options='',
             cooperative_runtime_capture=True, process_limits=dict(memory_bytes=32*1024**2, maximum_processes=1),
