@@ -29,15 +29,16 @@ def analyze(data,path,seal,output):
             h.need(Path(__file__).with_name(name).read_bytes().replace(b'\r\n',b'\n')==
                 (source/(h.SCRIPTS+name)).read_bytes().replace(b'\r\n',b'\n'),'local_eval_reader_differs_from_declared_source')
         index=h.read(source/(e.RUNTIME+'conditions.json'));config=h.source_document(source,declared,index['configurations'][case_id])
-        original=h.source_document(source,declared,config['training_source_configuration_record'])
-        corpus=h.source_document(source,declared,config['corpus_record']);e.validate(config,original,corpus)
-        inputs=h.source_document(source,declared,config['training_inputs_record'])
+        checked=e.runtime_configuration(source,config,declared);corpus=checked['corpus'];inputs=checked['inputs']
+        source_commit=h.read(native['gate']/'runtime.json')['source_closure']['root']['head']
+        e.bound_admission(source,source,source_commit,data,config['declaration_admission'],seal)
         parent=e.parent(data,h.member(data,inputs['native_pointer_relative']),h.member(data,inputs['analysis_pointer_relative']),
                         h.member(data,inputs['cold_analysis_pointer']['archive_relative']),seal)
         h.need(parent['span']==config['span_ms'] and inputs['native_pointer_sha256']==e.record(parent['native']['pointer_path'])['sha256'] and
             inputs['analysis_pointer_sha256']==e.record(parent['analysis_path'])['sha256'] and
             inputs['native_manifest_sha256']==parent['native']['pointer']['manifest']['sha256'] and
-            inputs['analysis_manifest_sha256']==parent['analysis_pointer']['manifest']['sha256'],'local_eval_bound_parent_changed')
+            inputs['analysis_manifest_sha256']==parent['analysis_pointer']['manifest']['sha256'] and
+            e.pointer_record(data,parent['cold_path'],parent['cold_pointer'])==inputs['cold_analysis_pointer'],'local_eval_bound_parent_changed')
         rows=[row for row in inputs['cases'] if row['id']==case_id];h.need(len(rows)==1,'local_eval_bound_condition_missing');binding=rows[0]
         codec=h.load('all_span_eval_reader_codec',source/(h.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         actual=e.training_entry(data,parent,case_id,codec)
@@ -87,7 +88,9 @@ def analyze(data,path,seal,output):
             calibration=frames['calibration'],independent_counts=frames['independent_counts'],historical_counts=frames['historical_counts'],
             terminal_packet_extra_test_windows=frames['terminal_packet_extra_test_windows'],terminal_packet_loss_test_windows=frames['terminal_packet_loss_test_windows'],
             cold_target_replay_all_samples_equal=True,label_corrections=frames['label_corrections'],archive_checks=archives,
-            native_pointer_relative=Path(path).resolve().relative_to(data).as_posix(),source_commit=h.read(native['gate']/'runtime.json')['source_closure']['root']['head'])
+            native_pointer_relative=Path(path).resolve().relative_to(data).as_posix(),source_commit=source_commit,
+            training_source_configuration_record=config['training_source_configuration_record'],
+            declaration_admission_manifest_sha256=config['declaration_admission']['manifest_sha256'])
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
     (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','case_id','actual_evaluation_windows','error')}))

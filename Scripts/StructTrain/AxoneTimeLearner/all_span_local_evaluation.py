@@ -30,7 +30,8 @@ PLAN_TESTS=('DeclaresExactlyFiftyCasesAndMatchingFiveCorpora','SourceDeclaration
     'TrueFlagDoesNotTurnASourceDeclarationIntoARuntimeCondition','RejectsChangedSpanAndCopiedInputVector',
     'RejectsUnboundRuntimeProjectionBeforeNetworkConstruction')
 OWN=[SCRIPTS+n for n in ('all_span_local_evaluation.py','Prepare-Server15AllSpanEvaluationSource.py',
-    'Analyze-Server15AllSpanLocalEvaluation.py','run_all_span_local_evaluation_case.py','main_evaluation_claim.py',
+    'Analyze-Server15AllSpanLocalEvaluation.py','Analyze-Server15AllSpanLocalEvaluationSummary.py',
+    'run_all_span_local_evaluation_case.py','main_evaluation_claim.py',
     'main_evaluation_lineage.py','main_evaluation_audit.py','main_training_audit.py','main_capacity.py','main_execution_budget.py',
     'bind_main_axone_training.py','Analyze-Server15CanonicalStudy.py','Analyze-Server15LocalM4Study.py',
     'Run-Server15NativeGate.py','Seal-Server15Attempt.py')]
@@ -70,6 +71,44 @@ def validate(c,training,corpus,source=False):
                      'local_eval_source_has_no_parent_data')
     else:h.need(isinstance(c['training_inputs_record'],dict) and isinstance(c['training_condition_record'],dict) and
                 re.fullmatch('[0-9a-f]{64}',c['training_condition_sha256']),'local_eval_bound_training_required')
+
+def source_projection(config):
+    """Remove only declared runtime bindings; all design fields must survive."""
+    projected=deepcopy(config)
+    for name in ('source_prototype_record','binding_source_commit','execution_limits','resource_forecast_basis',
+                 'capacity_policy','dispatch_claim_directory','declaration_admission','external_data_inputs'):
+        projected.pop(name,None)
+    projected.update(kind=SOURCE_KIND,runtime_execution_allowed=False,training_condition_record=None,
+                     training_condition_sha256=None,training_inputs_record=None)
+    return projected
+
+def runtime_configuration(source,config,declared=None):
+    def document(record0):
+        if declared is not None:return h.source_document(source,declared,record0)
+        h.need(source_record(source,record0['workspace_path'])==record0,'local_eval_runtime_document_changed')
+        return h.read(h.member(source,record0['workspace_path']))
+    prototype=document(config['source_prototype_record'])
+    h.need(source_projection(config)==prototype,'local_eval_runtime_design_changed_since_declaration')
+    original=document(config['training_source_configuration_record']);corpus=document(config['corpus_record'])
+    validate(prototype,original,corpus,True);validate(config,original,corpus)
+    inputs=document(config['training_inputs_record']);training=document(config['training_condition_record'])
+    span=config['span_ms'];ids=[r['id'] for r in inputs['cases']]
+    h.need(inputs['kind']=='axone_all_spans_local_m4_evaluation_inputs' and inputs['schema_version']==1 and
+        inputs['parent_analysis_complete'] is True and inputs['span_ms']==span and
+        inputs['training_protocol_id']==f'P5-all-spans-local-m4-training-span{span}-v1' and
+        len(ids)==len(set(ids))==10 and config['id'] in ids and
+        all(re.fullmatch('span'+str(span)+r'_[a-z_]+',name) for name in ids) and
+        inputs['corpus_sha256']==config['corpus_sha256']==config['corpus_record']['canonical_lf_sha256'],
+        'local_eval_runtime_inputs_scope_changed')
+    h.need(h.sha((source/config['training_condition_record']['workspace_path']).read_bytes())==config['training_condition_sha256'],
+           'local_eval_runtime_training_condition_changed')
+    return {'prototype':prototype,'original':original,'corpus':corpus,'inputs':inputs,'training':training}
+
+def require_runtime_dependencies(config,declared):
+    for field in ('source_prototype_record','training_source_configuration_record','corpus_record','training_inputs_record','training_condition_record'):
+        record0=config[field]
+        h.need(isinstance(record0,dict) and declared.get(record0['workspace_path'])==record0,
+               'local_eval_named_runtime_dependency_missing:'+field)
 
 def source_names(root):
     manifest=h.read(root/(TRAIN+'manifest.json'))
@@ -137,7 +176,8 @@ def parent(data,native_path,analysis_path,cold_path,seal):
     h.need(analysis['kind']=='axone_all_spans_local_m4_training_analysis' and analysis['analysis_complete'] is True and
         analysis['span_ms']==protocol['span_ms'] and analysis['native_cases']==11 and len(analysis['conditions'])==10 and
         analysis['native_manifest_sha256']==pointer['manifest']['sha256'] and analysis['native_pointer_sha256']==record(native_path)['sha256'] and
-        analysis['source_closure']==runtime['source_closure'] and analysis['producer_sha256']==record(source/(SCRIPTS+'Analyze-Server15LocalM4Study.py'))['sha256'],
+        analysis['source_closure']==runtime['source_closure'] and analysis['calibration_and_test_executed'] is False and
+        analysis['producer_sha256']==record(source/(SCRIPTS+'Analyze-Server15LocalM4Study.py'))['sha256'],
         'local_eval_parent_analysis_scope_or_producer')
     cp=h.verified_pointer(data,cold_path,seal,False);cold=h.read(h.member(data,cp['attempt_relative'])/'result.json')
     h.need(cold['kind']=='axone_all_spans_local_m4_initialization_analysis' and cold['analysis_complete'] is True and cold['native_cases']==50 and
@@ -236,7 +276,7 @@ def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_dire
             'corpus_sha256':h.sha((source/corpus_name).read_bytes()),'cases':entries,'models_executed':False}
         name=RUNTIME+f'inputs/span{span}.json';write(files,output,name,value)
         inputs_records[span]=source_record(output,name);input_values[span]=value
-    configurations={}
+    configurations={};bound_values={}
     for case_id,(prototype_record,prototype) in sorted(prototypes.items()):
         span=prototype['span_ms'];p=parents[span];item=resolved[case_id];training=item['condition']
         original=h.read(source/prototype['training_source_configuration_record']['workspace_path']);projected=deepcopy(training)
@@ -260,12 +300,15 @@ def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_dire
         h.need(len({r['path'] for r in c['external_data_inputs']})==7 and all(0<r['bytes']<=64*1024**2 for r in c['external_data_inputs']) and
                sum(r['bytes'] for r in c['external_data_inputs'])<=128*1024**2-4096,'local_eval_external_input_envelope')
         validate(c,original,h.read(source/c['corpus_workspace_path']));name=RUNTIME+case_id+'.json';write(files,output,name,c)
-        configurations[case_id]=source_record(output,name)
+        configurations[case_id]=source_record(output,name);bound_values[case_id]=c
     write(files,output,RUNTIME+'conditions.json',{'kind':'axone_all_spans_local_m4_evaluation_index','schema_version':1,
         'runtime_execution_allowed':True,'protocol_id':PROTOCOL,'configurations':configurations,'bound_condition_ids':sorted(configurations),
         'training_inputs_records':{str(k):v for k,v in inputs_records.items()},'models_executed':False})
     names=source_names(source)+[r['workspace_path'] for r in source_manifest['condition_records']]+[SOURCE+'manifest.json']+list(files)
+    names += [BASE+'P5/all-spans-local-m4-runtime-v1/'+case_id+'.json' for case_id in configurations]
     records=[source_record(output if name in files else source,name) for name in sorted(set(names))]
+    declared={r['workspace_path']:r for r in records}
+    for c in bound_values.values():require_runtime_dependencies(c,declared)
     write(files,output,BASE+'protocols/'+PROTOCOL+'.json',{'kind':'axone_all_spans_local_m4_evaluation_contract','schema_version':1,
         'protocol_id':PROTOCOL,'runtime_execution_allowed':True,'test_target':'Test_PulseLib_StorageComponents','source_records':records,
         'expected_test_ids':[TEST_PREFIX+k for k in sorted(configurations)],'bound_condition_ids':sorted(configurations),
@@ -273,6 +316,11 @@ def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_dire
         'declaration_admission_manifest_sha256':admitted['manifest']['sha256'],'production_library_trees':trees,
         'models_executed_by_binder':False,'scientific_result':None})
     return files
+
+def bound_admission(source,objects,commit,data,record0,seal):
+    path=h.member(data,record0['archive_relative']);pointer,trees=admission(source,objects,commit,data,path,seal)
+    h.need(pointer_record(data,path,pointer)==record0,'local_eval_bound_admission_changed')
+    return pointer,trees
 
 def evaluation_case(data,path,seal):
     pointer=h.verified_pointer(data,path,seal,True);gate=h.member(data,pointer['attempt_relative']);verdict=h.read(gate/'result.json')

@@ -42,10 +42,8 @@ def main():
     config_record=index['configurations'][a.condition_id]
     h.need(e.source_record(source,config_record['workspace_path'])==config_record,'local_eval_dispatch_configuration_changed')
     config=h.read(source/config_record['workspace_path'])
-    original=h.read(source/config['training_source_configuration_record']['workspace_path']);corpus=h.read(source/config['corpus_workspace_path'])
-    e.validate(config,original,corpus);limits=config['execution_limits'];validate_limits(limits)
-    h.need(e.source_record(source,config['training_inputs_workspace_path'])==config['training_inputs_record'],'local_eval_dispatch_inputs_changed')
-    inputs=h.read(source/config['training_inputs_workspace_path']);seal=h.load('local_eval_dispatch_archive',source/(h.SCRIPTS+'Seal-Server15Attempt.py'))
+    checked=e.runtime_configuration(source,config);limits=config['execution_limits'];validate_limits(limits)
+    inputs=checked['inputs'];seal=h.load('local_eval_dispatch_archive',source/(h.SCRIPTS+'Seal-Server15Attempt.py'))
     data,marker,_=seal.root_identity(a.data_root,h.ARCHIVE)
     h.need(config['archive_id']==h.ARCHIVE and Path(config['data_root']).resolve(strict=True)==data,'local_eval_dispatch_data_root')
     parent=e.parent(data,h.member(data,inputs['native_pointer_relative']),h.member(data,inputs['analysis_pointer_relative']),
@@ -54,7 +52,9 @@ def main():
     actual=e.training_entry(data,parent,a.condition_id,codec);matches=[r for r in inputs['cases'] if r['id']==a.condition_id]
     h.need(len(matches)==1 and matches[0]==actual['entry'] and config['span_ms']==parent['span'] and
            config['training_condition_sha256']==h.sha(actual['condition_raw']),'local_eval_dispatch_parent_changed')
-    h.verified_pointer(data,h.member(data,config['declaration_admission']['archive_relative']),seal,True)
+    e.bound_admission(source,source,a.root_commit,data,config['declaration_admission'],seal)
+    h.need(e.pointer_record(data,parent['cold_path'],parent['cold_pointer'])==inputs['cold_analysis_pointer'],
+           'local_eval_dispatch_bound_cold_pointer_changed')
     protocol=h.read(source/(h.BASE+'protocols/'+e.PROTOCOL+'.json'))
     h.need(protocol['kind']=='axone_all_spans_local_m4_evaluation_contract' and protocol['runtime_execution_allowed'] is True and
         protocol['one_guarded_condition_per_process_required'] is True and protocol['maximum_evaluation_windows']==317 and

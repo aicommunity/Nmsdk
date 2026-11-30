@@ -95,6 +95,54 @@ def main():
         admission=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v1.json'])
         need(len(gate.declared_tests(admission,'','all'))==5,'P6_five_metadata_checks_not_declared')
         result['checks'].append({'id':'declare_five_Cpp_decoder_checks_without_model','passed':True})
+        # Runtime-schema and aggregation unit data below contain no fabricated
+        # native-pass documents or successful provenance fixtures.
+        bridge=deepcopy(first_case);runtime_name=BASE+'P5/all-spans-local-m4-runtime-v1/'+first_case['id']+'.json';bootstrap(runtime_name)
+        bridge.update(kind=gen.RUNTIME_KIND,runtime_execution_allowed=True,
+            source_prototype_record=gen.source_record(out/'generated',gen.SOURCE+first_case['id']+'.json'),
+            training_condition_record=gen.source_record(source,runtime_name),training_condition_sha256=gen.record(source/runtime_name)['sha256'],
+            training_inputs_record={'workspace_path':'unit-schema/inputs.json','canonical_lf_bytes':1,'canonical_lf_sha256':'0'*64},
+            binding_source_commit=a.root_commit,execution_limits={},resource_forecast_basis={},capacity_policy={},
+            dispatch_claim_directory='unit-schema',declaration_admission={},external_data_inputs=[])
+        need(gen.source_projection(bridge)==first_case,'P6_runtime_projection_lost_source_fields')
+        result['checks'].append({'id':'runtime_projection_retains_exact_source_design','passed':True})
+        changed=deepcopy(bridge);changed['source_isi_s'][0]=math.nextafter(changed['source_isi_s'][0],math.inf)
+        need(gen.source_projection(changed)!=first_case,'P6_runtime_projection_hid_physical_change')
+        result['checks'].append({'id':'runtime_projection_preserves_one_ULP_input_change','passed':True})
+        dependencies={bridge[field]['workspace_path']:bridge[field] for field in
+            ('source_prototype_record','training_source_configuration_record','corpus_record','training_inputs_record','training_condition_record')}
+        gen.require_runtime_dependencies(bridge,dependencies);dependencies.pop(runtime_name)
+        try:gen.require_runtime_dependencies(bridge,dependencies)
+        except RuntimeError as error:need(str(error)=='local_eval_named_runtime_dependency_missing:training_condition_record','P6_missing_dependency_wrong_refusal')
+        else:raise RuntimeError('P6_runtime_training_config_missing_from_protocol_was_accepted')
+        result['checks'].append({'id':'reject_missing_named_runtime_training_configuration','passed':True})
+        summary=load(source/SCRIPTS/'Analyze-Server15AllSpanLocalEvaluationSummary.py','all_span_eval_source_summary')
+        unit_rows=[];configurations={c['id']:c for c in prototypes}
+        for c in prototypes:
+            trained=c['method']=='managed';span=c['span_ms'];case_id=c['id']
+            counts={'TP':1,'FP':0,'FN':0,'TN':256,'target_trials_with_outside_spikes':0}
+            historical=dict(counts,TN=7)
+            unit_rows.append({'case_id':case_id,'span_ms':span,'method':c['method'],'role':c['role'],'plasticity_enabled':c['plasticity_enabled'],
+                'source_corpus_sha256':c['corpus_sha256'],'training_complete':trained,'training_state':'Exact' if trained else 'OutsideTolerance',
+                'calibration':{'confirmed':True,'state':'Confirmed','threshold':.1},'classifier_accepted_before_test':trained,
+                'diagnostic_evaluation':not trained,'actual_evaluation_windows':317,'actual_samples':317*30001,
+                'independent_counts':counts,'historical_counts':historical,'cold_target_replay_all_samples_equal':True,'label_corrections':[],
+                'terminal_packet_extra_test_windows':0,'terminal_packet_loss_test_windows':0,
+                'parent_native_manifest_sha256':hashlib.sha256(('unit-native-'+str(span)).encode()).hexdigest(),
+                'parent_analysis_manifest_sha256':hashlib.sha256(('unit-analysis-'+str(span)).encode()).hexdigest()})
+        joined=summary.values(configurations,unit_rows)
+        need(joined['condition_count']==50 and joined['classifiers_accepted']==10 and joined['diagnostic_outcomes']==40 and
+             joined['actual_windows']==15850 and joined['inferential_pooling_performed'] is False,'P6_summary_lost_negative_outcomes')
+        result['checks'].append({'id':'aggregate_fifty_metric_rows_preserving_forty_negative_training_units','passed':True})
+        promoted=deepcopy(unit_rows);r=next(r for r in promoted if not r['training_complete']);r.update(classifier_accepted_before_test=True,diagnostic_evaluation=False)
+        for label,rows0,reason in (
+            ('missing_condition',unit_rows[:-1],'local_eval_summary_all_fifty_required'),
+            ('duplicate_condition',unit_rows[:-1]+[unit_rows[0]],'local_eval_summary_all_fifty_required'),
+            ('negative_training_promoted',promoted,'local_eval_summary_false_acceptance_or_correction')):
+            try:summary.values(configurations,rows0)
+            except RuntimeError as error:need(str(error)==reason,'P6_summary_wrong_refusal:'+label)
+            else:raise RuntimeError('P6_summary_accepted_'+label)
+            result['checks'].append({'id':'reject_summary_'+label,'passed':True})
         seal=load(source/SCRIPTS/'Seal-Server15Attempt.py','all_span_eval_source_archive')
         for label,native in (('canonical_two','canonical-pilot-full-379222ec-01'),('common_fourteen','common-conditions-full-89d084b1-01')):
             try:
@@ -113,11 +161,11 @@ def main():
         except ValueError as error:need(str(error)=='main_eval_primary_already_claimed_no_retry','P6_claim_wrong_refusal')
         else:raise RuntimeError('P6_metadata_change_released_primary_claim')
         result['checks'].append({'id':'metadata_change_cannot_repeat_local_P6_primary_unit','passed':True})
-        need(len(result['checks'])==10 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
+        need(len(result['checks'])==17 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
         bundle=out/'all-span-local-evaluation-source-v1.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)
-        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,tests_run=10,skipped=0,errors=0,
+        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,tests_run=17,skipped=0,errors=0,
             condition_count=50,maximum_evaluation_windows=15850,files=sorted(first),replay_bytewise_equal=True,
             bundle={'path':str(bundle),'bytes':bundle.stat().st_size,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest()})
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
