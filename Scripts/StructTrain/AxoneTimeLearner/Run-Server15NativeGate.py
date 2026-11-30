@@ -15,6 +15,9 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_foundation_integration_contract": 143,
+    "axone_source_binding_integration_contract": 107,
+    "axone_binding_identity_contract": 74,
     "axone_event_assignment_contract": 10, "axone_factory_diagnostic_contract": 9,
     "axone_local_timing_rule_contract": 11, "axone_regeneration_comparison_contract": 54,
     "axone_historical_source_clock_contract": 15, "axone_stabilized_burst_contract": 60,
@@ -35,10 +38,13 @@ OBSERVATION_COUNTS = {
     "axone_common_input_corpus_contract": 10,
     "axone_common_conditions_contract": 14,
     "axone_canonical_pilot_contract": 2,
+    "axone_local_m4_training_contract": 12,
+    "axone_local_m4_evaluation_contract": 12,
     "axone_canonical_metadata_contract": 1,
     "passive_dendritic_transfer_contract": 36,
     "axone_qt_json_immutability_contract": 13,
     "axone_uniform_node_profile_contract": 4,
+    "axone_typed_source_guard_contract": 40,
     "axone_native_readout_contract": 16,
     "axone_native_readout_v2_contract": 17,
     "axone_network_archive_contract": 47,
