@@ -1,0 +1,60 @@
+{
+  "kind": "timelearner_manual_native_waveform_visual_QA",
+  "schema_version": 1,
+  "UTC": "2026-11-30T11:20:26.827929+00:00",
+  "primary_catalogue": {
+    "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Ns-Gen-rejected-basin-waveforms-20261130.json",
+    "sha256": "e9a73e3c8b67b1eaa43eed86029b61d90f75c0c4d3b9f1d73f9ef22aa5cdd638",
+    "size": 1207
+  },
+  "source_jobs": [
+    "stockgen-ns-classic-m40-20261130",
+    "stockgen-ns-branch-m40-20261130"
+  ],
+  "views": [
+    {
+      "cache_relative": "cache/timelearner/Ns-Gen-rejected-basin-waveforms-analysis4-20261130/figures/stockgen-ns-classic-m40-20261130-group-000012.png",
+      "bytes": 366614,
+      "sha256": "8d6e47638e92218703780daaaecbcf316f4041a84355d8f2ae7d2a69e1ef9f10",
+      "manually_viewed": true,
+      "axes_and_actual_stimulus_overlay_readable": true,
+      "native_units_not_claimed_as_SI": true,
+      "finding": "First two source impulses have one visible combined maximum; later assigned maxima are separate. Original ambiguous assignment is consistent with the selected contract for this case."
+    },
+    {
+      "cache_relative": "cache/timelearner/Ns-Gen-rejected-basin-waveforms-analysis4-20261130/figures/stockgen-ns-branch-m40-20261130-group-000024.png",
+      "bytes": 362580,
+      "sha256": "fe13052387ee4a3482c7b10bc8483c3581ee5f14a3ab17794014a47758828b95",
+      "manually_viewed": true,
+      "axes_and_actual_stimulus_overlay_readable": true,
+      "native_units_not_claimed_as_SI": true,
+      "finding": "First two source impulses have one visible combined maximum; omissions change its amplitude and location. Their difference curves are not treated as isolated physical impulse responses."
+    },
+    {
+      "cache_relative": "cache/timelearner/Ns-Gen-rejected-basin-waveforms-analysis4-20261130/figures/stockgen-ns-classic-m40-20261130-group-000030.png",
+      "bytes": 368063,
+      "sha256": "6085f99e1ce2489f6f2e0a90082c88a4f6a966cc25849b3b44886b10cac75454",
+      "manually_viewed": true,
+      "axes_and_actual_stimulus_overlay_readable": true,
+      "native_units_not_claimed_as_SI": true,
+      "finding": "Input1 case has one combined early maximum, with distinct later maxima. The full/repeated responses agree visually."
+    },
+    {
+      "cache_relative": "cache/timelearner/Ns-Gen-rejected-basin-waveforms-analysis4-20261130/figures/stockgen-ns-branch-m40-20261130-group-000032.png",
+      "bytes": 250632,
+      "sha256": "8139936c5ec65e8340bfc190e103eda83af81f9184a327110d84d6fd8d5adb89",
+      "manually_viewed": true,
+      "axes_and_actual_stimulus_overlay_readable": true,
+      "native_units_not_claimed_as_SI": true,
+      "finding": "Full soma response still rises at the end of the 1.8 s recording; no closed maximum is observed. Clipped status is supported; no predicted peak is substituted."
+    }
+  ],
+  "figures_reviewed": 4,
+  "figures_total": 9,
+  "remaining_views_unreviewed": true,
+  "criterion_changed": false,
+  "assigned_impulse_not_replaced_by_burst_maximum": true,
+  "physical_infeasibility_not_proven": true,
+  "source_observations_unchanged": true,
+  "scientific_verdict": null
+}
