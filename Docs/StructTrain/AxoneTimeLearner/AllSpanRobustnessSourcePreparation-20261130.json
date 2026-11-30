@@ -6,11 +6,11 @@
   "native_controller_started": false,
   "runtime_binding_created": false,
   "cpp_compiled_or_native_tests_executed": false,
-  "root_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
-  "producer_sha256": "2070dadcb1bb6e3a4d92a61a5e643f3060fe909fc246931b938ba34fe94c7ac7",
+  "root_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+  "producer_sha256": "2d93fef20d6cedfa1e97f324d0105f01e89dd59fbd7eb4bce5633234ad089cac",
   "checks": [
     {
-      "id": "reproduce_five_corpora_and_manifest_exact_bytes",
+      "id": "reproduce_five_corpora_manifest_and_native_contract_exact_bytes",
       "passed": true
     },
     {
@@ -80,71 +80,115 @@
     {
       "id": "independent_span480_data_and_stream_invariants",
       "passed": true
+    },
+    {
+      "id": "ten_declared_native_ids_match_actual_cpp_and_gate",
+      "passed": true
+    },
+    {
+      "id": "native_contract_binds_exact_source_bytes_without_executing_cpp",
+      "passed": true
     }
   ],
-  "python_ast_checked": 4,
+  "python_ast_checked": 5,
   "source_records": [
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15RobustnessSource.py",
-      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
-      "bytes": 6422,
-      "sha256": "2070dadcb1bb6e3a4d92a61a5e643f3060fe909fc246931b938ba34fe94c7ac7"
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+      "bytes": 8249,
+      "sha256": "2d93fef20d6cedfa1e97f324d0105f01e89dd59fbd7eb4bce5633234ad089cac"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_all_span_robustness_source.py",
-      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
-      "bytes": 14825,
-      "sha256": "620be2156a9211f7bb3babf4f2b5a030a98b351112bc2b37a2fd831f4da8c9bd"
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+      "bytes": 16966,
+      "sha256": "a47cd02787c6aa34a530fd569158403f5460f10d4e301370da77999f29f9cf1a"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_all_span_robustness_source.py",
-      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
       "bytes": 10148,
       "sha256": "94ee682c8efb77f6dd34d2ca519203313244dbc32fdbe84574b1e9833a2b7a28"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_common_input_corpus.py",
-      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
       "bytes": 7254,
       "sha256": "7dd984c0d7fc6519b740e7a49c1976c65d218a536c157080a5327180dd4963f9"
     },
     {
       "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
-      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "repository_commit": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
       "bytes": 157301,
       "sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21"
     },
     {
       "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json",
-      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "repository_commit": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
       "bytes": 157442,
       "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
     },
     {
       "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json",
-      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "repository_commit": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
       "bytes": 158260,
       "sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be"
     },
     {
       "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
-      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "repository_commit": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
       "bytes": 158593,
       "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
     },
     {
       "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
-      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "repository_commit": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
       "bytes": 157048,
       "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+      "bytes": 5539,
+      "sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+      "bytes": 53090,
+      "sha256": "e593cfc1a237562f6eadc88b13fdebee25412846b86cdac8c8d41853db219da2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "repository_commit": "c6e7c16fe0b05855c88ce26479e541a901e858a0",
+      "bytes": 24382,
+      "sha256": "a7e703277384b9d358a13c00e6179dd8bfa0153d78113d76d3caee4f534964aa"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h",
+      "repository_commit": "fffa31536098172a07477b5556976e04b688a4f9",
+      "bytes": 2367,
+      "sha256": "b86a016df8ea8fa331c2f86c65249deee6a34278faa5ec1d38569d067138e64d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "repository_commit": "fffa31536098172a07477b5556976e04b688a4f9",
+      "bytes": 15800,
+      "sha256": "537541c70eb060254bed4cc1558ddf30bdfd54c2f86350164a8b2de27a7bb4af"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp",
+      "repository_commit": "fffa31536098172a07477b5556976e04b688a4f9",
+      "bytes": 7406,
+      "sha256": "4c4eeb1d0b022f71daa5ddf62daeced379f9e76b033865ea0c0e0b5e7f2f03b3"
     }
   ],
   "source_modules": {
-    "Bin": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+    "Bin": "74b55f8ddd3c83f8ba25eb8973d635ce3d3e7595",
     "Libraries/Nmsdk-PulseLib": "fffa31536098172a07477b5556976e04b688a4f9",
     "Rdk": "bfd2f8de4b483edc28fe453f447bcadf961a4b9a"
   },
-  "source_files": 6,
+  "source_files": 7,
   "corpora": [
     {
       "span_ms": 25,
@@ -229,8 +273,8 @@
   "finite_grid_unique_inputs_at_25ms_0_5percent": 24,
   "repeated_presentations_are_independent_samples": false,
   "bundle": {
-    "path": "C:\\Projects\\nmsdk-axone-control\\all-span-robustness-source-02\\all-span-robustness-source-v1.zip",
-    "bytes": 168682,
-    "sha256": "cea6730c39099c70ff91e8b24bf5b223f121063951f1c7b0836ba71c60118903"
+    "path": "C:\\Projects\\nmsdk-axone-control\\all-span-robustness-source-03\\all-span-robustness-source-v1.zip",
+    "bytes": 170173,
+    "sha256": "2303df3c04a7b42b90f5f5d5286d49a8566302872c9987629904670bf0f411ef"
   }
 }
