@@ -7,6 +7,7 @@
 #include "TimeLearner/AxoneArborSandbox.h"
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
+#include "TimeLearner/AxoneArborAttachment.h"
 #include "TimeLearner/AxoneDelayAuthority.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
 #include "TimeLearner/NativeModelBuilder.h"
@@ -650,6 +651,90 @@ TEST_F(AxoneSharedDelayTransactionCheck, PooledAccuracyCannotHideTheLossOfAPrevi
     for(int i=0;i<2;++i){EXPECT_TRUE(baseline[i].toObject()["correct"].toBool());EXPECT_FALSE(candidate[i].toObject()["correct"].toBool());
         EXPECT_FALSE(baseline[i+2].toObject()["correct"].toBool());EXPECT_TRUE(candidate[i+2].toObject()["correct"].toBool());}
     EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_FALSE(report["live_write_attempted"].toBool());TransactionReport(tx);
+}
+
+class AxoneArborAttachmentCheck:public AxoneArborReadoutCheck {
+protected:
+    QJsonObject Prepared(bool primary=false){
+        const auto initial=Arbor(1);Reset();const auto archive=NmsdkTools::ExportAxoneArborArchive(initial);AxoneArborSandbox copy;copy.Load(archive,initial);
+        const auto donor=copy.Bindings();donor.tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->DelayTime=.007;
+        donor.receivers[0].receiver->GetComponentL<NPulseSynapseCommon>("Dendrite1_1.ExcSynapse1",true)->Resistance=43e6;
+        if(primary){const auto destination=donor.receivers[0].receiver->GetName()+".Dendrite2_1.ExcSynapse1";
+            Need(donor.network->BreakLink("Axon.Last","Output",destination,"Input"),"prepared_primary_disconnect");
+            Need(donor.network->CreateLink("Axon","Output",destination,"Input"),"prepared_primary_connect");}
+        NmsdkTools::InitializeNative(donor.network.Get());donor.network->GetEnvironment()->GetTime().SetTime(0);donor.network->Reset();
+        const auto prepared=NmsdkTools::ExportAxoneArborArchive(donor);Need(copy.WorkingUnchanged(),"prepared_donor_changed_working_root");
+        Need(copy.Clear(),"prepared_donor_cleanup");Save("prepared-archive.json",QJsonDocument(prepared).toJson());return prepared;
+    }
+    AxoneArborAttachmentConfig AttachmentConfig(const QJsonObject& prepared){
+        AxoneArborAttachmentConfig q;q.runId="prepared_attachment_engineering";q.prefix="Front";q.parentSection="Stem";q.attachSegment=1;
+        q.receiverName="AddedNeuron";q.receiverId="added";q.preparedArchive=prepared;
+        q.onArchive=[this](const std::string& stage,const QJsonObject& archive){Save(stage+"-archive.json",QJsonDocument(archive).toJson());};return q;
+    }
+    void AttachmentReport(const AxoneArborAttachmentResult& result){Save("attachment.json",QJsonDocument(result.report).toJson());}
+    void AttachedScale(unsigned count,bool primary=false,bool interior=false){
+        const auto prepared=Prepared(primary);const auto b=Arbor(count);const auto baseline=DirectJoint(b);Reset();const auto time=environment->GetTime().GetTime();
+        const auto first=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);const auto firstUse=first->ObserveIdentity();const auto rootUse=tree->ObserveIdentity();
+        auto q=AttachmentConfig(prepared);if(interior){q.parentSection="First";q.attachSegment=2;}
+        const auto result=AxoneArborAttachment::Apply(b,q);AttachmentReport(result);ASSERT_TRUE(result.attached)<<QJsonDocument(result.report).toJson().constData();
+        ASSERT_FALSE(result.recoveryRequired);ASSERT_EQ(result.bindings.receivers.size(),count+1);EXPECT_EQ(environment->GetTime().GetTime(),time);
+        EXPECT_TRUE(firstUse.IsCurrent());EXPECT_TRUE(rootUse.IsCurrent());EXPECT_EQ(first->DelayTime.GetData(),.002);
+        EXPECT_EQ(tree->GetComponentL<NAxoneDelay>("Front_First.Delay1",true)->DelayTime.GetData(),.007);
+        EXPECT_EQ(tree->GetComponentL<NAxoneDelay>("Front_First.Delay2",true)->DelayTime.GetData(),.002);
+        EXPECT_EQ(result.bindings.receivers.back().receiver->GetComponentL<NPulseSynapseCommon>("Dendrite1_1.ExcSynapse1",true)->Resistance.GetData(),43e6);
+        const auto source=tree->GetComponentL<NAxoneSegment>(q.parentSection+".Segment"+std::to_string(q.attachSegment),true);
+        const auto attached=tree->GetComponentL<NAxoneCommon>("Front_Stem",true)->Input.GetDataSources();ASSERT_EQ(attached.size(),1u);EXPECT_EQ(attached[0],&source->Output);
+        EXPECT_EQ(NAxoneTreeChain::ParseTopology(tree->Topology.GetData()).outputPort,"last");EXPECT_EQ(DirectJoint(b),baseline);
+        const auto readout=RunJoint(result.bindings,JointRequest(result.bindings,"after_attachment"),"after_attachment");ASSERT_TRUE(readout.captureComplete);
+        for(const auto& events:readout.receivers.back().terminalEvents)EXPECT_EQ(events.size(),2u);
+        EXPECT_FALSE(result.report["training_attested"].toBool());EXPECT_FALSE(result.report["classification_verified"].toBool());
+        if(primary)EXPECT_EQ(result.report["endpoint_mapping"].toArray()[1].toObject()["prepared_endpoint"].toString(),"tree_output");
+    }
+    void RollbackCase(unsigned stage){
+        const auto prepared=Prepared();const auto b=Arbor(2);const auto baseline=DirectJoint(b);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());
+        const auto oldUse=tree->GetComponentL<NAxoneDelay>("First.Delay1",true)->ObserveIdentity();auto q=AttachmentConfig(prepared);
+        if(stage==0)q.onSectionInstalled=[](std::size_t index){if(index==0)throw std::runtime_error("attachment_section_audit_failure");};
+        if(stage==1)q.onInstalledAudit=[](){throw std::runtime_error("attachment_installed_audit_failure");};
+        if(stage==2)q.onArchive=[this](const std::string& name,const QJsonObject& archive){
+            if(name=="after")throw std::runtime_error("attachment_after_archive_sink_failure");Save(name+"-archive.json",QJsonDocument(archive).toJson());};
+        const auto result=AxoneArborAttachment::Apply(b,q);AttachmentReport(result);EXPECT_FALSE(result.attached);EXPECT_TRUE(result.physicalRollbackVerified);
+        EXPECT_FALSE(result.recoveryRequired);EXPECT_TRUE(oldUse.IsCurrent());EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+        EXPECT_FALSE(model->GetComponent("AddedNeuron",true));EXPECT_FALSE(tree->GetComponent("Front_Stem",true));EXPECT_EQ(DirectJoint(b),baseline);
+    }
+};
+TEST_F(AxoneArborAttachmentCheck, AttachesToOneExistingReceiverWithoutChangingItsTrace){AttachedScale(1);}
+TEST_F(AxoneArborAttachmentCheck, AttachesToTwoExistingReceiversWithoutChangingTheirTraces){AttachedScale(2);}
+TEST_F(AxoneArborAttachmentCheck, AttachesToFourExistingReceiversWithoutChangingTheirTraces){AttachedScale(4);}
+TEST_F(AxoneArborAttachmentCheck, AttachesToEightExistingReceiversWithoutChangingTheirTraces){AttachedScale(8);}
+TEST_F(AxoneArborAttachmentCheck, AttachesTheSixteenthReceiverWithoutChangingExistingTraces){AttachedScale(15);}
+TEST_F(AxoneArborAttachmentCheck, AttachesAtAnActualInteriorRegenerativeSegment){AttachedScale(2,false,true);}
+TEST_F(AxoneArborAttachmentCheck, PreparedPrimaryOutputMappingIsExplicit){AttachedScale(2,true);}
+TEST_F(AxoneArborAttachmentCheck, PartialSectionInstallationRollsBackBeforeAnyCalculation){RollbackCase(0);}
+TEST_F(AxoneArborAttachmentCheck, CompleteInstallationAuditFailureRestoresThePreviousGraph){RollbackCase(1);}
+TEST_F(AxoneArborAttachmentCheck, FailedFinalArchiveSinkRestoresThePreviousGraph){RollbackCase(2);}
+TEST_F(AxoneArborAttachmentCheck, SeventeenthReceiverIsRejectedBeforeLiveMutation){
+    const auto prepared=Prepared();const auto b=Arbor(16);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());
+    const auto result=AxoneArborAttachment::Apply(b,AttachmentConfig(prepared));AttachmentReport(result);EXPECT_FALSE(result.attached);
+    EXPECT_FALSE(result.recoveryRequired);EXPECT_EQ(result.report["state"].toString(),"Rejected");EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborAttachmentCheck, ExistingDelayPermissionBlocksStructuralInstallation){
+    const auto prepared=Prepared();const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());
+    AxoneDelayAuthority other(model.Get());ASSERT_TRUE(other.TryAcquire({tree->GetComponentL<NAxoneDelay>("First.Delay1",true)}));
+    const auto result=AxoneArborAttachment::Apply(b,AttachmentConfig(prepared));AttachmentReport(result);EXPECT_FALSE(result.attached);EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborAttachmentCheck, InvalidAttachmentSegmentIsRejectedBeforeLiveMutation){
+    const auto prepared=Prepared();const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());auto q=AttachmentConfig(prepared);q.attachSegment=2;
+    const auto result=AxoneArborAttachment::Apply(b,q);AttachmentReport(result);EXPECT_FALSE(result.attached);EXPECT_EQ(result.report["state"].toString(),"Rejected");EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborAttachmentCheck, ReceiverNameCollisionDoesNotRenameOrReplaceAnOldNeuron){
+    const auto prepared=Prepared();const auto b=Arbor(2);Reset();const auto before=NmsdkTools::IdentifyModel(model.Get());auto q=AttachmentConfig(prepared);q.receiverName=receiver->GetName();
+    const auto result=AxoneArborAttachment::Apply(b,q);AttachmentReport(result);EXPECT_FALSE(result.attached);EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborAttachmentCheck, DifferentPreparedClockCannotBeSilentlyResampled){
+    const auto prepared=Prepared();const auto b=Arbor(2);model->SetGlobalTimeStep(20000);InitDependencies();Reset();
+    ASSERT_NO_THROW(NmsdkTools::InspectAxoneArborBindings(b));const auto before=NmsdkTools::IdentifyModel(model.Get());
+    const auto result=AxoneArborAttachment::Apply(b,AttachmentConfig(prepared));AttachmentReport(result);EXPECT_FALSE(result.attached);
+    EXPECT_EQ(result.report["reason"].toString(),"sandbox_prepared_branch_clock_mismatch");EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
 }
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){

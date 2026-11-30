@@ -447,8 +447,10 @@ TEST_P(AxoneLocalM4Study, MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph){
             QJsonObject metadata{{"purpose",QString::fromStdString(purpose)},{"input_index",int(input)},{"evidence",EncodeNativeProbeEvidence(transport)},
                 {"identity",result.identity},{"integration_admission",result.integrationAdmission},{"tree_model_identity",result.treeModelIdentity},
                 {"receiver_model_identity",result.receiverModelIdentity},{"capture_complete",result.captureComplete},{"packet_preserved",result.packetPreserved},
-                {"delay_before_ticks",before},{"delay_after_ticks",Ticks()},{"source_history",History(source)}};
-            if(feedback.teacherDataset)metadata["teacher_history"]=History(feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true));
+                {"delay_before_ticks",before},{"delay_after_ticks",Ticks()},{"source_history",History(source)},
+                {"source_history_scope","native_cache_at_window_end"}};
+            if(feedback.teacherDataset){metadata["teacher_history"]=History(feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true));
+                metadata["teacher_history_scope"]="native_cache_at_window_end";}
             const auto evidence=files.Json(name+".json",metadata);QJsonObject row{{"id",QString::fromStdString(name)},{"phase","Train"},{"trace",trace},{"evidence",evidence}};
             if(!managed)row["feedback_trace"]=files.Write(name+"-feedback.csv",QByteArray::fromStdString(feedbackCsv.str()));index.append(row);
             Need(sampled==EndTick+1 && result.captureComplete,"p5_incomplete_raw_training_window");
