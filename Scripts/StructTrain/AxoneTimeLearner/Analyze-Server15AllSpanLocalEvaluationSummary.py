@@ -73,12 +73,14 @@ def main():
     result={'kind':'axone_all_spans_local_m4_evaluation_summary','schema_version':1,'analysis_complete':False,
         'model_executed':False,'scientific_verdict':None,'producer_sha256':e.record(Path(__file__))['sha256']}
     try:
-        rows=[];parents=[];sources=set();manifests=set();configurations=None
+        rows=[];parents=[];sources=set();manifests=set();configurations=None;final_checks={};first_native=None
         for path in a.analysis_pointers:
             pointer=h.verified_pointer(data,path,seal,False);folder=h.member(data,pointer['attempt_relative']);row=h.read(folder/'result.json')
             h.need(row['kind']=='axone_all_spans_local_m4_evaluation_analysis' and row['analysis_complete'] is True and
                 row['native_execution_verified'] is True and row['classification_evaluated'] is True,'local_eval_summary_requires_actual_completed_analysis')
             native_path=h.member(data,row['native_pointer_relative']);native=e.evaluation_case(data,native_path,seal)
+            if first_native is None:first_native=native
+            final_checks[native_path]=True
             source,declared=h.checked_source(native);source_name=str(source);sources.add(source_name)
             h.need(row['case_id']==native['case_id'] and row['native_manifest_sha256']==native['pointer']['manifest']['sha256'] and
                 row['producer_sha256']==e.record(source/(h.SCRIPTS+'Analyze-Server15AllSpanLocalEvaluation.py'))['sha256'] and
@@ -92,6 +94,8 @@ def main():
             config=configurations[row['case_id']];checked=e.runtime_configuration(source,config,declared);inputs=checked['inputs']
             parent=e.parent(data,h.member(data,inputs['native_pointer_relative']),h.member(data,inputs['analysis_pointer_relative']),
                             h.member(data,inputs['cold_analysis_pointer']['archive_relative']),seal)
+            final_checks[parent['native']['pointer_path']]=True;final_checks[parent['analysis_path']]=False;final_checks[parent['cold_path']]=False
+            final_checks[h.member(data,config['declaration_admission']['archive_relative'])]=True
             h.need(row['parent_native_manifest_sha256']==parent['native']['pointer']['manifest']['sha256'] and
                 row['parent_analysis_manifest_sha256']==parent['analysis_pointer']['manifest']['sha256'],
                 'local_eval_summary_parent_lineage_changed')
@@ -100,7 +104,9 @@ def main():
                 'native_manifest_sha256':row['native_manifest_sha256']})
         h.need(len(sources)==1,'local_eval_summary_mixed_runtime_sources')
         joined=values(configurations,rows)
+        for path,native_role in final_checks.items():h.verified_pointer(data,path,seal,native_role)
         for path in a.analysis_pointers:h.verified_pointer(data,path,seal,False)
+        h.checked_source(first_native)
         result.update(joined,analysis_complete=True,verified_native_cases=50,windows_source_root=next(iter(sources)),parents=parents)
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
     (out/'result.json').write_bytes(e.encoded(result));print(json.dumps({k:result.get(k) for k in ('analysis_complete','condition_count','actual_windows','error')}))

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import ast
+import base64
 from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
@@ -57,7 +58,7 @@ def main():
         gen=load(source/SCRIPTS/'all_span_local_evaluation.py','all_span_eval_source_generator');names=gen.source_names(source);groups={}
         for name in names:
             repo,head,relative=location(name);groups.setdefault((repo,head),[]).append((name,relative))
-        parsed=0
+        parsed=0;parsed_powershell=0
         for (repo,head),rows in groups.items():
             raw=git(repo,'cat-file','--batch',payload=''.join(head+':'+relative+'\n' for name,relative in rows).encode());offset=0
             for name,relative in rows:
@@ -65,6 +66,10 @@ def main():
                 size=int(header[2]);content=raw[end+1:end+1+size];offset=end+size+2;need(len(content)==size and raw[offset-1:offset]==b'\n','P6_source_blob_truncated')
                 if name.endswith('.py'):ast.parse(content,filename=name);parsed+=1
                 path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(content)
+                if name.endswith('.ps1'):
+                    script="$t=$null;$e=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(path)+"',[ref]$t,[ref]$e)|Out-Null;if($e.Count){$e|Out-String|Write-Output;exit 1}"
+                    parsed_script=subprocess.run(['powershell.exe','-NoProfile','-EncodedCommand',base64.b64encode(script.encode('utf-16le')).decode()],capture_output=True,text=True)
+                    need(parsed_script.returncode==0,parsed_script.stdout+parsed_script.stderr);parsed_powershell+=1
             need(offset==len(raw),'P6_source_batch_trailing_bytes')
         first=gen.generate(source,out/'generated');second=gen.generate(source,out/'replay')
         need(first==second and len(first)==53,'P6_source_not_reproducible')
@@ -165,7 +170,7 @@ def main():
         bundle=out/'all-span-local-evaluation-source-v1.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)
-        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,tests_run=17,skipped=0,errors=0,
+        result.update(analysis_complete=True,source_modules=modules,parsed_python=parsed,parsed_powershell=parsed_powershell,tests_run=17,skipped=0,errors=0,
             condition_count=50,maximum_evaluation_windows=15850,files=sorted(first),replay_bytewise_equal=True,
             bundle={'path':str(bundle),'bytes':bundle.stat().st_size,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest()})
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())

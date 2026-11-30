@@ -38,6 +38,7 @@ OWN=[SCRIPTS+n for n in ('all_span_local_evaluation.py','Prepare-Server15AllSpan
 OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp','Tests/Integration/Support/AxoneLocalEvaluationPlan.h',
         'Tests/Integration/Support/AxoneStudyArtifacts.h','Tests/Integration/Support/ConsoleLikeInit.h','Tests/Integration/Libraries/CMakeLists.txt',
         'Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4EvaluationProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('Validate-Server15AllSpanLocalEvaluationAdmission.ps1','Launch-Server15AllSpanLocalEvaluationAdmission.ps1')]
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
