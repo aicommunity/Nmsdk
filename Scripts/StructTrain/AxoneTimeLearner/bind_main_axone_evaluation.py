@@ -43,9 +43,9 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
     pointer=h.verified_pointer(data,path,seal,True);folder=h.member(data,pointer['attempt_relative'])
     protocol=h.read(folder/'source-protocol.json');result=h.read(folder/'result.json')
     expected=['P6MainPlan.'+name for name in generator.PLAN_TESTS]
-    h.need(pointer['attempt_relative'].startswith('NativeChecks/main-axone-evaluation-admission-full-') and
+    h.need(pointer['attempt_relative'].startswith('NativeChecks/main-evaluation-admission-full-') and
         protocol['kind']=='axone_main_evaluation_admission_v3_contract' and
-        protocol['protocol_id']=='P6-main-axone-evaluation-admission-v4' and
+        protocol['protocol_id'] in ('P6-main-axone-evaluation-admission-v7','P6-main-axone-evaluation-admission-v8') and
         protocol['expected_test_ids']==expected and result['expected_cases']==9 and result['selected_test_id'] is None,
         'main_eval_binding_full_nine_case_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))
@@ -164,7 +164,7 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
         'unbound_condition_ids':sorted(set(originals)-set(bound)),'all_conditions_bound':len(bound)==260,'models_executed':False})
     names={r['workspace_path'] for r in old['source_records']};names.add(INDEX)
     names.update(configurations[k]['workspace_path'] for k in bound)
-    names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_execution_budget.py',
+    names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_evaluation_claim.py','main_execution_budget.py',
         'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py'))
     records=[]
     for name in sorted(names):

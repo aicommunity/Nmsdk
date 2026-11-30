@@ -91,7 +91,7 @@ def generate(a):
     need(actual_data == data and marker['volume_serial'] == 'CC129017', 'all_spans_wrong_storage')
     native, cold_protocol, cold_pointer = helper.native_gate(data, a.cold_native_pointer, 11, adapter, a)
     need(cold_protocol['kind'] == 'axone_local_m4_initialization_contract' and
-         cold_protocol['protocol_id'] == 'P5-local-m4-initialization-v3' and
+         cold_protocol['protocol_id'] in ('P5-local-m4-initialization-v3', 'P5-local-m4-initialization-v4') and
          cold_protocol['model_calculate_called_by_tests'] is False, 'all_spans_real_cold_eleven_required')
     adapter.verify(argparse.Namespace(data_root=data, archive_id=a.archive_id, verify_pointer=a.cold_analysis_pointer,
         maximum_bytes=8*1024**3, maximum_files=20000))
