@@ -11,8 +11,22 @@
 полноты C++ inventory и точных Git blobs, проверен синтаксис четырёх
 Python-файлов: [квитанция](SharedDelayTransactionSourcePreparation-20261130.json).
 В ней явно сохранены cpp_compiled=false и actual_native_cases_completed=0.
-Замороженная очередь ветки 47 всё ещё относится к 77 прежним случаям;
-она не проверяет новую транзакцию и не является допуском этой ветки.
+Прежняя ожидающая очередь 77 случаев снята до создания SDK и расчётных
+выходов; исходный state сохранён побайтно:
+[квитанция снятия](ArborFoundationsAdmissionCancellation-20261130.json).
+Вместо неё создана очередь 91 случая для frozen root
+8315701fbe12a8fb78ec128996d492d64901a7dc:
+[launch](ArborTransactionAdmissionLaunch-20261130.json),
+[проверенное ожидание](ArborTransactionAdmissionWait-20261130.json).
+В 20:46 UTC подтверждены PID 14164, полные creation time и wrapper;
+SDK, сборка, runtime и native-попытка нового root ещё отсутствовали.
+Она ждёт прежний P7 PID 3292 и не меняет действующую P5.
+Проверены [синтаксис исполнителей](ArborTransactionQueuePreparation-01-20261130.json)
+и [исправленный точный предохранитель снятия очереди](ArborTransactionQueuePreparation-20261130.json).
+Первоначальный [отказ предохранителя](ArborTransactionQueuePrecheck-20261130.json)
+сохраняется: дочерний процесс оказался штатным conhost.exe, а не расчётом;
+после проверки его пути, аргументов и отсутствия собственных потомков
+остановлен только старый ожидающий PowerShell. Модель не перезапускалась.
 
 В дочерней ветке 47 подготовлен [общий пассивный наблюдатель](ArborReadoutProtocol.ru.md)
 для одного источника и всех 1–16 получателей в одном окне. Объявлены
