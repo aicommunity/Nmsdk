@@ -70,7 +70,7 @@ try {
     $id="arbor-attachment-full-$short-01"
     & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
         --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" `
-        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P8-arbor-foundations-v4.json" `
+        --protocol "$sdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P8-arbor-foundations-v5.json" `
         --data-root $data --output "$data\NativeChecks\$id" --archive-id $archive --expected-root-commit $RootCommit `
         --partition all --wall-seconds 3600 --memory-bytes 4294967296
     $nativeExit=$LASTEXITCODE

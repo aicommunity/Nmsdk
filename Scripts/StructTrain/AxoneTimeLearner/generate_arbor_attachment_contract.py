@@ -10,8 +10,8 @@ import socket
 
 _spec=importlib.util.spec_from_file_location('shared_transaction_inventory',Path(__file__).with_name('generate_shared_delay_transaction_contract.py'))
 _previous=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_previous)
-OUTPUT=_previous._old.BASE+'P8-prepared-arbor-attachment-v2.json'
-FOUNDATIONS_OUTPUT=_previous._old.BASE+'P8-arbor-foundations-v4.json'
+OUTPUT=_previous._old.BASE+'P8-prepared-arbor-attachment-v3.json'
+FOUNDATIONS_OUTPUT=_previous._old.BASE+'P8-arbor-foundations-v5.json'
 CODE=_previous.CODE+['Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.cpp',
     'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
@@ -37,8 +37,8 @@ def generate(source,output):
         raw=(source/name).read_bytes().replace(b'\r\n',b'\n')
         records.append({'workspace_path':name,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()})
     results=[]
-    for name,kind,protocol,selected in [(OUTPUT,'axone_arbor_attachment_contract','P8-prepared-arbor-attachment-v2',ids),
-            (FOUNDATIONS_OUTPUT,'axone_arbor_attachment_foundations_contract','P8-arbor-foundations-v4',previous+ids)]:
+    for name,kind,protocol,selected in [(OUTPUT,'axone_arbor_attachment_contract','P8-prepared-arbor-attachment-v3',ids),
+            (FOUNDATIONS_OUTPUT,'axone_arbor_attachment_foundations_contract','P8-arbor-foundations-v5',previous+ids)]:
         value={'kind':kind,'schema_version':1,'protocol_id':protocol,'test_target':'Test_PulseLib_StorageComponents',
             'runtime_execution_allowed':True,'expected_test_ids':selected,'source_records':records,
             'maximum_wall_seconds':3600,'maximum_memory_bytes':4294967296,'maximum_expected_primary_bytes':2147483648,
