@@ -37,15 +37,18 @@ def source_paths(root):
     names = [INPUT_MANIFEST, BASE+'/P6/canonical-pilot-v1/span25_c25pf_ns_b128.json',
         'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
         'Tests/Integration/Support/AxoneMainTrainingPlan.h', 'Tests/Integration/Support/AxoneStudyArtifacts.h',
-        'Tests/Integration/Libraries/CMakeLists.txt', 'Docs/StructTrain/AxoneTimeLearner/MainAxoneTrainingProtocol.ru.md']
+        'Tests/Integration/Libraries/CMakeLists.txt', 'Docs/StructTrain/AxoneTimeLearner/MainAxoneTrainingProtocol.ru.md',
+        'Docs/StructTrain/AxoneTimeLearner/MainAxoneAdmissionExecution.ru.md']
     names += [r['workspace_path'] for r in manifest['cases']+manifest['corpora']+manifest['source_dependencies']]
     names += [SCRIPTS+n for n in ('generate_main_axone_training_source.py', 'Prepare-Server15MainAxoneAdapter.py',
         'audit_main_matrix_inputs.py', 'Run-Server15NativeGate.py', 'Seal-Server15Attempt.py',
-        'Analyze-Server15NativeProbeCost.py')]
+        'Analyze-Server15NativeProbeCost.py', 'Validate-Server15MainAxoneAdmission.ps1',
+        'Prefetch-Server15MainInputBlobs.py')]
     pulse = 'Libraries/Nmsdk-PulseLib/Core/'
     names += [pulse+n for n in ('NNeuronAxoneTimeLearner.cpp', 'NNeuronAxoneTimeLearner.h',
         'NAxoneTreeChain.cpp', 'NAxoneTreeChain.h', 'NDatasetMatrix.cpp', 'NPulseGenerator.cpp')]
-    for stem in ('AxoneManagedTraining', 'AxoneNativeModelBuilder', 'AxoneNativeProbe', 'AxoneNetworkArchive',
+    names.append(pulse+'TimeLearner/AxoneNetworkArchive.h')
+    for stem in ('AxoneManagedTraining', 'AxoneNativeModelBuilder', 'AxoneNativeProbe', 'ModelArchive',
                  'AxoneReceiverEdit', 'NativeModelBuilder', 'NativeModelEditor', 'ModelIdentity', 'ProbeEvidenceJson'):
         names += [pulse+'TimeLearner/'+stem+suffix for suffix in ('.cpp', '.h')]
     # The preparer materializes this complete package from Git before calling
