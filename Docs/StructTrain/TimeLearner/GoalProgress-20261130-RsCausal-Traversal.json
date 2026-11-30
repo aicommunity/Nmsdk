@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_Rs_causal_and_cold_followup_checkpoint",
   "schema_version": 1,
-  "UTC": "2026-11-30T18:35:47.190629+00:00",
+  "UTC": "2026-11-30T19:27:42.594466+00:00",
   "goal_complete": false,
   "accepted_stages": [
     0
@@ -2545,822 +2545,29 @@
   },
   "current_jobs": {
     "Win14_matched_Rs_traversal": {
-      "request": {
-        "job_id": "classic-rs-traversal-matched-cold-pair-win14-20261130",
-        "base": "C:/Projects/TimeLearnerWorker",
-        "actor": "C:/Projects/TimeLearnerWorker/source-generated-catalogue-20261130",
-        "actor_commit": "7776d4a8a2e58e99725c81d5bd14d1cb97775cd3",
-        "sdk": "C:/Projects/TimeLearnerWorker/source-tl0d-20261130",
-        "runtime": "C:/Projects/TimeLearnerWorker/controls/classic-nsgen-cap32-win14-actual-test-20261130-frozen-test/runtime.json",
-        "runtime_sha256": "4d0e93cfe94f70dcad614f681c50bf65de6b0a36119a90053096ff2da7602f38",
-        "source_initial": {
-          "bytes": 223854,
-          "sha256": "181f6124f058fa248c17eafc6e221c17b0d1095d44141fd4e6d161035ac32da2",
-          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-mode-matrix-Rs-quota-fr1392/candidate-Classic-Rs/native/initial-state.json"
-        },
-        "per_case_native_wall_seconds": 33000,
-        "whole_wall_seconds": 70000,
-        "minimum_free_bytes": 34359738368,
-        "maximum_output_bytes": 6442450944,
-        "worker_sha256": "af444db469f3bf4a439398252ab0e286174c15d589d0cde77a623b3a847d8069"
-      },
-      "deployment": {
-        "control_commit": "4b08785b56420effb22743f348db4c23b66a9cee",
-        "request_sha256": "830fe5d99cd2f542c42e99ef0db4ab68c6ceb41a2ef4de909ef619c13b3c43a1",
-        "task": {
-          "task_name": "TimeLearner-classic-rs-traversal-matched-cold-pair-win14-20261130",
-          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
-          "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-traversal-matched-cold-pair-win14-20261130\\worker.py\"",
-          "instance_guid": "{A9D8E1D2-69CE-43D0-8A88-F45B4FF1851E}",
-          "controller_console_expected": false,
-          "scientific_verdict": null
-        }
-      },
-      "latest_readback": {
-        "progress.json": {
-          "role": "round-robin",
-          "phase": "native-cold-train",
-          "UTC": "2026-11-30T17:23:49.404789+00:00"
-        },
-        "tests": {
-          "traversal-codec-tests.json": {
-            "testsRun": 11,
-            "skipped": 0,
-            "errors": 0,
-            "failures": 0,
-            "successful": true
-          }
-        },
-        "preflights": {
-          "round-robin": {
-            "source_initial_state": {
-              "bytes": 223854,
-              "sha256": "181f6124f058fa248c17eafc6e221c17b0d1095d44141fd4e6d161035ac32da2",
-              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-mode-matrix-Rs-quota-fr1392/candidate-Classic-Rs/native/initial-state.json"
-            },
-            "actual_initial_state": {
-              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-traversal-matched-cold-pair-win14-20261130\\round-robin\\preflight\\native\\initial-state.json",
-              "sha256": "b2a74c9ca4dd7afb14d96c888b28464821fdff87d0387a83c2d1beda656851d6",
-              "size": 223854
-            },
-            "exact_effective_graph_and_parameters_preserved": true,
-            "training_started": false,
-            "scientific_verdict": null
-          }
-        },
-        "log_tail": ""
-      },
-      "protocol": {
-        "kind": "timelearner_Classic_Rs_matched_cold_traversal_pair",
-        "schema_version": 1,
-        "ordered_cases": [
-          "round-robin",
-          "sequential"
-        ],
-        "only_algorithmic_factor": "input_traversal",
-        "same_runtime_required": true,
-        "normalization": "tip_resistance",
-        "physical_pattern_size": 4,
-        "original_Train_is_not_resumed": true,
-        "common_job_without_run_id_and_traversal_sha256": "773d6747d52d1bc43fb3ed3c70e04766ab5c363d295deb34635a589e94c1d68e",
-        "captured_per_input": true,
-        "source_Train_outcome_not_reclassified": true,
-        "per_case_native_training_wall_seconds": 33000,
-        "source_training_wall_seconds": 32400,
-        "classification_not_yet_performed": true,
-        "scientific_verdict": null
-      }
+      "round_robin_closed": true,
+      "round_robin_reason": "maximum_sweeps_exhausted",
+      "round_robin_full_primary_audit_passed": true,
+      "sequential_native_Train_running": true,
+      "quantum4_queued": true
     },
     "Elder_candidate_short_continuous": {
-      "request": {
-        "job_id": "rs-candidate-short-continuous-target-last-elder11-20261130",
-        "unit": "timelearner-rs-candidate-short-continuous-target-last-elder11-20261130",
-        "base": "/home/user/timelearner-refactor",
-        "actor": "/home/user/timelearner-refactor/operators/fleet-workspace-466-20261130",
-        "actor_commit": "466cd421783e11753b544e2fd92c1b24d5e7fc86",
-        "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test",
-        "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
-        "runtime": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
-        "runtime_sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f",
-        "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
-        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
-        "catalogue_relative": "experiments/2026-11-30/Elder-ClassicRs-pair-actual-Test-primary-20261130.json",
-        "catalogue_sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
-        "minimum_free_bytes": 2147483648,
-        "maximum_output_bytes": 805306368,
-        "worker_sha256": "79ca73fb483d53f57d529673be85df550e86fa09996eeada9a8df5558c741387"
-      },
-      "deployment": {
-        "control_commit": "11718e397946f4e8b2752a0c7d130264ea14ea1c",
-        "request_sha256": "895a0f680e8e56c4a2e17e2f087ce0749511621d7b5d45560731f465155e49f4",
-        "unit": "timelearner-rs-candidate-short-continuous-target-last-elder11-20261130",
-        "state": "MainPID=2011236\nActiveState=active\nSubState=running\nInvocationID=52cc58492d654a2e803983cecd20647d\n"
-      },
-      "latest_readback": {
-        "terminal.json": {
-          "execution": "completed",
-          "result": {
-            "path": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130/result.json",
-            "sha256": "4bcc4e05a0f8bc99ccb8ba56cbe61c30153a0de540fa194e939ebdfc7483b8c3",
-            "size": 11277
-          },
-          "counts": {
-            "TP": 1,
-            "FP": 1,
-            "FN": 0,
-            "TN": 6,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.875,
-            "target_hit_rate": 1.0,
-            "foil_response_rate": 0.14285714285714285
-          },
-          "new_native_model_calls": 1,
-          "source_Train_outcome_not_reclassified": true,
-          "matched_reset_control_pending": true,
-          "scientific_verdict": null,
-          "UTC": "2026-11-30T17:53:23.003052+00:00"
-        },
-        "science": {
-          "metrics": {
-            "schema_version": 1,
-            "criterion": {
-              "anchor": "onset",
-              "begin_offset": 0,
-              "end_offset": null,
-              "id": "post_anchor_target_whole_window_foil_v1",
-              "reject_target_outside_window": true
-            },
-            "evaluation_spec_digest": "df8c723d84699198f6fd2e2f9c7dd5fc448da5b9b24f133e05017f53bf80df5a",
-            "coverage_policy": "continuous_native_stream",
-            "run_id": "rs-candidate-short-continuous-target-last-elder11-20261130",
-            "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
-            "declared_training_outcome": null,
-            "source_training_evidence_checked": false,
-            "calibration": {
-              "candidate_record": {
-                "algorithm": "explicit-native-threshold-v2",
-                "calibrated": false,
-                "ltzone_path": "$.LTZone",
-                "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
-                "original_threshold": 100,
-                "schema_version": 1,
-                "source_model_revision": "b1257b5e423d6654dec2af0a22ad953fc8f37f2c6db8c96a26c461c7eaca2a7e",
-                "source_recognition_sha256": "0cc08f8c1449f4e2bca722d8e75ff09e6dcb67bdc602b9bef1cdd990956debe0",
-                "threshold": 0.025281886382090682
-              },
-              "ltzone_path": "$.LTZone",
-              "protocol": "threshold-candidate-not-calibrated",
-              "source_solo_sha256": "4418dded512c4afd2461bd77f93a813b5b0911cd15c83f118b871ecb6ae5920f",
-              "status": "fixed",
-              "threshold": 0.025281886382090682
-            },
-            "effective_threshold": 0.025281886382090682,
-            "native_execution_verified": false,
-            "evaluation_verdict": null,
-            "invalid_trial_ids": [],
-            "data_only": true,
-            "source_boundary": {
-              "kind": "timelearner_stopped_state",
-              "model_revision": "b1257b5e423d6654dec2af0a22ad953fc8f37f2c6db8c96a26c461c7eaca2a7e",
-              "schema_version": 8,
-              "sha256": "4418dded512c4afd2461bd77f93a813b5b0911cd15c83f118b871ecb6ae5920f",
-              "state_kind": "diagnostic"
-            },
-            "training_completed": null,
-            "training_certificate_present": false,
-            "calibration_evidence_checked": false,
-            "calibration_confirmed": false,
-            "validity": "valid",
-            "reason": "complete_declared_evaluation",
-            "pooled_counts": {
-              "TP": 1,
-              "FP": 1,
-              "FN": 0,
-              "TN": 6,
-              "targets": 1,
-              "foils": 7,
-              "target_trials_with_outside_spikes": 0,
-              "accuracy": 0.875,
-              "target_hit_rate": 1.0,
-              "foil_response_rate": 0.14285714285714285
-            },
-            "by_reset_policy": {
-              "reset_per_trial": {
-                "TP": 0,
-                "FP": 0,
-                "FN": 0,
-                "TN": 1,
-                "targets": 0,
-                "foils": 1,
-                "target_trials_with_outside_spikes": 0,
-                "accuracy": 1.0,
-                "target_hit_rate": null,
-                "foil_response_rate": 0.0,
-                "criterion_satisfied": null,
-                "criterion_assessed": false
-              },
-              "preserve_neuron_dynamics": {
-                "TP": 1,
-                "FP": 1,
-                "FN": 0,
-                "TN": 5,
-                "targets": 1,
-                "foils": 6,
-                "target_trials_with_outside_spikes": 0,
-                "accuracy": 0.8571428571428571,
-                "target_hit_rate": 1.0,
-                "foil_response_rate": 0.16666666666666666,
-                "criterion_satisfied": false,
-                "criterion_assessed": true
-              }
-            },
-            "trials": [
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-0",
-                "sample_id": "phasea-row-1",
-                "label": "foil",
-                "presentation_index": 0,
-                "reset_policy": "reset_per_trial",
-                "response_begin": 0.01,
-                "response_end": 0.69,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-1",
-                "sample_id": "phasea-row-2",
-                "label": "foil",
-                "presentation_index": 1,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 0.7005,
-                "response_end": 1.3805,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-2",
-                "sample_id": "phasea-row-3",
-                "label": "foil",
-                "presentation_index": 2,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 1.391,
-                "response_end": 2.0709999999999997,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-3",
-                "sample_id": "phasea-row-4",
-                "label": "foil",
-                "presentation_index": 3,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 2.0815,
-                "response_end": 2.7615,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-4",
-                "sample_id": "phasea-row-5",
-                "label": "foil",
-                "presentation_index": 4,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 2.772,
-                "response_end": 3.452,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-5",
-                "sample_id": "phasea-row-6",
-                "label": "foil",
-                "presentation_index": 5,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 3.4625,
-                "response_end": 4.1425,
-                "spike_count": 1,
-                "window_spikes": [
-                  3.944
-                ],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "FP"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-6",
-                "sample_id": "phasea-row-7",
-                "label": "foil",
-                "presentation_index": 6,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 4.153,
-                "response_end": 4.833,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-7",
-                "sample_id": "phasea-row-0",
-                "label": "target",
-                "presentation_index": 7,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 4.8435,
-                "response_end": 7.324,
-                "spike_count": 2,
-                "window_spikes": [
-                  5.086,
-                  5.3265
-                ],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TP"
-              }
-            ]
-          },
-          "actual_timing_and_events": [
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-0",
-              "sample_id": "phasea-row-1",
-              "inputs": [
-                0.01,
-                0.25,
-                0.41,
-                0.49
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-1",
-              "sample_id": "phasea-row-2",
-              "inputs": [
-                0.7005,
-                0.8605,
-                0.9405,
-                1.1805
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-2",
-              "sample_id": "phasea-row-3",
-              "inputs": [
-                1.391,
-                1.551,
-                1.711,
-                1.871
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-3",
-              "sample_id": "phasea-row-4",
-              "inputs": [
-                2.0815,
-                2.1015,
-                2.3215,
-                2.5615
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-4",
-              "sample_id": "phasea-row-5",
-              "inputs": [
-                2.772,
-                3.012,
-                3.232,
-                3.252
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-5",
-              "sample_id": "phasea-row-6",
-              "inputs": [
-                3.4625,
-                3.5025,
-                3.5425,
-                3.9425
-              ],
-              "spikes": [
-                3.944
-              ]
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-6",
-              "sample_id": "phasea-row-7",
-              "inputs": [
-                4.153,
-                4.553,
-                4.593,
-                4.633
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-candidate-short-continuous-target-last-elder11-20261130/rotation-1/position-7",
-              "sample_id": "phasea-row-0",
-              "inputs": [
-                4.8435,
-                4.9235,
-                5.0835,
-                5.3235
-              ],
-              "spikes": [
-                5.086,
-                5.3265
-              ]
-            }
-          ],
-          "quiet_tail_seconds": 2.0004999999999997,
-          "matched_reset_control_pending": true
-        }
-      }
+      "target_last_completed": true,
+      "target_first_completed": true,
+      "rotation2_r2_native_started": "2026-11-30T19:12:35.261047+00:00"
     },
     "M40_baseline_short_continuous": {
-      "request": {
-        "job_id": "rs-baseline-short-continuous-target-last-m40-20261130",
-        "unit": "timelearner-rs-baseline-short-continuous-target-last-m40-20261130",
-        "base": "/media/user/Data/TimeLearnerRefactor",
-        "actor": "/media/user/Data/TimeLearnerRefactor/operators/fourth-reset-78a95aff-20261130",
-        "actor_commit": "78a95aff906d1099d9a02edab8f8a414a4e2a53c",
-        "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test",
-        "sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
-        "runtime": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
-        "runtime_sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
-        "archive": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
-        "catalogue_relative": "experiments/2026-11-30/Elder-ClassicRs-pair-actual-Test-primary-20261130.json",
-        "catalogue_sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
-        "minimum_free_bytes": 17179869184,
-        "maximum_output_bytes": 805306368,
-        "worker_sha256": "c00dad5ab3c171e126c4dd8d02bdb0b42680da1ba27a118fc74c085de2ef123c",
-        "case": "baseline-Classic-Rs"
+      "target_last_completed": true,
+      "target_first_completed": true,
+      "rotation2_native_started": "2026-11-30T19:08:41.865983+00:00",
+      "rotation2_completed": true,
+      "rotation2_counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
       },
-      "deployment": {
-        "control_commit": "14a283fed21fb3ca18e080d1df9d6113b6d5beca",
-        "request_sha256": "1197409a6d7d299c488998ea79dc174cfa9a758a5c069285cd83aae44b8f745b",
-        "unit": "timelearner-rs-baseline-short-continuous-target-last-m40-20261130",
-        "state": "MainPID=2180054\nActiveState=active\nSubState=running\nInvocationID=3fe8ec4b3ee94263941e84f6430ff12f\n"
-      },
-      "latest_readback": {
-        "terminal.json": {
-          "execution": "completed",
-          "result": {
-            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130/result.json",
-            "sha256": "08469fed644e1db0810798925d6866bfbf011590fe2ad8fcfc040cc466f076f3",
-            "size": 11196
-          },
-          "counts": {
-            "TP": 1,
-            "FP": 1,
-            "FN": 0,
-            "TN": 6,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.875,
-            "target_hit_rate": 1.0,
-            "foil_response_rate": 0.14285714285714285
-          },
-          "new_native_model_calls": 1,
-          "source_Train_outcome_not_reclassified": true,
-          "matched_reset_control_pending": true,
-          "scientific_verdict": null,
-          "UTC": "2026-11-30T17:49:16.515327+00:00"
-        },
-        "science": {
-          "metrics": {
-            "schema_version": 1,
-            "criterion": {
-              "anchor": "onset",
-              "begin_offset": 0,
-              "end_offset": null,
-              "id": "post_anchor_target_whole_window_foil_v1",
-              "reject_target_outside_window": true
-            },
-            "evaluation_spec_digest": "72ba9da7f091a82371fa98088c2e53fccdec89770121f9ba93da827f97edc65d",
-            "coverage_policy": "continuous_native_stream",
-            "run_id": "rs-baseline-short-continuous-target-last-m40-20261130",
-            "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
-            "declared_training_outcome": null,
-            "source_training_evidence_checked": false,
-            "calibration": {
-              "candidate_record": {
-                "algorithm": "explicit-native-threshold-v2",
-                "calibrated": false,
-                "ltzone_path": "$.LTZone",
-                "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
-                "original_threshold": 100,
-                "schema_version": 1,
-                "source_model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
-                "source_recognition_sha256": "dffa8e9fafbadac05c44a5531e151b8e0f0d4547b2cec386242170084f140654",
-                "threshold": 0.014648689129358891
-              },
-              "ltzone_path": "$.LTZone",
-              "protocol": "threshold-candidate-not-calibrated",
-              "source_solo_sha256": "64e4c10af8aef7fd3764c427be6e95411f2ccdf22bf62f6dfb6c61483f0bf106",
-              "status": "fixed",
-              "threshold": 0.014648689129358891
-            },
-            "effective_threshold": 0.014648689129358891,
-            "native_execution_verified": false,
-            "evaluation_verdict": null,
-            "invalid_trial_ids": [],
-            "data_only": true,
-            "source_boundary": {
-              "kind": "timelearner_stopped_state",
-              "model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
-              "schema_version": 8,
-              "sha256": "64e4c10af8aef7fd3764c427be6e95411f2ccdf22bf62f6dfb6c61483f0bf106",
-              "state_kind": "diagnostic"
-            },
-            "training_completed": null,
-            "training_certificate_present": false,
-            "calibration_evidence_checked": false,
-            "calibration_confirmed": false,
-            "validity": "valid",
-            "reason": "complete_declared_evaluation",
-            "pooled_counts": {
-              "TP": 1,
-              "FP": 1,
-              "FN": 0,
-              "TN": 6,
-              "targets": 1,
-              "foils": 7,
-              "target_trials_with_outside_spikes": 0,
-              "accuracy": 0.875,
-              "target_hit_rate": 1.0,
-              "foil_response_rate": 0.14285714285714285
-            },
-            "by_reset_policy": {
-              "reset_per_trial": {
-                "TP": 0,
-                "FP": 0,
-                "FN": 0,
-                "TN": 1,
-                "targets": 0,
-                "foils": 1,
-                "target_trials_with_outside_spikes": 0,
-                "accuracy": 1.0,
-                "target_hit_rate": null,
-                "foil_response_rate": 0.0,
-                "criterion_satisfied": null,
-                "criterion_assessed": false
-              },
-              "preserve_neuron_dynamics": {
-                "TP": 1,
-                "FP": 1,
-                "FN": 0,
-                "TN": 5,
-                "targets": 1,
-                "foils": 6,
-                "target_trials_with_outside_spikes": 0,
-                "accuracy": 0.8571428571428571,
-                "target_hit_rate": 1.0,
-                "foil_response_rate": 0.16666666666666666,
-                "criterion_satisfied": false,
-                "criterion_assessed": true
-              }
-            },
-            "trials": [
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-0",
-                "sample_id": "phasea-row-1",
-                "label": "foil",
-                "presentation_index": 0,
-                "reset_policy": "reset_per_trial",
-                "response_begin": 0.01,
-                "response_end": 0.69,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-1",
-                "sample_id": "phasea-row-2",
-                "label": "foil",
-                "presentation_index": 1,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 0.7005,
-                "response_end": 1.3805,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-2",
-                "sample_id": "phasea-row-3",
-                "label": "foil",
-                "presentation_index": 2,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 1.391,
-                "response_end": 2.0709999999999997,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-3",
-                "sample_id": "phasea-row-4",
-                "label": "foil",
-                "presentation_index": 3,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 2.0815,
-                "response_end": 2.7615,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-4",
-                "sample_id": "phasea-row-5",
-                "label": "foil",
-                "presentation_index": 4,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 2.772,
-                "response_end": 3.452,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-5",
-                "sample_id": "phasea-row-6",
-                "label": "foil",
-                "presentation_index": 5,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 3.4625,
-                "response_end": 4.1425,
-                "spike_count": 1,
-                "window_spikes": [
-                  3.9455
-                ],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "FP"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-6",
-                "sample_id": "phasea-row-7",
-                "label": "foil",
-                "presentation_index": 6,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 4.153,
-                "response_end": 4.833,
-                "spike_count": 0,
-                "window_spikes": [],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TN"
-              },
-              {
-                "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-7",
-                "sample_id": "phasea-row-0",
-                "label": "target",
-                "presentation_index": 7,
-                "reset_policy": "preserve_neuron_dynamics",
-                "response_begin": 4.8435,
-                "response_end": 7.324,
-                "spike_count": 2,
-                "window_spikes": [
-                  5.087,
-                  5.327
-                ],
-                "early_spikes": [],
-                "late_spikes": [],
-                "classification": "TP"
-              }
-            ]
-          },
-          "actual_timing_and_events": [
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-0",
-              "sample_id": "phasea-row-1",
-              "inputs": [
-                0.01,
-                0.25,
-                0.41,
-                0.49
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-1",
-              "sample_id": "phasea-row-2",
-              "inputs": [
-                0.7005,
-                0.8605,
-                0.9405,
-                1.1805
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-2",
-              "sample_id": "phasea-row-3",
-              "inputs": [
-                1.391,
-                1.551,
-                1.711,
-                1.871
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-3",
-              "sample_id": "phasea-row-4",
-              "inputs": [
-                2.0815,
-                2.1015,
-                2.3215,
-                2.5615
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-4",
-              "sample_id": "phasea-row-5",
-              "inputs": [
-                2.772,
-                3.012,
-                3.232,
-                3.252
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-5",
-              "sample_id": "phasea-row-6",
-              "inputs": [
-                3.4625,
-                3.5025,
-                3.5425,
-                3.9425
-              ],
-              "spikes": [
-                3.9455
-              ]
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-6",
-              "sample_id": "phasea-row-7",
-              "inputs": [
-                4.153,
-                4.553,
-                4.593,
-                4.633
-              ],
-              "spikes": []
-            },
-            {
-              "trial_id": "rs-baseline-short-continuous-target-last-m40-20261130/rotation-1/position-7",
-              "sample_id": "phasea-row-0",
-              "inputs": [
-                4.8435,
-                4.9235,
-                5.0835,
-                5.3235
-              ],
-              "spikes": [
-                5.087,
-                5.327
-              ]
-            }
-          ],
-          "quiet_tail_seconds": 2.0004999999999997,
-          "matched_reset_control_pending": true
-        }
-      }
+      "rotation2_target_spikes_before_and_after_fourth": true
     },
     "Win8_matched_Rs_C_on_off": {
       "request": {
@@ -3605,39 +2812,14 @@
       }
     },
     "Worker4_all33_temporal_report_reader": {
-      "deployment": {
-        "control_commit": "543ba5fef100eb03ffa9e4575eabacb96438d163",
-        "request_sha256": "7dab375781d61ffd4b20c86c36d8a09834b04cef408203d1626fe8b56b50fa6a",
-        "unit": "timelearner-Win8-all33-temporal-report-independent-reader4-20261130",
-        "state": "MainPID=3259822\nActiveState=active\nSubState=running\nInvocationID=27df6753a8224a18b54b520b9780e6c1\n"
-      },
-      "request": {
-        "job_id": "Win8-all33-temporal-report-independent-reader4-20261130",
-        "unit": "timelearner-Win8-all33-temporal-report-independent-reader4-20261130",
-        "base": "/home/user/Nmsdk-experiments",
-        "actor": "/home/user/Nmsdk-experiments/operators/fourth-reset-78a95aff-20261130",
-        "actor_commit": "78a95aff906d1099d9a02edab8f8a414a4e2a53c",
-        "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
-        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
-        "catalogues": {
-          "figures": {
-            "relative": "experiments/2026-11-30/ClassicNsGen-Win8-all33-Soma-LT-report-publication-20261130.json",
-            "sha256": "3dfc560142afab218e77ede4e75f643a27b7a4de2d7f5e7b9fbb35fa86a40665"
-          }
-        },
-        "minimum_free_bytes": 17179869184,
-        "maximum_output_bytes": 2147483648,
-        "worker_sha256": "5989e11a7628ee2195d51954b6056c6dbe49b8f2dfed93c717cb04342f174a77"
-      },
-      "latest_readback": {
-        "failure.json": {
-          "type": "FileNotFoundError",
-          "reason": "FileNotFoundError(2, 'No such file or directory')",
-          "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Win8-all33-temporal-report-independent-reader4-20261130/worker.py\", line 68, in <module>\n    target=(p.parent/unquote(link.path)).resolve(strict=True);assert target.is_relative_to(R.resolve());checked+=1\n  File \"/usr/lib/python3.10/pathlib.py\", line 1077, in resolve\n    s = self._accessor.realpath(self, strict=strict)\n  File \"/usr/lib/python3.10/posixpath.py\", line 393, in realpath\n    path, ok = _joinrealpath(filename[:0], filename, strict, {})\n  File \"/usr/lib/python3.10/posixpath.py\", line 428, in _joinrealpath\n    st = os.lstat(newpath)\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/Nmsdk-experiments/readbacks/Win8-all33-temporal-report-independent-reader4-20261130/restored-figures/report/primary'\n",
-          "watchdog_errors": [],
-          "no_Native_retry": true
-        }
-      }
+      "original_failed_revision_preserved": true,
+      "corrected_revision_archive_readback_started": true,
+      "new_Native_calls": 0,
+      "corrected_revision_archive_readback_passed": true,
+      "Soma_trials": 283,
+      "LT_trials": 283,
+      "local_HTML_links_verified": 1985,
+      "manual_QA_pending": true
     },
     "matched_reset_11": {
       "request": {
@@ -3788,62 +2970,14 @@
       "completion_not_yet_checked": true
     },
     "Elder_closed_short_pair_primary_archive": {
-      "request": {
-        "kind": "timelearner_Rs_matched_reset_and_stream_primary_publication",
-        "schema_version": 1,
-        "job_id": "ClassicRs-candidate-short-reset-and-stream-full-primary-20261130",
-        "unit": "timelearner-ClassicRs-candidate-short-reset-and-stream-full-primary-20261130",
-        "base": "/home/user/timelearner-refactor",
-        "floor": 2147483648,
-        "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
-        "maximum_archive_bytes": 134217728,
-        "maximum_expanded_bytes": 4294967296,
-        "catalogue_kind": "timelearner_Classic_Rs_candidate_short_matched_reset_stream_actual_primary",
-        "catalogue_relative": "experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
-        "SDK_included": true,
-        "worker_sha256": "9c4ea04b7bd8eb551efdc7076cf7d8df85ba4f2a907d29413feb5ce17730059c",
-        "source_directories": [
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/requests/rs-candidate-short-continuous-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130-native",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/requests/rs-candidate-short-reset-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130-native",
-          "/home/user/timelearner-refactor/readbacks/Rs-candidate-short-matched-reset-analysis-elder11-20261130",
-          "/home/user/timelearner-refactor/requests/Rs-candidate-short-matched-reset-analysis-elder11-20261130",
-          "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
-          "/home/user/timelearner-refactor/operators/fleet-workspace-466-20261130"
-        ],
-        "contained_groups": [
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130-native/process/contained",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130-native/process/contained"
-        ],
-        "control_roots": [
-          "/home/user/timelearner-refactor/requests/rs-candidate-short-continuous-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/requests/rs-candidate-short-reset-target-last-elder11-20261130",
-          "/home/user/timelearner-refactor/requests/Rs-candidate-short-matched-reset-analysis-elder11-20261130"
-        ],
-        "closed_owner_files": [
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130/owner.json",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130/owner.json",
-          "/home/user/timelearner-refactor/readbacks/Rs-candidate-short-matched-reset-analysis-elder11-20261130/owner.json"
-        ],
-        "terminal_files": [
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130/terminal.json",
-          "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130/terminal.json",
-          "/home/user/timelearner-refactor/readbacks/Rs-candidate-short-matched-reset-analysis-elder11-20261130/terminal.json"
-        ],
-        "runtime": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
-        "actor": "/home/user/timelearner-refactor/operators/fleet-workspace-466-20261130",
-        "actor_commit": "466cd421783e11753b544e2fd92c1b24d5e7fc86"
-      },
-      "deployment": {
-        "control_commit": "b5c537bc6e0768990f0a371c60d2cfe9cadb8f3f",
-        "request_sha256": "b4cb773a457e6f64b0cc0e8a43255b006ac754a85e93531b5451cb170fc681a1",
-        "unit": "timelearner-ClassicRs-candidate-short-reset-and-stream-full-primary-20261130",
-        "state": "MainPID=2160762\nActiveState=active\nSubState=running\nInvocationID=f63534984fcf4c2fa6001cab437d4576\n"
-      },
-      "completion_not_yet_checked": true
+      "completed": true,
+      "independent_full_restore_passed": true
+    },
+    "Worker4_32_short_temporal_report": {
+      "completed": true,
+      "archive_readback_passed": true,
+      "selected_images_viewed": 12,
+      "full_visual_QA_pending": true
     }
   },
   "limits": [
@@ -4200,13 +3334,12 @@
   },
   "fleet_limits": "Point-in-time snapshot. The later Jump12 Branch/Rs Train and Worker4 report reader are bound separately in current_jobs.",
   "pending": [
-    "Collect the next short-stream target-first control; continue remaining declared orders/ITI without inferring all-order robustness.",
-    "Finish full primary archive publication, temporal Soma/LT reports and independent verification of both new reset/stream pairs.",
-    "Follow the three cold pairs: Classic/Rs traversal on .14, Classic/Rs C-On/Off on .8, Branch/Rs C-On/Off on .12. Full audits and actual recognition remain required.",
-    "Place the corrected all33 report in a declared shared cache and independently restore its new revision; manual visual QA remains separate.",
-    "Correct source links in other nested prepared/figure report trees without rerunning Native or redrawing unchanged figures.",
-    "Before a broad new Rs matrix, check shared storage and existing Data2 capacity/owners; do not invent another ledger or overwrite live runtime.",
-    "Preserve every original stage1-12 requirement and DOCX-v6 work; only stage0 formally accepted."
+    "Collect both rotation2 frozen results and complete the remaining declared target positions/ITI, preserving full windows, timings and valid negative outcomes. Target first starts after reset; it is not the same preceding-state experiment as target last.",
+    "Collect sequential and quantum4 Classic/Rs cold results on .14, and C-On/C-Off cold pairs on .8 and .12. Audit every new Train and perform real model transfer, threshold confirmation and frozen recognition; do not promote stopped results to Exact.",
+    "Complete full visual QA of all32 short reset/stream observations; publish a convenient shared cache and link the existing positive LT detail views from a future viewer revision without changing image/data bytes.",
+    "Both published galleries now have verified readable shared caches on Data2: 5912 restored members,2309 local HTML links,892340736 allocated bytes within1GiB. Complete remaining manual visual QA and actual scientific coverage; caches do not replace the canonical archive.",
+    "Keep shared-volume capacity and owners explicit before the broader new Rs matrix; never invent a bypass ledger or update live SDK/runtime.",
+    "Retain all original stage1–12 requirements, mode coverage and DOCX-v6 work; only stage0 is formally accepted."
   ],
   "short_continuous_results": {
     "11": {
@@ -5584,5 +4717,2308 @@
       "new_native_calls": 0,
       "UTC": "2026-11-30T18:27:49.326670+00:00"
     }
+  },
+  "source_root_commit_before_this_update": "6157984c64cecf3c9733bdab47450b1f568729ae",
+  "round_robin_quantum_followup": {
+    "closed_first_case": {
+      "UTC": "2026-11-30T18:57:40.833501+00:00",
+      "control/terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\Win14-ClassicRs-roundrobin-cold-full-primary-20261130.json",
+          "sha256": "55a07e8c7b1481753170eab1f0a1c8ddf14788565e7428a12c4d0d7eae88698a",
+          "size": 1770
+        },
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_round_robin_closed_cold_case",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/60/60a739f0e582df6d8df4d622808b1413ddab905fe1ae96f131fdde4bc9ba1c78",
+            "sha256": "60a739f0e582df6d8df4d622808b1413ddab905fe1ae96f131fdde4bc9ba1c78",
+            "bytes": 1418925
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/11/11d4180386bced04ab4d18be14b7d88449886575cff94233b2be46522dfc7213",
+            "sha256": "11d4180386bced04ab4d18be14b7d88449886575cff94233b2be46522dfc7213",
+            "bytes": 55796392
+          },
+          "members": 7650,
+          "expanded_bytes": 1484265613,
+          "parent_control_commit": "4b08785b56420effb22743f348db4c23b66a9cee",
+          "original_terminal": {
+            "role": "round-robin",
+            "native_execution": "completed",
+            "training_outcome": "budget_exhausted",
+            "execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-traversal-matched-cold-pair-win14-20261130\\round-robin\\train\\native\\execution.json",
+              "sha256": "02f51dcac9c44b9beb5c9c1b68c72e3fe64588552b2df3ee57ec7ae31f92e815",
+              "size": 385004
+            },
+            "full_primary_audit_pending": true,
+            "training_certificate_verified": false,
+            "classification_not_performed": true,
+            "scientific_verdict": null
+          },
+          "closed_native_groups_reobserved": true,
+          "parent_sequential_control_untouched": true,
+          "full_primary_audit_pending": true,
+          "classification_not_performed": true,
+          "SDK_included": true,
+          "new_native_calls": 0,
+          "scientific_verdict": null
+        },
+        "new_native_calls": 0,
+        "UTC": "2026-11-30T18:44:43.676814+00:00"
+      }
+    },
+    "search_summary": {
+      "candidate_records": 47,
+      "exploration_candidates": 24,
+      "proposal_rechecks": 20,
+      "selected_restores": 3,
+      "measured_lengths_each_input": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "composite_groups": 102,
+      "native_probes": 612,
+      "sample_frames": 2203812,
+      "applied_edits": 42,
+      "training_outcome": "budget_exhausted",
+      "reason": "maximum_sweeps_exhausted",
+      "Exact": false,
+      "classification_performed": false
+    },
+    "proposal_dependency": {
+      "minimum_distinct_lengths": 3,
+      "local_measurements_cleared_on_intervening_epoch_change": true,
+      "quantum_one_prevents_this_context_fit_in_observed_run": true,
+      "global_algorithm_failure_not_claimed": true
+    },
+    "independent_audit_r1": {
+      "UTC": "2026-11-30T18:54:26.774553+00:00",
+      "free_gib": 150.09,
+      "failure.json": {
+        "type": "FileNotFoundError",
+        "reason": "FileNotFoundError(2, 'No such file or directory')",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Win14-ClassicRs-roundrobin-cold-independent-full-audit4-20261130/worker.py\", line 46, in <module>\n    actual=file_record(R/'actual-loaded-files'/rec['sha256']/Path(rec['path']).name);assert actual['size']==rec['size']and actual['sha256']==rec['sha256']\n  File \"/home/user/Nmsdk-experiments/operators/source-links-66a869be4-20261130/Scripts/StructTrain/TimeLearner/runtime.py\", line 71, in file_record\n    path = path.resolve(strict=True)\n  File \"/usr/lib/python3.10/pathlib.py\", line 1077, in resolve\n    s = self._accessor.realpath(self, strict=strict)\n  File \"/usr/lib/python3.10/posixpath.py\", line 393, in realpath\n    path, ok = _joinrealpath(filename[:0], filename, strict, {})\n  File \"/usr/lib/python3.10/posixpath.py\", line 428, in _joinrealpath\n    st = os.lstat(newpath)\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/Nmsdk-experiments/readbacks/Win14-ClassicRs-roundrobin-cold-independent-full-audit4-20261130/restored-primary/actual-loaded-files/2675cb8cd3a8f3279ff581bcd7308dad6d30f94ee08deb810e91c8827974b729/C:\\\\Projects\\\\TimeLearnerWorker\\\\runtime-tl0d-20261130\\\\NeuroModelerConsole.exe'\n",
+        "watchdog_errors": [],
+        "no_Native_retry": true
+      },
+      "progress.json": {
+        "phase": "full-production-audit",
+        "operation": "preflight"
+      }
+    },
+    "independent_audit_r2_dispatch": {
+      "control_commit": "5fff9f32e86128f2c28f50ea1c0423aa08592c34",
+      "request_sha256": "66fbf9e23d01d7beea9b93d9ea7f7fa2e23bd5535f289b47ca159d54de8978e5",
+      "unit": "timelearner-Win14-ClassicRs-roundrobin-cold-independent-full-audit4-20261130-r2",
+      "state": "MainPID=3289017\nActiveState=active\nSubState=running\nInvocationID=d39af35d4afc43f9901ebc45a816e4e5\n"
+    },
+    "quantum4_dispatch": {
+      "control_commit": "fc313d18d836f7ee39aaacdb5aab8a0d9741cba5",
+      "request_sha256": "164c686f1c2216631a57516c12a7f2d1f266a17e4a60a7fd90fb3c97c916985e",
+      "task": {
+        "task_name": "TimeLearner-classic-rs-roundrobin-q4-cold-win14-20261130",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-roundrobin-q4-cold-win14-20261130\\worker.py\"",
+        "instance_guid": "{65D34311-E656-4A40-9422-7335129BE036}",
+        "controller_console_expected": false,
+        "scientific_verdict": null
+      }
+    },
+    "quantum4_state": {
+      "UTC": "2026-11-30T18:58:16.101953+00:00",
+      "free_gib": 809.101,
+      "control/progress.json": {
+        "phase": "waiting-for-parent-and-primary-audit",
+        "UTC": "2026-11-30T18:57:22.217621+00:00"
+      }
+    },
+    "new_Train_quantum4_started": false,
+    "sequential_control_still_running": true,
+    "independent_full_audit": {
+      "UTC": "2026-11-30T19:01:36.924889+00:00",
+      "terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win14-ClassicRs-roundrobin-cold-independent-full-audit4-20261130-r2.json",
+          "sha256": "445ff0367ff827a945c1e7c65e1446033bed1c22165be6cdd0824c17dadc2e8e",
+          "size": 1385
+        },
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_round_robin_cold_independent_primary_reader",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/c0/c0b69daca050b2ce197f68fbba76932d17f3b28ae3df7966efd00efd9ae9bb76",
+            "sha256": "c0b69daca050b2ce197f68fbba76932d17f3b28ae3df7966efd00efd9ae9bb76",
+            "bytes": 1622
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/48/484356165247ff85c05572a44225fbf779ea1d7d07e65c62b42b4da2c8e018d3",
+            "sha256": "484356165247ff85c05572a44225fbf779ea1d7d07e65c62b42b4da2c8e018d3",
+            "bytes": 9748
+          },
+          "members": 8,
+          "expanded_bytes": 140256,
+          "source_catalogues": {
+            "primary": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win14-ClassicRs-roundrobin-cold-full-primary-20261130.json",
+              "sha256": "55a07e8c7b1481753170eab1f0a1c8ddf14788565e7428a12c4d0d7eae88698a",
+              "size": 1770
+            }
+          },
+          "archive_members_verified": 7650,
+          "full_primary_audit_passed": true,
+          "training_outcome": "budget_exhausted",
+          "classification_not_performed": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T19:01:25.910773+00:00"
+      },
+      "progress.json": {
+        "phase": "full-production-audit",
+        "operation": "train"
+      },
+      "systemd": "MainPID=0\nResult=success\nMemoryCurrent=[not set]\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n"
+    },
+    "full_primary_audit_passed": true
+  },
+  "short_continuous_target_first": {
+    "baseline": {
+      "UTC": "2026-11-30T18:57:46.789277+00:00",
+      "output/progress.json": {
+        "phase": "native-running",
+        "UTC": "2026-11-30T18:34:54.540939+00:00"
+      },
+      "output/terminal.json": {
+        "execution": "completed",
+        "result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-first-m40-20261130/result.json",
+          "sha256": "056b9c01630ec54aebe560cb3dfcc4cfb1e0535fa39d6c2b684de0a7dcecc766",
+          "size": 11183
+        },
+        "counts": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "new_native_model_calls": 1,
+        "source_Train_outcome_not_reclassified": true,
+        "matched_reset_control_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T18:50:20.830093+00:00"
+      },
+      "output/result.json": {
+        "kind": "timelearner_Classic_Rs_short_stream_target_first",
+        "schema_version": 1,
+        "design": {
+          "protocol_id": "frozen_eight_pattern_cadence_and_reset_v1",
+          "rotation": 0,
+          "cadence": "short",
+          "following_trial_reset_policy": "preserve_neuron_dynamics",
+          "first_trial_reset_policy": "reset_per_trial",
+          "duration_before_final_trial": 0.69,
+          "short_duration_rule": "ceil((max_original_last_input+0.2)*frequency)/frequency",
+          "final_quiet_tail_minimum_seconds": 2.0,
+          "final_observation_duration": 2.4905,
+          "frequency_hz": 2000,
+          "target_position": 0,
+          "source_pattern_hashes": [
+            "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6"
+          ],
+          "actual_onset_intervals_must_be_measured": true,
+          "complete_contiguous_observations_required": true,
+          "training_performed": false,
+          "threshold_selected": false,
+          "expected_response_counts": null,
+          "independent_stochastic_repetitions": false
+        },
+        "metrics": {
+          "schema_version": 1,
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "evaluation_spec_digest": "91345f21808a74a833a6db49cedabce5af59ed984fe3dd667bbbaedf0799c0aa",
+          "coverage_policy": "continuous_native_stream",
+          "run_id": "rs-baseline-short-continuous-target-first-m40-20261130",
+          "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+          "declared_training_outcome": null,
+          "source_training_evidence_checked": false,
+          "calibration": {
+            "candidate_record": {
+              "algorithm": "explicit-native-threshold-v2",
+              "calibrated": false,
+              "ltzone_path": "$.LTZone",
+              "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+              "original_threshold": 100,
+              "schema_version": 1,
+              "source_model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
+              "source_recognition_sha256": "dffa8e9fafbadac05c44a5531e151b8e0f0d4547b2cec386242170084f140654",
+              "threshold": 0.014648689129358891
+            },
+            "ltzone_path": "$.LTZone",
+            "protocol": "threshold-candidate-not-calibrated",
+            "source_solo_sha256": "64e4c10af8aef7fd3764c427be6e95411f2ccdf22bf62f6dfb6c61483f0bf106",
+            "status": "fixed",
+            "threshold": 0.014648689129358891
+          },
+          "effective_threshold": 0.014648689129358891,
+          "native_execution_verified": false,
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "data_only": true,
+          "source_boundary": {
+            "kind": "timelearner_stopped_state",
+            "model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
+            "schema_version": 8,
+            "sha256": "64e4c10af8aef7fd3764c427be6e95411f2ccdf22bf62f6dfb6c61483f0bf106",
+            "state_kind": "diagnostic"
+          },
+          "training_completed": null,
+          "training_certificate_present": false,
+          "calibration_evidence_checked": false,
+          "calibration_confirmed": false,
+          "validity": "valid",
+          "reason": "complete_declared_evaluation",
+          "pooled_counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "TP": 1,
+              "FP": 0,
+              "FN": 0,
+              "TN": 0,
+              "targets": 1,
+              "foils": 0,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 1.0,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": null,
+              "criterion_satisfied": null,
+              "criterion_assessed": false
+            },
+            "preserve_neuron_dynamics": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 0,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.8571428571428571,
+              "target_hit_rate": null,
+              "foil_response_rate": 0.14285714285714285,
+              "criterion_satisfied": null,
+              "criterion_assessed": false
+            }
+          },
+          "trials": [
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-0",
+              "sample_id": "phasea-row-0",
+              "label": "target",
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 0.69,
+              "spike_count": 1,
+              "window_spikes": [
+                0.4935
+              ],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TP"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-1",
+              "sample_id": "phasea-row-1",
+              "label": "foil",
+              "presentation_index": 1,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 0.7005,
+              "response_end": 1.3805,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-2",
+              "sample_id": "phasea-row-2",
+              "label": "foil",
+              "presentation_index": 2,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 1.391,
+              "response_end": 2.0709999999999997,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-3",
+              "sample_id": "phasea-row-3",
+              "label": "foil",
+              "presentation_index": 3,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 2.0815,
+              "response_end": 2.7615,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-4",
+              "sample_id": "phasea-row-4",
+              "label": "foil",
+              "presentation_index": 4,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 2.772,
+              "response_end": 3.452,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-5",
+              "sample_id": "phasea-row-5",
+              "label": "foil",
+              "presentation_index": 5,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 3.4625,
+              "response_end": 4.1425,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-6",
+              "sample_id": "phasea-row-6",
+              "label": "foil",
+              "presentation_index": 6,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 4.153,
+              "response_end": 4.833,
+              "spike_count": 1,
+              "window_spikes": [
+                4.636
+              ],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "FP"
+            },
+            {
+              "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-7",
+              "sample_id": "phasea-row-7",
+              "label": "foil",
+              "presentation_index": 7,
+              "reset_policy": "preserve_neuron_dynamics",
+              "response_begin": 4.8435,
+              "response_end": 7.324,
+              "spike_count": 0,
+              "window_spikes": [],
+              "early_spikes": [],
+              "late_spikes": [],
+              "classification": "TN"
+            }
+          ]
+        },
+        "actual_timing_and_events": [
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-0",
+            "sample_id": "phasea-row-0",
+            "inputs": [
+              0.01,
+              0.09,
+              0.25,
+              0.49
+            ],
+            "spikes": [
+              0.4935
+            ]
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-1",
+            "sample_id": "phasea-row-1",
+            "inputs": [
+              0.7005,
+              0.9405,
+              1.1005,
+              1.1805
+            ],
+            "spikes": []
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-2",
+            "sample_id": "phasea-row-2",
+            "inputs": [
+              1.391,
+              1.551,
+              1.631,
+              1.871
+            ],
+            "spikes": []
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-3",
+            "sample_id": "phasea-row-3",
+            "inputs": [
+              2.0815,
+              2.2415,
+              2.4015,
+              2.5615
+            ],
+            "spikes": []
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-4",
+            "sample_id": "phasea-row-4",
+            "inputs": [
+              2.772,
+              2.792,
+              3.012,
+              3.252
+            ],
+            "spikes": []
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-5",
+            "sample_id": "phasea-row-5",
+            "inputs": [
+              3.4625,
+              3.7025,
+              3.9225,
+              3.9425
+            ],
+            "spikes": []
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-6",
+            "sample_id": "phasea-row-6",
+            "inputs": [
+              4.153,
+              4.193,
+              4.233,
+              4.633
+            ],
+            "spikes": [
+              4.636
+            ]
+          },
+          {
+            "trial_id": "rs-baseline-short-continuous-target-first-m40-20261130/rotation-0/position-7",
+            "sample_id": "phasea-row-7",
+            "inputs": [
+              4.8435,
+              5.2435,
+              5.2835,
+              5.3235
+            ],
+            "spikes": []
+          }
+        ],
+        "quiet_tail_seconds": 2.0004999999999997,
+        "frozen_model_verified": true,
+        "source_catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Elder-ClassicRs-pair-actual-Test-primary-20261130.json",
+          "sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
+          "size": 3481
+        },
+        "new_Train": false,
+        "threshold_selected": false,
+        "matched_reset_control_pending": true,
+        "independent_positive_holdout": false,
+        "scientific_verdict": null
+      }
+    },
+    "candidate": {
+      "UTC": "2026-11-30T18:58:23.040046+00:00",
+      "free_gib": 2.12,
+      "output/progress.json": {
+        "phase": "native-running",
+        "UTC": "2026-11-30T18:45:48.656849+00:00"
+      }
+    },
+    "baseline_rotation_analysis_dispatch": {
+      "control_commit": "6bbed5f9aaa61b196da6f5e542a29a5c326eff3e",
+      "request_sha256": "dd3d8ec6345d811b5c0b458b22ab45e875a84aa02202190b357a3526a23a7046",
+      "unit": "timelearner-Rs-baseline-short-target-first-last-order-analysis-m40-20261130",
+      "state": "MainPID=2346631\nActiveState=active\nSubState=running\nInvocationID=21f167ee237a41078a1553e8fa224647\n"
+    },
+    "first_target_reset_required": true,
+    "full_order_matrix_not_claimed": true,
+    "candidate_final": {
+      "terminal.json": {
+        "execution": "completed",
+        "result": {
+          "path": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-first-elder11-20261130/result.json",
+          "sha256": "0dcb4d1b67184ab8de07cb15edb9f4407e4ab8493f8d07937b0a4b62efc6b92b",
+          "size": 11264
+        },
+        "counts": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "new_native_model_calls": 1,
+        "source_Train_outcome_not_reclassified": true,
+        "matched_reset_control_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T19:10:05.930483+00:00"
+      },
+      "science": {
+        "counts": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "target": {
+          "trial_id": "rs-candidate-short-continuous-target-first-elder11-20261130/rotation-0/position-0",
+          "sample_id": "phasea-row-0",
+          "inputs": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "spikes": [
+            0.493
+          ]
+        }
+      },
+      "free_gib": 2.652210235595703,
+      "old_waiter_journal": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/rs-candidate-short-continuous-rotation2-elder11-20261130/worker.py\", line 29, in <module>\n    runtime=Path(q['runtime']);rr=file_record(runtime);assert rr['sha256']==q['runtime_sha256']and source_closure(Path(q['sdk']))==load(runtime)['source_closure'];before=_source_snapshot(A,q['actor_commit']);assert shutil.disk_usage(B).free>=q['minimum_free_bytes']+q['maximum_output_bytes'];pool=Reservations.open_existing(B/'resource-reservations.sqlite3');lease=pool.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(D,'read'),(Path(q['sdk']),'read'),(Path(load(runtime)['executable']['path']).parent,'read'),(O,'write'),(out,'write')]]),ttl_seconds=900,demands=dict(slots=1,memory_bytes=12*1024**3,disk_bytes=q['maximum_output_bytes']));O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']));started=time.monotonic();last=[0.]\nAssertionError\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Main process exited, code=exited, status=1/FAILURE\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Failed with result 'exit-code'.\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Consumed 1.905s CPU time.\n"
+    },
+    "baseline_rotation_analysis": {
+      "terminal.json": {
+        "execution": "completed",
+        "report": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Rs-baseline-short-target-first-last-order-analysis-m40-20261130/report.json",
+          "sha256": "59d19384e0c6d2207503b5188e017135e758897b46dcdf7f1aa216c9a4f4362a",
+          "size": 6692
+        },
+        "new_native_calls": 0,
+        "UTC": "2026-11-30T18:59:46.225764+00:00"
+      },
+      "report.json": {
+        "kind": "timelearner_Rs_short_continuous_two_rotations",
+        "schema_version": 1,
+        "source_jobs": [
+          "rs-baseline-short-continuous-target-last-m40-20261130",
+          "rs-baseline-short-continuous-target-first-m40-20261130"
+        ],
+        "bindings": [
+          {
+            "result": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130/result.json",
+              "sha256": "08469fed644e1db0810798925d6866bfbf011590fe2ad8fcfc040cc466f076f3",
+              "size": 11196
+            },
+            "run_manifest": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130-native/run-manifest.json",
+              "sha256": "4920a9840794f5ccde6d5bd958c86f74ea0e490b68c762d0dc70221b0caaf4dd",
+              "size": 61249
+            }
+          },
+          {
+            "result": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-first-m40-20261130/result.json",
+              "sha256": "056b9c01630ec54aebe560cb3dfcc4cfb1e0535fa39d6c2b684de0a7dcecc766",
+              "size": 11183
+            },
+            "run_manifest": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-first-m40-20261130-native/run-manifest.json",
+              "sha256": "0a33a7966bc8c8895d71854bb4c3e46500db651cb2ddb792cf97639bdb9a670d",
+              "size": 61240
+            }
+          }
+        ],
+        "target_timing": [
+          {
+            "source_job": "rs-baseline-short-continuous-target-last-m40-20261130",
+            "target_position": 7,
+            "last_input": 5.3235,
+            "spike_times": [
+              5.087,
+              5.327
+            ],
+            "spike_offsets_seconds": [
+              -0.23650000000000038,
+              0.0034999999999998366
+            ],
+            "spikes_before_last_input": [
+              5.087
+            ]
+          },
+          {
+            "source_job": "rs-baseline-short-continuous-target-first-m40-20261130",
+            "target_position": 0,
+            "last_input": 0.49,
+            "spike_times": [
+              0.4935
+            ],
+            "spike_offsets_seconds": [
+              0.003500000000000003
+            ],
+            "spikes_before_last_input": []
+          }
+        ],
+        "measurements": [
+          {
+            "counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "order": [
+              "phasea-row-1",
+              "phasea-row-2",
+              "phasea-row-3",
+              "phasea-row-4",
+              "phasea-row-5",
+              "phasea-row-6",
+              "phasea-row-7",
+              "phasea-row-0"
+            ],
+            "response_by_pattern": [
+              {
+                "sample_id": "phasea-row-1",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-2",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-3",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-4",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-5",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-6",
+                "classification": "FP",
+                "window_spikes": [
+                  3.9455
+                ]
+              },
+              {
+                "sample_id": "phasea-row-7",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-0",
+                "classification": "TP",
+                "window_spikes": [
+                  5.087,
+                  5.327
+                ]
+              }
+            ]
+          },
+          {
+            "counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "order": [
+              "phasea-row-0",
+              "phasea-row-1",
+              "phasea-row-2",
+              "phasea-row-3",
+              "phasea-row-4",
+              "phasea-row-5",
+              "phasea-row-6",
+              "phasea-row-7"
+            ],
+            "response_by_pattern": [
+              {
+                "sample_id": "phasea-row-0",
+                "classification": "TP",
+                "window_spikes": [
+                  0.4935
+                ]
+              },
+              {
+                "sample_id": "phasea-row-1",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-2",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-3",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-4",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-5",
+                "classification": "TN",
+                "window_spikes": []
+              },
+              {
+                "sample_id": "phasea-row-6",
+                "classification": "FP",
+                "window_spikes": [
+                  4.636
+                ]
+              },
+              {
+                "sample_id": "phasea-row-7",
+                "classification": "TN",
+                "window_spikes": []
+              }
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "sample_id": "phasea-row-0",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-1",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-2",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-3",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-4",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-5",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-6",
+            "relative_actual_inputs_match": true
+          },
+          {
+            "sample_id": "phasea-row-7",
+            "relative_actual_inputs_match": true
+          }
+        ],
+        "both_models_frozen": true,
+        "all_native_groups_closed": true,
+        "same_effective_model_and_threshold": true,
+        "same_eight_actual_patterns": true,
+        "order_and_preceding_state_differ": true,
+        "final_quiet_tail_follows_different_patterns": true,
+        "causal_scope": "Two declared rotations of this saved model only. The first target starts after reset; the last target follows the seven foils. The two-second final tail belongs to different patterns. The separate same-order reset comparison is the controlled intervention on retained state.",
+        "new_native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "both_models_completed": true
+  },
+  "short_matched_reset_primary_archives": {
+    "candidate": {
+      "catalogue": "experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+      "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+      "members": 6543,
+      "expanded_bytes": 907883474,
+      "independent_restore_pending": true
+    },
+    "baseline": {
+      "UTC": "2026-11-30T18:54:26.817270+00:00",
+      "free_gib": 16.088,
+      "terminal.json": {
+        "execution": "completed",
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_baseline_short_matched_reset_stream_actual_primary",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/ec/ec6f4a3fc81f25652a3ce8a5814f99210c9b75e5c747c785a03816cc5c7fbca2",
+            "sha256": "ec6f4a3fc81f25652a3ce8a5814f99210c9b75e5c747c785a03816cc5c7fbca2",
+            "bytes": 1221726
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/52/52914aa423a17b878037b8933778ea2f061fcba3ab389f1fec0ec6baaffdd2eb",
+            "sha256": "52914aa423a17b878037b8933778ea2f061fcba3ab389f1fec0ec6baaffdd2eb",
+            "bytes": 36206852
+          },
+          "members": 6520,
+          "expanded_bytes": 900781800,
+          "source_directories": [
+            "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/requests/rs-baseline-short-continuous-target-last-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130-native",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-reset-target-last-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/requests/rs-baseline-short-reset-target-last-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-reset-target-last-m40-20261130-native",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Rs-baseline-short-matched-reset-analysis-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/requests/Rs-baseline-short-matched-reset-analysis-m40-20261130",
+            "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+            "/media/user/Data/TimeLearnerRefactor/operators/fourth-reset-78a95aff-20261130"
+          ],
+          "original_native_groups_reobserved_closed": true,
+          "actual_source_terminals_verified": true,
+          "full_sources_retained": true,
+          "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+          "glog_alias_count": 2,
+          "SDK_included": true,
+          "SDK_dependency": null,
+          "independent_restore_pending": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-reset-and-stream-full-primary-20261130.json",
+          "sha256": "b7929620618c206ba1a5b9261d3ddfafac775a35f82dd90b3e88e90864145c1f",
+          "size": 2322
+        },
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T18:54:06.464825+00:00"
+      }
+    }
+  },
+  "fleet_at_resumption": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-11-30T18:50:49.333135+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:51.165122+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 21.007371007371006,
+            "used_logical_cores": 1.6805896805896805,
+            "sample_seconds": 1.0005481885746121,
+            "load_average": [
+              2.08447265625,
+              1.48095703125,
+              1.2744140625
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 28666900480
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 2279239680,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [
+            {
+              "pid": 2168483,
+              "name": "NeuroModelerConsole",
+              "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+              "role": "native",
+              "start_identity": "563414280",
+              "cpu_seconds": 289.1,
+              "resident_bytes": 423264256,
+              "single_core_percent": 106.94137595955067
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-first-elder11-20261130",
+              "pid": 2167541,
+              "progress": {
+                "phase": "native-running",
+                "UTC": "2026-11-30T18:45:48.656849+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.2291917000002286
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:52.675070+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 0.7328990228013029,
+            "used_logical_cores": 0.08794788273615635,
+            "sample_seconds": 1.000339592806995,
+            "load_average": [
+              1.06396484375,
+              1.4091796875,
+              1.2314453125
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45120811008
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 17349976064,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.982144400000834
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:46.293621+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 24.938725490196077,
+            "used_logical_cores": 3.9901960784313726,
+            "sample_seconds": 2.0263926999177784,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 17439760384
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 868967370752,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [
+            {
+              "pid": 20512,
+              "name": "NeuroModelerConsole",
+              "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
+              "start_identity": "134405364242426244",
+              "cpu_seconds": 1817.984375,
+              "resident_bytes": 218447872,
+              "role": "native",
+              "single_core_percent": 100.23970181507359
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-traversal-matched-cold-pair-win14-20261130",
+              "pid": 24556,
+              "progress": {
+                "role": "sequential",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T18:20:22.554368+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.49038389999987
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:50.082978+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 20.166666666666668,
+            "used_logical_cores": 3.226666666666667,
+            "sample_seconds": 1.3542699001263827,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 22789742592
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 457730473984,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [
+            {
+              "pid": 4984,
+              "name": "NeuroModelerConsole",
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "start_identity": "134405342001899629",
+              "cpu_seconds": 4060.1875,
+              "resident_bytes": 409944064,
+              "role": "native",
+              "single_core_percent": 101.53072145158677
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-capacitance-matched-cold-pair-win8-20261130-r4",
+              "pid": 13948,
+              "progress": {
+                "role": "C-On",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T17:43:18.001277+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.9912261000026774
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:49.562819+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 14.423639555295495,
+            "used_logical_cores": 4.615564657694558,
+            "sample_seconds": 1.0012851590290666,
+            "load_average": [
+              3.8896484375,
+              3.93310546875,
+              4.04345703125
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 35159465984
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 122422218752,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [
+            {
+              "pid": 1757775,
+              "name": "NeuroModelerConsole",
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "role": "native",
+              "start_identity": "669667615",
+              "cpu_seconds": 3902.47,
+              "resident_bytes": 845570048,
+              "single_core_percent": 116.84982938668063
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130",
+              "pid": 1757392,
+              "progress": {
+                "role": "C-On",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T17:51:08.333571+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.7977604000006977
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T18:50:49.963098+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 18.1592039800995,
+            "used_logical_cores": 0.7263681592039801,
+            "sample_seconds": 1.0008381330408156,
+            "load_average": [
+              1.1455078125,
+              1.0849609375,
+              1.04638671875
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 17077096448
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 162664054784,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.258118800000375
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
+  },
+  "short_matched_reset_verification": {
+    "primary_reader": {
+      "UTC": "2026-11-30T19:12:08.797703+00:00",
+      "terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+          "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+          "size": 1727
+        },
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_short_matched_reset_two_model_independent_reader",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/70/70c263464bbabf07307468c732daea340aa5d7393405e3fa82cb4f7d6a84b04a",
+            "sha256": "70c263464bbabf07307468c732daea340aa5d7393405e3fa82cb4f7d6a84b04a",
+            "bytes": 1993
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/04/04562500ae7d6c31f6335f8f75281c5f38f089b0ad2eb17401cad351c5c60761",
+            "sha256": "04562500ae7d6c31f6335f8f75281c5f38f089b0ad2eb17401cad351c5c60761",
+            "bytes": 8028
+          },
+          "members": 10,
+          "expanded_bytes": 50589,
+          "source_catalogues": {
+            "candidate": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+              "size": 2307
+            },
+            "baseline": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "b7929620618c206ba1a5b9261d3ddfafac775a35f82dd90b3e88e90864145c1f",
+              "size": 2322
+            }
+          },
+          "archive_members_verified": 13063,
+          "observations_reaudited": 32,
+          "control_Git_sets_verified": 6,
+          "matched_reset_conclusions_recomputed": true,
+          "temporal_figures_and_manual_QA_pending": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T19:05:10.608264+00:00"
+      },
+      "systemd": "MainPID=0\nResult=success\nMemoryCurrent=[not set]\nLoadState=not-found\nActiveState=inactive\n"
+    },
+    "temporal_report": {
+      "UTC": "2026-11-30T19:12:08.762556+00:00",
+      "terminal.json": {
+        "execution": "completed",
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_short_matched_reset_two_model_Soma_LT_report",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/72/72cb0666a050c6e9fc76e7fcf04c5141af060e0aac144fce17d87316bc01cc78",
+            "sha256": "72cb0666a050c6e9fc76e7fcf04c5141af060e0aac144fce17d87316bc01cc78",
+            "bytes": 122620
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/3f/3fa716f5660ae1eaf4a2778560789cf1ce96b7d1af6a9491eeb45a45ba6ae37f",
+            "sha256": "3fa716f5660ae1eaf4a2778560789cf1ce96b7d1af6a9491eeb45a45ba6ae37f",
+            "bytes": 32762172
+          },
+          "members": 634,
+          "expanded_bytes": 78185689,
+          "source_catalogues": {
+            "baseline": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "b7929620618c206ba1a5b9261d3ddfafac775a35f82dd90b3e88e90864145c1f",
+              "size": 2322
+            },
+            "candidate": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+              "size": 2307
+            }
+          },
+          "independent_primary_reader": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+            "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+            "size": 1727
+          },
+          "Soma_trials": 32,
+          "LT_trials": 32,
+          "manual_visual_QA_pending": true,
+          "independent_report_restore_pending": true,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130.json",
+          "sha256": "041f4103d0829ed78da54332f575de70858304715a6416d6113d1efb1c9594dd",
+          "size": 1941
+        },
+        "local_viewer": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/index.html",
+        "manual_visual_QA_pending": true,
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T19:10:38.686058+00:00"
+      },
+      "systemd": "MainPID=0\nResult=success\nMemoryCurrent=[not set]\nLoadState=not-found\nActiveState=inactive\n"
+    },
+    "temporal_report_archive_reader": {
+      "terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-Soma-LT-report-archive-reader4-20261130.json",
+          "sha256": "11e715e6a9a92ef006bf075c4d752c575dcb8d1d6b713a3880d7f6ae8aca294f",
+          "size": 1362
+        },
+        "receipt": {
+          "kind": "timelearner_Classic_Rs_short_matched_reset_temporal_report_archive_reader",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/9e/9ecb4e96b1fd9f9bd1be7ed57c1f38a0658434eb5cc82662df34c5d2c77c9198",
+            "sha256": "9ecb4e96b1fd9f9bd1be7ed57c1f38a0658434eb5cc82662df34c5d2c77c9198",
+            "bytes": 1028
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/d7/d75c39443617e9139260148074d662a2433d43dfc326559fa23c636836bed0f6",
+            "sha256": "d75c39443617e9139260148074d662a2433d43dfc326559fa23c636836bed0f6",
+            "bytes": 4728
+          },
+          "members": 4,
+          "expanded_bytes": 12980,
+          "source_catalogue": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130.json",
+            "sha256": "041f4103d0829ed78da54332f575de70858304715a6416d6113d1efb1c9594dd",
+            "size": 1941
+          },
+          "archive_members_verified": 634,
+          "Soma_trials": 32,
+          "LT_trials": 32,
+          "HTML_local_links_verified": 226,
+          "manual_visual_QA_complete": false,
+          "new_native_model_calls": 0,
+          "scientific_verdict": null
+        },
+        "new_native_model_calls": 0,
+        "UTC": "2026-11-30T19:15:59.476179+00:00"
+      }
+    },
+    "manual_visual_QA": {
+      "images": [
+        {
+          "case": "baseline-continuous",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-baseline-continuous/trial-0007-lt-decision/overview.png",
+          "size": 153194,
+          "sha256": "620b8d62251dd50ce2d44867131c29d7e8dba156049b28b31bceed38cd91311b",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-continuous.png"
+        },
+        {
+          "case": "baseline-reset",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-baseline-reset/trial-0007-lt-decision/overview.png",
+          "size": 149150,
+          "sha256": "9745d7669f5c92e467954434a6ff2e4db8b85eb3a48adea527627ca3747dafcb",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-reset.png"
+        },
+        {
+          "case": "candidate-continuous",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-candidate-continuous/trial-0007-lt-decision/overview.png",
+          "size": 156143,
+          "sha256": "681509a4944d99485a8670db6bdceee0de89b09cceb62692df152530ea2ddeb0",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-continuous.png"
+        },
+        {
+          "case": "candidate-reset",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-candidate-reset/trial-0007-lt-decision/overview.png",
+          "size": 150200,
+          "sha256": "f73c31f5e8dc858c4bf64303de4dad77747e62d8e2e8cd69a5cf252c6d0e410b",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-reset.png"
+        },
+        {
+          "case": "baseline-continuous-positive-LT",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-baseline-continuous/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+          "size": 180641,
+          "sha256": "6fc100da3955da1d63985064a898390893df98deb8d6d53344fbbf1e8fcb31b7",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-continuous-positive-LT.png"
+        },
+        {
+          "case": "baseline-continuous-Soma",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/figures/baseline-continuous-7-positive-full.png",
+          "size": 180543,
+          "sha256": "7c9c3ca51a1f214525f454c30a5fdfdb3694ab405a8f1e6448ec062ea93335f3",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-continuous-Soma.png"
+        },
+        {
+          "case": "baseline-reset-positive-LT",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-baseline-reset/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+          "size": 177818,
+          "sha256": "049ef2cf9fc58e4bb669e2dccf9205bb20a1b8e0270390c2e272271180eb2a0b",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-reset-positive-LT.png"
+        },
+        {
+          "case": "baseline-reset-Soma",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/figures/baseline-reset-7-positive-full.png",
+          "size": 169433,
+          "sha256": "a92dd7410163790f36ee87522d60e83696c7b7f7db48451788729daa828fa824",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\baseline-reset-Soma.png"
+        },
+        {
+          "case": "candidate-continuous-positive-LT",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-candidate-continuous/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+          "size": 187252,
+          "sha256": "0d97d39c2f61ddc4dff7034d62d6cf8fa30d67d68435a19439c1d5b9b45fd22d",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-continuous-positive-LT.png"
+        },
+        {
+          "case": "candidate-continuous-Soma",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/figures/candidate-continuous-7-positive-full.png",
+          "size": 180396,
+          "sha256": "29dee0089c79a98d6ad33ad337bc3028151e0d19b6408f7271b4258c69b6c500",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-continuous-Soma.png"
+        },
+        {
+          "case": "candidate-reset-positive-LT",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/LT-candidate-reset/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+          "size": 178832,
+          "sha256": "80ca0bfacec0a0322006e326878b4a696374291d58be8da4a488a9adf9522024",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-reset-positive-LT.png"
+        },
+        {
+          "case": "candidate-reset-Soma",
+          "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130/figures/candidate-reset-7-positive-full.png",
+          "size": 168997,
+          "sha256": "108be990fb568ff0613460f75afa1fc252af79acc15b0406f54a282fedb7832b",
+          "local_path": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\Rs-short-pair-selected-LT-QA-20261130\\candidate-reset-Soma.png"
+        }
+      ],
+      "images_viewed": 12,
+      "selected_target_observations": 4,
+      "full_recovery_LT_overviews": 4,
+      "positive_LT_overviews": 4,
+      "positive_Soma_full_windows": 4,
+      "full_visual_acceptance_complete": false,
+      "observed": "Both models show the extra early target event only with preserved dynamics. Positive-detail scales expose the threshold region while ordinary views retain deep negative recovery.",
+      "viewer_limitation": "The landing page shows full-recovery LT overviews. The separately generated positive-lobe and peak-detail LT views are in each trial folder; not all are linked from the landing page."
+    }
+  },
+  "short_continuous_remaining_rotations": {
+    "baseline_rotation2_dispatch": {
+      "control_commit": "5915ab72646a5121c3ba962f1c4a71090dccfda3",
+      "request_sha256": "023233dc6d070021a18e6d73515b32ec5e85199a8a71ebeb4761011ad634e0f5",
+      "unit": "timelearner-rs-baseline-short-continuous-rotation2-m40-20261130",
+      "state": "MainPID=2353857\nActiveState=active\nSubState=running\nInvocationID=fb00841e4ac9430db818e4da5e1ecc2f\n"
+    },
+    "baseline_rotation2_last_state": {
+      "UTC": "2026-11-30T19:12:06.294909+00:00",
+      "free_gib": 16.372,
+      "output/progress.json": {
+        "phase": "native-running",
+        "UTC": "2026-11-30T19:08:41.865983+00:00"
+      }
+    },
+    "candidate_rotation2_first_attempt": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/rs-candidate-short-continuous-rotation2-elder11-20261130/worker.py\", line 29, in <module>\n    runtime=Path(q['runtime']);rr=file_record(runtime);assert rr['sha256']==q['runtime_sha256']and source_closure(Path(q['sdk']))==load(runtime)['source_closure'];before=_source_snapshot(A,q['actor_commit']);assert shutil.disk_usage(B).free>=q['minimum_free_bytes']+q['maximum_output_bytes'];pool=Reservations.open_existing(B/'resource-reservations.sqlite3');lease=pool.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(D,'read'),(Path(q['sdk']),'read'),(Path(load(runtime)['executable']['path']).parent,'read'),(O,'write'),(out,'write')]]),ttl_seconds=900,demands=dict(slots=1,memory_bytes=12*1024**3,disk_bytes=q['maximum_output_bytes']));O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']));started=time.monotonic();last=[0.]\nAssertionError\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Main process exited, code=exited, status=1/FAILURE\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Failed with result 'exit-code'.\ntimelearner-rs-candidate-short-continuous-rotation2-elder11-20261130.service: Consumed 1.905s CPU time.\n",
+    "candidate_rotation2_first_attempt_no_Native_execution": true,
+    "candidate_rotation2_r2_dispatch": {
+      "control_commit": "ab5b05d02c3bd5019b582674369846a6d7d6f84e",
+      "request_sha256": "b037b55b99549da4750188fb75e8ab3d8e49cd6eda0254afc123a5ca275224ef",
+      "unit": "timelearner-rs-candidate-short-continuous-rotation2-elder11-20261130-r2",
+      "state": "MainPID=2239297\nActiveState=active\nSubState=running\nInvocationID=9e1ad5cab02141b2953b7d1fc6c67b65\n"
+    },
+    "candidate_rotation2_r2_state": {
+      "UTC": "2026-11-30T19:14:47.897411+00:00",
+      "free_gib": 2.374,
+      "output/progress.json": {
+        "phase": "native-running",
+        "UTC": "2026-11-30T19:12:35.261047+00:00"
+      },
+      "control/progress.json": {
+        "phase": "waiting-for-previous-rotation",
+        "UTC": "2026-11-30T19:11:43.789905+00:00"
+      }
+    },
+    "remaining_positions_not_completed": true,
+    "baseline_rotation2_result": {
+      "terminal.json": {
+        "execution": "completed",
+        "result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation2-m40-20261130/result.json",
+          "sha256": "0a7e39d61f2f5598596d31028489655fe193b5eed5047771e2c1ae720e2c8265",
+          "size": 11162
+        },
+        "counts": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "new_native_model_calls": 1,
+        "source_Train_outcome_not_reclassified": true,
+        "matched_reset_control_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T19:23:56.166021+00:00"
+      },
+      "progress.json": {
+        "phase": "native-running",
+        "UTC": "2026-11-30T19:08:41.865983+00:00"
+      },
+      "science": {
+        "counts": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "target": {
+          "trial_id": "rs-baseline-short-continuous-rotation2-m40-20261130/rotation-2/position-6",
+          "sample_id": "phasea-row-0",
+          "inputs": [
+            4.153,
+            4.233,
+            4.393,
+            4.633
+          ],
+          "spikes": [
+            4.3965,
+            4.6365
+          ]
+        }
+      }
+    },
+    "baseline_rotation0_2_full_primary_dispatch": {
+      "control_commit": "a789f62f7fbfa87862191b98b1d5560c72d496ac",
+      "request_sha256": "c634452efe1a59f4a05195c1b985c4cb2285f899e4fe29b652d23f7eac309edd",
+      "unit": "timelearner-ClassicRs-baseline-short-rotations0-2-full-primary-20261130",
+      "state": "MainPID=2402046\nActiveState=active\nSubState=running\nInvocationID=01cedb4d57cc4d67acaab60f8197d04e\n"
+    }
+  },
+  "verified_short_pair_duplicate_retirement": {
+    "baseline": {
+      "free_gib": 16.67761993408203,
+      "results": {
+        "terminal.json": {
+          "execution": "completed",
+          "retired": [
+            {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-target-last-m40-20261130-native",
+              "members": 42,
+              "bytes": 316526846,
+              "canonical_catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-reset-and-stream-full-primary-20261130.json",
+                "sha256": "b7929620618c206ba1a5b9261d3ddfafac775a35f82dd90b3e88e90864145c1f",
+                "size": 2322
+              },
+              "independent_catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+                "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+                "size": 1727
+              },
+              "all_member_bytes_reverified": true,
+              "all_processes_closed": true,
+              "unique_primary_deleted": false,
+              "actual_free_bytes_increase": 316645376
+            },
+            {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-reset-target-last-m40-20261130-native",
+              "members": 42,
+              "bytes": 316321887,
+              "canonical_catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-reset-and-stream-full-primary-20261130.json",
+                "sha256": "b7929620618c206ba1a5b9261d3ddfafac775a35f82dd90b3e88e90864145c1f",
+                "size": 2322
+              },
+              "independent_catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+                "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+                "size": 1727
+              },
+              "all_member_bytes_reverified": true,
+              "all_processes_closed": true,
+              "unique_primary_deleted": false,
+              "actual_free_bytes_increase": 316440576
+            }
+          ],
+          "free_bytes": 17907466240,
+          "canonical_primary_unchanged": true,
+          "active_SDK_and_runtime_unchanged": true,
+          "new_native_calls": 0,
+          "UTC": "2026-11-30T19:07:05.073681+00:00"
+        }
+      }
+    },
+    "candidate_rejected_before_removal": {
+      "files": [
+        "owner.json"
+      ],
+      "state": "MainPID=0\nResult=exit-code\nLoadState=loaded\nActiveState=failed\n",
+      "journal": "  File \"/home/user/timelearner-refactor/requests/Elder-retire-verified-Rs-short-pair-working-copies-20261130/worker.py\", line 26, in <module>\n    assert load(wait/'terminal.json')['execution']=='completed';arc=Path(q['archive']);cat=arc/q['catalogue'];reader=arc/q['independent_catalogue'];cr=file_record(cat);rr=file_record(reader);assert cr['sha256']==q['catalogue_sha256']and rr['sha256']==q['independent_sha256'];assert hashlib.sha256((arc/'archive.root.json').read_bytes()).hexdigest()=='86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189';meta=load(resolve(load(cat)['bundle'],arc));targets=[B/'readbacks'/name for name in q['directories']];assert all(p.parent==B/'readbacks'and p.resolve(strict=True)==p and p.name in q['directories']for p in targets);pool=Reservations.open_existing(B/'resource-reservations.sqlite3');lease=pool.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(arc,'read'),*[(t,'write')for t in targets],(O,'write')]]),ttl_seconds=900,demands=dict(slots=1,memory_bytes=512*1024**2,disk_bytes=8*1024**2));freed=[]\n  File \"/home/user/timelearner-refactor/operators/fleet-workspace-466-20261130/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 366, in reserve\n    _require(all(used[key]+demands[key] <= self.capacity[key] for key in used),\n  File \"/home/user/timelearner-refactor/operators/fleet-workspace-466-20261130/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_capacity_exhausted\ntimelearner-Elder-retire-verified-Rs-short-pair-working-copies-20261130.service: Main process exited, code=exited, status=1/FAILURE\ntimelearner-Elder-retire-verified-Rs-short-pair-working-copies-20261130.service: Failed with result 'exit-code'.\ntimelearner-Elder-retire-verified-Rs-short-pair-working-copies-20261130.service: Consumed 1.013s CPU time.\n"
+    },
+    "candidate_completed_r2": {
+      "UTC": "2026-11-30T19:14:48.135420+00:00",
+      "free_gib": 2.374,
+      "output/terminal.json": {
+        "execution": "completed",
+        "retired": [
+          {
+            "path": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-target-last-elder11-20261130-native",
+            "members": 42,
+            "bytes": 320264919,
+            "canonical_catalogue": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+              "size": 2307
+            },
+            "independent_catalogue": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+              "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+              "size": 1727
+            },
+            "all_member_bytes_reverified": true,
+            "all_processes_closed": true,
+            "unique_primary_deleted": false,
+            "actual_free_bytes_increase": 320409600
+          },
+          {
+            "path": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-reset-target-last-elder11-20261130-native",
+            "members": 42,
+            "bytes": 320072720,
+            "canonical_catalogue": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+              "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+              "size": 2307
+            },
+            "independent_catalogue": {
+              "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-independent-reader4-20261130.json",
+              "sha256": "57468a26b49247d386ecdf2a039b30e07b6b90f233ed09da9f7ba0c1dbca8a11",
+              "size": 1727
+            },
+            "all_member_bytes_reverified": true,
+            "all_processes_closed": true,
+            "unique_primary_deleted": false,
+            "actual_free_bytes_increase": 320204800
+          }
+        ],
+        "free_bytes": 2847801344,
+        "canonical_primary_unchanged": true,
+        "active_SDK_and_runtime_unchanged": true,
+        "new_native_calls": 0,
+        "UTC": "2026-11-30T19:11:03.324453+00:00"
+      }
+    },
+    "unique_primary_preserved": true,
+    "all_four_working_copies_verified_against_independently_restored_archive_before_removal": true
+  },
+  "corrected_all33_report_new_archive_reader": {
+    "control_commit": "70c72cc5c2798819bd50104b0f72fd7c04e9bcf2",
+    "request_sha256": "4641efb08f50c85ea390ca34e2d231654d93c322397479b45de34a92a6058255",
+    "unit": "timelearner-Win8-all33-fixed-temporal-report-independent-reader4-20261130",
+    "state": "MainPID=3301013\nActiveState=active\nSubState=running\nInvocationID=f95e03c4c32441b7871ddedd8bec8c84\n"
+  },
+  "corrected_all33_report_archive_readback": {
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-fixed-temporal-report-independent-reader4-20261130.json",
+        "sha256": "3b01504b8ca8d8b41e16f7b40d74b62ece02df4c24a5dd2752c8ed04c74bd02b",
+        "size": 1345
+      },
+      "receipt": {
+        "kind": "timelearner_Win8_all33_temporal_report_independent_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/44/44e82f9980a11df9419c676eda24bb5d460cc529cd9d2ee0cab78d9c58920ffd",
+          "sha256": "44e82f9980a11df9419c676eda24bb5d460cc529cd9d2ee0cab78d9c58920ffd",
+          "bytes": 1029
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/00/00f0d0fac11d29971b76784163b5e3c1f3d016e53a1cba5afe32b079d24d9cfd",
+          "sha256": "00f0d0fac11d29971b76784163b5e3c1f3d016e53a1cba5afe32b079d24d9cfd",
+          "bytes": 4700
+        },
+        "members": 4,
+        "expanded_bytes": 12601,
+        "source_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-temporal-report-source-links-fixed4-20261130.json",
+          "sha256": "4c77da743655e3ead90c3bde252d03699badd820bfdf41920c4f1e337eb7437e",
+          "size": 1574
+        },
+        "archive_members_verified": 5278,
+        "Soma_trials": 283,
+        "LT_trials": 283,
+        "HTML_local_links_verified": 1985,
+        "manual_visual_QA_complete": false,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T19:17:50.398239+00:00"
+    }
+  },
+  "shared_published_report_cache": {
+    "capacity_preflight": {
+      "capacity": {
+        "disk_bytes": 17179869184
+      },
+      "reserved": {
+        "disk_bytes": 16106127360
+      },
+      "available": {
+        "disk_bytes": 1073741824
+      },
+      "held": 7,
+      "data_marker": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "schema_version": 1,
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+        "resource": "//10.245.1.15/E",
+        "directory": "Nmsdk-StructTrainExpData",
+        "purpose": "bounded calculation data, derived caches and declared overflow; separate from authoritative M40 archive",
+        "authoritative_archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "not_an_archive_root_alias": true
+      },
+      "free_bytes": 1898296975360
+    },
+    "first_attempt": {
+      "failure.json": {
+        "type": "ReservationError",
+        "reason": "ReservationError('reservation_capacity_exhausted')",
+        "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-published-temporal-report-cache-20261130/worker.py\", line 17, in <module>\n    first=main.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(arc,'read'),(O,'write')]]),ttl_seconds=600,demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=8*1024**2));second=volume.reserve(q['job_id']+'-Data2',[dict(path=str(target),access='write')],ttl_seconds=600,demands=dict(disk_bytes=q['maximum_cache_bytes']));target.mkdir(parents=True,exist_ok=False);lock=threading.Lock()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/fourth-reset-78a95aff-20261130/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 366, in reserve\n    _require(all(used[key]+demands[key] <= self.capacity[key] for key in used),\n  File \"/media/user/Data/TimeLearnerRefactor/operators/fourth-reset-78a95aff-20261130/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_capacity_exhausted\n",
+        "no_Native_retry": true
+      },
+      "journal": "    _require(all(used[key]+demands[key] <= self.capacity[key] for key in used),\n  File \"/media/user/Data/TimeLearnerRefactor/operators/fourth-reset-78a95aff-20261130/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_capacity_exhausted\ntimelearner-M40-published-temporal-report-cache-20261130.service: Main process exited, code=exited, status=1/FAILURE\ntimelearner-M40-published-temporal-report-cache-20261130.service: Failed with result 'exit-code'.\n"
+    },
+    "corrected_dispatch": {
+      "control_commit": "50c69e1b3a9954b8efc3fa90a5de6eb52dbd0a40",
+      "request_sha256": "80fe5c693be6e2a402a1c674aa7869dfbf5cbcbe6551d2c6bf7d3b78fd752bae",
+      "unit": "timelearner-M40-published-temporal-report-cache-20261130-r2",
+      "state": "MainPID=2399185\nActiveState=active\nSubState=running\nInvocationID=6aaf4e26aff6498a9424903e0af6fa48\n"
+    },
+    "source_primary_expanded_bytes": 877977583,
+    "maximum_cache_bytes": 1073741824,
+    "waits_for_M40_native_resource_release": true,
+    "ready": true,
+    "cache_relative": "cache/timelearner/PublishedTemporalReports-20261130",
+    "Soma_LT_trials": [
+      32,
+      283
+    ],
+    "unique_primary_moved_or_deleted": false,
+    "verified_result": {
+      "terminal.json": {
+        "execution": "completed",
+        "catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-published-temporal-report-cache-20261130-r2.json",
+          "sha256": "b11e36edd7dcbaac36c68a7e77f8e31b25ce189226f8106432d5b13966374646",
+          "size": 1441
+        },
+        "cache": {
+          "kind": "timelearner_published_temporal_report_shared_cache",
+          "schema_version": 1,
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+          "cache_relative": "cache/timelearner/PublishedTemporalReports-20261130",
+          "sources": {
+            "rs-reset-stream": {
+              "catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-pairs-Soma-LT-report4-20261130.json",
+                "sha256": "041f4103d0829ed78da54332f575de70858304715a6416d6113d1efb1c9594dd",
+                "size": 1941
+              },
+              "reader": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-short-matched-reset-Soma-LT-report-archive-reader4-20261130.json",
+                "sha256": "11e715e6a9a92ef006bf075c4d752c575dcb8d1d6b713a3880d7f6ae8aca294f",
+                "size": 1362
+              },
+              "restoration": {
+                "kind": "timelearner_native_bundle_restoration",
+                "schema_version": 1,
+                "archive_sha256": "3fa716f5660ae1eaf4a2778560789cf1ce96b7d1af6a9491eeb45a45ba6ae37f",
+                "archive_members_verified": 634,
+                "retained_regular_files": 634,
+                "compatibility": "retain-regular-glog-aliases-v1",
+                "omitted_redundant_aliases": [],
+                "source_archive_modified": false,
+                "native_execution_attested": false,
+                "scientific_verdict": null
+              },
+              "index": "rs-reset-stream/restored/report/index.html"
+            },
+            "ns-33conditions": {
+              "catalogue": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-temporal-report-source-links-fixed4-20261130.json",
+                "sha256": "4c77da743655e3ead90c3bde252d03699badd820bfdf41920c4f1e337eb7437e",
+                "size": 1574
+              },
+              "reader": {
+                "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-all33-fixed-temporal-report-independent-reader4-20261130.json",
+                "sha256": "3b01504b8ca8d8b41e16f7b40d74b62ece02df4c24a5dd2752c8ed04c74bd02b",
+                "size": 1345
+              },
+              "restoration": {
+                "kind": "timelearner_native_bundle_restoration",
+                "schema_version": 1,
+                "archive_sha256": "8e9799cb2b9397afa1e79b600f6b74fe3bffea636b2453eb28efb9deb669dd9f",
+                "archive_members_verified": 5278,
+                "retained_regular_files": 5278,
+                "compatibility": "retain-regular-glog-aliases-v1",
+                "omitted_redundant_aliases": [],
+                "source_archive_modified": false,
+                "native_execution_attested": false,
+                "scientific_verdict": null
+              },
+              "index": "ns-33conditions/restored/report/index.html"
+            }
+          },
+          "restored_members": 5912,
+          "expanded_primary_bytes": 877977583,
+          "allocated_cache_bytes": 892340736,
+          "maximum_cache_bytes": 1073741824,
+          "HTML_local_links_verified": 2309,
+          "index": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/PublishedTemporalReports-20261130/index.html",
+            "sha256": "e6f34b2978a38bccd6597d5aaa14adcf1fc1105d96e9d21b0190b327a80963e7",
+            "size": 18078
+          },
+          "full_visual_acceptance_complete": false,
+          "authoritative_archive_unchanged": true,
+          "new_native_calls": 0,
+          "scientific_verdict": null
+        },
+        "new_native_calls": 0,
+        "UTC": "2026-11-30T19:24:57.432700+00:00"
+      },
+      "progress.json": {
+        "phase": "waiting-for-Native-resource-release",
+        "UTC": "2026-11-30T19:23:41.615650+00:00"
+      }
+    },
+    "UNC_index": "//10.245.1.15/E/Nmsdk-StructTrainExpData/cache/timelearner/PublishedTemporalReports-20261130/index.html"
+  },
+  "fleet_after_latest_completed_results": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-11-30T19:25:01.881297+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:25:03.587791+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 20.91020910209102,
+            "used_logical_cores": 1.6728167281672817,
+            "sample_seconds": 1.0004505356773734,
+            "load_average": [
+              1.9384765625,
+              1.67724609375,
+              1.55712890625
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 28661866496
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 2545934336,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [
+            {
+              "pid": 2240555,
+              "name": "NeuroModelerConsole",
+              "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+              "role": "native",
+              "start_identity": "563574931",
+              "cpu_seconds": 751.15,
+              "resident_bytes": 423006208,
+              "single_core_percent": 106.95181439185029
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/timelearner-refactor/readbacks/rs-candidate-short-continuous-rotation2-elder11-20261130-r2",
+              "pid": 2239297,
+              "progress": {
+                "phase": "native-running",
+                "UTC": "2026-11-30T19:12:35.261047+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.1953416999967885
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:25:05.254459+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 0.9669621273166801,
+            "used_logical_cores": 0.11603545527800162,
+            "sample_seconds": 1.0003138547763228,
+            "load_average": [
+              1.8408203125,
+              1.552734375,
+              1.18896484375
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45080997888
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 17507844096,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 5.079490299998724
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:24:58.509080+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 28.680981595092025,
+            "used_logical_cores": 4.588957055214724,
+            "sample_seconds": 2.027819300070405,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 16917762048
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 868697096192,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [
+            {
+              "pid": 20512,
+              "name": "NeuroModelerConsole",
+              "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
+              "start_identity": "134405364242426244",
+              "cpu_seconds": 3574.515625,
+              "resident_bytes": 315035648,
+              "role": "native",
+              "single_core_percent": 100.16918173771577
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-roundrobin-q4-cold-win14-20261130",
+              "pid": 26436,
+              "progress": {
+                "phase": "waiting-for-parent-and-primary-audit",
+                "UTC": "2026-11-30T18:57:22.217621+00:00"
+              }
+            },
+            {
+              "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-traversal-matched-cold-pair-win14-20261130",
+              "pid": 24556,
+              "progress": {
+                "role": "sequential",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T18:20:22.554368+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.3311490999985836
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:25:02.444501+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 21.515486725663717,
+            "used_logical_cores": 3.4424778761061945,
+            "sample_seconds": 1.3494835998862982,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 23163949056
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 456046444544,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [
+            {
+              "pid": 17008,
+              "name": "NeuroModelerConsole",
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "start_identity": "134405398263686775",
+              "cpu_seconds": 477.421875,
+              "resident_bytes": 112701440,
+              "role": "native",
+              "single_core_percent": 104.20652760200159
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-capacitance-matched-cold-pair-win8-20261130-r4",
+              "pid": 13948,
+              "progress": {
+                "role": "C-Off",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T19:17:04.085544+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.9629743000041344
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:25:02.011830+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 12.750716332378223,
+            "used_logical_cores": 4.080229226361031,
+            "sample_seconds": 1.0007323874160647,
+            "load_average": [
+              3.375,
+              4.2392578125,
+              4.25439453125
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 35354632192
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 121256071168,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [
+            {
+              "pid": 2075195,
+              "name": "NeuroModelerConsole",
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "role": "native",
+              "start_identity": "670149303",
+              "cpu_seconds": 889.53,
+              "resident_bytes": 573808640,
+              "single_core_percent": 118.91290968133583
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130",
+              "pid": 1757392,
+              "progress": {
+                "role": "C-Off",
+                "phase": "native-cold-train",
+                "UTC": "2026-11-30T19:11:25.223964+00:00"
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.803887299996859
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T19:25:02.426226+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 18.51851851851852,
+            "used_logical_cores": 0.7407407407407408,
+            "sample_seconds": 1.000847845338285,
+            "load_average": [
+              0.90625,
+              1.064453125,
+              1.29248046875
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 17070772224
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 158297092096,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.258911500000977
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
   }
 }
