@@ -58,7 +58,7 @@ def main():
         plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.grid':True,'grid.alpha':.2})
         def save(fig,stem):
             for extension in ('png','svg'):
-                path=output/(stem+'.'+extension);fig.savefig(path,dpi=160)
+                path=output/(stem+'.'+extension);fig.savefig(path,dpi=160,bbox_inches='tight',pad_inches=.18)
                 result['files'].append({'name':path.name,'sha256':sha(path.read_bytes()),'bytes':path.stat().st_size})
             plt.close(fig)
         selections=[]
@@ -80,13 +80,14 @@ def main():
                     span=max(high-low,1e-8);return low-.06*span,high+.15*span
                 soma_limits=limits([f'soma{i}' for i in range(1,5)]);zone_limits=limits(['lt_input','lt_decision'])
                 for full in (True,False):
-                    fig,axes=plt.subplots(5,5,figsize=(24,18),layout='constrained',gridspec_kw={'height_ratios':[.8,1.3,1.3,1.3,1.3]})
+                    fig,axes=plt.subplots(5,5,figsize=(24,18),gridspec_kw={'height_ratios':[.8,1.3,1.3,1.3,1.3]})
+                    fig.subplots_adjust(left=.07,right=.985,bottom=.045,top=.925,wspace=.43,hspace=.43)
                     for column,(record,rows) in enumerate(panels):
                         x=[1000*r['time'] for r in rows];f=record['soma'][0]
                         zoom=min(1500.,max(25.,1000*f.get('half_fall',f['maximum_observed_time'])+max(5.,1000*f.get('fwhm_s',.05))))
                         for i,key in enumerate(('source','lt_output','neuron_output')):
-                            axes[0,column].step(x,[2*i+r[key] for r in rows],where='post',lw=1.)
-                        axes[0,column].set_yticks((.5,2.5,4.5),('Источник','Выход LT','Выход нейрона'),fontsize=8);axes[0,column].set_ylim(5.6,-.4)
+                            axes[0,column].step(x,[2*(2-i)+r[key] for r in rows],where='post',lw=1.)
+                        axes[0,column].set_yticks((.5,2.5,4.5),('Выход нейрона','Выход LT','Источник'),fontsize=8);axes[0,column].set_ylim(-.4,5.6)
                         status='Пригодная временная опора' if record['delay_map_eligible'] else 'Нет пригодной временной опоры'
                         axes[0,column].set_title(f'L={record["length"]}; спайков LT: {0 if record["nonspiking"] else "есть"}\n'+status,fontsize=9,pad=10)
                         for i in range(1,5):
