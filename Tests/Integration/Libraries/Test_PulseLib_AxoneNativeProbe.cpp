@@ -7,9 +7,11 @@
 #include "TimeLearner/StorageProfiles.h"
 #include "TimeLearner/ProbeEvidenceJson.h"
 #include "TimeLearner/ModelIdentity.h"
+#include "TimeLearner/AxoneTreeAttachment.h"
 #include "NPulseLTZone.h"
 #include "NPulseChannel.h"
 #include "NAxoneDelay.h"
+#include "NNeuronAxoneTimeLearner.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
 #include <QJsonArray>
@@ -415,6 +417,160 @@ QJsonObject ArchiveJson(const QString& path){
     Need(error.error==QJsonParseError::NoError && document.isObject(),"axone_archive_json");return document.object();
 }
 QString BytesSha(const QByteArray& bytes){return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());}
+class AxoneTreeAttachmentCheck:public AxoneReadoutCheck {
+protected:
+    void TearDown()override{
+        if(model)for(int i=0;i<model->GetNumComponents();++i)
+            if(auto controller=dynamic_cast<NNeuronAxoneTimeLearner*>(model->GetComponentByIndex(i).Get()))controller->CancelSession("attachment_fixture_teardown");
+        if(tree && tree->HasAttachmentFailure())tree->Default();
+        AxoneReadoutCheck::TearDown();
+    }
+    NmsdkTools::ModelBoundarySources Ports(){return {{&source->Output,"source"}};}
+    QJsonObject Snapshot(){return NmsdkTools::IdentifyModel(tree.Get(),Ports());}
+    AxoneTreeAttachmentRequest Addition(const std::string& prefix="B",const std::string& carrier="NAxoneChainAndDelay"){
+        QJsonParseError error;auto document=QJsonDocument::fromJson(QByteArray::fromStdString(tree->Topology.GetData()),&error).object();
+        Need(error.error==QJsonParseError::NoError,"attachment_fixture_topology");
+        auto sections=document["sections"].toArray();auto ports=document["ports"].toObject();const auto parent=sections[0].toObject()["id"].toString();
+        const auto topology=NAxoneTreeChain::ParseTopology(tree->Topology.GetData());auto old=tree->GetPortComponent(topology.ports.begin()->first);
+        AxoneAttachmentProfile profile;
+        if(auto chain=dynamic_pointer_cast<NAxoneChainAndDelay>(old))profile={chain->MembraneClassName.GetData(),chain->LTZoneClassName.GetData(),chain->PosGeneratorClassName.GetData()};
+        else if(auto chain=dynamic_pointer_cast<NAxoneChain>(old))profile={chain->MembraneClassName.GetData(),chain->LTZoneClassName.GetData(),chain->PosGeneratorClassName.GetData()};
+        else Need(false,"attachment_fixture_profile");
+        AxoneTreeAttachmentRequest request;request.boundarySources=Ports();request.maximumNewNodes=16;request.maximumNewDelaySamples=1024;
+        for(int i=1;i<=2;++i){const auto id=prefix+std::to_string(i);QJsonObject section{{"id",QString::fromStdString(id)},
+            {"parent",parent},{"attach_segment",1},{"carrier",QString::fromStdString(carrier)},{"segments",3}};
+            if(carrier=="NAxoneChainAndDelay")section["internode_delay_s"]=.002;
+            sections.append(section);ports[QString::fromStdString(id)]=QString::fromStdString(id);request.newSectionProfiles[id]=profile;
+        }
+        document["sections"]=sections;document["ports"]=ports;
+        request.proposedTopology=QJsonDocument(document).toJson(QJsonDocument::Compact).toStdString();return request;
+    }
+    void RecordAttachment(const AxoneTreeAttachmentResult& result,const std::string& artifact,QJsonObject extra={}){
+        QJsonArray ids;for(const auto& id:result.addedSections)ids.append(QString::fromStdString(id));
+        extra.insert("kind","axone_tree_attachment_check");extra.insert("schema_version",1);
+        extra.insert("status",int(result.status));extra.insert("reason",QString::fromStdString(result.reason));
+        extra.insert("tree_identity_revoked",result.treeIdentityRevoked);extra.insert("rollback_verified",result.rollbackVerified);
+        extra.insert("added_sections",ids);extra.insert("before_identity",result.beforeIdentity);extra.insert("after_identity",result.afterIdentity);
+        extra.insert("before_network_identity",result.beforeNetworkIdentity);extra.insert("after_network_identity",result.afterNetworkIdentity);
+        extra.insert("training_performed",false);Save(artifact+".json",QJsonDocument(extra).toJson());
+    }
+    std::string Capture(const std::string& artifact,const std::vector<std::string>& additional={}){
+        auto request=EvaluationRequest();request.sourceIsi={.01,.08};Reset();std::ostringstream csv,extras;
+        csv.imbue(std::locale::classic());extras.imbue(std::locale::classic());csv<<std::setprecision(17)
+            <<"tick,time,source,path1,path2,soma1,soma2,lt_input,neuron_output\n";
+        extras<<std::setprecision(17)<<"tick,time,source";for(const auto& port:additional)extras<<','<<port;extras<<'\n';
+        request.onSample=[&](const AxoneNativeSample& s){csv<<s.tick<<','<<s.time<<','<<s.source;
+            for(double x:s.terminals)csv<<','<<x;for(double x:s.somas)csv<<','<<x;csv<<','<<s.decisionPotential<<','<<s.neuronOutput<<'\n';
+            extras<<s.tick<<','<<s.time<<','<<s.source;
+            for(const auto& port:additional){const auto& value=tree->GetPortComponent(port)->Output.GetData();Need(value.GetSize()==1,"attachment_scalar_terminal");extras<<','<<value(0,0);}extras<<'\n';
+        };
+        readout.Begin(bindings,request);const auto marker=model->OperationFailureSequence();
+        for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(!model->HasOperationFailureSince(marker) && readout.Observe(),"attachment_readout_invalid");environment->IncreaseModelTimeByStep();}
+        const auto result=readout.Finish();Need(result.captureComplete && result.samples==601,"attachment_readout_incomplete");RecordReadout(result,artifact);
+        Save(artifact+".csv",QByteArray::fromStdString(csv.str()));Save(artifact+"-additional.csv",QByteArray::fromStdString(extras.str()));return csv.str();
+    }
+    UEPtr<NNeuronAxoneTimeLearner> Controller(){
+        auto controller=dynamic_pointer_cast<NNeuronAxoneTimeLearner>(storage->TakeObject("NNeuronAxoneTimeLearner"));Need(controller,"attachment_controller_factory");
+        controller->Name="AttachmentTrainer";controller->SetEnvironment(environment);controller->SetGlobalTimeStep(2000);
+        UEPtr<UContainer> base=controller.Get();Need(model->AddComponent(base)!=ForbiddenId,"attachment_controller_owner");
+        controller->PathBindings=R"({"schema_version":1,"paths":[{"port":"first","membrane":"Dendrite1_1","internode":1},{"port":"last","membrane":"Dendrite2_1","internode":1}]})";
+        controller->Init();return controller;
+    }
+    void RejectUnchanged(const AxoneTreeAttachmentRequest& request,const std::string& artifact){
+        const auto before=Snapshot();const auto identity=tree->ObserveIdentity();const auto result=AxoneTreeAttachment::Append(*tree,request);
+        EXPECT_EQ(result.status,AxoneTreeAttachmentStatus::Rejected)<<result.reason;EXPECT_TRUE(identity.IsCurrent());EXPECT_EQ(Snapshot(),before);
+        RecordAttachment(result,artifact,{{"tree_identity_preserved",identity.IsCurrent()},{"source_calculated",false}});
+    }
+};
+TEST_F(AxoneTreeAttachmentCheck, MeasuresActualOldPacketBeforeAndAfterAppendingPrivateLeaves){
+    const auto before=Capture("before");auto first=tree->GetPortComponent("first");auto last=tree->GetPortComponent("last");
+    const auto firstIdentity=first->ObserveIdentity(),oldTree=tree->ObserveIdentity();const auto result=AxoneTreeAttachment::Append(*tree,Addition());
+    ASSERT_EQ(result.status,AxoneTreeAttachmentStatus::Applied)<<result.reason;
+    EXPECT_EQ(tree->GetPortComponent("first"),first);EXPECT_EQ(tree->GetPortComponent("last"),last);
+    EXPECT_TRUE(firstIdentity.IsCurrent());EXPECT_FALSE(oldTree.IsCurrent());
+    const auto after=Capture("after",{"B1","B2"});
+    RecordAttachment(result,"attachment",{{"old_packet_bytes_equal",before==after},{"source_m",2},{"windows",2}});
+}
+TEST_F(AxoneTreeAttachmentCheck, AppendsUnmyelinatedSectionsWithExplicitProfiles){
+    const auto before=Capture("before");const auto result=AxoneTreeAttachment::Append(*tree,Addition("B","NAxoneChain"));
+    ASSERT_EQ(result.status,AxoneTreeAttachmentStatus::Applied)<<result.reason;
+    EXPECT_TRUE(dynamic_pointer_cast<NAxoneChain>(tree->GetPortComponent("B1")));
+    const auto after=Capture("after",{"B1","B2"});RecordAttachment(result,"attachment",{{"old_packet_bytes_equal",before==after},{"source_m",2},{"windows",2}});
+}
+TEST_F(AxoneTreeAttachmentCheck, AddsAnotherGroupWithoutReservingTheFinalReceiverCount){
+    const auto before=Capture("before");const auto first=AxoneTreeAttachment::Append(*tree,Addition("B"));
+    ASSERT_EQ(first.status,AxoneTreeAttachmentStatus::Applied)<<first.reason;auto b=tree->GetPortComponent("B1");const auto use=b->ObserveIdentity();
+    const auto middle=Capture("middle",{"B1","B2"});const auto second=AxoneTreeAttachment::Append(*tree,Addition("C"));
+    ASSERT_EQ(second.status,AxoneTreeAttachmentStatus::Applied)<<second.reason;EXPECT_EQ(tree->GetPortComponent("B1"),b);EXPECT_TRUE(use.IsCurrent());
+    const auto after=Capture("after",{"B1","B2","C1","C2"});
+    RecordAttachment(first,"attachment-first",{{"old_packet_bytes_equal",before==middle},{"source_m",2},{"windows",3}});
+    RecordAttachment(second,"attachment-second",{{"old_packet_bytes_equal",before==after},{"source_m",2},{"windows",3}});
+}
+TEST_F(AxoneTreeAttachmentCheck, ActiveTerminalDelayLeaseBlocksStructuralChanges){
+    auto controller=Controller();controller->BeginSession("attachment_lease");ASSERT_TRUE(NNeuronAxoneTimeLearner::HasActiveTerminalDelayLeases(*tree));
+    RejectUnchanged(Addition(),"leased");controller->CancelSession("attachment_boundary");
+    ASSERT_FALSE(NNeuronAxoneTimeLearner::HasActiveTerminalDelayLeases(*tree));const auto result=AxoneTreeAttachment::Append(*tree,Addition());
+    EXPECT_EQ(result.status,AxoneTreeAttachmentStatus::Applied)<<result.reason;RecordAttachment(result,"unleased",{{"source_calculated",false}});
+}
+TEST_F(AxoneTreeAttachmentCheck, RejectsGrowthOfAnOldSectionBeforeMutation){
+    auto request=Addition();auto doc=QJsonDocument::fromJson(QByteArray::fromStdString(request.proposedTopology)).object();
+    auto sections=doc["sections"].toArray();auto stem=sections[0].toObject();stem["segments"]=2;sections[0]=stem;doc["sections"]=sections;
+    request.proposedTopology=QJsonDocument(doc).toJson(QJsonDocument::Compact).toStdString();RejectUnchanged(request,"old-growth");
+}
+TEST_F(AxoneTreeAttachmentCheck, RejectsRebindingOfAnExistingPortBeforeMutation){
+    auto request=Addition();auto doc=QJsonDocument::fromJson(QByteArray::fromStdString(request.proposedTopology)).object();
+    auto ports=doc["ports"].toObject();ports["first"]="Last";doc["ports"]=ports;
+    request.proposedTopology=QJsonDocument(doc).toJson(QJsonDocument::Compact).toStdString();RejectUnchanged(request,"old-port");
+}
+TEST_F(AxoneTreeAttachmentCheck, RejectsMissingProfilesAndDeclaredResourceLimits){
+    auto request=Addition();request.newSectionProfiles.clear();RejectUnchanged(request,"missing-profile");
+    request=Addition();request.newSectionProfiles["B1"].membraneClass="MissingAttachmentMembrane";RejectUnchanged(request,"missing-profile-class");
+    request=Addition();request.maximumNewNodes=1;RejectUnchanged(request,"node-budget");
+    request=Addition();request.maximumNewDelaySamples=1;RejectUnchanged(request,"fifo-budget");
+}
+TEST_F(AxoneTreeAttachmentCheck, ParticipantRefusalRestoresTheOldPhysicalPacketAndRevokesAuthority){
+    const auto before=Capture("before");const auto identity=tree->ObserveIdentity();
+    const auto result=AxoneTreeAttachment::Append(*tree,Addition(),[](const auto& preview){return false;});
+    ASSERT_EQ(result.status,AxoneTreeAttachmentStatus::RolledBack)<<result.reason;ASSERT_TRUE(result.rollbackVerified);EXPECT_FALSE(identity.IsCurrent());
+    const auto after=Capture("after");EXPECT_EQ(before,after);
+    RecordAttachment(result,"attachment",{{"old_packet_bytes_equal",before==after},{"source_m",2},{"windows",2}});
+}
+TEST_F(AxoneTreeAttachmentCheck, ParticipantExceptionRestoresConnectionsAndActualSamples){
+    const auto before=Capture("before");const auto result=AxoneTreeAttachment::Append(*tree,Addition(),[](const auto&)->bool{throw std::runtime_error("participant_exception");});
+    ASSERT_EQ(result.status,AxoneTreeAttachmentStatus::RolledBack)<<result.reason;ASSERT_TRUE(result.rollbackVerified);
+    const auto after=Capture("after");EXPECT_EQ(before,after);
+    RecordAttachment(result,"attachment",{{"old_packet_bytes_equal",before==after},{"source_m",2},{"windows",2}});
+}
+TEST_F(AxoneTreeAttachmentCheck, RejectsReentrantCalculationAndNewControllerDuringApproval){
+    auto controller=Controller();const auto topology=tree->Topology.GetData();bool calculation=false,assignment=false,authority=false;
+    const auto result=AxoneTreeAttachment::Append(*tree,Addition(),[&](const auto&){
+        try{tree->Calculate();}catch(const std::exception&){calculation=true;}
+        try{tree->Topology=topology;}catch(const std::exception&){assignment=true;}
+        try{controller->BeginSession("reentrant_attachment");}catch(const std::exception&){authority=true;}
+        return calculation && assignment && authority;
+    });
+    EXPECT_EQ(result.status,AxoneTreeAttachmentStatus::Applied)<<result.reason;
+    RecordAttachment(result,"attachment",{{"calculation_rejected",calculation},{"topology_assignment_rejected",assignment},{"controller_rejected",authority},{"source_calculated",false}});
+}
+TEST_F(AxoneTreeAttachmentCheck, FailedRollbackBlocksCalculationUntilExplicitFactoryReset){
+    auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);
+    const auto result=AxoneTreeAttachment::Append(*tree,Addition(),[&](const auto&){delay->DelayTime=delay->DelayTime.GetData()+.001;delay->Build();return true;});
+    ASSERT_EQ(result.status,AxoneTreeAttachmentStatus::Inconsistent)<<result.reason;EXPECT_FALSE(result.rollbackVerified);
+    EXPECT_TRUE(tree->HasAttachmentFailure());EXPECT_THROW(tree->Calculate(),std::exception);EXPECT_THROW(tree->Reset(),std::exception);
+    tree->Default();tree->Init();EXPECT_FALSE(tree->HasAttachmentFailure());EXPECT_NO_THROW(tree->Calculate());
+    RecordAttachment(result,"attachment",{{"factory_reset_recovered",!tree->HasAttachmentFailure()},{"source_calculated",false},{"standalone_tree_calculations",1}});
+}
+TEST_F(AxoneTreeAttachmentCheck, ForeignOldTerminalListenerLeavesTheFailureExplicit){
+    auto listener=dynamic_pointer_cast<NAxoneDelay>(storage->TakeObject("NAxoneDelay"));ASSERT_TRUE(listener);
+    listener->Name="ForeignAttachmentListener";listener->SetEnvironment(environment);listener->SetGlobalTimeStep(2000);
+    UEPtr<UContainer> base=listener.Get();ASSERT_NE(model->AddComponent(base),ForbiddenId);listener->Init();
+    const auto result=AxoneTreeAttachment::Append(*tree,Addition(),[&](const auto&){
+        return model->CreateLink("Axon.First","Output","ForeignAttachmentListener","Input");
+    });
+    EXPECT_EQ(result.status,AxoneTreeAttachmentStatus::Inconsistent)<<result.reason;EXPECT_TRUE(tree->HasAttachmentFailure());
+    EXPECT_THROW(tree->Calculate(),std::exception);RecordAttachment(result,"attachment",{{"external_participant_not_rolled_back",true},{"source_calculated",false}});
+}
+
 class AxoneNetworkArchiveCheck:public AxoneReadoutCheck {
 protected:
     void Overlay(){
