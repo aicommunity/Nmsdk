@@ -38,6 +38,7 @@
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileInfo>
 #include <QSaveFile>
 #include <cstdlib>
 #include <algorithm>
@@ -5611,3 +5612,116 @@ TEST(NativeTerminalRecoveryExport,ClassicN0Completed){NativeTerminalCompositePac
 TEST(NativeTerminalRecoveryExport,BranchN0Completed){NativeTerminalCompositePackage<NNeuronTimeLearnerBranch>(true,true,true,false,true);}
 TEST(NativeTerminalRecoveryExport,ClassicN1Completed){NativeTerminalCompositePackage<NNeuronTimeLearner>(true,false,true,false,true);}
 TEST(NativeTerminalRecoveryExport,BranchN1Completed){NativeTerminalCompositePackage<NNeuronTimeLearnerBranch>(true,false,true,false,true);}
+
+namespace {
+// Engineering admission for the published declared-envelope policy. Four
+// source events reach every native bank; this is not a classifier experiment.
+template<class Owner> void DeclaredEnvelopeNativeFoundation(unsigned frequency,bool synapseNormalization) {
+    constexpr std::size_t MaximumNativeProbes=48;
+    NativeCompositeFixture<Owner> f(frequency,false,8,false,synapseNormalization,false,4,900.,true);
+    const auto initial=f.owner->ReadNativeParameters();
+    auto configuration=ActualCold7Declaration(f);
+    configuration.runId=std::string("declared-envelope-foundation-")+
+        (NativeCompositeFixture<Owner>::branch?"branch-":"classic-")+std::to_string(frequency)+(synapseNormalization?"-ns":"-rs");
+    configuration.search.runId=configuration.runId;
+    configuration.search.maximumProbes=8;configuration.search.maximumEdits=8;
+    configuration.search.maximumCandidatesPerInput=1;configuration.search.maximumSweeps=1;
+    configuration.maximumModelSeconds=60.;configuration.maximumWallSeconds=900.;
+    configuration.maximumReferenceProbes=4;
+    double onset=0.;
+    for(std::size_t i=0;i<configuration.model.initialIsi.size();++i){onset+=configuration.model.initialIsi[i];
+        configuration.windows[i]={onset-.001,onset+.06};}
+    for(std::size_t i=0;i<initial.size();++i){auto& b=configuration.search.bounds[i];const auto& p=initial[i];
+        b.minimumLength=b.maximumLength=p.length;b.minimumSynapses=b.maximumSynapses=p.synapses;
+        b.minimumResistance=b.maximumResistance=p.resistance;}
+    auto& policy=*configuration.candidateWindowPolicy;
+    policy.schemaVersion=2;policy.policyId="declared-native-envelope-window-v2";
+    policy.coordinateMode="declared_native_frame_interval";
+    for(auto& input:policy.inputs){input=CandidateInputWindowPolicy{};input.hardFirstFrame=1;
+        input.hardLastFrame=frequency*32/100;input.maximumWindowFrames=input.hardLastFrame;}
+    auto& limits=*configuration.composite;
+    limits.maximumGroups=8;limits.maximumNativeProbes=MaximumNativeProbes;
+    limits.maximumTotalSamples=8*limits.contextPolicy.maximumTotalSamples;
+    limits.maximumTotalPrimaryBytes=256u*1024u*1024u;limits.maximumGroupModelSeconds=10.;
+    const auto wire=EncodeConfiguredNativeTraining(configuration);
+    const auto* output=std::getenv("TIMELEARNER_EXECUTION_OUTPUT");
+    Require(output && *output,"declared_envelope_primary_output_required");
+    const auto relative=QString("DendriticPolicyFoundation/")+
+        (NativeCompositeFixture<Owner>::branch?"branch_":"classic_")+QString::number(frequency)+(synapseNormalization?"_ns":"_rs");
+    const auto directory=QDir(QString::fromLocal8Bit(output)).filePath(relative);
+    Require(!QDir(directory).exists() && QDir().mkpath(directory),"declared_envelope_fresh_output_required");
+    QJsonArray artifacts;
+    const auto write=[&](const QString& name,const QByteArray& raw){
+        Require(!name.isEmpty() && !QDir::isAbsolutePath(name) && !name.contains('\\') && !name.contains(':') &&
+            !name.split('/').contains("..") && !name.split('/').contains("."),"declared_envelope_artifact_path");
+        const auto path=QDir(directory).filePath(name);
+        Require(QDir().mkpath(QFileInfo(path).absolutePath()),"declared_envelope_artifact_directory");
+        QFile file(path);Require(file.open(QIODevice::WriteOnly|QIODevice::NewOnly) &&
+            file.write(raw)==raw.size() && file.flush(),"declared_envelope_artifact_write");
+        artifacts.append(QJsonObject{{"path",name},{"bytes",double(raw.size())},
+            {"sha256",QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex())}});
+    };
+    write("configuration.json",QJsonDocument(wire).toJson());
+    write("before.json",QJsonDocument(NmsdkTools::IdentifyModel(f.owner.Get())).toJson());
+    try{
+        auto plan=MakeConfiguredNativeTrainingPlan(configuration);
+        plan.probe.onPrepared=f.prototype.onPrepared;plan.probe.onSample=f.prototype.onSample;
+        f.attempt.reset();f.owner->BeginNativeTraining(std::move(plan));
+        const auto logger=f.environment->GetLogger();const auto previousMask=logger?logger->GetDebugSysEventsMask():0u;
+        struct RestorePolicyLogger{decltype(logger) instance;unsigned mask;
+            ~RestorePolicyLogger(){if(instance)instance->SetDebugSysEventsMask(mask);}}restore{logger,previousMask};
+        if(logger)logger->SetDebugSysEventsMask(previousMask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+        const auto calculationMask=logger?logger->GetDebugSysEventsMask():0u;
+        std::size_t ticks=0;const auto maximumTicks=std::size_t(60)*frequency;
+        while(f.owner->NativeTrainingController().State()!=NativeTrainingState::Finished && ticks<maximumTicks){
+            f.model->Calculate();f.environment->IncreaseModelTimeByStep();++ticks;}
+        const bool finished=f.owner->NativeTrainingController().State()==NativeTrainingState::Finished;
+        if(!finished){f.owner->IsNeedToTrain=false;f.model->Calculate();f.environment->IncreaseModelTimeByStep();++ticks;}
+        if(logger)logger->SetDebugSysEventsMask(previousMask);
+        const auto restoredMask=logger?logger->GetDebugSysEventsMask():0u;
+        const auto& service=f.owner->NativeTrainingController();
+        const auto archive=EncodeNativeCandidateWindowServiceArchive(service);
+        for(const auto& [name,raw]:archive.primary)write(name,raw);
+        write("composite-measurements/index.json",QJsonDocument(archive.document).toJson());
+        write("runtime-plan.json",QJsonDocument(EncodeCandidateWindowRuntimePlan(service.Plan())).toJson());
+        write("after.json",QJsonDocument(NmsdkTools::IdentifyModel(f.owner.Get())).toJson());
+        const auto decoded=DecodeNativeCompositeTrainingArchive(archive.document,[&](const QString& path){
+            const auto found=archive.primary.find(path);Require(found!=archive.primary.end(),"declared_envelope_primary_missing");
+            return found->second;});
+        std::size_t nativeProbes=0,samples=0;
+        for(const auto& record:service.CompositeMeasurements()){nativeProbes+=record.issuedNativeProbes;samples+=record.sampledFrames;}
+        const auto referenceCount=service.References()?service.References()->Inputs().size():0;
+        QJsonObject study{{"kind","axone_dendritic_policy_native_admission"},{"schema_version",1},{"complete",true},
+            {"frequency_hz",int(frequency)},{"M",4},{"branch",NativeCompositeFixture<Owner>::branch},
+            {"normalization",synapseNormalization?"N0":"N1"},
+            {"finished_within_tick_bound",finished},{"model_ticks",double(ticks)},
+            {"native_presentations",double(nativeProbes)},{"prepared_presentations",double(f.preparations)},
+            {"raw_samples",double(f.rawSamples)},{"recorded_samples",double(samples)},
+            {"reference_inputs",double(referenceCount)},{"model_epoch",double(service.ModelEpoch())},
+            {"logger_present",bool(logger)},{"logger_mask_before",double(previousMask)},
+            {"logger_mask_during_calculation",double(calculationMask)},
+            {"logger_mask_after_calculation",double(restoredMask)},
+            {"state",QString::fromStdString(TrainingStatusName(service.Outcome()))},
+            {"reason",QString::fromStdString(service.Reason())},{"model_parameters_unchanged",f.owner->ReadNativeParameters()==initial},
+            {"maximum_native_presentations",double(MaximumNativeProbes)},{"artifacts",artifacts},
+            {"classification_evaluated",false},{"scientific_verdict",QJsonValue()}};
+        write("study.json",QJsonDocument(study).toJson());
+        EXPECT_TRUE(finished);EXPECT_TRUE(service.References())<<service.Reason();EXPECT_EQ(referenceCount,4u);
+        EXPECT_GT(nativeProbes,0u);EXPECT_LE(nativeProbes,MaximumNativeProbes);EXPECT_EQ(nativeProbes,f.preparations);
+        EXPECT_EQ(samples,f.rawSamples);EXPECT_EQ(service.ModelEpoch(),0u);EXPECT_EQ(f.owner->ReadNativeParameters(),initial);
+        EXPECT_NE(service.Outcome(),TrainingStatus::InvalidModel);EXPECT_NE(service.Outcome(),TrainingStatus::ExternalStop);
+        EXPECT_EQ(decoded.Records().size(),service.CompositeMeasurements().size());
+        EXPECT_EQ(restoredMask,previousMask);
+    }catch(const std::exception& error){
+        write("failure.json",QJsonDocument(QJsonObject{{"error",QString::fromUtf8(error.what())},{"artifacts",artifacts}}).toJson());throw;
+    }
+}
+}
+TEST(NativeDeclaredEnvelopeFoundation,Classic2000Ns){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(2000,true);}
+TEST(NativeDeclaredEnvelopeFoundation,Branch2000Ns){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(2000,true);}
+TEST(NativeDeclaredEnvelopeFoundation,Classic20000Ns){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(20000,true);}
+TEST(NativeDeclaredEnvelopeFoundation,Branch20000Ns){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(20000,true);}
+TEST(NativeDeclaredEnvelopeFoundation,Classic2000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(2000,false);}
+TEST(NativeDeclaredEnvelopeFoundation,Branch2000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(2000,false);}
+TEST(NativeDeclaredEnvelopeFoundation,Classic20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearner>(20000,false);}
+TEST(NativeDeclaredEnvelopeFoundation,Branch20000Rs){DeclaredEnvelopeNativeFoundation<NNeuronTimeLearnerBranch>(20000,false);}

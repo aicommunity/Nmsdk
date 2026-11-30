@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_dendritic_policy_contract": 223,
     "axone_foundation_integration_contract": 143,
     "axone_source_binding_integration_contract": 107,
     "axone_binding_identity_contract": 74,
