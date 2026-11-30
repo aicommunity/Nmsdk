@@ -174,7 +174,8 @@ TEST_F(AxoneLocalPhysicalCheck, CoordinatorMustResetActualFeedbackNodesBeforeEac
 TEST_F(AxoneLocalPhysicalCheck, LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry){
     Prepare();model->UnInit();
     auto other=Attach<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","OtherTrainer");other->ControllerVersion=1;other->PathBindings=trainer->PathBindings.GetData();
-    other->MaximumInternodeDelay=.1;model->Init();model->Reset();
+    other->MaximumInternodeDelay=.1;
+    ASSERT_TRUE(model->SetComponentPosition("Trainer",model->GetNumComponents()-1));model->Init();model->Reset();
     trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->Reset();
     EXPECT_THROW(other->BeginSession("conflicting_terminal_owner"),std::invalid_argument);
     trainer->CancelSession("release_for_control");EXPECT_NO_THROW(other->BeginSession("terminal_owner_after_release"));other->CancelSession("control_done");
