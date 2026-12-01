@@ -1,0 +1,186 @@
+"""Ten P6 local evaluations, all closed before any independent reader."""
+from __future__ import annotations
+
+import argparse
+import ctypes
+from contextlib import redirect_stdout
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import time
+import traceback
+from types import SimpleNamespace
+import uuid
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]));sys.path.insert(0,str(Path(__file__).resolve().parent))
+
+import run_all_span_local_evaluation_pipeline as case
+from Scripts.StructTrain.AxoneTimeLearner import local_evaluation_group_admission as admission
+from Scripts.StructTrain.AxoneTimeLearner.local_evaluation_group_state import KIND, members
+from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
+from windows_group_reservation import GroupReservation,record,write
+from windows_group_coordinator import GroupRun
+
+h=case.h;GIB=case.GIB;META=128*1024**2
+
+
+def group_identity(root_commit,ids):
+    wanted=[members(span) for span in case.e.SPANS]
+    h.need(type(ids) is list and len(ids)==10 and len(set(ids))==10 and any(set(ids)==set(v) for v in wanted),
+        'local_native_group_ten_unique_known_conditions')
+    digest=hashlib.sha256('\n'.join(ids).encode()).hexdigest()[:12]
+    return 'p6-local-'+root_commit[:8]+'-'+digest
+
+
+def metadata_guard(used,free,minimum):
+    if used>=META-case.MARGIN:return 'local_native_group_metadata_threshold'
+    if free<minimum:return 'local_native_group_free_disk_threshold'
+    return None
+
+
+def run(a):
+    key=group_identity(a.root_commit,a.condition_ids)
+    base=dict(vars(a))
+    contexts={i:case.context(SimpleNamespace(**{**base,'condition_id':i})) for i in a.condition_ids}
+    c=contexts[a.condition_ids[0]];out=a.output.resolve()
+    h.need(out.is_relative_to(c.data/'Experiments') and not out.exists(),'local_native_group_fresh_primary_output')
+    out.mkdir()
+    state={'kind':KIND,'schema_version':1,'analysis_complete':False,'native_group_complete':False,
+        'all_owned_worker_jobs_closed':False,'independent_evaluation_audit_complete':False,
+        'classification_evaluated':False,'scientific_matrix_complete':False,'root_commit':a.root_commit,
+        'span_ms':c.config['span_ms'],'new_training':False,
+        'producer_sha256':h.sha(Path(__file__).read_bytes()),'cases':{},'finished':False,
+        'controller_process_closure_captured':False,'metadata_reservation_automatically_released':False}
+    registry=None;registry_acquired=False
+    def save():write(out/'result.json',state,replace=True)
+    try:
+        with case.exclusive_dispatch(case.CONTROL/'local-evaluation-admission-worker.lock'):
+            h.need(not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'local_native_group_unresolved_predecessor')
+            case.CLAIMS.mkdir(exist_ok=True)
+            requests=[];bindings={};specs={};workers=[];copies={};amount=0
+            native_protocol=c.source/(h.BASE+'protocols/'+case.e.PROTOCOL+'.json')
+            recipe=h.read(native_protocol)
+            for selected,item in contexts.items():
+                h.need(item.pool.directory==c.pool.directory and item.data==c.data,'local_native_group_one_quantity_registry')
+                test=case.e.TEST_PREFIX+selected
+                limits=item.config['execution_limits']
+                admission.condition_valid(recipe,item.config,test,limits['maximum_memory_bytes'],limits['maximum_wall_seconds'])
+                claim_key,_=case.claims.primary_identity(selected,admission.claim_binding(item),case.e.PROTOCOL)
+                runtime=c.data/'Runtime'/('p6-'+item.attempt)
+                h.need(not (case.CLAIMS/claim_key).exists() and not runtime.exists() and
+                    not (c.data/'NativeChecks'/item.attempt).exists() and not (c.data/'Seals'/item.attempt).exists() and
+                    not (c.data/'Experiments'/('dispatch-'+item.attempt)).exists(),'local_native_group_existing_attempt_no_retry')
+                n=limits['maximum_primary_bytes']+GIB;amount+=n
+                requests.append(dict(attempt_id=item.attempt,case_id=selected,root_commit=a.root_commit,amount=n,
+                    owner_nonce=str(uuid.uuid4()),purpose='native'))
+                copies[selected]={'directory':str(runtime)}
+            meta_id=key+'-meta-01'
+            requests.append(dict(attempt_id=meta_id,case_id='local_p6_native_group',root_commit=a.root_commit,amount=META,
+                owner_nonce=str(uuid.uuid4()),purpose='analysis'))
+            # Ten retained reader allocations, the matrix and independent summary.
+            reader_reserve=12*case.META
+            with c.pool.transaction() as db:q=c.pool.quantities(db)
+            h.need(q['capacity_bytes']-q['reserved_bytes']-q['committed_bytes']>=amount+META+reader_reserve,
+                'local_native_group_aggregate_quantity_preflight')
+            base_inventory=inventory(a.runtime.resolve(strict=True));runtime_bytes=sum(r['bytes'] for r in base_inventory.values())
+            minimum=max(item.config['execution_limits']['minimum_free_bytes'] for item in contexts.values())
+            h.need(10*runtime_bytes<=16*GIB and shutil.disk_usage(c.data).free>=minimum+amount+META+reader_reserve+10*runtime_bytes,
+                'local_native_group_aggregate_disk_preflight')
+            registry=GroupReservation.create(c.data/'GroupWorkers'/key,c.data/'Locks/native-worker.lock',
+                disk_capacity_bytes=META,memory_capacity_bytes=13*GIB,coordinator_memory_bytes=GIB//2,
+                minimum_free_memory_bytes=4*GIB,minimum_free_disk_bytes=minimum,maximum_workers=10)
+            # Own the real host lock before publishing claims or capacity tickets.
+            registry.__enter__();registry_acquired=True
+            memory=registry.api.Memory();memory.length=ctypes.sizeof(memory)
+            registry.api.check(registry.api.memory_status(ctypes.byref(memory)))
+            h.need((os.cpu_count() or 0)>=10 and memory.available_physical>=17*GIB,
+                'local_native_group_cpu_and_memory_before_claims')
+            tickets=c.pool.reserve_many(requests);state['metadata_ticket']={'path':str(tickets[meta_id]),**case.record(tickets[meta_id])}
+            for ordinal,(selected,item) in enumerate(contexts.items()):
+                claim=case.claims.acquire(case.CLAIMS,selected,admission.claim_binding(item),a.root_commit,item.attempt,protocol_id=case.e.PROTOCOL)
+                runtime=Path(copies[selected]['directory']);shutil.copytree(a.runtime,runtime)
+                h.need(inventory(runtime)==base_inventory,'local_native_group_runtime_copy_changed')
+                copies[selected]['inventory']=base_inventory
+                config_path=c.source/c.index['configurations'][selected]['workspace_path']
+                bindings[selected]={'kind':'axone_local_evaluation_group_slot_binding','schema_version':1,'condition':record(config_path),
+                    'primary_claim':record(claim),'capacity_ticket':record(tickets[item.attempt]),
+                    'ten_control_pointer':item.config['group_control_admission']['control_pointer'],
+                    'training_native_pointer':record(item.parent['native']['pointer_path']),
+                    'training_archive_raw_sha256':item.entry['entry']['archive']['raw_sha256']}
+                limits=item.config['execution_limits'];test=case.e.TEST_PREFIX+selected
+                specs[selected]=dict(source_root=str(c.source),source_root_commit=a.root_commit,data_root=str(c.data),archive_id=h.ARCHIVE,
+                    runtime=str(runtime),protocol=str(native_protocol),test_id=test,output=str(c.data/'NativeChecks'/item.attempt),
+                    memory_bytes=limits['maximum_memory_bytes'],wall_seconds=limits['maximum_wall_seconds'])
+                arguments=['--source-root',str(c.source),'--runtime',str(runtime),'--cache',str(a.cache.resolve(strict=True)),
+                    '--data-root',str(c.data),'--root-commit',a.root_commit,'--condition-id',selected,
+                    '--capacity-reservation',str(tickets[item.attempt]),'--native-group-ticket','../native-'+str(ordinal)+'.json']
+                workers.append(dict(case_id=selected,python=str(Path(sys.executable).resolve()),
+                    entry=str(c.source/(h.SCRIPTS+'run_all_span_local_evaluation_case.py')),arguments=arguments,memory_bytes=5*GIB//4,
+                    maximum_processes=8,maximum_wall_seconds=limits['maximum_wall_seconds']+600))
+                state['cases'][selected]={'attempt_id':item.attempt,'claim_record':record(claim),
+                    'capacity_ticket':record(tickets[item.attempt]),'runtime_directory':str(runtime)}
+            write(out/'runtime-copies.json',copies);write(out/'slot-specifications.json',specs);save()
+            metadata=[out,registry.directory,*[c.data/'Experiments'/('dispatch-'+x.attempt) for x in contexts.values()],
+                *[c.data/'Seals'/x.attempt for x in contexts.values()],*tickets.values()]
+            with GroupRun(registry,workers,META,before_workers=lambda r,m:
+                admission.prepare_tickets(r,m,specs,bindings,c.seal)) as group:
+                while True:
+                    stop=metadata_guard(case.tree_bytes(metadata),shutil.disk_usage(c.data).free,minimum)
+                    report=group.cancel() if stop else group.poll()
+                    if report is not None:break
+                    time.sleep(.25)
+            state.update(group_id=group.manifest['group_id'],all_owned_worker_jobs_closed=report['all_owned_worker_jobs_closed'],
+                stop_reason=stop)
+            write(out/'group-run.json',report)
+            write(out/'group-capture.json',{'directory':str(registry.directory),
+                'files':[record(p) for p in sorted(registry.directory.rglob('*')) if p.is_file()]})
+            h.need(report['all_workers_completed'] is True and stop is None,'local_native_group_worker_failure_no_retry')
+            intervals={};jobs=set()
+            for selected,item in contexts.items():
+                dispatch=c.data/'Experiments'/('dispatch-'+item.attempt)/'state.json';d=h.read(dispatch)
+                h.need(d['complete'] is True and d['native_checks_passed'] is True and d['native_process_closure_verified'] is True,
+                    'local_native_group_dispatch_not_complete')
+                h.need(not d['quantity_commit']['over_capacity'] and not d['quantity_commit']['exceeded_reservation'],
+                    'local_native_group_native_quantity_overrun')
+                pointer=c.data/'Seals'/item.attempt/'pointer.archive.json'
+                native=case.verified_native(item,pointer,a.root_commit,selected)
+                process=h.read(native['gate']/'native-gate/process/result.json')
+                h.need(process['all_processes_closed'] is True and process['validity']=='valid' and process['execution']=='completed',
+                    'local_native_group_inner_job_not_closed')
+                intervals[selected]=[int(process['process_times'][k]) for k in ('creation_filetime','exit_filetime')]
+                jobs.add(process['job_name'])
+                state['cases'][selected].update(native_pointer=record(pointer),dispatch_state=record(dispatch),
+                    native_manifest_sha256=native['pointer']['manifest']['sha256'])
+            h.need(len(jobs)==10,'local_native_group_inner_jobs_must_be_distinct')
+            h.need(metadata_guard(case.tree_bytes(metadata),shutil.disk_usage(c.data).free,minimum) is None,
+                'local_native_group_final_metadata_guard')
+            h.need(all(inventory(Path(r['directory']))==r['inventory'] for r in copies.values()),'local_native_group_runtime_changed')
+            state.update(analysis_complete=True,native_group_complete=True,native_process_intervals_filetime=intervals,
+                all_ten_native_processes_overlapped=max(v[0] for v in intervals.values())<min(v[1] for v in intervals.values()))
+    except Exception:state['error']=traceback.format_exc()
+    finally:
+        if registry_acquired:
+            try:registry.__exit__(None,None,None)
+            except Exception:
+                state.update(analysis_complete=False,native_group_complete=False,host_lock_release_error=traceback.format_exc())
+    state['finished']=True;save()
+    with redirect_stdout(io.StringIO()):
+        c.seal.seal(SimpleNamespace(data_root=c.data,archive_id=h.ARCHIVE,attempt=out,role='analysis',seal_id=out.name,
+            maximum_bytes=META,maximum_files=1000000))
+        c.seal.verify(SimpleNamespace(data_root=c.data,archive_id=h.ARCHIVE,verify_pointer=c.data/'Seals'/out.name/'pointer.archive.json',
+            maximum_bytes=META,maximum_files=1000000))
+    return state
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('source-root','runtime','cache','data-root','output'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--root-commit',required=True);p.add_argument('--condition-ids',nargs=10,required=True)
+    a=p.parse_args();value=run(a)
+    print(json.dumps({k:value.get(k) for k in ('analysis_complete','native_group_complete','all_ten_native_processes_overlapped','error')}))
+    return 0 if value['native_group_complete'] else 1
+if __name__=='__main__':raise SystemExit(main())

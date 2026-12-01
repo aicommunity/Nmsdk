@@ -1,0 +1,47 @@
+﻿{
+    "kind":  "historical_recognition_reference_readback",
+    "schema_version":  1,
+    "recorded_utc":  "2026-11-30T12:30:08.2879553Z",
+    "native_cases":  2,
+    "native_checks_passed":  true,
+    "reference_pointer_sha256":  "3c64f4addd6574de222a50f4ec5edf649a53d0c519e27725657e0e2da28d8d09",
+    "reference_manifest_sha256":  "2b5457aa150d4645fff4b91f27df49c7cd5aef3fff08be8e25b9225383d182b2",
+    "reference_status":  {
+                             "role":  "native",
+                             "process_closure":  "bound_windows_job_closed",
+                             "process_evidence":  {
+                                                      "execution":  "completed",
+                                                      "validity":  "valid",
+                                                      "runtime_provenance":  "loaded_files_captured",
+                                                      "cooperative_capture":  "completed"
+                                                  },
+                             "complete":  true,
+                             "validity":  "valid",
+                             "assertion_status":  "passed",
+                             "native_checks_passed":  true,
+                             "scientific_verdict":  null
+                         },
+    "both_native_archives_verified":  true,
+    "all_two_whole_trial_bytes_equal":  true,
+    "rows":  [
+                 {
+                     "reference_sha256":  "a5717afc67e4dc8158e0eb2f5a57e4310af7edded533324b255486745db58cdc",
+                     "family":  "classic",
+                     "all_raw_bytes_equal":  true,
+                     "integration_bytes":  218299,
+                     "integration_sha256":  "a5717afc67e4dc8158e0eb2f5a57e4310af7edded533324b255486745db58cdc",
+                     "reference_bytes":  218299
+                 },
+                 {
+                     "reference_sha256":  "a0583a5b8c75ee94a4f832cf1dfdf72b50f6b33c030e3457b3b3e197baa53c1e",
+                     "family":  "branch",
+                     "all_raw_bytes_equal":  true,
+                     "integration_bytes":  194997,
+                     "integration_sha256":  "a0583a5b8c75ee94a4f832cf1dfdf72b50f6b33c030e3457b3b3e197baa53c1e",
+                     "reference_bytes":  194997
+                 }
+             ],
+    "source_binding_107_audit_complete":  false,
+    "foundation_integration_accepted":  false,
+    "native_143_replayed":  false
+}

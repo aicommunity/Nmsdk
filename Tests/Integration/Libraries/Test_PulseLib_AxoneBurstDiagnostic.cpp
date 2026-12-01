@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "NAxoneChain.h"
 #include "NAxoneChainAndDelay.h"
+#include "NAxoneDelay.h"
 #include "NDatasetMatrix.h"
 #include "NPulseGenerator.h"
 #include "NPulseLTZone.h"
@@ -30,6 +31,10 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <map>
+#include <set>
+#include <cstdint>
+#include <algorithm>
 
 namespace {
 using namespace RDK;
@@ -59,8 +64,9 @@ QJsonArray Events(const std::vector<AxonePulseEvent>& events) {
     return result;
 }
 QJsonObject Assignment(const std::vector<AxonePulseEvent>& input,const std::vector<AxonePulseEvent>& output,
-                       unsigned frequency) {
-    const auto match=AssignAxoneConductionEvents(input,output,0,frequency/5);
+                       unsigned frequency,std::optional<double> maximumLag={}) {
+    const unsigned maximumTicks=maximumLag?unsigned(std::llround(*maximumLag*frequency)):frequency/5;
+    const auto match=AssignAxoneConductionEvents(input,output,0,maximumTicks);
     QJsonArray pairs,possibleInputs,possibleOutputs,unmatchedInput,unmatchedOutput;
     for(const auto& pair:match.certainPairs)pairs.append(QJsonObject{{"input",int(pair.input)},
         {"output",int(pair.output)},{"lag_ticks",int(pair.lagTicks)}});
@@ -72,11 +78,14 @@ QJsonObject Assignment(const std::vector<AxonePulseEvent>& input,const std::vect
         {"complete_one_to_one",match.completeOneToOne},{"certain_pairs",pairs},
         {"possible_inputs",possibleInputs},{"possible_outputs",possibleOutputs},
         {"input_can_be_unmatched",unmatchedInput},{"output_can_be_unmatched",unmatchedOutput},
-        {"minimum_lag_ticks",0},{"maximum_lag_ticks",int(frequency/5)},
+        {"minimum_lag_ticks",0},{"maximum_lag_ticks",int(maximumTicks)},
         {"claim_scope","Temporal association, not causal identification."}};
 }
 struct Request { std::string id,carrier,pattern;unsigned frequency;int segments;std::vector<double> isi;
-    double ltTimeConstant=.00144;std::optional<double> capacity;std::string profileInputSha256; };
+    double ltTimeConstant=.00144;std::optional<double> capacity;std::string profileInputSha256;
+    std::optional<double> windowSeconds,delaySeconds,maximumLagSeconds;
+    std::string envelopeFamily,repeatGroup;int repeatIndex=-1;
+    std::vector<std::uint64_t> declaredSourceTicks; };
 class AxoneBurstDiagnostic:public ::testing::Test,public ::testing::WithParamInterface<Request> {
 protected:
     UEPtr<UEnvironment> environment;UEPtr<UStorage> storage;UEPtr<UNet> model;ULongTime originalTime=0;
@@ -110,7 +119,7 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
     MDMatrix<int> labels;labels.Assign(1,1,1);
     dataset->MatrixData=pattern;dataset->MatrixClasses=labels;dataset->Iteration=0;
     dataset->Delay=2.;dataset->AdvanceSampleAfterBurst=false;dataset->LoopSamples=false;
-    dataset->StateGeneration=1;dataset->TimeGeneration=1.;dataset->Build();
+    dataset->StateGeneration=1;dataset->TimeGeneration=request.windowSeconds?*request.windowSeconds+1.:1.;dataset->Build();
     auto generator=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
     Need(bool(generator),"axone_burst_missing_generator");
     generator->Amplitude=1.;generator->PulseLength=.001;generator->FrequencyDeviation=0.;
@@ -128,7 +137,11 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
     auto axon=Take<NAxoneCommon>(request.carrier,"Axon");
     if(auto chain=dynamic_pointer_cast<NAxoneChain>(axon)){chain->NumSegments=request.segments;chain->LTZoneClassName=image;}
     if(auto chain=dynamic_pointer_cast<NAxoneChainAndDelay>(axon)){
-        chain->NumNodes=request.segments;chain->InternodeDelayTime=.002;chain->LTZoneClassName=image;
+        chain->NumNodes=request.segments;chain->InternodeDelayTime=request.delaySeconds?*request.delaySeconds:.002;chain->LTZoneClassName=image;
+    }
+    if(auto delay=dynamic_pointer_cast<NAxoneDelay>(axon)){
+        Need(request.delaySeconds.has_value() && request.segments==0,"axone_envelope_ideal_delay_configuration");
+        delay->DelayTime=*request.delaySeconds;
     }
     if(request.capacity){
         const auto buildMarker=axon->OperationFailureSequence();axon->Build();
@@ -165,7 +178,8 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
                 "axone_followup_effective_profile");
         }
     }
-    const unsigned endTick=request.frequency*(request.pattern=="span480"?3:1)/4;
+    const unsigned endTick=request.windowSeconds?unsigned(std::llround(*request.windowSeconds*request.frequency)):
+        request.frequency*(request.pattern=="span480"?3:1)/4;
     std::vector<double> sourceWave,axonWave;std::vector<std::vector<double>> segmentWaves(segments.size());
     std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,time,source,axon";
     for(std::size_t i=0;i<segments.size();++i)csv<<",segment"<<i+1;csv<<'\n';
@@ -196,23 +210,32 @@ TEST_P(AxoneBurstDiagnostic,CapturesDeclaredBurstAndLengthCondition)
     for(double value:request.isi)sourceIsi.append(value);
     for(std::size_t i=0;i<segments.size();++i){const auto events=ExtractAxonePulseEvents(segmentWaves[i],.5);
         nodeEvents.append(QJsonObject{{"segment",int(i+1)},{"events",Events(events)},
-            {"assignment",Assignment(sourceEvents,events,request.frequency)}});}
+            {"assignment",Assignment(sourceEvents,events,request.frequency,request.maximumLagSeconds)}});}
     QJsonObject record{{"kind","axone_burst_diagnostic"},{"schema_version",1},{"id",QString::fromStdString(request.id)},
         {"carrier",QString::fromStdString(request.carrier)},{"frequency_hz",int(request.frequency)},
         {"segments",request.segments},{"pattern",QString::fromStdString(request.pattern)},{"source_isi_s",sourceIsi},
         {"expected_source_events",int(request.isi.size())},{"complete",complete},{"error",QString::fromStdString(error)},
         {"window_s",double(endTick)/request.frequency},{"source_events",Events(sourceEvents)},
         {"axon_events",Events(axonEvents)},{"segment_events",nodeEvents},
-        {"assignment",Assignment(sourceEvents,axonEvents,request.frequency)},
+        {"assignment",Assignment(sourceEvents,axonEvents,request.frequency,request.maximumLagSeconds)},
         {"axon_identity_before",before},{"axon_identity_after",after},
         {"before_children_playback",dataset->WasPlaybackHandledBeforeChildren()},
         {"training",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)},
         {"assertion_scope","Complete finite capture, effective parameters and source; output conduction is measured."}};
     if(request.capacity){record["followup_capacity_f"]=*request.capacity;record["followup_lt_time_constant_s"]=request.ltTimeConstant;
         record["followup_profile_input_sha256"]=QString::fromStdString(request.profileInputSha256);}
+    if(request.repeatIndex>=0){
+        record["operating_envelope"]=QJsonObject{{"family",QString::fromStdString(request.envelopeFamily)},
+            {"cold_repeat_group",QString::fromStdString(request.repeatGroup)},{"cold_repeat_index",request.repeatIndex},
+            {"declared_delay_s",*request.delaySeconds},{"independent_random_trial",false},{"physiological_distance_assigned",false}};
+    }
     Save(request.id,".csv",QByteArray::fromStdString(csv.str()));Save(request.id,".json",QJsonDocument(record).toJson());
     if(failure)std::rethrow_exception(failure);
     EXPECT_TRUE(complete);EXPECT_EQ(sourceEvents.size(),request.isi.size());EXPECT_EQ(before,after);
+    if(!request.declaredSourceTicks.empty()){
+        ASSERT_EQ(sourceEvents.size(),request.declaredSourceTicks.size());
+        for(std::size_t i=0;i<sourceEvents.size();++i)EXPECT_EQ(sourceEvents[i].onsetTick,request.declaredSourceTicks[i]);
+    }
     EXPECT_EQ(dataset->MatrixData.GetData(),pattern);EXPECT_TRUE(dataset->WasPlaybackHandledBeforeChildren());
 }
 std::vector<Request> Requests(){
@@ -275,4 +298,84 @@ INSTANTIATE_TEST_SUITE_P(P1RecoveryConvergence,AxoneBurstDiagnostic,::testing::V
     "P1/recovery-alternative-profile-v1.json","protocols/P1-recovery-convergence-v1.json",
     "axone_recovery_convergence_contract",18)),
     [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
+
+std::vector<Request> EnvelopeRequests(){
+    const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
+    auto read=[&](const std::string& relative){
+        Need(!relative.empty() && relative.find("..") == std::string::npos && relative.find(':')==std::string::npos && relative.front()!='/',"axone_envelope_member");
+        QFile file(QString::fromStdString((root/relative).string()));Need(file.open(QIODevice::ReadOnly),"axone_envelope_source_file");
+        auto raw=file.readAll();raw.replace("\r\n","\n");return raw;
+    };
+    auto document=[&](const QJsonObject& ref){
+        const auto raw=read(ref["workspace_path"].toString().toStdString());
+        Need(raw.size()==ref["canonical_lf_bytes"].toInt() && QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex()==
+            ref["canonical_lf_sha256"].toString().toLatin1(),"axone_envelope_source_record_changed");
+        return ParseStrictNativeJsonObject(raw.toStdString(),65536);
+    };
+    const auto manifest=ParseStrictNativeJsonObject(read("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-v1/manifest.json").toStdString(),262144);
+    Need(manifest["kind"]==QJsonValue("axone_conduction_operating_envelope_manifest") && manifest["condition_count"].toInt()==468,"axone_envelope_manifest");
+    std::vector<Request> result;std::set<std::string> ids;
+    for(const auto& item:manifest["condition_records"].toArray()){
+        const auto c=document(item.toObject());const auto carrier=c["carrier"].toString().toStdString();
+        const int frequency=c["frequency_hz"].toInt(),nodes=c["segments"].toInt(),repeat=c["cold_repeat_index"].toInt(-1);
+        Need(c["kind"]==QJsonValue("axone_conduction_operating_envelope_condition") && c["schema_version"].toInt()==1 &&
+            c["runtime_execution_allowed"]==QJsonValue(true) && c["learning_allowed"]==QJsonValue(false) &&
+            c["classification_evaluated"]==QJsonValue(false) && c["physiological_distance_assigned"]==QJsonValue(false) &&
+            c["repeats_are_independent_random_trials"]==QJsonValue(false),"axone_envelope_condition_scope");
+        Need(c["source_amplitude"]==QJsonValue(1.) && c["source_pulse_width_s"]==QJsonValue(.001) &&
+            c["source_frequency_deviation"]==QJsonValue(0.) && c["source_dataset"]==QJsonValue("NDatasetMatrix") &&
+            c["source_generator"]==QJsonValue("NPulseGeneratorTransit") && c["frequency_hz"].isDouble() &&
+            c["segments"].isDouble() && c["cold_repeat_index"].isDouble() && c["source_state_generation"]==QJsonValue(1) &&
+            c["source_time_generation_s"].toDouble()==c["window_s"].toDouble()+1.,"axone_envelope_generator_declaration");
+        Need((frequency==2000 || frequency==20000 || frequency==40000) && repeat>=0 && repeat<3 &&
+            ((carrier=="NAxoneDelay" && nodes==0) || ((carrier=="NAxoneChain" || carrier=="NAxoneChainAndDelay") &&
+            (nodes==2 || nodes==3 || nodes==31))),"axone_envelope_dimensions");
+        std::vector<double> isi;double elapsed=0.;std::vector<std::uint64_t> expected;
+        const auto declared=c["expected_source_ticks"].toArray();
+        for(const auto& gap:c["source_isi_s"].toArray()){
+            Need(gap.isDouble() && std::isfinite(gap.toDouble()) && gap.toDouble()>0,"axone_envelope_isi");
+            isi.push_back(gap.toDouble());elapsed+=gap.toDouble();expected.push_back(std::uint64_t(std::ceil(elapsed*frequency-1e-9)));
+        }
+        Need(!isi.empty() && isi.size()<=16 && declared.size()==int(isi.size()),"axone_envelope_source_count");
+        for(int i=0;i<declared.size();++i)Need(declared[i].isDouble() && declared[i].toDouble()==double(expected[i]),"axone_envelope_source_tick");
+        const double delay=c["delay_s"].toDouble(-1),window=c["window_s"].toDouble(-1),maximumLag=c["maximum_association_lag_s"].toDouble(-1);
+        const double physicalDelay=carrier=="NAxoneChain"?0.:delay*std::max(1,nodes-1);
+        Need(std::isfinite(delay) && delay>=0 && delay<=.5 && std::isfinite(window) && window*frequency<=70000 &&
+            window>elapsed+physicalDelay+.1 && std::isfinite(maximumLag) && maximumLag>=physicalDelay && maximumLag<=.65,
+            "axone_envelope_complete_window");
+        Request request{c["id"].toString().toStdString(),carrier,c["pattern"].toString().toStdString(),unsigned(frequency),nodes,isi};
+        Need(!request.id.empty() && ids.insert(request.id).second,"axone_envelope_unique_ids");
+        const auto profileRef=c["profile_input_record"].toObject();const auto profile=document(profileRef)["selected_profile"].toObject();
+        Need(profile["capacity_f"].toDouble()==2.5e-11 && profile["lt_time_constant_s"].toDouble()==.00144,"axone_envelope_selected_profile");
+        if(carrier!="NAxoneDelay")request.capacity=profile["capacity_f"].toDouble();
+        request.ltTimeConstant=profile["lt_time_constant_s"].toDouble();request.profileInputSha256=profileRef["canonical_lf_sha256"].toString().toStdString();
+        request.windowSeconds=window;request.delaySeconds=delay;request.maximumLagSeconds=maximumLag;
+        request.envelopeFamily=c["family"].toString().toStdString();request.repeatGroup=c["cold_repeat_group"].toString().toStdString();
+        request.repeatIndex=repeat;request.declaredSourceTicks=std::move(expected);result.push_back(std::move(request));
+    }
+    Need(result.size()==468,"axone_envelope_complete_inventory");return result;
+}
+INSTANTIATE_TEST_SUITE_P(P1OperatingEnvelope,AxoneBurstDiagnostic,::testing::ValuesIn(EnvelopeRequests()),
+    [](const ::testing::TestParamInfo<Request>& value){return value.param.id;});
+TEST(AxoneConductionEnvelopePlan,DeclaresAllFamilies){
+    std::map<std::string,int> counts;for(const auto& c:EnvelopeRequests())++counts[c.envelopeFamily];
+    EXPECT_EQ(counts,(std::map<std::string,int>{{"historical_grid",90},{"long_chain",30},{"coarse_dense",24},{"delay_range",288},{"continuous_history",36}}));
+}
+TEST(AxoneConductionEnvelopePlan,DeclaresThreeColdRepeats){
+    std::map<std::string,std::set<int>> groups;for(const auto& c:EnvelopeRequests())groups[c.repeatGroup].insert(c.repeatIndex);
+    ASSERT_EQ(groups.size(),156);for(const auto& pair:groups)EXPECT_EQ(pair.second,(std::set<int>{0,1,2}));
+}
+TEST(AxoneConductionEnvelopePlan,IncludesAllThreeCarriers){
+    std::set<std::string> carriers;for(const auto& c:EnvelopeRequests())carriers.insert(c.carrier);
+    EXPECT_EQ(carriers,(std::set<std::string>{"NAxoneDelay","NAxoneChain","NAxoneChainAndDelay"}));
+}
+TEST(AxoneConductionEnvelopePlan,CoversThreeClocks){
+    std::set<unsigned> clocks;for(const auto& c:EnvelopeRequests())clocks.insert(c.frequency);
+    EXPECT_EQ(clocks,(std::set<unsigned>{2000,20000,40000}));
+}
+TEST(AxoneConductionEnvelopePlan,IncludesHalfSecondDelayAndContinuousSequences){
+    bool halfSecond=false,continuous=false;
+    for(const auto& c:EnvelopeRequests()){halfSecond=halfSecond || *c.delaySeconds==.5;continuous=continuous || c.isi.size()==12;}
+    EXPECT_TRUE(halfSecond);EXPECT_TRUE(continuous);
+}
 }
