@@ -1,0 +1,94 @@
+{
+  "kind": "timelearner_actual_stopped_Classic_Rs_COn_diagnostic_recognition",
+  "schema_version": 1,
+  "UTC": "2026-12-01T08:48:27.446533+00:00",
+  "source_Train": {
+    "job_id": "classic-rs-capacitance-matched-cold-pair-win8-20261130-r4",
+    "training_outcome": "budget_exhausted",
+    "completed_boundary": false,
+    "native_execution_counts": {
+      "native_trials": 372,
+      "sampled_frames": 1339572
+    },
+    "execution_sha256": "e11b57c263f8b96910204fe0ff05a21e720f39d4500ce539aef1bd066ee4b269",
+    "model_revision": "5c97864335ce7cc91a3bcd071514e2bceb8b88e38aa122e055d8306881450964",
+    "primary_catalogue": {
+      "relative_path": "experiments/2026-11-30/Win8-ClassicRs-COn-cold-full-primary-20261130.json",
+      "sha256": "fceb24a7c2561c6c0afebb3f3c9e6f1c09276a2d53514de655f259f2c6506605"
+    },
+    "independent_full_Train_audit": {
+      "relative_path": "experiments/2026-11-30/Win8-ClassicRs-COn-cold-independent-full-audit4-20261130.json",
+      "sha256": "db76b2f8ca347794807dbae27a8bcad3f3e98d3e7ad17e9c576231d23babc698"
+    }
+  },
+  "recognition": {
+    "control_commit": "74f39a069acbbd935e422f35b36fa4f72070327a",
+    "request_sha256": "0851e079149dd17dc3f8443dbfef7527b4e4d5ada93689d471e524955b32ed5a",
+    "observations": 24,
+    "Same_Matrix": true,
+    "independent_holdout": false,
+    "new_Train": false,
+    "baseline_counts": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 7
+    },
+    "confirmation_counts": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "frozen_Test_counts": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "all_8_confirmation_Test_responses_preserved": true,
+    "threshold": 0.02677621381340528,
+    "full_matrix_peak_margin": -6.384659380176405e-05,
+    "lower_peak": 0.026776213813405003,
+    "target_peak": 0.02677621381340556,
+    "post_threshold_model_revision": "7d53c033006193dcd1867e2eda8e5488ca61156c0f824e1a8da012e295de8515",
+    "physical_DATA_sha256": "264db7b9ada187e0a1aea587b8650fcc9b0e0c6d2fbca95167427b6b5bdc7ed6",
+    "working_algorithm_criterion_met": false,
+    "Exact_claimed": false
+  },
+  "archive": {
+    "catalogue": {
+      "relative_path": "experiments/2026-12-01/ClassicRs-COn-actual-frozen-Test-20261201.json",
+      "sha256": "9995809605ffa667d4dca0411015e92e165e4eb897885c6e9ddd9c38edcc1bf1",
+      "bytes": 2138
+    },
+    "members": 1420,
+    "expanded_bytes": 156594193,
+    "primary": {
+      "sha256": "b5476a62699d95e6b5e237e88fb0b8ba920bbe33da1c76465cda71f1cbd67d76",
+      "bytes": 23339908
+    },
+    "bundle": {
+      "sha256": "0717cc3fd6488b5a665f97bbd6e5c84fa3f12881ad0d43c8043bca854b8caaca",
+      "bytes": 275846
+    },
+    "producer_control_commit": "93455093a0cfdf06dc05da010f76a7b9c53ef077",
+    "independent_restoration_pending": true
+  },
+  "paired_COff": {
+    "execution": "timeout",
+    "wall_seconds": 33003.8189,
+    "full_training_execution_missing": true,
+    "reclassified": false,
+    "causal_C_on_off_conclusion": false
+  },
+  "visual": {
+    "figures_built": 24,
+    "link_complete_cache": {
+      "relative_path": "cache/timelearner/ClassicRs-COn-24-link-complete-20261201/figures/index.html",
+      "descriptor_sha256": "e339134860bd129586f0a057c69a86e0ac11263b0ece5cc24375dd6b8e2677da"
+    },
+    "full_manual_QA_pending": true
+  },
+  "stage11_complete": false
+}
