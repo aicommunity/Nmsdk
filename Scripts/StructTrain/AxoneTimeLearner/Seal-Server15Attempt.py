@@ -121,6 +121,7 @@ def terminal(attempt, role):
                                         "axone_local_evaluation_native_group_execution",
                                         "axone_local_evaluation_group_matrix_dispatch",
                                         "axone_interrupted_p6_calibration_analysis",
+                                        "axone_p6_calibration_replay_analysis",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",

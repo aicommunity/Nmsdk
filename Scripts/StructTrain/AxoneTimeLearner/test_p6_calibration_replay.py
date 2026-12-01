@@ -1,7 +1,9 @@
 """Mutations of the actual read-only replay checks; execute only on .15."""
 import copy
 import importlib.util
+import json
 from pathlib import Path
+import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location('p6_calibration_replay', Path(__file__).with_name('Compare-Server15P6CalibrationReplay.py'))
@@ -10,6 +12,19 @@ spec.loader.exec_module(reader)
 
 
 class ReplayChecks(unittest.TestCase):
+    def test_archive_role_preserves_positive_and_negative_reader_outcomes(self):
+        spec = importlib.util.spec_from_file_location('replay_archive_adapter', Path(__file__).with_name('Seal-Server15Attempt.py'))
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for complete in (False, True):
+                (root / 'result.json').write_text(json.dumps(dict(kind='axone_p6_calibration_replay_analysis',
+                    analysis_complete=complete)), encoding='utf-8')
+                status = adapter.terminal(root, 'analysis')
+                self.assertIs(status['analysis_complete'], complete)
+                self.assertIsNone(status['scientific_verdict'])
+
     def test_equal_csv_retains_the_exact_byte_digest(self):
         raw = b'tick,source\n0,0\n1,1\n'
         value = reader.compare_trace('span25_case', 'cal0', raw, bytes(raw))
