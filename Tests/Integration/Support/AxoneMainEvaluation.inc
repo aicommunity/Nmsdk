@@ -109,8 +109,9 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         files.Write("source-training-analysis.json",analysisRaw);
         files.Json("condition.json",condition,false);files.Json("input-condition.json",input,false);files.Json("corpus.json",corpus);
         files.Json("training-inputs.json",entry);files.Write("source-archive.json",archiveRaw);files.Write("source-training.json",trainingRaw);
-        ColdImport(archive);files.Json("imported-identity.json",InspectAxoneNativeModel(b));
-        const auto sourceTree=InspectAxoneNativeModel(b)["tree_sha256"],sourceReceiver=InspectAxoneNativeModel(b)["receiver_sha256"];
+        ColdImport(archive);const NmsdkTests::AxoneJsonIdentitySnapshot imported(InspectAxoneNativeModel(b));
+        files.Json("imported-identity.json",imported.identity);
+        const auto& sourceTree=imported.treeHash;const auto& sourceReceiver=imported.receiverHash;
         Need(sourceTree==archive["physical_identity"].toObject()["tree_sha256"] &&
             sourceReceiver==archive["physical_identity"].toObject()["receiver_sha256"] && zone->Threshold.GetData()==1.,"main_eval_import_changed_graph");
         const auto target=corpus["target"].toObject();const auto patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(Isi(target))).toStdString();

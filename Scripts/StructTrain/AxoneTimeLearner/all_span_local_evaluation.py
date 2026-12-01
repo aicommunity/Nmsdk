@@ -38,6 +38,7 @@ OWN=[SCRIPTS+n for n in ('all_span_local_evaluation.py','Prepare-Server15AllSpan
     'Run-Server15NativeGate.py','Seal-Server15Attempt.py')]
 OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp','Tests/Integration/Support/AxoneLocalEvaluationPlan.h',
         'Tests/Integration/Support/AxoneStudyArtifacts.h','Tests/Integration/Support/ConsoleLikeInit.h','Tests/Integration/Libraries/CMakeLists.txt',
+        'Tests/Integration/Support/AxoneJsonIdentitySnapshot.h',
         'Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4EvaluationProtocol.ru.md']
 OWN += [SCRIPTS+n for n in ('Validate-Server15AllSpanLocalEvaluationAdmission.ps1','Launch-Server15AllSpanLocalEvaluationAdmission.ps1')]
 OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_pipeline.py','test_local_evaluation_pipeline.py',

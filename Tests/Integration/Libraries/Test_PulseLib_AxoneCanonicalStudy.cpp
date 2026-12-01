@@ -11,6 +11,7 @@
 #include "../Support/AxoneStudyArtifacts.h"
 #include "../Support/AxoneMainTrainingPlan.h"
 #include "../Support/AxoneLocalEvaluationPlan.h"
+#include "../Support/AxoneJsonIdentitySnapshot.h"
 #include "NPulseMembrane.h"
 #include "NPulseChannel.h"
 #include <QJsonArray>
@@ -573,8 +574,9 @@ TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome
         files.Write("corpus.json",corpusRaw);const auto corpus=Json(corpusRaw),target=corpus["target"].toObject();
         const auto archive=Json(archiveRaw);Need(archive["kind"]==QJsonValue("axone_network_archive") &&
             archive["training_attested"]==QJsonValue(false) && archive["dynamic_checkpoint"]==QJsonValue(false),"m4_eval_nonportable_training_scope");
-        ColdImport(archive);files.Json("imported-identity.json",InspectAxoneNativeModel(b));
-        const auto sourceTree=InspectAxoneNativeModel(b)["tree_sha256"];const auto sourceReceiver=InspectAxoneNativeModel(b)["receiver_sha256"];
+        ColdImport(archive);const NmsdkTests::AxoneJsonIdentitySnapshot imported(InspectAxoneNativeModel(b));
+        files.Json("imported-identity.json",imported.identity);
+        const auto& sourceTree=imported.treeHash;const auto& sourceReceiver=imported.receiverHash;
         Need(sourceTree==archive["physical_identity"].toObject()["tree_sha256"] &&
             sourceReceiver==archive["physical_identity"].toObject()["receiver_sha256"] && zone->Threshold.GetData()==1.,"m4_eval_import_modified_training_graph");
         const auto patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(Isi(target))).toStdString();
