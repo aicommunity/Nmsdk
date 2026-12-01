@@ -6,9 +6,10 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 import all_span_local_evaluation as e
 import main_evaluation_claim as claims
-import main_group_admission as control
+from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as control
 
 
 class JsonRecovery(unittest.TestCase):
