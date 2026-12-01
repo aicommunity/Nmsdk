@@ -157,7 +157,11 @@ def run(request_path):
         (Path(runtime['executable']['path']).parent,'read'),
         (Path(q['runtime']['path']).parent,'read'),(Path(q['source_manifest']['path']).parent,'read'),
         (Path(q['model']['path']).parent,'read'),(Path(q['source_catalogue']['path']).parent,'read'),
-        (meta,'write'),(output,'write')]
+        (meta,'write')]
+    # The host ledger owns CPU/RAM/slot and only its actual filesystem writes.
+    # A separate volume's writer belongs exclusively to its disk-only lease.
+    if same:
+        resources.append((output,'write'))
     lease = pool.reserve(q['job_id'],coalesce_resource_requests([
         dict(path=str(p),access=a) for p,a in resources]),ttl_seconds=1200,
         demands=dict(slots=1,memory_bytes=10*GIB,disk_bytes=demand))
