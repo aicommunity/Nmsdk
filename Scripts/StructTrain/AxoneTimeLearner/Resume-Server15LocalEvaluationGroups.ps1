@@ -7,9 +7,9 @@ param(
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne '0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'){throw 'Preserve the qualified P6 branch 81 scientific source'}
+if($RootCommit -ne 'a16b2b379b7cb94056fd13ede31e706222ae2290'){throw 'Preserve the qualified P6 branch 81 scientific source'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\local-evaluation-group-matrix-control-04";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
+$output="$control\local-evaluation-group-matrix-control-05";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-local-p6-group-control-v1.py"
@@ -18,6 +18,7 @@ $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
    $preparation.p6_scientific_root -ne $RootCommit -or
+   $preparation.local_memory_admission_checked -ne $true -or
    $preparation.local_p6_recovery_scripts_checked -ne $true -or
    $preparation.existing_shared_decoder_admission_checked -ne $true){throw 'Qualified auxiliary P6 recovery source and real decoder admission required'}
 $capsuleHelper=Join-Path $PSScriptRoot 'runtime_execution_capsule.py'

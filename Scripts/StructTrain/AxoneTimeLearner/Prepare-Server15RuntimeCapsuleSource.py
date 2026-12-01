@@ -13,7 +13,7 @@ import traceback
 
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner');CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/89-runtime-execution-capsule';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
+BRANCH='work/axone_timelearner/90-main-matrix-runtime-recovery';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 FILES=[SCRIPTS+n for n in ('runtime_execution_capsule.py','test_runtime_execution_capsule.py',
     'Prepare-Server15RuntimeCapsuleSource.py','Resume-Server15TenWorkerControl.ps1','Launch-Server15TenWorkerRecovery.ps1')]
 FILES+=['Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json',
@@ -64,7 +64,15 @@ def main():
                 repo,head,path=(ROOT/'Bin',old_bin,name[4:]) if name.startswith('Bin/') else (ROOT,prior_root,name)
                 need((source/name).read_bytes()==git(repo,'show',head+':'+path),'capsule_previously_tested_code_changed')
             v.update(unit_tests_executed_now=0,reused_unit_test_count=17,prior_qualification_sha256=sha((prior/'result.json').read_bytes()))
-            scientific='0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'
+            scientific='a16b2b379b7cb94056fd13ede31e706222ae2290'
+            memory_check=CONTROL/'local-memory-wait-source-01/result.json'
+            memory=json.loads(memory_check.read_bytes())
+            need(memory['analysis_complete'] is True and memory['root_commit']==scientific and memory['tests_executed']==30 and
+                 memory['models_executed'] is False,'capsule_p6_memory_admission_not_qualified')
+            for record in memory['source_records']:
+                raw=git(ROOT,'show',scientific+':'+record['workspace_path'])
+                need(len(raw)==record['bytes'] and sha(raw)==record['sha256'],'capsule_p6_tested_memory_admission_changed')
+            v.update(local_memory_admission_checked=True,memory_admission_qualification_sha256=sha(memory_check.read_bytes()))
             pins={n:git(ROOT,'ls-tree',scientific,n).decode().split()[2] for n in ('Libraries/Nmsdk-PulseLib','Rdk')}
             need(pins=={'Libraries/Nmsdk-PulseLib':'c2f18108f8b6633ffda4fb0b1586b557782dfcd5',
                 'Rdk':'d65b1e3f2366f49ec998832bdd9b24c4e4a70b35'},'capsule_p6_scientific_profile_changed')

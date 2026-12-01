@@ -8,24 +8,25 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne '0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'){throw 'Preserve qualified P6 branch 81 scientific source'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\local-evaluation-group-matrix-control-04"
+if($RootCommit -ne 'a16b2b379b7cb94056fd13ede31e706222ae2290'){throw 'Preserve qualified P6 branch 81 scientific source'}
+$control='C:\Projects\nmsdk-axone-control';$output="$control\local-evaluation-group-matrix-control-05"
 $producer=Join-Path $PSScriptRoot 'Resume-Server15LocalEvaluationGroups.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
    $preparation.p6_scientific_root -ne $RootCommit -or
+   $preparation.local_memory_admission_checked -ne $true -or
    $preparation.local_p6_recovery_scripts_checked -ne $true -or
    $preparation.existing_shared_decoder_admission_checked -ne $true){throw 'Qualified P6 recovery source and real decoder admission required'}
 foreach($record in $preparation.source_records){
     $path=Join-Path $source $record.workspace_path
     if((Get-Item -LiteralPath $path).Length -ne $record.bytes -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $record.sha256){throw 'Qualified P6 recovery source changed'}
 }
-$old=Get-Content -LiteralPath "$control\local-evaluation-group-matrix-control-03\state.json" -Raw|ConvertFrom-Json
+$old=Get-Content -LiteralPath "$control\local-evaluation-group-matrix-control-04\state.json" -Raw|ConvertFrom-Json
 if($old.finished -ne $true -or $old.complete -ne $false -or $old.evaluation_matrix_complete -ne $false -or
-   $old.root_commit -ne '85f20c36d3646900be92826c253086e17680be28' -or $old.process_id -ne 3472){throw 'Prior P6 controller not terminal'}
-$oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=3472'
-if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:04:27.8353810Z'){throw 'Prior P6 controller is still live'}
+   $old.root_commit -ne '0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2' -or $old.process_id -ne 14012){throw 'Prior P6 controller not terminal'}
+$oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=14012'
+if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:27:39.3944280Z'){throw 'Prior P6 controller is still live'}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
     @{path="$control\Seal-Server15Attempt-local-p6-group-control-v1.py";sha=$SealSha256},
