@@ -44,13 +44,28 @@ def execution_waves(case_ids,concurrency):
     return waves
 
 
+def verify_closed_limits(directory,observed,expected_memory):
+    """Use the bound kernel readback even after systemd unloads a closed unit."""
+    directory=Path(directory);request=load(directory/'request.json');limits=load(directory/'limits-readback.json')
+    binding=observed['binding']
+    require(observed['all_processes_closed'] and request['memory_bytes']==expected_memory and
+        binding['request_sha256']==request['sha256'] and limits['unit']==binding['unit']==request['unit'] and
+        limits['invocation_id']==binding['invocation_id'] and limits['control_group']==binding['control_group'] and
+        limits['memory.max']==str(expected_memory) and limits['memory.swap.max']=='0' and
+        limits['pids.max']==str(request['tasks']) and binding['initial_main_pid']in limits['initial_members'] and
+        (observed.get('memory_max')==expected_memory or 'memory_max'not in observed and
+            observed['reason']=='bound_unit_and_group_absent'),'parallel_orders_bound_kernel_limits_changed')
+
+
 def context(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B in (Path('/home/user/Nmsdk-experiments'),Path('/media/user/Data/TimeLearnerRefactor'),
         Path('/home/user/timelearner-refactor')) and B.resolve(strict=True)==B and C==B/'requests'/q['job_id']
         and A.is_relative_to(B) and q['unit']=='timelearner-'+q['job_id'],'parallel_orders_owned_scope')
-    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']==1,
+    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2),
         'parallel_orders_request_schema')
+    require((q['schema_version']==1 and 'completed_case_reuse'not in q)or
+        (q['schema_version']==2 and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
     aggregate_memory(q['concurrency'],q['controller_memory_bytes'],q['worker_memory_bytes'],q['native_memory_bytes'])
     for key in ['maximum_wait_seconds','maximum_campaign_seconds','native_wall_seconds','maximum_output_bytes',
                 'maximum_case_output_bytes','minimum_free_bytes']:
@@ -148,9 +163,9 @@ def run(request):
             outer=inspect(P/'controller/contained');inner=inspect(P/'run/process/contained')
             native_request=load(P/'run/process/contained/request.json')
             require(native_request['controller']==dict(pid=outer['binding']['initial_main_pid'],
-                start_ticks=outer['binding']['initial_start_ticks']) and
-                outer['memory_max']==q['worker_memory_bytes'] and inner['memory_max']==q['native_memory_bytes'],
-                'parallel_orders_worker_Native_budget_or_owner_changed')
+                start_ticks=outer['binding']['initial_start_ticks']),'parallel_orders_worker_Native_owner_changed')
+            verify_closed_limits(P/'controller/contained',outer,q['worker_memory_bytes'])
+            verify_closed_limits(P/'run/process/contained',inner,q['native_memory_bytes'])
             return load(P/'terminal.json')
         except BaseException:
             cancelled.set();raise
@@ -232,6 +247,7 @@ def run(request):
                     'parallel_orders_admission_wait_budget')
                 time.sleep(5)
         write(O/'reservation.json',lease);started[0]=time.monotonic()
+        progress(phase='admitted-real-batch-lease',completed_cases=0)
         write(O/'accepted-source-design-gate.json',dict(terminal=file_record(gate/'terminal.json'),tests=file_record(gate/'tests.json'),
             Native_calls_in_gate=gate_tests['new_Native_calls'],scope='metadata declarations and real ledger only'))
         require(source_closure(Path(q['sdk_source']))==rt['source_closure'] and
@@ -259,6 +275,36 @@ def run(request):
         subprocess.run(['git','-C',str(C),'-c','user.name=TimeLearner','-c','user.email=timelearner@local','commit','-qm',
             'Declare all sixteen balanced conditions before first Native case'],check=True,capture_output=True)
         write(O/'declaration.json',declaration);del original,model;gc.collect()
+        for case_id,reference in q.get('completed_case_reuse',{}).items():
+            require(case_id in rows and type(reference)is dict and set(reference)=={'path','sha256','size'},
+                'parallel_orders_reuse_case_schema')
+            terminal=Path(reference['path']);P=terminal.parent
+            require(P.parent!=O and P.parent.parent==B/'readbacks' and terminal.name=='terminal.json' and
+                file_record(terminal)==reference,'parallel_orders_reuse_owned_terminal')
+            row=load(terminal);manifest=Path(row['native_manifest']['path'])
+            require(row['execution']=='completed' and row['validity']=='valid' and row['case_id']==case_id and
+                row['model_revision']==q['model_revision'] and row['threshold']==q['threshold'] and
+                row['condition_fingerprint']==rows[case_id]['condition']['condition_fingerprint'] and
+                row['design']==rows[case_id]['design'] and row['source_training_outcome']==q['original_training_outcome'] and
+                manifest==P/'run/run-manifest.json' and file_record(manifest)==row['native_manifest'],
+                'parallel_orders_reuse_condition_or_model_changed')
+            outer=inspect(P/'controller/contained');inner=inspect(P/'run/process/contained')
+            verify_closed_limits(P/'controller/contained',outer,q['worker_memory_bytes'])
+            verify_closed_limits(P/'run/process/contained',inner,q['native_memory_bytes'])
+            native_request=load(P/'run/process/contained/request.json')
+            require(native_request['controller']==dict(pid=outer['binding']['initial_main_pid'],
+                start_ticks=outer['binding']['initial_start_ticks']),'parallel_orders_reuse_controller_changed')
+            r=load(P/'controller/result.json');m=load(manifest)
+            require(r['execution']=='completed' and r['all_processes_closed'] and m['execution']=='completed' and
+                m['validity']=='valid' and m['analysis']['frozen_model_verified'] and
+                m['runtime_fingerprint']==rt['runtime_fingerprint'] and
+                condition(load(P/'job.json'),row['design'],rt,threshold=q['threshold'])==rows[case_id]['condition'] and
+                audit_run_manifest(manifest)['run_evidence_consistent'] and
+                {k:m['analysis']['metrics']['pooled_counts'][k]for k in ['TP','FP','FN','TN']}==
+                {k:row['counts'][k]for k in ['TP','FP','FN','TN']},'parallel_orders_reuse_execution_or_metrics_changed')
+            recovered={**row,'reused_completed_case':reference,'new_Native_call_for_this_case':False}
+            write(O/(case_id+'-result.json'),recovered);results.append(recovered)
+        progress(phase='declared-and-recovered-completed-cases',completed_cases=len(results),declared_cases=len(rows))
         py=dict(schema_version=2,source_closure=dict(kind='timelearner_frozen_order_case_controller',actor=q['actor_commit'],
             worker_sha256=q['worker_sha256'],source_root_commit=q['source_root_commit']),executable=file_record(Path(sys.executable)),
             app_ini=file_record(Path(request)),compiler=file_record(Path(sys.executable)),resolved_libraries=resolved_libraries(Path(sys.executable)),
@@ -266,7 +312,9 @@ def run(request):
             build_flags=dict(role='bounded Python controller; no compiled-neural-runtime claim'))
         py['runtime_identity']=runtime_content_identity(py);py['runtime_fingerprint']=digest_json(py['runtime_identity'])
         write(O/'case-controller-runtime.json',py)
-        for parallel_limit,selected in execution_waves(list(rows),q['concurrency']):
+        remaining=[case_id for case_id in rows if case_id not in q.get('completed_case_reuse',{})]
+        for parallel_limit,selected in execution_waves(remaining,q['concurrency'])if remaining else []:
+            progress(phase='starting-declared-parallel-wave',completed_cases=len(results),parallel_limit=parallel_limit)
             with ThreadPoolExecutor(parallel_limit)as executor:
                 futures={executor.submit(execute_case,case_id,py):case_id for case_id in selected}
                 for future in as_completed(futures):
@@ -280,6 +328,7 @@ def run(request):
             cases=sorted(results,key=lambda x:x['case_id']),aggregate_memory_bytes=total_memory,concurrency=q['concurrency'],
             original_training_outcome=q['original_training_outcome'],new_Train=False,new_threshold_selection=False,
             all_permutations_checked=False,higher_order_history_balanced=False,
+            reused_completed_cases=len(q.get('completed_case_reuse',{})),new_Native_cases=len(remaining),
             full_primary_archive_and_independent_reader_and_figures_pending=True,scientific_verdict=None))
     except BaseException as e:
         cancelled.set();write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),

@@ -1,18 +1,52 @@
 """Admission arithmetic/CLI and the real Linux ledger, without neural runs."""
 import importlib
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from ..linux_parallel_frozen_orders import aggregate_memory,execution_waves,main
+from ..linux_parallel_frozen_orders import aggregate_memory,execution_waves,main,verify_closed_limits
 from ..resource_reservations import Reservations,ReservationError
 
 GIB=1024**3
 
 
 class ParallelOrderAdmissionTest(unittest.TestCase):
+    def limit_fixture(self,root):
+        binding=dict(unit='owned.service',invocation_id='a'*32,control_group='/owned.service',
+            request_sha256='b'*64,initial_main_pid=123)
+        request=dict(unit=binding['unit'],sha256=binding['request_sha256'],memory_bytes=GIB,tasks=64)
+        limits=dict(unit=binding['unit'],invocation_id=binding['invocation_id'],control_group=binding['control_group'],
+            initial_members=[123],**{'memory.max':str(GIB),'memory.swap.max':'0','pids.max':'64'})
+        (root/'request.json').write_text(json.dumps(request));(root/'limits-readback.json').write_text(json.dumps(limits))
+        return binding,limits
+
+    def test_closed_collected_unit_uses_its_bound_actual_kernel_readback(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp);binding,_=self.limit_fixture(root)
+            verify_closed_limits(root,dict(binding=binding,all_processes_closed=True,reason='bound_unit_and_group_absent'),GIB)
+
+    def test_changed_limits_invocation_membership_and_missing_proof_are_rejected(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp);binding,limits=self.limit_fixture(root)
+            observed=dict(binding=binding,all_processes_closed=True,reason='bound_unit_and_group_absent')
+            for change in [{'memory.max':'0'},{'memory.swap.max':'max'},{'pids.max':'128'},
+                           {'invocation_id':'c'*32},{'control_group':'/other.service'},{'initial_members':[]}]:
+                (root/'limits-readback.json').write_text(json.dumps({**limits,**change}))
+                with self.subTest(change=change),self.assertRaises(ValueError):verify_closed_limits(root,observed,GIB)
+            (root/'limits-readback.json').unlink()
+            with self.assertRaises(FileNotFoundError):verify_closed_limits(root,observed,GIB)
+
+    def test_live_or_different_observed_limit_cannot_use_collected_unit_recovery(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp);binding,_=self.limit_fixture(root)
+            for observed in [dict(binding=binding,all_processes_closed=False,reason='bound_unit_and_group_absent'),
+                             dict(binding=binding,all_processes_closed=True,reason='unknown'),
+                             dict(binding=binding,all_processes_closed=True,reason='bound_unit_and_group_absent',memory_max=2*GIB)]:
+                with self.subTest(observed=observed),self.assertRaises(ValueError):verify_closed_limits(root,observed,GIB)
+
     def test_sibling_Native_and_worker_limits_are_both_charged(self):
         self.assertEqual(aggregate_memory(2,3*GIB,3*GIB,2*GIB),13*GIB)
         self.assertEqual(aggregate_memory(4,3*GIB,3*GIB,2*GIB),23*GIB)
