@@ -26,7 +26,13 @@ def inventory(directory):
     return values
 
 
-def specifications_valid(specifications, manifest):
+def _qualification_recipe(recipe, selected_test_id):
+    need(recipe.get('kind') == 'axone_local_m4_observer_control_contract' and
+         recipe.get('protocol_id') == 'P5-local-m4-observer-control-v3' and
+         recipe.get('expected_test_ids') == [selected_test_id], 'native_group_qualification_control_only')
+
+
+def specifications_valid(specifications, manifest, *, _recipe_validator=_qualification_recipe):
     need(type(specifications) is dict and set(specifications) == {w['case_id'] for w in manifest['workers']},
          'native_group_exact_slot_inventory')
     roots = set(); runtimes = []; outputs = []
@@ -50,22 +56,26 @@ def specifications_valid(specifications, manifest):
         protocol = private(item['protocol']).resolve(strict=True)
         need(protocol.is_relative_to(source), 'native_group_protocol_outside_source')
         recipe = load(protocol)
-        need(recipe.get('kind') == 'axone_local_m4_observer_control_contract' and
-             recipe.get('protocol_id') == 'P5-local-m4-observer-control-v3' and
-             recipe.get('expected_test_ids') == [item['test_id']], 'native_group_qualification_control_only')
+        _recipe_validator(recipe,item['test_id'])
         need(item['archive_id'] == '7d37d9df-beda-4bdd-9cc2-7068e364f154', 'native_group_archive_identity')
     need(len(roots) == 1, 'native_group_mixed_source_roots')
 
 
 def prepare_tickets(reservation, manifest, specifications):
-    specifications_valid(specifications,manifest)
+    return _prepare_tickets(reservation,manifest,specifications,scope=SCOPE,schema_version=1,
+                            recipe_validator=_qualification_recipe)
+
+
+def _prepare_tickets(reservation, manifest, specifications, *, scope, schema_version,
+                     recipe_validator, extra=None):
+    specifications_valid(specifications,manifest,_recipe_validator=recipe_validator)
     directory = reservation.directory/'groups'/manifest['group_id']; paths = {}
     for ordinal, worker in enumerate(manifest['workers']):
         spec = specifications[worker['case_id']]
         runtime_inventory = directory/('runtime-'+str(ordinal)+'.json')
         write(runtime_inventory,inventory(spec['runtime']))
         path = directory/('native-'+str(ordinal)+'.json')
-        ticket = {'kind':KIND,'schema_version':1,'execution_scope':SCOPE,'group_id':manifest['group_id'],
+        ticket = {'kind':KIND,'schema_version':schema_version,'execution_scope':scope,'group_id':manifest['group_id'],
             'registry_directory':str(reservation.directory),'case_id':worker['case_id'],
             'source_root':str(Path(spec['source_root']).resolve(strict=True)),
             'source_root_commit':spec['source_root_commit'],'data_root':str(Path(spec['data_root']).resolve(strict=True)),
@@ -74,6 +84,7 @@ def prepare_tickets(reservation, manifest, specifications):
             'selected_test_id':spec['test_id'],'output_directory':str(Path(spec['output']).resolve()),
             'memory_bytes':spec['memory_bytes'],'wall_seconds':spec['wall_seconds'],
             'slot_lock':str(directory/('native-'+str(ordinal)+'.lock'))}
+        if extra is not None:ticket.update(extra[worker['case_id']])
         write(path,ticket); reservation.attach_before_start(manifest['group_id'],worker['case_id'],path)
         paths[worker['case_id']] = path
     return paths
@@ -94,12 +105,21 @@ def _lock_is_held(path):
 
 def admit(path, *, source_root, source_root_commit, data_root, archive_id, runtime, protocol,
           selected_test_id, output, memory_bytes, wall_seconds):
+    return _admit(path,source_root=source_root,source_root_commit=source_root_commit,data_root=data_root,
+        archive_id=archive_id,runtime=runtime,protocol=protocol,selected_test_id=selected_test_id,
+        output=output,memory_bytes=memory_bytes,wall_seconds=wall_seconds,scope=SCOPE,schema_version=1,
+        binding_validator=lambda ticket,recipe:_qualification_recipe(recipe,selected_test_id))
+
+
+def _admit(path, *, source_root, source_root_commit, data_root, archive_id, runtime, protocol,
+           selected_test_id, output, memory_bytes, wall_seconds, scope, schema_version, binding_validator):
     path = private(path).resolve(strict=True); ticket = load(path)
     fields = {'kind','schema_version','execution_scope','group_id','registry_directory','case_id','source_root',
         'source_root_commit','data_root','archive_id','runtime_directory','runtime_inventory','protocol',
         'selected_test_id','output_directory','memory_bytes','wall_seconds','slot_lock'}
+    if schema_version==2:fields.add('scientific_binding')
     need(set(ticket) == fields and ticket['kind'] == KIND and type(ticket['schema_version']) is int and
-         ticket['schema_version'] == 1 and ticket['execution_scope'] == SCOPE, 'native_group_ticket_schema_or_scope')
+         ticket['schema_version'] == schema_version and ticket['execution_scope'] == scope, 'native_group_ticket_schema_or_scope')
     registry = GroupReservation(ticket['registry_directory'])
     manifest,_ = registry._manifest(ticket['group_id']); directory = registry.directory/'groups'/manifest['group_id']
     need(path.parent == directory, 'native_group_ticket_outside_group')
@@ -121,9 +141,6 @@ def admit(path, *, source_root, source_root_commit, data_root, archive_id, runti
          type(memory_bytes) is int and memory_bytes <= worker['memory_bytes']-64*1024**2 and
          type(wall_seconds) is int and wall_seconds <= worker['maximum_wall_seconds']-30, 'native_group_slot_limits_or_lock_changed')
     recipe = load(protocol)
-    need(recipe.get('kind') == 'axone_local_m4_observer_control_contract' and
-         recipe.get('protocol_id') == 'P5-local-m4-observer-control-v3' and
-         recipe.get('expected_test_ids') == [selected_test_id], 'native_group_qualification_control_only')
     frozen_inventory = Path(ticket['runtime_inventory']['path'])
     need(frozen_inventory.parent == directory and record(frozen_inventory) == ticket['runtime_inventory'] and
          load(frozen_inventory) == inventory(runtime), 'native_group_runtime_changed')
@@ -139,10 +156,11 @@ def admit(path, *, source_root, source_root_commit, data_root, archive_id, runti
         need(bool(belongs.value), 'native_group_caller_not_in_declared_job')
     finally: registry.api.close(handle)
     need(_lock_is_held(registry.lock_file), 'native_group_coordinator_lock_not_held')
+    binding_validator(ticket,recipe)
     inputs = [('group_ticket',path),('group_manifest',directory/'manifest.json'),
               ('group_slot_registration',registration_path),('group_capability',registry.directory/'capability.json'),
               ('group_runtime_inventory',frozen_inventory)]
-    return {'kind':'axone_native_group_slot_admission','schema_version':1,'execution_scope':SCOPE,
+    return {'kind':'axone_native_group_slot_admission','schema_version':schema_version,'execution_scope':scope,
         'group_id':manifest['group_id'],'case_id':worker['case_id'],'slot_lock':ticket['slot_lock'],
         'owner':manifest['owner'],'worker_binding':binding,'caller_pid':os.getpid(),
         'caller_kernel_job_membership_verified':True,'coordinator_lock_observed_held':True,

@@ -40,8 +40,11 @@ def main():
         'work/axone_timelearner/69-main-matrix-controller',
         'work/axone_timelearner/75-scientific-group-admission'),default=BRANCH)
     p.add_argument('--input-bundle-checks',action='store_true')
+    p.add_argument('--main-group-checks',action='store_true')
     p.add_argument('--dispatch-checks',action='store_true');p.add_argument('--controller-checks',action='store_true');a=p.parse_args()
     need(not a.controller_checks or a.dispatch_checks,'main_controller_requires_dispatch_checks')
+    need(not a.main_group_checks or (a.input_bundle_checks and a.controller_checks and a.dispatch_checks),
+         'main_group_requires_prior_pipeline_checks')
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','main_storage_server15')
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'main_storage_fresh_control_output');out.mkdir()
@@ -68,6 +71,11 @@ def main():
             names|={SCRIPTS+'native_input_bundle.py',SCRIPTS+'test_native_input_bundle.py',
                 'Docs/StructTrain/AxoneTimeLearner/NativeInputBundleProtocol.ru.md',
                 'Docs/StructTrain/AxoneTimeLearner/ScientificGroupAdmissionProtocol.ru.md'}
+        if a.main_group_checks:
+            names|={SCRIPTS+n for n in ('main_group_admission.py','test_main_group_admission.py',
+                'native_group_admission.py','test_native_group_admission.py','native_group_probe.py',
+                'windows_group_reservation.py','windows_group_coordinator.py')}
+            names.add('Docs/StructTrain/AxoneTimeLearner/MainGroupAdmissionProtocol.ru.md')
         if a.controller_checks:names.add(BASE+'P4/main-axone-training-index.json')
         names|={BASE+'protocols/'+n for n in ('P4-main-axone-admission-v1.json','P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')}
         manifest=json.loads(blob(BASE+'P4/main-matrix-inputs-v1/manifest.json'))
@@ -100,14 +108,20 @@ def main():
         result['queued_profile_compatibility']={'queued_root':QUEUED,'Cpp_records':len(compared),'production_library_trees':trees,
             'native_admission_executed_by_this_check':False}
         tests=out/'tests';tests.mkdir();prefix='p4-analysis-unit-'+a.root_commit[:8]+'-01'
+        native_fixture_root=None
+        if a.main_group_checks:
+            native_fixture_root=Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Experiments')/('mga-'+a.root_commit[:8]+'-01')
+            need(not native_fixture_root.exists(),'main_group_fresh_kernel_fixture_root');native_fixture_root.mkdir()
         env=dict(os.environ,AXONE_MAIN_EXECUTION_TEST_ROOT=str(tests),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),
             AXONE_MAIN_PIPELINE_TEST_ROOT=str(tests),AXONE_MAIN_PIPELINE_ROOT_COMMIT=a.root_commit,AXONE_MAIN_PIPELINE_DATA_ID=prefix,
             AXONE_INPUT_BUNDLE_TEST_ROOT=str(tests))
+        if native_fixture_root is not None:env['AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT']=str(native_fixture_root)
         checks=[]
         inventory=[('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)]
         if a.dispatch_checks:inventory.append(('test_main_matrix_dispatch.py',16))
         if a.controller_checks:inventory.append(('test_main_matrix_publication.py',16))
         if a.input_bundle_checks:inventory.append(('test_native_input_bundle.py',21))
+        if a.main_group_checks:inventory += [('test_main_group_admission.py',24),('test_native_group_admission.py',10)]
         for script,count in inventory:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
@@ -124,6 +138,14 @@ def main():
                 checks.append({'script':name,'passed':True,'PowerShell_syntax_only':True,'neuronal_models_executed':False})
         jobs=[json.loads(p.read_bytes()) for p in tests.glob('job-*/result.json')]
         need(len(jobs)==2 and len({j['job_name'] for j in jobs})==2 and all(j['all_processes_closed'] is True for j in jobs),'main_storage_two_actual_service_jobs_closed')
+        if native_fixture_root is not None:
+            ledgers=list(native_fixture_root.rglob('ledger.json'))
+            allocations=[r for p in ledgers for r in json.loads(p.read_bytes())['allocations']]
+            need(len(ledgers)==10 and not list(native_fixture_root.rglob('*.group-active.json')) and
+                 all(r['state']=='closed' for r in allocations),'main_group_legacy_kernel_fixture_closure')
+            result.update(native_admission_fixture_root=str(native_fixture_root),native_admission_registries=len(ledgers),
+                          native_admission_closed_groups=len(allocations),actual_scientific_group_cases_executed=0,
+                          positive_scientific_group_admission_exercised=False)
         after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
         need(before==after,'main_storage_source_namespace_changed')
         records=[{'workspace_path':n,'canonical_lf_bytes':len((source/n).read_bytes().replace(b'\r\n',b'\n')),
@@ -134,6 +156,7 @@ def main():
         generated_name='P4-main-matrix-pipeline-source-v1.json' if a.dispatch_checks else 'P4-main-analysis-storage-source-v1.json'
         if a.controller_checks:generated_name='P4-main-matrix-controller-source-v1.json'
         if a.input_bundle_checks:generated_name='P4-main-input-bundle-source-v1.json'
+        if a.main_group_checks:generated_name='P4-main-group-admission-source-v1.json'
         if a.dispatch_checks:declaration.update(kind='axone_main_matrix_pipeline_source_declaration',persistent_primary_claims=True,
             canonical_phase_precedes_heterogeneous=True,analysis_failure_replays_native=False)
         if a.controller_checks:declaration.update(kind='axone_main_matrix_controller_source_declaration',
@@ -142,6 +165,9 @@ def main():
         if a.input_bundle_checks:declaration.update(kind='axone_main_input_bundle_source_declaration',
             native_input_role_limit=8,maximum_bundled_members=32,maximum_bundled_source_bytes=32*1024**2,
             scientific_group_dispatch_accepted=False,exact_original_and_staged_bytes_checked=True)
+        if a.main_group_checks:declaration.update(kind='axone_main_group_admission_source_declaration',
+            group_workers=10,native_memory_bytes=1024**3,requires_actual_ten_control=True,
+            historical_qualification_scope_unchanged=True,positive_scientific_group_admission_exercised=False)
         generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})

@@ -368,12 +368,19 @@ def run(args) -> dict:
         group_admission = None
         if group_ticket is not None:
             group_ticket = group_ticket.resolve(strict=True)
-            require(main_condition is None and recipe.get('protocol_id')=='P5-local-m4-observer-control-v3' and len(expected) == 1,
-                    'native_group_scientific_conditions_not_admitted')
-            from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import admit as admit_group
             group_arguments = dict(source_root=source,source_root_commit=args.expected_root_commit,
                 data_root=data,archive_id=args.archive_id,runtime=runtime,protocol=protocol,
                 selected_test_id=expected[0],output=output,memory_bytes=args.memory_bytes,wall_seconds=args.wall_seconds)
+            require(len(expected) == 1, 'native_group_one_declared_native_case_required')
+            if main_condition is not None and recipe.get('kind')=='axone_main_training_contract':
+                from Scripts.StructTrain.AxoneTimeLearner.main_group_admission import admit as admit_group
+                require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py'
+                            for r in recipe['source_records']), 'main_group_verifier_not_declared')
+                group_arguments.update(main_condition=condition_path,canonical_phase=phase_path)
+            else:
+                require(main_condition is None and recipe.get('protocol_id')=='P5-local-m4-observer-control-v3',
+                        'native_group_protocol_not_admitted')
+                from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import admit as admit_group
             group_admission = admit_group(group_ticket,**group_arguments)
             write_new(output/'native-group-admission-before.json',group_admission)
             specification.update(schema_version=8,worker_lock=group_admission['slot_lock'],
@@ -438,7 +445,7 @@ def main() -> int:
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
     parser.add_argument('--native-group-ticket',type=Path,
-        help='Live owned slot for the M4 observer qualification only; scientific conditions remain disabled.')
+        help='Live owned slot: M4 qualification, or separately admitted P4 with full ten-worker parity and binding.')
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,

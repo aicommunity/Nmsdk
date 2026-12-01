@@ -120,7 +120,7 @@ def cost_basis(seal, data):
         'basis_amplitude_relative_tolerance': .01, 'main_amplitude_absolute_tolerance': 1e-5}
 
 
-def bind(source, objects, root_commit, data, admission_path, capacity_directory, output):
+def bind(source, objects, root_commit, data, admission_path, capacity_directory, output, *, ten_workers=False):
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}', root_commit), 'main_binding_server15_source')
     need(not output.exists(), 'main_binding_new_output_namespace')
     seal = load('main_binding_archive_adapter', source/SCRIPTS/'Seal-Server15Attempt.py')
@@ -134,6 +134,11 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
         need(pointer['status']['analysis_complete'] is True, 'main_binding_analysis_failed:'+name)
         prerequisites[name] = {'archive_relative': path.relative_to(data).as_posix(), **record(path)}
     basis = cost_basis(seal, data)
+    group_admission = None
+    if ten_workers:
+        from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as group
+        group_admission = group.verify_control(data, source, root_commit, seal,
+            data/'Seals'/group.TEN_ANALYSIS/'pointer.archive.json')
     pool = DiskCapacity(capacity_directory)
     need(pool.capability['storage_id'] == ARCHIVE and pool.capability['volume_serial'] == marker['volume_serial'] and
          Path(pool.capability['disk_root']).resolve(strict=True) == data, 'main_binding_capacity_volume')
@@ -166,12 +171,14 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
             resource_forecast_basis=basis, prerequisite_analysis_pointers=prerequisites,
             capacity_policy={'registry_directory': str(pool.directory), 'capability_record': record(pool.directory/'capability.json'),
                              'pool_id': pool.capability['pool_id'], 'capacity_bytes': pool.capability['capacity_bytes']})
+        if ten_workers:value = group.apply_resource_profile(value, group_admission)
         archive_path = data/value['receiver_reference']['archive_relative']
         need(record(archive_path)['sha256'] == value['receiver_reference']['archive_sha256'], 'main_binding_receiver_archive_changed')
         files = [external('archive_marker', data/'archive.root.json'), external('declaration_admission', admission_path),
             external('receiver_archive', archive_path)]
         files += [external('required_analysis_'+str(i), data/r['archive_relative']) for i, r in enumerate(prerequisites.values())]
         need(len(files) == 6, 'main_binding_external_input_count')
+        if ten_workers:files.append(external('main_group_control_admission_pointer', Path(group_admission['control_pointer']['path'])))
         value['external_data_inputs'] = files
         configurations[case_id] = write(CONFIGS+'/'+case_id+'.json', value); ids.append(case_id)
     write(INDEX, {'kind': 'axone_main_training_index', 'schema_version': 1, 'protocol_id': 'P4-main-axone-training-v3',
@@ -185,6 +192,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
                                    'run_main_axone_canonical_case.py','run_main_axone_case.py','main_canonical_phase.py',
                                    'main_evaluation_lineage.py','main_training_audit.py',
                                    'main_analysis_storage.py','native_input_bundle.py',
+                                   'main_group_admission.py','native_group_admission.py','windows_group_reservation.py',
                                    'main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','windows_owned_worker.py',
                                    'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
     records = []
@@ -209,9 +217,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('source-root', 'objects-root', 'data-root', 'admission-pointer', 'capacity-directory', 'output-root'):
         p.add_argument('--'+name, required=True, type=Path)
-    p.add_argument('--root-commit', required=True); a = p.parse_args()
+    p.add_argument('--root-commit', required=True)
+    p.add_argument('--ten-workers', action='store_true', help='Require actual ten-worker parity; publish explicit 1 GiB P4 configurations.')
+    a = p.parse_args()
+    sys.path.insert(0,str(a.source_root.resolve()))
     print(json.dumps(bind(a.source_root.resolve(), a.objects_root.resolve(), a.root_commit, a.data_root.resolve(),
-        a.admission_pointer.resolve(), a.capacity_directory.resolve(), a.output_root.resolve())))
+        a.admission_pointer.resolve(), a.capacity_directory.resolve(), a.output_root.resolve(),ten_workers=a.ten_workers)))
 
 
 if __name__ == '__main__':
