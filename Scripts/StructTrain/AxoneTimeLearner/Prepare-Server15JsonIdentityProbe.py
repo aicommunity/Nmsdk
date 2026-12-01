@@ -34,7 +34,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060'and re.fullmatch('[0-9a-f]{40}',a.root_commit),'json_probe_server_source')
-    out=a.output.resolve();need(out.is_relative_to(CONTROL)and not out.exists()and re.fullmatch('[a-z0-9-]+',out.name),'json_probe_fresh_control_scope')
+    out=a.output.resolve();need(out.parent==CONTROL and not out.exists()and re.fullmatch('[a-z0-9-]+',out.name),'json_probe_fresh_control_scope')
     marker=json.loads((DATA/'archive.root.json').read_bytes())
     need(marker['archive_id']=='7d37d9df-beda-4bdd-9cc2-7068e364f154'and marker['authoritative_root']==str(DATA),'json_probe_archive_identity')
     volume=subprocess.run(['powershell.exe','-NoProfile','-Command',
@@ -59,8 +59,12 @@ def main():
         command+='/I"'+str(qt/'include')+'" /I"'+str(qt/'include/QtCore')+'" "'+str(source/PROBE)+'" '
         command+='/Fo"'+str(obj)+'" /Fe"'+str(exe)+'" /link /LIBPATH:"'+str(qt/'lib')+'" Qt5Core.lib'
         (artifacts/'compile-command.txt').write_text(command+'\n',encoding='utf-8')
+        # A batch file preserves CMD quoting of the VS path with spaces. Python's
+        # argv-to-command-line escaping is not CMD's nested quote grammar.
+        command_file=artifacts/'compile.cmd'
+        command_file.write_text('@echo off\n'+command+'\nexit /b %errorlevel%\n',encoding='utf-8',newline='\r\n')
         with (artifacts/'compile.stdout.log').open('xb')as stdout,(artifacts/'compile.stderr.log').open('xb')as stderr:
-            q=subprocess.run(['cmd.exe','/d','/s','/c',command],stdout=stdout,stderr=stderr,cwd=artifacts,timeout=180)
+            q=subprocess.run(['cmd.exe','/d','/c',str(command_file)],stdout=stdout,stderr=stderr,cwd=artifacts,timeout=180)
         v['compiler_returncode']=q.returncode;need(q.returncode==0,'json_probe_compilation_failed')
         v['standalone_cpp_compiled']=True
         env=dict(os.environ,PATH=str(qt/'bin')+';'+os.environ.get('PATH',''))
