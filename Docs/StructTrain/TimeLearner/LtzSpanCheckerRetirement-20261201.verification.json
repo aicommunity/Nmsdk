@@ -1,0 +1,67 @@
+{
+  "kind": "timelearner_local_production_migration362_source_verification",
+  "schema_version": 1,
+  "UTC": "2026-12-01T02:12:34.632825+00:00",
+  "execution": "completed",
+  "root_revision": "ab3649b900eda7589ffbedc2fc2c88d1013c278e",
+  "source_records_verified": 362,
+  "retired": 358,
+  "moved": 4,
+  "full_report": {
+    "size": 208076,
+    "sha256": "ccb2d42db6d0e00cd3b65c7173d9aa38ba11307c7b1f294a9bad3bbe557f3151",
+    "archive_reference_file": "LtzSpanCheckerRetirement-20261201.verification.archive.json",
+    "expanded_name": "verification.full.json",
+    "compression": "xz-lzma2",
+    "verified_after_decompression": true
+  },
+  "new_path_record": {
+    "repository": "Bin",
+    "old_path": "Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py",
+    "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "resolved_archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "blob_sha1": "be634953c9c194aa8ff013b6c23b0780a60d068c",
+    "content_sha256": "e93f0019e3ae4daca8b155281c09a8cd6b0aafecbe756968fbf0e7fe6968814a",
+    "bytes": 3890,
+    "action": "retired_historical",
+    "old_path_absent": true,
+    "replacement": null
+  },
+  "negative_control": {
+    "private_commit": "7655c0f1e027a53a387cc6febf177345046cff01",
+    "Bin": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "expected_reason": "migration_old_path_still_present:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py",
+    "rejected": true,
+    "private_commit_has_no_branch": true,
+    "old_script_executed": false,
+    "reconstruction": {
+      "parent": "ab3649b900eda7589ffbedc2fc2c88d1013c278e",
+      "root_tree": "056febfb863c839d3e4bd137fbc5f0398fab8b23",
+      "replace_only_root_Bin_gitlink": {
+        "old": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "new": "402867ffcf2b9d6fc145bbe5e16f016e15269054"
+      },
+      "create_tree_with_git_mktree": true,
+      "raw_commit_UTF8": "tree 056febfb863c839d3e4bd137fbc5f0398fab8b23\nparent ab3649b900eda7589ffbedc2fc2c88d1013c278e\nauthor Alexab <palexab@gmail.com> 1796091068 +0300\ncommitter Alexab <palexab@gmail.com> 1796091068 +0300\n\nPrivate Git-only restored retired path negative control; no script executed.\n",
+      "restore_commit_command": [
+        "git",
+        "hash-object",
+        "-t",
+        "commit",
+        "-w",
+        "--stdin"
+      ],
+      "commit_metadata_is_fixture_only": true,
+      "no_published_branch_needed": true
+    }
+  },
+  "whole_migration_attested": false,
+  "server_acceptance": false,
+  "Native_calculations_started": false,
+  "source_working_files_changed": false,
+  "wall_seconds": 159.13999999999942,
+  "scientific_verdict": null,
+  "source_record_set_sha256": "2b3bec25a21a1986f586f24f993d12ce08ca16bab7c8164122c9656514b15251",
+  "server_production362_acceptance_pending": true,
+  "source_records_unchanged_after_verification": true
+}

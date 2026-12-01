@@ -6974,12 +6974,16 @@
     ]
   },
   "verification": {
-    "source_root": null,
-    "records_verified": null,
-    "new_362_record_manifest_production_gate_pending": true,
+    "source_root": "ab3649b900eda7589ffbedc2fc2c88d1013c278e",
+    "records_verified": 362,
     "prior_361_record_verification_preserved": true,
     "native_models_executed": false,
-    "whole_migration_attested": false
+    "whole_migration_attested": false,
+    "local_production_source_verification": "LtzSpanCheckerRetirement-20261201.verification.json",
+    "source_record_set_sha256": "2b3bec25a21a1986f586f24f993d12ce08ca16bab7c8164122c9656514b15251",
+    "restored_LTZ_path_rejected": true,
+    "server_production362_acceptance_pending": true,
+    "source_records_unchanged_after_verification": true
   },
   "not_completed": [
     "Remaining active Bin analysis/matrix/shared tools and their callers;11 AsymRm Python tools remain.",
@@ -6994,10 +6998,11 @@
     "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
     "Bin_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
     "source_review": "LtzSpanCheckerRetirement-20261201.ru.md",
-    "verified_root": null,
-    "records_verified": null,
+    "verified_root": "ab3649b900eda7589ffbedc2fc2c88d1013c278e",
+    "records_verified": 362,
     "whole_migration_attested": false,
-    "scientific_verdict": null
+    "scientific_verdict": null,
+    "verification_scope": "local production Git source check and negative; not server acceptance"
   },
   "moved_files": [
     {
@@ -7101,10 +7106,10 @@
       "Elder_evidence": "f2fa0b68ac0b8747befed77d8e50c13f03cd8f42"
     }
   ],
-  "status": "Partial migration:362 records (358 retired,4 moved). Previous361-record server acceptance is preserved separately; the new LTZ duplicate is source-reviewed and removed, production362 verification pending. complete=false.",
+  "status": "Partial migration:362 records (358 retired,4 moved). Local production source verification362 and restored-LTZ-path negative passed. Previous361-record server acceptance is preserved separately; server362 and full migration acceptance remain pending. complete=false.",
   "pending_batch": {
     "id": "Ltz-duplicate-historical-span-checker-20261201",
-    "state": "source_reviewed_and_removed; production362 verification pending"
+    "state": "local production362 and restored-path negative verified; server362 and full migration remain pending"
   },
   "historical_status_fields_before_20261123": {
     "verification": {
