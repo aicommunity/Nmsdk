@@ -1,0 +1,1679 @@
+{
+  "kind": "timelearner_saved_Classic_Rs_pair_visual_and_calibration_review",
+  "schema_version": 1,
+  "UTC": "2026-12-01T01:42:01.033614+00:00",
+  "scope": "Existing frozen Test and canonical actual model/proposal bytes; no new Train or native execution",
+  "visual_review": {
+    "kind": "timelearner_saved_classic_Rs_pair_agent_visual_review",
+    "schema_version": 1,
+    "UTC": "2026-12-01T01:24:29.851468+00:00",
+    "canonical_report_catalogue": "experiments/2026-11-30/Elder-ClassicRs-pair-Soma-LT-report-20261130.json",
+    "canonical_report_catalogue_sha256": "7d17a0553ea4f98fd921b9d32a36220017a19d020d5e75f8efcaeec729cdefbf",
+    "source_archive_sha256": "26214b4db0c2ed3d28a586027077ea649348982e43d81a049eff71ae3696c707",
+    "restoration": {
+      "kind": "timelearner_native_bundle_restoration",
+      "schema_version": 1,
+      "archive_sha256": "26214b4db0c2ed3d28a586027077ea649348982e43d81a049eff71ae3696c707",
+      "archive_members_verified": 322,
+      "retained_regular_files": 322,
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "omitted_redundant_aliases": [],
+      "source_archive_modified": false,
+      "native_execution_attested": false,
+      "scientific_verdict": null
+    },
+    "selected_figure_count": 48,
+    "selected_figures": [
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-0-positive-full.png",
+        "bytes": 192560,
+        "sha256": "065b87645cf60606f0d4fa2fe06f3de85a17d882bf9f53ec622b028032e96f8b",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-1-positive-full.png",
+        "bytes": 188383,
+        "sha256": "90e4611ba5fd09c1febbbc6f9a39e85530beac41279a68c268d5bc61d91aeff2",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-2-positive-full.png",
+        "bytes": 187678,
+        "sha256": "d33f568bce2175fddf91d5064a61f2ba3e883c904f6db98a64c842459e3b430e",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-3-positive-full.png",
+        "bytes": 186753,
+        "sha256": "c8ea2a079e1a4f929ea2335061b20132bd985036b84bbd406dbbe898e673403c",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-4-positive-full.png",
+        "bytes": 192028,
+        "sha256": "8c253da0ad2c40c88b6b04c307a1e38a847ec2994be59b3645a05c2b7e6207c4",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-5-positive-full.png",
+        "bytes": 191605,
+        "sha256": "d77208a7da98f166e30836be407fc577a895a76c68fea5692c1d4cf963a059b9",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-6-positive-full.png",
+        "bytes": 189874,
+        "sha256": "c801af2819e7b00e9f6712e56b5539c4ef14ad281557340b1338571a502e03da",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-7-positive-full.png",
+        "bytes": 185334,
+        "sha256": "7a9062e7b086c1ecf5b0a93af7fd92f20addf05811b0d821c79c7900d992c2e5",
+        "agent_direct_image_view": true,
+        "purpose": "candidate all soma compartments full-time positive response"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-1-0-positive-full.png",
+        "bytes": 176172,
+        "sha256": "82a7abd3e11902cc22b2f5cebd9c8137ad5017402dabaa17efe804a5d5eaf4e7",
+        "agent_direct_image_view": true,
+        "purpose": "original shared-scale baseline showed weak first two compartments; supplement required"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-1-1-positive-full.png",
+        "bytes": 172306,
+        "sha256": "3f8a78e48b25211a17db68761968c520558df6136ddb472ffd42958a590c8a70",
+        "agent_direct_image_view": true,
+        "purpose": "original shared-scale baseline showed weak first two compartments; supplement required"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-1-2-positive-full.png",
+        "bytes": 171736,
+        "sha256": "620f6baf8ee63a693d906abf6dc8e3d33951499aa172cc411e054b592224b423",
+        "agent_direct_image_view": true,
+        "purpose": "original shared-scale baseline showed weak first two compartments; supplement required"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-1-3-positive-full.png",
+        "bytes": 169608,
+        "sha256": "3e57eebf9a504792378929e3face96e1b2fdae84cf71128e08daec03f65a6b7a",
+        "agent_direct_image_view": true,
+        "purpose": "original shared-scale baseline showed weak first two compartments; supplement required"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-0-positive-full.png",
+        "bytes": 170768,
+        "sha256": "1fe54d792ffe15927ade46873cdc093e8b9e7da28ba168aceb10f84c3cb477f3",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-1-positive-full.png",
+        "bytes": 166920,
+        "sha256": "a866a537e67fd3eeefaba495cd238f5b4698e0a49584da889a15f360526de9a2",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-2-positive-full.png",
+        "bytes": 166291,
+        "sha256": "b113da66a8c81962121dc913d25e009091c2fee0e44c2f6a5678662d35e68e60",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-3-positive-full.png",
+        "bytes": 165357,
+        "sha256": "daef69cc531cb4409fe41ce8562d57061358e8ae4033cc464b14f0d00ca85e94",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-4-positive-full.png",
+        "bytes": 170078,
+        "sha256": "68c4d398897e58d3dffecfd7845cdece9430fa8a579ca132dd2b66fae6a0f5be",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-5-positive-full.png",
+        "bytes": 170151,
+        "sha256": "3e692ebe725bea57403cdf4d054ac2dd5873f221f579215ad8da5f5e105f8f96",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-6-positive-full.png",
+        "bytes": 168479,
+        "sha256": "de964bb66716fd2c76210e02fd8fb3a220b378f7a2a3bf9f174fe07678b7cf6b",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-7-positive-full.png",
+        "bytes": 164183,
+        "sha256": "ec100d7f548acfb24530712bdd41f895b1cbb9ed6951b644809bd9080d06a0aa",
+        "agent_direct_image_view": true,
+        "purpose": "baseline all soma compartments model-specific readable scale"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 180673,
+        "sha256": "30c4f7b284775f9a9c1c326dcee3d387654d0c2306f19b57c4e80b5c3772bcac",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 172407,
+        "sha256": "bd37c0f2e072fc929e7a58fd3388a1b1fec860c80a0384d4ec690ed2b4d290db",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 173793,
+        "sha256": "c7001baf0cf5a12388b6f0397ee8e85ac003e4d39b2a1130da2c483008658039",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 170239,
+        "sha256": "b67b47c7c126e8953db80982c0402a7af4f54d22f72500a7b634f62d0517d25d",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 174944,
+        "sha256": "3170f3effccf74ba0e98be8efbe35896fe33751d6ef87431290bdfc29732f20f",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 173416,
+        "sha256": "091aa904e01d13859618216cc47c0aa0c47e12aae308e61d9bd0687338fefe15",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 181611,
+        "sha256": "2da056f65483bf0d6da49c0e01153ad4c314870328f29a12c28b862dcbd68194",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 174078,
+        "sha256": "58076bed5756776eb5cb8caeb7533919c1093d25e35d49f642190bbf7945c8f9",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 176467,
+        "sha256": "dd73efad5f3418e98c162cb1c317beb31f5dc786a7bfe43b426b5116c370fbd9",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 169845,
+        "sha256": "1369697efc585ac31f1354b401b284c4b0a07a39acbd3183439358786ea95333",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 171406,
+        "sha256": "75945bbaf5f79c14fa04f9304dbdd1b6cee06ae25b8fce94fc34a31c4ab922bd",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 168634,
+        "sha256": "19a3253f97baab91d9c3c4a8f02af31a38cec62d926d64be1d90b05d8d1fff12",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 172264,
+        "sha256": "b92aee1d7737afacbdb40f060f30b1723fce7ea1713b2e0de0df1ac165b6aa5c",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 170273,
+        "sha256": "6098e864a1ba073d3455fde328d53d448aa46a3c4db4ceebc29cee37a92e58c8",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 176818,
+        "sha256": "5d2a20899501b225c0118654716bfb00d2ba0c057e2128069eec1c837f46505c",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+        "bytes": 171369,
+        "sha256": "e2deed8a5fecc967295c86ec74a05c85e546856e0508a83b950fdcaf3ed63677",
+        "agent_direct_image_view": true,
+        "purpose": "actual LT decision potential and threshold, all patterns"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0000-lt-decision/overview.png",
+        "bytes": 151003,
+        "sha256": "15d783ca8fa2cac5d6ad0b8c381d1d6c5863a41a97ac737f5c418c36aa9423d4",
+        "agent_direct_image_view": true,
+        "purpose": "complete negative recovery range retained for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00987-detail.png",
+        "bytes": 173503,
+        "sha256": "6a4753c622f65fb16aa93ad999e86cdc3ae6faed052a4235d15b4b81faa52fd4",
+        "agent_direct_image_view": true,
+        "purpose": "sample-scale threshold and actual event detail"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-0.png",
+        "bytes": 222922,
+        "sha256": "975b8d5556e71fd30661a6175426e881f9bc821726fdfe682e468c7b77580c19",
+        "agent_direct_image_view": true,
+        "purpose": "complete soma recovery range plus positive detail for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0006-lt-decision/overview.png",
+        "bytes": 150992,
+        "sha256": "585aa57cf3080ee78eb9fbc2076db66881488e9cbd05c60772837d99bb2820a7",
+        "agent_direct_image_view": true,
+        "purpose": "complete negative recovery range retained for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-0/trial-0006-lt-decision/positive-lobe-detail/measured-peak-00984-detail.png",
+        "bytes": 172775,
+        "sha256": "c5996dae22cabda51cea5a98463623c330184844c39cdc2a6a2b934be4d1e834",
+        "agent_direct_image_view": true,
+        "purpose": "sample-scale threshold and actual event detail"
+      },
+      {
+        "relative_path": "restored/report/figures/elder-classic-rs-0-6.png",
+        "bytes": 224497,
+        "sha256": "b4363bde1e0cb5f66d7429b2ce8bb241ba8c94c6c1fe5ee5c9ef5896b5df7500",
+        "agent_direct_image_view": true,
+        "purpose": "complete soma recovery range plus positive detail for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0000-lt-decision/overview.png",
+        "bytes": 148783,
+        "sha256": "96ccff941ee1f8735e34fb3fa4290536a2ce86608988fee5803f2054ffd8e8a1",
+        "agent_direct_image_view": true,
+        "purpose": "complete negative recovery range retained for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00987-detail.png",
+        "bytes": 175918,
+        "sha256": "572bda55a39053b398f1c85e864e92e341fa10d05946beb73ebbdb31454418c0",
+        "agent_direct_image_view": true,
+        "purpose": "sample-scale threshold and actual event detail"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-0.png",
+        "bytes": 195699,
+        "sha256": "7e6b92e5931a7316d43fa344e3cce4c3a378fac13c494a82928bf5872fc88472",
+        "agent_direct_image_view": true,
+        "purpose": "complete soma recovery range plus positive detail for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0006-lt-decision/overview.png",
+        "bytes": 149009,
+        "sha256": "d56fba12b2b36ec4a485e6c66d6fc6fa0ef567853e76df747279b984d30bb7b4",
+        "agent_direct_image_view": true,
+        "purpose": "complete negative recovery range retained for TP or FP"
+      },
+      {
+        "relative_path": "restored/report/LT-1/trial-0006-lt-decision/positive-lobe-detail/measured-peak-00987-detail.png",
+        "bytes": 178174,
+        "sha256": "a95d43a63ed20973849248102ecf1b79618a6d6bd0b8aa92d8b8bcef24cded1c",
+        "agent_direct_image_view": true,
+        "purpose": "sample-scale threshold and actual event detail"
+      },
+      {
+        "relative_path": "baseline-readable-figures/elder-classic-rs-1-6.png",
+        "bytes": 196142,
+        "sha256": "3ef02ad71e12c65e076dfec10029510f148720c68109c21ccb1a890d59e2adcf",
+        "agent_direct_image_view": true,
+        "purpose": "complete soma recovery range plus positive detail for TP or FP"
+      }
+    ],
+    "trial_response_coverage": [
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-0.json",
+          "bytes": 1813915,
+          "sha256": "593f26b3b743293b8ff4f5bbb4aa46aab4b298fcb7a1b18a00be10611ad60eb2"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-0.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-0",
+        "sample_id": "phasea-row-0",
+        "response": "TP",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [
+          0.493
+        ],
+        "stimulus_times": [
+          0.01,
+          0.09,
+          0.25,
+          0.49
+        ],
+        "relative_last_input_spike_offsets": [
+          0.0030000000000000027
+        ],
+        "recorded_lt_maximum": 0.025534197598100633,
+        "recorded_soma_maxima": [
+          0.024469780037899125,
+          0.025705251708157628,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-1.json",
+          "bytes": 1749145,
+          "sha256": "12862c91d51d02be123b4bc572585219d52c5d2d1784da4400ef85a24c936814"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-1.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-1",
+        "sample_id": "phasea-row-1",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          2.0105,
+          2.2505,
+          2.4105,
+          2.4905
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.01970057152353291,
+        "recorded_soma_maxima": [
+          0.024469775289521323,
+          0.025705251463335133,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-2.json",
+          "bytes": 1749078,
+          "sha256": "9a96b7509cfc6d6ba9ffa0c335bfe2d1a55d91d581556f06901d4d7261e22009"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-2.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-2",
+        "sample_id": "phasea-row-2",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          4.011,
+          4.171,
+          4.251,
+          4.491
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.019391559995659974,
+        "recorded_soma_maxima": [
+          0.024469775289521323,
+          0.025705251463335133,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-3.json",
+          "bytes": 1748683,
+          "sha256": "8789f82c9d4b42507f1d503c7139d7b40e94c9cba14a764ac4ec7c42e243b587"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-3.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-3",
+        "sample_id": "phasea-row-3",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          6.0115,
+          6.1715,
+          6.3315,
+          6.4915
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.019391559677779974,
+        "recorded_soma_maxima": [
+          0.02197832610873629,
+          0.02405564275171912,
+          0.026776213813405003,
+          0.026776213813405003
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-4.json",
+          "bytes": 1749303,
+          "sha256": "337a5bddad31a49eda9093a38d5c734bd75e4bb8beec8933f345690363fc7ee6"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-4.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-4",
+        "sample_id": "phasea-row-4",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          8.012,
+          8.032,
+          8.252,
+          8.492
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.02502957516608073,
+        "recorded_soma_maxima": [
+          0.04215919116492617,
+          0.04577178941379423,
+          0.026840060407207322,
+          0.026840060407207322
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-5.json",
+          "bytes": 1753288,
+          "sha256": "be137834ee9b681628a247826e11c0efccb313f832711538e1284a1b8827d26b"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-5.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-5",
+        "sample_id": "phasea-row-5",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          10.0125,
+          10.2525,
+          10.4725,
+          10.4925
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.019253656278171466,
+        "recorded_soma_maxima": [
+          0.04215919195544082,
+          0.04577178947474203,
+          0.026840060407207322,
+          0.026840060407207322
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-6.json",
+          "bytes": 1825221,
+          "sha256": "1982d7cde0baec24e379f1e7fc054f91604befc3f0336a9800db1b42cc19d433"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-6.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-6",
+        "sample_id": "phasea-row-6",
+        "response": "FP",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [
+          12.4945
+        ],
+        "stimulus_times": [
+          12.013,
+          12.053,
+          12.093,
+          12.493
+        ],
+        "relative_last_input_spike_offsets": [
+          0.0015000000000000568
+        ],
+        "recorded_lt_maximum": 0.028808040015358416,
+        "recorded_soma_maxima": [
+          0.04465225293842712,
+          0.0458261129918095,
+          0.02677623266862439,
+          0.02677623266862439
+        ]
+      },
+      {
+        "model": "candidate-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-0-7.json",
+          "bytes": 1754166,
+          "sha256": "5eead3b8d2459fcf64d9eca9727abf2fd9b318b26e242a9dd458d58544576f1a"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/trial-7.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-7",
+        "sample_id": "phasea-row-7",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          14.0135,
+          14.4135,
+          14.4535,
+          14.4935
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.01970057152353291,
+        "recorded_soma_maxima": [
+          0.04465226127545785,
+          0.04582611299180983,
+          0.02677623266862439,
+          0.02677623266862439
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-0.json",
+          "bytes": 1817191,
+          "sha256": "d890d346cea7d6ee1e32144585e797881873a9869f44a93c8245f82243c14f81"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-0.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-0",
+        "sample_id": "phasea-row-0",
+        "response": "TP",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [
+          0.4935
+        ],
+        "stimulus_times": [
+          0.01,
+          0.09,
+          0.25,
+          0.49
+        ],
+        "relative_last_input_spike_offsets": [
+          0.003500000000000003
+        ],
+        "recorded_lt_maximum": 0.01467436453973417,
+        "recorded_soma_maxima": [
+          0.0026184426673466765,
+          0.002755768314901874,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-1.json",
+          "bytes": 1747960,
+          "sha256": "06ac92345aed48d2a61edc66089492ad757189a8de3eb79e1ae4e68103f59fc3"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-1.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-1",
+        "sample_id": "phasea-row-1",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          2.0105,
+          2.2505,
+          2.4105,
+          2.4905
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014069872243543946,
+        "recorded_soma_maxima": [
+          0.002618442260938214,
+          0.002755768293206007,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-2.json",
+          "bytes": 1747927,
+          "sha256": "50019774a56945b934107108f14140389d5ab6695cb38c471df310f0d3eb9546"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-2.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-2",
+        "sample_id": "phasea-row-2",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          4.011,
+          4.171,
+          4.251,
+          4.491
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014021657395262233,
+        "recorded_soma_maxima": [
+          0.002618442260938214,
+          0.002755768293206007,
+          0.02677621381340556,
+          0.02677621381340556
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-3.json",
+          "bytes": 1747829,
+          "sha256": "580120297ea85524926c9fa07712b1f8f38d1ae7f8337b434e1fc5f213cfb856"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-3.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-3",
+        "sample_id": "phasea-row-3",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          6.0115,
+          6.1715,
+          6.3315,
+          6.4915
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014021657298706247,
+        "recorded_soma_maxima": [
+          0.002359746861761991,
+          0.002586048299995314,
+          0.026776213813405003,
+          0.026776213813405003
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-4.json",
+          "bytes": 1748022,
+          "sha256": "7dca1032193cf41bffff1424ba1a109e9aa29f7e443b021c2eaf45cabac81619"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-4.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-4",
+        "sample_id": "phasea-row-4",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          8.012,
+          8.032,
+          8.252,
+          8.492
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014623013718983613,
+        "recorded_soma_maxima": [
+          0.004525088202172678,
+          0.004917853633316649,
+          0.026840060407207322,
+          0.026840060407207322
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-5.json",
+          "bytes": 1751976,
+          "sha256": "e1de0adb4da90965c8601a9c84cda30d9f92860576c1a919333d9f02aa686ac0"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-5.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-5",
+        "sample_id": "phasea-row-5",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          10.0125,
+          10.2525,
+          10.4725,
+          10.4925
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014024522499794162,
+        "recorded_soma_maxima": [
+          0.004525088272439803,
+          0.004917853638831904,
+          0.026840060407207322,
+          0.026840060407207322
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-6.json",
+          "bytes": 1821464,
+          "sha256": "02ed755637e1b5e824c7e5b68187c53bc3c691b017538aa82d119e361eeb33d7"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-6.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-6",
+        "sample_id": "phasea-row-6",
+        "response": "FP",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [
+          12.496
+        ],
+        "stimulus_times": [
+          12.013,
+          12.053,
+          12.093,
+          12.493
+        ],
+        "relative_last_input_spike_offsets": [
+          0.0030000000000001137
+        ],
+        "recorded_lt_maximum": 0.015268583497272281,
+        "recorded_soma_maxima": [
+          0.0047738059410351585,
+          0.0048984394013923405,
+          0.02677623266862439,
+          0.02677623266862439
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_observation": {
+          "path": "primary/elder-classic-rs-1-7.json",
+          "bytes": 1752131,
+          "sha256": "b9be8a92104337c26f2f7140c038e9bd0732460ce40bccdbfb9afe78a20bc42c"
+        },
+        "source_primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c3/c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "sha256": "c3abd23c9ce2dfa8cfca33fb678d0b1ecbc10aef4fee3b7c4c7d9ee707f231f8",
+          "bytes": 39847684
+        },
+        "source_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/trial-7.json",
+        "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-7",
+        "sample_id": "phasea-row-7",
+        "response": "TN",
+        "soma_channels": 4,
+        "complete": true,
+        "samples": 4001,
+        "spike_times": [],
+        "stimulus_times": [
+          14.0135,
+          14.4135,
+          14.4535,
+          14.4935
+        ],
+        "relative_last_input_spike_offsets": [],
+        "recorded_lt_maximum": 0.014069872243543946,
+        "recorded_soma_maxima": [
+          0.0047739955031601555,
+          0.0048984394013923405,
+          0.02677623266862439,
+          0.02677623266862439
+        ]
+      }
+    ],
+    "all_16_frozen_Test_trials_have_direct_soma_and_LT_views": true,
+    "all_108_original_PNGs_claimed_reviewed": false,
+    "all_source_train_verified_by_this_visual_review": false,
+    "native_execution_reattested": false,
+    "human_visual_review_claimed": false,
+    "new_native_calls": 0,
+    "source_observations_changed": false,
+    "classification_changed": false,
+    "baseline_model_scale_supplement_added": true,
+    "paper_layout_and_editorial_acceptance": false,
+    "final_DOCX_release": false,
+    "findings": [
+      "Each frozen model has one target response and one foil response; phasea-row-6 remains FP.",
+      "Target output occurs after the fourth pulse for both reset-per-trial states.",
+      "A large peak of an individual soma compartment does not substitute for the recorded LT potential.",
+      "Full recovery range and positive response views are both retained.",
+      "Baseline first two compartments require the additional model-specific scale.",
+      "Technical LT views retain absolute model time; soma panels use time from first input; future paper must state this and use consistent explanatory axes."
+    ],
+    "scientific_verdict": null
+  },
+  "calibration_rule_verified_from_canonical_proposal_bytes": {
+    "canonical_catalogue_sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
+    "models": [
+      {
+        "model": "candidate-Classic-Rs",
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-threshold-proposal.json",
+          "size": 6702,
+          "sha256": "f3f0292bfa6462f5394da684de691a3b42afdb1cc6eb6625cebe83248ae1e0bf"
+        },
+        "canonical_primary_member": "source-0/candidate-Classic-Rs-threshold-proposal.json",
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "status": "candidate",
+        "threshold": 0.025281886382090682,
+        "lower_peak": 0.02502957516608073,
+        "upper_peak": 0.025534197598100633,
+        "full_matrix_peak_margin": -0.005576586957762503,
+        "nonspiking_proxy": {
+          "TP": 1,
+          "FN": 0,
+          "FP": 1,
+          "TN": 6
+        },
+        "rows": [
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "lt_maximum": 0.025534197598100633,
+            "maximum_time": 0.4935,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-1",
+            "sample_id": "phasea-row-1",
+            "label": "foil",
+            "lt_maximum": 0.01970057152353291,
+            "maximum_time": 2.414,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-2",
+            "sample_id": "phasea-row-2",
+            "label": "foil",
+            "lt_maximum": 0.019391559995659974,
+            "maximum_time": 4.4945,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-3",
+            "sample_id": "phasea-row-3",
+            "label": "foil",
+            "lt_maximum": 0.019391559677779974,
+            "maximum_time": 6.495,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-4",
+            "sample_id": "phasea-row-4",
+            "label": "foil",
+            "lt_maximum": 0.02502957516608073,
+            "maximum_time": 8.4955,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-5",
+            "sample_id": "phasea-row-5",
+            "label": "foil",
+            "lt_maximum": 0.019253656278171466,
+            "maximum_time": 10.496,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-6",
+            "sample_id": "phasea-row-6",
+            "label": "foil",
+            "lt_maximum": 0.031110784555863136,
+            "maximum_time": 12.4965,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-baseline-7",
+            "sample_id": "phasea-row-7",
+            "label": "foil",
+            "lt_maximum": 0.01970057152353291,
+            "maximum_time": 14.417,
+            "samples": 4001
+          }
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-threshold-proposal.json",
+          "size": 6696,
+          "sha256": "20dd7db93c489111cd9029e979c073d8bea0c24f2dcbb978861027e3c3fc0ef8"
+        },
+        "canonical_primary_member": "source-0/baseline-Classic-Rs-threshold-proposal.json",
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "status": "candidate",
+        "threshold": 0.014648689129358891,
+        "lower_peak": 0.014623013718983613,
+        "upper_peak": 0.01467436453973417,
+        "full_matrix_peak_margin": -0.0005942189575381118,
+        "nonspiking_proxy": {
+          "TP": 1,
+          "FN": 0,
+          "FP": 1,
+          "TN": 6
+        },
+        "rows": [
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "lt_maximum": 0.01467436453973417,
+            "maximum_time": 0.4935,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-1",
+            "sample_id": "phasea-row-1",
+            "label": "foil",
+            "lt_maximum": 0.014069872243543946,
+            "maximum_time": 2.414,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-2",
+            "sample_id": "phasea-row-2",
+            "label": "foil",
+            "lt_maximum": 0.014021657395262233,
+            "maximum_time": 4.4945,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-3",
+            "sample_id": "phasea-row-3",
+            "label": "foil",
+            "lt_maximum": 0.014021657298706247,
+            "maximum_time": 6.495,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-4",
+            "sample_id": "phasea-row-4",
+            "label": "foil",
+            "lt_maximum": 0.014623013718983613,
+            "maximum_time": 8.4955,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-5",
+            "sample_id": "phasea-row-5",
+            "label": "foil",
+            "lt_maximum": 0.014024522499794162,
+            "maximum_time": 10.496,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-6",
+            "sample_id": "phasea-row-6",
+            "label": "foil",
+            "lt_maximum": 0.015268583497272281,
+            "maximum_time": 12.4965,
+            "samples": 4001
+          },
+          {
+            "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-baseline-7",
+            "sample_id": "phasea-row-7",
+            "label": "foil",
+            "lt_maximum": 0.014069872243543946,
+            "maximum_time": 14.417,
+            "samples": 4001
+          }
+        ]
+      }
+    ]
+  },
+  "effective_physics_verified_from_canonical_native_job_bytes": {
+    "canonical_catalogue_sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
+    "models": [
+      {
+        "model": "candidate-Classic-Rs",
+        "source_job": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test/native/job.json",
+          "size": 68459010,
+          "sha256": "f162ebb08db54645e2703de35097e76fd29781469ba27cac1bee430da1b6cc10"
+        },
+        "canonical_primary_member": "source-2/candidate-Classic-Rs-frozen-test/native/job.json",
+        "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+        "configuration_model": {
+          "allocated_cable_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": false,
+          "configured_minimum_resistance": 0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000,
+          "neuron_class": "TLNativeFast3F2000_Neuron",
+          "neuron_structure_mode": 2,
+          "normalization": "N1",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "parameters": [
+          {
+            "length": 241,
+            "resistance": 8090169.943749473,
+            "synapses": 1
+          },
+          {
+            "length": 201,
+            "resistance": 8090169.943749473,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "graph_nodes": 2236,
+        "root_child_count": 451,
+        "LTMembraneClassName": "",
+        "LT_membrane_named_child_present": false,
+        "effective_capacity_distribution": [
+          {
+            "farads": 2.5e-10,
+            "channels": 896
+          }
+        ],
+        "effective_resistance_distribution": [
+          {
+            "ohms": 10000000.0,
+            "channels": 896
+          }
+        ],
+        "effective_selected_children": [
+          {
+            "path": "$.Soma1",
+            "cls": "TLNativeFast3F2000_Body_Membrane",
+            "parameters": {
+              "FeedbackGain": 2.0,
+              "UseAveragePotential": true
+            }
+          },
+          {
+            "path": "$.Soma1.ExcSynapse1",
+            "cls": "TLNativeFast3F2000_Body_ExcSynapse",
+            "parameters": {
+              "DissociationTC": 0.002,
+              "PulseAmplitude": 1.0,
+              "Resistance": 86000000.0,
+              "SecretionTC": 0.001,
+              "TypicalPulseDuration": 0.001,
+              "UsePulseSignal": true
+            }
+          },
+          {
+            "path": "$.Soma1.InhSynapse1",
+            "cls": "TLNativeFast3F2000_Body_InhSynapse",
+            "parameters": {
+              "DissociationTC": 0.002,
+              "PulseAmplitude": 1.0,
+              "Resistance": 86000000.0,
+              "SecretionTC": 0.001,
+              "TypicalPulseDuration": 0.001,
+              "UsePulseSignal": true
+            }
+          },
+          {
+            "path": "$.Soma1.ExcChannel",
+            "cls": "TLNativeFast3F2000_Body_ExcChannel",
+            "parameters": {
+              "Capacity": 2.5e-10,
+              "FBResistance": 10000000.0,
+              "Resistance": 10000000.0,
+              "RestingResistance": 10000000.0,
+              "UseAveragePotential": true,
+              "UseAverageSynapsis": false
+            }
+          },
+          {
+            "path": "$.Soma1.InhChannel",
+            "cls": "TLNativeFast3F2000_Body_InhChannel",
+            "parameters": {
+              "Capacity": 2.5e-10,
+              "FBResistance": 10000000.0,
+              "Resistance": 10000000.0,
+              "RestingResistance": 10000000.0,
+              "UseAveragePotential": true,
+              "UseAverageSynapsis": false
+            }
+          },
+          {
+            "path": "$.LTZone",
+            "cls": "TLNativeFast3F2000_LTZone",
+            "parameters": {
+              "PulseAmplitude": 1.0,
+              "PulseLength": 0.001,
+              "Threshold": 0.025281886382090682,
+              "ThresholdOff": 0.0,
+              "UseAveragePotential": true
+            }
+          }
+        ]
+      },
+      {
+        "model": "baseline-Classic-Rs",
+        "source_job": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test/native/job.json",
+          "size": 67640038,
+          "sha256": "e540efd6bc18be343691bf6e7932ebdf5f44e3e0c91d9dd10954d24a4b29d1f5"
+        },
+        "canonical_primary_member": "source-2/baseline-Classic-Rs-frozen-test/native/job.json",
+        "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+        "configuration_model": {
+          "allocated_cable_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": false,
+          "configured_minimum_resistance": 0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000,
+          "neuron_class": "TLNativeFast3F2000_Neuron",
+          "neuron_structure_mode": 2,
+          "normalization": "N1",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "parameters": [
+          {
+            "length": 238,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 198,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "graph_nodes": 2208,
+        "root_child_count": 445,
+        "LTMembraneClassName": "",
+        "LT_membrane_named_child_present": false,
+        "effective_capacity_distribution": [
+          {
+            "farads": 2.5e-10,
+            "channels": 884
+          }
+        ],
+        "effective_resistance_distribution": [
+          {
+            "ohms": 10000000.0,
+            "channels": 884
+          }
+        ],
+        "effective_selected_children": [
+          {
+            "path": "$.Soma1",
+            "cls": "TLNativeFast3F2000_Body_Membrane",
+            "parameters": {
+              "FeedbackGain": 2.0,
+              "UseAveragePotential": true
+            }
+          },
+          {
+            "path": "$.Soma1.ExcSynapse1",
+            "cls": "TLNativeFast3F2000_Body_ExcSynapse",
+            "parameters": {
+              "DissociationTC": 0.002,
+              "PulseAmplitude": 1.0,
+              "Resistance": 86000000.0,
+              "SecretionTC": 0.001,
+              "TypicalPulseDuration": 0.001,
+              "UsePulseSignal": true
+            }
+          },
+          {
+            "path": "$.Soma1.InhSynapse1",
+            "cls": "TLNativeFast3F2000_Body_InhSynapse",
+            "parameters": {
+              "DissociationTC": 0.002,
+              "PulseAmplitude": 1.0,
+              "Resistance": 86000000.0,
+              "SecretionTC": 0.001,
+              "TypicalPulseDuration": 0.001,
+              "UsePulseSignal": true
+            }
+          },
+          {
+            "path": "$.Soma1.ExcChannel",
+            "cls": "TLNativeFast3F2000_Body_ExcChannel",
+            "parameters": {
+              "Capacity": 2.5e-10,
+              "FBResistance": 10000000.0,
+              "Resistance": 10000000.0,
+              "RestingResistance": 10000000.0,
+              "UseAveragePotential": true,
+              "UseAverageSynapsis": false
+            }
+          },
+          {
+            "path": "$.Soma1.InhChannel",
+            "cls": "TLNativeFast3F2000_Body_InhChannel",
+            "parameters": {
+              "Capacity": 2.5e-10,
+              "FBResistance": 10000000.0,
+              "Resistance": 10000000.0,
+              "RestingResistance": 10000000.0,
+              "UseAveragePotential": true,
+              "UseAverageSynapsis": false
+            }
+          },
+          {
+            "path": "$.LTZone",
+            "cls": "TLNativeFast3F2000_LTZone",
+            "parameters": {
+              "PulseAmplitude": 1.0,
+              "PulseLength": 0.001,
+              "Threshold": 0.014648689129358891,
+              "ThresholdOff": 0.0,
+              "UseAveragePotential": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "derived_report_cache": {
+    "kind": "timelearner_verified_derived_report_cache",
+    "schema_version": 1,
+    "UTC": "2026-12-01T01:39:19.209752+00:00",
+    "cache_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-pair-visual-review-20261201",
+    "index": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-pair-visual-review-20261201/files/index.html",
+    "windows_unc": "//10.245.1.15/E/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-pair-visual-review-20261201/files/index.html",
+    "derived_cache_only": true,
+    "new_model_calls": 0,
+    "primary_source_archive_unchanged": true,
+    "archive_sha256": "257aa901064a6686a315ccefa9ebc1490152cd268c78acfb4320e2cc6bbcc6d7",
+    "bundle_json_sha256": "1650cf94a910b091d5b1b1c45c9aa6093b88f36a65960f56cf971b7787ca3de2",
+    "restore": {
+      "kind": "timelearner_native_bundle_restoration",
+      "schema_version": 1,
+      "archive_sha256": "257aa901064a6686a315ccefa9ebc1490152cd268c78acfb4320e2cc6bbcc6d7",
+      "archive_members_verified": 372,
+      "retained_regular_files": 372,
+      "compatibility": null,
+      "omitted_redundant_aliases": [],
+      "source_archive_modified": false,
+      "native_execution_attested": false,
+      "scientific_verdict": null
+    },
+    "full_stable_read_passes": [
+      {
+        "files": 372,
+        "bytes": 72351338,
+        "verified": true
+      },
+      {
+        "files": 372,
+        "bytes": 72351338,
+        "verified": true
+      }
+    ],
+    "allocated_output_bytes": 91489703,
+    "scientific_verdict": null
+  },
+  "local_report": {
+    "index": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-pair-visual-review-a1\\index.html",
+    "receipt": {
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-pair-visual-review-a1\\external-cache-copy-receipt.json",
+      "size": 1513,
+      "sha256": "b4802ac1cd3709a456c3564ba92f66bc269979d0f934d423969e1e73913aad87"
+    }
+  },
+  "new_native_calls": 0,
+  "new_training_certificate": false,
+  "all_stages_accepted": false,
+  "final_DOCX_release": false,
+  "scientific_verdict": null
+}

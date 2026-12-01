@@ -1,0 +1,185 @@
+{
+  "kind": "timelearner_Branch_Rs_candidate24_actual_model_followup_declarations",
+  "schema_version": 1,
+  "UTC": "2026-12-01T01:49:08.967448+00:00",
+  "source_Train_job": "Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201",
+  "source_controls": "b6a16cd9e98aee75e24a29a929f4e1d8d88779c8",
+  "source_training_in_progress": true,
+  "source_physics_or_runtime_changed": false,
+  "new_Train_declared": false,
+  "scientific_result_available": false,
+  "flow": [
+    "wait for actual source process closure",
+    "audit complete actual native Train and fresh preflight",
+    "project complete actual model and publish primary with exact sources and loaded files",
+    "native identity roundtrip",
+    "eight complete nonspiking calibration reactions",
+    "one diagnostic same-matrix threshold proposal",
+    "native threshold export and eight actual confirmation reactions",
+    "eight separate frozen Test reactions"
+  ],
+  "worker_minimum_free_bytes": 34359738368,
+  "canonical_archive_minimum_free_bytes": 8589934592,
+  "archive_ledger_readback": {
+    "archive_ledger_exists": true,
+    "local_free_bytes": 118142935040,
+    "archive_free_bytes": 16613908480,
+    "capacity": {
+      "disk_bytes": 1073741824
+    },
+    "reserved": {
+      "disk_bytes": 0
+    }
+  },
+  "queued_jobs": [
+    {
+      "job_id": "Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+      "dispatch": {
+        "control_commit": "8d5b3f10c5829a6293e333c9eda9d4f56d4571c0",
+        "request_sha256": "9798bbb2fb6fa4f98e0c2072bdbc4a57af1db5cd348fd9c6a7e1c59797babb71",
+        "unit": "timelearner-Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "state": "MainPID=3296750\nActiveState=active\nSubState=running\nInvocationID=8186f4af0c78449eb1de25c95d85e52d\n"
+      },
+      "request": {
+        "base": "/home/user/Nmsdk-experiments",
+        "actor": "/home/user/Nmsdk-experiments/operators/generated-json-197819aee79e-20261201",
+        "actor_commit": "197819aee79ee153cdc8bc8c30cd8ce62ef6c8d5",
+        "sdk": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+        "runtime": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/runtime.json",
+        "runtime_sha256": "d567eee66f1e459eda2be4ad8ced6f5b772d6df6bf3c9e700e223a1321d567ec",
+        "job_id": "Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "unit": "timelearner-Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "source": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201",
+        "source_controls": "/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201",
+        "source_control_commit": "b6a16cd9e98aee75e24a29a929f4e1d8d88779c8",
+        "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+        "minimum_free_bytes": 34359738368,
+        "wait_seconds": 40000,
+        "worker_sha256": "6c1e81baa65f9f2111e90007ecdb077918c4e93df7c0b62dba00bf3ea2405eb4",
+        "purpose": "Audit and archive the complete actual candidate24 outcome without rerunning training; preserve original status. Actual recognition is a separate successor.",
+        "expected_original_groups": [
+          "preflight",
+          "train"
+        ],
+        "maximum_package_bytes": 2147483648,
+        "maximum_new_local_bytes": 2147483648,
+        "worker_disk_reservation": 4294967296,
+        "archive_publication_bytes": 536870912
+      },
+      "controls": [
+        {
+          "name": ".gitattributes",
+          "size": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        {
+          "name": "request.json",
+          "size": 1659,
+          "sha256": "9798bbb2fb6fa4f98e0c2072bdbc4a57af1db5cd348fd9c6a7e1c59797babb71"
+        },
+        {
+          "name": "worker.py",
+          "size": 10613,
+          "sha256": "6c1e81baa65f9f2111e90007ecdb077918c4e93df7c0b62dba00bf3ea2405eb4"
+        }
+      ]
+    },
+    {
+      "job_id": "Jump12-BranchRs-candidate24-actual-model-recognition-20261201",
+      "dispatch": {
+        "control_commit": "37ff22e526ab4ca4f523afcd27045a4f71451bb2",
+        "request_sha256": "a0b768c828ffa6c135bdfe8e512cd2da7b73998fdeeb3f0c22a4bde6047cbe2d",
+        "unit": "timelearner-Jump12-BranchRs-candidate24-actual-model-recognition-20261201",
+        "state": "MainPID=3299320\nActiveState=active\nSubState=running\nInvocationID=59d0b83a98844022aebe3d27facf1c1f\n"
+      },
+      "request": {
+        "job_id": "Jump12-BranchRs-candidate24-actual-model-recognition-20261201",
+        "unit": "timelearner-Jump12-BranchRs-candidate24-actual-model-recognition-20261201",
+        "base": "/home/user/Nmsdk-experiments",
+        "actor": "/home/user/Nmsdk-experiments/operators/generated-json-197819aee79e-20261201",
+        "actor_commit": "197819aee79ee153cdc8bc8c30cd8ce62ef6c8d5",
+        "bootstrap_actor": "/home/user/Nmsdk-experiments/operators/generated-json-197819aee79e-20261201",
+        "algorithm_family": "Branch/Rs",
+        "sdk": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+        "runtime": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/runtime.json",
+        "runtime_sha256": "d567eee66f1e459eda2be4ad8ced6f5b772d6df6bf3c9e700e223a1321d567ec",
+        "audit_directory": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "audit_controls": "/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "audit_control_commit": "8d5b3f10c5829a6293e333c9eda9d4f56d4571c0",
+        "original_source_control_commit": "b6a16cd9e98aee75e24a29a929f4e1d8d88779c8",
+        "audit_kind": "timelearner_Jump12_Branch_Rs_candidate24_full_primary",
+        "minimum_free_bytes": 34359738368,
+        "maximum_new_bytes": 4294967296,
+        "wait_seconds": 60000,
+        "whole_wall_seconds": 55000,
+        "native_evaluation_wall_seconds": 10800,
+        "native_edit_wall_seconds": 7200,
+        "patterns_sha256": "54f7f28f0fb2862a553ee8f237721028b8083dcc1db1b3c0e7d7629f1f7500b7",
+        "recognition_worker_sha256": "1bfc932d6a6a59611b3a5684b4d4c3e71da48d59d1238f8667806a4f00b0062d",
+        "worker_sha256": "65b85cc89fe13c0178c9ae015c18530b70826d0c3a24705e00ecab2d84086641",
+        "actor_pack_sha256": "d0ad76fe3d319506c7650a35620788f0027a790a755f818211b4171576bdc2dc",
+        "expected_profiles": [
+          "tau_h0_cquarter"
+        ],
+        "source_status_preserved": true,
+        "training_certificate_transferred": false
+      },
+      "controls": [
+        {
+          "name": ".gitattributes",
+          "size": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        {
+          "name": "actor.pack",
+          "size": 5242844,
+          "sha256": "d0ad76fe3d319506c7650a35620788f0027a790a755f818211b4171576bdc2dc"
+        },
+        {
+          "name": "patterns.json",
+          "size": 1893,
+          "sha256": "54f7f28f0fb2862a553ee8f237721028b8083dcc1db1b3c0e7d7629f1f7500b7"
+        },
+        {
+          "name": "recognition-worker.py",
+          "size": 15144,
+          "sha256": "1bfc932d6a6a59611b3a5684b4d4c3e71da48d59d1238f8667806a4f00b0062d"
+        },
+        {
+          "name": "request.json",
+          "size": 1972,
+          "sha256": "a0b768c828ffa6c135bdfe8e512cd2da7b73998fdeeb3f0c22a4bde6047cbe2d"
+        },
+        {
+          "name": "worker.py",
+          "size": 4162,
+          "sha256": "65b85cc89fe13c0178c9ae015c18530b70826d0c3a24705e00ecab2d84086641"
+        }
+      ]
+    }
+  ],
+  "queue_readback": {
+    "UTC": "2026-12-01T01:48:03.473484+00:00",
+    "jobs": [
+      {
+        "job_id": "Jump12-BranchRs-candidate24-full-primary-audit-20261201",
+        "control_commit": "8d5b3f10c5829a6293e333c9eda9d4f56d4571c0",
+        "state": "MainPID=3296750\nActiveState=active\nSubState=running\nInvocationID=8186f4af0c78449eb1de25c95d85e52d\n",
+        "failure": null,
+        "terminal": null
+      },
+      {
+        "job_id": "Jump12-BranchRs-candidate24-actual-model-recognition-20261201",
+        "control_commit": "37ff22e526ab4ca4f523afcd27045a4f71451bb2",
+        "state": "MainPID=3299320\nActiveState=active\nSubState=running\nInvocationID=59d0b83a98844022aebe3d27facf1c1f\n",
+        "failure": null,
+        "terminal": null
+      }
+    ]
+  },
+  "future_primary_independent_restore_and_temporal_figures_still_required": true,
+  "training_certificate_transferred": false,
+  "all_stages_accepted": false,
+  "goal_complete": false
+}
