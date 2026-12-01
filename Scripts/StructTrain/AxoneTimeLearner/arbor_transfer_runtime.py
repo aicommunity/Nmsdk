@@ -114,6 +114,21 @@ def binding_for(data,parent,item):
         analysis_pointer=e.pointer_record(data,parent['analysis_path'],parent['analysis_pointer']),
         cold_analysis_pointer=e.pointer_record(data,parent['cold_path'],parent['cold_pointer']))
 
+def external_inputs(data,c):
+    binding=c['training_binding']
+    paths=[('archive_marker',data/'archive.root.json'),
+        ('training_native_pointer',h.member(data,binding['native_pointer']['archive_relative'])),
+        ('training_analysis_pointer',h.member(data,binding['analysis_pointer']['archive_relative'])),
+        ('training_archive',h.member(data,binding['archive']['data_relative_path'])),
+        ('training_report',h.member(data,binding['training_report']['data_relative_path']))]
+    paths += [(role+'_admission',h.member(data,r['archive_relative'])) for role,r in c['component_admissions'].items()]
+    return [{'name':name,'path':str(path),'bytes':path.stat().st_size,'sha256':record(path)['sha256']} for name,path in paths]
+
+def check_external_inputs(data,c):
+    expected=external_inputs(data,c)
+    h.need(len(c['external_data_inputs'])==len(expected)==7 and
+        {r['name']:r for r in c['external_data_inputs']}=={r['name']:r for r in expected},'arbor_transfer_external_inputs_not_actual_dependencies')
+
 def recheck(source,objects,commit,data,c,seal):
     checked=runtime_configuration(source,c)
     admitted,trees=admissions(source,objects,commit,data,
@@ -126,6 +141,7 @@ def recheck(source,objects,commit,data,c,seal):
     item=e.training_entry(data,parent,c['id'],codec)
     h.need(parent['span']==c['span_ms'] and binding_for(data,parent,item)==binding and
         h.sha(item['condition_raw'])==c['training_condition_sha256'],'arbor_transfer_actual_parent_changed')
+    check_external_inputs(data,c)
     return {'parent':parent,'item':item,'component_admissions':admitted,'production_library_trees':trees,**checked}
 
 def bind(source,objects,commit,data,admission_paths,pairs,cold_path,capacity_directory,output):
@@ -163,11 +179,7 @@ def bind(source,objects,commit,data,admission_paths,pairs,cold_path,capacity_dir
             training_binding=binding_for(data,p,item),component_admissions=admitted,execution_limits=limits(),
             capacity_policy={'registry_directory':str(pool.directory),'capability_record':record(pool.directory/'capability.json')},
             dispatch_claim_directory=str(CLAIMS))
-        paths=[('archive_marker',data/'archive.root.json'),('training_native_pointer',p['native']['pointer_path']),
-            ('training_analysis_pointer',p['analysis_path']),('training_archive',h.member(data,item['entry']['archive']['data_relative_path'])),
-            ('training_report',h.member(data,item['entry']['training_report']['data_relative_path']))]
-        paths += [(role+'_admission',h.member(data,value['archive_relative'])) for role,value in admitted.items()]
-        c['external_data_inputs']=[{'name':name,'path':str(path),**record(path)} for name,path in paths]
+        c['external_data_inputs']=external_inputs(data,c)
         h.need(len({r['path'] for r in c['external_data_inputs']})==7 and sum(r['bytes'] for r in c['external_data_inputs'])<128*1024**2-4096,
                'arbor_transfer_external_input_envelope')
         name=RUNTIME+case+'.json';write(name,c);configurations[case]=design.source_record(output,name)

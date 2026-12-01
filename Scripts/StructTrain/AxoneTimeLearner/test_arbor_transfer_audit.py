@@ -3,6 +3,7 @@ from copy import deepcopy
 import csv
 import io
 import math
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -68,5 +69,24 @@ class ArborTransferAuditTests(unittest.TestCase):
     def test_three_window_resources_are_finite(self):
         value=runtime.limits();validate_limits(value)
         self.assertEqual((value['maximum_windows'],value['maximum_samples']),(3,90003))
+    def test_external_file_roles_cannot_be_swapped_even_when_bytes_match(self):
+        with tempfile.TemporaryDirectory(prefix='axone-arbor-input-unit-') as name:
+            data=Path(name).resolve();self.assertTrue(data.is_relative_to(Path(tempfile.gettempdir()).resolve()))
+            for entry in ('archive.root.json','native','analysis','archive','report','decoder','binding'):(data/entry).write_bytes(b'unit metadata only')
+            c={'training_binding':{'native_pointer':{'archive_relative':'native'},'analysis_pointer':{'archive_relative':'analysis'},
+                'archive':{'data_relative_path':'archive'},'training_report':{'data_relative_path':'report'}},
+                'component_admissions':{'decoder':{'archive_relative':'decoder'},'binding':{'archive_relative':'binding'}}}
+            c['external_data_inputs']=runtime.external_inputs(data,c);runtime.check_external_inputs(data,c)
+            item=next(r for r in c['external_data_inputs'] if r['name']=='training_archive');item['path']=str(data/'report')
+            with self.assertRaisesRegex(RuntimeError,'not_actual_dependencies'):runtime.check_external_inputs(data,c)
+    def test_changed_external_checksum_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix='axone-arbor-input-unit-') as name:
+            data=Path(name).resolve();self.assertTrue(data.is_relative_to(Path(tempfile.gettempdir()).resolve()))
+            for entry in ('archive.root.json','native','analysis','archive','report','decoder','binding'):(data/entry).write_bytes(b'unit metadata only')
+            c={'training_binding':{'native_pointer':{'archive_relative':'native'},'analysis_pointer':{'archive_relative':'analysis'},
+                'archive':{'data_relative_path':'archive'},'training_report':{'data_relative_path':'report'}},
+                'component_admissions':{'decoder':{'archive_relative':'decoder'},'binding':{'archive_relative':'binding'}}}
+            c['external_data_inputs']=runtime.external_inputs(data,c);c['external_data_inputs'][0]['sha256']='0'*64
+            with self.assertRaisesRegex(RuntimeError,'not_actual_dependencies'):runtime.check_external_inputs(data,c)
 
 if __name__=='__main__':unittest.main()

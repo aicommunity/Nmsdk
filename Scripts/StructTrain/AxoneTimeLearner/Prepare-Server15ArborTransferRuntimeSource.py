@@ -73,8 +73,8 @@ def main():
         unit=load(source/SCRIPTS/'test_arbor_transfer_audit.py','arbor_transfer_data_tests');log=io.StringIO()
         tests=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(unit))
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
-        need(tests.wasSuccessful() and tests.testsRun==14 and not tests.skipped,'transfer_runtime_data_unit_tests')
-        result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':14,'model_traces_generated':False})
+        need(tests.wasSuccessful() and tests.testsRun==16 and not tests.skipped,'transfer_runtime_data_unit_tests')
+        result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':16,'model_traces_generated':False})
         seal=runtime.h.load('transfer_runtime_source_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
         codec=runtime.h.load('transfer_runtime_source_codec',source/(SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         cold=DATA/'Seals/p5-all-spans-cold-full-0a8795fa-01-analysis-01/pointer.archive.json'
