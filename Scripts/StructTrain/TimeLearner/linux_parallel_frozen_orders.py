@@ -97,6 +97,9 @@ def case(request,case_id):
 
 def run(request):
     q,B,A,C,O=context(request);require(not O.exists(),'parallel_orders_fresh_output')
+    group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
+    require((group/'memory.max').read_text().strip()==str(q['controller_memory_bytes']) and
+        (group/'memory.swap.max').read_text().strip()=='0','parallel_orders_controller_kernel_limit')
     from Scripts.StructTrain.TimeLearner.runtime import file_record,source_closure,resolved_libraries,runtime_content_identity,digest_json
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations,ReservationError,coalesce_resource_requests
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot,_allocated_output_bytes
@@ -156,7 +159,9 @@ def run(request):
             require(file_record(Path(q[key]['path']))==q[key],'parallel_orders_input_changed:'+key)
         old=load(q['predecessor_request']['path']);previous=B/'readbacks'/old['job_id'];old_owner=load(q['predecessor_owner']['path'])
         require(old['kind']=='timelearner_frozen_cadence_campaign' and old['model']==q['model'] and
-            old['runtime']==q['runtime'] and old['model_revision']==q['model_revision'] and old['threshold']==q['threshold'],
+            old['runtime']==q['runtime'] and old['model_revision']==q['model_revision'] and old['threshold']==q['threshold'] and
+            old['source_manifest']==q['source_manifest'] and old['source_catalogue']==q['source_catalogue'] and
+            old['sdk_source']==q['sdk_source'] and old['original_training_outcome']==q['original_training_outcome'],
             'parallel_orders_exact_predecessor_changed')
         waiting=time.monotonic()
         while True:
@@ -187,6 +192,9 @@ def run(request):
         physical={(p.read_text().strip(),(p.parent/'physical_package_id').read_text().strip())for p in Path('/sys/devices/system/cpu').glob('cpu[0-9]*/topology/core_id')}
         require(q['concurrency']<=max(1,len(physical)-1),'parallel_orders_physical_CPU_allowance')
         rt=load(q['runtime']['path'])
+        catalogue=load(q['source_catalogue']['path'])
+        require(catalogue.get('original_training_outcome',catalogue.get('source_training_outcome'))==
+            q['original_training_outcome'],'parallel_orders_original_outcome_changed')
         resources=[(A,'read'),(C,'read'),(Path(q['sdk_source']),'read'),(Path(rt['executable']['path']).parent,'read'),
             (Path(q['source_manifest']['path']).parent,'read'),(Path(q['model']['path']).parent,'read'),(previous,'read'),(O,'write')]
         demand=dict(slots=1,memory_bytes=total_memory,disk_bytes=q['maximum_output_bytes'])
