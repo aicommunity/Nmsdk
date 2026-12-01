@@ -5,6 +5,7 @@ param(
     [ValidatePattern('^work/axone_timelearner/[a-z0-9-]+$')][string]$ModuleWorkBranch = 'work/axone_timelearner/01-axon-lifecycle',
     [string]$CloneRoot = 'C:\Projects\nmsdk-axone-timelearner',
     [string]$ReferenceRoot = '',
+    [string]$SupplementalReferenceRoot = 'C:\Projects\nmsdk-axone-timelearner',
     [string]$VcpkgRoot = 'C:\Projects\vcpkg-5cad',
     [string]$DataRoot = 'E:\Nmsdk-AxoneTimeLearner-Data',
     [Parameter(Mandatory=$true)][string]$EvidenceRoot,
@@ -46,7 +47,8 @@ $statePath = Join-Path $EvidenceRoot 'initialization.json'
 if(Test-Path -LiteralPath $statePath) { throw 'Use a fresh initialization evidence directory.' }
 $state = [ordered]@{kind='axone_server15_initialization';schema_version=1;
     created_utc=[DateTime]::UtcNow.ToString('o');pid=$PID;computer=$env:COMPUTERNAME;
-    clone_root=$CloneRoot;git_object_reference_root=$ReferenceRoot;data_root=$dataAbsolute;volume_serial=$ExpectedVolumeSerial;
+    clone_root=$CloneRoot;git_object_reference_root=$ReferenceRoot;supplemental_git_object_reference_root=$SupplementalReferenceRoot;
+    data_root=$dataAbsolute;volume_serial=$ExpectedVolumeSerial;
     root_commit=$RootCommit;root_branch=$RootBranch;module_work_branch=$ModuleWorkBranch;vcpkg_commit='5cad485d1ddb649c8fa1022bf0b3908555e6e6ba';
     current_step='preflight';steps=@();completed=$false;error=$null}
 function Save-State {
@@ -143,6 +145,7 @@ try {
         if($ReferenceRoot){
             if(!(Test-Path -LiteralPath (Join-Path $ReferenceRoot '.git'))){throw 'Git object reference must be an existing SDK'}
             $reference=@('--reference-if-able',$ReferenceRoot)
+            if($SupplementalReferenceRoot){$reference+=@('--reference-if-able',$SupplementalReferenceRoot)}
         }
         Native-Step 'clone-nmsdk' $git (@('-c','core.longpaths=true','clone','--filter=blob:none','--no-checkout')+
             $reference+@('--branch','axone_timelearner','https://github.com/aicommunity/Nmsdk.git',$CloneRoot))
@@ -192,6 +195,7 @@ try {
                 $moduleReference=Join-Path $ReferenceRoot $relative
                 if(!(Test-Path -LiteralPath (Join-Path $moduleReference '.git'))){throw 'Git object reference module is missing'}
                 $reference=@('--reference-if-able',$moduleReference)
+                if($SupplementalReferenceRoot){$reference+=@('--reference-if-able',(Join-Path $SupplementalReferenceRoot $relative))}
             }
             Native-Step ("clone-"+$name) $git (@('-c','core.longpaths=true','clone','--filter=blob:none','--no-checkout')+$reference+@($url,$target))
         }
