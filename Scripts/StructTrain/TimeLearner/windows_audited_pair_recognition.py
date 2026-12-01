@@ -38,9 +38,13 @@ def context(C):
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import _kernel
     from Scripts.StructTrain.TimeLearner.runtime import file_record
-    require(file_record(C/'worker.py')['sha256']==q['worker_sha256'] and
-        file_record(C/'patterns.json')['sha256']==q['patterns_sha256'],'audited_pair_recognition_control_changed')
-    return q,B,A,C,O,_kernel,file_record
+    def record(path):
+        # JSON references carry strings; the production provenance API takes
+        # Path. Normalize at this adapter boundary for all referenced roles.
+        return file_record(Path(path))
+    require(record(C/'worker.py')['sha256']==q['worker_sha256'] and
+        record(C/'patterns.json')['sha256']==q['patterns_sha256'],'audited_pair_recognition_control_changed')
+    return q,B,A,C,O,_kernel,record
 
 
 def own_job(api,k,name,memory,processes):
