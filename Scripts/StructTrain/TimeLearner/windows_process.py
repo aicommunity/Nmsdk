@@ -27,6 +27,47 @@ class ModuleInventoryError(OSError):
         super().__init__(winerror, 'windows_module_inventory_failed:'+operation)
 
 
+def require_no_group_reservation(lock_file):
+    """Called under this lock; a lost group owner never silently frees a host."""
+    path = Path(lock_file).resolve()
+    require(not path.with_name(path.name+'.group-active.json').exists(),
+            'windows_unresolved_group_reservation')
+
+
+def drain_after_main_exit(api, job, main_handle, main_pid):
+    """Keep the job until kernel-empty, distinguishing its exited main PID.
+
+    The retained main handle proves that its PID is no live descendant.
+    Console helpers may exit shortly after the main process. Record members,
+    allow a short natural drain, and require complete kernel-empty closure.
+    """
+    require(api.wait(main_handle,0) == 0, 'windows_main_handle_not_signalled')
+    initial = api.pids(job); descendants = set(); terminated = False
+    current = initial; natural_deadline = time.monotonic()+.25; deadline = time.monotonic()+10
+    while True:
+        current_descendants = [pid for pid in current if pid != main_pid]
+        descendants.update(current_descendants)
+        if current_descendants and not terminated and time.monotonic() >= natural_deadline:
+            api.check(api.terminate_job(job,1460)); terminated = True
+        if not current:
+            break
+        require(time.monotonic() < deadline, 'windows_owned_job_not_closed')
+        time.sleep(.025); current = api.pids(job)
+    return {'job_pids_after_main_signal':initial,'descendants_at_main_exit':sorted(descendants),
+            'descendants_terminated':terminated,'natural_job_closure_grace_seconds':.25,
+            'all_processes_closed':True}
+
+
+def exited_process_times(api, handle):
+    require(api.wait(handle,0)==0,'windows_exit_times_require_signalled_handle')
+    values=[api.W.FILETIME() for _ in range(4)]
+    api.check(api.process_times(handle,*[C.byref(v) for v in values]))
+    numbers=[(int(v.dwHighDateTime)<<32)|int(v.dwLowDateTime) for v in values]
+    require(numbers[1]>=numbers[0]>0,'windows_invalid_process_times')
+    return {'creation_filetime':str(numbers[0]),'exit_filetime':str(numbers[1]),
+            'kernel_time_100ns':str(numbers[2]),'user_time_100ns':str(numbers[3])}
+
+
 def _module_error(error, phase):
     return {'phase': phase, 'detail': getattr(error, 'record', None),
             'reason': str(error), 'exception': type(error).__name__}
@@ -194,6 +235,7 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
               'wall_budget_scope': 'whole_attempt_including_preparation'}
     start = time.monotonic();name = 'Local\\TimeLearner-'+str(uuid.uuid4())
     try:
+        require_no_group_reservation(lock_file)
         require(source_closure(source) == manifest['source_closure'], 'windows_source_context_changed')
         status = api.Memory();status.length = C.sizeof(status);api.check(api.memory_status(C.byref(status)))
         require(status.available_physical >= memory_bytes+256*1024**2, 'insufficient_windows_available_memory')
@@ -273,13 +315,11 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
                 time.sleep(.05)
             if api.wait(process.process, 10000) != 0:raise RuntimeError('windows_owned_process_not_closed')
             api.check(api.exit_code(process.process, C.byref(code)))
-            remaining = api.pids(job)
-            result['descendants_at_main_exit'] = remaining
-            if remaining:
-                api.check(api.terminate_job(job, 1460));stop_reason = stop_reason or 'descendants_remaining'
-                deadline = time.monotonic()+10
-                while api.pids(job) and time.monotonic() < deadline:time.sleep(.05)
-            closed = not api.pids(job);require(closed, 'windows_owned_job_not_closed')
+            result['process_times']=exited_process_times(api,process.process)
+            require(result['process_times']['creation_filetime']==identity['creation_filetime'],
+                    'windows_exit_process_identity_changed')
+            drained = drain_after_main_exit(api,job,process.process,int(process.pid)); result.update(drained)
+            if drained['descendants_terminated']: stop_reason = stop_reason or 'descendants_remaining'
             result.update(execution=stop_reason or ('completed' if code.value == 0 else 'process_error'),
                           reason=stop_reason or ('exit_zero' if code.value == 0 else 'nonzero_exit'),
                           returncode=int(code.value), all_processes_closed=True)
@@ -318,6 +358,10 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
             while api.pids(job) and time.monotonic() < deadline:time.sleep(.05)
             result['all_processes_closed'] = not api.pids(job)
             api.close(job)
+        elif not process.pid:
+            # A guard/source refusal before CreateJob/CreateProcess owns no
+            # children; retain this negative attempt without inventing a PID.
+            result['all_processes_closed'] = True
         # Write each immutable report once, after owned-process cleanup. A
         # storage failure must still release the host reservation.
         try:

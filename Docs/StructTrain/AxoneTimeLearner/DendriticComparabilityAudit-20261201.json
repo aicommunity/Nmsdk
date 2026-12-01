@@ -1,0 +1,785 @@
+{
+  "kind": "axone_dendritic_source_comparability_audit",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "producer_sha256": "11e363faefe44a1861446e67b9f39aa8dcfb73c16ae3b1f3703300c25924f67c",
+  "axone_root": "0f7f2bb4e33810430d3fa6b85685240fca847656",
+  "dendritic_root": "26980c551bf90c6c1500427bee4e154a30431bc4",
+  "models_executed": false,
+  "actual_modern_dendritic_primary_archives_reaudited": false,
+  "matched_benchmark_completed": false,
+  "module_commits": {
+    "axone": {
+      "Bin": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "Libraries/Nmsdk-PulseLib": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "Rdk": "d231163b77f73d2be2e3c64d4c65800eb489eb71"
+    },
+    "dendritic": {
+      "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "Libraries/Nmsdk-PulseLib": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+    }
+  },
+  "shared_480_historical_rows": [
+    {
+      "dendritic_id": "phasea-row-0",
+      "axone_id": "matrix_0",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fb47ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fceb851eb851eb8"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-1",
+      "axone_id": "matrix_1",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fceb851eb851eb8",
+        "3fc47ae147ae147b",
+        "3fb47ae147ae147b"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-2",
+      "axone_id": "matrix_2",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fb47ae147ae147b",
+        "3fceb851eb851eb8"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-3",
+      "axone_id": "matrix_3",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fc47ae147ae147b"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-4",
+      "axone_id": "matrix_4",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3f947ae147ae147b",
+        "3fcc28f5c28f5c29",
+        "3fceb851eb851eb8"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-5",
+      "axone_id": "matrix_5",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fceb851eb851eb8",
+        "3fcc28f5c28f5c29",
+        "3f947ae147ae147b"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-6",
+      "axone_id": "matrix_6",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fa47ae147ae147b",
+        "3fa47ae147ae147b",
+        "3fd999999999999a"
+      ],
+      "labels_equal": true
+    },
+    {
+      "dendritic_id": "phasea-row-7",
+      "axone_id": "matrix_7",
+      "binary64_isi_s": [
+        "3f847ae147ae147b",
+        "3fd999999999999a",
+        "3fa47ae147ae147b",
+        "3fa47ae147ae147b"
+      ],
+      "labels_equal": true
+    }
+  ],
+  "historical_twenty_input_files": [
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Model_00.xml",
+      "unchanged_from_original_shared_audit": true
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Parameters_00.xml",
+      "unchanged_from_original_shared_audit": true
+    }
+  ],
+  "shared_component_sources": [
+    {
+      "path": "Core/NDatasetBase.cpp",
+      "identical": true,
+      "sha256": "3f52aa67dc41e75be5df240e2c017e16527b9e87c6d3ebb3ea6018ca87708238"
+    },
+    {
+      "path": "Core/NDatasetBase.h",
+      "identical": true,
+      "sha256": "ef037ada99f9d9defe161525cf7981aa88a8efbb5a614b8969e13a80c22ab304"
+    },
+    {
+      "path": "Core/NDatasetMatrix.cpp",
+      "identical": true,
+      "sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "path": "Core/NDatasetMatrix.h",
+      "identical": true,
+      "sha256": "9483ec5f89f4ffd0f38a047b20c2a43e8b88b96a21f9182dda9f75cf308a9892"
+    },
+    {
+      "path": "Core/NPulseGenerator.cpp",
+      "identical": true,
+      "sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "path": "Core/NPulseGenerator.h",
+      "identical": true,
+      "sha256": "f5ae362e5a9cc42e01e75f9942e3c5e756f5db44b2808b765a5e7fbc470b5736"
+    },
+    {
+      "path": "Core/NPulseLTZone.cpp",
+      "identical": true,
+      "sha256": "58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"
+    },
+    {
+      "path": "Core/NPulseLTZone.h",
+      "identical": true,
+      "sha256": "65dbf990badb8cd8033871a70ef6c68f27904907f374e817ee1794d1277cc142"
+    },
+    {
+      "path": "Core/NPulseMembrane.cpp",
+      "identical": true,
+      "sha256": "ec59abee8706f156406a4ce7fe28402b57a08397ddf81730b7c68a6ae393643c"
+    },
+    {
+      "path": "Core/NPulseMembrane.h",
+      "identical": true,
+      "sha256": "290352597877588374b3f5f9aab1a3f943cbbeb101341f427c7a9c693c0a5bef"
+    },
+    {
+      "path": "Core/NPulseChannel.cpp",
+      "identical": true,
+      "sha256": "dc678c6e2138d43c91de9b0ee583a4f60a1d9dbe85beeb54ae6edfb05a1f95a3"
+    },
+    {
+      "path": "Core/NPulseChannel.h",
+      "identical": true,
+      "sha256": "42261b4c78bb91a40de0060bf1c10e501bbe29245200f18236807f32cfb99ba7"
+    }
+  ],
+  "source_records": [
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/phasea_matrix.py",
+      "bytes": 10112,
+      "sha256": "2e28059d418baeb55a8fecf2f1b2d8c8d75470da614931cf7e9b71315d014727"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/model_identity.py",
+      "bytes": 1811,
+      "sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "bytes": 44780,
+      "sha256": "987875dbe0f2791a195cdd02e88580c9431621e6417525dad3789894217aba73"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/EXP00_baseline/Test/Parameters_00.xml",
+      "bytes": 816326,
+      "sha256": "03dac589830d57d4a40e29b526f4126387a20461e221ce4e33d7e001679a62ff"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/EXP00_baseline/Test/SelectivityLog/results.csv",
+      "bytes": 1564,
+      "sha256": "b831392cf3cc7c3eb0f75e2b4393441d27911043dc8acddd1229f023deaf0e6d"
+    },
+    {
+      "domain": "axone_Bin",
+      "commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
+      "bytes": 157301,
+      "sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21"
+    },
+    {
+      "domain": "axone_Bin",
+      "commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json",
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    {
+      "domain": "axone_Bin",
+      "commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json",
+      "bytes": 158260,
+      "sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be"
+    },
+    {
+      "domain": "axone_Bin",
+      "commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
+      "bytes": 158593,
+      "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+    },
+    {
+      "domain": "axone_Bin",
+      "commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+      "bytes": 157048,
+      "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+    },
+    {
+      "domain": "axone_root",
+      "commit": "0f7f2bb4e33810430d3fa6b85685240fca847656",
+      "path": "Docs/StructTrain/AxoneTimeLearner/SharedPatternInputsAudit-20261130.json",
+      "bytes": 10920,
+      "sha256": "e1668fcded6a1ad086addd5dbc89ffb6724227ca33c3fb0f3dcab8926c614ac6"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Model_00.xml",
+      "bytes": 339407,
+      "sha256": "97d7b514b94be7a9f74953ad8001e79c2373061f98338455ad3a913a241c6777"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Parameters_00.xml",
+      "bytes": 291013,
+      "sha256": "b5611bf1052c32d91683f973bdab506e5fe5136d58ef58e0cac476fb2adb8897"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Model_00.xml",
+      "bytes": 326668,
+      "sha256": "61279ace6e4bfab0a125164590a5bb2ac7e83638a49dcb62a11f8799c16b3bbe"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Parameters_00.xml",
+      "bytes": 816786,
+      "sha256": "75ca345a308d830f57e37ce124ec62e7724af5865470e4c429cbadb96e833038"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Model_00.xml",
+      "bytes": 825567,
+      "sha256": "11eb78271a7358fbc36c5e3f516ae8724454e1e029a279c95aa0ff9f998ce14b"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Parameters_00.xml",
+      "bytes": 710295,
+      "sha256": "aab9da9e3f5b75a5d8683fdbfc38361847ce3d5e5d9fe3b6e4b9b7a506608fbb"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Model_00.xml",
+      "bytes": 827342,
+      "sha256": "0a6c7fa2f8b772494ff210990c9c4bd70bb6030df1f68d2f01021671c8042276"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Parameters_00.xml",
+      "bytes": 710470,
+      "sha256": "ea2880613867c4d018d1005fcdc313f9b5d860a5d7807167cef332d9b83ed270"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Model_00.xml",
+      "bytes": 1042554,
+      "sha256": "2944c9717fe420e6bb61824e033a73d52eb55b9e28be6c35b8488558c8ff55f7"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Parameters_00.xml",
+      "bytes": 897202,
+      "sha256": "e7fcdcf38cac2af311328882c010c8093ff3dff9eef2c24bafa9361837162982"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Model_00.xml",
+      "bytes": 1044395,
+      "sha256": "ed0594b35b38ea511b353e1dc6efc9c2095e4beb83f0ffb5136680f36fb205c6"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Parameters_00.xml",
+      "bytes": 897360,
+      "sha256": "8ddd42f0ee8214e503a6855bd0a8812b9d20594c11deb2cd619ec79cc5348341"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Model_00.xml",
+      "bytes": 469302,
+      "sha256": "44e6cfc9bb9bc868d69788eb7ef31e508e730809adbdf3a19075ee272b8e736a"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Parameters_00.xml",
+      "bytes": 403278,
+      "sha256": "93f898461ad72ec4c2bfeef5cbac481d07231cfdddf68c2381ac88869b3f914a"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Model_00.xml",
+      "bytes": 471248,
+      "sha256": "25cf7d70040d56632c23497c209c06e8b856887122cc481ea29b2ef9a43699b8"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Parameters_00.xml",
+      "bytes": 816708,
+      "sha256": "83080890672afd379a64220836996a4bbdbbc030e89f97e8f01072455dc02ee4"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Model_00.xml",
+      "bytes": 984876,
+      "sha256": "993664084b489dad4d2f3db5e00c8598e0a537042a7e448eaaea053595be9383"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Parameters_00.xml",
+      "bytes": 848178,
+      "sha256": "c0fd585faab6cb23b08c29062bc53eee7fd1c5ba0157ee44f8e2fea8b2c98ee5"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Model_00.xml",
+      "bytes": 986647,
+      "sha256": "ee9d5df5ac0b8401d6d41c60e85f86099dfe688fbd4b3a426f420bda9e3faa21"
+    },
+    {
+      "domain": "dendritic_Bin",
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Parameters_00.xml",
+      "bytes": 816283,
+      "sha256": "c224ca789c1b9e94c2b50f388eb714f4ac70288c6c99ef903dfc818b06c82dab"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NDatasetBase.cpp",
+      "bytes": 19285,
+      "sha256": "3f52aa67dc41e75be5df240e2c017e16527b9e87c6d3ebb3ea6018ca87708238"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NDatasetBase.cpp",
+      "bytes": 19285,
+      "sha256": "3f52aa67dc41e75be5df240e2c017e16527b9e87c6d3ebb3ea6018ca87708238"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NDatasetBase.h",
+      "bytes": 6770,
+      "sha256": "ef037ada99f9d9defe161525cf7981aa88a8efbb5a614b8969e13a80c22ab304"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NDatasetBase.h",
+      "bytes": 6770,
+      "sha256": "ef037ada99f9d9defe161525cf7981aa88a8efbb5a614b8969e13a80c22ab304"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NDatasetMatrix.cpp",
+      "bytes": 4595,
+      "sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NDatasetMatrix.cpp",
+      "bytes": 4595,
+      "sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NDatasetMatrix.h",
+      "bytes": 939,
+      "sha256": "9483ec5f89f4ffd0f38a047b20c2a43e8b88b96a21f9182dda9f75cf308a9892"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NDatasetMatrix.h",
+      "bytes": 939,
+      "sha256": "9483ec5f89f4ffd0f38a047b20c2a43e8b88b96a21f9182dda9f75cf308a9892"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseGenerator.cpp",
+      "bytes": 14697,
+      "sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseGenerator.cpp",
+      "bytes": 14697,
+      "sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseGenerator.h",
+      "bytes": 5159,
+      "sha256": "f5ae362e5a9cc42e01e75f9942e3c5e756f5db44b2808b765a5e7fbc470b5736"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseGenerator.h",
+      "bytes": 5159,
+      "sha256": "f5ae362e5a9cc42e01e75f9942e3c5e756f5db44b2808b765a5e7fbc470b5736"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseLTZone.cpp",
+      "bytes": 18658,
+      "sha256": "58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseLTZone.cpp",
+      "bytes": 18658,
+      "sha256": "58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseLTZone.h",
+      "bytes": 13969,
+      "sha256": "65dbf990badb8cd8033871a70ef6c68f27904907f374e817ee1794d1277cc142"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseLTZone.h",
+      "bytes": 13969,
+      "sha256": "65dbf990badb8cd8033871a70ef6c68f27904907f374e817ee1794d1277cc142"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseMembrane.cpp",
+      "bytes": 19443,
+      "sha256": "ec59abee8706f156406a4ce7fe28402b57a08397ddf81730b7c68a6ae393643c"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseMembrane.cpp",
+      "bytes": 19443,
+      "sha256": "ec59abee8706f156406a4ce7fe28402b57a08397ddf81730b7c68a6ae393643c"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseMembrane.h",
+      "bytes": 6643,
+      "sha256": "290352597877588374b3f5f9aab1a3f943cbbeb101341f427c7a9c693c0a5bef"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseMembrane.h",
+      "bytes": 6643,
+      "sha256": "290352597877588374b3f5f9aab1a3f943cbbeb101341f427c7a9c693c0a5bef"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseChannel.cpp",
+      "bytes": 7897,
+      "sha256": "dc678c6e2138d43c91de9b0ee583a4f60a1d9dbe85beeb54ae6edfb05a1f95a3"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseChannel.cpp",
+      "bytes": 7897,
+      "sha256": "dc678c6e2138d43c91de9b0ee583a4f60a1d9dbe85beeb54ae6edfb05a1f95a3"
+    },
+    {
+      "domain": "axone_PulseLib",
+      "commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+      "path": "Core/NPulseChannel.h",
+      "bytes": 5839,
+      "sha256": "42261b4c78bb91a40de0060bf1c10e501bbe29245200f18236807f32cfb99ba7"
+    },
+    {
+      "domain": "dendritic_PulseLib",
+      "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "path": "Core/NPulseChannel.h",
+      "bytes": 5839,
+      "sha256": "42261b4c78bb91a40de0060bf1c10e501bbe29245200f18236807f32cfb99ba7"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/PhaseAPatternMatrix.ru.md",
+      "bytes": 5443,
+      "sha256": "8b430435616f964d10eb8988984619000d307c144a9de6ef6a883d1c8ab5f25b"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/PatternDurationCoverage-20261127.ru.md",
+      "bytes": 4686,
+      "sha256": "a2c8590c0afe10a554226bd55e223628adee45b982299c57c193963adfd40ddd"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/PostPlanResearchBacklog.ru.md",
+      "bytes": 2933,
+      "sha256": "4fa01a0ee90426ad07868444aa3bdd456113b85928b49b7cf05897c599f0d343"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/CurrentStatus-20261201.ru.md",
+      "bytes": 39918,
+      "sha256": "abce70af7b93144deec78fcf0ad904c6288a2cdc37a83232d09ddd700c387990"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/ColdModeMatrix-20261129.ru.md",
+      "bytes": 10608,
+      "sha256": "9aa697e172ad2a6e9a1df202cc33469d3d0d455b1645fcc931808a1ce3be8e37"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Docs/StructTrain/TimeLearner/ClassicNsGenFrozenCadence-20261130.ru.md",
+      "bytes": 11226,
+      "sha256": "9ac7a99dd3eb325ff6307fb89e647fed13c6de752f77d1c4be0655a61e994608"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/prepare_stopped_baseline.py",
+      "bytes": 13009,
+      "sha256": "ca40d250605f6622c3aead91f8ca65b4988908ea6ae7203496c12bd681e2012d"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/prepared_threshold.py",
+      "bytes": 8780,
+      "sha256": "7ed6793e7df079fc8ac9c4f2bb9395d0e76165b7fadcd86900b7b71a6a69972e"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/recognition_metrics.py",
+      "bytes": 18779,
+      "sha256": "cce992b1bb41d052344d957fd7932fe920d704687a5c617ec6611efbaaeb4c22"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/composite_source_evidence.py",
+      "bytes": 10448,
+      "sha256": "04cb1e41c10e16d506b530957cf610d8be791920064fab5efd075573dd369fbc"
+    },
+    {
+      "domain": "dendritic_root",
+      "commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+      "path": "Scripts/StructTrain/TimeLearner/stock_cold_characterization.py",
+      "bytes": 6916,
+      "sha256": "ee7e8911c03af641a03fbeb2279b2ff8f153296778bb415ca0195e78d6aee23b"
+    }
+  ],
+  "axone_corpora": {
+    "25": {
+      "target_binary64": [
+        "3f41111059d0920f",
+        "3f711111f621afd3",
+        "3f8111109e88c1b0",
+        "3f8999999999999a"
+      ],
+      "calibration_foils": 16,
+      "new_test_foils": 256,
+      "historical_patterns": 8,
+      "frequency_hz": 20000
+    },
+    "50": {
+      "target_binary64": [
+        "3f511114a5538c19",
+        "3f8111109e88c1b0",
+        "3f9111134dba9df6",
+        "3f9999999999999a"
+      ],
+      "calibration_foils": 16,
+      "new_test_foils": 256,
+      "historical_patterns": 8,
+      "frequency_hz": 20000
+    },
+    "100": {
+      "target_binary64": [
+        "3f61110f46efd38d",
+        "3f9111134dba9df6",
+        "3fa1110ff2bc4a9f",
+        "3fa999999999999a"
+      ],
+      "calibration_foils": 16,
+      "new_test_foils": 256,
+      "historical_patterns": 8,
+      "frequency_hz": 20000
+    },
+    "200": {
+      "target_binary64": [
+        "3f711111f621afd3",
+        "3fa1110ff2bc4a9f",
+        "3fb11111a03b744a",
+        "3fb999999999999a"
+      ],
+      "calibration_foils": 16,
+      "new_test_foils": 256,
+      "historical_patterns": 8,
+      "frequency_hz": 20000
+    },
+    "480": {
+      "target_binary64": [
+        "3f847ae147ae147b",
+        "3fb47ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fceb851eb851eb8"
+      ],
+      "calibration_foils": 16,
+      "new_test_foils": 256,
+      "historical_patterns": 8,
+      "frequency_hz": 20000
+    }
+  },
+  "existing_waveforms_can_be_rescored_but_not_resimulated_at_other_clocks": true,
+  "no_claim_of_matched_receiver_physics_or_calibration": true
+}

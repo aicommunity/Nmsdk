@@ -195,9 +195,6 @@ try {
             if($LASTEXITCODE) {
                 Native-Step 'create-module-base' $git @('-C',$target,'branch','axone_timelearner','origin/axone_timelearner')
             }
-            if($relative -eq 'Rdk') {
-                Native-Step 'select-rdk-base' $git @('-C',$target,'switch','axone_timelearner')
-            } else {
                 $work = $ModuleWorkBranch
                 & $git -C $target show-ref --verify --quiet ('refs/heads/'+$work)
                 if($LASTEXITCODE) {
@@ -213,7 +210,6 @@ try {
                 }
                 Native-Step 'track-prepared-module' $git @('-C',$target,'branch',
                     ('--set-upstream-to=origin/'+$work),$work)
-            }
             if((& $git -C $target rev-parse HEAD).Trim() -ne $pinned) { throw 'Prepared module branch differs from root gitlink.' }
         }
     }

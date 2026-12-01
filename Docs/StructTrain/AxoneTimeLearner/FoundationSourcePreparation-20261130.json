@@ -1,0 +1,369 @@
+{
+  "kind": "axone_foundation_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "root_commit": "be6439a7f9a2e5b76b486c6b8f2146dc886213ee",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_foundation_integration_contract.py",
+      "raw_sha256": "c4caf872ebb16818798a52a7ee58446257c230d120108aac3d221e062ab75501"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-P8-source-binding-integration-v7.json",
+      "raw_sha256": "7a6dab188bd51dc4d093d1e80a6cb6fbc5645e41c652bd2e55dc21a203e9b08c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P3-passive-transfer-v5.json",
+      "raw_sha256": "d2b4e5cfd7e7a2ef39f43c3807e301004fa5ea823bd787f4995ec5ad2b420945"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "raw_sha256": "540651a8fa6be685ec1e87890fed16797e365aa800ae79945de991bfd74a2076"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedPilot.cpp",
+      "raw_sha256": "f6e94ee6ce245bad0f411f910a3674cd1099d61cbddcac6ba14d0625eb3f405f"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_ModelIdentity.cpp",
+      "raw_sha256": "c32876e7ecc1b95152645ab6c7bb1abe239450183254c46939852e61fab473b8"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+      "raw_sha256": "4f8b38d74e0cf59ac49039784151c1335af16dfaeae178d357be193ef5fc00eb"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/AxoneHistoricalTargets.inc",
+      "raw_sha256": "14d7b1959d469d7262d3bc6a787df03d87116f880516a9b1bdbacefa5123820f"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/ConsoleLikeInit.h",
+      "raw_sha256": "cda88745ef1a917a125dca92d69c72ba1aabfba7f949b2d1bb557861109b4f02"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "raw_sha256": "cc8b67512e649169c977c79c4ed63dc58052d73a50cb3b18d76c353787cde333"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_typed_source_guard_contract.py",
+      "raw_sha256": "efa722ebb74a4efcc1d310a5edff8463bf06f81844fa5c2c6c31b7a6613bc919"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "raw_sha256": "4e2fb0082e0d37ab90f0a298894b222c34c873b8957826068fe6756b5e0fc01f"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "raw_sha256": "8f19dfb23e69689a91b45b2a1f2ce561acab2dfba7a764dace3a6e35671975df"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15TypedSourceGuard.py",
+      "raw_sha256": "307836217d5f1490e6c0657f83a5f138c8a68d19c2f5914a827c9c7a75191886"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeProbeCost.py",
+      "raw_sha256": "9e44216c70835064b70e0b8f2819bfdd4909a885add34c78f1b10825d0bac1a4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15TypedSourceGuard.ps1",
+      "raw_sha256": "7e980424d10a5e8b69f915ae8619fac1df40a3812e5239459ab22d924c614309"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "raw_sha256": "71c071ff8843fe24b3ee35ca168476ef1cb54d2af1621df8c638cb0aabf87635"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "raw_sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "raw_sha256": "546dbb4f829732078f01a656f21c4ad9e9d5ba0ed905aca5fd2967be35d41cd8"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "raw_sha256": "cf799a3dec1ae5da7fba4b4b665b17272ce4873eda5ed997ec253a10b8cf3b03"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h",
+      "raw_sha256": "fa33142b7238d9539ecbf66e390397e51a6fdde633105dfedbd17118e72d3e17"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "raw_sha256": "89693cadd2eb287277229bd39d6e2d0c11409ad9498076420df4abf1188a8b8c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.h",
+      "raw_sha256": "140d48f9d16bcdb2049e2518b71b6d7c5a5057b45e2ddc25ce9d6b4f386e8dcb"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp",
+      "raw_sha256": "9c17ff264e092a8290f35055a9ca2d61f95291a6c6e2a9333c2823d4cc325dcc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalculationPolicy.h",
+      "raw_sha256": "69cc9839b68680aa27e8e315cda46a838bd8fef32827387678fe56fa676bcaad"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.cpp",
+      "raw_sha256": "fe78363d4f3739cff6c6d00f0e90d274f0240f726d1f54e8975b3515ee8771f7"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "raw_sha256": "7bb655694196ab40d5c32c03edba8d42adda68ec595ccc7b9f90042f156ba000"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.h",
+      "raw_sha256": "f5ae362e5a9cc42e01e75f9942e3c5e756f5db44b2808b765a5e7fbc470b5736"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "raw_sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetBase.cpp",
+      "raw_sha256": "3f52aa67dc41e75be5df240e2c017e16527b9e87c6d3ebb3ea6018ca87708238"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "raw_sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "raw_sha256": "ba3e4caa93d8c6a353053052799c2e9ee272faa376c470da5d70a1ae2ac42117"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTimingRule.cpp",
+      "raw_sha256": "7f1f2d0516108cf2a5426f5f9359f2207dbed4e68d405374cb796139c00ed6da"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "raw_sha256": "31627553f50a71be7226ba626a485bd5b29bf65f6f7bafe97e0829ddd648253a"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "raw_sha256": "cf83d0634f588b41ccbfe54ea887ada2ed7d6ec8fc09e400ff61ed1c4083350f"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneReceiverEdit.cpp",
+      "raw_sha256": "cb0024534a394ceb9bd53868adc71eeb636ef3a23de0e711ae821827772d27f9"
+    },
+    {
+      "workspace_path": "Rdk/Tests/Unit/Engine/UComponent/Test_UComponent_Lifecycle.cpp",
+      "raw_sha256": "5fff436c9c342dc43a9afae2c12497b3d4cfe6464c9fbe40812c302cb6628094"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-training-v2.json",
+      "raw_sha256": "23954f375d4d4f7b32eec8572614af9f076c73e0dd38d143fa8c182c9d758b40"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_binding_identity_contract.py",
+      "raw_sha256": "c39acc275038afedf2ef6f2bf4483708cd8d5ec988b60bbbaa2231e72f3330e1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15BindingIdentity.py",
+      "raw_sha256": "46e6082cf42e0f85d3a0dc18a13b1b9000d10619091c80bcd259aba24ea07311"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15BindingIdentity.ps1",
+      "raw_sha256": "e399d3ae5cdfe403bca007fb045978cef0d400d999b436ebe73c8ff67a3dbec2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Initialize-Server15.ps1",
+      "raw_sha256": "d2f3065bea185b28dc1a42bf6bbc4b46dd28e18e414dc5a691719cd8069dbd26"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.h",
+      "raw_sha256": "98b26d5f2c33087d5ed7fc646812fac272939cf69d6ef5b06708f399776583cc"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.cpp",
+      "raw_sha256": "4e1b6135bbfe75843368efdae1d8a29030305063b56eb00a75e2e550e6f8f4b2"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UComponent.cpp",
+      "raw_sha256": "a002b3925323ea6860e50b187afe166bb293b1789b7209e2621b120d00511e44"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UContainer.cpp",
+      "raw_sha256": "329efb41b42d18533dc4c1d6ef4b05fa89491500b86658bbc99028ef30a84cf8"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UConnector.cpp",
+      "raw_sha256": "05a056b34652d125930a679a498d49b805580f8e1882a06e00a18dbf34a14620"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UItem.cpp",
+      "raw_sha256": "3c243278d71e8f04d3e78b6036e96f810240b096233f66e7b9ff6a0cf24e6ad1"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "raw_sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "raw_sha256": "15e16b2d1a44c66cf707d5004694e3dc37d7da93c42b8b6ff835c3d9e9f8e95a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "raw_sha256": "06418186567fc21976f2587ae34b5aee79110a95aea9e8b56f1643e1f25a472e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "raw_sha256": "4decaa79ffb1e7e71cc239506ef89848310ffcb1804908f1127f8e8d0bde2968"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp",
+      "raw_sha256": "da4d583ca36178074b0dca1f9fc3be72a8c3efe940e579a4d8d18c7ba8dfbb89"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "raw_sha256": "6b964459dfb260aa7b1b17a57f73852ae5278913bf12fe882bd9ad3fd8ff37ea"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_source_binding_integration_contract.py",
+      "raw_sha256": "2dbb63d5f56bd916aaac16f4366a736e16bfe05e6c07b8e018c3971161dd099d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15SourceBindingIntegration.py",
+      "raw_sha256": "db211639098d54d7e200161ec72cca9029a886ab4c5eedde546ad196eab4af63"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15SourceBindingIntegration.ps1",
+      "raw_sha256": "30826a9efec6034af2e4293071d22963f8bf90df4c814acbfd190b366f378d24"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P3/passive-transfer-v1/references.json",
+      "raw_sha256": "3d34ca5af44e0171bf14c0051e843f03de8f0d46aa2eacf1294ee5d97a1ac509"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_PassiveDendriticTransfer.cpp",
+      "raw_sha256": "0255d16e60b74903e7b41359d94df3a2fae77b7e6f5d35242b2f37f3446ab877"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_RecognitionSomaLayout.cpp",
+      "raw_sha256": "189734313d7b8a7c740c0b983b2ecbe36b47554c51cbd6ab54304a365c137dac"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp",
+      "raw_sha256": "a007a75a447432d3692c62c0dd3ffe9348c90665dd239770b4d6613b051d44d3"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+      "raw_sha256": "a8179b06b13990267b150de328bc4b990be49c1fd095e81a83e0a5d6c4ea9db1"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/DendriticStudyCapture.h",
+      "raw_sha256": "5a98e343d3b3416d9f8cba5b3331ee96d279dd24276b81c49d12485fff06975d"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneStudyArtifacts.h",
+      "raw_sha256": "f52434d773ad9584707e4e55369bd25de87d57eb4dc4320db295e85f4bb24620"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15BoundedStudy.ps1",
+      "raw_sha256": "8e192288acf07625d287125bd587ae2d3269fe71740574f0a103ae72b705e443"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15PassiveTransfer.ps1",
+      "raw_sha256": "63c9b74276613f703a188491ec0a62f3d59ae7820a2f5d5d802d7be318a0621c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15PassiveTransfer.py",
+      "raw_sha256": "3f26962c043cad978abee0af9cb63c72ca243fed30557f7a3300c0c4efcbd28c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_passive_transfer_contract.py",
+      "raw_sha256": "9ee6de642c2ea16f49801e4fc927d67f95b1d1752e18ec84bc0640231a343b5c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15PassiveTransfer.py",
+      "raw_sha256": "67c37f7ba0962912cb22f4ca3cd8a01fee2f3d184cca9ea771d4e084aa01fc55"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py",
+      "raw_sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15PassiveTransfer.py",
+      "raw_sha256": "eec711e48dd99afc8336f357e2050ee35a8968d4dbd8c357921c1f09ad985903"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/PassiveDendriticTransferProtocol.ru.md",
+      "raw_sha256": "8184a289d08726402c509c5a65e8e8e6763e4bc5690265bbd9d6ef6b6413f65d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeProbe.h",
+      "raw_sha256": "873443231362854110592fe37459383cbeef7c2f6e52670901a98e7cd793a753"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "raw_sha256": "1a28d9dcf7023c1aea1997e7a6ac59c8b0b49b870e04892e74b156e8654d467f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "raw_sha256": "8b2898cc41907a5c6015e57275b1e59e467c36b0337b9a8dd8e2338e4d648025"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/MeasuredResponse.cpp",
+      "raw_sha256": "c7a100900daf6c34573490cdf9e679f713a31ab149efad6d83964e49fd404a25"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/foundation_contract.py",
+      "raw_sha256": "fe809b230dccdf339dee26d0a83b76b6ff871228fef70563e398e83ffa9b4ecc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15FoundationIntegration.py",
+      "raw_sha256": "ccafcfbc12097585c9eebe1830df6c2869e98f01b1edeb81633be4bb277f6094"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15FoundationIntegration.ps1",
+      "raw_sha256": "f0304bdb7b2fd67113f9af9f763dbab285a263c910b0964a279747c63932263f"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15FoundationIntegration.py",
+      "raw_sha256": "c1f4e981211681ab3f7e914f025efd66d79922eb804d90740f27e471129d8e79"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/FoundationIntegrationProtocol.ru.md",
+      "raw_sha256": "e277650cc5aded8c32932ba6e6b19b32115cea8d329fb66d5dd2eb0bd7aa11c6"
+    }
+  ],
+  "models_executed": false,
+  "native_build_started": false,
+  "producer_sha256": "c1f4e981211681ab3f7e914f025efd66d79922eb804d90740f27e471129d8e79",
+  "declared_native_cases": 143,
+  "scope_mutations": [
+    {
+      "name": "changed_scope_metadata",
+      "rejected": true,
+      "reason": "foundation_scope_metadata_changed"
+    },
+    {
+      "name": "missing_native_case",
+      "rejected": true,
+      "reason": "foundation_native_union_changed"
+    },
+    {
+      "name": "duplicate_source_record",
+      "rejected": true,
+      "reason": "foundation_duplicate_source_record"
+    }
+  ],
+  "staged": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Validate-Server15FoundationIntegration-v1.ps1",
+      "sha256": "f0304bdb7b2fd67113f9af9f763dbab285a263c910b0964a279747c63932263f"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15Attempt-foundation-v1.py",
+      "sha256": "8f19dfb23e69689a91b45b2a1f2ce561acab2dfba7a764dace3a6e35671975df"
+    }
+  ],
+  "protocol_sha256": "c01650b370b2bfcb2fda5f72be8f6c7dc38b2a0a0fcea6c7d7d52bd9f178e146",
+  "modules": {
+    "Bin": "daa94750be6b843e9a4bfcd6b3416c0b1bac657b",
+    "Libraries/Nmsdk-PulseLib": "2e43ef714adecaf2e4887c395c55349b82ff3c0e",
+    "Rdk": "3bbb34c8d660411685760c9e5afbc4a949570bd7"
+  }
+}
