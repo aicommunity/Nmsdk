@@ -234,7 +234,7 @@ def run(request):
         for case in declared['cases']:
             role = case['role']; dest = output/(role+'-train'); dest.mkdir()
             active[0] = dest; children.append(dest/'process/contained')
-            progress = meta/'progress.pending'
+            progress = meta/'progress.pending.json'
             write(progress,dict(phase='native-cold-train',role=role,completed_cases=len(results),calculation_output=str(output)))
             os.replace(progress,meta/'progress.json')
             with applied_loader_environment(runtime):
