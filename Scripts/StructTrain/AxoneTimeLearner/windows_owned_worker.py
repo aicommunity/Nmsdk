@@ -14,7 +14,7 @@ import subprocess
 import time
 import uuid
 
-from Scripts.StructTrain.TimeLearner.windows_process import _Windows,drain_after_main_exit
+from Scripts.StructTrain.TimeLearner.windows_process import _Windows,drain_after_main_exit,exited_process_times
 from Scripts.StructTrain.TimeLearner.runtime import file_record
 
 
@@ -127,6 +127,10 @@ class OwnedWorker:
                 need(api.wait(self.process.process, 10000) == 0, 'owned_worker_main_not_closed')
                 code = api.W.DWORD(); api.check(api.exit_code(self.process.process, C.byref(code)))
                 self.result['returncode'] = int(code.value)
+                self.result['process_times'] = exited_process_times(api,self.process.process)
+                if self.identity is not None:
+                    need(self.result['process_times']['creation_filetime']==self.identity['creation_filetime'],
+                         'owned_worker_exit_identity_changed')
             if self.job and self.process.process:
                 drained = drain_after_main_exit(api,self.job,self.process.process,int(self.process.pid))
                 self.result.update(drained)

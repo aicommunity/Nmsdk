@@ -49,6 +49,8 @@ class WindowsOwnedWorker(unittest.TestCase):
         self.assertIs(identity['suspended_until_limits_applied'], True)
         self.assertTrue(identity['creation_filetime'].isdigit())
         self.assertEqual(identity['job_name'], result['job_name'])
+        self.assertEqual(result['process_times']['creation_filetime'],identity['creation_filetime'])
+        self.assertGreaterEqual(int(result['process_times']['exit_filetime']),int(identity['creation_filetime']))
         self.assertEqual(limits['memory_bytes'],256*1024**2)
         self.assertEqual(limits['maximum_processes'],8)
         self.assertEqual((worker.output/'stdout.log').read_text().strip(),'owned-worker-positive')

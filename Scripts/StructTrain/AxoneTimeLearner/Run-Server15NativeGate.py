@@ -311,6 +311,12 @@ def run(args) -> dict:
                 storage_id=args.archive_id, minimum_bytes=study_limits['maximum_primary_bytes']+1024**3)
             write_new(output/'capacity-admission.json', capacity)
             external_inputs.append(dict(name='p5_span_capacity_ticket', path=str(ticket_path), **capacity_record(ticket_path)))
+        if recipe.get('protocol_id')=='P5-local-m4-observer-control-v3':
+            from Scripts.StructTrain.AxoneTimeLearner.native_group_control_gate import admit_control
+            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard
+            control_admission = admit_control(recipe,args,data,marker)
+            study_limits = control_admission['limits']; external_inputs = control_admission['external_data_inputs']
+            write_new(output/'capacity-admission.json',control_admission['capacity_admission'])
         closure = source_closure(source)
         before = inventory(runtime)
         require(before and "Test_PulseLib_StorageComponents.exe" in before and
@@ -362,7 +368,7 @@ def run(args) -> dict:
         group_admission = None
         if group_ticket is not None:
             group_ticket = group_ticket.resolve(strict=True)
-            require(main_condition is None and study_limits is None and len(expected) == 1,
+            require(main_condition is None and recipe.get('protocol_id')=='P5-local-m4-observer-control-v3' and len(expected) == 1,
                     'native_group_scientific_conditions_not_admitted')
             from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import admit as admit_group
             group_arguments = dict(source_root=source,source_root_commit=args.expected_root_commit,

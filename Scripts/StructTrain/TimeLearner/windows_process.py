@@ -58,6 +58,16 @@ def drain_after_main_exit(api, job, main_handle, main_pid):
             'all_processes_closed':True}
 
 
+def exited_process_times(api, handle):
+    require(api.wait(handle,0)==0,'windows_exit_times_require_signalled_handle')
+    values=[api.W.FILETIME() for _ in range(4)]
+    api.check(api.process_times(handle,*[C.byref(v) for v in values]))
+    numbers=[(int(v.dwHighDateTime)<<32)|int(v.dwLowDateTime) for v in values]
+    require(numbers[1]>=numbers[0]>0,'windows_invalid_process_times')
+    return {'creation_filetime':str(numbers[0]),'exit_filetime':str(numbers[1]),
+            'kernel_time_100ns':str(numbers[2]),'user_time_100ns':str(numbers[3])}
+
+
 def _module_error(error, phase):
     return {'phase': phase, 'detail': getattr(error, 'record', None),
             'reason': str(error), 'exception': type(error).__name__}
@@ -305,6 +315,9 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
                 time.sleep(.05)
             if api.wait(process.process, 10000) != 0:raise RuntimeError('windows_owned_process_not_closed')
             api.check(api.exit_code(process.process, C.byref(code)))
+            result['process_times']=exited_process_times(api,process.process)
+            require(result['process_times']['creation_filetime']==identity['creation_filetime'],
+                    'windows_exit_process_identity_changed')
             drained = drain_after_main_exit(api,job,process.process,int(process.pid)); result.update(drained)
             if drained['descendants_terminated']: stop_reason = stop_reason or 'descendants_remaining'
             result.update(execution=stop_reason or ('completed' if code.value == 0 else 'process_error'),

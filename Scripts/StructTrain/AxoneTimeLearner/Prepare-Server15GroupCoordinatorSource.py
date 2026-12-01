@@ -66,13 +66,23 @@ def main():
     parser.add_argument('--root-commit',required=True); parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--qualification-output',type=Path,required=True)
     parser.add_argument('--native-group-admission',action='store_true',help='Add metadata/kernel slot checks; never run native models.')
+    parser.add_argument('--native-group-control',action='store_true',help='Prepare bounded real-control configs; still execute no models.')
     args = parser.parse_args(); sys.dont_write_bytecode = True
+    if args.native_group_control: args.native_group_admission=True
     branch = 'work/axone_timelearner/57-native-group-admission' if args.native_group_admission else BRANCH
+    if args.native_group_control: branch='work/axone_timelearner/58-native-group-control'
     own = list(OWN)
     if args.native_group_admission:
         own += [SCRIPTS+n for n in ('native_group_admission.py','native_group_probe.py','test_native_group_admission.py',
                                     'Run-Server15NativeGate.py')]
         own += [NATIVE_PROTOCOL,'Docs/StructTrain/AxoneTimeLearner/NativeGroupAdmissionProtocol.ru.md']
+    if args.native_group_control:
+        own += [SCRIPTS+n for n in ('native_group_control_gate.py','native_group_control_source.py',
+            'test_native_group_control_gate.py','run_native_group_control_slot.py','Run-Server15NativeGroupControl.py',
+            'Analyze-Server15NativeGroupControl.py','Analyze-Server15LocalFeedbackM4Control.py',
+            'Validate-Server15NativeGroupControl.ps1','Launch-Server15NativeGroupControl.ps1')]
+        own += ['Docs/StructTrain/AxoneTimeLearner/NativeGroupControlProtocol.ru.md',
+                'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-control-source-v1/plan.json']
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}',args.root_commit),
          'coordinator_source_server_and_commit')
     out = args.output.resolve(); primary = args.qualification_output.resolve()
@@ -89,6 +99,7 @@ def main():
     if args.native_group_admission:
         result.update(kind='axone_native_group_admission_qualification',native_runtime_executed=False,
                       runtime_metadata_fixture_is_fake=True)
+    if args.native_group_control: result['kind']='axone_native_group_control_source_qualification'
     seal = None
     try:
         git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',branch)
@@ -141,6 +152,12 @@ def main():
             native_root = primary/'native-fixtures'; native_root.mkdir()
             environment['AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT'] = str(native_root)
             suites.append(('native_admission','test_native_group_admission.py',10))
+        if args.native_group_control:
+            control_data=primary/'control-data-fixtures'; control_data.mkdir()
+            control_capacity=out/'control-capacity-fixtures'; control_capacity.mkdir()
+            environment.update(AXONE_NATIVE_CONTROL_DATA_TEST_ROOT=str(control_data),
+                               AXONE_NATIVE_CONTROL_CAPACITY_TEST_ROOT=str(control_capacity))
+            suites.append(('control_quota','test_native_group_control_gate.py',6))
         for label,filename,expected in suites:
             run = subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/filename),'-v'],
                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=environment,timeout=180,
@@ -164,6 +181,26 @@ def main():
             allocations += [a for p in native_ledgers for a in json.loads(p.read_bytes())['allocations']]
             result['native_admission_registries'] = len(native_ledgers)
         need(all(a['state'] == 'closed' for a in allocations),'coordinator_fixture_reservation_still_held')
+        if args.native_group_control:
+            syntax=primary/'parse-powershell.ps1'
+            syntax.write_text("param([string]$Path)\n$tokens=$null;$errors=$null\n"+
+                "[Management.Automation.Language.Parser]::ParseFile($Path,[ref]$tokens,[ref]$errors)|Out-Null\n"+
+                "if($errors.Count){$errors|ForEach-Object {$_.Message};exit 1}\nexit 0\n",encoding='utf-8')
+            checked=[]
+            for name in ('Validate-Server15NativeGroupControl.ps1','Launch-Server15NativeGroupControl.ps1'):
+                parsed=subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(syntax),
+                    str(source/SCRIPTS/name)],capture_output=True,timeout=60)
+                (primary/(name+'.parse.stdout.log')).write_bytes(parsed.stdout)
+                (primary/(name+'.parse.stderr.log')).write_bytes(parsed.stderr)
+                need(parsed.returncode==0,'native_control_powershell_syntax:'+name); checked.append(name)
+            generator=module(source/SCRIPTS/'native_group_control_source.py','Scripts.StructTrain.AxoneTimeLearner.native_control_source_generator')
+            generated=generator.generate(ROOT,args.root_commit,DATA,out/'generated',git,own)
+            repeated=generator.generate(ROOT,args.root_commit,DATA,out/'repeat',git,own)
+            need(generated==repeated,'native_control_generation_metadata_repeat')
+            need(all((out/'generated'/r['workspace_path']).read_bytes()==(out/'repeat'/r['workspace_path']).read_bytes()
+                     for r in generated['generated']),'native_control_generation_bytes_repeat')
+            result.update(control_source_generation=generated,powershell_syntax_checked=checked,
+                          real_native_control_executed=False)
         result.update(analysis_complete=True,total_tests=sum(s[2] for s in suites),coordinator_registries=len(ledgers),closed_groups=len(allocations),
             declared_job_slots=sum(len(json.loads((Path(a['manifest']['path'])).read_bytes())['workers']) for a in allocations),
             source_files=len(before),source_inventory=record(primary/'source-inventory.json'),bin_commit=bin_head)

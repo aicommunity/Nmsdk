@@ -47,7 +47,8 @@ def main():
                  not list(cases[0].iter('failure')) and not list(cases[0].iter('skipped')),'m4_regression_xml_changed')
             if current:
                 need(protocol['kind']=='axone_local_m4_observer_control_contract' and
-                     protocol['protocol_id'] in ('P5-local-m4-observer-control-v1','P5-local-m4-observer-control-v2') and protocol['expected_test_ids']==[expected_id],
+                     protocol['protocol_id'] in ('P5-local-m4-observer-control-v1','P5-local-m4-observer-control-v2',
+                                                'P5-local-m4-observer-control-v3') and protocol['expected_test_ids']==[expected_id],
                      'm4_regression_current_protocol_changed')
             else:
                 need(ptr['attempt_relative']=='NativeChecks/local-m4-smoke-076e0260-01' and
