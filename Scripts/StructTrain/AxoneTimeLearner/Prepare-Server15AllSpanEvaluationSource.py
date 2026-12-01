@@ -35,9 +35,13 @@ def git(repo,*args,payload=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/71-local-evaluation-pipeline',
-        'work/axone_timelearner/72-local-evaluation-matrix'),default=BRANCH)
+        'work/axone_timelearner/72-local-evaluation-matrix',
+        'work/axone_timelearner/78-local-evaluation-group-profile'),default=BRANCH)
+    p.add_argument('--shared-group-profile',action='store_true')
     p.add_argument('--pipeline-checks',action='store_true');p.add_argument('--matrix-checks',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
     need(not a.matrix_checks or a.pipeline_checks,'local_matrix_requires_pipeline_checks')
+    need(not a.shared_group_profile or (a.matrix_checks and a.pipeline_checks and
+        a.branch=='work/axone_timelearner/78-local-evaluation-group-profile'),'local_shared_profile_requires_full_matrix_checks')
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_and_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_P6_source_namespace_required');out.mkdir()
     result={'kind':'axone_all_spans_local_m4_evaluation_source_preparation','schema_version':1,'analysis_complete':False,
@@ -187,7 +191,8 @@ def main():
         need(len(result['checks'])==18 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
         if a.pipeline_checks:
             need((source/SCRIPTS/'Prepare-Server15AllSpanEvaluationSource.py').read_bytes()==Path(__file__).read_bytes(),'local_pipeline_unregistered_preparer')
-            queued='73fcb55b2439c7c1717393b53e7c42ffbcd570a6';compared=[];trees={}
+            queued='039cc70ef5406b62e54f9e1208ce9a4a7dc756f1' if a.shared_group_profile else '73fcb55b2439c7c1717393b53e7c42ffbcd570a6'
+            compared=[];trees={}
             for name in sorted(names):
                 if not (name.endswith(('.cpp','.h','.inc')) or name.endswith('CMakeLists.txt')):continue
                 repo,_,relative=location(name);prefix=next((v for v in modules if name.startswith(v+'/')),None)
@@ -233,6 +238,20 @@ def main():
             result['pipeline_source_declaration']={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
             result['kind']='axone_local_evaluation_pipeline_source_preparation'
             if a.matrix_checks:result['kind']='axone_local_evaluation_matrix_source_preparation'
+            if a.shared_group_profile:
+                result.update(shared_group_profile_candidate=True,historical_decoder_admission_reused=False,
+                    current_profile_five_case_admission_still_required=True,local_group_dispatch_executed=False)
+                filename='P6-local-evaluation-shared-profile-source-v1.json'
+                declaration.update(kind='axone_local_evaluation_shared_profile_source_declaration',
+                    current_profile_five_case_admission_required=True,historical_decoder_admission_reused=False,
+                    target_native_workers=10,local_group_dispatch_implemented=False,
+                    compiled_profile_root=queued,production_library_trees=trees)
+                # Replace only the metadata declaration; the fifty source
+                # configurations remain byte-identical to their prior design.
+                raw=(json.dumps(declaration,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
+                need(len(raw)<=1024**2,'local_shared_profile_source_size')
+                (out/filename).write_bytes(raw)
+                result['source_declaration']={'name':filename,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
         bundle=out/'all-span-local-evaluation-source-v2.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)

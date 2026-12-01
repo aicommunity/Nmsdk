@@ -45,6 +45,7 @@ OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_pipeline.py','test_lo
 OWN += ['Scripts/StructTrain/TimeLearner/windows_process.py','Docs/StructTrain/AxoneTimeLearner/LocalEvaluationPipelineProtocol.ru.md']
 OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_batch.py','test_local_evaluation_batch.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationMatrixProtocol.ru.md']
+OWN += [SCRIPTS+'native_input_bundle.py','Docs/StructTrain/AxoneTimeLearner/LocalEvaluationSharedProfile.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
