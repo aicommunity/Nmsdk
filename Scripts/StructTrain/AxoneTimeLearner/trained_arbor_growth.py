@@ -8,10 +8,13 @@ import trained_arbor_transfer as transfer
 BASE=transfer.BASE;SCRIPTS=transfer.SCRIPTS
 SOURCE=BASE+'P8/trained-arbor-growth-source-v1/'
 RUNTIME=BASE+'P8/trained-arbor-growth-v1/'
+ADMISSION='P8-trained-arbor-growth-admission-v2'
 PLAN_TESTS=('AllFiftyHostsRetainAllTenOutcomeKinds','SourceCannotExecute','RuntimeFlagCannotSupplyActualParents',
     'DifferentDurationCannotBecomeADonor','CannotSkipTheIntermediateRetentionWindows','CannotReplaceAnInputByOneUlp')
 OWN=[SCRIPTS+'trained_arbor_growth.py','Tests/Integration/Support/AxoneArborGrowthPlan.h',
-    'Tests/Integration/Support/AxoneTrainedArborGrowth.inc','Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthProtocol.ru.md']
+    'Tests/Integration/Support/AxoneTrainedArborGrowth.inc','Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthProtocol.ru.md',
+    SCRIPTS+'arbor_growth_audit.py',SCRIPTS+'test_arbor_growth_audit.py',
+    'Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthAuditProtocol.ru.md']
 
 def need(value,reason):
     if not value:raise RuntimeError('arbor_growth_'+reason)
@@ -67,7 +70,7 @@ def generate(root,output):
         'configurations':configurations})
     records=[transfer.source_record(root,n) for n in source_names(root)]
     records += [transfer.source_record(output,n) for n in sorted(files)]
-    name='P8-trained-arbor-growth-admission-v1'
+    name=ADMISSION
     write(BASE+'protocols/'+name+'.json',{'kind':'axone_trained_arbor_growth_admission_contract','schema_version':1,
         'protocol_id':name,'test_target':'Test_PulseLib_StorageComponents','runtime_execution_allowed':True,
         'expected_test_ids':['AxoneArborGrowthPlan.'+n for n in PLAN_TESTS],'source_records':records,

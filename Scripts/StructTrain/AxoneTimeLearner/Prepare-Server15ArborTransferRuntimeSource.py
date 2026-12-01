@@ -32,12 +32,15 @@ def git(repo,*args,payload=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
-        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/64-trained-arbor-growth'),default=BRANCH)
+        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/64-trained-arbor-growth',
+        'work/axone_timelearner/65-trained-arbor-growth-audit'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
     p.add_argument('--mechanism-checks',action='store_true')
     p.add_argument('--growth-checks',action='store_true')
+    p.add_argument('--growth-audit-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
+    a.growth_checks=a.growth_checks or a.growth_audit_checks
     sys.dont_write_bytecode=True
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     need(socket.gethostname().upper()=='AQUA3060','transfer_runtime_server15')
@@ -114,7 +117,7 @@ def main():
                 else:raise RuntimeError('arbor_growth_mutation_accepted:'+name)
                 result['checks'].append({'id':'growth_reject_'+name,'passed':True})
             gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','arbor_growth_source_gate')
-            recipe=json.loads(first[BASE+'protocols/P8-trained-arbor-growth-admission-v1.json'])
+            recipe=json.loads(first[BASE+'protocols/'+growth.ADMISSION+'.json'])
             need(len(gate.declared_tests(recipe,'','all'))==6,'arbor_growth_native_admission_roster')
             for raw in (first[growth.SOURCE+'manifest.json'],first[growth.SOURCE+'span25_uniform_managed.json']):
                 try:gate.require_executable_recipe(json.loads(raw))
@@ -123,6 +126,15 @@ def main():
             result['checks'].append({'id':'six_native_decoder_checks_declared_and_source_execution_rejected','passed':True,
                 'native_checks_executed':False,'actual_P8_growth_cases_executed':0})
             result['growth_generated_files']=[{'path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for name,raw in sorted(first.items())]
+        if a.growth_audit_checks:
+            growth_audit=load(source/SCRIPTS/'arbor_growth_audit.py','arbor_growth_audit')
+            sys.modules['arbor_growth_audit']=growth_audit
+            growth_tests=load(source/SCRIPTS/'test_arbor_growth_audit.py','arbor_growth_audit_unit_tests');growth_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=growth_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(growth_tests))
+            (out/'growth-audit-tests.log').write_text(growth_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==14 and not checked.skipped,'growth_artifact_reader_unit_tests')
+            result['checks'].append({'id':'fourteen_growth_artifact_reader_guards','passed':True,'tests':14,
+                'native_execution_attested':False,'model_traces_generated':False})
         if a.mechanism_checks:
             sys.path.insert(0,str(source/SCRIPTS))
             mechanism=load(source/SCRIPTS/'local_feedback_mechanism.py','local_feedback_mechanism')
@@ -165,6 +177,13 @@ def main():
                     'archive_raw_sha256':hashlib.sha256(item['archive_raw']).hexdigest(),'graph_nodes':len(nodes),
                     'native_manifest_sha256':parent['native']['pointer']['manifest']['sha256'],
                     'analysis_manifest_sha256':parent['analysis_pointer']['manifest']['sha256']})
+                if a.growth_audit_checks:
+                    b=archive['bindings'];receiver={'id':'r1','receiver':b['receiver'],'paths':b['paths']}
+                    tree_sha=growth_audit.canonical(growth_audit.tree_model(archive))
+                    receiver_sha=growth_audit.canonical(growth_audit.receiver_model(archive,receiver))
+                    need(tree_sha==archive['physical_identity']['tree_sha256'] and
+                        receiver_sha==archive['physical_identity']['receiver_sha256'],'growth_actual_parent_semantic_identity_reconstruction')
+                    audits[-1].update(independently_reconstructed_tree_sha256=tree_sha,independently_reconstructed_receiver_sha256=receiver_sha)
                 if a.mechanism_checks and item['condition']['method']!='managed':
                     accepted=next(row for row in parent['analysis']['conditions'] if row['id']==case)
                     summary,curve=mechanism.analyze_report(json.loads(item['report_raw']),item['condition'],
@@ -175,6 +194,8 @@ def main():
         result['actual_parent_archive_inspections']=audits
         result['checks'].append({'id':'read_real_M4_P5_archives_with_registered_independent_readers','passed':True,
             'archives':len(audits),'spans_ms':a.parent_spans})
+        if a.growth_audit_checks:result['checks'].append({'id':'actual_P5_tree_and_receiver_identities_reconstructed_from_whole_graphs',
+            'passed':True,'archives':len(audits),'native_sha256_matches':2*len(audits),'models_executed':False})
         if a.mechanism_checks:
             need(len(mechanisms)==8*len(a.parent_spans),'local_mechanism_all_local_cases_required')
             explanation={'kind':'axone_local_feedback_mechanism_analysis','schema_version':1,'analysis_complete':True,

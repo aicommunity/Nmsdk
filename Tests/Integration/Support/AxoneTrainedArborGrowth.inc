@@ -148,6 +148,7 @@ TEST_P(AxoneTrainedArborGrowth,RetainsEveryOldTraceAcrossActualPreparedAttachmen
             const auto rollback=AxoneArborAttachment::Apply(current,q);files.Json(name+"-rollback.json",rollback.report);
             Need(!rollback.attached && rollback.physicalRollbackVerified && !rollback.recoveryRequired &&
                 NmsdkTools::IdentifyModel(model.Get())==before,"growth_physical_rollback_not_proved");
+            files.Json(name+"-rollback-after-archive.json",NmsdkTools::ExportAxoneArborArchive(current));
             Need(GrowthWindow(current,c,name+"-rollback","physical_rollback_replay",files)==baseline,"growth_rollback_changed_old_trace");
             env->GetTime().SetTime(0);model->Reset();q.onSectionInstalled={};
             q.onArchive=[&](const std::string& stage,const QJsonObject& archive){files.Json(name+"-"+stage+"-archive.json",archive);};
