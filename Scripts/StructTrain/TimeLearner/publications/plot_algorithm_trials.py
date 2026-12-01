@@ -70,15 +70,20 @@ def _index(output, records, *, observation_root=None):
                 '; '.join(format(v,'.8g') for v in spikes)+' с и отмечены красным пунктиром.'
                 if spikes else 'Выходные импульсы в полном окне не зарегистрированы.')
         pattern='целевой' if row['response'] in ('TP','FN') else 'отвлекающий'
-        recorded=('приведён записанный потенциал сомы' if row['soma_count']==1 else
+        decision=row.get('channel_source','soma')=='lt_potential'
+        recorded=('приведён зарегистрированный сигнал решения низкопороговой зоны' if decision else
+                  'приведён записанный потенциал сомы' if row['soma_count']==1 else
                   'приведены записанные потенциалы участков сомы')
+        curve=('Панели показывают один и тот же сигнал при разных масштабах; ' if decision else
+               'Каждая панель соответствует регистрируемому участку; ')
         description=('На рисунке '+str(i)+' '+recorded+
             ' при предъявлении '+('целевого' if pattern=='целевой' else 'отвлекающего')+
-            ' паттерна '+row['sample_id']+'. Каждая панель соответствует регистрируемому участку; '+
-            'синяя кривая показывает его потенциал, оранжевые линии — фактические входные импульсы '+
+            ' паттерна '+row['sample_id']+'. '+curve+
+            'синяя кривая показывает зарегистрированную величину, оранжевые линии — фактические входные импульсы '+
             'в моменты '+stimuli+' с от первого зарегистрированного входа. '+events+' '+
             'Полное окно сохраняет поздние отклики; шкала положительного потенциала одинакова '+
-            'для одного участка во всех показанных паттернах этого примера.')
+            ('для сигнала решения' if decision else 'для одного участка')+
+            ' во всех показанных паттернах этого примера.')
         label=response_label(row['response'],row['relative_stimulus_times'],spikes)
         caption='Рисунок '+str(i)+' — '+label+' · '+row['sample_id']
         if spikes:
@@ -90,9 +95,14 @@ def _index(output, records, *, observation_root=None):
         else:
             analysis=('Во всём записанном окне от '+format(row['relative_begin'],'.8g')+
                       ' до '+format(row['relative_end'],'.8g')+' с выходных импульсов нет. ')
-        maxima='; '.join(str(j+1)+': '+format(v,'.8g')+' с'
-                         for j,v in enumerate(row['recorded_soma_maximum_times']))
-        if row['soma_count']==1:
+        maximum_times=row['recorded_channel_maximum_times'] if decision else row['recorded_soma_maximum_times']
+        maxima='; '.join(str(j+1)+': '+format(v,'.8g')+' с' for j,v in enumerate(maximum_times))
+        if decision:
+            analysis+=('Наибольшее записанное значение сигнала решения впервые достигнуто в '+
+                format(maximum_times[0],'.8g')+' с от первого входного импульса. '+
+                'Действующий порог '+format(row['decision_threshold'],'.10g')+
+                ' отмечен зелёной штриховой линией. ')
+        elif row['soma_count']==1:
             analysis+=('Наибольший записанный потенциал сомы впервые достигнут в '+
                 format(row['recorded_soma_maximum_times'][0],'.8g')+' с от первого входного импульса. ')
         else:
@@ -101,15 +111,21 @@ def _index(output, records, *, observation_root=None):
         analysis+='Результат по принятому в опыте критерию: '+label.lower()+'.'
         if row['response']=='TP' and 'преждевременный' in label:
             analysis+=' Оконный целевой ответ сопровождается выходом до завершения паттерна; это отдельное ограничение временной избирательности.'
+        image_alt='Сигнал решения с входными импульсами и действующим порогом' if decision else 'Потенциалы участков сомы с входными импульсами'
+        native_detail=''
+        if decision and row.get('native_event_detail'):
+            link=next(p['name']for p in row['native_event_detail']['files']if p['name'].endswith('.png'))
+            native_detail=('<details><summary>Увеличение по зарегистрированным отсчётам</summary>'+
+                '<a href="'+link+'"><img src="'+link+'" alt="Сигнал решения и фактический вход на исходной временной сетке"></a></details>')
         sections.append('<section><h2>'+html.escape(row['title'])+'</h2><p>'+html.escape(description)+
             '</p><figure><a href="'+positive+'"><img src="'+positive+
-            '" alt="Потенциалы участков сомы с входными импульсами"></a><figcaption>'+html.escape(caption)+
+            '" alt="'+image_alt+'"></a><figcaption>'+html.escape(caption)+
             '</figcaption></figure><p class="source">Источник измерений <a href="#source-'+str(i)+'">['+str(i)+']</a>.</p>'+
             '<p>'+html.escape(analysis)+'</p>'+
             '<p><a href="'+positive_svg+'">Векторный рисунок для увеличения</a>.</p>'+
             '<details><summary>Полная перезарядка и временное увеличение</summary><a href="'+complete+'"><img src="'+complete+
-            '" alt="Полный диапазон потенциала и временное увеличение"></a></details>'
-            '</section>')
+            '" alt="Полный диапазон потенциала и временное увеличение"></a></details>'+
+            native_detail+'</section>')
         reference=row['source_observation'];relative=Path(reference['path'])
         require(not relative.is_absolute() and '..' not in relative.parts,
                 'local_observation_path_required')
@@ -117,7 +133,20 @@ def _index(output, records, *, observation_root=None):
         require(observation.is_relative_to(root) and observation.is_file() and
                 observation.stat().st_size==reference['bytes'] and
                 _digest(observation)==reference['sha256'], 'figure_observation_bytes_changed')
-        observation_href=quote(Path(os.path.relpath(observation,output)).as_posix(),safe='/')
+        try:
+            observation_href=quote(Path(os.path.relpath(observation,output)).as_posix(),safe='/')
+        except ValueError:
+            # Windows cannot make a relative path from a local drive to SMB.
+            # Keep a checked viewer copy instead of a broken absolute file URL.
+            import shutil
+            copied=output/'observations'/(row['id']+'.json');copied.parent.mkdir(exist_ok=True)
+            with observation.open('rb') as source, copied.open('xb') as target:
+                shutil.copyfileobj(source,target)
+            require(copied.stat().st_size==reference['bytes'] and _digest(copied)==reference['sha256'] and
+                    _digest(observation)==reference['sha256'],'figure_viewer_copy_changed')
+            row['viewer_observation_copy']=dict(path=copied.relative_to(output).as_posix(),
+                bytes=copied.stat().st_size,sha256=_digest(copied))
+            observation_href=quote(copied.relative_to(output).as_posix(),safe='/')
         source=('Данные опыта '+row['case_id']+'. Проба '+row['trial_id']+', паттерн '+row['sample_id']+
                 '. Частота регистрации '+format(row['frequency_hz'],'.8g')+' Гц. Архив первичных данных: '+
                 row['source_primary']['object']+'. SHA-256: '+row['source_primary']['sha256']+'. ')
@@ -139,7 +168,8 @@ summary{cursor:pointer;padding:8px 0}a{color:#1558a2}@media print{details{displa
     return dict(name=path.name,bytes=path.stat().st_size,sha256=_digest(path))
 
 
-def render(specification, output, *, matplotlib_libs=None):
+def render(specification, output, *, matplotlib_libs=None, channel_source='soma',
+           decision_thresholds=None):
     from ..external_archive import validate_reference
     from ..native_evidence import load, number, require
     if matplotlib_libs is not None:
@@ -148,6 +178,12 @@ def render(specification, output, *, matplotlib_libs=None):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
 
+    require(channel_source in ('soma','lt_potential'), 'scientific_figure_unknown_channel_source')
+    require((channel_source=='soma' and decision_thresholds is None) or
+            (channel_source=='lt_potential' and type(decision_thresholds) is dict and
+             decision_thresholds), 'scientific_figure_explicit_decision_thresholds_required')
+    if decision_thresholds is not None:
+        decision_thresholds={k:number(v) for k,v in decision_thresholds.items()}
     specification=Path(specification).resolve(strict=True)
     spec=load(specification);output=Path(output).resolve()
     require(spec.get('kind')=='timelearner_scientific_trial_figure_sources' and
@@ -209,14 +245,27 @@ def render(specification, output, *, matplotlib_libs=None):
         # This is a consistency check on an explicitly selected illustration,
         # not the production target timing criterion or a recalculated score.
         group=row['case_id'];require(type(group) is str and group,'figure_case_required')
+        if channel_source=='lt_potential':
+            require(observation.get('schema_version')==2 and
+                    type(observation.get('threshold_potential_source')) is dict and
+                    bool(observation['threshold_potential_source'].get('path')) and
+                    all('lt_potential' in sample for sample in samples),
+                    'scientific_figure_recorded_decision_channel_required')
+            require(group in decision_thresholds,'scientific_figure_decision_threshold_missing')
+            # Select an actually recorded column. The original observation and
+            # its soma arrays remain byte-for-byte unchanged and archive-bound.
+            potentials=[[number(sample['lt_potential']) for sample in samples]]
         for channel,values in enumerate(potentials):
             finite=[v for v in values if math.isfinite(v)];key=(group,channel)
+            if channel_source=='lt_potential':finite=finite+[decision_thresholds[group]]
             low,high=limits.get(key,(min(finite),max(finite)))
             limits[key]=(min(low,min(finite)),max(high,max(finite)))
             baseline=values[0]
             response_low,response_high=response_limits.get(key,(baseline,max(finite)))
             response_limits[key]=(min(response_low,baseline),max(response_high,max(finite)))
         prepared.append((row,observation,times,potentials,stimuli,spikes,begin-onset,end-onset))
+    require(decision_thresholds is None or set(decision_thresholds)=={r[0]['case_id'] for r in prepared},
+            'scientific_figure_foreign_threshold_case')
     output.mkdir(parents=True)
     records=[]
     style={'font.family':'DejaVu Sans','font.size':10.5,'axes.titlesize':10.5,
@@ -262,7 +311,10 @@ def render(specification, output, *, matplotlib_libs=None):
                     axis.grid(alpha=.22,linewidth=.5)
                     axis.ticklabel_format(axis='y',style='sci',scilimits=(-3,3),useMathText=True)
                     axis.set_title('Полное окно' if column==0 else 'Масштаб отклика',y=1.,pad=5)
-                    if column==0:axis.set_ylabel('Участок '+str(channel+1)+'\nусл. ед.')
+                    if column==0:axis.set_ylabel('Сигнал решения\nусл. ед.' if channel_source=='lt_potential'
+                                                else 'Участок '+str(channel+1)+'\nусл. ед.')
+                    if channel_source=='lt_potential':
+                        axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
                     if channel+1==count:axis.set_xlabel('Время от первого импульса, с')
                     input_axis=axis.twinx();input_axis.set_ylim(0,1.25);input_axis.set_yticks([])
                     input_axis.vlines(stimuli,0,1,color='#df7b20',linewidth=.9,alpha=.8,zorder=2)
@@ -288,7 +340,10 @@ def render(specification, output, *, matplotlib_libs=None):
                 axis.set_xlim(left,right);axis.set_ylim(low-.05*span,high+.08*span)
                 axis.grid(alpha=.22,linewidth=.5)
                 axis.ticklabel_format(axis='y',style='sci',scilimits=(-3,3),useMathText=True)
-                axis.set_ylabel('Участок '+str(channel+1)+'\nусл. ед.')
+                axis.set_ylabel('Сигнал решения\nусл. ед.' if channel_source=='lt_potential'
+                                else 'Участок '+str(channel+1)+'\nусл. ед.')
+                if channel_source=='lt_potential':
+                    axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
                 if channel==0:axis.set_title('Положительный отклик — полное окно',y=1.,pad=5)
                 if channel+1==count:axis.set_xlabel('Время от первого импульса, с')
                 input_axis=axis.twinx();input_axis.set_ylim(0,1.25);input_axis.set_yticks([])
@@ -300,7 +355,45 @@ def render(specification, output, *, matplotlib_libs=None):
                 path=output/(row['id']+'-positive-full.'+suffix)
                 full.savefig(path,dpi=220);full_paths.append(path)
             plt.close(full)
-            records.append(dict(id=row['id'],case_id=row['case_id'],response=row['response'],
+            native_detail=None
+            if channel_source=='lt_potential':
+                centre=spikes[0] if spikes else peak_times[0]
+                window=(max(left,centre-6/frequency),min(right,centre+6/frequency))
+                indices=[i for i,t in enumerate(times) if window[0]-1e-12<=t<=window[1]+1e-12]
+                require(len(indices)>=2,'scientific_figure_native_detail_requires_samples')
+                local_rows=[[times[i],potentials[0][i],number(observation['samples'][i]['stimulus'])]
+                            for i in indices]
+                detail,detail_axes=plt.subplots(1,2,figsize=(6.35,3.8),squeeze=False)
+                detail.subplots_adjust(left=.13,right=.94,bottom=.22,top=.66,wspace=.42)
+                for column,axis in enumerate(detail_axes[0]):
+                    axis.plot([r[0] for r in local_rows],[r[1] for r in local_rows],
+                        color='#1756a9',linewidth=1.1,marker='o',markersize=3)
+                    low,high=(limits if column==0 else response_limits)[(row['case_id'],0)]
+                    span=max(high-low,abs(low)*.01,1e-8)
+                    axis.set_ylim(low-.05*span,high+.08*span);axis.set_xlim(*window)
+                    axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
+                    for t in spikes:axis.axvline(t,color='#a51b23',linestyle='--',linewidth=1)
+                    axis.set_title('Полный диапазон' if column==0 else 'Положительная область',pad=8)
+                    axis.set_xlabel('От первого импульса, с');axis.grid(alpha=.22,linewidth=.5)
+                    axis.ticklabel_format(axis='x',style='plain',useOffset=False)
+                    if column==0:axis.set_ylabel('Сигнал решения, усл. ед.')
+                    stimulus_axis=axis.twinx()
+                    stimulus_axis.step([r[0] for r in local_rows],[r[2] for r in local_rows],where='post',
+                        color='#df7b20',alpha=.65,linewidth=1)
+                    stimulus_axis.set_ylim(0,1.25);stimulus_axis.set_yticks([0,1])
+                    if column==1:stimulus_axis.set_ylabel('Входной импульс')
+                _checked_heading(detail,heading[:2]+['Увеличение по зарегистрированным отсчётам'],3.8)
+                detail_paths=[]
+                for suffix in ('png','svg'):
+                    path=output/(row['id']+'-native-detail.'+suffix)
+                    detail.savefig(path,dpi=220);detail_paths.append(path)
+                plt.close(detail)
+                native_detail=dict(time_limits=list(window),sample_indices=indices,
+                    recorded_time_lt_stimulus_rows=local_rows,
+                    centre_kind='first_recorded_spike' if spikes else 'first_recorded_global_maximum',
+                    source_sample_count=len(times),no_downsampling=True,
+                    files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p))for p in detail_paths])
+            record=dict(id=row['id'],case_id=row['case_id'],response=row['response'],
                 title=row['title'],trial_id=row['trial_id'],sample_id=row['sample_id'],
                 actual_reset_policy=observation.get('reset_policy'),
                 complete_heading_within_image=True, heading_lines=heading,
@@ -308,14 +401,21 @@ def render(specification, output, *, matplotlib_libs=None):
                 model_revision=row['model_revision'],onset=observation['stimulus_onset'],
                 relative_stimulus_times=stimuli,relative_spike_times=spikes,
                 relative_begin=left,relative_end=right,frequency_hz=frequency,
-                recorded_soma_maximum_times=peak_times,
-                soma_count=count,limits_scope='all declared illustrated trials of this case',
+                channel_source=channel_source,recorded_channel_maximum_times=peak_times,
+                plotted_channel_count=count,soma_count=len(observation['samples'][0]['soma']),
+                limits_scope='all declared illustrated trials of this case',
                 response_limits_scope='right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels',
                 positive_full_view=dict(full_observation_window=True,late_positive_lobes_retained=True,
                     negative_recharge_shown_in_primary_full_window=True,
                     amplitude_limits_shared_with_other_trials_of_case=True,
                     files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p)) for p in full_paths]),
-                data_rescaled=False,files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p)) for p in paths]))
+                data_rescaled=False,files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p)) for p in paths])
+            if channel_source=='soma':record['recorded_soma_maximum_times']=peak_times
+            else:
+                record['decision_threshold']=decision_thresholds[row['case_id']]
+                record['recorded_channel_descriptor']=observation['threshold_potential_source']
+                record['native_event_detail']=native_detail
+            records.append(record)
     result=dict(kind='timelearner_scientific_trial_figures',schema_version=1,
         sources_sha256=_digest(specification),figures=records,renderer='Matplotlib',
         matplotlib_version=matplotlib.__version__,scientific_verdict=None,
@@ -332,8 +432,12 @@ def main(argv=None):
     parser.add_argument('--sources',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--matplotlib-libs',type=Path)
+    parser.add_argument('--channel-source',choices=('soma','lt_potential'),default='soma')
+    parser.add_argument('--decision-thresholds',type=Path)
     args=parser.parse_args(argv)
-    result=render(args.sources,args.output,matplotlib_libs=args.matplotlib_libs)
+    thresholds=json.loads(args.decision_thresholds.read_bytes()) if args.decision_thresholds else None
+    result=render(args.sources,args.output,matplotlib_libs=args.matplotlib_libs,
+                  channel_source=args.channel_source,decision_thresholds=thresholds)
     print(json.dumps(dict(figures=len(result['figures']),visually_reviewed=False)))
 
 
