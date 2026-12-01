@@ -1,0 +1,31 @@
+{
+  "kind": "timelearner_controller_decision_evidence_reference",
+  "schema_version": 1,
+  "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+  "metadata_manifest": {
+    "path": "operations/timelearner/goal-progress-fr1292/metadata-manifest.json",
+    "size": 19226,
+    "sha256": "1cb9f31a5399ed2bb600902409efec5915ceda54fe4d9e3a4554f1a8dc8bbe6a"
+  },
+  "readback_proof": "operations/timelearner/goal-progress-fr1292/timelearner-decision-AB-readback-fr1288/readback-proof.json",
+  "source_projection_directories": [
+    "operations/timelearner/goal-progress-fr1292/timelearner-decision-source-fr1279",
+    "operations/timelearner/goal-progress-fr1292/timelearner-decision-source-fr1280"
+  ],
+  "baseline_root": "af2abee1bbbcd9133b1bed419368b84607476677",
+  "candidate_root": "d21f856a60f2c2d492a49418a95b133956070141",
+  "baseline_pulse": "de113071f18f9be9321a14dc4e1a8fa2537a19f9",
+  "candidate_pulse": "6823c0a16ced411c2568fb644bf88656cc826bec",
+  "baseline_failed_cases": 2,
+  "candidate_targeted_passes": 2,
+  "candidate_full_decision_passes": 162,
+  "skipped": 0,
+  "native_Rdk_storage_scheduler_or_scientific_admission": false,
+  "full_runtime_binary_primary_archival_pending": true,
+  "native_sdk_preparation_20261129": {
+    "reference": "NativeSDKPreparation-20261129.evidence.json",
+    "full_native_admission": false,
+    "matched_scientific_AB_accepted": false,
+    "actual_compilation_started": true
+  }
+}
