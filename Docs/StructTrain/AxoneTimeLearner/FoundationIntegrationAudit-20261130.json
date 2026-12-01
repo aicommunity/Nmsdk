@@ -1,0 +1,44 @@
+{
+  "kind": "axone_foundation_integration_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "scientific_verdict": null,
+  "producer_sha256": "ccafcfbc12097585c9eebe1830df6c2869e98f01b1edeb81633be4bb277f6094",
+  "native_cases": 143,
+  "audited_scope_cases": {
+    "source_binding": 107,
+    "passive_transfer": 36
+  },
+  "input_protocol_id": "P2-P8-foundation-integration-v2",
+  "input_manifest_sha256": "7e132134f98c39bccf5f0eb016215de6ab3e153c8e1750181ac651931a9283d9",
+  "source_analysis_manifest_sha256": "5d23b99f56be5f88be0401accd1abedcf8e0b301819ef36156f0819b8e6caded",
+  "passive_analysis_manifest_sha256": "c98e2b1bab7f43e993dae0387707beb399045a6930eaf3564daa8943390a4225",
+  "passive_reference_analysis_manifest_sha256": "78f5cf62f3a43cbcaaa2a847b5059ba6c9e246af4ed9df3e7157deb5581630a0",
+  "passive_conditions_equal": 20,
+  "passive_samples_checked": 600020,
+  "measured_features_and_csv_sha256_equal": true,
+  "mutation_controls": [
+    {
+      "name": "missing_condition",
+      "rejected": true,
+      "reason": "foundation_passive_primary_or_measured_features_changed"
+    },
+    {
+      "name": "changed_measured_delay",
+      "rejected": true,
+      "reason": "foundation_passive_primary_or_measured_features_changed"
+    },
+    {
+      "name": "changed_primary_hash",
+      "rejected": true,
+      "reason": "foundation_passive_primary_or_measured_features_changed"
+    }
+  ],
+  "subset_native_xml_created": false,
+  "new_figures_required": false,
+  "source_legacy_payload_files": 150,
+  "speedup_claimed": false,
+  "P3_paired_training_complete": false,
+  "P8_complete": false
+}

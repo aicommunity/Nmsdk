@@ -109,7 +109,8 @@ def audit_attempt(folder,case,output,auditor,canonical):
     require(len(files)==len(journal)==budget and [p.stem for p in files]==['probe'+str(i) for i in range(budget)] and
         report['requested_presentations']==report['actual_presentations']==report['complete_physical_windows']==budget,
         'local_actual_budget_or_artifact_inventory')
-    require({p.name for p in folder.iterdir()}=={'attempt.json',*(f'probe{i}.{ext}' for i in range(budget) for ext in ('csv','json'))},
+    extra={'observer-mode.json'} if 'feedback_revision_observers' in case else set()
+    require({p.name for p in folder.iterdir()}=={'attempt.json',*(f'probe{i}.{ext}' for i in range(budget) for ext in ('csv','json'))}|extra,
         'local_extra_or_missing_primary_file')
     feedback=report['feedback_context'];require(feedback['mode']==case['feedback_mode'] and len(feedback['routes'])==m,'local_feedback_mode_changed')
     for route in feedback['routes']:
@@ -240,6 +241,50 @@ def audit_attempt(folder,case,output,auditor,canonical):
         'full_primary_and_typed_physics_audit':True,'local_rule_independently_recomputed':True,
         'trials':[{k:c[k] for k in ('primary_sha256','metadata_sha256','wave_diagnostics')} for c in captures]}
 
+def audit_observer_pairs(folder):
+    pairs=[]
+    for mode in ('Teacher','Activity'):
+        names=['FullReference'+mode+'IdentityTrace','RevisionObserver'+mode+'IdentityTrace']
+        roots=[folder/name for name in names];reports=[read(root/'attempt.json') for root in roots]
+        modes=[read(root/'observer-mode.json') for root in roots]
+        for observed,metadata,report in zip((False,True),modes,reports):
+            checks=metadata['checks'];samples=6*601
+            require(metadata['windows']==6 and metadata['samples_per_window']==601 and metadata['classification_evaluated'] is False and
+                    checks==report['feedback_identity_checks'] and checks['every_sample_checked'] is True and
+                    checks['forced_full_boundary_checks'] is True and
+                    checks['mode']==('revision_observers' if observed else 'full_reference'),'local_observer_mode_changed')
+            counts={key:int(checks[key]) for key in ('route_full_reads','route_cache_hits','teacher_full_reads',
+                    'teacher_cache_hits','full_auxiliary_reads','teacher_normalizations')}
+            require(all(value>=0 for value in counts.values()),'local_observer_negative_counter')
+            if observed:
+                require(counts['full_auxiliary_reads']==1 and counts['route_cache_hits']>samples-6 and
+                        0<counts['route_full_reads']<counts['route_cache_hits'],'local_observer_not_exercised')
+                if mode=='Teacher':
+                    require(counts['teacher_cache_hits']>samples//2 and 0<counts['teacher_normalizations']<120,
+                            'local_teacher_observer_not_exercised')
+            else:
+                require(counts['route_full_reads']==counts['route_cache_hits']==counts['teacher_full_reads']==counts['teacher_cache_hits']==0 and
+                        counts['full_auxiliary_reads']>samples,'local_full_reference_not_exercised')
+        hashes=[]
+        for index in range(6):
+            paths=[root/f'probe{index}.csv' for root in roots]
+            require(paths[0].read_bytes()==paths[1].read_bytes(),'local_observer_changed_primary_samples')
+            hashes.append(sha(paths[0]))
+        require(modes[0]['final_delay_ticks']==modes[1]['final_delay_ticks'],'local_observer_changed_delays')
+        for key in ('state','reason','training_complete','model_epoch','complete_physical_windows','learning_presentations'):
+            require(reports[0][key]==reports[1][key],'local_observer_changed_outcome')
+        journals=[];edits=[]
+        for report in reports:
+            journals.append([{key:value for key,value in entry.items() if key not in ('run_id','trial_id','model_revision')}
+                             for entry in report['journal']])
+            edits.append([{key:value for key,value in entry.items() if key not in ('before_revision','resulting_revision')}
+                          for entry in report['edit_journal']])
+        require(journals[0]==journals[1] and edits[0]==edits[1],'local_observer_changed_rule_or_edit_journal')
+        pairs.append({'feedback':mode.lower(),'windows_per_mode':6,'samples_per_window':601,
+                      'primary_bytewise_equal':True,'numerical_journals_equal':True,'primary_sha256':hashes,
+                      'final_delay_ticks':modes[0]['final_delay_ticks']})
+    return pairs
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','archive-adapter','auditor','output'):parser.add_argument('--'+name,type=Path,required=True)
@@ -258,8 +303,11 @@ def main():
             status['process_closure']=='bound_windows_job_closed' and status['process_evidence']['runtime_provenance']=='loaded_files_captured' and
             status['process_evidence']['cooperative_capture']=='completed','full_captured_local_gate_required')
         gate=data/pointer['attempt_relative'];runtime=read(gate/'runtime.json');contract=read(gate/'source-protocol.json');verdict=read(gate/'result.json')
-        require(contract['kind']=='axone_local_training_contract' and contract['protocol_id'] in ('P5-local-training-v1','P5-local-training-v2') and
-            verdict['expected_cases']==len(contract['expected_test_ids'])==53 and len(contract['cases'])==8,'local_full_inventory')
+        observed=contract['kind']=='axone_local_feedback_observer_contract'
+        expected=61 if observed else 53
+        require((observed and contract['protocol_id']=='P5-local-feedback-observer-v1' or
+            contract['kind']=='axone_local_training_contract' and contract['protocol_id'] in ('P5-local-training-v1','P5-local-training-v2')) and
+            verdict['expected_cases']==len(contract['expected_test_ids'])==expected and len(contract['cases'])==(16 if observed else 8),'local_full_inventory')
         source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
@@ -268,17 +316,26 @@ def main():
         for case in contract['cases']:
             if case['scope']=='Full fixed attempt':result['rows'].append(audit_attempt(folder/case['id'].split('.',1)[1],case,output,auditor,canonical_model_sha256))
         invalid=[]
-        for name,file,reason in (
+        invalid_cases=[
             ('ChangedFeedbackRouteDuringAWindowInvalidatesTheLocalObservation','changed-feedback.json','axone_local_feedback_context_changed'),
-            ('CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation','missing-feedback-reset.json','axone_local_coordinator_must_reset_feedback_nodes')):
+            ('CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation','missing-feedback-reset.json','axone_local_coordinator_must_reset_feedback_nodes')]
+        if observed:
+            invalid_cases += [
+                ('ChangedTeacherDatasetDelayIsRejectedByRevisionObservers','changed-teacher-dataset.json','axone_local_feedback_context_changed'),
+                ('ChangedTeacherPulseWidthIsRejectedByRevisionObservers','changed-teacher-width.json','axone_local_feedback_context_changed'),
+                ('ReboundFeedbackInputIsRejectedByRevisionObservers','rebound-feedback.json','invalid_model_revision'),
+                ('NormalizedTeacherFrequencyStillRequiresActualOneShotState','changed-teacher-one-shot.json','axone_local_teacher_one_shot_control_changed')]
+        for name,file,reason in invalid_cases:
             path=folder/name/file;report=read(path)
             require(report['state']=='InvalidObservation' and report['training_complete'] is False and report['model_epoch']==0 and
                 report['edit_journal']==[] and report['reason']==reason,'local_invalid_feedback_boundary_not_preserved')
             invalid.append({'case':name,'reason':reason,'metadata_sha256':sha(path)})
-        require(len(result['rows'])==5 and sum(row['complete_windows'] for row in result['rows'])==28,'local_full_window_inventory')
+        require(len(result['rows'])==(9 if observed else 5) and
+                sum(row['complete_windows'] for row in result['rows'])==(52 if observed else 28),'local_full_window_inventory')
+        if observed:result['observer_pairs']=audit_observer_pairs(folder)
         require(source_closure(source)==runtime['source_closure'],'local_analysis_changed_sdk')
         result.update(analysis_complete=True,invalid_observations=invalid,input_manifest_sha256=pointer['manifest']['sha256'],
-            source_commit=verdict['source_commit'],native_group_cases=53,audited_physical_cases=8,
+            source_commit=verdict['source_commit'],native_group_cases=expected,audited_physical_cases=16 if observed else 8,
             scope='Five full attempts, 28 raw windows, delivered feedback FIFO, independent event traces and quantized physical batches, frozen/silence/symmetry controls and fresh final residuals. Two invalid-feedback boundary reports. Lease transfer and 45 regression cases retain native assertion scope. No full P5, M=4 convergence or classification claim.')
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     with (output/'result.json').open('x',encoding='utf-8',newline='\n') as stream:

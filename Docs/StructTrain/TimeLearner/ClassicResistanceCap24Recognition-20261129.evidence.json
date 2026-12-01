@@ -1,0 +1,65 @@
+{
+  "kind": "timelearner_Classic_Rs_cap24_actual_recognition_evidence",
+  "schema_version": 1,
+  "source_learned_model_revision": "3645802548ca8fb9c55e027fe3298964dcc99e554eb3aa013f48f586ac2c6ff7",
+  "recognition_model_revision": "a1cdee69357d108ae486950c7a2c2f469ec16ea576e1f689bdbfdfacfa1a8068",
+  "actual_threshold": 0.02544661472514914,
+  "actual_counts": {
+    "TP": 1,
+    "FP": 1,
+    "FN": 0,
+    "TN": 6,
+    "targets": 1,
+    "foils": 7,
+    "target_trials_with_outside_spikes": 0,
+    "accuracy": 0.875,
+    "target_hit_rate": 1.0,
+    "foil_response_rate": 0.14285714285714285
+  },
+  "actual_spikes_not_offline_prediction": true,
+  "complete_observations": 8,
+  "protocol": "historical_same_matrix",
+  "training_outcome": "budget_exhausted",
+  "independent_evaluation": false,
+  "source_training_run_catalog": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-28/M40-Classic-Rs-cap24-training-analysis-source-fr1258.json",
+    "sha256": "84748ab95de97370d630c1a4c431606c37b55d7971d1f0e5ce550c071a2182d9",
+    "size": 2464
+  },
+  "metadata_manifest": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/metadata-manifest.json",
+    "size": 88125,
+    "sha256": "3dd8b51dad14525f9b542974ffe9f79ca9276368d55aa78ac714ae746189d2d0"
+  },
+  "metadata_objects": {
+    "actual_terminal": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-native-next-read-17-fr1318.json",
+      "size": 1940,
+      "sha256": "ab9d60d360e372089d288173e8cb5317dc0cf83a54f207bdd56cc8de24ff8526"
+    },
+    "bound_actual_event_times": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-cap24-timing-read-fr1339.json",
+      "size": 7537,
+      "sha256": "ee93c7c6d452ece4ad1b1663bd876089ae43a859ec6a4893b6255a64a7b98b15"
+    }
+  },
+  "temporal_report_and_primary_publication": {
+    "host": "17",
+    "attempt": "fr1331",
+    "controls": "/media/user/Data/TimeLearnerRefactor/requests/Classic-Rs-cap24-recognition-publication-fr1331",
+    "control_commit": "75477d2d3d89ba1991716b025474436cb9afd33c",
+    "output": "/media/user/Data/TimeLearnerRefactor/readbacks/Classic-Rs-cap24-recognition-publication-fr1331",
+    "complete": false,
+    "manual_visual_acceptance": false,
+    "independent_primary_reader_accepted": true,
+    "independent_primary_reader_catalog": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/Classic-Rs-cap24-primary-independent-fr1407.json",
+      "size": 4071,
+      "sha256": "0705f13dcc80edcad040f293f1b9c58611030a4cd22f52d9d46c1fd9d967d094"
+    },
+    "independently_restored_members": 23702,
+    "independently_audited_baseline_and_candidate_observations": 16
+  },
+  "full_original_training_campaign_outer_closure_complete": false,
+  "scientific_verdict": null
+}

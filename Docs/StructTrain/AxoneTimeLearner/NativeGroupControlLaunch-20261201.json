@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\native-group-control-01\u0027\n$rootCommit=\u002781fd8c94f94458ffc55f9117ff47cf6ae66ca53f\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15NativeGroupControl-v1.ps1\u0027\n$sealSha=\u0027843435cca079d3e352438e263990e8d6efc3eb23e59ebdb9bb0c86dd15e436b5\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$state=@{kind=\u0027axone_native_group_control_sequence\u0027;schema_version=1;root_commit=$rootCommit;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;\n    native_controls_complete=$false;independent_physical_parity_accepted=$false;scientific_matrix_complete=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 $producer -RootCommit $rootCommit -SealSha256 $sealSha *\u003e \"$output\\controller.log\"\n    $state.complete=$true;$state.native_controls_complete=$true;$state.independent_physical_parity_accepted=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_native_group_control_launch",
+    "seal_sha256":  "843435cca079d3e352438e263990e8d6efc3eb23e59ebdb9bb0c86dd15e436b5",
+    "process_id":  4880,
+    "root_commit":  "81fd8c94f94458ffc55f9117ff47cf6ae66ca53f",
+    "process_creation_utc":  "2026-12-01T01:38:42.5591740Z",
+    "producer_sha256":  "20ea69f707825eb0df85ba328f524910c372c0d546a925a471b8ed64fb8ba486",
+    "launch_producer_sha256":  "ed0c6e11c291c9737ee4be1226691b7d73e9a2b228e925eaf2f3ab32102c45cd"
+}

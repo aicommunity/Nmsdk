@@ -1,0 +1,376 @@
+{
+  "kind": "axone_local_m4_foundation_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "root_commit": "e68402ad6e3842f8aab413a8687c1e2f76e255bd",
+  "models_executed": false,
+  "native_build_started": false,
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-training-v1.json",
+      "raw_sha256": "bc0e57a24827da9dbd48e471c6b180ffb47a18a8d3b7a810a494fbc2d92c1f1c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span25_f20000.json",
+      "raw_sha256": "fe439b8d61f955142a548f034e218bbaef104a76609fd01e6c34dae6ced2c6aa"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/canonical-pilot-v1/span25_c25pf_ns_b128.json",
+      "raw_sha256": "c9749d7c43ea02759aaf9b8b11dd53b4e0f9495246fed2c62911b31b129f0f56"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+      "raw_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_common_input_corpus.py",
+      "raw_sha256": "7dd984c0d7fc6519b740e7a49c1976c65d218a536c157080a5327180dd4963f9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/corpus.json",
+      "raw_sha256": "b39c9b2393dc999136ad77ed3117a797bb935e5933bb1ca68deb430a4fa6d045"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/conditions.json",
+      "raw_sha256": "fb99f216552d28121382fb8d39ac1814ca876bd02584228706249d6f4854bf96"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_managed.json",
+      "raw_sha256": "65981ed079af66ae27aad95f7af692a90feadb98762ecfef4d1dd761db27b81e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_teacher_plastic.json",
+      "raw_sha256": "9c12c0024379f605acbb6bd08a2e9deccf664d91283d9bddabfbad5ef274a985"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_teacher_frozen.json",
+      "raw_sha256": "d09dbcd2d01b2aafa692e009fd5e30843e97953365d600197fdf65238064f3c3"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_activity_plastic.json",
+      "raw_sha256": "8a35e63c8eed6b763bc63b658f0d086cdca3935951da9d23c43905497a0c0302"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_activity_frozen.json",
+      "raw_sha256": "afd387e3f02873e730020e73a720b4ce710629cb98ec13fd4f8827e8a624e2e2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/hetero_managed.json",
+      "raw_sha256": "a2eaa77cc74520db61cc90edfd6518975b924a1ca8c528b46a9413fe353ddb22"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/hetero_teacher_plastic.json",
+      "raw_sha256": "8911e0317c6a313bc93ed04a7b44989a421998f8b2308f32cc0be925bb72ca76"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/hetero_teacher_frozen.json",
+      "raw_sha256": "2acbbbcb8c265b15061affc43b22be7a80f72f63f4aee813ba687f9dd80385c3"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/hetero_activity_plastic.json",
+      "raw_sha256": "52fa5e09a56cf6ef0a7864d071a61546608fc8947099b3b9d716ca7793c947fc"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/hetero_activity_frozen.json",
+      "raw_sha256": "62f628e40c1c309ea27bb51c952ffc8fedd87cc383c1dc8e5e5b09650ae0076d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/aligned_teacher_frozen.json",
+      "raw_sha256": "d8852663cd098cb96755bee87ca6442d9893b5e0f4fc7d156f865b893520e78f"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "raw_sha256": "35342eaca8b9644a178ba8c0025563db0f95245b5b8c4cf1ae716f525a253fa2"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedPilot.cpp",
+      "raw_sha256": "f6e94ee6ce245bad0f411f910a3674cd1099d61cbddcac6ba14d0625eb3f405f"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneStudyArtifacts.h",
+      "raw_sha256": "f52434d773ad9584707e4e55369bd25de87d57eb4dc4320db295e85f4bb24620"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/ConsoleLikeInit.h",
+      "raw_sha256": "cda88745ef1a917a125dca92d69c72ba1aabfba7f949b2d1bb557861109b4f02"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "raw_sha256": "5acdeb1832ae9c53de403dc2f920c38bd9a5cc7ecac858d28e57d2ae51a7f627"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_local_m4_contract.py",
+      "raw_sha256": "8461bebb1c60481b34d32fcb5d685e1983d2f91a4aa51940a09c08af9794d018"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "raw_sha256": "6566eafeb177a806edf882183ad571a5731617d7a1e397bb08555889870ba851"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "raw_sha256": "4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf43815e15447d34fce"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15LocalM4Study.ps1",
+      "raw_sha256": "ff591706dfb55fa3b30f089580bd0ce9d0844bc830e12ce9e7021c93066097cb"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LocalM4Study.py",
+      "raw_sha256": "698431554f00b7f32a03954216dee72fdc83ba4d10e2ae1abe53eafaad291d37"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LocalTraining.py",
+      "raw_sha256": "babeadbd0ba230693ef72fcbc4d669d93dcb8f2a509c77ed6624a3a2dd569a43"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalTraining.py",
+      "raw_sha256": "ba181a0c6afbd351b683876d5cb29453ccb04dbb2c4fabc80d65c1bf97e77b44"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py",
+      "raw_sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeProbeCost.py",
+      "raw_sha256": "9e44216c70835064b70e0b8f2819bfdd4909a885add34c78f1b10825d0bac1a4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "raw_sha256": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/LocalM4ComparisonProtocol.ru.md",
+      "raw_sha256": "982006be8177efc1141cf140fbfc9ac5838decc7705273111c965cf7fd02f419"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "raw_sha256": "15e16b2d1a44c66cf707d5004694e3dc37d7da93c42b8b6ff835c3d9e9f8e95a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "raw_sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetBase.cpp",
+      "raw_sha256": "3f52aa67dc41e75be5df240e2c017e16527b9e87c6d3ebb3ea6018ca87708238"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "raw_sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.h",
+      "raw_sha256": "07b5e9e3601b33209f262911b867be9e5a5403838b41bf12cb871e97a3095419"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp",
+      "raw_sha256": "da4d583ca36178074b0dca1f9fc3be72a8c3efe940e579a4d8d18c7ba8dfbb89"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.h",
+      "raw_sha256": "00a8db580568f12b7ef91bed9333b5d954893c4bc5ff88200646b1ad3fe670fe"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.cpp",
+      "raw_sha256": "27341470de265f11ebd6a4fe9ee7889e1dd4374a60f0018fa65107be9bf586dc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "raw_sha256": "6b964459dfb260aa7b1b17a57f73852ae5278913bf12fe882bd9ad3fd8ff37ea"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "raw_sha256": "cf799a3dec1ae5da7fba4b4b665b17272ce4873eda5ed997ec253a10b8cf3b03"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "raw_sha256": "7bb655694196ab40d5c32c03edba8d42adda68ec595ccc7b9f90042f156ba000"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "raw_sha256": "5faf8ab81202a2eeaf01d5f52e8e4d4481b3bb9877a06c68699debad7704ec9a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "raw_sha256": "4decaa79ffb1e7e71cc239506ef89848310ffcb1804908f1127f8e8d0bde2968"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "raw_sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "raw_sha256": "8b2898cc41907a5c6015e57275b1e59e467c36b0337b9a8dd8e2338e4d648025"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-local-m4-evaluation-source-v1.json",
+      "raw_sha256": "b7c728f242f22f9c27bff92a1c246e51be35a90104b5257f418d99a632db62d8"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/conditions.json",
+      "raw_sha256": "f5c26727208a025f2790c1e4c98332dc98546e3a4d437147778c3beb4f411afd"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/uniform_managed.json",
+      "raw_sha256": "397ef608b7c49b7ec6d588b90b6f2ba7a9073f5e4daeedcd70224896bdfb8328"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/uniform_teacher_plastic.json",
+      "raw_sha256": "2e2ba5372966112a30d92d78aadb420b6c504c53406cb4a46df7447c13918b46"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/uniform_teacher_frozen.json",
+      "raw_sha256": "20a8f49f87ac5ec8bea67d653cbed4dcfd3e1b0915a578f2b8f98450f8775717"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/uniform_activity_plastic.json",
+      "raw_sha256": "a3210bbb90233b60bb5a4b81d456033b8a61e06d04f3b185593d46829a60b143"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/uniform_activity_frozen.json",
+      "raw_sha256": "5bedcfe9af4d6e707fff5296fac8226acaa18bb7c1aaee28a18bb692d55fcb52"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/hetero_managed.json",
+      "raw_sha256": "81f39db512090965deb7db6255b959f963cfcde0893108f280cbd53e33491db2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/hetero_teacher_plastic.json",
+      "raw_sha256": "a5c3eed10def1d3d1136eba87867ce174e598cde5aeda77f7370418d5c8749cf"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/hetero_teacher_frozen.json",
+      "raw_sha256": "7f6851a5ff4d5c171568505ada3c65b458a27146c0a930d561891a9114080154"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/hetero_activity_plastic.json",
+      "raw_sha256": "c122c89a46382be2a041e60805b7c48031812bb533172ddea4ccc250b7c10cd9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/hetero_activity_frozen.json",
+      "raw_sha256": "e6f83a9e6f136d4ac8c6f90a2c26c4b0134d240465366b06d65289571bf8acdf"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/local-m4-evaluation-v1/aligned_teacher_frozen.json",
+      "raw_sha256": "6fcd8564cb6398281ecfe5096ce9fd407825ee2121d3531db55c2baeaa20c74c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_local_m4_evaluation_contract.py",
+      "raw_sha256": "2f493f038195f6ec1349e378639f6fcfc0dd210605df713b792a8ea0ec66352a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15LocalM4Evaluation.py",
+      "raw_sha256": "200eeb52e955d84d37529bb56014f8b5a545917366e22ae89c447d5b8ae0c4de"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LocalM4Evaluation.py",
+      "raw_sha256": "f1285f0483ca40b4aa7145b970cb44a8ff2eabf4b00aafd4500fb5f5b2074565"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Replay-Server15LocalM4CalibrationReader.py",
+      "raw_sha256": "3ff127585eb58d65a05f265ab78741b97a9ceb0eff0246ef8f42a87df7337b72"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15LocalM4Evaluation.ps1",
+      "raw_sha256": "1fa3abafc0e9593d216d0a8f569d119bda580fdc25c98bfe9eb2857266523daa"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/model_identity.py",
+      "raw_sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/LocalM4EvaluationProtocol.ru.md",
+      "raw_sha256": "c96d7be606adef4ab22b86ba2badc5cab9a2f4322289f8c39fa26da3ff601f7a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp",
+      "raw_sha256": "5b98d7d032c579b404f08ab36e8298a2b50e039d9818e10e84a5ca1325fe3e45"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "raw_sha256": "89693cadd2eb287277229bd39d6e2d0c11409ad9498076420df4abf1188a8b8c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp",
+      "raw_sha256": "9c17ff264e092a8290f35055a9ca2d61f95291a6c6e2a9333c2823d4cc325dcc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneThresholdCalibration.cpp",
+      "raw_sha256": "caf967b29260f77756b23db1dc9651f862c4e5e29dba6ac1dfe2c90ed2d76d54"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationProposal.cpp",
+      "raw_sha256": "7205afe1669a839cd6490142b367f682eff2feb64db230afd6622a45737aaff5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationAssessment.cpp",
+      "raw_sha256": "96efd822453db7be88f354b839523ca2ac97d3333abe7728fccd59b7dd2254ae"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeThresholdCalibrationTransaction.h",
+      "raw_sha256": "e11122693164164825fab201fc227b165e1d79e08639d189a35046a466c652e2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15LocalM4Foundation.py",
+      "raw_sha256": "7d4b461a7758d53baa105d1d3fe565d1c771543b2a7daef24f5243914c490907"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Read-Server15CanonicalControlParameters.py",
+      "raw_sha256": "614adf383f842bab07c94453cb3b8b172d64669f95753c3461d571ff45020aeb"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P2-P8-foundation-integration-v2.json",
+      "raw_sha256": "c6f7ea7f07fc5233510f8f9fb63c3755aa8ea96da32c5ab799071aeaa9126090"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.h",
+      "raw_sha256": "98b26d5f2c33087d5ed7fc646812fac272939cf69d6ef5b06708f399776583cc"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.cpp",
+      "raw_sha256": "4e1b6135bbfe75843368efdae1d8a29030305063b56eb00a75e2e550e6f8f4b2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "raw_sha256": "71c071ff8843fe24b3ee35ca168476ef1cb54d2af1621df8c638cb0aabf87635"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/CanonicalControlParameterCorrection-20261130.ru.md",
+      "raw_sha256": "445df20a86eb8ff7f1743bf85408ec6aa9902b028a305af4046b2bff722b245e"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/CanonicalControlParameterReadback-20261130.json",
+      "raw_sha256": "48678f052c0d46df1f479a5bb1a2a9b2c3b614d973af72ffe9f88cdfdd9673f0"
+    }
+  ],
+  "producer_sha256": "7d4b461a7758d53baa105d1d3fe565d1c771543b2a7daef24f5243914c490907",
+  "modules": {
+    "Bin": "74ef30a0beb70312052db61360149b29cceb011a",
+    "Libraries/Nmsdk-PulseLib": "2e43ef714adecaf2e4887c395c55349b82ff3c0e",
+    "Rdk": "3bbb34c8d660411685760c9e5afbc4a949570bd7"
+  },
+  "protocols": {
+    "P5-local-m4-training-v4.json": "7fa21083e41fa914b83db4034ab05f1a014b764aeaca93328f8a3a4a451ee74d",
+    "P6-local-m4-evaluation-source-v4.json": "79f47ae217bb690504c8ed46943c2a42620f6c57ddb724a2ccd3386d66876377"
+  },
+  "staged": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Validate-Server15LocalM4Study-foundation-v3.ps1",
+      "sha256": "ff591706dfb55fa3b30f089580bd0ce9d0844bc830e12ce9e7021c93066097cb"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15Attempt-local-m4-foundation-v3.py",
+      "sha256": "4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf43815e15447d34fce"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Validate-Server15LocalM4Evaluation-v4.ps1",
+      "sha256": "1fa3abafc0e9593d216d0a8f569d119bda580fdc25c98bfe9eb2857266523daa"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15Attempt-local-m4-evaluation-v4.py",
+      "sha256": "4bfaccb99da3eb1ce7a5eb99d76e44033687d0a11135edf43815e15447d34fce"
+    }
+  ],
+  "declared_training_cases": 12,
+  "evaluation_without_training_rejected": "unsupported_axon_native_contract"
+}

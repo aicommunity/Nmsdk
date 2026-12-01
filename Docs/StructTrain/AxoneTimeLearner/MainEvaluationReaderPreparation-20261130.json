@@ -1,0 +1,125 @@
+{
+  "kind": "axone_main_evaluation_reader_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "new_main_native_execution_verified": false,
+  "source_root_commit": "68f03cf3ffb8ed17607592e2143e7e1dc9462847",
+  "producer_sha256": "98862ec9175322d87886f01563f49b37898e3acfa87e598f660b2bc8d7214db1",
+  "scope": "All original pilot evaluation data; one declared old label correction. No new-main execution or neurophysiological condition is claimed.",
+  "native_manifest_sha256": "e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02",
+  "actual_windows": 317,
+  "actual_samples": 9510317,
+  "independent_counts": {
+    "TP": 1,
+    "FP": 7,
+    "FN": 0,
+    "TN": 249,
+    "target_trials_with_outside_spikes": 0
+  },
+  "historical_counts": {
+    "TP": 1,
+    "FP": 0,
+    "FN": 0,
+    "TN": 7,
+    "target_trials_with_outside_spikes": 0
+  },
+  "calibration": {
+    "confirmed": true,
+    "state": "Confirmed",
+    "threshold": 0.05386613827520881,
+    "lower_bound": 0.04982655733609917,
+    "upper_bound": 0.057905719214318446,
+    "target_minimum_inside": 0.057905719214318446,
+    "target_maximum_outside": 0.027983115915098333,
+    "foil_maximum_full": 0.04982655733609917
+  },
+  "terminal_packet_extra_test_windows": 85,
+  "cold_target_replay_all_samples_equal": true,
+  "old_label_corrections": [
+    {
+      "id": "cal16",
+      "recorded_post_finish_threshold": 0.05386613827520881,
+      "observed_threshold": 1.0,
+      "physical_evidence_sha256": "7c42ea936ebfd7de7b3f12e3840ab3bd70c17a2fa4b9c38f0324eea8d61b9992",
+      "observation_sha256": "4b4ec9dc6ced0d6f917b071b7314f15cb9540463e72fa47b4096b5e45a547d17",
+      "scope": "one known original index label; actual physical snapshot and pre-edit controller journal agree; primary data unchanged"
+    }
+  ],
+  "archive_checks": [
+    {
+      "sha256": "1558ddc437bfea13e6a006d7f900a0a8b8af4d989eb262ff0af377a81cb7cb33",
+      "typed_graph_sha256": "7a895786dd2ed2d0d783b750a7e574e15e743752ccbf686c1ab6d9b137d641f1",
+      "nodes": 178,
+      "class_images": 39,
+      "matches_final_training_nodes": true,
+      "training_attested": false,
+      "dynamic_checkpoint": false,
+      "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+    },
+    {
+      "sha256": "50c63f49163da704e6aa372dc5b6c75d31920c4bcd7ed8e417dc2f7d9f5c0bb7",
+      "typed_graph_sha256": "3d8a997bcb647e73dd1328596d3a2f0e70ec113fd792b68826a75c9304d9c045",
+      "nodes": 178,
+      "class_images": 39,
+      "matches_final_training_nodes": true,
+      "training_attested": false,
+      "dynamic_checkpoint": false,
+      "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+    }
+  ],
+  "mutation_controls": [
+    {
+      "name": "false_source_history",
+      "rejected": true,
+      "reason": "canonical_invalid_event_history"
+    },
+    {
+      "name": "false_comparator_sample",
+      "rejected": true,
+      "reason": "canonical_native_observation_does_not_match_raw"
+    },
+    {
+      "name": "false_sampling_threshold",
+      "rejected": true,
+      "reason": "canonical_window_threshold_index_disagrees_with_snapshot"
+    },
+    {
+      "name": "false_measured_threshold_proposal",
+      "rejected": true,
+      "reason": "m4_eval_threshold_not_actual_comparator"
+    },
+    {
+      "name": "evaluation_reordered",
+      "rejected": true,
+      "reason": "main_eval_declared_window_order"
+    }
+  ],
+  "synthetic_acceptance_controls": [
+    {
+      "training_complete": false,
+      "calibration_confirmed": false,
+      "false_claim_rejected": true
+    },
+    {
+      "training_complete": false,
+      "calibration_confirmed": true,
+      "false_claim_rejected": true
+    },
+    {
+      "training_complete": true,
+      "calibration_confirmed": false,
+      "false_claim_rejected": true
+    },
+    {
+      "training_complete": true,
+      "calibration_confirmed": true,
+      "false_claim_rejected": true
+    }
+  ],
+  "details": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-evaluation-reader-source-tests-01\\analysis.json",
+    "bytes": 311720,
+    "sha256": "ce8fcd34cdc0e454d3691bf568532e9a647f961c99849b0a11ab4e0138283d9a"
+  }
+}

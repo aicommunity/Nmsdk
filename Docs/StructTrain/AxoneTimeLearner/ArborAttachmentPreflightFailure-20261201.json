@@ -1,0 +1,32 @@
+﻿{
+    "schema_version":  1,
+    "kind":  "axone_arbor_attachment_preflight_failure",
+    "observed_utc":  "2026-11-30T21:51:54.1440527Z",
+    "source_commit":  "b7b6b8dc65067adb4b5c52170f50f9cc8ccfe943",
+    "models_executed":  false,
+    "build_result":  {
+                         "kind":  "axone_server15_build_result",
+                         "schema_version":  1,
+                         "configure_exit":  0,
+                         "preflight_exits":  [
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+                                                     "exit_code":  1
+                                                 }
+                                             ],
+                         "build_exit":  null,
+                         "deployment_exit":  null,
+                         "completed":  false,
+                         "error":  "Object preflight failed: Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj (1)",
+                         "finished_utc":  "2026-11-30T21:44:12.3840518Z"
+                     },
+    "native_attempt_created":  false,
+    "compiler_errors":  [
+                            "C:\\Projects\\nmsdk-axone-sdks\\b7b6b8dc\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp(393): error C2362: initialization of \u0027gtest_msg\u0027 is skipped by \u0027goto gtest_label_testthrow_393\u0027",
+                            "C:\\Projects\\nmsdk-axone-sdks\\b7b6b8dc\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp(393): error C2045: \u0027gtest_label_testthrow_393\u0027: label redefined",
+                            "C:\\Projects\\nmsdk-axone-sdks\\b7b6b8dc\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp(393): error C2362: initialization of \u0027gtest_msg\u0027 is skipped by \u0027goto gtest_label_testthrow_393\u0027",
+                            "C:\\Projects\\nmsdk-axone-sdks\\b7b6b8dc\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp(665): error C2039: \u0027InitializeNative\u0027: is not a member of \u0027NmsdkTools\u0027",
+                            "C:\\Projects\\nmsdk-axone-sdks\\b7b6b8dc\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp(665): error C3861: \u0027InitializeNative\u0027: identifier not found"
+                        ],
+    "build_manifest_sha256":  "aa2b75c3488e0c9006b5790df7de58f4997aa726019dd74896e7b07c803986f0"
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "axone_preliminary_completed_case_readback",
+  "schema_version": 1,
+  "models_executed_by_readback": false,
+  "native_group_accepted": false,
+  "independent_training_audit_complete": false,
+  "source_root_commit": "0a8795faaffcb0b01921334ae2c899b70ce8da05",
+  "data_root_on_server15": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "native_attempt_relative": "NativeChecks/p5-local-span25-full-0a8795fa-01",
+  "cases": [
+    {
+      "id": "span25_uniform_managed",
+      "study_relative": "native-gate/native/AxoneAllSpansLocalM4/span25_uniform_managed/study.json",
+      "study_bytes": 26218,
+      "study_sha256": "dabd41b72dd5d523188bc0bc7972f5d09e81f07ed38eabe4f17fe9f7a8b3f5f5",
+      "complete": true,
+      "presentations": 14,
+      "state": "Exact",
+      "training_complete": true,
+      "final_delay_ticks": [540, 455, 293, 40]
+    },
+    {
+      "id": "span25_uniform_teacher_plastic",
+      "study_relative": "native-gate/native/AxoneAllSpansLocalM4/span25_uniform_teacher_plastic/study.json",
+      "study_bytes": 316065,
+      "study_sha256": "0bbe4b9e95a3e60cb39ccea71bee9ead4d50004985ceb39073e4419fd9cb5c84",
+      "complete": true,
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "training_complete": false,
+      "final_delay_ticks": [284, 284, 284, 40]
+    }
+  ]
+}

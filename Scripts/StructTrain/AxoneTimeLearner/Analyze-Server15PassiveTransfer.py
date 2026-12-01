@@ -120,6 +120,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','archive-adapter','gate-helper','output'):parser.add_argument('--'+name,type=Path,required=True)
     for name in ('archive-id','archive-adapter-sha256','gate-helper-sha256'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--combined-foundation',action='store_true')
     args=parser.parse_args();sys.dont_write_bytecode=True
     require(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     require(sha(args.archive_adapter.read_bytes())==args.archive_adapter_sha256 and sha(args.gate_helper.read_bytes())==args.gate_helper_sha256,
@@ -130,9 +131,15 @@ def main():
     result={'kind':'passive_dendritic_transfer_analysis','schema_version':1,'analysis_complete':False,'model_executed':False,
         'scientific_verdict':None,'producer_sha256':sha(Path(__file__).read_bytes())}
     try:
-        gate,contract,pointer=helper.native_gate(data,args.gate_pointer,36,adapter,args)
-        require(contract['kind']=='passive_dendritic_transfer_contract' and contract['protocol_id']=='P3-passive-transfer-v5','passive_contract_changed')
+        native_count=143 if args.combined_foundation else 36
+        gate,contract,pointer=helper.native_gate(data,args.gate_pointer,native_count,adapter,args)
+        input_protocol_id=contract['protocol_id']
         runtime=read(gate/'runtime.json');source=Path(runtime['windows_source_root']).resolve(strict=True);sys.path.insert(0,str(source))
+        if args.combined_foundation:
+            scopes=module(Path(__file__).with_name('foundation_contract.py'),'foundation_passive_scope')
+            contract=scopes.scope_contract(contract,'passive_transfer',source)
+        require(contract['kind']=='passive_dendritic_transfer_contract' and contract['protocol_id']==
+            ('P2-P8-foundation-integration-v2/passive_transfer' if args.combined_foundation else 'P3-passive-transfer-v5'),'passive_contract_changed')
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
         from Scripts.StructTrain.TimeLearner.native_evidence import measured_wave_plateaus
@@ -235,7 +242,9 @@ def main():
             require(short['delay_map_eligible'],'passive_short_reference_not_usable')
             row['measured_extra_peak_delay_s']=None if not row['delay_map_eligible'] else row['soma'][0]['peak_delay_from_source_s']-short['soma'][0]['peak_delay_from_source_s']
         require(source_closure(source)==runtime['source_closure'],'passive_analysis_changed_sdk')
-        result.update(analysis_complete=True,input_manifest_sha256=pointer['manifest']['sha256'],rows=checked,mutation_controls=controls,
+        result.update(analysis_complete=True,native_cases=native_count,audited_scope_cases=36,
+            input_protocol_id=input_protocol_id,scope_protocol_id=contract['protocol_id'],
+            input_manifest_sha256=pointer['manifest']['sha256'],rows=checked,mutation_controls=controls,
             channel_layout_rejections=rejections,legacy_regression_cases=6,feature_boundary_checks=feature_checks,
             source_windows=20,all_actual_samples_checked=600020,comparison_tolerances_unchanged=True,
             scope='Measured single-pulse passive-cable stencil; not training, burst-wave assignment or classifier evaluation. Missing/clipped peaks are retained, without extrapolating a delay.')

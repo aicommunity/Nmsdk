@@ -1,0 +1,31 @@
+﻿{
+    "schema_version":  1,
+    "kind":  "axone_arbor_transaction_queue_preparation",
+    "builds_started":  false,
+    "powershell_files_parsed":  3,
+    "source_commit":  "91d1ae14d5a5b3eca6dd5146ae64daa0dd2ec447",
+    "prepared_utc":  "2026-11-30T20:42:50.9510238Z",
+    "records":  [
+                    {
+                        "powershell_parser_passed":  true,
+                        "sha256":  "017d6ef81b5e9ac847a56ce898303abb408eac0eb33760c4d877ad49f08243f5",
+                        "name":  "Validate-Server15ArborTransaction-v1.ps1"
+                    },
+                    {
+                        "powershell_parser_passed":  true,
+                        "sha256":  "60d50ab34b4c56fafa32a9a124b8b2c6fb15aad629fd150825f98d67625f3270",
+                        "name":  "Launch-Server15ArborTransaction-v1.ps1"
+                    },
+                    {
+                        "powershell_parser_passed":  true,
+                        "sha256":  "316028de16ec99197d597a82b7272f7fa3e6cabf9d77890b30bb83788a787ae5",
+                        "name":  "Cancel-Server15ArborFoundationWait-v1.ps1"
+                    },
+                    {
+                        "sha256":  "b5f41a387b843851b4a144f7861f35f39b8ac2460c026cc10b1d85348a4a4130",
+                        "name":  "Seal-Server15Attempt-arbor-transaction-v1.py"
+                    }
+                ],
+    "parent_control":  "long-stream-readout-admission-01",
+    "models_executed":  false
+}

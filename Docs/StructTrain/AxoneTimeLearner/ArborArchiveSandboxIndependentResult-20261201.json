@@ -1,0 +1,80 @@
+﻿{
+    "kind":  "axone_arbor_archive_sandbox_compact_result",
+    "schema_version":  1,
+    "observed_utc":  "2026-11-30T23:36:48.2070660Z",
+    "analysis_id":  "arbor-archive-sandbox-fd4d786b-diagnostic-01",
+    "analysis_manifest_sha256":  "4a297a4e1a5154b7cb6999e7cf1057c8d03e0d89ef471a80d301c4d32c520f4b",
+    "integrity_readback_verified":  true,
+    "analysis_complete":  true,
+    "overall_native_gate_passed":  false,
+    "full_P8_accepted":  false,
+    "source_commit":  "fd4d786bbddd3f9d7ea1bbe9761751100a5ef7b2",
+    "reader_source_commit":  "038091b7b66b7159a914b788209135a7103d5fa0",
+    "producer_sha256":  "ce53dd4721322ec7f17949ec0ccff97c8d23db8dff1b272532ae95f9dcbdf8a7",
+    "native_manifest_sha256":  "085bbb0b74d3b120625d8aa74edf6420dba32805084cad17f02ad6b295b9743f",
+    "selected_native_cases":  25,
+    "selected_trace_cases":  13,
+    "raw_windows":  30,
+    "raw_samples":  18030,
+    "scalar_values_checked":  486810,
+    "input_scope":  {
+                        "M":  2,
+                        "source_isi_s":  [
+                                             0.01,
+                                             0.08
+                                         ],
+                        "frequency_hz":  2000,
+                        "samples_per_window":  601
+                    },
+    "mutation_checks":  [
+                            {
+                                "id":  "false_source_sample",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "missing_last_sample",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "nonuniform_clock",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "false_equal_replay",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "archive_checksum",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "primary_output_role_relabelled",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "false_complete_window",
+                                "rejected":  true
+                            }
+                        ],
+    "figures_id":  "arbor-archive-sandbox-fd4d786b-figures-01",
+    "figures_manifest_sha256":  "6cdbf9ee23f77785ef7a2e846423e2d787d3b32e8b8492ba66844088306d6434",
+    "figures":  [
+                    {
+                        "path":  "arbor-archive-sandbox.png",
+                        "bytes":  154222,
+                        "sha256":  "f154dabd8616d5befe5d66a858bf6c5dd8e611d8e37c7b98b4f5c91327de3731"
+                    },
+                    {
+                        "path":  "arbor-archive-sandbox.pdf",
+                        "bytes":  32268,
+                        "sha256":  "c3d09d2a69fe262968c67934be28ae3ee9c536c7153b7ec5a5bb9c9be7e5e60f"
+                    }
+                ],
+    "maximum_absolute_difference":  {
+                                        "after_import":  0.0,
+                                        "private_environment":  0.0,
+                                        "working_without_another_reset":  0.0
+                                    },
+    "unselected_groups_not_independently_audited":  true,
+    "lifecycle_rejection_assertions_independently_recomputed":  false
+}

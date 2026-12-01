@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$output=\u0027C:\\Projects\\nmsdk-axone-control\\arbor-attachment-engineering-03\u0027\n$state=@{kind=\u0027axone_arbor_attachment_engineering_sequence\u0027;schema_version=1;root_commit=\u0027fd4d786bbddd3f9d7ea1bbe9761751100a5ef7b2\u0027;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;native_execution_only=$true;independent_analysis_complete=$false;full_P8_completed=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15ArborAttachment-v3.ps1\u0027 -RootCommit \u0027fd4d786bbddd3f9d7ea1bbe9761751100a5ef7b2\u0027 -SealSha256 \u0027b5f41a387b843851b4a144f7861f35f39b8ac2460c026cc10b1d85348a4a4130\u0027 *\u003e \"$output\\controller.log\"\n    $state.complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_arbor_attachment_engineering_launch",
+    "seal_sha256":  "b5f41a387b843851b4a144f7861f35f39b8ac2460c026cc10b1d85348a4a4130",
+    "process_id":  8628,
+    "root_commit":  "fd4d786bbddd3f9d7ea1bbe9761751100a5ef7b2",
+    "process_creation_utc":  "2026-11-30T22:06:31.7783910Z",
+    "producer_sha256":  "f6895eed3671b0cbd679c9839ada8161f88b03dba0391528a3dd3734f0dde2ce",
+    "launch_producer_sha256":  "51e06fd86b8448e2375b62dcde5d6464851486994c42b40ee8e0864aefb48cfe"
+}

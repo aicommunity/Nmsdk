@@ -1,0 +1,68 @@
+{
+  "kind": "timelearner_cold_mode_matrix_admission_and_started_execution",
+  "schema_version": 1,
+  "native_library_tests": {
+    "baseline": {
+      "observed": 34,
+      "passed": 32,
+      "failed_ids": [
+        "BoundedTrainingN1LocalTurn.OneRemainingCompleteProbePairCanMeasureAnAlternativeResistance",
+        "BoundedTrainingN1LocalTurn.SmallCandidateLimitDoesNotDisableNormalizationOfALateTimingReadyGeometry"
+      ],
+      "skipped": 0,
+      "source": {
+        "path": "operations/timelearner/goal-progress-fr1401/timelearner-native-cold-metadata-fr1400/gate-baseline-xml.xml",
+        "size": 38903,
+        "sha256": "6d1dc604345d87ee4c4affe0fe6eef5f7d9157e4abfdac2f56caa13fe84eaf6c"
+      }
+    },
+    "candidate": {
+      "observed": 34,
+      "passed": 34,
+      "failed_ids": [],
+      "skipped": 0,
+      "source": {
+        "path": "operations/timelearner/goal-progress-fr1401/timelearner-native-cold-metadata-fr1400/gate-candidate-xml.xml",
+        "size": 12011,
+        "sha256": "478bd707f2cde6f3e970681255b4d8bdea967c0222512ae262be7e2c4e879b4f"
+      }
+    }
+  },
+  "native_library_integration_subset_accepted": true,
+  "native_binary_and_full_test_primary_archival_complete": false,
+  "coordinator_source": {
+    "root_commit": "90aac27beee6a284c4baa81424df194ca059dd11",
+    "path": "Scripts/StructTrain/TimeLearner/linux_cold_mode_matrix.py",
+    "sha256": "3c71663f6ca5e3ef2ed2fe40853eabd8fc15cd061433dda49b8db4b628f78e24"
+  },
+  "controls_commit": "dbd608662f740297b033d71745106ca3f552d2e7",
+  "controls": "/home/user/timelearner-refactor/controls/Cold-mode-matrix-Rs-quota-fr1392",
+  "output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-mode-matrix-Rs-quota-fr1392",
+  "metadata": "/home/user/timelearner-refactor/readbacks/Cold-mode-matrix-Rs-quota-fr1392",
+  "data_storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+  "data_root_is_canonical_M40_archive": false,
+  "six_native_initial_graphs_matched": true,
+  "two_native_Ns2_controls_verified": true,
+  "initial_graph_ids": {
+    "Classic": "5c97864335ce7cc91a3bcd071514e2bceb8b88e38aa122e055d8306881450964",
+    "Branch": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+  },
+  "native_cold_Train_started": true,
+  "active_case": "candidate-Classic-Rs",
+  "actual_native_kernel_binding": {
+    "kind": "timelearner_contained_binding",
+    "schema_version": 1,
+    "request_sha256": "a2be0fc2855597b36e3f1265cdf31ce21e96e58ae52b935b305338206cd4e764",
+    "unit": "timelearner-baba13f3-edd4-4f16-ba9c-d3f32cbff018.service",
+    "invocation_id": "1ec0796683e34d049fb6f5321879e622",
+    "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-baba13f3-edd4-4f16-ba9c-d3f32cbff018.service",
+    "initial_main_pid": 4006577,
+    "initial_start_ticks": "548291044",
+    "sha256": "bd9147a77fd23a7dd8bd4277714b1e8a1baf98aca08f88a74acb7393a4661cb9"
+  },
+  "cold_Train_complete": false,
+  "cold_scientific_AB_accepted": false,
+  "source_history_audit_and_actual_Test_pending": true,
+  "full_mode_matrix_accepted": false,
+  "scientific_verdict": null
+}

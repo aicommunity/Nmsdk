@@ -1,0 +1,251 @@
+{
+  "kind": "timelearner_mode_matrix_readiness_snapshot",
+  "schema_version": 1,
+  "utc": "2026-11-29T00:17:53.698995+00:00",
+  "full_mode_matrix_accepted": false,
+  "accepted_full_plan_stages": [
+    0
+  ],
+  "native_SDK": {
+    "source": {
+      "path": "operations/timelearner/goal-progress-fr1373/timelearner-native-build-publication-poll-11-fr1370.json",
+      "size": 1417,
+      "sha256": "ced72e174f5528bcaeecd84c0f8ec2553e5aa3992ce4dc80bd072cd4681024e0"
+    },
+    "outcome": {
+      "execution": "completed",
+      "validity": "valid",
+      "full_native_SDK_variants_built": 2,
+      "source_profiles_exact_and_immutable": true,
+      "native_component_tests_executed": false,
+      "scientific_worker_admitted": false,
+      "new_Train": false
+    },
+    "frozen_source_profiles": 2,
+    "old_and_new_native_integration_result_not_yet_accepted": true
+  },
+  "native_gate": {
+    "source": {
+      "path": "operations/timelearner/goal-progress-fr1373/timelearner-current-auxiliary-handles-11-fr1370.json",
+      "size": 611,
+      "sha256": "34f5bb40aa732598fb635ceccdbcc35c77d886fae7459618f0e072e441c0904b"
+    },
+    "terminal": null,
+    "failure": null,
+    "process_observed": true,
+    "declared_cases_per_variant": 34
+  },
+  "frozen_model_matrices": {
+    "12": {
+      "utc": "2026-11-29T00:15:30.762347+00:00",
+      "folder": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244",
+      "coordinator_live": true,
+      "complete_main_conditions": 4,
+      "counts": {
+        "long-r0-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r0-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        }
+      },
+      "case_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-matrix-status-12-fr1370.json",
+        "size": 3785,
+        "sha256": "25f26c3c938f653ca4fbf41ab3e62a8206a5d4b7b114e5d8a25ee9482fd86af5"
+      },
+      "native_process_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-native-handles-12-fr1370.json",
+        "size": 1529,
+        "sha256": "9d7938106d85f1b39211a4a0ee774133238a375ffc782c87574b3e8a1da3d0f0"
+      },
+      "active_phases": [
+        "short-r0-reset"
+      ],
+      "independent_scientific_conditions": true
+    },
+    "8": {
+      "utc": "2026-11-29T00:15:30.227931+00:00",
+      "folder": "D:/Projects/TimeLearnerWorker/jobs/Win8-Branch-cadence-fr1228",
+      "coordinator_live": true,
+      "complete_main_conditions": 13,
+      "counts": {
+        "long-r0-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r0-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r2-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r2-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r3-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r3-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r4-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r4-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r5-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r5-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r6-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        }
+      },
+      "case_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-matrix-status-8-fr1370.json",
+        "size": 44510,
+        "sha256": "c032b0eb152bc90fe4ab609bc34bd1d95fb46f60a84f51de8b73ffa664fa937e"
+      },
+      "native_process_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-native-handles-8-fr1370.json",
+        "size": 779,
+        "sha256": "7b2b338a5cbea6c376bf7a37ef5f91b6134ce416dafb28c57d01a33c12efd020"
+      },
+      "active_phases": [
+        "long-r6-preserve"
+      ],
+      "independent_scientific_conditions": true
+    },
+    "14": {
+      "utc": "2026-11-29T00:11:39.061799+00:00",
+      "folder": "C:/Projects/TimeLearnerWorker/jobs/Win14-Classic-cadence-fr1281",
+      "coordinator_live": true,
+      "complete_main_conditions": 2,
+      "counts": {
+        "long-r0-preserve-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r0-reset-result.json": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        }
+      },
+      "case_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-matrix-status-14-fr1370.json",
+        "size": 6027,
+        "sha256": "ad5a91e2ee5c1f547e9875b99a9e4c5337d20c74a5047e66880d10c65e689d42"
+      },
+      "native_process_source": {
+        "path": "operations/timelearner/goal-progress-fr1373/timelearner-native-handles-14-fr1370.json",
+        "size": 775,
+        "sha256": "4ada1b72d6a92411a8d8c82d3ad4d99932a5331713ffe59d2f8cf487bdabd99f"
+      },
+      "active_phases": [
+        "long-r1-reset"
+      ],
+      "independent_scientific_conditions": false
+    }
+  },
+  "remaining_cold_matrix": [
+    "Classic, synapse-count normalization",
+    "Classic, resistance normalization",
+    "Branch, synapse-count normalization",
+    "Branch, resistance normalization"
+  ],
+  "readiness_conditions": [
+    "effective declared initial model and physical profile",
+    "matched remaining conditions and explicit budgets",
+    "native integration and before/after cold training for changed Rs search",
+    "actual full Train history, model transfer, fixed evaluation"
+  ],
+  "independent_blocks_may_run_in_parallel": true,
+  "does_not_require": [
+    "8/8",
+    "Exact convergence",
+    "final DOCX",
+    "all unrelated fixes completed"
+  ],
+  "unrelated_archive_staging": {
+    "source": {
+      "path": "operations/timelearner/goal-progress-fr1373/timelearner-current-auxiliary-handles-17-fr1370.json",
+      "size": 1572,
+      "sha256": "a667757ec85030e4d78663f62c99ca333f8bce9bd252ad33026e67311d54377e"
+    },
+    "complete": false,
+    "failure": "[Errno 2] No such file or directory: '/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/Classic-Rs-cap24-staged-native-primary-fr1367.json'",
+    "archive_objects_not_recomputed": true,
+    "not_a_global_mode_matrix_blocker": true
+  },
+  "scientific_verdict": null
+}

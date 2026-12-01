@@ -1,0 +1,77 @@
+﻿{
+    "compiler_errors":  [
+                            "C:\\Projects\\nmsdk-axone-sdks\\7af40dbf\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborSandbox.cpp(131): error C2039: \u0027BreakLinks\u0027: is not a member of \u0027RDK::UContainer\u0027",
+                            "C:\\Projects\\nmsdk-axone-sdks\\7af40dbf\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborReadout.cpp(123): error C2059: syntax error: \u0027public\u0027",
+                            "C:\\Projects\\nmsdk-axone-sdks\\7af40dbf\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborReadout.cpp(123): error C2513: \u0027unsigned __int64\u0027: no variable declared before \u0027=\u0027"
+                        ],
+    "build_manifest_sha256":  "c70fc1c659b27ff5a955d4d7a3de208528173ada3b566653f03081c01f121acc",
+    "schema_version":  1,
+    "kind":  "axone_arbor_attachment_preflight_failure",
+    "models_executed":  false,
+    "build_result":  {
+                         "kind":  "axone_server15_build_result",
+                         "schema_version":  1,
+                         "configure_exit":  0,
+                         "preflight_exits":  [
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneTimeLearner.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneLocalTraining.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronAxoneTimeLearner.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NAxoneTreeChain.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneDelayAuthority.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneTreeDependencies.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborSandbox.cpp.obj",
+                                                     "exit_code":  1
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborReadout.cpp.obj",
+                                                     "exit_code":  1
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneSharedDelayTransaction.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborAttachment.cpp.obj",
+                                                     "exit_code":  0
+                                                 }
+                                             ],
+                         "build_exit":  null,
+                         "deployment_exit":  null,
+                         "completed":  false,
+                         "error":  "Object preflight failed: Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborSandbox.cpp.obj (1), Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborReadout.cpp.obj (1)",
+                         "finished_utc":  "2026-11-30T21:59:17.8509674Z"
+                     },
+    "source_commit":  "7af40dbf404b3056bf23eccc6435b1d4dd789dac",
+    "native_attempt_created":  false
+}

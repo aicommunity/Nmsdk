@@ -191,4 +191,44 @@ TEST(CandidateWindowPolicy,SingleInputArithmeticDoesNotClaimNativeTrainSupport) 
 TEST(CandidateWindowPolicy,UnknownStatusNameRemainsUnknown) {
     EXPECT_STREQ(CandidateWindowComputationStatusName(static_cast<Status>(999)),"unknown");
 }
+void DeclareEnvelope(Fixture& f,std::uint64_t last) {
+    f.policy.schemaVersion=2;f.policy.policyId="declared-native-envelope-window-v2";
+    f.policy.coordinateMode="declared_native_frame_interval";
+    for(auto& p:f.policy.inputs) {p={};p.hardLastFrame=last;p.maximumWindowFrames=last+1;}
+}
+TEST(CandidateWindowPolicy,DeclaredEnvelopeDoesNotAssumeTheScaledReferenceMaximum) {
+    for(const auto frequency:{2000u,20000u}) {
+        Fixture f;const auto last=frequency==2000?3600u:36000u;
+        f.seed.firstFrame=f.seed.lastFrame=frequency==2000?27u:298u;
+        f.seed.referenceFrameCount=last+1;f.current.declaredMaximumSamples=last+5;
+        f.seed.grid.frequencyHz=f.current.grid.frequencyHz=frequency;DeclareEnvelope(f,last);
+        Window(f.Compute(),0,last);
+    }
+}
+TEST(CandidateWindowPolicy,DeclaredEnvelopeRetainsPhysicalFeatureCountsAfterEdits) {
+    Fixture f;f.C0();DeclareEnvelope(f,300);f.current.parameters[0].length=5;
+    f.current.parameters[1].synapses=4;f.current.parameters[0].resistance=90.;
+    f.current.capacitance->membraneScales["Dendrite1_1"]=1.1;
+    const auto r=f.Compute();Window(r,0,300);EXPECT_EQ(r.lengthChange,3u);EXPECT_EQ(r.synapseCountChange,2u);
+    EXPECT_EQ(r.resistanceChanges,1u);EXPECT_EQ(r.capacitanceChanges,1u);EXPECT_EQ(r.shiftFrames,0);EXPECT_EQ(r.uncertaintyFrames,0u);
+}
+TEST(CandidateWindowPolicy,DeclaredEnvelopeRejectsIgnoredPredictionFactors) {
+    for(auto member:{&CandidateInputWindowPolicy::delayFramesPerSegment,&CandidateInputWindowPolicy::baseLeftGuardFrames,
+        &CandidateInputWindowPolicy::baseRightGuardFrames,&CandidateInputWindowPolicy::lengthGuardFrames,
+        &CandidateInputWindowPolicy::synapseCountGuardFrames,&CandidateInputWindowPolicy::resistanceChangeGuardFrames,
+        &CandidateInputWindowPolicy::capacitanceChangeGuardFrames}) {
+        Fixture f;DeclareEnvelope(f,300);f.policy.inputs[0].*member=1;Rejected(f.Compute(),Status::InvalidSpecification);
+    }
+}
+TEST(CandidateWindowPolicy,DeclaredEnvelopeNeverClipsToAnIncompleteRecordOrAcceptsAMissingSeed) {
+    Fixture f;DeclareEnvelope(f,300);f.current.declaredMaximumSamples=300;Rejected(f.Compute(),Status::InvalidSpecification);
+    f.current.declaredMaximumSamples=400;f.seed.firstFrame=0;Rejected(f.Compute(),Status::InvalidSpecification);
+    f.seed.firstFrame=60;f.policy.inputs[0].maximumWindowFrames=300;Rejected(f.Compute(),Status::InvalidSpecification);
+}
+TEST(CandidateWindowPolicy,LegacyTwentyKhzReferenceOffsetStillRejectsTheOldOvershoot) {
+    Fixture f;f.seed.firstFrame=f.seed.lastFrame=298;f.seed.referenceFrameCount=36001;
+    f.seed.grid.frequencyHz=f.current.grid.frequencyHz=20000;f.current.declaredMaximumSamples=36005;
+    for(auto& p:f.policy.inputs) {p={};p.baseLeftGuardFrames=270;p.baseRightGuardFrames=35730;p.hardLastFrame=36000;p.maximumWindowFrames=36001;}
+    Rejected(f.Compute(),Status::OutsideEnvelope);
+}
 }

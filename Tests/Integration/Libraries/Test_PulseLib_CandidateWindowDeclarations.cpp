@@ -47,6 +47,17 @@ TEST(CandidateWindowDeclarations,Protocol5RoundtripPreservesExplicitReferenceWin
     const auto c=wire["composite_measurement"].toObject();EXPECT_TRUE(c.contains("reference_input_windows"));
     EXPECT_FALSE(c.contains("input_windows"));EXPECT_EQ(c["candidate_window_policy"].toObject()["inputs"].toArray().size(),2);
 }
+TEST(CandidateWindowDeclarations,DeclaredEnvelopeRoundtripKeepsReferenceCaptureAndExactExplicitBounds) {
+    auto p=DeclaredProtocol();auto& policy=p.candidateWindowMeasurement->candidateWindowPolicy;
+    policy.schemaVersion=2;policy.policyId="declared-native-envelope-window-v2";policy.coordinateMode="declared_native_frame_interval";
+    for(auto& row:policy.inputs) {row={};row.hardLastFrame=400;row.maximumWindowFrames=401;}
+    const auto wire=EncodeVerificationProtocol(p);EXPECT_EQ(DecodeVerificationProtocol(wire),p);
+    auto invalid=policy;invalid.inputs[0].baseRightGuardFrames=1;
+    EXPECT_THROW(EncodeCandidateWindowPolicy(invalid),std::invalid_argument);
+    invalid=policy;invalid.inputs[0].maximumWindowFrames=400;
+    EXPECT_THROW(EncodeCandidateWindowPolicy(invalid),std::invalid_argument);
+    EXPECT_EQ(p.candidateWindowMeasurement->referenceInputWindows[0].beginOffset,.009);
+}
 TEST(CandidateWindowDeclarations,Protocol4KeepsItsFixedWindowWire) {
     auto p=DeclaredProtocol();const auto c=*p.candidateWindowMeasurement;p.schemaVersion=4;p.candidateWindowMeasurement.reset();
     CompositeMeasurementContract fixed;fixed.contextPolicy=c.contextPolicy;fixed.geometryPolicy=c.geometryPolicy;

@@ -1,0 +1,267 @@
+﻿{
+    "kind":  "axone_p5_span25_independent_summary",
+    "schema_version":  1,
+    "observed_utc":  "2026-11-30T22:02:21.5374086Z",
+    "analysis_id":  "p5-local-span25-full-0a8795fa-01-analysis-03",
+    "analysis_manifest_sha256":  "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70",
+    "integrity_readback_verified":  true,
+    "analysis_complete":  true,
+    "native_cases":  11,
+    "actual_training_windows":  1052,
+    "actual_training_samples":  31561052,
+    "classification_evaluated":  false,
+    "calibration_and_test_executed":  false,
+    "producer_sha256":  "68a79e3c4e9b663116e5083c3cf91b249089f387d790e29ec6e28296a8aa279c",
+    "reader_source_commit":  "ebe73005a0da134be5e1e5810caa726bce8381b3",
+    "native_pointer_sha256":  "380979424f552b7a7a96eaf67ecbf87de39821d0f0756dbc57226fe164837153",
+    "history_cache_semantics":  {
+                                    "scope":  "native_cache_at_window_end",
+                                    "legacy_exact_code_registered":  true,
+                                    "code_records":  {
+                                                         "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp":  "9cc9ecd0d61288c63d04546780c1450df869dcc830e1f24de6a6bbf601083416",
+                                                         "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp":  "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972",
+                                                         "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp":  "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+                                                     },
+                                    "cumulative_source_events":  "observation.stimuli cross-checked against complete raw source fronts",
+                                    "source_rows_validated":  1052,
+                                    "teacher_rows_validated":  512
+                                },
+    "mutation_checks":  [
+                            {
+                                "id":  "false_local_event_increment",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "false_raw_source",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "false_actual_batch_readback",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "stale_nonempty_source_end_cache",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "unknown_history_cache_scope",
+                                "rejected":  true
+                            },
+                            {
+                                "id":  "unregistered_unlabelled_history_cache",
+                                "rejected":  true
+                            }
+                        ],
+    "conditions":  [
+                       {
+                           "id":  "span25_uniform_managed",
+                           "method":  "managed",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "uniform",
+                           "presentations":  14,
+                           "state":  "Exact",
+                           "exact":  true,
+                           "initial_ticks":  [
+                                                 40,
+                                                 40,
+                                                 40,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               540,
+                                               455,
+                                               293,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_uniform_teacher_plastic",
+                           "method":  "physical_teacher",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "uniform",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 40,
+                                                 40,
+                                                 40,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               284,
+                                               284,
+                                               284,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_uniform_teacher_frozen",
+                           "method":  "physical_teacher",
+                           "plasticity_enabled":  false,
+                           "initial_state_id":  "uniform",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 40,
+                                                 40,
+                                                 40,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               40,
+                                               40,
+                                               40,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_uniform_activity_plastic",
+                           "method":  "receiver_activity",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "uniform",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 40,
+                                                 40,
+                                                 40,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               40,
+                                               40,
+                                               40,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_uniform_activity_frozen",
+                           "method":  "receiver_activity",
+                           "plasticity_enabled":  false,
+                           "initial_state_id":  "uniform",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 40,
+                                                 40,
+                                                 40,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               40,
+                                               40,
+                                               40,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_hetero_managed",
+                           "method":  "managed",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "hetero",
+                           "presentations":  14,
+                           "state":  "Exact",
+                           "exact":  true,
+                           "initial_ticks":  [
+                                                 100,
+                                                 140,
+                                                 220,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               540,
+                                               455,
+                                               293,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_hetero_teacher_plastic",
+                           "method":  "physical_teacher",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "hetero",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 100,
+                                                 140,
+                                                 220,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               284,
+                                               284,
+                                               284,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_hetero_teacher_frozen",
+                           "method":  "physical_teacher",
+                           "plasticity_enabled":  false,
+                           "initial_state_id":  "hetero",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 100,
+                                                 140,
+                                                 220,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               100,
+                                               140,
+                                               220,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_hetero_activity_plastic",
+                           "method":  "receiver_activity",
+                           "plasticity_enabled":  true,
+                           "initial_state_id":  "hetero",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 100,
+                                                 140,
+                                                 220,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               100,
+                                               140,
+                                               220,
+                                               40
+                                           ]
+                       },
+                       {
+                           "id":  "span25_hetero_activity_frozen",
+                           "method":  "receiver_activity",
+                           "plasticity_enabled":  false,
+                           "initial_state_id":  "hetero",
+                           "presentations":  128,
+                           "state":  "OutsideTolerance",
+                           "exact":  false,
+                           "initial_ticks":  [
+                                                 100,
+                                                 140,
+                                                 220,
+                                                 40
+                                             ],
+                           "final_ticks":  [
+                                               100,
+                                               140,
+                                               220,
+                                               40
+                                           ]
+                       }
+                   ]
+}

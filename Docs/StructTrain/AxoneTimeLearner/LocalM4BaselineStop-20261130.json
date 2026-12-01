@@ -1,0 +1,54 @@
+{
+  "kind": "axone_local_m4_completed_reference_stop",
+  "schema_version": 1,
+  "complete": true,
+  "execute_requested": true,
+  "job_terminated": true,
+  "native_attempt": "local-m4-full-076e0260-01",
+  "root_commit": "076e0260e18ee2c1fbfcb40d5bd808868ee4ce65",
+  "full_p5_group_accepted": false,
+  "model_replayed": false,
+  "recorded_utc": "2026-11-30T16:24:49.930917+00:00",
+  "producer_sha256": "4de09581c3736e3e63d716996eae64d5d54d4cc2aec14dacf206a840e3194ca4",
+  "validation_complete": true,
+  "completed_reference_cases": [
+    {
+      "id": "uniform_managed",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\local-m4-full-076e0260-01\\native-gate\\native\\AxoneLocalM4\\uniform_managed\\study.json",
+        "bytes": 26182,
+        "sha256": "c345f47a4452be4de3ae00686eab4208164a6677465040030603db2dd02c3b2c"
+      },
+      "windows": 14
+    },
+    {
+      "id": "uniform_teacher_plastic",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\local-m4-full-076e0260-01\\native-gate\\native\\AxoneLocalM4\\uniform_teacher_plastic\\study.json",
+        "bytes": 316029,
+        "sha256": "6e4373536005d8ce3ed3f9bdbc1f4ba45721c5383045df8553d6a5a2fd4a26d9"
+      },
+      "windows": 128
+    }
+  ],
+  "request": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\local-m4-full-076e0260-01\\native-gate\\process\\request.json",
+    "bytes": 15332,
+    "sha256": "e241d94d2db9fc55817e41b14a38c2ff10300e666e9b9c86905d4492ab91a9c6"
+  },
+  "job_name": "Local\\TimeLearner-ef13d7b1-de9c-4c0b-8656-a5cb7f72f772",
+  "job_members_before": [
+    1044,
+    8684
+  ],
+  "native_creation_unix_ms": 1796049994219,
+  "between_window_files_seconds": 42.021060960629924,
+  "forecast_local_1024_windows_seconds": 43029.56642368504,
+  "forecast_is_completed_series_measurement": false,
+  "reason": "Complete engineering references retained; supersede infeasible six-hour combined pilot before validated feedback-observer optimization.",
+  "job_members_after": [],
+  "exit_code_requested": 1223,
+  "standard_supervisor_left_alive_for_closure": true,
+  "original_files_modified": false,
+  "finished_utc": "2026-11-30T16:24:50.086577+00:00"
+}

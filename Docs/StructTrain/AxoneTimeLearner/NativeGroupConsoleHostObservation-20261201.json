@@ -1,0 +1,47 @@
+{
+  "main_pid": 14172,
+  "live_members": [
+    {
+      "pid": 14172,
+      "running": true,
+      "identity": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "creation_filetime": "134405603973805159"
+      }
+    },
+    {
+      "pid": 256,
+      "running": true,
+      "identity": {
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134405603974061184"
+      }
+    }
+  ],
+  "post_exit_job_pids": [
+    [
+      256
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "wrapper_result": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-3b72a553-6377-4ba9-af0c-eed93e51bf5c",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "descendants_at_main_exit": [],
+    "reason": "main_exited",
+    "wall_seconds": 0.6699161999858916
+  },
+  "models_executed": false
+}

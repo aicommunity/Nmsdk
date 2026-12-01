@@ -1,0 +1,105 @@
+{
+  "kind": "dendritic_main_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_build_started": false,
+  "native_cpp_tests_run": false,
+  "source_root_commit": "862de3d7a0422578373e65aa1dc1305fa2514e5e",
+  "producer_sha256": "4019ecba4beb7c2acf7b7e79ba99f3ade0d522a0f04904f5c3e03db1ca55551a",
+  "source_modules": {
+    "Bin": "6f15f34a6710aa0c52ee3c4c49e5191015c82a02",
+    "Libraries/Nmsdk-PulseLib": "af4377d709d9a5eacb3ee47d13b29a179761d108",
+    "Rdk": "5c68c5c87461e242c7291fa1e653c3e8591135b7"
+  },
+  "generated_files": 523,
+  "generated_bytes": 3089037,
+  "maximum_file_bytes": 737314,
+  "bitwise_replay": true,
+  "method_counts": {
+    "classic": 260,
+    "branch": 260
+  },
+  "unbound_conditions_rejected": 520,
+  "synthetic_bound_domains_validated": 520,
+  "mutation_controls": [
+    {
+      "name": "scalar_budget",
+      "rejected": true,
+      "reason": "dendritic_main_composite_budget_mismatch"
+    },
+    {
+      "name": "target_only",
+      "rejected": true,
+      "reason": "dendritic_main_intervention_contract_mismatch"
+    },
+    {
+      "name": "source_scope",
+      "rejected": true,
+      "reason": "dendritic_main_intervention_contract_mismatch"
+    },
+    {
+      "name": "pure_carrier_claim",
+      "rejected": true,
+      "reason": "dendritic_main_intervention_contract_mismatch"
+    },
+    {
+      "name": "lost_resources",
+      "rejected": true,
+      "reason": "dendritic_main_resources_unbound"
+    }
+  ],
+  "budget_table": [
+    {
+      "physical_packet_limit": 128,
+      "packets_per_group": 6,
+      "maximum_groups": 21,
+      "reference_logical_probes": 4,
+      "search_logical_probes": 17,
+      "fresh_final_logical_probes": 4,
+      "reference_physical_cost_if_complete": 24,
+      "fresh_final_physical_cost_if_complete": 24,
+      "unusable_packet_remainder": 2,
+      "all_auxiliary_windows_count": true
+    },
+    {
+      "physical_packet_limit": 512,
+      "packets_per_group": 6,
+      "maximum_groups": 85,
+      "reference_logical_probes": 4,
+      "search_logical_probes": 81,
+      "fresh_final_logical_probes": 4,
+      "reference_physical_cost_if_complete": 24,
+      "fresh_final_physical_cost_if_complete": 24,
+      "unusable_packet_remainder": 2,
+      "all_auxiliary_windows_count": true
+    },
+    {
+      "physical_packet_limit": 2048,
+      "packets_per_group": 6,
+      "maximum_groups": 341,
+      "reference_logical_probes": 4,
+      "search_logical_probes": 337,
+      "fresh_final_logical_probes": 4,
+      "reference_physical_cost_if_complete": 24,
+      "fresh_final_physical_cost_if_complete": 24,
+      "unusable_packet_remainder": 2,
+      "all_auxiliary_windows_count": true
+    }
+  ],
+  "total_declared_physical_limit": 926720,
+  "total_full_group_capacity": 925680,
+  "cpp_admission_cases_declared_not_run": 9,
+  "source_only_scope": "No native model or main training execution. Memory envelope and export scalability remain unmeasured.",
+  "package": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-dendritic-source-preparation-01\\main-dendritic-training-source-v1.zip",
+    "bytes": 1123389,
+    "sha256": "0bff9398455d0e883bfd25c6e1f7a46158bd4a9d0df2d39e1bea7fd0163c09a8"
+  },
+  "source_record_count": 1925,
+  "full_preparation": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-dendritic-source-preparation-01\\preparation.json",
+    "bytes": 481646,
+    "sha256": "ad49992ddf08eb0bb81d18527e98707172abe6f368167dc4af027dd52581967a"
+  }
+}
