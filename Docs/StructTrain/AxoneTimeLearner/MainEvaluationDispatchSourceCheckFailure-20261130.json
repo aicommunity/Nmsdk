@@ -1,0 +1,32 @@
+{
+  "kind": "axone_main_evaluation_dispatch_source_check",
+  "schema_version": 1,
+  "complete": false,
+  "models_executed": false,
+  "native_controller_started": false,
+  "P6_evaluation_accepted": false,
+  "root_commit": "743a617b5b07afe5267aa3e246eccda4cc3348f8",
+  "producer_sha256": "d6d75212930d78d26f392dbb16bbde528d8a7ee0985b353bffeb7a55a2ef1f15",
+  "checks": [
+    {
+      "id": "accept_real_nine_case_P4_v4",
+      "passed": true,
+      "manifest_sha256": "ba9d51d227354ee780620c5f25858c4fd76995f7bd49896413f33eab42eebcec"
+    },
+    {
+      "id": "accept_real_nine_case_P6_v7_actual_prefix",
+      "passed": true,
+      "manifest_sha256": "8d550aa46f41d65d049d672ac3cae92768a93d481c210eab1b7427409a8408cd"
+    },
+    {
+      "id": "reject_P4_as_P6_admission",
+      "passed": true
+    },
+    {
+      "id": "reject_P6_as_P4_admission",
+      "passed": true
+    }
+  ],
+  "error": "wrong_rejection_reason:reject_old_P6_for_changed_CPP:main_eval_binding_library_tree_changed:Libraries/Nmsdk-PulseLib",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Check-Server15MainEvaluationDispatch-v1.py\", line 73, in main\n    with redirect_stdout(io.StringIO()):action()\n                                        ~~~~~~^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Check-Server15MainEvaluationDispatch-v1.py\", line 70, in <lambda>\n    ('reject_old_P6_for_changed_CPP',lambda:evaluation.declaration_admission(CANDIDATE,ROOT,'fb3d668121eb8342a1738aab334d40469a2c33fd',DATA,p6,seal,generator),\n                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\main-evaluation-dispatch-source-check-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\bind_main_axone_evaluation.py\", line 69, in declaration_admission\n    h.need(old_tree==new_tree,'main_eval_binding_library_tree_changed:'+module);trees[module]=new_tree\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\main-evaluation-dispatch-source-check-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 21, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: main_eval_binding_library_tree_changed:Libraries/Nmsdk-PulseLib\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Check-Server15MainEvaluationDispatch-v1.py\", line 74, in main\n    except (RuntimeError,ValueError) as error:need(str(error).startswith(prefix),'wrong_rejection_reason:'+name+':'+str(error))\n                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Check-Server15MainEvaluationDispatch-v1.py\", line 32, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: wrong_rejection_reason:reject_old_P6_for_changed_CPP:main_eval_binding_library_tree_changed:Libraries/Nmsdk-PulseLib\n"
+}
