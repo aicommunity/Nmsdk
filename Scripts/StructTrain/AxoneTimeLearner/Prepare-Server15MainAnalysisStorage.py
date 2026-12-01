@@ -39,15 +39,18 @@ def main():
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/68-main-matrix-dispatch',
         'work/axone_timelearner/69-main-matrix-controller',
         'work/axone_timelearner/75-scientific-group-admission',
-        'work/axone_timelearner/76-main-native-group'),default=BRANCH)
+        'work/axone_timelearner/76-main-native-group',
+        'work/axone_timelearner/77-main-group-controller'),default=BRANCH)
     p.add_argument('--input-bundle-checks',action='store_true')
     p.add_argument('--main-group-checks',action='store_true')
     p.add_argument('--native-group-checks',action='store_true')
+    p.add_argument('--group-controller-checks',action='store_true')
     p.add_argument('--dispatch-checks',action='store_true');p.add_argument('--controller-checks',action='store_true');a=p.parse_args()
     need(not a.controller_checks or a.dispatch_checks,'main_controller_requires_dispatch_checks')
     need(not a.main_group_checks or (a.input_bundle_checks and a.controller_checks and a.dispatch_checks),
          'main_group_requires_prior_pipeline_checks')
     need(not a.native_group_checks or a.main_group_checks,'main_native_group_requires_slot_checks')
+    need(not a.group_controller_checks or a.native_group_checks,'main_group_controller_requires_group_checks')
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','main_storage_server15')
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'main_storage_fresh_control_output');out.mkdir()
@@ -83,6 +86,10 @@ def main():
             names|={SCRIPTS+n for n in ('run_main_native_group.py','run_main_group_batch.py',
                 'main_native_group_state.py','test_main_native_group.py')}
             names.add('Docs/StructTrain/AxoneTimeLearner/MainNativeGroupProtocol.ru.md')
+        if a.group_controller_checks:
+            names|={SCRIPTS+n for n in ('main_group_matrix_publication.py','test_main_group_publication.py',
+                'Validate-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupMatrix.ps1')}
+            names.add('Docs/StructTrain/AxoneTimeLearner/MainGroupMatrixControllerProtocol.ru.md')
         if a.controller_checks:names.add(BASE+'P4/main-axone-training-index.json')
         names|={BASE+'protocols/'+n for n in ('P4-main-axone-admission-v1.json','P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')}
         manifest=json.loads(blob(BASE+'P4/main-matrix-inputs-v1/manifest.json'))
@@ -130,6 +137,7 @@ def main():
         if a.input_bundle_checks:inventory.append(('test_native_input_bundle.py',21))
         if a.main_group_checks:inventory += [('test_main_group_admission.py',24),('test_native_group_admission.py',10)]
         if a.native_group_checks:inventory.append(('test_main_native_group.py',24))
+        if a.group_controller_checks:inventory.append(('test_main_group_publication.py',20))
         for script,count in inventory:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
@@ -137,7 +145,9 @@ def main():
                 'main_storage_tests_failed:'+script+':'+q.stderr.decode(errors='replace')[-4000:])
             checks.append({'script':script,'passed':True,'tests':count,'neuronal_models_executed':False})
         if a.controller_checks:
-            for name in ('Validate-Server15MainMatrix.ps1','Launch-Server15MainMatrix.ps1'):
+            parsers=['Validate-Server15MainMatrix.ps1','Launch-Server15MainMatrix.ps1']
+            if a.group_controller_checks:parsers+=['Validate-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupMatrix.ps1']
+            for name in parsers:
                 path=source/SCRIPTS/name
                 code="$tokens=$null;$errors=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(path)+"',[ref]$tokens,[ref]$errors)|Out-Null;if($errors.Count){$errors|Out-String;exit 1}"
                 q=subprocess.run(['powershell.exe','-NoProfile','-Command',code],capture_output=True,timeout=60)
@@ -166,6 +176,7 @@ def main():
         if a.input_bundle_checks:generated_name='P4-main-input-bundle-source-v1.json'
         if a.main_group_checks:generated_name='P4-main-group-admission-source-v1.json'
         if a.native_group_checks:generated_name='P4-main-native-group-source-v1.json'
+        if a.group_controller_checks:generated_name='P4-main-group-controller-source-v1.json'
         if a.dispatch_checks:declaration.update(kind='axone_main_matrix_pipeline_source_declaration',persistent_primary_claims=True,
             canonical_phase_precedes_heterogeneous=True,analysis_failure_replays_native=False)
         if a.controller_checks:declaration.update(kind='axone_main_matrix_controller_source_declaration',
@@ -181,6 +192,9 @@ def main():
             canonical_native_groups=6,heterogeneous_native_groups=20,reader_parallelism=1,
             atomic_group_capacity_reservations=True,first_reader_reexecutes_native=False,
             partial_native_group_automatically_retried=False,scientific_group_workflow_executed=False)
+        if a.group_controller_checks:declaration.update(kind='axone_main_group_controller_source_declaration',
+            controller_waits_exact_ten_worker_predecessor=True,publication_before_execution_build=True,
+            publication_mode='ten-native-one-reader-v1',legacy_serial_publication_consumed=False)
         generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})
