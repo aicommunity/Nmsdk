@@ -20,9 +20,10 @@ import traceback
 from types import SimpleNamespace
 
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner');CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
-DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');BRANCH='work/axone_timelearner/82-local-feedback-span200'
+DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');BRANCH='work/axone_timelearner/86-local-feedback-all-spans'
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/';CONFIG='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/analysis/P5-local-feedback-span200-v1.json'
+SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/';BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/analysis/'
+CONFIG=BASE+'P5-local-feedback-span480-v1.json'
 GIB=1024**3;META=128*1024**2
 
 
@@ -54,7 +55,8 @@ def main():
         modules={m:git(ROOT,'ls-tree',a.root_commit,m).decode().split()[2] for m in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
         for m in modules:git(ROOT/m,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
         names={n for n in git(ROOT,'ls-tree','-r','--name-only',a.root_commit,'Scripts/StructTrain/TimeLearner',SCRIPTS).decode().splitlines() if n.endswith('.py')}
-        names|={CONFIG,'Docs/StructTrain/AxoneTimeLearner/LocalFeedbackSpan200Protocol.ru.md'}
+        names|={CONFIG,BASE+'P5-local-feedback-span200-v1.json',
+                'Docs/StructTrain/AxoneTimeLearner/LocalFeedbackAllSpansProtocol.ru.md'}
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
             repo,head,relative=(ROOT/'Bin',modules['Bin'],name[4:]) if name.startswith('Bin/') else (ROOT,a.root_commit,name)
@@ -86,7 +88,7 @@ def main():
         driver=load('mechanism_driver',source/SCRIPTS/'Analyze-Server15LocalFeedbackMechanism.py')
         driver.source_inventory(source,json.loads(manifest.read_bytes()))
         seal=load('mechanism_archive',source/SCRIPTS/'Seal-Server15Attempt.py');seal.root_identity(DATA,'7d37d9df-beda-4bdd-9cc2-7068e364f154')
-        target=DATA/'Experiments'/('local-feedback-span200-'+a.root_commit[:8]+'-01')
+        target=DATA/'Experiments'/('local-feedback-span480-'+a.root_commit[:8]+'-01')
         need(not target.exists() and shutil.disk_usage(DATA).free>=64*GIB+META,'mechanism_fresh_data_and_disk_required');target.mkdir()
         from windows_owned_worker import OwnedWorker
         arguments=['--source-root',str(source),'--source-manifest',str(manifest),'--configuration',CONFIG,'--data-root',str(DATA),'--output',str(target/'analysis')]
