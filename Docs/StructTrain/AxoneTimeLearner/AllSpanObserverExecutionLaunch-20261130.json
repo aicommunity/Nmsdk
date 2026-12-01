@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$output=\u0027C:\\Projects\\nmsdk-axone-control\\all-span-local-sequence-02\u0027\n$state=@{kind=\u0027axone_all_spans_local_m4_sequence\u0027;schema_version=1;root_commit=\u00270a8795faaffcb0b01921334ae2c899b70ce8da05\u0027;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15AllSpanLocalM4-after-observer-v1.ps1\u0027 -RootCommit \u00270a8795faaffcb0b01921334ae2c899b70ce8da05\u0027 -SealSha256 \u0027ed9f6851f4349f779fdc0e94c22746ae0810e857b7e735ec9f54415703ee8089\u0027 `\n        -SourceBranch \u0027work/axone_timelearner/40-five-duration-after-observer\u0027 *\u003e \"$output\\controller.log\"\n    $state.complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_all_spans_local_m4_sequence_launch",
+    "seal_sha256":  "ed9f6851f4349f779fdc0e94c22746ae0810e857b7e735ec9f54415703ee8089",
+    "process_id":  3700,
+    "root_commit":  "0a8795faaffcb0b01921334ae2c899b70ce8da05",
+    "process_creation_utc":  "2026-11-30T17:07:04.5947330Z",
+    "producer_sha256":  "c6d4ba701077b01910da7ef2fbde709efa598de40b29e3f51631e8fab1d826cb",
+    "launch_producer_sha256":  "de931999987842c9e516fde68fc55290108baffcd4b599b9aba3818de72045d2"
+}

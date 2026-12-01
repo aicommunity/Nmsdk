@@ -1,0 +1,174 @@
+{
+  "kind": "timelearner_cold_frequency_block_admission",
+  "schema_version": 1,
+  "root_tool_commit": "cbc3e65f9191f038a757a3902729002a8649da28",
+  "native_PulseLib": "6823c0a16ced411c2568fb644bf88656cc826bec",
+  "execution_host": "user@10.245.1.4",
+  "native_gate": {
+    "control_commit": "3ff5f77858d712c5a03b24858117d8daaf0f89f4",
+    "baseline": {
+      "expected": 34,
+      "observed": 34,
+      "failed_test_ids": [
+        "BoundedTrainingN1LocalTurn.SmallCandidateLimitDoesNotDisableNormalizationOfALateTimingReadyGeometry",
+        "BoundedTrainingN1LocalTurn.OneRemainingCompleteProbePairCanMeasureAnAlternativeResistance"
+      ],
+      "assertion_status": "failed",
+      "sha256": "cc09eb764886b5fc78bc39c5b85bd53cb5bcca4e72eeb79cf65ccbba77eb9ee0"
+    },
+    "candidate": {
+      "expected": 34,
+      "observed": 34,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "0ee50583c9b15f56a11c8770cc16c92649206baf8eaa03f57d45a647fbde7c59"
+    },
+    "all_owned_native_groups_closed": true,
+    "source_namespaces_unchanged": true,
+    "skipped": 0,
+    "scope": "Declared34casesincluding2kHzand20kHzboundedtrainingandresistancedomains"
+  },
+  "preflight_graphs": [
+    {
+      "case": "Classic-20000Hz",
+      "model_identity": "3535751ce51411472b103de86554cf184fb22520bd6c596311e45d313775e1cf",
+      "nodes": 44,
+      "actual_frequency_hz": [
+        "20000"
+      ],
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ]
+    },
+    {
+      "case": "Classic-2000Hz",
+      "model_identity": "5c97864335ce7cc91a3bcd071514e2bceb8b88e38aa122e055d8306881450964",
+      "nodes": 44,
+      "actual_frequency_hz": [
+        "2000"
+      ],
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ]
+    },
+    {
+      "case": "Branch-20000Hz",
+      "model_identity": "02d42715fb3fd215828b9b2d6ea32ca83a988be770bb02b66795af155656d9e5",
+      "nodes": 14,
+      "actual_frequency_hz": [
+        "20000"
+      ],
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ]
+    },
+    {
+      "case": "Branch-2000Hz",
+      "model_identity": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+      "nodes": 14,
+      "actual_frequency_hz": [
+        "2000"
+      ],
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ]
+    }
+  ],
+  "all4_effective_frequencies_verified": true,
+  "static_physics_identical_except_clock_fields": true,
+  "cold_controls_commit": "4491c195241f1579e5252d417abc540c64c3cc72",
+  "sampling_metadata_roundtrip_exact": true,
+  "current_case": "candidate-Classic-Rs-20000Hz",
+  "native_binding": {
+    "kind": "timelearner_contained_binding",
+    "schema_version": 1,
+    "request_sha256": "25baafae8421e49ce88045106c0f493b567f0bde716495c63d313011541f11c6",
+    "unit": "timelearner-476d7b3d-2990-478d-bd04-ebfff2d83369.service",
+    "invocation_id": "97d6127eb5424a5ea3f3443940352ac0",
+    "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-476d7b3d-2990-478d-bd04-ebfff2d83369.service",
+    "initial_main_pid": 896163,
+    "initial_start_ticks": "292201681",
+    "sha256": "227c0f892198c30012f7d57c640656721ca93992aead48eca735c24ebf675ee7"
+  },
+  "execution": "running",
+  "raw_physical_observations_at_readback": 5,
+  "completed_TrainTest": 0,
+  "scientific_verdict": null,
+  "full_mode_matrix_accepted": false
+}

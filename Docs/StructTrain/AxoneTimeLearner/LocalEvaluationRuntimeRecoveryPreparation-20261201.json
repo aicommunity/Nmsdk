@@ -1,0 +1,90 @@
+{
+  "kind": "axone_runtime_capsule_source_qualification",
+  "schema_version": 1,
+  "root_commit": "d471616a9929e6a7b178ceae0166f3eddabeecda",
+  "analysis_complete": true,
+  "producer_sha256": "e32850fab3dc96bf33fd2d5c3e802a42d2a541be5bdb7bd9f684f4a34c2e1624",
+  "unit_tests": 17,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "production_runtime_created": false,
+  "unit_tests_executed_now": 0,
+  "reused_unit_test_count": 17,
+  "prior_qualification_sha256": "42e665a1741d927de424f3c887f96963befe54a951f95b45ed4a3bfbbd70f74b",
+  "local_p6_recovery_scripts_checked": true,
+  "p6_scientific_root": "85f20c36d3646900be92826c253086e17680be28",
+  "p6_scientific_modules": {
+    "Libraries/Nmsdk-PulseLib": "c2f18108f8b6633ffda4fb0b1586b557782dfcd5",
+    "Rdk": "d65b1e3f2366f49ec998832bdd9b24c4e4a70b35"
+  },
+  "original_p6_staged_helpers": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15Attempt-local-p6-group-control-v1.py",
+      "sha256": "f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\local_evaluation_group_publication-v1.py",
+      "sha256": "7cb63c5165fbeff1f47b538fba0a26f05c6a80188cce603e7d6890b912dab97d"
+    }
+  ],
+  "parsed_python": 3,
+  "powershell_parsed": [
+    "Resume-Server15TenWorkerControl.ps1",
+    "Launch-Server15TenWorkerRecovery.ps1",
+    "Resume-Server15LocalEvaluationGroups.ps1",
+    "Launch-Server15LocalEvaluationRecovery.ps1"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/runtime_execution_capsule.py",
+      "bytes": 8110,
+      "sha256": "616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_runtime_execution_capsule.py",
+      "bytes": 5085,
+      "sha256": "13e7b6561617b6ba99e5850d6e3941ae5df721e55aacff07c70656d7889fa39f"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15RuntimeCapsuleSource.py",
+      "bytes": 7566,
+      "sha256": "e32850fab3dc96bf33fd2d5c3e802a42d2a541be5bdb7bd9f684f4a34c2e1624"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Resume-Server15TenWorkerControl.ps1",
+      "bytes": 9227,
+      "sha256": "b7b3b60c580c19f6232e84855723d4fd78fa6d993caebac5024a240fce6a9ce6"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-Server15TenWorkerRecovery.ps1",
+      "bytes": 2844,
+      "sha256": "c822514e3d6d2095dfccc7927f323868185526ac0eb281b73854e15b845ed445"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json",
+      "bytes": 476,
+      "sha256": "11e055ea78084cf4d4bc443b3a38095d56343d71aabf35db711cf434cf7a151a"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/RuntimeExecutionCapsuleProtocol.ru.md",
+      "bytes": 4447,
+      "sha256": "da46b5d51fe72b04f19f5c8a824e17183e61ad00ee7560623219c58163920928"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Resume-Server15LocalEvaluationGroups.ps1",
+      "bytes": 17835,
+      "sha256": "cfb91dd6e91e9e3d8239a570cd6da1a96c3518a9a3cab82211243c0d09a5001a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-Server15LocalEvaluationRecovery.ps1",
+      "bytes": 5609,
+      "sha256": "a427d3868011d5394f190dcecf72822629433650a80179031f4c6cef5c9fb023"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/LocalEvaluationRuntimeRecoveryProtocol.ru.md",
+      "bytes": 3959,
+      "sha256": "26b0cd17d0af2a257b4dcd60df3f28ae5be6efcf558e9672b5bef0364eff5044"
+    }
+  ],
+  "scientific_root_for_recovery": "039cc70ef5406b62e54f9e1208ce9a4a7dc756f1"
+}
