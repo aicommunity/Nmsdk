@@ -39,6 +39,12 @@ OWN += [SCRIPTS+n for n in ('conduction_runtime.py','conduction_primary_claim.py
     'windows_group_coordinator.py','windows_owned_worker.py','main_group_admission.py','main_capacity.py')]
 OWN += ['Scripts/StructTrain/TimeLearner/'+n for n in ('windows_process.py','native_gate.py','runtime.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/ConductionRuntimeProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('conduction_execution.py','run_conduction_case.py','run_conduction_native_group.py',
+    'conduction_envelope_audit.py','Analyze-Server15ConductionEnvelope.py','test_conduction_native_groups.py',
+    'Prepare-Server15ConductionGroupsSource.py','Analyze-Server15Conduction.py','Analyze-Server15Factory.py',
+    'Analyze-Server15RecoveryFollowup.py')]
+OWN += ['Scripts/StructTrain/TimeLearner/model_identity.py','Scripts/StructTrain/TimeLearner/native_evidence.py',
+    'Docs/StructTrain/AxoneTimeLearner/ConductionNativeGroupsProtocol.ru.md']
 
 
 def need(v,reason):
