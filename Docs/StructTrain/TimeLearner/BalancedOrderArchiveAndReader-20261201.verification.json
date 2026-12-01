@@ -1,0 +1,751 @@
+{
+  "UTC": "2026-12-01T20:03:41.188343+00:00",
+  "archive_dispatch": {
+    "control_commit": "6e797c24236e4a8615401acda75d7a0820eb68ad",
+    "request_sha256": "6b6171791f2e203d8b95072f3a94098830ce1d73c3fa0516d5e61b0b8b1159db",
+    "state": "MainPID=3621548\nActiveState=active\nSubState=running\nInvocationID=6084cdfbdf734b91b6e9e4c376f38f1c\n",
+    "unit": "timelearner-Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201"
+  },
+  "archive_live_readback": {
+    "UTC": "2026-12-01T19:57:39.673686+00:00",
+    "files": {
+      "source-selection-tests.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201/source-selection-tests.json",
+          "sha256": "a9ac8b011f12b326866e00baa17e1ecb51495dd6aaa9c7fd63068e45206fd86e",
+          "size": 187
+        },
+        "value": {
+          "errors": 0,
+          "failures": 0,
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "tested_module_sha256": "f46727927c5ceb4fd439e8be179c57bcec22f33909e3cc6ae7cada0ce9788d3b",
+          "testsRun": 5
+        }
+      }
+    },
+    "leases": [
+      {
+        "demands": {
+          "disk_bytes": 12884901888,
+          "memory_bytes": 17179869184,
+          "slots": 1
+        },
+        "job_id": "branch-rs-balanced-long16-parallel7-jump12-20261201"
+      }
+    ],
+    "reserved": {
+      "disk_bytes": 12884901888,
+      "memory_bytes": 17179869184,
+      "slots": 1
+    },
+    "state": "MainPID=3621548\nActiveState=active\nInvocationID=6084cdfbdf734b91b6e9e4c376f38f1c\n"
+  },
+  "archive_request": {
+    "actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+    "actor_commit": "91d2b4f25720f25c21a8e919597b017febb35465",
+    "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+    "archive_root": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+    "assets": {
+      "closed_primary_bundle.py": "2d3874cde8937186e483d7ef2d6cde745150931889b3b963c861a67056f5edb7",
+      "external_archive.py": "81e2c1ede83639052d2afa1df7943c4db5addfb6f38cfa3824af9b5f479a7630",
+      "linux_closed_cadence_data2_archive.py": "f46727927c5ceb4fd439e8be179c57bcec22f33909e3cc6ae7cada0ce9788d3b",
+      "test_closed_cadence_data2_archive.py": "fab0f1786164f159a24773a1162f27fd6eb5c1158c93eee5fc1155ce726d01ca"
+    },
+    "auxiliary_records": [
+      {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-orders-admission-current-20261201-r4/closed-case-recovery-proof.json",
+        "sha256": "beacf027ebc06feed0c993d87b3c5ab570348a1b5933946fc12b658d34607654",
+        "size": 1178
+      },
+      {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-orders-admission-current-20261201-r4/tests.json",
+        "sha256": "0e8ac931dbd41c6f0b126ced01e184df59cfde3a9b81e04f079fede6986f61fa",
+        "size": 611
+      },
+      {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-orders-admission-current-20261201-r4/verified-completed-cases.json",
+        "sha256": "91c4bd8852f9c95c766e5485de1198add95ab74c4c633fa8c1aeeeb19423106c",
+        "size": 17387
+      },
+      {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-orders-admission-current-20261201-r4/failure.json",
+        "sha256": "0d6325415704ae9b939e1e04d5a859ca1dd7c7c1f6934f60a84899e8f7caa210",
+        "size": 705
+      }
+    ],
+    "base": "/home/user/Nmsdk-experiments",
+    "control_repositories": [
+      {
+        "commit": "cf87db2f3ee350f48f53362591a1199794547f7e",
+        "path": "/home/user/Nmsdk-experiments/requests/branch-rs-balanced-short16-parallel4-jump12-20261201-r2"
+      },
+      {
+        "commit": "36f6a2e3ce234f007888df39370233f39db6d723",
+        "path": "/home/user/Nmsdk-experiments/requests/branch-rs-balanced-short16-parallel4-jump12-20261201"
+      },
+      {
+        "commit": "c06f35ad0277cb5e5a7a398d62f4a123e1d1ba71",
+        "path": "/home/user/Nmsdk-experiments/requests/Jump12-parallel-orders-admission-current-20261201-r4"
+      }
+    ],
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "expected_case_ids": [
+      "reset-0",
+      "reset-1",
+      "reset-2",
+      "reset-3",
+      "reset-4",
+      "reset-5",
+      "reset-6",
+      "reset-7",
+      "preserve-0",
+      "preserve-1",
+      "preserve-2",
+      "preserve-3",
+      "preserve-4",
+      "preserve-5",
+      "preserve-6",
+      "preserve-7"
+    ],
+    "job_id": "Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201",
+    "kind": "timelearner_closed_cadence_Data2_archive",
+    "maximum_archive_bytes": 2147483648,
+    "maximum_data_bytes": 8589934592,
+    "maximum_local_output_bytes": 16777216,
+    "maximum_source_bytes": 12884901888,
+    "maximum_wait_seconds": 172800,
+    "memory_bytes": 1610612736,
+    "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "source": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2",
+    "source_directories": [
+      "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2",
+      "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201"
+    ],
+    "source_invocation_id": "c7a72d5527554b9da1c4914ab4c8f937",
+    "source_protocol": "balanced_orders",
+    "source_root_commit": "7abca0cb081a4a730a76cf82e16bb2412dd599b3",
+    "source_terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/terminal.json",
+      "sha256": "da1396123afe13824dbfba1bd7f2d73b14b59f84134c920be509b86d54016d05",
+      "size": 176353
+    },
+    "source_unit": "timelearner-branch-rs-balanced-short16-parallel4-jump12-20261201-r2.service",
+    "threshold": 0.07104421360862034,
+    "unit": "timelearner-Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201",
+    "worker_sha256": "aca66bfd435fcd41ed886672faa2d03ab686a3d1881213a3f007325e1368de76"
+  },
+  "fleet": {
+    "UTC": "2026-12-01T20:01:47.207025+00:00",
+    "kind": "timelearner_fleet_load",
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "starts_or_stops_jobs": false,
+    "workers": [
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.11",
+        "build_processes": 0,
+        "disk_floor_satisfied": false,
+        "minimum_free_bytes": 17179869184,
+        "name": "Elder",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T20:01:46.451671+00:00",
+          "cpu": {
+            "busy_percent": 21.428571428571427,
+            "load_average": [
+              1.96630859375,
+              1.787109375,
+              1.7548828125
+            ],
+            "logical_cpus": 8,
+            "sample_seconds": 1.0004616202786565,
+            "used_logical_cores": 1.7142857142857142
+          },
+          "disk": {
+            "free_bytes": 2204033024,
+            "path": "/home/user/timelearner-refactor",
+            "total_bytes": 502390513664
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+              "pid": 342180,
+              "progress": {
+                "calculation_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+                "completed_cases": 0,
+                "phase": "native-cold-train",
+                "role": "baseline"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 27982364672,
+            "total_bytes": 33520996352
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 14222.08,
+              "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 342762,
+              "resident_bytes": 1399447552,
+              "role": "native",
+              "single_core_percent": 105.95109082787715,
+              "start_identity": "571120306"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 2.1560000000008586
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.17",
+        "build_processes": 0,
+        "disk_floor_satisfied": false,
+        "minimum_free_bytes": 17179869184,
+        "name": "M40",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T20:01:45.106745+00:00",
+          "cpu": {
+            "busy_percent": 11.26530612244898,
+            "load_average": [
+              1.43798828125,
+              1.439453125,
+              1.61669921875
+            ],
+            "logical_cpus": 12,
+            "sample_seconds": 1.0002073859795928,
+            "used_logical_cores": 1.3518367346938778
+          },
+          "disk": {
+            "free_bytes": 8934191104,
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "total_bytes": 3936820731904
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201",
+              "pid": 571409,
+              "progress": {
+                "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201",
+                "completed_cases": 12,
+                "phase": "long-r6-reset"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 44578394112,
+            "total_bytes": 50436325376
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 1931.0,
+              "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 1941013,
+              "resident_bytes": 526909440,
+              "role": "native",
+              "single_core_percent": 105.97802164416056,
+              "start_identity": "522863782"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 2.1560000000008586
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.14",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Win14",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T20:01:36.916601+00:00",
+          "cpu": {
+            "busy_percent": 20.207253886010363,
+            "load_average": null,
+            "logical_cpus": 16,
+            "sample_seconds": 1.9775958999525756,
+            "used_logical_cores": 3.233160621761658
+          },
+          "disk": {
+            "free_bytes": 862382309376,
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "total_bytes": 2047237681152
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter-budget32-cold-win14-20261201",
+              "pid": 26388,
+              "progress": {
+                "phase": "train",
+                "wall_seconds": 31.23336820001714
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 17904861184,
+            "total_bytes": 32107872256
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 10647.890625,
+              "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 28260,
+              "resident_bytes": 164773888,
+              "role": "native",
+              "single_core_percent": 99.55269426110826,
+              "start_identity": "134406182503618244"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 4.234000000000378
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.8",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Win8",
+        "native_processes": 4,
+        "observation": {
+          "UTC": "2026-12-01T20:01:45.728060+00:00",
+          "cpu": {
+            "busy_percent": 43.708269131997945,
+            "load_average": null,
+            "logical_cpus": 16,
+            "sample_seconds": 1.426202500006184,
+            "used_logical_cores": 6.993323061119671
+          },
+          "disk": {
+            "free_bytes": 443355242496,
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "total_bytes": 510769754112
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-quarter-cadence32-parallel4-win8-20261201",
+              "pid": 16500,
+              "progress": null
+            },
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\branch-ns-quarter-cadence32-parallel4-win8-20261201",
+              "pid": 16500,
+              "progress": {
+                "completed_cases": 2,
+                "parallel_limit": 4,
+                "phase": "frozen-cadence",
+                "wall_seconds": 2182.97014390002
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 23132352512,
+            "total_bytes": 33718480896
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 1234.1875,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 7996,
+              "resident_bytes": 52191232,
+              "role": "native",
+              "single_core_percent": 99.69657183982181,
+              "start_identity": "134406276751966975"
+            },
+            {
+              "cpu_seconds": 1235.171875,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 10100,
+              "resident_bytes": 51855360,
+              "role": "native",
+              "single_core_percent": 101.88770528685087,
+              "start_identity": "134406276750232383"
+            },
+            {
+              "cpu_seconds": 1233.625,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 13996,
+              "resident_bytes": 52752384,
+              "role": "native",
+              "single_core_percent": 102.9832720103654,
+              "start_identity": "134406276752962539"
+            },
+            {
+              "cpu_seconds": 1234.296875,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 14308,
+              "resident_bytes": 54243328,
+              "role": "native",
+              "single_core_percent": 101.88770528685087,
+              "start_identity": "134406276752261727"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 3.188000000000102
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.12",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Jump12",
+        "native_processes": 2,
+        "observation": {
+          "UTC": "2026-12-01T20:01:44.762080+00:00",
+          "cpu": {
+            "busy_percent": 18.702953097857556,
+            "load_average": [
+              6.19287109375,
+              5.42626953125,
+              5.0458984375
+            ],
+            "logical_cpus": 32,
+            "sample_seconds": 1.0007206061854959,
+            "used_logical_cores": 5.984944991314418
+          },
+          "disk": {
+            "free_bytes": 103596597248,
+            "path": "/home/user/Nmsdk",
+            "total_bytes": 982818799616
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-long16-parallel7-jump12-20261201",
+              "pid": 3579762,
+              "progress": {
+                "UTC": "2026-12-01T19:55:16.008580+00:00",
+                "completed_cases": 0,
+                "parallel_limit": 2,
+                "phase": "starting-declared-parallel-wave"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 34718138368,
+            "total_bytes": 67253485568
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 380.59,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3617361,
+              "resident_bytes": 262979584,
+              "role": "native",
+              "single_core_percent": 117.91502970023008,
+              "start_identity": "679055961"
+            },
+            {
+              "cpu_seconds": 379.13,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3617487,
+              "resident_bytes": 263299072,
+              "role": "native",
+              "single_core_percent": 117.91502970023576,
+              "start_identity": "679056081"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 1.7970000000004802
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.4",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 17179869184,
+        "name": "Worker4",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T20:01:45.191125+00:00",
+          "cpu": {
+            "busy_percent": 51.477832512315274,
+            "load_average": [
+              2.92041015625,
+              2.88037109375,
+              2.99365234375
+            ],
+            "logical_cpus": 4,
+            "sample_seconds": 1.0008722636848688,
+            "used_logical_cores": 2.0591133004926108
+          },
+          "disk": {
+            "free_bytes": 141407059968,
+            "path": "/home/user/Nmsdk-experiments",
+            "total_bytes": 502392610816
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+              "pid": 1262206,
+              "progress": {
+                "calculation_output": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+                "completed_cases": 7,
+                "phase": "long-r3-preserve"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 15705776128,
+            "total_bytes": 33551585280
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 1340.21,
+              "executable": "/home/user/Nmsdk-experiments/runtime-ported-Jump12-Pulse0d-20261201/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 2214200,
+              "resident_bytes": 443359232,
+              "role": "native",
+              "single_core_percent": 106.90674912506447,
+              "start_identity": "315112807"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 2.2340000000003783
+      }
+    ]
+  },
+  "full_balanced16_archive_complete": false,
+  "full_balanced16_independent_reader_complete": false,
+  "full_mode_matrix_complete": false,
+  "kind": "timelearner_balanced_order_archive_reader_and_parallel_admission_followup",
+  "parallel_admission": {
+    "UTC": "2026-12-01T19:56:53.683282+00:00",
+    "jobs": {
+      "Jump12-long-balanced-parallel7-admission-20261201": {
+        "files": {
+          "terminal.json": {
+            "record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-long-balanced-parallel7-admission-20261201/terminal.json",
+              "sha256": "a71c984f65478f50dbd9007ed989d4ecb677431a379ce04e56e276dc4b097873",
+              "size": 385
+            },
+            "value": {
+              "execution": "completed",
+              "new_Native_calls": 0,
+              "scientific_verdict": null,
+              "skipped": 0,
+              "source_bytes_unchanged": true,
+              "tests": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-long-balanced-parallel7-admission-20261201/tests.json",
+                "sha256": "e3972bbf2ec7617c9d58438e2a2b118849305aeaa96ec770225aff3732617869",
+                "size": 849
+              },
+              "testsRun": 18
+            }
+          },
+          "tests.json": {
+            "record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-long-balanced-parallel7-admission-20261201/tests.json",
+              "sha256": "e3972bbf2ec7617c9d58438e2a2b118849305aeaa96ec770225aff3732617869",
+              "size": 849
+            },
+            "value": {
+              "actual_Linux_ledger": true,
+              "actual_frozen_source": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-actual-stopped-DATA-recognition-20261201/recovered_actual_model/frozen-test/native/job.json",
+                "sha256": "a774cc2e1cce52c98190655befd77b25c22bde846a078e1d246d7616c53c7956",
+                "size": 37497551
+              },
+              "errors": 0,
+              "expected_tests": 18,
+              "failures": 0,
+              "log": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-long-balanced-parallel7-admission-20261201/test.log",
+                "sha256": "cd44963ba235ea22be1dc25f0352c6c6ecc287330297fe91135afd24bc78dfa8",
+                "size": 3199
+              },
+              "new_Native_calls": 0,
+              "skipped": 0,
+              "source_root_commit": "f25129a968b67fa1a2cca901fb3f95aa405f9db6",
+              "tested_module_sha256": "e89716b096fcdc58f228ae415c8bebeb81927e12eebf5be7d86c17d770d01ce7",
+              "testsRun": 18
+            }
+          }
+        },
+        "live_Native": [],
+        "state": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+      },
+      "branch-rs-balanced-long16-parallel7-jump12-20261201": {
+        "files": {
+          "progress.json": {
+            "record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-long16-parallel7-jump12-20261201/progress.json",
+              "sha256": "efb8cd2ea202b43e3475c106e9d3a7158910ab602a1295f2fb001029d68fc5e9",
+              "size": 141
+            },
+            "value": {
+              "UTC": "2026-12-01T19:55:16.008580+00:00",
+              "completed_cases": 0,
+              "parallel_limit": 2,
+              "phase": "starting-declared-parallel-wave"
+            }
+          }
+        },
+        "live_Native": [
+          {
+            "binding": {
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9c662e72-131e-42aa-a888-d32455a36118.service",
+              "initial_main_pid": 3617487,
+              "initial_start_ticks": "679056081",
+              "invocation_id": "2a977b9cef3c4d628b8a1ac00c11be01",
+              "kind": "timelearner_contained_binding",
+              "request_sha256": "e5251f501ec66676fc59d05d8d732998127127b497b582b0406f210a9c7fc4ac",
+              "schema_version": 1,
+              "sha256": "a92a13ba208ce1c918e994f4793b7a58a1de731be39ef0b0c651547f2ae27896",
+              "unit": "timelearner-9c662e72-131e-42aa-a888-d32455a36118.service"
+            },
+            "memory_max": 1073741824
+          },
+          {
+            "binding": {
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-17c2c0e7-94ce-4652-915c-cc3bb047ead3.service",
+              "initial_main_pid": 3617361,
+              "initial_start_ticks": "679055961",
+              "invocation_id": "09d2406984a54ea892de9f2bf1068b23",
+              "kind": "timelearner_contained_binding",
+              "request_sha256": "41b4af265ee2715a120ca32a3bd9b82e754cbe0d2f633b9af2f3969628af1933",
+              "schema_version": 1,
+              "sha256": "3028757c9ab2c614d4b7544aaf16068bae4ac8cff51cadf4cf55f32fb45cff32",
+              "unit": "timelearner-17c2c0e7-94ce-4652-915c-cc3bb047ead3.service"
+            },
+            "memory_max": 1073741824
+          }
+        ],
+        "state": "MainPID=3579762\nActiveState=active\nInvocationID=3f490c24dd764ecca53a632eb628b5e6\n"
+      }
+    }
+  },
+  "reader_metadata_completed": {
+    "UTC": "2026-12-01T20:02:23.307164+00:00",
+    "files": {
+      "actual-catalogue.json": {
+        "record": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/actual-catalogue.json",
+          "sha256": "16fb1b2b8d7a9a988d15e9dfd549fd8180166388b8b9a64fc4257432075a92d2",
+          "size": 417
+        },
+        "value": {
+          "complete_cases": 32,
+          "new_Native_calls": 0,
+          "observations": 256,
+          "one_actual_threshold": true,
+          "one_model_revision": true,
+          "source": {
+            "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201-reference-bytes-r2.json",
+            "sha256": "d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2",
+            "size": 40754
+          }
+        }
+      },
+      "terminal.json": {
+        "record": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/terminal.json",
+          "sha256": "6382c5302c3bbf4f7e1168aacceda4b8188d86fc9813d67dec43413eecea2ced",
+          "size": 679
+        },
+        "value": {
+          "actual_catalogue": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/actual-catalogue.json",
+            "sha256": "16fb1b2b8d7a9a988d15e9dfd549fd8180166388b8b9a64fc4257432075a92d2",
+            "size": 417
+          },
+          "execution": "completed",
+          "full_new16_archive_and_reader_not_yet_performed": true,
+          "new_Native_calls": 0,
+          "scientific_verdict": null,
+          "skipped": 0,
+          "tests": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/tests.json",
+            "sha256": "085ab700b503373bc09cbc35efe13a3600b41769a82535a6ea5e0a6ca177b179",
+            "size": 793
+          },
+          "testsRun": 11
+        }
+      },
+      "tests.json": {
+        "record": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/tests.json",
+          "sha256": "085ab700b503373bc09cbc35efe13a3600b41769a82535a6ea5e0a6ca177b179",
+          "size": 793
+        },
+        "value": {
+          "errors": 0,
+          "failures": 0,
+          "log": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-closed-order-archive-reader-metadata-20261201/test.log",
+            "sha256": "c27251b04bdfab25370eb96fa90dc54c7893fb2316c1c4ca5a21a6281725fdee",
+            "size": 2653
+          },
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "tested_assets": {
+            "linux_closed_cadence_data2_archive.py": "f46727927c5ceb4fd439e8be179c57bcec22f33909e3cc6ae7cada0ce9788d3b",
+            "linux_data2_cadence_gallery.py": "fcb3f920429b787429ebbface1948ca88a95d7aa94838f4873c9eca8f3de9701",
+            "test_closed_cadence_data2_archive.py": "fab0f1786164f159a24773a1162f27fd6eb5c1158c93eee5fc1155ce726d01ca",
+            "test_data2_cadence_catalogue.py": "75a1fae57ac3aa62ca6e3a3a7f727ea5c49d39d7121ecddcc76020e0fff1ae6d"
+          },
+          "testsRun": 11
+        }
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "reader_metadata_dispatch": {
+    "control_commit": "6cf9dfdddf3785c7d7bfdcc5a8ad7432a9413109",
+    "request_sha256": "76dc3c94ca01aae4bad4001cfbaa22659c30872b3fd4b86ebc3b6902568c69ab",
+    "state": "MainPID=2031911\nActiveState=active\nSubState=running\nInvocationID=7f5765ff11384f4ebfd28d08684591e1\n",
+    "unit": "timelearner-M40-closed-order-archive-reader-metadata-20261201"
+  },
+  "schema_version": 1,
+  "scientific_verdict": null
+}
