@@ -1,0 +1,56 @@
+{
+  "kind": "axone_group_resource_source_preparation",
+  "schema_version": 1,
+  "source_preparation_complete": true,
+  "root_commit": "0d0bcbe5636940708ea49ba315f1c00bbecdfc11",
+  "models_executed": false,
+  "native_build_started": false,
+  "group_execution_accepted": false,
+  "actual_group_admission_performed": false,
+  "resources_reserved": false,
+  "producer_sha256": "46ca63d73d23a114dabd83815dfbce05b2645d12b676a2a355a29f95f74416fb",
+  "unit_tests": 18,
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/resource-profile.json",
+      "bytes": 472,
+      "sha256": "b6ff49230dc270a4899459705e3b331107a4ca7bd829de701bfd38eeb72fc654"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/GroupResourceProtocol.ru.md",
+      "bytes": 5727,
+      "sha256": "a10352dc8e18572dcbfb34af1b3319cbb367df14a2366ea5c1e39d803b356833"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/group_resource_plan.py",
+      "bytes": 8964,
+      "sha256": "e2adf0a3405a83e0f97a9c6ebc4a50ee35491496f96c70f5287e9cac7dda33cf"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15GroupResourceSource.py",
+      "bytes": 5529,
+      "sha256": "46ca63d73d23a114dabd83815dfbce05b2645d12b676a2a355a29f95f74416fb"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_group_resource_plan.py",
+      "bytes": 8946,
+      "sha256": "126595159e89cf5500657c061207e07d116c5a37a65d5425cce995a641545269"
+    }
+  ],
+  "profile": {
+    "kind": "axone_windows_group_resource_profile",
+    "schema_version": 1,
+    "maximum_workers": 3,
+    "native_memory_bytes": 4294967296,
+    "worker_tree_memory_bytes": 4831838208,
+    "coordinator_memory_bytes": 536870912,
+    "minimum_free_memory_bytes": 4294967296,
+    "minimum_free_disk_bytes": 34359738368,
+    "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "volume_serial": "CC129017",
+    "execution_enabled": false
+  },
+  "bin_commit": "1074101f301523aa0cecf07411c5ffdfb3724b62",
+  "native_worker_lock_touched": false
+}
