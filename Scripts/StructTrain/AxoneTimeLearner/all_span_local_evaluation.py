@@ -53,6 +53,9 @@ OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupAdmissionProtocol
 OWN += [SCRIPTS+n for n in ('local_evaluation_group_state.py','run_local_evaluation_native_group.py',
     'run_local_evaluation_group_batch.py','test_local_evaluation_native_groups.py','windows_group_coordinator.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationNativeGroupsProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('local_evaluation_group_publication.py','test_local_evaluation_group_publication.py',
+    'Validate-Server15LocalEvaluationGroups.ps1','Launch-Server15LocalEvaluationGroups.ps1','main_group_matrix_publication.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupControllerProtocol.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
