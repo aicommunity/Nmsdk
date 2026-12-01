@@ -112,11 +112,11 @@ def main():
         for identity,count in (('recovery-alternative-full-18c3e23b-01',12),('recovery-confirmation-full-40f8a44b-01',60),
                                ('recovery-convergence-full-d0a0509a-01',18)):
             path=DATA/'Seals'/identity/'pointer.archive.json';ptr=r.h.verified_pointer(DATA,path,seal,True)
-            gate=r.h.member(DATA,ptr['attempt_relative']);recipe0=r.h.read(gate/'source-protocol.json')
+            gate_dir=r.h.member(DATA,ptr['attempt_relative']);recipe0=r.h.read(gate_dir/'source-protocol.json')
             need(len(recipe0['cases'])==count,'conduction_legacy_complete_inventory')
             rows=[]
             for case in recipe0['cases']:
-                folder=gate/'native-gate/native/AxoneBurstDiagnostic';mp=folder/(case['id']+'.json')
+                folder=gate_dir/'native-gate/native/AxoneBurstDiagnostic';mp=folder/(case['id']+'.json')
                 row=audit.diagnostic(case,r.h.read(mp),mp.with_suffix('.csv'),helper,events,canonical_model_sha256,
                     profile_input['selected_profile'],reference,physics.node_physics)
                 rows.append(dict(id=row['id'],capture_valid=row['capture_valid'],
