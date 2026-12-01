@@ -1,0 +1,236 @@
+{
+  "kind": "axone_all_spans_robustness_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "native_controller_started": false,
+  "runtime_binding_created": false,
+  "cpp_compiled_or_native_tests_executed": false,
+  "root_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+  "producer_sha256": "2070dadcb1bb6e3a4d92a61a5e643f3060fe909fc246931b938ba34fe94c7ac7",
+  "checks": [
+    {
+      "id": "reproduce_five_corpora_and_manifest_exact_bytes",
+      "passed": true
+    },
+    {
+      "id": "independent_span25_data_and_stream_invariants",
+      "passed": true
+    },
+    {
+      "id": "source_cannot_be_promoted_to_runtime",
+      "passed": true
+    },
+    {
+      "id": "changed_historical_ulp_rejected",
+      "passed": true
+    },
+    {
+      "id": "moved_jitter_endpoint_rejected",
+      "passed": true
+    },
+    {
+      "id": "missing_finite_support_rejected",
+      "passed": true
+    },
+    {
+      "id": "inflated_unique_count_rejected",
+      "passed": true
+    },
+    {
+      "id": "unbalanced_presentations_rejected",
+      "passed": true
+    },
+    {
+      "id": "independence_claim_rejected",
+      "passed": true
+    },
+    {
+      "id": "wrong_gap_definition_rejected",
+      "passed": true
+    },
+    {
+      "id": "clipped_tail_rejected",
+      "passed": true
+    },
+    {
+      "id": "insufficient_budget_rejected",
+      "passed": true
+    },
+    {
+      "id": "reset_changed_input_rejected",
+      "passed": true
+    },
+    {
+      "id": "unreported_extra_reset_rejected",
+      "passed": true
+    },
+    {
+      "id": "independent_span50_data_and_stream_invariants",
+      "passed": true
+    },
+    {
+      "id": "independent_span100_data_and_stream_invariants",
+      "passed": true
+    },
+    {
+      "id": "independent_span200_data_and_stream_invariants",
+      "passed": true
+    },
+    {
+      "id": "independent_span480_data_and_stream_invariants",
+      "passed": true
+    }
+  ],
+  "python_ast_checked": 4,
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15RobustnessSource.py",
+      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "bytes": 6422,
+      "sha256": "2070dadcb1bb6e3a4d92a61a5e643f3060fe909fc246931b938ba34fe94c7ac7"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_all_span_robustness_source.py",
+      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "bytes": 14825,
+      "sha256": "620be2156a9211f7bb3babf4f2b5a030a98b351112bc2b37a2fd831f4da8c9bd"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_all_span_robustness_source.py",
+      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "bytes": 10148,
+      "sha256": "94ee682c8efb77f6dd34d2ca519203313244dbc32fdbe84574b1e9833a2b7a28"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_common_input_corpus.py",
+      "repository_commit": "500b10c00aa1ddbe84b02f81ef29346d003dd024",
+      "bytes": 7254,
+      "sha256": "7dd984c0d7fc6519b740e7a49c1976c65d218a536c157080a5327180dd4963f9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
+      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "bytes": 157301,
+      "sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json",
+      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json",
+      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "bytes": 158260,
+      "sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
+      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "bytes": 158593,
+      "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+      "repository_commit": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+      "bytes": 157048,
+      "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+    }
+  ],
+  "source_modules": {
+    "Bin": "cb5d3acb70cca549679b5ac9affaea994390fd33",
+    "Libraries/Nmsdk-PulseLib": "fffa31536098172a07477b5556976e04b688a4f9",
+    "Rdk": "bfd2f8de4b483edc28fe453f447bcadf961a4b9a"
+  },
+  "source_files": 6,
+  "corpora": [
+    {
+      "span_ms": 25,
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span25_f20000.json",
+      "bytes": 728815,
+      "sha256": "5398cc7c3c8a3f7fd5676f1b3e8166ba55bb6e11ffbc6f305cbbbd4cfb3f159f",
+      "jitter_unique_counts": [
+        24,
+        100,
+        100,
+        100
+      ],
+      "single_pattern_presentations_per_frozen_model": 421,
+      "longest_stream_end_tick": 454011
+    },
+    {
+      "span_ms": 50,
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span50_f20000.json",
+      "bytes": 779336,
+      "sha256": "641d5f442b86ecd75794e9a60229ac15284e6988c251e10f9fee6466913d96b0",
+      "jitter_unique_counts": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "single_pattern_presentations_per_frozen_model": 421,
+      "longest_stream_end_tick": 458021
+    },
+    {
+      "span_ms": 100,
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span100_f20000.json",
+      "bytes": 780606,
+      "sha256": "b2f6a4cdd618d08ef3599c33b6d484ab5fc655e18a481460397245c7e1832a18",
+      "jitter_unique_counts": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "single_pattern_presentations_per_frozen_model": 422,
+      "longest_stream_end_tick": 466042
+    },
+    {
+      "span_ms": 200,
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span200_f20000.json",
+      "bytes": 779611,
+      "sha256": "b4e8b7d9757278834b52eaf9d89e50c696252df247226945cff8aa58cd144905",
+      "jitter_unique_counts": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "single_pattern_presentations_per_frozen_model": 422,
+      "longest_stream_end_tick": 482084
+    },
+    {
+      "span_ms": 480,
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span480_f20000.json",
+      "bytes": 753676,
+      "sha256": "d62112981e5b231c065a297769be1d21e1855de2870c1766300d444af24d0b39",
+      "jitter_unique_counts": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "single_pattern_presentations_per_frozen_model": 422,
+      "longest_stream_end_tick": 527000
+    }
+  ],
+  "spans_ms": [
+    25,
+    50,
+    100,
+    200,
+    480
+  ],
+  "stream_conditions": 240,
+  "stream_pattern_presentations_per_family_of_five_models": 1920,
+  "finite_grid_unique_inputs_at_25ms_0_5percent": 24,
+  "repeated_presentations_are_independent_samples": false,
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\all-span-robustness-source-02\\all-span-robustness-source-v1.zip",
+    "bytes": 168682,
+    "sha256": "cea6730c39099c70ff91e8b24bf5b223f121063951f1c7b0836ba71c60118903"
+  }
+}

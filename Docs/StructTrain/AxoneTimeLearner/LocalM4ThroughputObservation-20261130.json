@@ -1,0 +1,27 @@
+{
+    "kind":  "axone_local_m4_throughput_observation",
+    "schema_version":  1,
+    "recorded_utc":  "2026-11-30T16:01:06.9942797Z",
+    "root_commit":  "076e0260e18ee2c1fbfcb40d5bd808868ee4ce65",
+    "models_executed_by_observation":  false,
+    "smoke_windows":  9,
+    "smoke_whole_process_wall_seconds":  383.80541880000965,
+    "declared_full_group_wall_seconds":  21600.0,
+    "rows":  [
+                 {
+                     "finished_trace_windows":  14,
+                     "case":  "uniform_managed",
+                     "case_terminal":  true,
+                     "between_window_files_seconds":  12.581174307692306
+                 },
+                 {
+                     "finished_trace_windows":  102,
+                     "case":  "uniform_teacher_plastic",
+                     "case_terminal":  false,
+                     "between_window_files_seconds":  42.03534981188119
+                 }
+             ],
+    "file_time_measurement_includes_model_observer_serialization_and_io":  true,
+    "phase_decomposition_measured":  false,
+    "full_group_scientific_result_accepted":  false
+}
