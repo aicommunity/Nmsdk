@@ -1,0 +1,13 @@
+{
+  "kind": "axone_all_spans_local_m4_runtime_preparation",
+  "schema_version": 1,
+  "complete": false,
+  "runtime_binding_complete": false,
+  "source_only": false,
+  "root_commit": "4d87cfadb0b8fd8ee1ced24ed5c049d9ed5b0546",
+  "models_executed": false,
+  "native_build_started": false,
+  "producer_sha256": "5be104388f606e35e0920c3595e3207716ab1f953953a384b60dccbcedd9d8da",
+  "error": "[Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\all-span-runtime-preparation-01\\\\source\\\\Bin\\\\Configs\\\\SpikeSamples\\\\StructTrain\\\\AxoneTimeLearner\\\\protocols\\\\P5-local-m4-training-v6.json'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15AllSpanRuntime-v1.py\", line 92, in main\n    names = gen.sources(source); groups = {}\n  File \"C:\\Projects\\nmsdk-axone-control\\all-span-runtime-preparation-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\generate_all_span_local_m4_runtime.py\", line 57, in sources\n    names = {r['workspace_path'] for r in read(root/OLD_PROTOCOL)['source_records']} | set(OWN) | {OLD_PROTOCOL, SOURCE+'/manifest.json'}\n                                          ~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\all-span-runtime-preparation-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\generate_all_span_local_m4_runtime.py\", line 38, in read\n    return json.loads(path.read_bytes())\n                      ~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\all-span-runtime-preparation-01\\\\source\\\\Bin\\\\Configs\\\\SpikeSamples\\\\StructTrain\\\\AxoneTimeLearner\\\\protocols\\\\P5-local-m4-training-v6.json'\n"
+}

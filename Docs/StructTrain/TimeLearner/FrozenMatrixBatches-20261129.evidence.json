@@ -1,0 +1,448 @@
+{
+  "kind": "timelearner_frozen_matrix_remaining_batches_evidence",
+  "schema_version": 1,
+  "source_root_commit": "b061328aebfcefd29f0c80bfa1b3f0b9122eab80",
+  "first_batch": {
+    "completed_conditions": 8,
+    "complete_observations": 64,
+    "terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-matrix-fr1244/terminal.json",
+      "size": 7223,
+      "sha256": "c93c214bd15a2b86aca545b3402c820440a55e64ba32856136693c599d08b76b"
+    },
+    "all_native_groups_closed": true,
+    "source_namespaces_unchanged": true
+  },
+  "remaining_dispatch": {
+    "controls": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-remaining-fr1455",
+    "commit": "f3cfd4d7905674fbe08c85e0b0abe496031249d6",
+    "unit": "timelearner-Classic-Rs-cadence-remaining-fr1455",
+    "output": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-remaining-fr1455",
+    "new_conditions": 24,
+    "batches": [
+      {
+        "controls": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455",
+        "initial_commit": "1f1df5177aa5728937b5af3ab0465a3e88185a6f",
+        "request": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455/request.json",
+          "sha256": "b0c9679fb2d88c1912854138434cade1e6f4426b6b4c99937fe180f0822d65fd"
+        },
+        "worker": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455/worker.py",
+          "sha256": "ac1cb27cb50680e00bcfdf02870bf8ed8c0476af240aa7c01b80e24da3abf71d"
+        }
+      },
+      {
+        "controls": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch2-fr1455",
+        "initial_commit": "4a6d4820f01a31fa42756c48ee0fdd5f59f69147",
+        "request": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch2-fr1455/request.json",
+          "sha256": "96228fb90a9b81852fabcac08a37ad7071180f6bbeb5d7934cb387d301533dc7"
+        },
+        "worker": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch2-fr1455/worker.py",
+          "sha256": "ac1cb27cb50680e00bcfdf02870bf8ed8c0476af240aa7c01b80e24da3abf71d"
+        }
+      },
+      {
+        "controls": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch3-fr1455",
+        "initial_commit": "fd7c43d91abf17f953449f6424a246e5f818f53a",
+        "request": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch3-fr1455/request.json",
+          "sha256": "d95a8a2d69be66dceebe0326fb846e9701bbc6218d48640cab6d52a85d144199"
+        },
+        "worker": {
+          "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch3-fr1455/worker.py",
+          "sha256": "ac1cb27cb50680e00bcfdf02870bf8ed8c0476af240aa7c01b80e24da3abf71d"
+        }
+      }
+    ],
+    "tests": {
+      "testsRun": 5,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "production_module": {
+        "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-remaining-fr1455/summary.py",
+        "sha256": "3ddb2a196fa9cecc4ad3549533f4ce2489f7473ad76be3403fae7adf84bf473f"
+      },
+      "test_module": {
+        "path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-remaining-fr1455/test_summary.py",
+        "sha256": "4a65642c8049fa84517e831077403b86a9e8f0ac96ba1a16c27e49aa4839b2b6"
+      }
+    },
+    "previous_owner": {
+      "pid": 1279813,
+      "start_ticks": "653241426",
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423"
+    },
+    "new_Train": false,
+    "threshold_selected": false,
+    "source_root_commit": "b061328aebfcefd29f0c80bfa1b3f0b9122eab80"
+  },
+  "actual_following_batch": {
+    "owner.json": {
+      "pid": 2648679,
+      "start_ticks": "655393072",
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423"
+    },
+    "declaration.json": {
+      "controls_commit": "dda26189d091987ea9cfcd01c0a94cadd943419d",
+      "cases": 8,
+      "declared_full_conditions": 32,
+      "execution_phases": [
+        "long-r2-reset",
+        "long-r2-preserve",
+        "long-r3-reset",
+        "long-r3-preserve",
+        "short-r2-reset",
+        "short-r2-preserve",
+        "short-r3-reset",
+        "short-r3-preserve"
+      ],
+      "unexecuted_phases": [
+        "long-r0-reset",
+        "long-r0-preserve",
+        "long-r1-reset",
+        "long-r1-preserve",
+        "long-r4-reset",
+        "long-r4-preserve",
+        "long-r5-reset",
+        "long-r5-preserve",
+        "long-r6-reset",
+        "long-r6-preserve",
+        "long-r7-reset",
+        "long-r7-preserve",
+        "short-r0-reset",
+        "short-r0-preserve",
+        "short-r1-reset",
+        "short-r1-preserve",
+        "short-r4-reset",
+        "short-r4-preserve",
+        "short-r5-reset",
+        "short-r5-preserve",
+        "short-r6-reset",
+        "short-r6-preserve",
+        "short-r7-reset",
+        "short-r7-preserve"
+      ],
+      "training_performed": false,
+      "threshold_selected": false,
+      "full_mode_matrix_accepted": false
+    },
+    "reservation.json": {
+      "token": "21ba6adc-ac2f-45a0-b069-88a05fccb566",
+      "job_id": "Classic-Rs-frozen-cadence/fr1455/batch1",
+      "owner": {
+        "pid": 2648679,
+        "start_ticks": "655393072",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.10"
+      },
+      "resources": [
+        {
+          "requested_path": "/home/user/Nmsdk-builds/private-image-Console-fr820/runtime",
+          "canonical_path": "/home/user/Nmsdk-builds/private-image-Console-fr820/runtime",
+          "access": "read"
+        },
+        {
+          "requested_path": "/home/user/Nmsdk-operators/private-image-empty-xml-fr778",
+          "canonical_path": "/home/user/Nmsdk-operators/private-image-empty-xml-fr778",
+          "access": "read"
+        },
+        {
+          "requested_path": "/home/user/Nmsdk-operators/streaming-primary-fr1135",
+          "canonical_path": "/home/user/Nmsdk-operators/streaming-primary-fr1135",
+          "access": "read"
+        },
+        {
+          "requested_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-batch1-fr1455",
+          "canonical_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-cadence-batch1-fr1455",
+          "access": "write"
+        },
+        {
+          "requested_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-physical-replay-fr1137",
+          "canonical_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-physical-replay-fr1137",
+          "access": "read"
+        },
+        {
+          "requested_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-physical-replay-orchestration-fr1137",
+          "canonical_path": "/home/user/timelearner-refactor/readbacks/Classic-Rs-physical-replay-orchestration-fr1137",
+          "access": "read"
+        },
+        {
+          "requested_path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455",
+          "canonical_path": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455",
+          "access": "read"
+        }
+      ],
+      "state": "held",
+      "demands": {
+        "slots": 1,
+        "memory_bytes": 8589934592,
+        "disk_bytes": 4294967296
+      },
+      "scientific_verdict": null
+    },
+    "kernel_live": true,
+    "kernel_start_ticks": "655393072",
+    "active_phases": [
+      "long-r2-reset"
+    ],
+    "native_kernel": {
+      "execution": "running",
+      "all_processes_closed": false,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "a61a752cf46863c2af4228b46136e05a8de5e7744eee43421a2547d13116b75d",
+        "unit": "timelearner-cabb80a7-ba80-43e9-976e-81650410ede1.service",
+        "invocation_id": "5ec4c38ec9944941a43c6d5444ba88fc",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-cabb80a7-ba80-43e9-976e-81650410ede1.service",
+        "initial_main_pid": 2661318,
+        "initial_start_ticks": "655417716",
+        "sha256": "873b70cb02f12ab420c15ed184793a977339418b7f59449ed210a87f3ba9bb82"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "2661318",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-cabb80a7-ba80-43e9-976e-81650410ede1.service",
+        "MemoryMax": "2147483648",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt cabb80a7-ba80-43e9-976e-81650410ede1",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "5ec4c38ec9944941a43c6d5444ba88fc"
+      },
+      "memory_max": 2147483648,
+      "tasks_max": 128,
+      "scientific_verdict": null
+    }
+  },
+  "actual_chain": {
+    "owner.json": {
+      "pid": 2648679,
+      "start_ticks": "655393072",
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423"
+    },
+    "previous-closed.json": {
+      "owner": {
+        "pid": 1279813,
+        "start_ticks": "653241426",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423"
+      },
+      "terminal_sha256": "c93c214bd15a2b86aca545b3402c820440a55e64ba32856136693c599d08b76b",
+      "result_summary": {
+        "declared_conditions": 8,
+        "accepted_conditions": 8,
+        "all_declared_conditions_valid": true,
+        "missing_phases": [],
+        "rejected_phases": {},
+        "extra_control_count": 0,
+        "counts_by_phase": {
+          "long-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r0-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "long-r1-preserve": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r0-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r1-reset": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7
+          },
+          "short-r1-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          }
+        },
+        "imperfect_conditions": {
+          "short-r0-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          },
+          "short-r1-preserve": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6
+          }
+        },
+        "perfect_conditions": 6,
+        "all_accepted_conditions_perfect": false,
+        "scientific_verdict": null
+      },
+      "all_owned_native_groups_closed": true
+    },
+    "progress.json": {
+      "stage": "frozen-evaluation-batch",
+      "controls": "/home/user/timelearner-refactor/requests/Classic-Rs-cadence-batch1-fr1455",
+      "rotations": [
+        2,
+        3
+      ],
+      "completed_new_batches": 0
+    },
+    "declaration.json": {
+      "full_condition_count": 32,
+      "original_fingerprints": {
+        "long-r0-reset": "8fb8c86eb8521c2381a411d10bb7861c771b6d30331a17ca847838c51c559604",
+        "long-r0-preserve": "bef368f1788a18d02bb242233b90d8303fb667a2c8e31d2aae65e1db18100a53",
+        "long-r1-reset": "e583a2bdb47025b890141374e44162f45bdbf57302428cc20332d7e677c1c5d2",
+        "long-r1-preserve": "4283e596b4f06afd4bb48bd1b26f24aa62378f7923829ef418c9638e65e3ae59",
+        "long-r2-reset": "d37adb18e7135d84857b13cbd878a8e2e2f13458757f10b3a81705693e5db473",
+        "long-r2-preserve": "8d6bbfe6d68813317b4211fb8f68afb3d72f40c430a99ddbdcd668e137bcba56",
+        "long-r3-reset": "e4d8a36a7c2cf7f1f5af30a54ab1cae10f2a6218c1476d3058ee0cb11b1489f4",
+        "long-r3-preserve": "09f82414e6e8bc062ec69fd83893a3a586637ae4fb5986dd5ad9a639554e3f06",
+        "long-r4-reset": "f6581f882bfcf5b06afe871359d5fe8f19393b8054bf88e087dd723bc7b3cd9a",
+        "long-r4-preserve": "f83fea559aee61ce92576b69d5dd038a2fe79cb128655928d4c73f0c5219c193",
+        "long-r5-reset": "e2693931b9c4c7580c2083266da0736b03bea708e04db1d13d40634e181c90c8",
+        "long-r5-preserve": "fac21113658de2a7af33750a28b15fef12b198cb7eae171b7bbcbcd366c41bd2",
+        "long-r6-reset": "81cfef14dd0896f45ce9d5e45b922b63e65a71286304eb41359a64d1c20fb0ae",
+        "long-r6-preserve": "fdbdc1524c9f0d97400a298a6c2bfaaf12b26909679348d8a68bc98dcdb3a05d",
+        "long-r7-reset": "c925009d5209b99bbb635883b311d2620f597ce10b899ea1f74f18bb539e86d9",
+        "long-r7-preserve": "7f042f0f849eec8abeecef1224b2a055eccdeda2a0882b5dc912e11bef8f1723",
+        "short-r0-reset": "ed3fee5039afd03dccaad64985ca03ef21c574b16e1ea6f04fcabc7e6c01025b",
+        "short-r0-preserve": "8562c9ce28ee13c82caa3f497fa0a9c336e2a05f1a39db3c1137c7beac5843af",
+        "short-r1-reset": "a86f215f0b84e117b559ebf899cd6064fb1500608e93889ba6c252ec5e44dbc2",
+        "short-r1-preserve": "fd0e1839bf55dac3b2361bbdf59109055d6a032e7ac545f30f679f9a1ce8b8c4",
+        "short-r2-reset": "8cae0f5949d8316c8d1ef0be80b0c3989590c05711b8fbead1ef010345148f61",
+        "short-r2-preserve": "6275f7f33020eb777f545f41410c48b311db5c8025feab03ad50bce0307bde38",
+        "short-r3-reset": "94bddfd819ec81383a0a983b0eab0d2fee63e3cc449cd9b2853fd35af6a73605",
+        "short-r3-preserve": "23de6e8d276ad817c529d459404cdb94a8fa0e858249eccb7bab4b010e51349d",
+        "short-r4-reset": "56753d2467005198ff8d55d0d3407ad8ec294d40642d095f73f128dfabdf5c07",
+        "short-r4-preserve": "920f6a5cc269311de90cc03eae7f722d5600e6c2113d58e00424edb038ce71b2",
+        "short-r5-reset": "60813b7c2d0def65f7382014c0c4b4eb2e9b3d7937ee95295a8bda8dedce0692",
+        "short-r5-preserve": "f5db77bd4ff435fe60f7f08f9b59b290d7ec0067128c47e33cbd99bd055ee4f2",
+        "short-r6-reset": "ee6e5fae4d635e3ad5ec456e51d7308ad261b8a11fca6ede64f1a8c8aa5b5c6d",
+        "short-r6-preserve": "1cc6931e48f8d3b08f5a8473ec6594a5b972864d72cd3534c2a4cd4c87702ab8",
+        "short-r7-reset": "1035a2975f121bf1ac712db49a895a918d9502712eabc510751cbe4663b114ff",
+        "short-r7-preserve": "bc39bccf482d0b64d37d18542044035f05dc0cae6223af76c30ca3254f90a498"
+      },
+      "batch_rotations": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "training_performed": false,
+      "threshold_selected": false
+    },
+    "kernel_live": true,
+    "kernel_start_ticks": "655393072",
+    "active_phases": []
+  },
+  "controls_snapshots": {
+    "Classic-Rs-cadence-matrix-fr1244": {
+      "head": "3ab07cbd2ec7bff5fbf90c58902010762603e2dc",
+      "bundle": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-cadence-control-bundles-fr1464/Classic-Rs-cadence-matrix-fr1244.bundle",
+        "bytes": 26502,
+        "sha256": "c77da2129e4c9aca9f41f91b5ac8c101d10a2f8e1c50cc4b97c0b13c17fac9cf"
+      },
+      "tracked_status": ""
+    },
+    "Classic-Rs-cadence-remaining-fr1455": {
+      "head": "f3cfd4d7905674fbe08c85e0b0abe496031249d6",
+      "bundle": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-cadence-control-bundles-fr1464/Classic-Rs-cadence-remaining-fr1455.bundle",
+        "bytes": 11653,
+        "sha256": "d639611e9a7e2cd498695cd89830c40e652c17c7781addc3918e05ed7805616b"
+      },
+      "tracked_status": ""
+    },
+    "Classic-Rs-cadence-batch1-fr1455": {
+      "head": "dda26189d091987ea9cfcd01c0a94cadd943419d",
+      "bundle": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-cadence-control-bundles-fr1464/Classic-Rs-cadence-batch1-fr1455.bundle",
+        "bytes": 28017,
+        "sha256": "1020c0c23fbb23fbe77029b8389ed604935948524faccbfcf92f1614961b0b7d"
+      },
+      "tracked_status": ""
+    },
+    "Classic-Rs-cadence-batch2-fr1455": {
+      "head": "4a6d4820f01a31fa42756c48ee0fdd5f59f69147",
+      "bundle": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-cadence-control-bundles-fr1464/Classic-Rs-cadence-batch2-fr1455.bundle",
+        "bytes": 6408,
+        "sha256": "61ca5de24971f22bab626a8e273a63c2b895c8516f3767a7ac058bdb73ba60b6"
+      },
+      "tracked_status": ""
+    },
+    "Classic-Rs-cadence-batch3-fr1455": {
+      "head": "fd7c43d91abf17f953449f6424a246e5f818f53a",
+      "bundle": {
+        "path": "/home/user/timelearner-refactor/readbacks/Classic-cadence-control-bundles-fr1464/Classic-Rs-cadence-batch3-fr1455.bundle",
+        "bytes": 6395,
+        "sha256": "13fe8a8d13f0c01806106e04b2612ab2f801d2c2d6209e716e3edef98c7ab1f2"
+      },
+      "tracked_status": ""
+    }
+  },
+  "archive_metadata": {
+    "relative_path": "operations/timelearner/goal-progress-fr1466",
+    "files": 91,
+    "bytes": 1242974,
+    "manifest": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1466/metadata-manifest.json",
+      "size": 14898,
+      "sha256": "96f0d62460fbcb838481fd84bae4d31d040d25a955bc8c39a2a15b04048a97c9"
+    }
+  },
+  "full_primary_archival_pending": true,
+  "temporal_figures_pending": true,
+  "full_mode_matrix_accepted": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,12 @@
+﻿{
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\local-evaluation-group-matrix-control-01\u0027\n$rootCommit=\u002785f20c36d3646900be92826c253086e17680be28\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15LocalEvaluationGroups-v1.ps1\u0027\n$sealSha=\u0027f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c\u0027\n$helperSha=\u00277cb63c5165fbeff1f47b538fba0a26f05c6a80188cce603e7d6890b912dab97d\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$state=@{kind=\u0027axone_local_evaluation_group_controller_sequence\u0027;schema_version=1;root_commit=$rootCommit;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;\n    evaluation_matrix_complete=$false;classification_evaluated=$false;scientific_matrix_complete=$false;native_parallelism=10;reader_parallelism=1}\nfunction Save-State {\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.tmp\" -Encoding UTF8\n    Move-Item -LiteralPath \"$output\\state.tmp\" -Destination \"$output\\state.json\" -Force\n}\nSave-State\ntry {\n    \u0026 $producer -RootCommit $rootCommit -SealSha256 $sealSha -PublicationHelperSha256 $helperSha *\u003e \"$output\\controller.log\"\n    $state.complete=$true;$state.evaluation_matrix_complete=$true;$state.classification_evaluated=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);Save-State}",
+    "schema_version":  1,
+    "kind":  "axone_local_evaluation_group_controller_launch",
+    "seal_sha256":  "f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c",
+    "process_id":  8104,
+    "root_commit":  "85f20c36d3646900be92826c253086e17680be28",
+    "publication_helper_sha256":  "7cb63c5165fbeff1f47b538fba0a26f05c6a80188cce603e7d6890b912dab97d",
+    "process_creation_utc":  "2026-12-01T12:59:55.8711510Z",
+    "controller_sha256":  "0b94b58e341b6d4e9a6a7eb83769eb9a9bd6c5fdf4579a48c69e6cffdb406184",
+    "launch_producer_sha256":  "c8c9be901dbf8960e77a8842ff9c64c516d22e6d37b43ac87a91ccd0367e0a4f"
+}
