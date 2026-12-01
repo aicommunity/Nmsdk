@@ -138,8 +138,12 @@ def run(C):
         nodes=initial['identity']['model']['nodes'];require(not any(n['path']=='$.LTMembrane'or'.LTMembrane.'in n['path']for n in nodes)
             and all(n['frequency_hz']==str(2000 if version==1 else q['frequency_hz'])for n in nodes),
             'Rs_budget_effective_clock_or_LT_changed')
+        relation={'same_actual_initial_model_revision':initial['identity']['sha256']} if version==1 else dict(
+            actual_initial_model_revision=initial['identity']['sha256'],
+            source_initial_model_revision=old_initial['identity']['sha256'],
+            all_nonfrequency_initial_graph_fields_equal=True,frequency_hz=q['frequency_hz'])
         write(O/'cold-start-accepted.json',dict(initial=file_record(P/'native/initial-state.json'),
-            same_actual_initial_model_revision=initial['identity']['sha256'],reference_observations_imported=False))
+            **relation,reference_observations_imported=False))
         del initial,r;gc.collect()
         for i in range(4):
             probe=probe_job(job,i,q['job_id']+'/readiness/'+str(i),maximum_wall_seconds=180)
