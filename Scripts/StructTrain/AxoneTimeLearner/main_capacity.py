@@ -84,10 +84,11 @@ class DiskCapacity:
         return {'reserved_bytes': reserved, 'committed_bytes': committed,
                 'capacity_bytes': self.capability['capacity_bytes']}
 
-    def reserve(self, attempt_id, case_id, root_commit, amount, owner_nonce):
+    def reserve(self, attempt_id, case_id, root_commit, amount, owner_nonce, purpose='native'):
         need(re.fullmatch('[a-z][a-z0-9-]{1,95}', attempt_id) and re.fullmatch('[a-z0-9_]+', case_id), 'main_capacity_attempt_identity')
         need(re.fullmatch('[0-9a-f]{40}', root_commit) and type(amount) is int and amount > 0 and
              type(owner_nonce) is str and len(owner_nonce) >= 16, 'main_capacity_reservation_arguments')
+        need(purpose in ('native','analysis'),'main_capacity_reservation_purpose')
         ticket_root = Path(self.capability['disk_root'])/'Reservations'/'MainDisk'
         ticket_root.mkdir(parents=True, exist_ok=True)
         need(not ticket_root.is_symlink() and not ticket_root.is_junction(), 'main_capacity_ticket_reparse')
@@ -101,7 +102,7 @@ class DiskCapacity:
                 'pool_id': self.capability['pool_id'], 'storage_id': self.capability['storage_id'],
                 'volume_serial': self.capability['volume_serial'], 'disk_root': self.capability['disk_root'],
                 'registry_directory': str(self.directory), 'attempt_id': attempt_id, 'case_id': case_id,
-                'root_commit': root_commit, 'reserved_bytes': amount, 'owner_nonce': owner_nonce,
+                'root_commit': root_commit, 'reserved_bytes': amount, 'owner_nonce': owner_nonce,'purpose':purpose,
                 'owner_pid_at_reservation': os.getpid(), 'created_utc_unix': time.time()}
             with ticket_path.open('xb') as stream:
                 stream.write(encoded(ticket)); stream.flush(); os.fsync(stream.fileno())
@@ -113,7 +114,7 @@ class DiskCapacity:
 
     def admit(self, ticket_path, *, case_id, root_commit, storage_id, minimum_bytes):
         path = Path(ticket_path).resolve(strict=True); ticket = json.loads(path.read_bytes())
-        need(ticket['kind'] == 'axone_main_disk_reservation' and ticket['schema_version'] == 1 and
+        need(ticket['kind'] == 'axone_main_disk_reservation' and ticket['schema_version'] == 1 and ticket.get('purpose','native')=='native' and
              ticket['case_id'] == case_id and ticket['root_commit'] == root_commit and
              ticket['pool_id'] == self.capability['pool_id'] and ticket['storage_id'] == storage_id and
              ticket['storage_id'] == self.capability['storage_id'] and ticket['volume_serial'] == self.capability['volume_serial'] and
@@ -137,7 +138,8 @@ class DiskCapacity:
              'main_capacity_verified_closure_required')
         with self.transaction() as db:
             row = db.execute('SELECT * FROM allocations WHERE token=?', (token,)).fetchone()
-            need(row is not None and row['state'] == 'reserved' and
+            need(row is not None and row['state'] == 'reserved' and json.loads(row['ticket_record'])==record(row['ticket_path']) and
+                 json.loads(Path(row['ticket_path']).read_bytes()).get('purpose','native')=='native' and
                  verified_closure['archive_id'] == self.capability['storage_id'] and
                  verified_closure['volume_serial'] == self.capability['volume_serial'] and
                  verified_closure['attempt_relative'] == 'NativeChecks/'+row['attempt_id'] and
@@ -147,3 +149,34 @@ class DiskCapacity:
             q = self.quantities(db)
         return {**q, 'exceeded_reservation': actual_bytes > row['requested'],
                 'over_capacity': q['reserved_bytes']+q['committed_bytes'] > q['capacity_bytes']}
+
+    def commit_analysis_closed(self,token,verified_pointer,closed_worker):
+        """Account retained analysis bytes, without creating native evidence.
+
+        Caller verifies the real archive pointer and the actual OwnedWorker
+        result first. A failed but closed analysis still consumes real bytes.
+        No PID/age release, native admission or training claim is performed.
+        """
+        status=verified_pointer['status'];job=closed_worker
+        need(verified_pointer['kind']=='axone_server15_archive_pointer' and status['role']=='analysis' and
+             type(status['analysis_complete']) is bool and type(verified_pointer['total_bytes']) is int and
+             verified_pointer['total_bytes']>=0,'main_capacity_analysis_pointer_required')
+        need(job['kind']=='axone_windows_owned_worker_result' and job['schema_version']==1 and
+             job['ownership_scope']=='bound_windows_worker_job' and job['all_processes_closed'] is True and
+             job['loaded_native_files_captured_by_this_wrapper'] is False and type(job['job_name']) is str and job['job_name'] and
+             type(job['child_resumed']) is bool and type(job['returncode']) in (int,type(None)),
+             'main_capacity_closed_analysis_worker_required')
+        with self.transaction() as db:
+            row=db.execute('SELECT * FROM allocations WHERE token=?',(token,)).fetchone()
+            need(row is not None and row['state']=='reserved' and json.loads(row['ticket_record'])==record(row['ticket_path']),
+                 'main_capacity_analysis_ticket_not_active')
+            ticket=json.loads(Path(row['ticket_path']).read_bytes())
+            need(ticket.get('purpose')=='analysis' and verified_pointer['archive_id']==self.capability['storage_id'] and
+                 verified_pointer['volume_serial']==self.capability['volume_serial'] and
+                 verified_pointer['attempt_relative']=='Experiments/'+row['attempt_id'],'main_capacity_analysis_closure_identity')
+            actual=verified_pointer['total_bytes'];proof={'scope':'closed_analysis_outputs_only',
+                'analysis_pointer':verified_pointer,'owned_worker_result':closed_worker,'native_execution_attested':False}
+            db.execute("UPDATE allocations SET state='committed',actual=?,closure_record=? WHERE token=?",
+                (actual,json.dumps(proof,sort_keys=True),token));q=self.quantities(db)
+        return {**q,'exceeded_reservation':actual>row['requested'],
+            'over_capacity':q['reserved_bytes']+q['committed_bytes']>q['capacity_bytes'],'native_execution_attested':False}

@@ -28,7 +28,7 @@ def load(name,path):
 def read(path):return json.loads(path.read_bytes())
 
 
-def analyze(data,pointer,archive_id,adapter,output):
+def analyze(data,pointer,archive_id,adapter,output,projection_root=None):
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     data,_,_=adapter.root_identity(data,archive_id);output=output.resolve()
     need(output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_main_training_analysis_required')
@@ -106,7 +106,14 @@ def analyze(data,pointer,archive_id,adapter,output):
         index=study['index'];need(0<len(index)<=case['maximum_presentations'] and
             all(r['id']==f'train{i}' and r['phase']=='Train' for i,r in enumerate(index)), 'main_training_window_inventory')
         need(study['source_presentations']==study['finished_windows']==len(index),'main_training_actual_source_count')
-        projected=output/'training-primary';projected.mkdir();negative=False
+        workspace=output
+        if projection_root is not None:
+            sys.path.insert(0,str(source/scripts))
+            from main_analysis_storage import workspace as projection_workspace
+            workspace=projection_workspace(data,projection_root,pointer,output)
+            result['temporary_projection']={'path':str(workspace),'reconstructible_from_retained_native':True,
+                'removed_by_reader':False,'cleanup_requires_closed_job_and_verified_archives':True}
+        projected=workspace/'training-primary';projected.mkdir();negative=False
         for i,record in enumerate(index):
             primary=payloads.payload(folder,record['trace']);value=json.loads(payloads.payload(folder,record['evidence']))
             rows,_=payloads.trace(primary,corpus['target'],0.)
@@ -123,7 +130,7 @@ def analyze(data,pointer,archive_id,adapter,output):
             training['reason']==study['training_reason'],'main_training_summary_disagrees')
         projected_report=dict(training,physical_negative_observation=negative,saved_trials=len(index))
         (projected/'attempt.json').write_text(json.dumps(projected_report)+'\n',encoding='utf-8')
-        comparison=output/'training-comparison';comparison.mkdir()
+        comparison=workspace/'training-comparison';comparison.mkdir()
         checked=audit.audit_case(projected,case,comparison,native_evidence,canonical)
         reference=config['receiver_reference'];reference_path=data/reference['archive_relative']
         need(digest(reference_path.read_bytes())==reference['archive_sha256'],'main_receiver_reference_changed')
@@ -145,9 +152,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('data-root','gate-pointer','archive-adapter','output'):p.add_argument('--'+name,required=True,type=Path)
     for name in ('archive-id','archive-adapter-sha256'):p.add_argument('--'+name,required=True)
+    p.add_argument('--projection-root',type=Path)
     a=p.parse_args();sys.dont_write_bytecode=True
     need(digest(a.archive_adapter.read_bytes())==a.archive_adapter_sha256,'main_training_archive_adapter_changed')
-    return analyze(a.data_root,a.gate_pointer,a.archive_id,load('main_training_archive_adapter',a.archive_adapter),a.output)
+    return analyze(a.data_root,a.gate_pointer,a.archive_id,load('main_training_archive_adapter',a.archive_adapter),a.output,a.projection_root)
 
 
 if __name__=='__main__':raise SystemExit(main())
