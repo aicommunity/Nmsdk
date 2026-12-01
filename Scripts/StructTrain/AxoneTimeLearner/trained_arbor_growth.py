@@ -8,13 +8,15 @@ import trained_arbor_transfer as transfer
 BASE=transfer.BASE;SCRIPTS=transfer.SCRIPTS
 SOURCE=BASE+'P8/trained-arbor-growth-source-v1/'
 RUNTIME=BASE+'P8/trained-arbor-growth-v1/'
-ADMISSION='P8-trained-arbor-growth-admission-v2'
+ADMISSION='P8-trained-arbor-growth-admission-v3'
 PLAN_TESTS=('AllFiftyHostsRetainAllTenOutcomeKinds','SourceCannotExecute','RuntimeFlagCannotSupplyActualParents',
     'DifferentDurationCannotBecomeADonor','CannotSkipTheIntermediateRetentionWindows','CannotReplaceAnInputByOneUlp')
 OWN=[SCRIPTS+'trained_arbor_growth.py','Tests/Integration/Support/AxoneArborGrowthPlan.h',
     'Tests/Integration/Support/AxoneTrainedArborGrowth.inc','Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthProtocol.ru.md',
     SCRIPTS+'arbor_growth_audit.py',SCRIPTS+'test_arbor_growth_audit.py',
-    'Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthAuditProtocol.ru.md']
+    'Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthAuditProtocol.ru.md',
+    SCRIPTS+'arbor_growth_runtime.py',SCRIPTS+'analyze_arbor_growth.py',SCRIPTS+'test_arbor_growth_runtime.py',
+    'Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthRuntimeProtocol.ru.md']
 
 def need(value,reason):
     if not value:raise RuntimeError('arbor_growth_'+reason)
@@ -75,4 +77,14 @@ def generate(root,output):
         'protocol_id':name,'test_target':'Test_PulseLib_StorageComponents','runtime_execution_allowed':True,
         'expected_test_ids':['AxoneArborGrowthPlan.'+n for n in PLAN_TESTS],'source_records':records,
         'model_calculate_called_by_tests':False,'scientific_matrix_complete':False,'trained_M4_growth_executed':False})
+    tests=read_foundation_tests(root)
+    write(BASE+'protocols/P8-trained-arbor-growth-foundations-v1.json',{'kind':'axone_trained_arbor_growth_foundations_contract',
+        'schema_version':1,'protocol_id':'P8-trained-arbor-growth-foundations-v1','test_target':'Test_PulseLib_StorageComponents',
+        'runtime_execution_allowed':True,'expected_test_ids':tests,'source_records':records,
+        'model_calculate_called_by_tests':True,'scientific_matrix_complete':False,'trained_M4_growth_executed':False})
     return files
+
+def read_foundation_tests(root):
+    tests=transfer.read(root/transfer.PREVIOUS)['expected_test_ids']+['AxoneArborBindingCheck.'+n for n in transfer.BINDING_TESTS]+[
+        'AxoneArborGrowthPlan.'+n for n in PLAN_TESTS]
+    need(len(tests)==len(set(tests))==120,'exact_foundation_inventory');return tests

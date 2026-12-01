@@ -33,13 +33,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
         'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/64-trained-arbor-growth',
-        'work/axone_timelearner/65-trained-arbor-growth-audit'),default=BRANCH)
+        'work/axone_timelearner/65-trained-arbor-growth-audit','work/axone_timelearner/66-trained-arbor-growth-lineage'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
     p.add_argument('--mechanism-checks',action='store_true')
     p.add_argument('--growth-checks',action='store_true')
     p.add_argument('--growth-audit-checks',action='store_true')
+    p.add_argument('--growth-lineage-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
+    a.growth_audit_checks=a.growth_audit_checks or a.growth_lineage_checks
     a.growth_checks=a.growth_checks or a.growth_audit_checks
     sys.dont_write_bytecode=True
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
@@ -71,6 +73,7 @@ def main():
             growth=load(source/SCRIPTS/'trained_arbor_growth.py','trained_arbor_growth_source')
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
         if a.growth_checks:names|=set(growth.source_names(source))
+        if a.growth_lineage_checks:names|={growth.SOURCE+i+'.json' for i in runtime.design.ids()}|{growth.SOURCE+'manifest.json'}
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
         names|={BASE+'P5/all-spans-local-m4-runtime-v1/'+case+'.json' for case in runtime.design.ids()}
         if a.mechanism_checks:
@@ -135,6 +138,18 @@ def main():
             need(checked.wasSuccessful() and checked.testsRun==16 and not checked.skipped,'growth_artifact_reader_unit_tests')
             result['checks'].append({'id':'sixteen_growth_artifact_reader_guards','passed':True,'tests':16,
                 'native_execution_attested':False,'model_traces_generated':False})
+        if a.growth_lineage_checks:
+            lineage=load(source/SCRIPTS/'arbor_growth_runtime.py','arbor_growth_runtime');sys.modules['arbor_growth_runtime']=lineage
+            lineage_tests=load(source/SCRIPTS/'test_arbor_growth_runtime.py','arbor_growth_lineage_unit_tests');lineage_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=lineage_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(lineage_tests))
+            (out/'growth-lineage-tests.log').write_text(lineage_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==14 and not checked.skipped,'growth_lineage_unit_tests')
+            foundation=json.loads(first[BASE+'protocols/'+lineage.FOUNDATIONS+'.json'])
+            need(len(gate.declared_tests(foundation,'','all'))==120 and set(foundation['expected_test_ids'])==set(lineage.foundation_tests(source)),
+                'growth_full_foundation_inventory')
+            result['checks'].append({'id':'fourteen_lineage_role_and_native_selection_guards','passed':True,'tests':14,
+                'native_foundation_checks_declared':120,'native_foundation_checks_executed':0,
+                'runtime_conditions_bound':0,'neuronal_models_executed':False})
         if a.mechanism_checks:
             sys.path.insert(0,str(source/SCRIPTS))
             mechanism=load(source/SCRIPTS/'local_feedback_mechanism.py','local_feedback_mechanism')

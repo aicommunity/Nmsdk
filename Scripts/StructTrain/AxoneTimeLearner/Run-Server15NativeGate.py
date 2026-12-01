@@ -15,6 +15,8 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_trained_arbor_growth_foundations_contract": 120,
+    "axone_trained_arbor_growth_contract": 50,
     "axone_trained_arbor_growth_admission_contract": 6,
     "axone_trained_arbor_transfer_contract": 50,
     "axone_arbor_binding_contract": 8,
@@ -241,7 +243,7 @@ def run(args) -> dict:
         require(phase_path is None or recipe.get('protocol_id')=='P4-main-axone-training-v3',
                 'main_canonical_phase_requires_main_training_v3')
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
-                'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract') or condition_path is not None,
+                'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract','axone_trained_arbor_growth_contract') or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
         if condition_path is not None:
             from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits, guarded_selection
@@ -289,6 +291,11 @@ def run(args) -> dict:
                 transfer_seal=transfer.h.load('arbor_transfer_native_admission_archive',source/
                     'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
                 transfer.recheck(source,source,args.expected_root_commit,data,main_condition,transfer_seal)
+            if recipe.get('kind')=='axone_trained_arbor_growth_contract':
+                from Scripts.StructTrain.AxoneTimeLearner import arbor_growth_runtime as growth
+                growth_seal=growth.h.load('arbor_growth_native_parent_archive',source/
+                    'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+                growth.recheck(source,source,args.expected_root_commit,data,main_condition,growth_seal)
             write_new(output/'main-condition.json', main_condition)
         if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
                                   'axone_all_spans_local_m4_span_training_contract'):
