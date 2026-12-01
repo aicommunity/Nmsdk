@@ -88,7 +88,7 @@ def main():
                  'recovery_previous_implementation_lineage')
             old['training_inputs_workspace_path']=old['training_inputs_workspace_path'].replace('evaluation-v3/','evaluation-v4/')
             need(new==old,'recovery_scientific_configuration_changed:'+old['id'])
-        result['checks'].append(dict(id='fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace',passed=True))
+        result['checks'].append(dict(id='fifty_v4_designs_equal_v3_except_explicit_recovery_and_namespace',passed=True))
         tests=DATA/'Reviews'/('lineage-evaluation-tests-'+out.name);tests.mkdir()
         env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',AXONE_LOCAL_PIPELINE_SOURCE_ROOT=str(source),
             AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),AXONE_LOCAL_PIPELINE_TEST_ROOT=str(tests),
