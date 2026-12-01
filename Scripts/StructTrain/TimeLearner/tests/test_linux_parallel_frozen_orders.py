@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ..linux_parallel_frozen_orders import aggregate_memory,execution_waves,main,verify_closed_limits
+from ..linux_parallel_frozen_orders import aggregate_memory,declared_cadence,execution_waves,main,verify_closed_limits
 from ..resource_reservations import Reservations,ReservationError
 
 GIB=1024**3
@@ -51,6 +51,17 @@ class ParallelOrderAdmissionTest(unittest.TestCase):
         self.assertEqual(aggregate_memory(2,3*GIB,3*GIB,2*GIB),13*GIB)
         self.assertEqual(aggregate_memory(4,3*GIB,3*GIB,2*GIB),23*GIB)
         self.assertEqual(aggregate_memory(4,2*GIB,2*GIB,GIB),14*GIB)
+        self.assertEqual(aggregate_memory(7,2*GIB,GIB,GIB),16*GIB)
+
+    def test_explicit_cadence_preserves_historical_requests_and_rejects_silent_override(self):
+        for version in (1,2):
+            self.assertEqual(declared_cadence(dict(schema_version=version)),'short')
+            with self.assertRaises(ValueError):declared_cadence(dict(schema_version=version,cadence='long'))
+        for cadence in ('short','long'):
+            self.assertEqual(declared_cadence(dict(schema_version=3,cadence=cadence)),cadence)
+        for request in [dict(schema_version=3),dict(schema_version=True),dict(schema_version=4),
+                        dict(schema_version=3,cadence=''),dict(schema_version=3,cadence=True)]:
+            with self.assertRaises(ValueError):declared_cadence(request)
 
     def test_expansion_starts_after_a_complete_pair_without_repeating_cases(self):
         cases=['case-'+str(i)for i in range(16)]

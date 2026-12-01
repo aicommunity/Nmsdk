@@ -34,6 +34,18 @@ def aggregate_memory(concurrency, controller, worker, native):
     return controller+concurrency*(worker+native)
 
 
+def declared_cadence(request):
+    """Legacy requests retain short cadence; new studies declare it explicitly."""
+    version=request['schema_version']
+    require(type(version)is int and version in (1,2,3),'parallel_orders_request_schema')
+    if version<3:
+        require('cadence'not in request,'parallel_orders_legacy_cadence_override')
+        return 'short'
+    require(type(request.get('cadence'))is str and request['cadence']in ('short','long'),
+        'parallel_orders_explicit_cadence_required')
+    return request['cadence']
+
+
 def execution_waves(case_ids,concurrency):
     """Complete the first pair before admitting the declared wider batch."""
     require(type(case_ids)is list and case_ids and len(set(case_ids))==len(case_ids) and
@@ -62,10 +74,11 @@ def context(request):
     require(sys.platform=='linux' and B in (Path('/home/user/Nmsdk-experiments'),Path('/media/user/Data/TimeLearnerRefactor'),
         Path('/home/user/timelearner-refactor')) and B.resolve(strict=True)==B and C==B/'requests'/q['job_id']
         and A.is_relative_to(B) and q['unit']=='timelearner-'+q['job_id'],'parallel_orders_owned_scope')
-    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2),
+    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2,3),
         'parallel_orders_request_schema')
     require((q['schema_version']==1 and 'completed_case_reuse'not in q)or
-        (q['schema_version']==2 and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
+        (q['schema_version']in (2,3) and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
+    declared_cadence(q)
     aggregate_memory(q['concurrency'],q['controller_memory_bytes'],q['worker_memory_bytes'],q['native_memory_bytes'])
     for key in ['maximum_wait_seconds','maximum_campaign_seconds','native_wall_seconds','maximum_output_bytes',
                 'maximum_case_output_bytes','minimum_free_bytes']:
@@ -261,7 +274,7 @@ def run(request):
         for policy in ['reset_per_trial','preserve_neuron_dynamics']:
             for i in range(8):
                 case_id=('reset-'if policy=='reset_per_trial'else'preserve-')+str(i)
-                study=dict(order_index=i,cadence='short',reset_policy=policy)
+                study=dict(order_index=i,cadence=declared_cadence(q),reset_policy=policy)
                 job,design=declare_job(original,q['job_id']+'/'+case_id,**study)
                 rows[case_id]=dict(study=study,job_sha256=job['sha256'],design=design,
                     condition=condition(job,design,rt,threshold=q['threshold']))
