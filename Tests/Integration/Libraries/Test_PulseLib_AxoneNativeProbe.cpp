@@ -531,6 +531,59 @@ TEST_F(AxoneArborReadoutCheck, SingleReceiverMatchesTheExistingPassiveReadout){
     const auto legacy=single.Finish();ASSERT_TRUE(legacy.captureComplete);EXPECT_EQ(joint,csv.str());
     EXPECT_EQ(PulseJson(result.sourceEvents),PulseJson(legacy.sourceEvents));Save("legacy.csv",QByteArray::fromStdString(csv.str()));
 }
+class AxoneArborBindingCheck:public AxoneArborReadoutCheck {};
+TEST_F(AxoneArborBindingCheck, PreservesEveryObjectParameterAndClockWithoutResetOrCalculation){
+    const auto identity=NmsdkTools::IdentifyModel(model.Get());const auto life=model->ObserveLifecycle();
+    const auto sourceLife=source->ObserveLifecycle();const auto time=environment->GetTime().GetTime();
+    const auto b=NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"trained_receiver");
+    ASSERT_EQ(b.receivers.size(),1u);EXPECT_EQ(b.network,model);EXPECT_EQ(b.dataset,dataset);EXPECT_EQ(b.tree,tree);
+    EXPECT_EQ(b.receivers[0].receiver,receiver);EXPECT_EQ(b.receivers[0].id,"trained_receiver");
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),identity);EXPECT_EQ(environment->GetTime().GetTime(),time);
+    EXPECT_TRUE(life.IsCurrent());EXPECT_TRUE(sourceLife.IsCurrent());
+}
+TEST_F(AxoneArborBindingCheck, KeepsTheExistingArchiveGraphAndImageClosure){
+    const auto old=NmsdkTools::ExportAxoneNetworkArchive(bindings);
+    const auto b=NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"trained_receiver");
+    const auto joint=NmsdkTools::ExportAxoneArborArchive(b);
+    EXPECT_EQ(old["graph"],joint["graph"]);EXPECT_EQ(old["class_definitions"],joint["class_definitions"]);
+    EXPECT_EQ(old["image_definitions_sha256"],joint["image_definitions_sha256"]);
+    EXPECT_FALSE(joint["training_attested"].toBool());EXPECT_FALSE(joint["classifier_attested"].toBool());
+}
+TEST_F(AxoneArborBindingCheck, RejectsAnEmptyObservationIdentifierWithoutMutation){
+    const auto before=NmsdkTools::IdentifyModel(model.Get());
+    EXPECT_THROW(NmsdkTools::BindSingleReceiverAxoneArbor(bindings,""),std::exception);
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborBindingCheck, CannotHideAnAdditionalPhysicalReceiver){
+    Arbor(2);const auto before=NmsdkTools::IdentifyModel(model.Get());
+    EXPECT_THROW(NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"trained_receiver"),std::exception);
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborBindingCheck, RejectsADuplicateReceivingPathInsteadOfRepairingIt){
+    auto invalid=bindings;invalid.paths[1]=invalid.paths[0];const auto before=NmsdkTools::IdentifyModel(model.Get());
+    EXPECT_THROW(NmsdkTools::BindSingleReceiverAxoneArbor(invalid,"trained_receiver"),std::exception);
+    EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
+}
+TEST_F(AxoneArborBindingCheck, RequiresAnExplicitResetAndLeavesTheRunningPacketAlone){
+    model->Calculate();environment->IncreaseModelTimeByStep();const auto time=environment->GetTime().GetTime();
+    const auto before=NmsdkTools::IdentifyModel(model.Get());const auto life=source->ObserveLifecycle();
+    EXPECT_THROW(NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"trained_receiver"),std::exception);
+    EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_TRUE(life.IsCurrent());
+}
+TEST_F(AxoneArborBindingCheck, PreservesTheDeclaredPrimaryTreeOutputBoundary){
+    const auto path="Neuron.Dendrite2_1.ExcSynapse1";
+    ASSERT_TRUE(model->BreakLink("Axon.Last","Output",path,"Input"));
+    ASSERT_TRUE(model->CreateLink("Axon","Output",path,"Input"));InitDependencies();
+    const auto b=NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"trained_receiver");
+    const auto description=NmsdkTools::InspectAxoneArborBindings(b);
+    EXPECT_EQ(description["receivers"].toArray()[0].toObject()["paths"].toArray()[1].toObject()["source_endpoint"],QJsonValue("tree_output"));
+}
+TEST_F(AxoneArborBindingCheck, KeepsTheWholeSingleReceiverWaveformInTheJointReadout){
+    const auto b=NmsdkTools::BindSingleReceiverAxoneArbor(bindings,"r1");
+    const auto direct=DirectJoint(b);Reset();const auto result=RunJoint(b,JointRequest(b,"promoted"),"promoted");
+    ASSERT_TRUE(result.captureComplete);EXPECT_EQ(lastJointCsv,direct);EXPECT_EQ(result.samples,601u);
+}
+
 TEST_F(AxoneArborReadoutCheck, DetectsChangesInAnotherReceiversFrozenPhysics){
     const auto b=Arbor(2);const auto result=RunJoint(b,JointRequest(b,"receiver_change"),"receiver_change",[&]{
         b.receivers.back().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold=2.;});EXPECT_FALSE(result.captureComplete);

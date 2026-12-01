@@ -15,6 +15,8 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_arbor_binding_contract": 8,
+    "axone_trained_arbor_transfer_admission_contract": 5,
     "axone_arbor_attachment_contract": 15,
     "axone_arbor_attachment_foundations_contract": 106,
     "axone_shared_delay_transaction_contract": 14,
