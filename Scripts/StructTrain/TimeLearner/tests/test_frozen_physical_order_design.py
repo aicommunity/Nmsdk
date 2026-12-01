@@ -90,6 +90,21 @@ class FrozenPhysicalOrderDesignTest(unittest.TestCase):
             with self.subTest(index=index), self.assertRaises(EvidenceError):
                 self.job(index)
 
+    def test_long_step_changes_observation_schedule_without_changing_the_frozen_task(self):
+        before = deepcopy(self.original)
+        short, sd = self.job(3, cadence='short')
+        long, ld = self.job(3, cadence='long')
+        self.assertEqual(short['source_model_data'], long['source_model_data'])
+        self.assertEqual(short['criterion'], long['criterion'])
+        self.assertEqual(sd['sample_order'], ld['sample_order'])
+        self.assertEqual(sd['target_predecessor'], ld['target_predecessor'])
+        self.assertEqual(ld['duration_before_final_trial'], 2.)
+        self.assertTrue(all(t['duration'] == 2. for t in long['trials'][:-1]))
+        self.assertGreaterEqual(long['trials'][-1]['duration']-sum(long['trials'][-1]['pattern_isi']), 2.)
+        self.assertNotEqual(condition(short, sd, self.runtime, threshold=self.threshold)['condition_fingerprint'],
+                            condition(long, ld, self.runtime, threshold=self.threshold)['condition_fingerprint'])
+        self.assertEqual(self.original, before)
+
     def test_completed_source_tail_is_not_reassigned_as_an_early_long_window(self):
         from ..frozen_physical_iti_study import declare_job as cadence_job
         source, _ = cadence_job(self.original, 'source-long-reset', rotation=0,
