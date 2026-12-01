@@ -140,6 +140,23 @@ protected:
         const auto report=trainer->LocalTrainingReport();Save("attempt.json",QJsonDocument(report).toJson());
         EXPECT_EQ(trials,configuration.maximumPresentations);EXPECT_EQ(report["complete_physical_windows"].toInt(),int(trials));
     }
+    void RevisionMode(bool observed,AxoneLocalFeedbackMode mode){
+        Prepare(2,mode,true,2);configuration.feedbackRevisionObservers=observed;Run();
+        const auto checks=trainer->LocalTrainingReport()["feedback_identity_checks"].toObject();
+        EXPECT_EQ(checks["mode"].toString(),observed?QString("revision_observers"):QString("full_reference"));
+        EXPECT_TRUE(checks["every_sample_checked"].toBool());EXPECT_TRUE(checks["forced_full_boundary_checks"].toBool());
+        const auto reads=checks["route_full_reads"].toString().toULongLong(),hits=checks["route_cache_hits"].toString().toULongLong();
+        if(observed){EXPECT_GT(hits,qulonglong(trials*EndTick));EXPECT_LT(reads,hits);
+            EXPECT_EQ(checks["full_auxiliary_reads"].toString().toULongLong(),1u);
+            if(mode==AxoneLocalFeedbackMode::PhysicalTeacher){
+                EXPECT_GT(checks["teacher_cache_hits"].toString().toULongLong(),qulonglong(trials*EndTick/2));
+                EXPECT_LT(checks["teacher_normalizations"].toString().toULongLong(),qulonglong(trials*20));}}
+        else{EXPECT_EQ(reads,0u);EXPECT_EQ(hits,0u);
+            EXPECT_GT(checks["full_auxiliary_reads"].toString().toULongLong(),qulonglong(trials*EndTick));}
+        QJsonArray ticks;for(unsigned value:DelayTicks())ticks.append(int(value));
+        Save("observer-mode.json",QJsonDocument(QJsonObject{{"checks",checks},{"final_delay_ticks",ticks},
+            {"windows",int(trials)},{"samples_per_window",int(EndTick+1)},{"classification_evaluated",false}}).toJson());
+    }
 };
 TEST_F(AxoneLocalPhysicalCheck, PhysicalTeacherUpdatesOnlyThePrivateNonreferenceDelay){
     Prepare();const auto before=DelayTicks();Run();const auto after=DelayTicks();ASSERT_EQ(after.size(),2u);
@@ -172,14 +189,56 @@ TEST_F(AxoneLocalPhysicalCheck, CoordinatorMustResetActualFeedbackNodesBeforeEac
     Save("missing-feedback-reset.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
 }
 TEST_F(AxoneLocalPhysicalCheck, LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry){
-    Prepare();trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->UnInit();
+    Prepare();trainer->BeginLocalTraining("local_lease_owner",feedback,configuration);model->Reset();
+    // Exercise the shared lease registry at a quiescent boundary. The extra
+    // controller is not part of the declared local-training network: do not
+    // calculate that network or start another local presentation after adding it.
     auto other=Attach<NNeuronAxoneTimeLearner>("NNeuronAxoneTimeLearner","OtherTrainer");other->ControllerVersion=1;other->PathBindings=trainer->PathBindings.GetData();
-    other->MaximumInternodeDelay=.1;model->Init();model->Reset();EXPECT_THROW(other->BeginSession("conflicting_terminal_owner"),std::invalid_argument);
+    other->MaximumInternodeDelay=.1;other->Init();other->Reset();
+    try{other->BeginSession("conflicting_terminal_owner");FAIL()<<"A second controller acquired an occupied terminal delay";}
+    catch(const std::invalid_argument& error){EXPECT_STREQ(error.what(),"NNeuronAxoneTimeLearner: another_controller_owns_terminal_delay");}
     trainer->CancelSession("release_for_control");EXPECT_NO_THROW(other->BeginSession("terminal_owner_after_release"));other->CancelSession("control_done");
 }
 TEST_F(AxoneLocalPhysicalCheck, FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification){
     Prepare(2,AxoneLocalFeedbackMode::PhysicalTeacher,false);auto delay=tree->GetComponentL<NAxoneDelay>("Leaf1.Delay1",true);ASSERT_TRUE(delay);delay->DelayTime=.082;model->Reset();
     Run();EXPECT_TRUE(trainer->IsTrained());const auto report=trainer->LocalTrainingReport();EXPECT_EQ(report["model_epoch"].toInt(),0);
     EXPECT_TRUE(report["final_certificate"].toObject()["exact"].toBool());EXPECT_EQ(DelayTicks()[0],164u);EXPECT_EQ(DelayTicks()[1],4u);
+}
+// Paired physical traces are compared independently after the native gate.
+// The distinct class-image names belong to these fixtures, not to dynamics.
+TEST_F(AxoneLocalPhysicalCheck, FullReferenceTeacherIdentityTrace){RevisionMode(false,AxoneLocalFeedbackMode::PhysicalTeacher);}
+TEST_F(AxoneLocalPhysicalCheck, RevisionObserverTeacherIdentityTrace){RevisionMode(true,AxoneLocalFeedbackMode::PhysicalTeacher);}
+TEST_F(AxoneLocalPhysicalCheck, FullReferenceActivityIdentityTrace){RevisionMode(false,AxoneLocalFeedbackMode::ReceiverActivity);}
+TEST_F(AxoneLocalPhysicalCheck, RevisionObserverActivityIdentityTrace){RevisionMode(true,AxoneLocalFeedbackMode::ReceiverActivity);}
+TEST_F(AxoneLocalPhysicalCheck, ChangedTeacherDatasetDelayIsRejectedByRevisionObservers){
+    Prepare();configuration.feedbackRevisionObservers=true;trainer->BeginLocalTraining("changed_teacher_dataset",feedback,configuration);
+    ASSERT_TRUE(trainer->NextLocalPresentation());model->Reset();trainer->BeginLocalPresentation();feedback.teacherDataset->Delay=3.;model->Calculate();
+    trainer->FinishLocalPresentation();EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_FALSE(trainer->IsTrained());
+    Save("changed-teacher-dataset.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
+}
+TEST_F(AxoneLocalPhysicalCheck, ChangedTeacherPulseWidthIsRejectedByRevisionObservers){
+    Prepare();configuration.feedbackRevisionObservers=true;trainer->BeginLocalTraining("changed_teacher_width",feedback,configuration);
+    ASSERT_TRUE(trainer->NextLocalPresentation());model->Reset();trainer->BeginLocalPresentation();
+    auto source=feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);source->PulseLength=.002;model->Calculate();
+    trainer->FinishLocalPresentation();EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_FALSE(trainer->IsTrained());
+    Save("changed-teacher-width.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
+}
+TEST_F(AxoneLocalPhysicalCheck, ReboundFeedbackInputIsRejectedByRevisionObservers){
+    Prepare();configuration.feedbackRevisionObservers=true;trainer->BeginLocalTraining("rebound_feedback",feedback,configuration);
+    ASSERT_TRUE(trainer->NextLocalPresentation());model->Reset();trainer->BeginLocalPresentation();
+    ASSERT_TRUE(model->BreakLink("Teacher.Generator1","Output","Feedback1","Input"));feedback.routes[0]->Input.DetachFrom();
+    ASSERT_TRUE(model->CreateLink("Neuron","Output","Feedback1","Input"));model->Calculate();trainer->FinishLocalPresentation();
+    EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_FALSE(trainer->IsTrained());
+    Save("rebound-feedback.json",QJsonDocument(trainer->LocalTrainingReport()).toJson());
+}
+TEST_F(AxoneLocalPhysicalCheck, NormalizedTeacherFrequencyStillRequiresActualOneShotState){
+    Prepare();configuration.feedbackRevisionObservers=true;const auto base=configuration.onSample;
+    auto source=feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+    configuration.onSample=[base,source](const AxoneLocalSample& sample){base(sample);if(sample.physical.tick==EndTick)source->Frequency=17.;};
+    trainer->BeginLocalTraining("changed_teacher_one_shot",feedback,configuration);ASSERT_TRUE(trainer->NextLocalPresentation());
+    model->Reset();trainer->BeginLocalPresentation();for(unsigned tick=0;tick<=EndTick;++tick){model->Calculate();environment->IncreaseModelTimeByStep();}
+    trainer->FinishLocalPresentation();const auto report=trainer->LocalTrainingReport();
+    EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_EQ(report["reason"].toString(),QString("axone_local_teacher_one_shot_control_changed"));
+    EXPECT_FALSE(trainer->IsTrained());Save("changed-teacher-one-shot.json",QJsonDocument(report).toJson());
 }
 }
