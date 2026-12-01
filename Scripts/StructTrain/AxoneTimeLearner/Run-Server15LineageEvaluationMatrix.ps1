@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControlRootCommit,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$ControlLaunchSha256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$BindingResultSha256,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$SealSha256
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$SealSha256,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$InitializerSha256
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
@@ -21,7 +22,7 @@ $matrix="$data\Experiments\local-p6-group-matrix-$short-execution-01"
 $capsule="$data\Experiments\runtime-capsule-$short-01\capsule.json"
 $seal="$controlSdk\Scripts\StructTrain\AxoneTimeLearner\Seal-Server15Attempt.py"
 $helper="$controlSdk\Scripts\StructTrain\AxoneTimeLearner\local_evaluation_group_publication.py"
-$initializer="$control\Initialize-Server15-managed-v3.ps1"
+$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v1.ps1'
 $capsuleHelper="$control\json-evaluation-v3-auxiliary-01\runtime_execution_capsule.py"
 $capsulePolicy="$control\json-evaluation-v3-auxiliary-01\runtime-capsule-v1.json"
 $state=@{kind='axone_lineage_evaluation_recovery_matrix';schema_version=1;root_commit=$ExecutionRootCommit;
@@ -48,9 +49,9 @@ function Assert-RetainedClaims {
 }
 $lock=$null;Save-State
 try {
-    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-01\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
-    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-01\state.json" -Raw|ConvertFrom-Json
-    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-01\launch.json" -Raw|ConvertFrom-Json
+    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-02\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
+    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-02\state.json" -Raw|ConvertFrom-Json
+    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-02\launch.json" -Raw|ConvertFrom-Json
     if($prior.root_commit -ne $controlRoot -or $prior.finished -ne $true -or $prior.complete -ne $true -or
        $prior.actual_ten_worker_control_complete -ne $true -or $prior.process_id -ne $owner.process_id -or
        $owner.root_commit -ne $controlRoot){throw 'Actual closed v4 controls required'}
@@ -64,7 +65,7 @@ try {
     if((Get-FileHash -LiteralPath $seal).Hash.ToLowerInvariant() -ne $SealSha256 -or
        (Get-FileHash -LiteralPath $capsuleHelper).Hash -ne '616FBDDA7E3DB57D3A40D50D705AA0F0F51BEAA4B2C533D2236D96E4F5A48A19' -or
        (Get-FileHash -LiteralPath $capsulePolicy).Hash -ne '11E055EA78084CF4D4BC443B3A38095D56343D71AABF35DB711CF434CF7A151A' -or
-       (Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6BBC4B46DD28E18E414DC5A691719CD8069DBD26'){throw 'Qualified producer changed'}
+       (Get-FileHash -LiteralPath $initializer).Hash.ToLowerInvariant() -ne $InitializerSha256){throw 'Qualified producer changed'}
     Assert-RetainedClaims;Phase 'verifying_published_runtime_configs'
     & $python -I -S -B $helper verify --objects-root $controlSdk --request "$binding\binding-publication-request.json" `
         --request-sha256 $bindingResult.publication_request_sha256 --publication "$binding\publication.json" --output "$output\verified-publication.json"
@@ -86,7 +87,7 @@ try {
     try {
         Phase 'initializing_execution_sdk'
         & $initializer -RootCommit $ExecutionRootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch $branch -ModuleWorkBranch $branch
+            -RootBranch $branch -ModuleWorkBranch $branch -ReferenceRoot $controlSdk
         if($LASTEXITCODE){throw 'Execution SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         Copy-Item -LiteralPath "$output\verified-publication.json" -Destination "$setup\verified-publication.json"

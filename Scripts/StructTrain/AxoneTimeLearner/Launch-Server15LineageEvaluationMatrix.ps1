@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$SealSha256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControlRootCommit,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$ControlLaunchSha256,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$BindingResultSha256
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$BindingResultSha256,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$InitializerSha256
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
@@ -24,11 +25,11 @@ $tokens=$null;$errors=$null
 [Management.Automation.Language.Parser]::ParseFile($producer,[ref]$tokens,[ref]$errors)|Out-Null
 if($errors.Count){throw 'Control producer syntax is invalid'}
 $null=New-Item -ItemType Directory -Path $output
-$header="`$output='$output'`n`$rootCommit='$ExecutionRootCommit'`n`$producer='$producer'`n`$controlRoot='$ControlRootCommit'`n`$controlLaunchSha='$ControlLaunchSha256'`n`$bindingResultSha='$BindingResultSha256'`n`$sealSha='$SealSha256'`n"
+$header="`$output='$output'`n`$rootCommit='$ExecutionRootCommit'`n`$producer='$producer'`n`$controlRoot='$ControlRootCommit'`n`$controlLaunchSha='$ControlLaunchSha256'`n`$bindingResultSha='$BindingResultSha256'`n`$sealSha='$SealSha256'`n`$initializerSha='$InitializerSha256'`n"
 $body=@'
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 try {
-    & $producer -ExecutionRootCommit $rootCommit -ControlRootCommit $controlRoot -ControlLaunchSha256 $controlLaunchSha -BindingResultSha256 $bindingResultSha -SealSha256 $sealSha *> "$output\controller.log"
+    & $producer -ExecutionRootCommit $rootCommit -ControlRootCommit $controlRoot -ControlLaunchSha256 $controlLaunchSha -BindingResultSha256 $bindingResultSha -SealSha256 $sealSha -InitializerSha256 $initializerSha *> "$output\controller.log"
     if($LASTEXITCODE){throw 'Control producer returned a failure'}
 } catch {
     $_|Out-String|Add-Content -LiteralPath "$output\controller.log"
@@ -52,6 +53,7 @@ $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($created.ProcessId)"
   process_id=$created.ProcessId;process_creation_utc=$process.CreationDate.ToUniversalTime().ToString('o');wrapper=$wrapper;
   controller_sha256=$ControllerSha256;seal_sha256=$SealSha256;
   control_root_commit=$ControlRootCommit;control_launch_sha256=$ControlLaunchSha256;binding_result_sha256=$BindingResultSha256;
+  initializer_sha256=$InitializerSha256;
   launch_producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()}|
     ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$output\launch.json" -Encoding UTF8
 @{started=$true;process_id=$created.ProcessId;root_commit=$ExecutionRootCommit;output=$output}|ConvertTo-Json -Compress
