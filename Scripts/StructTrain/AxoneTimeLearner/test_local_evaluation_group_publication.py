@@ -106,7 +106,7 @@ class LocalGroupPublication(unittest.TestCase):
 
     def test_old_serial_helper_branch_is_unchanged(self):
         self.assertEqual(legacy.BRANCH,'work/axone_timelearner/77-main-group-controller')
-        self.assertEqual(pub.BRANCH,'work/axone_timelearner/81-local-evaluation-group-controller')
+        self.assertEqual(pub.BRANCH,'work/axone_timelearner/91-local-evaluation-json-recovery')
 
     def test_serial_request_is_rejected_before_fetch_or_build(self):
         base=Path(os.environ['AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT']).resolve(strict=True)
