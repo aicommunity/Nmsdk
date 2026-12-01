@@ -1,0 +1,414 @@
+{
+  "kind": "timelearner_M40_native_runtime_reuse_readiness",
+  "schema_version": 1,
+  "source_restore_checks": {
+    "testsRun": 5,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "native_model_execution": false
+  },
+  "source_and_runtime_deployment_accepted": true,
+  "native_integration_on_M40_accepted": true,
+  "gate_attempt": 1432,
+  "gate_kernel": {
+    "baseline-kernel": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "9106315645a36df703d86d546912ba7952908f61042e5d9fe87ed09e437977d5",
+        "unit": "timelearner-b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4.service",
+        "invocation_id": "ab72374acf664d3d8e180bbf3d0b28b9",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4.service",
+        "initial_main_pid": 4108148,
+        "initial_start_ticks": "499180646",
+        "sha256": "56fde38e35e880161430d531155f568dfb66868e113a7c9481b2e536d27cb0f5"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "0",
+        "Result": "exit-code",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "1",
+        "ControlGroup": "",
+        "MemoryMax": "4294967296",
+        "TasksMax": "128",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "ab72374acf664d3d8e180bbf3d0b28b9"
+      },
+      "memory_max": 4294967296,
+      "tasks_max": 128,
+      "scientific_verdict": null
+    },
+    "candidate-kernel": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "940e4914c5e9a49c57d1c54b55dd1f011b7a7e6f12f5e00f43d54dae63c6098f",
+        "unit": "timelearner-3392ba14-ce25-41b0-839e-c50487386ece.service",
+        "invocation_id": "6cd4d467e9a74b7c9405d1c6fd3107c0",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3392ba14-ce25-41b0-839e-c50487386ece.service",
+        "initial_main_pid": 4127121,
+        "initial_start_ticks": "499216458",
+        "sha256": "984d2581e1b9d793a4819360145a9822a1f548e10b7befe624c8ba5a13e5188e"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-3392ba14-ce25-41b0-839e-c50487386ece.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    }
+  },
+  "new_cold_policy_attempt": 1433,
+  "cold_policy_Train_started": true,
+  "cpp_algorithms_changed": false,
+  "variants": {
+    "baseline": {
+      "source_files": 5261,
+      "source_closure": {
+        "root": {
+          "head": "af2abee1bbbcd9133b1bed419368b84607476677",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "de113071f18f9be9321a14dc4e1a8fa2537a19f9",
+          "head": "de113071f18f9be9321a14dc4e1a8fa2537a19f9",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        }
+      },
+      "executable_sha256": "8a3ad28eeb238fafc7fb98880d2defa9c969422d2a8b03d4f1ff5ea975d9a0a5",
+      "runtime_fingerprint": "a30af36634702369fa6e7d8315ee3709cd43e5be16ecf8ed06d885aa20df33cd",
+      "original_compiler_sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+      "loader_environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "LD_LIBRARY_PATH": "/media/user/Data/TimeLearnerRefactor/runtime-native-Rs-quota-baseline-portable-fr1428/lib"
+      },
+      "private_dependency_count": 21,
+      "native_process_admission_pending": false
+    },
+    "candidate": {
+      "source_files": 5261,
+      "source_closure": {
+        "root": {
+          "head": "d21f856a60f2c2d492a49418a95b133956070141",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "6823c0a16ced411c2568fb644bf88656cc826bec",
+          "head": "6823c0a16ced411c2568fb644bf88656cc826bec",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        }
+      },
+      "executable_sha256": "9f4453ad6b0446ebcd67d4d6c39842e33a785f7089f6cb3fc62a1b88524ede0f",
+      "runtime_fingerprint": "944e80d151b398f0c654e689d46173a5eadbaa7c57bbfece2ca5aae7b621aa22",
+      "original_compiler_sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+      "loader_environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "LD_LIBRARY_PATH": "/media/user/Data/TimeLearnerRefactor/runtime-native-Rs-quota-candidate-portable-fr1428/lib"
+      },
+      "private_dependency_count": 21,
+      "native_process_admission_pending": false
+    }
+  },
+  "archive_catalog": "experiments/2026-11-29/Native-SDK-Console-AB-runtime-export-fr1417.json",
+  "archive_catalog_sha256": "b88fb0aee69f9c84e0787b17ba844381fb1c05e5170e8ff2192b5fe31f856acd",
+  "archived_unique_files": 32,
+  "archived_unique_bytes": 215344656,
+  "full_process_loaded_library_closure_attested": false,
+  "source_proof_directory": "operations/timelearner/goal-progress-fr1440/timelearner-runtime-reuse-metadata-fr1438",
+  "preserved_failures": {
+    "export1414": "zero slot demand rejected; no bytes or models changed",
+    "deployment1418": "declaration incorrectly expected beside packets; no SDK/runtime created",
+    "gate1422": "dependency closed without successful deployment; no native test",
+    "cold1424": "native gate dependency failed; no Train"
+  },
+  "full_plan_completion_claim": false,
+  "scientific_verdict": null,
+  "previous_running_gate_snapshot": {
+    "execution": "running",
+    "all_processes_closed": false,
+    "reason": "kernel_cgroup_observed",
+    "binding": {
+      "kind": "timelearner_contained_binding",
+      "schema_version": 1,
+      "request_sha256": "9106315645a36df703d86d546912ba7952908f61042e5d9fe87ed09e437977d5",
+      "unit": "timelearner-b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4.service",
+      "invocation_id": "ab72374acf664d3d8e180bbf3d0b28b9",
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4.service",
+      "initial_main_pid": 4108148,
+      "initial_start_ticks": "499180646",
+      "sha256": "56fde38e35e880161430d531155f568dfb66868e113a7c9481b2e536d27cb0f5"
+    },
+    "state": {
+      "Type": "exec",
+      "Restart": "no",
+      "RemainAfterExit": "yes",
+      "MainPID": "4108148",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4.service",
+      "MemoryMax": "4294967296",
+      "TasksMax": "128",
+      "KillMode": "control-group",
+      "Description": "TimeLearner contained attempt b4b5cd48-a8e2-4ac2-b951-e5b84a32d6a4",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "ab72374acf664d3d8e180bbf3d0b28b9"
+    },
+    "memory_max": 4294967296,
+    "tasks_max": 128,
+    "scientific_verdict": null
+  },
+  "gate_terminal": {
+    "execution": "completed",
+    "validity": "valid",
+    "paired_complete_native_library_gates": true,
+    "cases_per_variant": 34,
+    "expected_old_quota_failures": 2,
+    "candidate_failures": 0,
+    "native_domain_cases_per_variant": 10,
+    "native_bounded_scheduler_cases_per_variant": 4,
+    "legacy_delay_ownership_cases_per_variant": 18,
+    "strict_whole_source_namespace_unchanged": true,
+    "all_owned_native_groups_closed": true,
+    "scope": "Matched full-library integration subset; no cold scientific Train or convergence claim",
+    "matched_scientific_AB_accepted": false,
+    "new_Train": false,
+    "scientific_verdict": null
+  },
+  "gate_primary_file_records": {
+    "terminal.json": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Native-runtime-native-gates-fr1432/terminal.json",
+      "size": 623,
+      "sha256": "3c38f83de5a44435ce8c5e2b806c4e1c125506c4094be806e2585a7e56fc2e64"
+    },
+    "baseline-gate-result.json": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Native-runtime-native-gates-fr1432/baseline-gate-result.json",
+      "size": 656,
+      "sha256": "2c1e91d16a6b4028ee2c0e1e1223aa7a5b4e76bbd789ae793085efa9becc44e9"
+    },
+    "candidate-gate-result.json": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Native-runtime-native-gates-fr1432/candidate-gate-result.json",
+      "size": 440,
+      "sha256": "24b8774b7c87addc76faaf51ab2e76505f4a89e615c545fff68d82542c807426"
+    }
+  },
+  "actual_JUnit_files": {
+    "baseline/native.xml": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Native-runtime-native-gates-fr1432/baseline/native.xml",
+      "size": 38901,
+      "sha256": "9a8a1e4af39c218265bf02aff7684b12c192ddd691850d3332b86a8e7d8a7039",
+      "cases": [
+        "TimeLearnerDelayOwnership.ClassicLegacyCandidateAppliedImmediately",
+        "TimeLearnerDelayOwnership.BranchLegacyCandidateAppliedImmediately",
+        "TimeLearnerDelayOwnership.ClassicLegacyCandidateRetainsObservationFloor",
+        "TimeLearnerDelayOwnership.BranchLegacyCandidateRetainsObservationFloor",
+        "TimeLearnerDelayOwnership.ClassicAutomaticGapIgnoresConfiguredFloor",
+        "TimeLearnerDelayOwnership.BranchAutomaticGapIgnoresConfiguredFloor",
+        "TimeLearnerDelayOwnership.ClassicRejectsNonFiniteDelay",
+        "TimeLearnerDelayOwnership.BranchRejectsNonFiniteDelay",
+        "TimeLearnerDelayOwnership.ClassicNativeOwnedMutationRejected",
+        "TimeLearnerDelayOwnership.BranchNativeOwnedMutationRejected",
+        "TimeLearnerDelayOwnership.ClassicColdConfiguredDelay",
+        "TimeLearnerDelayOwnership.BranchColdConfiguredDelay",
+        "TimeLearnerDelayOwnership.ClassicNonPositiveLegacyFallback",
+        "TimeLearnerDelayOwnership.BranchNonPositiveLegacyFallback",
+        "TimeLearnerDelayOwnership.ClassicConnectedDatasetOwnership",
+        "TimeLearnerDelayOwnership.BranchConnectedDatasetOwnership",
+        "TimeLearnerDelayOwnership.ClassicQueuedProbeOwnership",
+        "TimeLearnerDelayOwnership.BranchQueuedProbeOwnership",
+        "NativeBoundedTraining.Classic2000",
+        "NativeBoundedTraining.Branch2000",
+        "NativeBoundedTraining.Classic20000",
+        "NativeBoundedTraining.Branch20000",
+        "BoundedTrainingN1LocalTurn.SmallCandidateLimitDoesNotDisableNormalizationOfALateTimingReadyGeometry",
+        "BoundedTrainingN1LocalTurn.OneRemainingCompleteProbePairCanMeasureAnAlternativeResistance",
+        "NativeResistanceDomains.ClassicSearchUsesEffectiveDomain",
+        "NativeResistanceDomains.BranchSearchUsesEffectiveDomain",
+        "NativeResistanceDomains.ClassicSearchUsesEffectiveDomain20000",
+        "NativeResistanceDomains.BranchSearchUsesEffectiveDomain20000",
+        "NativeResistanceDomains.BranchBoundedSharedBanksKeepSingletonGeometry",
+        "NativeResistanceDomains.BranchFreeUpstreamBanksCanSeparateForRsSearch",
+        "NativeResistanceDomains.ClassicReadonlyPreview",
+        "NativeResistanceDomains.BranchReadonlyPreview",
+        "NativeResistanceDomains.ClassicScaledInhibitionDomain",
+        "NativeResistanceDomains.BranchScaledInhibitionDomain"
+      ],
+      "failed": [
+        "BoundedTrainingN1LocalTurn.SmallCandidateLimitDoesNotDisableNormalizationOfALateTimingReadyGeometry",
+        "BoundedTrainingN1LocalTurn.OneRemainingCompleteProbePairCanMeasureAnAlternativeResistance"
+      ],
+      "skipped": []
+    },
+    "candidate/native.xml": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Native-runtime-native-gates-fr1432/candidate/native.xml",
+      "size": 12007,
+      "sha256": "2122facceb11c82fa4ea010ebe1a4538485668a86de792038468c0c5c20f9058",
+      "cases": [
+        "TimeLearnerDelayOwnership.ClassicLegacyCandidateAppliedImmediately",
+        "TimeLearnerDelayOwnership.BranchLegacyCandidateAppliedImmediately",
+        "TimeLearnerDelayOwnership.ClassicLegacyCandidateRetainsObservationFloor",
+        "TimeLearnerDelayOwnership.BranchLegacyCandidateRetainsObservationFloor",
+        "TimeLearnerDelayOwnership.ClassicAutomaticGapIgnoresConfiguredFloor",
+        "TimeLearnerDelayOwnership.BranchAutomaticGapIgnoresConfiguredFloor",
+        "TimeLearnerDelayOwnership.ClassicRejectsNonFiniteDelay",
+        "TimeLearnerDelayOwnership.BranchRejectsNonFiniteDelay",
+        "TimeLearnerDelayOwnership.ClassicNativeOwnedMutationRejected",
+        "TimeLearnerDelayOwnership.BranchNativeOwnedMutationRejected",
+        "TimeLearnerDelayOwnership.ClassicColdConfiguredDelay",
+        "TimeLearnerDelayOwnership.BranchColdConfiguredDelay",
+        "TimeLearnerDelayOwnership.ClassicNonPositiveLegacyFallback",
+        "TimeLearnerDelayOwnership.BranchNonPositiveLegacyFallback",
+        "TimeLearnerDelayOwnership.ClassicConnectedDatasetOwnership",
+        "TimeLearnerDelayOwnership.BranchConnectedDatasetOwnership",
+        "TimeLearnerDelayOwnership.ClassicQueuedProbeOwnership",
+        "TimeLearnerDelayOwnership.BranchQueuedProbeOwnership",
+        "NativeBoundedTraining.Classic2000",
+        "NativeBoundedTraining.Branch2000",
+        "NativeBoundedTraining.Classic20000",
+        "NativeBoundedTraining.Branch20000",
+        "BoundedTrainingN1LocalTurn.SmallCandidateLimitDoesNotDisableNormalizationOfALateTimingReadyGeometry",
+        "BoundedTrainingN1LocalTurn.OneRemainingCompleteProbePairCanMeasureAnAlternativeResistance",
+        "NativeResistanceDomains.ClassicSearchUsesEffectiveDomain",
+        "NativeResistanceDomains.BranchSearchUsesEffectiveDomain",
+        "NativeResistanceDomains.ClassicSearchUsesEffectiveDomain20000",
+        "NativeResistanceDomains.BranchSearchUsesEffectiveDomain20000",
+        "NativeResistanceDomains.BranchBoundedSharedBanksKeepSingletonGeometry",
+        "NativeResistanceDomains.BranchFreeUpstreamBanksCanSeparateForRsSearch",
+        "NativeResistanceDomains.ClassicReadonlyPreview",
+        "NativeResistanceDomains.BranchReadonlyPreview",
+        "NativeResistanceDomains.ClassicScaledInhibitionDomain",
+        "NativeResistanceDomains.BranchScaledInhibitionDomain"
+      ],
+      "failed": [],
+      "skipped": []
+    }
+  },
+  "cold_native_kernel_at0213UTC": {
+    "execution": "running",
+    "all_processes_closed": false,
+    "reason": "kernel_cgroup_observed",
+    "binding": {
+      "kind": "timelearner_contained_binding",
+      "schema_version": 1,
+      "request_sha256": "6d4bb3d261a26682226722d45bc3ec05295b60b5e29c9ab93174e3aa3c3d23e5",
+      "unit": "timelearner-4e4aab44-7ea0-4a33-aa26-dba3bc7c4c2e.service",
+      "invocation_id": "93b69ea6873547fb9715d24d4005776b",
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-4e4aab44-7ea0-4a33-aa26-dba3bc7c4c2e.service",
+      "initial_main_pid": 4151175,
+      "initial_start_ticks": "499256896",
+      "sha256": "08734d83a64ae4e2b84c0bceb4fa7694491a6fa528743214e423db0735057514"
+    },
+    "state": {
+      "Type": "exec",
+      "Restart": "no",
+      "RemainAfterExit": "yes",
+      "MainPID": "4151175",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-4e4aab44-7ea0-4a33-aa26-dba3bc7c4c2e.service",
+      "MemoryMax": "4294967296",
+      "TasksMax": "128",
+      "KillMode": "control-group",
+      "Description": "TimeLearner contained attempt 4e4aab44-7ea0-4a33-aa26-dba3bc7c4c2e",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "93b69ea6873547fb9715d24d4005776b"
+    },
+    "memory_max": 4294967296,
+    "tasks_max": 128,
+    "scientific_verdict": null
+  },
+  "cold_closed_trial_records_at0213UTC": 77,
+  "scientific_outcome_of_new_cold_cases_accepted": false
+}
