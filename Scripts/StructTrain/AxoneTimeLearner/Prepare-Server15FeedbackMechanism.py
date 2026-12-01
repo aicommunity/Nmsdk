@@ -24,6 +24,7 @@ DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');BRANCH='work/axone_timelearner/86-l
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/';BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/analysis/'
 CONFIG=BASE+'P5-local-feedback-span480-v1.json'
+SUMMARY=BASE+'P5-local-feedback-all-spans-summary-v1.json'
 GIB=1024**3;META=128*1024**2
 
 
@@ -41,6 +42,7 @@ def git(repo,*args,payload=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--mode',choices=('span480','summary'),default='span480')
     a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_exact_source_required')
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
@@ -55,7 +57,8 @@ def main():
         modules={m:git(ROOT,'ls-tree',a.root_commit,m).decode().split()[2] for m in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
         for m in modules:git(ROOT/m,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
         names={n for n in git(ROOT,'ls-tree','-r','--name-only',a.root_commit,'Scripts/StructTrain/TimeLearner',SCRIPTS).decode().splitlines() if n.endswith('.py')}
-        names|={CONFIG,BASE+'P5-local-feedback-span200-v1.json',
+        selected_config=SUMMARY if a.mode=='summary' else CONFIG
+        names|={selected_config,BASE+'P5-local-feedback-span200-v1.json',
                 'Docs/StructTrain/AxoneTimeLearner/LocalFeedbackAllSpansProtocol.ru.md'}
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
@@ -76,7 +79,9 @@ def main():
             'module_commits':modules,'source_records':records,'neuronal_model_execution_qualified':False})
         result.update(source_files=len(records),parsed_python=parsed,module_commits=modules)
         env=dict(os.environ,AXONE_MECHANISM_SOURCE_ROOT=str(source));checks=[]
-        for script,count in [('test_local_feedback_mechanism.py',8),('test_feedback_mechanism_driver.py',8)]:
+        tests=[('test_local_feedback_mechanism.py',8),('test_feedback_mechanism_driver.py',8)]
+        if a.mode=='summary':tests.append(('test_feedback_mechanism_aggregation.py',9))
+        for script,count in tests:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=120)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
             need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
@@ -88,11 +93,12 @@ def main():
         driver=load('mechanism_driver',source/SCRIPTS/'Analyze-Server15LocalFeedbackMechanism.py')
         driver.source_inventory(source,json.loads(manifest.read_bytes()))
         seal=load('mechanism_archive',source/SCRIPTS/'Seal-Server15Attempt.py');seal.root_identity(DATA,'7d37d9df-beda-4bdd-9cc2-7068e364f154')
-        target=DATA/'Experiments'/('local-feedback-span480-'+a.root_commit[:8]+'-01')
+        target=DATA/'Experiments'/('local-feedback-'+('all-spans' if a.mode=='summary' else 'span480')+'-'+a.root_commit[:8]+'-01')
         need(not target.exists() and shutil.disk_usage(DATA).free>=64*GIB+META,'mechanism_fresh_data_and_disk_required');target.mkdir()
         from windows_owned_worker import OwnedWorker
-        arguments=['--source-root',str(source),'--source-manifest',str(manifest),'--configuration',CONFIG,'--data-root',str(DATA),'--output',str(target/'analysis')]
-        with OwnedWorker(python=sys.executable,entry=source/SCRIPTS/'Analyze-Server15LocalFeedbackMechanism.py',arguments=arguments,
+        arguments=['--source-root',str(source),'--source-manifest',str(manifest),'--configuration',selected_config,'--data-root',str(DATA),'--output',str(target/'analysis')]
+        entry='Aggregate-Server15LocalFeedbackMechanism.py' if a.mode=='summary' else 'Analyze-Server15LocalFeedbackMechanism.py'
+        with OwnedWorker(python=sys.executable,entry=source/SCRIPTS/entry,arguments=arguments,
             output=target/'reader-job',memory_bytes=2*GIB,maximum_processes=4,maximum_wall_seconds=1800) as worker:
             stop=None
             while True:
@@ -105,10 +111,11 @@ def main():
         need(job['all_processes_closed'] is True and job['validity']=='valid' and job['execution']=='completed' and job['returncode']==0 and stop is None,
             'mechanism_actual_reader_failed')
         analysis=json.loads((target/'analysis/result.json').read_bytes())
-        need(analysis['analysis_complete'] is True and analysis['root_commit']==a.root_commit and len(analysis['conditions'])==8,
+        count=40 if a.mode=='summary' else 8
+        need(analysis['analysis_complete'] is True and analysis['root_commit']==a.root_commit and len(analysis['conditions'])==count,
             'mechanism_analysis_incomplete')
         driver.source_inventory(source,json.loads(manifest.read_bytes()))
-        result.update(analysis_complete=True,conditions=8,learning_windows=analysis['learning_windows'],analysis_result_sha256=sha((target/'analysis/result.json').read_bytes()))
+        result.update(analysis_complete=True,conditions=count,mode=a.mode,learning_windows=analysis['learning_windows'],analysis_result_sha256=sha((target/'analysis/result.json').read_bytes()))
     except Exception:result['error']=traceback.format_exc()
     write(out/'result.json',result)
     if target is not None and target.exists():
