@@ -29,9 +29,13 @@ class JsonRecovery(unittest.TestCase):
 
     def test_recovery_keeps_uncertainty_and_does_not_repeat_training(self):
         self.assertEqual(e.RECOVERY['failed_native_cases'],10)
-        self.assertEqual(e.RECOVERY['captured_equal_import_identities'],8)
-        self.assertEqual(e.RECOVERY['seh_cases'],2)
-        self.assertFalse(e.RECOVERY['seh_calculate_start_established'])
+        self.assertEqual(e.RECOVERY['post_calibration_lineage_failures'],8)
+        self.assertEqual(e.RECOVERY['allocation_failures'],2)
+        self.assertEqual(e.RECOVERY['complete_predecessor_calibrations'],8)
+        self.assertEqual(e.RECOVERY['partial_predecessor_calibrations'],2)
+        self.assertFalse(e.RECOVERY['previous_test_started'])
+        self.assertTrue(e.RECOVERY['fresh_calibration_required'])
+        self.assertFalse(e.RECOVERY['previous_calibration_counted_as_new_execution'])
         self.assertFalse(e.RECOVERY['repeat_training'])
         self.assertFalse(e.RECOVERY['scientific_design_changed'])
 

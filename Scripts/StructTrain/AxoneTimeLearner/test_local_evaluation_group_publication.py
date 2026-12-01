@@ -30,9 +30,9 @@ class LocalGroupPublication(unittest.TestCase):
 
     def index(self):
         source=Path(os.environ['AXONE_LOCAL_PIPELINE_SOURCE_ROOT'])
-        manifest=pub.read(source/(pub.BASE+'P6/all-spans-local-m4-evaluation-source-v3/manifest.json'))
+        manifest=pub.read(source/(pub.BASE+'P6/all-spans-local-m4-evaluation-source-v4/manifest.json'))
         ids=[Path(r['workspace_path']).stem for r in manifest['condition_records']]
-        return {'kind':'axone_all_spans_local_m4_evaluation_index','protocol_id':'P6-all-spans-local-m4-evaluation-v3',
+        return {'kind':'axone_all_spans_local_m4_evaluation_index','protocol_id':'P6-all-spans-local-m4-evaluation-v4',
             'runtime_execution_allowed':True,'bound_condition_ids':ids,
             'configurations':{key:{'workspace_path':pub.RUNTIME+key+'.json'} for key in ids},
             'training_inputs_records':{str(s):{'workspace_path':pub.RUNTIME+'inputs/span'+str(s)+'.json'} for s in (25,50,100,200,480)}}
@@ -106,7 +106,7 @@ class LocalGroupPublication(unittest.TestCase):
 
     def test_old_serial_helper_branch_is_unchanged(self):
         self.assertEqual(legacy.BRANCH,'work/axone_timelearner/77-main-group-controller')
-        self.assertEqual(pub.BRANCH,'work/axone_timelearner/91-local-evaluation-json-recovery')
+        self.assertEqual(pub.BRANCH,'work/axone_timelearner/93-local-evaluation-lineage-recovery')
 
     def test_serial_request_is_rejected_before_fetch_or_build(self):
         base=Path(os.environ['AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT']).resolve(strict=True)

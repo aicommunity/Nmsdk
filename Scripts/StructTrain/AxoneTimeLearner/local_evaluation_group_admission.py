@@ -13,7 +13,7 @@ from .windows_group_reservation import load, need, private, record, write
 
 SCOPE = 'local_evaluation_ten_workers_v1'
 PROFILE = 'local-evaluation-ten-native-1GiB-v1'
-PROTOCOL = 'P6-all-spans-local-m4-evaluation-v3'
+PROTOCOL = 'P6-all-spans-local-m4-evaluation-v4'
 PREFIX = 'P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
 GIB = 1024**3
 

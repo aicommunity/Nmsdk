@@ -526,7 +526,7 @@ TEST_P(AxoneLocalM4Evaluation, ImportsCalibratesAndEvaluatesEveryDeclaredOutcome
     try{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto base="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/";
         const auto conditionRaw=Read(root.filePath(QString::fromLatin1(base)+
-            (AllSpans()?"P6/all-spans-local-m4-evaluation-v3/":"P6/local-m4-evaluation-v1/")+QString::fromStdString(GetParam())+".json"));
+            (AllSpans()?"P6/all-spans-local-m4-evaluation-v4/":"P6/local-m4-evaluation-v1/")+QString::fromStdString(GetParam())+".json"));
         const auto condition=Json(conditionRaw);
         if(AllSpans()){
             NmsdkTests::AxoneLocalEvaluationPlan::Runtime(condition);
@@ -657,7 +657,7 @@ QJsonObject LocalEvaluationDeclared(const QDir& root,const QJsonObject& record){
 struct LocalEvaluationExample {QJsonObject condition,training,corpus;};
 QJsonArray LocalEvaluationSourceRecords(){
     const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
-    const auto manifest=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v3/manifest.json")));
+    const auto manifest=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/manifest.json")));
     Need(manifest["kind"]==QJsonValue("axone_all_spans_local_m4_evaluation_source_manifest") &&
         manifest["runtime_execution_allowed"]==QJsonValue(false),"all_span_eval_source_manifest_required");return manifest["condition_records"].toArray();
 }
