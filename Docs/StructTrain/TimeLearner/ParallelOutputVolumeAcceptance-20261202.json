@@ -1,0 +1,138 @@
+{
+  "UTC": "2026-12-01T23:57:09.800844+00:00",
+  "acceptance": {
+    "contained_state": {
+      "all_processes_closed": true,
+      "binding": {
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e0d02d0f-782e-4f25-9428-0b4fa59f399e.service",
+        "initial_main_pid": 1577533,
+        "initial_start_ticks": "680466383",
+        "invocation_id": "1d12182a260845c8ba347388485c43e7",
+        "kind": "timelearner_contained_binding",
+        "request_sha256": "7dc5c144cd85388afff2d08a7d6af019b44ce7cdce39bd62ee7e5f8317668b6f",
+        "schema_version": 1,
+        "sha256": "04f2fad00b8ff4dc8d2c4a38acdc7a5321034f72b7446eb9b6496882875771d1",
+        "unit": "timelearner-e0d02d0f-782e-4f25-9428-0b4fa59f399e.service"
+      },
+      "execution": "unknown",
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "state": {
+        "ActiveState": "inactive",
+        "ControlGroup": "",
+        "Description": "timelearner-e0d02d0f-782e-4f25-9428-0b4fa59f399e.service",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "InvocationID": "",
+        "KillMode": "control-group",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryMax": "infinity",
+        "RemainAfterExit": "no",
+        "Restart": "no",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksMax": "76864",
+        "Type": ""
+      }
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "process_result": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/process/result.json",
+      "sha256": "47869cbffe641ee0efc91dc753ec6f7c15236c136b0a6b382649dc8f85fd366b",
+      "size": 5991
+    },
+    "scientific_verdict": null,
+    "source_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+    "source_unchanged": true,
+    "tests": {
+      "errors": 0,
+      "expected_tests": 22,
+      "failures": 0,
+      "new_Native_calls": 0,
+      "skipped": 0,
+      "testsRun": 22
+    },
+    "tests_file": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/tests.json",
+      "sha256": "cce2e3c14ae1e9387cfaf15a975ce933f7c89a47b117f72af3c2f65e0a0c84ea",
+      "size": 117
+    }
+  },
+  "free_space_boundary_values_explicitly_injected": true,
+  "fresh_records_and_kernel_verification": {
+    "actual_saved_kernel_limits_verified": true,
+    "all_groups_closed": true,
+    "pool_reserved": {
+      "disk_bytes": 0,
+      "memory_bytes": 0,
+      "slots": 0
+    },
+    "records": {
+      "process/contained/limits-readback.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/process/contained/limits-readback.json",
+        "sha256": "1969ae1328c49d614feb0ee75f513aa77b486a5adf30d8c94c667f712ad8c83d",
+        "size": 1070
+      },
+      "process/contained/request.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/process/contained/request.json",
+        "sha256": "3b812de39b922675896869a0a72f6420a9accd7b64add924123ae2d02ecdbe5e",
+        "size": 1083
+      },
+      "process/result.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/process/result.json",
+        "sha256": "47869cbffe641ee0efc91dc753ec6f7c15236c136b0a6b382649dc8f85fd366b",
+        "size": 5991
+      },
+      "process/stderr.log": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/process/stderr.log",
+        "sha256": "9a8f0593698b840eeebe1a2b7b9b913f7ec3bd7dbe4b0fb97ac2e43011656ef3",
+        "size": 3888
+      },
+      "reservation.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/reservation.json",
+        "sha256": "71d5400aa93c5dd67a242b5bcb58310f70093f55635fc5abdab34d6d78de5410",
+        "size": 1256
+      },
+      "source.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/source.json",
+        "sha256": "4afcde672586a6226dc4a30806aeb209f70d48174db680a2ea69a773834bc4af",
+        "size": 229
+      },
+      "terminal.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/terminal.json",
+        "sha256": "cdb4d43629974fbe756b7cbf6749da2e5390b36cc836c68edb4ad44054df4f0d",
+        "size": 2108
+      },
+      "tests.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-parallel-output-volume-gate22-20261202-r2/tests.json",
+        "sha256": "cce2e3c14ae1e9387cfaf15a975ce933f7c89a47b117f72af3c2f65e0a0c84ea",
+        "size": 117
+      }
+    }
+  },
+  "full_native_parallel_integration_accepted": false,
+  "initial_refusal_reason": "Worker LF digest was calculated before Windows text output produced CRLF; no unit or Native started. The corrected attempt binds final physical bytes; the first attempt was not overwritten.",
+  "initial_transport_refusal": {
+    "O_exists": false,
+    "control_commit": "e081fbcda98d9dfd4d7e1c9a38f135160df82b98",
+    "request_sha256": "764190c90bcaff83585cb96c427ac7bc51aa1a76aecb63cac5cc5f7fa22dcc42",
+    "unit": "MainPID=0\nLoadState=not-found\n",
+    "worker_actual": "709576db7718f160941be373622906db48beed905b0f104634206f20bde6dd7f",
+    "worker_expected": "551b5ac4b2945ccd97cf3e3ba2e30bf26aae1be3ebd67760359c00361a43d667"
+  },
+  "kind": "timelearner_parallel_output_volume_acceptance",
+  "launch": {
+    "control_commit": "9742450d8b3cd87b5314ea4c9a7abf5842bccf09",
+    "request_sha256": "6162239540e83cc0f78e7b768c40655b519d5a9b48f304873cb94dec8f358815",
+    "state": "MainPID=1577269\nActiveState=active\nSubState=running\nInvocationID=2593afe9023e481ca7de1b0943aced46\n",
+    "unit": "timelearner-Jump12-parallel-output-volume-gate22-20261202-r2"
+  },
+  "new_Native_calls": 0,
+  "real_two_filesystems_used": true,
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+  "tests_all_executed_without_skips": true
+}
