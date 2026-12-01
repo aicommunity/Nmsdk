@@ -159,7 +159,15 @@ class OwnedWorker:
             return self.result
         try:
             if self.process.process and self.api.running(self.process.process):
-                need(self.api.identity(self.process.process) == self.identity, 'owned_worker_identity_changed')
+                try:
+                    observed = self.api.identity(self.process.process)
+                except OSError:
+                    # The exact retained handle can become signalled between
+                    # the liveness and image queries. An exited process may
+                    # reject its image query; this is not PID reuse.
+                    if not self.api.running(self.process.process): return self._finish()
+                    raise
+                need(observed == self.identity, 'owned_worker_identity_changed')
                 if time.monotonic()-self.start_time < self.maximum_wall_seconds:
                     return None
                 return self._finish('timeout')

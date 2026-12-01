@@ -110,6 +110,17 @@ class WindowsOwnedWorker(unittest.TestCase):
             self.start('exists')
         self.assertEqual(marker.read_bytes(),b'old')
 
+    def test_exit_during_image_query_uses_the_same_signalled_process_handle(self):
+        release = self.root/'release.json'
+        with self.start('exit-race','wait-file',arguments=['--release',str(release)]) as worker:
+            self.ready(worker)
+            def exit_during_query(handle):
+                release.write_text('{}')
+                self.assertEqual(worker.api.wait(handle,5000),0)
+                raise PermissionError(5,'fixture_image_query_after_actual_exit')
+            worker.api.identity = exit_during_query
+            self.assert_closed(worker.poll(),'completed')
+
     def test_kernel_memory_limit_refuses_excess_allocation(self):
         with self.start('memory','memory-excess') as worker:
             result = worker.wait(); self.assert_closed(result,'process_error')

@@ -127,7 +127,8 @@ def main():
         worker_root = primary/'owned-worker-regression-fixtures'; worker_root.mkdir()
         environment = dict(os.environ,AXONE_GROUP_COORDINATOR_TEST_ROOT=str(coordinator_root),
                            AXONE_OWNED_WORKER_TEST_ROOT=str(worker_root))
-        suites = [('coordinator','test_windows_group_coordinator.py',12),('owned_worker','test_windows_owned_worker.py',11),
+        suites = [('coordinator','test_windows_group_coordinator.py',12),
+                  ('owned_worker','test_windows_owned_worker.py',12 if args.native_group_admission else 11),
                   ('resource_plan','test_group_resource_plan.py',18)]
         native_root = None
         if args.native_group_admission:
