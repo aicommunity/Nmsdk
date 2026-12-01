@@ -1,0 +1,280 @@
+{
+  "kind": "axone_local_evaluation_matrix_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "native_controller_started": false,
+  "runtime_binding_created": false,
+  "root_commit": "b3444ce366e958050239574fe60886429ac5ecef",
+  "producer_sha256": "17c350a0981f82d9e0651b51015b7315f3b6f3a21f434f9a1abf8b0bc980a9ac",
+  "checks": [
+    {
+      "id": "replay_fifty_P6_configs_manifest_and_two_contracts",
+      "passed": true
+    },
+    {
+      "id": "exact_five_duration_training_and_corpus_vectors_for_all_fifty",
+      "passed": true
+    },
+    {
+      "id": "reject_changed_duration",
+      "passed": true
+    },
+    {
+      "id": "reject_changed_input_last_bit",
+      "passed": true
+    },
+    {
+      "id": "reject_Test_used_for_selection",
+      "passed": true
+    },
+    {
+      "id": "reject_source_declaration_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "id": "declare_five_Cpp_decoder_checks_without_model",
+      "passed": true
+    },
+    {
+      "id": "runtime_projection_retains_exact_source_design",
+      "passed": true
+    },
+    {
+      "id": "runtime_projection_preserves_one_ULP_input_change",
+      "passed": true
+    },
+    {
+      "id": "reject_missing_named_runtime_training_configuration",
+      "passed": true
+    },
+    {
+      "id": "aggregate_fifty_metric_rows_preserving_forty_negative_training_units",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_missing_condition",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_duplicate_condition",
+      "passed": true
+    },
+    {
+      "id": "reject_summary_negative_training_promoted",
+      "passed": true
+    },
+    {
+      "id": "reject_real_closed_canonical_two_as_P5_span_batch",
+      "passed": true
+    },
+    {
+      "id": "reject_real_closed_common_fourteen_as_P5_span_batch",
+      "passed": true
+    },
+    {
+      "id": "metadata_change_cannot_repeat_local_P6_primary_unit",
+      "passed": true
+    },
+    {
+      "id": "actual_repaired_span25_parent_and_twelve_provenance_mutations",
+      "passed": true
+    }
+  ],
+  "registered_reader_lineage_check": {
+    "kind": "axone_p5_registered_reader_lineage_check",
+    "schema_version": 1,
+    "analysis_complete": true,
+    "models_executed": false,
+    "actual_parent_span_ms": 25,
+    "other_four_real_parent_audits_checked": false,
+    "native_pointer_sha256": "380979424f552b7a7a96eaf67ecbf87de39821d0f0756dbc57226fe164837153",
+    "analysis_pointer_sha256": "c71e2aa3f04e68fb02b18d1b5d89fc6c5b608767b68361519667ca5be83b4fbb",
+    "reader_provenance": {
+      "kind": "registered_p5_history_cache_reader",
+      "reader_source_commit": "ebe73005a0da134be5e1e5810caa726bce8381b3",
+      "producer_sha256": "68a79e3c4e9b663116e5083c3cf91b249089f387d790e29ec6e28296a8aa279c",
+      "native_source_commit": "0a8795faaffcb0b01921334ae2c899b70ce8da05",
+      "controller_sha256": "a49966075b0bc5138a78a23fbac61e61f1838681c076baca1313e8ff5db1f9db",
+      "registration_sha256": "4c3c138355037f27c4ca917b8faf652f3ada40893b56ab8cc1747ab5733c1b35"
+    },
+    "checks": [
+      {
+        "id": "actual_sealed_span25_parent_accepted_with_native_and_cold_lineage",
+        "passed": true
+      },
+      {
+        "id": "reject_unknown_reader_revision",
+        "passed": true,
+        "reason": "local_eval_reader_unregistered_external_revision"
+      },
+      {
+        "id": "reject_borrowed_reader_commit",
+        "passed": true,
+        "reason": "local_eval_reader_unregistered_external_revision"
+      },
+      {
+        "id": "reject_changed_native_revision",
+        "passed": true,
+        "reason": "local_eval_reader_registered_native_revision_required"
+      },
+      {
+        "id": "reject_borrowed_parent_pointer",
+        "passed": true,
+        "reason": "local_eval_reader_registration_does_not_bind_actual_parent"
+      },
+      {
+        "id": "reject_unknown_history_scope",
+        "passed": true,
+        "reason": "local_eval_reader_cache_semantics_or_native_code_changed"
+      },
+      {
+        "id": "reject_changed_native_fingerprint",
+        "passed": true,
+        "reason": "local_eval_reader_cache_semantics_or_native_code_changed"
+      },
+      {
+        "id": "reject_missing_mutation_proof",
+        "passed": true,
+        "reason": "local_eval_reader_all_registered_mutation_checks_required"
+      },
+      {
+        "id": "reject_false_source_coverage",
+        "passed": true,
+        "reason": "local_eval_reader_complete_history_row_coverage_required"
+      },
+      {
+        "id": "reject_false_teacher_coverage",
+        "passed": true,
+        "reason": "local_eval_reader_complete_history_row_coverage_required"
+      },
+      {
+        "id": "reject_changed_actual_reader_copy",
+        "passed": true,
+        "reason": "local_eval_reader_actual_producer_copy_changed"
+      },
+      {
+        "id": "reject_changed_actual_controller_copy",
+        "passed": true,
+        "reason": "local_eval_reader_actual_controller_copy_changed"
+      },
+      {
+        "id": "reject_claimed_old_sdk_reader",
+        "passed": true,
+        "reason": "local_eval_reader_claimed_sdk_reader_differs_from_actual_copy"
+      },
+      {
+        "id": "historical_exact_sdk_reader_rule_retained_unit_fixture",
+        "passed": true
+      }
+    ],
+    "fixture_directory_removed": true
+  },
+  "queued_profile_compatibility": {
+    "queued_root": "73fcb55b2439c7c1717393b53e7c42ffbcd570a6",
+    "Cpp_records": 5,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "3b98589acbd47f377ba38a1541b543da1a25c9d5",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "native_admission_executed_by_this_check": false
+  },
+  "pipeline_checks": [
+    {
+      "script": "test_local_evaluation_pipeline.py",
+      "tests": 16,
+      "passed": true,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_windows_owned_worker.py",
+      "tests": 15,
+      "passed": true,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_local_evaluation_batch.py",
+      "tests": 16,
+      "passed": true,
+      "neuronal_models_executed": false
+    }
+  ],
+  "source_files": 968,
+  "pipeline_source_declaration": {
+    "bytes": 237818,
+    "sha256": "97dc9a5af0afe675907cdbdb85f0bcdc9635c84613d10f3b9f3c765caae5fa2b"
+  },
+  "source_modules": {
+    "Bin": "51a0da8cf48b8a623e0282c943e3bd67985bfc58",
+    "Libraries/Nmsdk-PulseLib": "e342d13bc28735dc186672e76c26309a02861abd",
+    "Rdk": "ce0b5edc97a032e16df53ec4716ce7cfcbf84156"
+  },
+  "parsed_python": 850,
+  "parsed_powershell": 2,
+  "tests_run": 18,
+  "skipped": 0,
+  "errors": 0,
+  "condition_count": 50,
+  "maximum_evaluation_windows": 15850,
+  "files": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/manifest.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span100_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span200_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span25_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span480_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v2/span50_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-admission-v2.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-source-v2.json"
+  ],
+  "replay_bytewise_equal": true,
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\local-evaluation-matrix-source-01\\all-span-local-evaluation-source-v2.zip",
+    "bytes": 80502,
+    "sha256": "e6309b075195c675e30c03f53a56697ecb57311e70a0144a510558887d51c4d3"
+  }
+}

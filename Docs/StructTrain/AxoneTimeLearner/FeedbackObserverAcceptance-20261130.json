@@ -1,0 +1,266 @@
+{
+  "kind": "axone_feedback_observer_acceptance_snapshot",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "full_P5_accepted": false,
+  "all_five_durations_executed": false,
+  "source_root_commit": "fb3d668121eb8342a1738aab334d40469a2c33fd",
+  "producer_sha256": "0d282452a21d33bc6811b90bc717b9cf39233425659531ce42881b1f9a657c1e",
+  "recorded_utc": "2026-11-30T17:01:55.833558+00:00",
+  "recovered_only_archive_kind_registration": true,
+  "original_sequence_complete": false,
+  "original_sequence_state": {
+    "bytes": 386,
+    "sha256": "67fd0bc6f1c93ab7831be1a4aa9adeb4664a181fd8ddc7de27a42b3c828fe1c2"
+  },
+  "original_sequence_state_modified": false,
+  "analysis_reexecuted": false,
+  "native_groups": [
+    {
+      "pointer_relative": "Seals/local-feedback-observer-full-fb3d6681-01/pointer.archive.json",
+      "bytes": 1077,
+      "sha256": "e83665581f50bf8a60ca17c87b33e0482d0ca877a87e4497f904178b4b9a3e59",
+      "manifest_sha256": "98fe4f9fbf70d1c562f2f2b4ebf068a9d686a85004a1f319578185376e4da05e",
+      "files": 238,
+      "total_bytes": 50026837,
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      },
+      "attempt_id": "local-feedback-observer-full-fb3d6681-01",
+      "native_cases": 61,
+      "protocol_id": "P5-local-feedback-observer-v1"
+    },
+    {
+      "pointer_relative": "Seals/cold-feedback-full-fb3d6681-01/pointer.archive.json",
+      "bytes": 1054,
+      "sha256": "21820068d95ee36806d0b82e9da8633e5f62926df976f815f9986f1a20938c00",
+      "manifest_sha256": "e2bb6058ac399db422ad314aebfa5e2d3fa217b4f8d229b57af9694380ba32ed",
+      "files": 83,
+      "total_bytes": 945547,
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      },
+      "attempt_id": "cold-feedback-full-fb3d6681-01",
+      "native_cases": 11,
+      "protocol_id": "P5-local-m4-initialization-v4"
+    },
+    {
+      "pointer_relative": "Seals/main-axone-admission-full-fb3d6681-01/pointer.archive.json",
+      "bytes": 1067,
+      "sha256": "63744826952aadce9ff3cf99229db58d3ad25132a73cce30c4eaca2231918559",
+      "manifest_sha256": "4c623b5d787d801b2e9e6049918153f830ae7f6785d9a7ae6e24a81ba3c83d41",
+      "files": 27,
+      "total_bytes": 699802,
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      },
+      "attempt_id": "main-axone-admission-full-fb3d6681-01",
+      "native_cases": 9,
+      "protocol_id": "P4-main-axone-admission-v5"
+    },
+    {
+      "pointer_relative": "Seals/main-evaluation-admission-full-fb3d6681-01/pointer.archive.json",
+      "bytes": 1077,
+      "sha256": "08a22239b71a217b16099edfcc364db6e271e9e24f50f7624be3b74dbccfa285",
+      "manifest_sha256": "47b262dc31e267d06b7522c9dd688c6589561042b829a31d4cd56da78227fa71",
+      "files": 27,
+      "total_bytes": 699896,
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      },
+      "attempt_id": "main-evaluation-admission-full-fb3d6681-01",
+      "native_cases": 9,
+      "protocol_id": "P6-main-axone-evaluation-admission-v8"
+    },
+    {
+      "pointer_relative": "Seals/local-m4-observer-control-full-fb3d6681-01/pointer.archive.json",
+      "bytes": 1079,
+      "sha256": "6e386bd32ca1d657e801a838fb0628f7d10d8b6a0ce95eae391f700a10daf273",
+      "manifest_sha256": "781a50a6816923ae982ebad8392fcc964ee653b1da62e9397014481f27aa87cb",
+      "files": 63,
+      "total_bytes": 4333269,
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      },
+      "attempt_id": "local-m4-observer-control-full-fb3d6681-01",
+      "native_cases": 1,
+      "protocol_id": "P5-local-m4-observer-control-v1",
+      "test_elapsed_seconds": 119.616
+    }
+  ],
+  "analysis_groups": [
+    {
+      "pointer_relative": "Seals/local-feedback-observer-full-fb3d6681-01-analysis-01/pointer.archive.json",
+      "bytes": 849,
+      "sha256": "3b9d044e7e49c20673d0c2d335f6c58663e46eb2f0370ab796eb965584be5c10",
+      "manifest_sha256": "60803841070572ddb5eb087f07f8552e18a435d657b555377c400e85b03535a1",
+      "files": 54,
+      "total_bytes": 1809066,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "attempt_id": "local-feedback-observer-full-fb3d6681-01-analysis-01",
+      "result": {
+        "bytes": 35183,
+        "sha256": "919c7d8212eb63c8f476fed1487af8674a39a581654ef921aa644bca27539a82"
+      }
+    },
+    {
+      "pointer_relative": "Seals/cold-feedback-full-fb3d6681-01-analysis-01/pointer.archive.json",
+      "bytes": 825,
+      "sha256": "cf8b5a0ea96e61364cd861ebb833b541e42517fb347a69d012db66bde81f784d",
+      "manifest_sha256": "635d73fa5b5cb11d5aef7dbd9168d64d65b3e44bbd64a401be2cc31f4625c4d8",
+      "files": 2,
+      "total_bytes": 17570,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "attempt_id": "cold-feedback-full-fb3d6681-01-analysis-01",
+      "result": {
+        "bytes": 8591,
+        "sha256": "9f7b3da79583a045cb3adc743ab75cfd9817bd505efad3ca96ce429186f00495"
+      }
+    },
+    {
+      "pointer_relative": "Seals/local-m4-observer-control-full-fb3d6681-01-analysis-01/pointer.archive.json",
+      "bytes": 849,
+      "sha256": "37690e4c0dd1e81571ffabd67ccb70684b9cee6226365a2858bca6b7cea19507",
+      "manifest_sha256": "b5b765458eb9c7b910ca2010d73a3c66cdddb4af97f107a16b01aba7ba363974",
+      "files": 2,
+      "total_bytes": 14086,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "attempt_id": "local-m4-observer-control-full-fb3d6681-01-analysis-01",
+      "result": {
+        "bytes": 5107,
+        "sha256": "79dd4c888728af72de7af2da30e638fa973bf45aabc2eb0047f07792744471a2"
+      }
+    }
+  ],
+  "audited_engineering_windows": 52,
+  "engineering_pairs": [
+    {
+      "feedback": "teacher",
+      "windows_per_mode": 6,
+      "samples_per_window": 601,
+      "primary_bytewise_equal": true,
+      "numerical_journals_equal": true,
+      "primary_sha256": [
+        "56b8f9540ddf0906ba9f133180587f0fc7e4eb68fb436935ce3641d47a8aa531",
+        "56b8f9540ddf0906ba9f133180587f0fc7e4eb68fb436935ce3641d47a8aa531",
+        "56b8f9540ddf0906ba9f133180587f0fc7e4eb68fb436935ce3641d47a8aa531",
+        "2bea054c37fe297dbfd056204d029e1f623d2d60f78d46b621eb62ca654844b9",
+        "a256bb4646bd84b8a1a10566e6447be79e077bd2babc4aa48f43411414ea6600",
+        "a256bb4646bd84b8a1a10566e6447be79e077bd2babc4aa48f43411414ea6600"
+      ],
+      "final_delay_ticks": [
+        7,
+        4
+      ]
+    },
+    {
+      "feedback": "activity",
+      "windows_per_mode": 6,
+      "samples_per_window": 601,
+      "primary_bytewise_equal": true,
+      "numerical_journals_equal": true,
+      "primary_sha256": [
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce",
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce",
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce",
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce",
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce",
+        "bf02f4c69e842b23e1928db89a1a7aaf9476f564b6816fe96a92bc8daaf54bce"
+      ],
+      "final_delay_ticks": [
+        4,
+        4
+      ]
+    }
+  ],
+  "M4_windows_bytewise_equal": 9,
+  "measured_M4_test_seconds": {
+    "reference": 379.847,
+    "revision_observers": 119.616,
+    "reference_over_observed": 3.1755534376672014,
+    "scope": "Entire serialized nine-window engineering test, including setup and output; not a neural learning speedup."
+  },
+  "local_pair_test_seconds": {
+    "AxoneLocalPhysicalCheck.FullReferenceTeacherIdentityTrace": 26.039,
+    "AxoneLocalPhysicalCheck.RevisionObserverTeacherIdentityTrace": 23.246,
+    "AxoneLocalPhysicalCheck.FullReferenceActivityIdentityTrace": 23.786,
+    "AxoneLocalPhysicalCheck.RevisionObserverActivityIdentityTrace": 22.618
+  },
+  "finished_utc": "2026-11-30T17:01:56.235705+00:00"
+}
