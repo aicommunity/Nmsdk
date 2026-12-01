@@ -1,0 +1,16 @@
+{
+  "kind": "axone_archive_lineage_qt_probe",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "root_commit": "54971e497aff9538c6b813c837a5d60d2908464e",
+  "models_executed": false,
+  "neuron_models_created": 0,
+  "cpp_sdk_compiled": false,
+  "standalone_cpp_compiled": true,
+  "scientific_verdict": null,
+  "native_job_closure_attested": false,
+  "producer_sha256": "b1c1954f46e56bb0e8788dc10c640a8c8acdfb3cae3af652c8b9bf23723aa962",
+  "compiler_returncode": 0,
+  "probe_returncode": 1,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\archive-lineage-probe-source-01\\Prepare-Server15ArchiveLineageProbe.py\", line 85, in main\n    need(q.returncode==0 and q.stdout.strip()==b'checks=18; neuron_models=0','json_probe_runtime_failed')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\archive-lineage-probe-source-01\\Prepare-Server15ArchiveLineageProbe.py\", line 32, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: json_probe_runtime_failed\n"
+}
