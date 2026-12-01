@@ -106,7 +106,7 @@ def render(source, output):
             axis.grid(alpha=.25)
             axis.set_xlabel('Число синапсов Nₛ')
             axis.set_ylabel('Амплитудная ошибка, усл. ед.')
-            axis.set_title('Вход '+str(i)+' · L='+str(context['commanded_lengths'][i])+
+            axis.set_title('Вход '+str(i+1)+' · L='+str(context['commanded_lengths'][i])+
                            '\nВременной допуск выполнен', y=1., pad=5)
             axis.set_xticks(context['distinct_measured_counts'])
             axis.ticklabel_format(axis='y', style='sci', scilimits=(-3, 3), useMathText=True)
