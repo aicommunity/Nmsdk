@@ -76,6 +76,26 @@ def _git(repo, *args):
     return subprocess.check_output([GIT, '-C', str(repo), *args], env=env, creationflags=0x08000000).decode().strip()
 
 
+def execution_parent_path(data, proof, *, control_root_commit=TEN_ROOT):
+    """Locate the unique execution actually referenced by the verified analysis."""
+    need(type(control_root_commit) is str and re.fullmatch('[0-9a-f]{40}', control_root_commit),
+         'main_group_execution_parent_root')
+    digest=proof.get('execution_manifest_sha256')
+    need(type(digest) is str and re.fullmatch('[0-9a-f]{64}',digest),'main_group_execution_parent_digest')
+    data=private(data).resolve(strict=True);prefix='native-group-control-'+control_root_commit[:8]+'-execution-'
+    matches=[]
+    for path in sorted((data/'Seals').glob(prefix+'[0-9][0-9]/pointer.archive.json')):
+        value=load(private(path));name=path.parent.name
+        if value.get('manifest',{}).get('sha256')!=digest:continue
+        need(int(name[-2:])>=1 and value.get('attempt_relative')=='Experiments/'+name and
+            value.get('manifest_relative')=='Seals/'+name+'/manifest.json' and
+            value.get('status',{}).get('role')=='analysis' and value['status'].get('analysis_complete') is True,
+            'main_group_execution_parent_scope')
+        matches.append(path)
+    need(len(matches)==1,'main_group_unique_referenced_execution_required')
+    return matches[0]
+
+
 def verify_control(data, source, root_commit, seal, pointer_path):
     """Keep the existing P4/P6 public admission pinned to its original control."""
     return _verify_control(data, source, root_commit, seal, pointer_path, control_root_commit=TEN_ROOT)
@@ -116,7 +136,7 @@ def _verify_control(data, source, root_commit, seal, pointer_path, *, control_ro
 
     pointer, folder = verified(expected, 'analysis'); proof = load(folder/'result.json')
     control_summary(proof, control_root_commit=control_root_commit)
-    execution_path = data/'Seals'/('native-group-control-'+control_root_commit[:8]+'-execution-01')/'pointer.archive.json'
+    execution_path = execution_parent_path(data,proof,control_root_commit=control_root_commit)
     execution_pointer, execution = verified(execution_path, 'analysis'); report = load(execution/'result.json')
     need(proof['execution_manifest_sha256'] == execution_pointer['manifest']['sha256'] and
          report['root_commit'] == control_root_commit and report['native_controls_complete'] is True and
