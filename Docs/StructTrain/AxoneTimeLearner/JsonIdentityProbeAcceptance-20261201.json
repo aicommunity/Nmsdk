@@ -1,0 +1,87 @@
+{
+  "kind": "axone_json_identity_qt_probe",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "926c1763f4e2adc94cf0bba74388e8dc4861f2b8",
+  "models_executed": false,
+  "neuron_models_created": 0,
+  "cpp_sdk_compiled": false,
+  "standalone_cpp_compiled": true,
+  "scientific_verdict": null,
+  "native_job_closure_attested": false,
+  "producer_sha256": "157ff9e7091333cf3cd544672d0fa2faeb54710e929d608e052eea08c7ec04f5",
+  "compiler_returncode": 0,
+  "probe_returncode": 0,
+  "checks_passed": 5,
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneJsonIdentitySnapshot.h",
+      "bytes": 923,
+      "sha256": "d093feba8c0452de8e49ad1bd671f6f354ae85a640a1b85f243681c8ac4eec8d"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneJsonIdentityProbe.cpp",
+      "bytes": 2352,
+      "sha256": "dc0dad06bf0d86a557652644fdb3ba955233a34611b83030850ed50b447a7a99"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15JsonIdentityProbe.py",
+      "bytes": 6359,
+      "sha256": "157ff9e7091333cf3cd544672d0fa2faeb54710e929d608e052eea08c7ec04f5"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "bytes": 89963,
+      "sha256": "7b29786c6d7f61ccc2d01daf7aea518268da2c0f5257fe3f2200b4d036109818"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainEvaluation.inc",
+      "bytes": 18400,
+      "sha256": "e0a012c167e3c8df6c4ac7418d79053043c5b127c542eb97bf103f97ed16b70e"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/JsonIdentityLifetimeRepairProtocol.ru.md",
+      "bytes": 3359,
+      "sha256": "81c04b38102bdf78306734e9b5124e58a4f5d77f8a24bc5333e896f068f4de80"
+    }
+  ],
+  "artifacts_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\qt-json-identity-source-02",
+  "dependencies": [
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "bytes": 39,
+      "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+      "bytes": 851936,
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qjsonobject.h",
+      "bytes": 13334,
+      "sha256": "2d75b2a17b90b7a1f4eb62335762114c11d50add3d73ed2a3136f1e7d992ea35"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qjsonvalue.h",
+      "bytes": 8998,
+      "sha256": "f5952cd473ed6834a3f273f5b08f133537277ee14f2fdf32a004c2bc36d1dd96"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Core.lib",
+      "bytes": 2965236,
+      "sha256": "745b11319d24cac1d2427ffb52bdba6aed7ad51fc1b62e7d8f7aaecbd54b360c"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "bytes": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    }
+  ],
+  "executable": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\qt-json-identity-source-02\\identity_probe.exe",
+    "bytes": 23040,
+    "sha256": "b0c64de931d1a7ffc2c81165f07cc51ef062ce199f84faf4e2838ff76d339a1e"
+  },
+  "process_closure": "subprocess_returned; no bound Native Job capture"
+}
