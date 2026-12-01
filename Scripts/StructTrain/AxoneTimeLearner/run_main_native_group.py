@@ -26,6 +26,25 @@ from windows_group_reservation import GroupReservation,record,write
 from windows_group_coordinator import GroupRun
 
 h=phase.h;GIB=case.GIB;META=128*1024**2
+REQUIRED_AVAILABLE_MEMORY=17*GIB
+RESOURCE_WAIT_SECONDS=900.
+
+
+def wait_for_group_memory(read_available,observe,*,clock=time.monotonic,sleep=time.sleep,timeout=RESOURCE_WAIT_SECONDS):
+    """Wait for two adequate samples without creating a primary claim or worker."""
+    started=clock();attempts=0;consecutive=0
+    while True:
+        elapsed=clock()-started
+        h.need(elapsed<timeout,'main_native_group_memory_wait_expired_before_workers')
+        available=read_available()
+        h.need(type(available) is int and available>=0,'main_native_group_invalid_available_memory')
+        attempts+=1;consecutive=consecutive+1 if available>=REQUIRED_AVAILABLE_MEMORY else 0
+        observation=dict(available_memory_bytes=available,required_memory_bytes=REQUIRED_AVAILABLE_MEMORY,
+            elapsed_seconds=elapsed,observations=attempts,consecutive_adequate_observations=consecutive,
+            memory_admitted=consecutive>=2)
+        observe(observation)
+        if consecutive>=2:return observation
+        sleep(1.)
 
 
 def group_identity(root_commit,ids):
@@ -95,10 +114,16 @@ def run(a):
                 minimum_free_memory_bytes=4*GIB,minimum_free_disk_bytes=minimum,maximum_workers=10)
             # Own the real host lock before publishing claims or capacity tickets.
             registry.__enter__();registry_acquired=True
-            memory=registry.api.Memory();memory.length=ctypes.sizeof(memory)
-            registry.api.check(registry.api.memory_status(ctypes.byref(memory)))
-            h.need((os.cpu_count() or 0)>=10 and memory.available_physical>=17*GIB,
-                'main_native_group_cpu_and_memory_before_claims')
+            state['native_execution_status']='not_started';state['logical_processors']=os.cpu_count() or 0;save()
+            h.need(state['logical_processors']>=10,'main_native_group_cpu_before_claims')
+            def available_memory():
+                memory=registry.api.Memory();memory.length=ctypes.sizeof(memory)
+                registry.api.check(registry.api.memory_status(ctypes.byref(memory)))
+                return int(memory.available_physical)
+            def observe_memory(field):
+                def observe(value):state[field]=value;save()
+                return observe
+            wait_for_group_memory(available_memory,observe_memory('resources_before_claims'))
             tickets=c.pool.reserve_many(requests);state['metadata_ticket']={'path':str(tickets[meta_id]),**case.record(tickets[meta_id])}
             for ordinal,(selected,item) in enumerate(contexts.items()):
                 claim=case.claims.acquire(case.CLAIMS,item.condition,item.config['receiver_reference']['archive_sha256'],a.root_commit,item.attempt)
@@ -127,6 +152,8 @@ def run(a):
             write(out/'runtime-copies.json',copies);write(out/'slot-specifications.json',specs);save()
             metadata=[out,registry.directory,*[c.data/'Experiments'/('dispatch-'+x.attempt) for x in contexts.values()],
                 *[c.data/'Seals'/x.attempt for x in contexts.values()],*tickets.values()]
+            wait_for_group_memory(available_memory,observe_memory('resources_before_workers'))
+            state['native_execution_status']='worker_start_pending';save()
             with GroupRun(registry,workers,META,before_workers=lambda r,m:
                 admission.prepare_tickets(r,m,specs,bindings,c.seal)) as group:
                 while True:
@@ -135,7 +162,7 @@ def run(a):
                     if report is not None:break
                     time.sleep(.25)
             state.update(group_id=group.manifest['group_id'],all_owned_worker_jobs_closed=report['all_owned_worker_jobs_closed'],
-                stop_reason=stop)
+                stop_reason=stop,native_execution_status='workers_closed' if report['all_owned_worker_jobs_closed'] else 'closure_unknown')
             write(out/'group-run.json',report)
             write(out/'group-capture.json',{'directory':str(registry.directory),
                 'files':[record(p) for p in sorted(registry.directory.rglob('*')) if p.is_file()]})

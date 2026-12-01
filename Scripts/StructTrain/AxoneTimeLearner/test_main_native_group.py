@@ -21,6 +21,41 @@ import main_canonical_phase as phase
 from Scripts.StructTrain.AxoneTimeLearner import main_native_group_state as state
 
 
+class PreclaimMemoryWait(unittest.TestCase):
+    def setUp(self):
+        if socket.gethostname().upper()!='AQUA3060':raise RuntimeError('server15_only')
+        self.now=0.;self.samples=[];self.reads=0
+    def sleep(self,seconds):self.now+=seconds
+    def wait(self,values,timeout=10.):
+        values=iter(values)
+        def read():self.reads+=1;return next(values)
+        return group.wait_for_group_memory(read,self.samples.append,clock=lambda:self.now,sleep=self.sleep,timeout=timeout)
+    def test_available_ram_must_cover_the_unchanged_full_group_and_reserve(self):
+        self.assertEqual(group.REQUIRED_AVAILABLE_MEMORY,17*1024**3)
+        value=self.wait([17*1024**3,17*1024**3])
+        self.assertTrue(value['memory_admitted']);self.assertEqual(self.reads,2);self.assertEqual(self.now,1.)
+    def test_transient_shortage_waits_before_admission(self):
+        value=self.wait([16*1024**3,17*1024**3,18*1024**3])
+        self.assertEqual(self.reads,3);self.assertFalse(self.samples[0]['memory_admitted'])
+        self.assertEqual(value['elapsed_seconds'],2.)
+    def test_a_drop_resets_the_required_consecutive_observations(self):
+        value=self.wait([17*1024**3,16*1024**3,17*1024**3,17*1024**3])
+        self.assertEqual(self.reads,4);self.assertEqual(value['consecutive_adequate_observations'],2)
+    def test_deadline_failure_preserves_the_last_insufficient_observation(self):
+        with self.assertRaisesRegex(RuntimeError,'memory_wait_expired_before_workers'):
+            self.wait([16*1024**3]*3,timeout=2.)
+        self.assertEqual(self.reads,2);self.assertFalse(self.samples[-1]['memory_admitted'])
+    def test_failed_kernel_query_cannot_become_memory_admission(self):
+        with self.assertRaisesRegex(OSError,'kernel unavailable'):
+            group.wait_for_group_memory(lambda:(_ for _ in ()).throw(OSError('kernel unavailable')),
+                self.samples.append,clock=lambda:self.now,sleep=self.sleep)
+        self.assertEqual(self.samples,[])
+    def test_invalid_kernel_quantity_cannot_admit_a_group(self):
+        for value in (True,-1,None):
+            with self.subTest(value=value),self.assertRaisesRegex(RuntimeError,'invalid_available_memory'):
+                self.wait([value])
+
+
 class MainNativeGroup(unittest.TestCase):
     def setUp(self):
         if socket.gethostname().upper()!='AQUA3060':raise RuntimeError('server15_only')
