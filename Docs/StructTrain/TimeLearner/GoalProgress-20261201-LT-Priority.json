@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_dated_Lt_profile_priority_and_scientific_followup_checkpoint",
   "schema_version": 1,
-  "UTC": "2026-12-01T07:30:57.121899+00:00",
+  "UTC": "2026-12-01T07:34:28.225958+00:00",
   "goal_complete": false,
   "new_stage_acceptance_claimed": false,
   "user_instruction": {
@@ -377,11 +377,50 @@
     "archive_recompressed": false,
     "Native_calls_in_recovery": 0,
     "full_native_audits": true,
-    "independent_reader_and_figures_pending": true,
     "old_recovery_metadata_path_now_archived_by_proof": {
       "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Elder-bundle-metadata-20-and-publication-recovery-proof-20261201.json",
       "sha256": "259b369ba79e94537e29f277fadbaf588795b7dc248c77f5ef45fa567cff935e",
       "size": 1638
+    },
+    "independent_reader_complete": true,
+    "temporal_figures_and_manual_QA_pending": true,
+    "independent_reader_catalogue": {
+      "relative_path": "experiments/2026-12-01/win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3-reader.json",
+      "bytes": 1396,
+      "sha256": "0487e7a6e62cf5dca62535c9c2d083625909b2d464deabb93e7f947c8f9f6a82"
+    },
+    "independent_reader_receipt": {
+      "bundle": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3135,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/96/96f05f2c77b79ee97f048d9f8708a1d7315319db89c3dbdaa5fe8b23d71a30e0",
+        "schema_version": 1,
+        "sha256": "96f05f2c77b79ee97f048d9f8708a1d7315319db89c3dbdaa5fe8b23d71a30e0"
+      },
+      "control_Git_sets_verified": 3,
+      "expanded_bytes": 110926,
+      "kind": "timelearner_Classic_Rs_88_independent_primary_reader",
+      "members": 18,
+      "new_Native_calls": 0,
+      "observations_reaudited": 88,
+      "original_native_kernel_ownership_reattested": false,
+      "primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 11496,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/95/95128e31f428690bf71a5e7818f1d55899626d9a36852e70d46580d9b3a2a314",
+        "schema_version": 1,
+        "sha256": "95128e31f428690bf71a5e7818f1d55899626d9a36852e70d46580d9b3a2a314"
+      },
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-01\\Elder-ClassicRs-candidate-88-observations-full-primary-20261201-publication-r2.json",
+        "sha256": "c339bf39b831f8514180315f196d32c97fec40f19ee0faf039860fb2427e2feb",
+        "size": 12917
+      },
+      "temporal_figures_and_manual_QA_pending": true
     }
   },
   "Elder_balanced_order": {
@@ -498,8 +537,16 @@
       ]
     },
     "latest_readback": {
-      "state": "r3 dispatched; no completed reader/figure terminal yet",
-      "reuses_verified_closed_4GB_restoration": true
+      "independent_reader_execution": "completed",
+      "observations_reaudited": 88,
+      "catalogue": {
+        "relative_path": "experiments/2026-12-01/win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3-reader.json",
+        "bytes": 1396,
+        "sha256": "0487e7a6e62cf5dca62535c9c2d083625909b2d464deabb93e7f947c8f9f6a82"
+      },
+      "new_Native_calls": 0,
+      "figures_in_progress": true,
+      "manual_visual_QA_pending": true
     },
     "new_Native_calls": 0,
     "manual_visual_QA_pending": true,
@@ -677,7 +724,32 @@
         }
       ]
     },
-    "Native_Train_rerun": false
+    "Native_Train_rerun": false,
+    "latest_recovery_readback": {
+      "UTC": "2026-12-01T07:33:15.052354+00:00",
+      "jobs": [
+        {
+          "job": "M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2",
+          "state": "MainPID=40491\nActiveState=active\nSubState=running\n",
+          "files": {
+            "readbacks/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2/progress.json": {
+              "size": 118,
+              "sha256": "0fb612ea03f22db3d19ac169e9bc829f290ace27653c0c5bc5fc954b20f061a4",
+              "value": {
+                "profile_id": "tau_h0_cquarter",
+                "phase": "full-closed-Train-data-audit",
+                "UTC": "2026-12-01T07:31:41.750330+00:00"
+              }
+            }
+          }
+        },
+        {
+          "job": "M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2",
+          "state": "MainPID=40731\nActiveState=active\nSubState=running\n",
+          "files": {}
+        }
+      ]
+    }
   },
   "Windows_stopped_attempts": [
     {
