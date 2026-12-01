@@ -105,7 +105,7 @@ def run(C):
     import msvcrt
     api,k=kernel_api();h=own_job(api,k,'Local\\TimeLearnerRecognition-'+q['job_id'],q['memory_bytes'],128)
     log=(C/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
-    children=[];streams=[];lock=None;owned_outputs=[O];begun=time.monotonic()
+    children=[];streams=[];lock=None;owned_outputs=[C,O];begun=time.monotonic()
     def progress(**v):
         p=C/'progress.pending.json';write(p,dict(wall_seconds=time.monotonic()-begun,**v));os.replace(p,C/'progress.json')
     def guard():
@@ -116,7 +116,7 @@ def run(C):
             'audited_pair_recognition_output_bound')
     def exports(role,phase,source,threshold=None):
         name=q['job_id']+'-'+role+'-'+phase;control=B/'controls'/name;inputs=B/'jobs'/(name+'-inputs');out=B/'jobs'/name
-        owned_outputs.extend([inputs,out]);path=O/(role+'-'+phase+'-plan.json')
+        owned_outputs.extend([control,inputs,out]);path=O/(role+'-'+phase+'-plan.json')
         plan=dict(kind='timelearner_prepared_physical_conversion_plan' if phase=='conversion'else
             'timelearner_prepared_physical_threshold_plan',schema_version=2,worker_root=str(B),source_data=record(source),
             runtime_manifest=q['runtime'],sdk_source=rt['windows_source_root'],python_source=str(A),controls=str(control),
@@ -202,6 +202,9 @@ def run(C):
         tests=cohort('Test',candidates)if candidates else{}
         require(_source_snapshot(A,q['actor_commit'])==before and source_closure(sdk)==rt['source_closure']
             and record(q['runtime']['path'])==q['runtime'],'audited_pair_recognition_context_changed')
+        require(all(record(src[key]['path'])==src[key]for src in q['cases'].values()
+            for key in ['package','execution','full_audit','audit_terminal']),
+            'audited_pair_recognition_original_source_changed_after')
         guard();write(O/'terminal.json',dict(execution='completed',baselines=baselines,proposals=proposals,
             confirmations=confirmations,tests=tests,all_native_groups_closed=True,new_Train=False,
             source_training_outcomes_unchanged=True,protocol='Historical Same-Matrix; reset per trial',
