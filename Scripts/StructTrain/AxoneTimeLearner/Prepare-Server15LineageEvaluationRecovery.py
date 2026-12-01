@@ -107,7 +107,8 @@ def main():
         own|={n for n,_ in groups[0][2] if n.startswith('Tests/Integration/') and n.endswith(('.cpp','.h','.inc','CMakeLists.txt'))}
         own|={SCRIPTS+n for n in ('native_group_control_source.py','native_group_control_gate.py',
             'Run-Server15NativeGroupControl.py','run_native_group_control_slot.py','Analyze-Server15NativeGroupControl.py')}
-        controls=control_source.generate(ROOT,a.root_commit,DATA,out/'control-generated',git,sorted(own),ten_workers=True)
+        controls=control_source.generate(ROOT,a.root_commit,DATA,out/'control-generated',git,sorted(own),
+            ten_workers=True,source_branch=BRANCH)
         result.update(analysis_complete=True,parsed_python=parsed,source_files=total,source_modules=modules,
             generated_files=sorted(first),control_files=controls['generated'],models_executed=False)
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
