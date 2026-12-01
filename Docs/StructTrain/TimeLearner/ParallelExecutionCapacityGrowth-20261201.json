@@ -1,0 +1,387 @@
+{
+  "Linux": {
+    "Elder": {
+      "UTC": "2026-12-01T16:37:50.015142+00:00",
+      "disks": [
+        {
+          "free": 2205331456,
+          "path": "/home/user/timelearner-refactor",
+          "total": 502390513664
+        },
+        {
+          "free": 2205331456,
+          "path": "/home/user",
+          "total": 502390513664
+        },
+        {
+          "free": 1876588781568,
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        }
+      ],
+      "live_services": [
+        {
+          "CPUUsageNSec": "1693846422000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-814ea91a-c8be-48d8-9dcd-dea4e274fdb9.service",
+          "MainPID": "342762",
+          "MemoryCurrent": "392855552",
+          "MemoryMax": "8589934592",
+          "cgroup": {
+            "cpu.stat": "usage_usec 1693848512\nuser_usec 1664893345\nsystem_usec 28955167\ncore_sched.force_idle_usec 0",
+            "memory.current": "392855552",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "403673088",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "NeuroModelerCon",
+            "Threads": "7",
+            "VmHWM": "420388 kB",
+            "VmPeak": "518652 kB",
+            "VmRSS": "410324 kB",
+            "VmSize": "507624 kB"
+          },
+          "unit": "timelearner-814ea91a-c8be-48d8-9dcd-dea4e274fdb9.service"
+        },
+        {
+          "CPUUsageNSec": "330760401000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Elder-ClassicNs-quarter-length8-pair-20261201-r2.service",
+          "MainPID": "342180",
+          "MemoryCurrent": "33583104",
+          "MemoryMax": "12884901888",
+          "cgroup": {
+            "cpu.stat": "usage_usec 330760401\nuser_usec 204466115\nsystem_usec 126294286\ncore_sched.force_idle_usec 0",
+            "memory.current": "33542144",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "64753664",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "python3",
+            "Threads": "2",
+            "VmHWM": "67864 kB",
+            "VmPeak": "182676 kB",
+            "VmRSS": "40016 kB",
+            "VmSize": "122548 kB"
+          },
+          "unit": "timelearner-Elder-ClassicNs-quarter-length8-pair-20261201-r2.service"
+        }
+      ],
+      "load": [
+        1.84228515625,
+        1.7783203125,
+        1.59033203125
+      ],
+      "memory": {
+        "MemAvailable": 28977553408,
+        "MemTotal": 33520996352,
+        "SwapFree": 75210752,
+        "SwapTotal": 2147479552
+      }
+    },
+    "Jump12": {
+      "UTC": "2026-12-01T16:37:48.281907+00:00",
+      "disks": [
+        {
+          "free": 109470294016,
+          "path": "/home/user/Nmsdk-experiments",
+          "total": 982818799616
+        },
+        {
+          "free": 109470294016,
+          "path": "/home/user",
+          "total": 982818799616
+        },
+        {
+          "free": 1876588781568,
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        }
+      ],
+      "live_services": [
+        {
+          "CPUUsageNSec": "107387821000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a49a116e-3160-4de5-a976-d2125a848e9b.service",
+          "MainPID": "2330812",
+          "MemoryCurrent": "304365568",
+          "MemoryMax": "8589934592",
+          "cgroup": {
+            "cpu.stat": "usage_usec 107392054\nuser_usec 103993830\nsystem_usec 3398223\ncore_sched.force_idle_usec 0",
+            "memory.current": "304365568",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "339664896",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "NeuroModelerCon",
+            "Threads": "7",
+            "VmHWM": "321588 kB",
+            "VmPeak": "460684 kB",
+            "VmRSS": "249768 kB",
+            "VmSize": "360756 kB"
+          },
+          "unit": "timelearner-a49a116e-3160-4de5-a976-d2125a848e9b.service"
+        },
+        {
+          "CPUUsageNSec": "5650546450000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-branch-rs-tau-cquarter-cadence32-jump12-20261201.service",
+          "MainPID": "1201170",
+          "MemoryCurrent": "2388348928",
+          "MemoryMax": "12884901888",
+          "cgroup": {
+            "cpu.stat": "usage_usec 5650546450\nuser_usec 4099083234\nsystem_usec 1551463215\ncore_sched.force_idle_usec 0",
+            "memory.current": "2388348928",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "2390097920",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "python3",
+            "Threads": "2",
+            "VmHWM": "421420 kB",
+            "VmPeak": "500876 kB",
+            "VmRSS": "347540 kB",
+            "VmSize": "426612 kB"
+          },
+          "unit": "timelearner-branch-rs-tau-cquarter-cadence32-jump12-20261201.service"
+        }
+      ],
+      "load": [
+        2.7666015625,
+        3.564453125,
+        3.7705078125
+      ],
+      "memory": {
+        "MemAvailable": 35213324288,
+        "MemTotal": 67253485568,
+        "SwapFree": 155648,
+        "SwapTotal": 2147479552
+      }
+    },
+    "M40": {
+      "UTC": "2026-12-01T16:37:48.727826+00:00",
+      "disks": [
+        {
+          "free": 8936321024,
+          "path": "/media/user/Data/TimeLearnerRefactor",
+          "total": 3936820731904
+        },
+        {
+          "free": 98480570368,
+          "path": "/home/user",
+          "total": 243885932544
+        },
+        {
+          "free": 1876588781568,
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        }
+      ],
+      "live_services": [
+        {
+          "CPUUsageNSec": "3825256417000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-classic-rs-tau-cquarter-cadence32-m40-20261201.service",
+          "MainPID": "571409",
+          "MemoryCurrent": "2076803072",
+          "MemoryMax": "12884901888",
+          "MemoryPeak": "2275360768",
+          "cgroup": {
+            "cpu.stat": "usage_usec 3825256417\nuser_usec 2589458315\nsystem_usec 1235798102\nnice_usec 2562059000\ncore_sched.force_idle_usec 0\nnr_periods 177985\nnr_throttled 238\nthrottled_usec 399288\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2076536832",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.peak": "2275360768",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "python3",
+            "Threads": "2",
+            "VmHWM": "726672 kB",
+            "VmPeak": "815432 kB",
+            "VmRSS": "385768 kB",
+            "VmSize": "473020 kB"
+          },
+          "unit": "timelearner-classic-rs-tau-cquarter-cadence32-m40-20261201.service"
+        },
+        {
+          "CPUUsageNSec": "1183636060000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f48a42c6-3e6f-4a7b-b9b1-e11100e43e54.service",
+          "MainPID": "1375992",
+          "MemoryCurrent": "694771712",
+          "MemoryMax": "8589934592",
+          "MemoryPeak": "770043904",
+          "cgroup": {
+            "cpu.stat": "usage_usec 1183638130\nuser_usec 1168150645\nsystem_usec 15487485\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "694771712",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.peak": "770043904",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "NeuroModelerCon",
+            "Threads": "7",
+            "VmHWM": "657020 kB",
+            "VmPeak": "831108 kB",
+            "VmRSS": "526212 kB",
+            "VmSize": "634492 kB"
+          },
+          "unit": "timelearner-f48a42c6-3e6f-4a7b-b9b1-e11100e43e54.service"
+        }
+      ],
+      "load": [
+        1.32763671875,
+        1.3984375,
+        1.404296875
+      ],
+      "memory": {
+        "MemAvailable": 44584497152,
+        "MemTotal": 50436325376,
+        "SwapFree": 2057977856,
+        "SwapTotal": 8589930496
+      }
+    },
+    "Worker4": {
+      "UTC": "2026-12-01T16:37:48.738756+00:00",
+      "disks": [
+        {
+          "free": 142933958656,
+          "path": "/home/user/Nmsdk-experiments",
+          "total": 502392610816
+        },
+        {
+          "free": 142933958656,
+          "path": "/home/user",
+          "total": 502392610816
+        },
+        {
+          "free": 1876588781568,
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        }
+      ],
+      "live_services": [
+        {
+          "CPUUsageNSec": "2273610712000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7d08fc24-0079-48d1-b36f-9d4f7e918569.service",
+          "MainPID": "1676938",
+          "MemoryCurrent": "564490240",
+          "MemoryMax": "8589934592",
+          "cgroup": {
+            "cpu.stat": "usage_usec 2273612767\nuser_usec 2241727543\nsystem_usec 31885223\ncore_sched.force_idle_usec 0",
+            "memory.current": "564490240",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "621158400",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "NeuroModelerCon",
+            "Threads": "7",
+            "VmHWM": "561352 kB",
+            "VmPeak": "763272 kB",
+            "VmRSS": "432960 kB",
+            "VmSize": "566656 kB"
+          },
+          "unit": "timelearner-7d08fc24-0079-48d1-b36f-9d4f7e918569.service"
+        },
+        {
+          "CPUUsageNSec": "3604248677000",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-classic-ns-tau-cquarter-cadence32-worker4-20261201.service",
+          "MainPID": "1262206",
+          "MemoryCurrent": "1050963968",
+          "MemoryMax": "12884901888",
+          "cgroup": {
+            "cpu.stat": "usage_usec 3604248873\nuser_usec 2622808669\nsystem_usec 981440203\ncore_sched.force_idle_usec 0",
+            "memory.current": "1050963968",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "memory.peak": "1199501312",
+            "memory.swap.current": "0"
+          },
+          "proc": {
+            "Name": "python3",
+            "Threads": "2",
+            "VmHWM": "690692 kB",
+            "VmPeak": "767528 kB",
+            "VmRSS": "412324 kB",
+            "VmSize": "474044 kB"
+          },
+          "unit": "timelearner-classic-ns-tau-cquarter-cadence32-worker4-20261201.service"
+        }
+      ],
+      "load": [
+        3.75732421875,
+        3.22314453125,
+        2.9873046875
+      ],
+      "memory": {
+        "MemAvailable": 15802863616,
+        "MemTotal": 33551585280,
+        "SwapFree": 269217792,
+        "SwapTotal": 2147479552
+      }
+    }
+  },
+  "Native_benchmark_levels": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "Native_benchmark_terminal_observed": false,
+  "UTC": "2026-12-01T16:45:46.823629+00:00",
+  "closed_Branch_Ns_training_peaks": {
+    "jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\asymrm_c1nf\\train\\process\\limits-after.json": {
+      "flags": 8712,
+      "maximum_processes": 64,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 1624879104
+    },
+    "jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\tau_h0_cquarter\\train\\process\\limits-after.json": {
+      "flags": 8712,
+      "maximum_processes": 64,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 4404543488
+    }
+  },
+  "fixed_Classic_Ns_evaluation_baseline": {
+    "old_limits": {
+      "flags": 8712,
+      "maximum_processes": 64,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 116551680
+    },
+    "old_wall_seconds": 95.5637018000707,
+    "source_job": {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\job.json",
+      "sha256": "9d6e2d30624f00383dd25566295f5932d0558faf816d4be68d9d65f23442b367",
+      "size": 9407739
+    }
+  },
+  "kind": "timelearner_parallel_capacity_growth_observation",
+  "old_results_not_retrained": true,
+  "schema_version": 1,
+  "scientific_matrix_not_completed": true,
+  "scientific_verdict": null,
+  "started_Native_benchmark": {
+    "control_commit": "5cd7eea2ae51dc7a04592b3a2e6c65c134440789",
+    "request_sha256": "508544aeabd5b7ff46ab0d294bfc5841015fb1eb5708863c521a86cced010e0e",
+    "task": {
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\console-parallel-1-2-4-7-win14-20261201\\worker.py\"",
+      "controller_console_expected": false,
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "instance_guid": "{01CF2075-3ADA-48CF-9F9C-6B3A7F2E41C9}",
+      "scientific_verdict": null,
+      "task_name": "TimeLearner-console-parallel-1-2-4-7-win14-20261201"
+    }
+  },
+  "started_closed_DATA_audit_cohort": {
+    "control_commit": "4dc8fa6ea5138b1bdafc91b6dcd787512f4a3cb5",
+    "request_sha256": "bd5e633a764fd2b2171040eef3873d411fc3e0c962c71c5168c0ee16fd2f0636",
+    "task": {
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\branch-ns-cpair-full-audit-cohort-win8-20261201\\worker.py\"",
+      "controller_console_expected": false,
+      "executable": "C:\\Python313\\pythonw.exe",
+      "instance_guid": "{0F18A611-83F4-4DBE-A6CB-614CD6107BBF}",
+      "scientific_verdict": null,
+      "task_name": "TimeLearner-branch-ns-cpair-full-audit-cohort-win8-20261201"
+    }
+  }
+}
