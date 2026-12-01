@@ -72,7 +72,7 @@ function Assert-LegacyPublicationPending {
        $owner.root_commit -ne '238176f69beb53f34c6f056a51d43bc3f0ebb83d' -or
        $state.process_id -ne $owner.process_id -or $state.root_commit -ne $owner.root_commit){throw 'Legacy serial matrix owner replaced'}
     $live=Get-CimInstance Win32_Process -Filter 'ProcessId=12740'
-    if($live -and $live.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'Legacy serial matrix PID reused'}
+    if($live -and $live.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){$live=$null}
     if($state.finished -eq $true -and !$live -and $state.complete -ne $true -and $state.training_matrix_complete -ne $true){return}
     if(!$live){throw 'Legacy serial matrix owner disappeared without an unused terminal state'}
     $phase=Get-Content -LiteralPath "$prior\progress.json" -Raw|ConvertFrom-Json
@@ -90,7 +90,7 @@ while($true){
        $prior.kind -ne 'axone_json_evaluation_recovery_matrix' -or
        $prior.process_id -ne $owner.process_id -or $prior.new_training -ne $false){throw 'P6 predecessor replaced'}
     $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
-    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'P6 predecessor PID reused'}
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){$process=$null}
     if($prior.finished -eq $true -and !$process){
         if($prior.complete -ne $true -or $prior.evaluation_matrix_complete -ne $true){throw 'P6 predecessor not complete; no P4 work started'}
         $p6Id="local-p6-group-matrix-$($P6ExecutionRootCommit.Substring(0,8))-execution-01"
@@ -119,7 +119,7 @@ while($true) {
        $owner.process_creation_utc -ne '2026-12-01T17:37:50.1680140Z' -or
        $owner.controller_source_commit -ne '4abe34bc3fc22b230c33241d13ac98ff2c1a93a7'){throw 'Ten-worker predecessor replaced'}
     $process=Get-CimInstance Win32_Process -Filter 'ProcessId=2960'
-    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'Resource predecessor PID reused'}
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){$process=$null}
     if($prior.finished -eq $true -and !$process){
         if($prior.complete -ne $true -or $prior.native_controls_complete -ne $true -or
            $prior.independent_physical_parity_accepted -ne $true){throw 'Actual ten-worker control did not pass; no group authoring started'}
