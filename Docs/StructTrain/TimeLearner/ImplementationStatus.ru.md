@@ -1,10 +1,15 @@
 # Карта реализации TimeLearner
 
-Срез 01.12, 08:53 UTC: [новые результаты и действующие расчёты](CurrentStatus-20261201.ru.md).
-Отрицательный Classic/Rs+C дал 1 TP / 6 FP / 1 TN; для него объявлено
-независимое чтение первичных данных. Начато обучение недостающей пары
-Branch/Ns на Windows .8. Серверный gate сбалансированных порядков
-пройден 15/15 на реальном источнике, сами предъявления выполняются.
+Срез 01.12, около 10:48 UTC: [новые результаты и действующие расчёты](CurrentStatus-20261201.ru.md).
+Новые Classic/Rs и Branch/Rs дали по 1 TP / 0 FP / 0 FN / 7 TN
+на исходной матрице и на семи дополнительных отрицательных паттернах
+с повторной целью. У Classic все 24 исходные реакции независимо
+восстановлены и пересчитаны; у Branch соответствующие графики готовятся.
+Его исходный Train остаётся неизвестным после внешнего timeout.
+Дополнительные наборы опубликованы, их независимая проверка и графики
+ещё нужны. Старые отрицательные результаты сохраняются. На .8 продолжается
+второй Branch/Ns после invalid_observation первого. На Elder выполняются
+сбалансированные порядки. Это не приёмка всех этапов1–12.
 Сохранённые ниже дополнения описывают свои моменты проверки.
 
 Дополнение01.12,01:41UTC: для двух сохранённых Classic/Rs-состояний
@@ -176,7 +181,7 @@ Source SDK root74e5d206d4b619fcf81f77f11b54ebec7b8f0f6e/Pulse7c6c94785af0c83104d
 |6. Общий контроллер|Общий native service, configured controller, Classic/Branch adapters.|Оставшийся общий срез, legacy/V2 A/B, дублирующиеся hooks и отдельная multirate verification.|
 |7. Алгоритмы|Measured bounded L/Ns/Rs search, N0 repeats, final verification, explicit invalid/budget outcomes.|Полная bounds/quantization/nonmonotonicity/invalid-probe/physics/reset matrix, приёмка bounded C-search, полный разбор stock measurement/search. C-trim по умолчанию Off.|
 |8. Recognition/PostTune/calibration|Versioned solo/recognition, transactions, measured threshold confirmation и scoped frozen controls.|Все реализованные PostTune/inhibition/reset modes, commit/rollback/interruption, independent frozen evaluation. Старый Exact не переносится после преобразования.|
-|9. Скрипты|Корневой пакет и CLI; manifest357=353 retired+4 moved, complete=false. [Production357 и restored-last-path negative приняты на M40 и Elder](Migration357CliVerification.ru.md); positive receipts побайтово равны.|Оставшиеся Bin analysis/matrix/shared tools и callers; общий scope review и фактическая полнота миграции. Не оставлять wrappers/копии на старых местах.|
+|9. Скрипты|Корневой пакет и CLI; текущий manifest362=358 retired+4 moved, complete=false. [Production357 и restored-last-path negative приняты на M40 и Elder](Migration357CliVerification.ru.md); прежние приёмки сохранены. [Последняя LTZ-копия удалена и локально проверена](LtzSpanCheckerRetirement-20261201.ru.md).|Серверная приёмка362; оставшиеся Bin analysis/matrix/shared tools и callers; общий scope review и фактическая полнота миграции. Не оставлять wrappers/копии на старых местах.|
 |10. Запуск/provenance/publish|Owned groups, leases/budgets, fail-closed publisher, coordinator/ConditionSpec controls.|Полная effective-factor attestation и scheduler/cancel/recovery/publication fault matrix; declared binding не равен effective execution.|
 |11. Научные проверки|Исторические replay/cold results; реальные современные отрицательные Train и diagnostic; читаемые временные отчёты прежних снимков.|Продолжить разбор измеренного stock поиска после принятого полного N4 опыта; legacy/V2 A/B, target в каждой позиции, order/ITI/reset, физические профили и independent frozen matrix.8/8 не обязательно.|
 |12. Документация|Текущие сводки отделены от истории, исходные наблюдения сохраняются.|Сквозная сверка root/PulseLib/Bin/config/ClDesc/defaults и ссылок после завершения миграции.|
