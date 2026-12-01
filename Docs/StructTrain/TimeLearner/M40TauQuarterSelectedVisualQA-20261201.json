@@ -1,0 +1,104 @@
+{
+  "kind": "timelearner_selected_scientific_figure_QA",
+  "schema_version": 1,
+  "UTC": "2026-12-01T10:04:23.798461+00:00",
+  "cache_shared_relative_path": "cache/timelearner/M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201",
+  "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+  "cache_descriptor": {
+    "bytes": 121800,
+    "sha256": "823272af38691ccfdbc43121f82caaffcea076eeed84e6da815c6e4027f51a66"
+  },
+  "files": [
+    {
+      "relative_path": "frozen-test/trial-0000-lt-decision/overview.png",
+      "bytes": 152443,
+      "sha256": "170ee24e9b258f8102f26d8d09a23998ae07b7731cfb185485f96556705c420a",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "figures/frozen-test-0-positive-full.png",
+      "bytes": 180508,
+      "sha256": "5bcaac41820336803eaf8398536fae8012834ff5a934c231a31d4b70ffd0054f",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0001-lt-decision/overview.png",
+      "bytes": 139991,
+      "sha256": "5a9d09021a5836cee62a6aab1786710922eafee5b2c9a00bf9ea45607866f7a5",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00985-detail.png",
+      "bytes": 164587,
+      "sha256": "432229e62447346c4a568d5a36170088a720174dc762c8ed2718a71a9a59b081",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 175683,
+      "sha256": "5b3849c60a382e17b14daf7868e60299230245e57927311c1e611353375e6a38",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 171967,
+      "sha256": "539aaff86db4c7c2ce8a5230f81c6dfd0fc283c75b3e37eacbe5f41373f48519",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 172293,
+      "sha256": "fe3a55838484b21388b919e6954e58fda2a8b06dc1ce14cfa493c2a037b28575",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 170867,
+      "sha256": "d974ef750016488cec5af126efae8ef0d0e7934e83c352adc0ef4ee00c20fd44",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 175188,
+      "sha256": "654330421f63b886577b819be21621511c1d98bcf53caef0b8ce8ff033e293e2",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 173139,
+      "sha256": "eb0ef3a892e9cc7fed9b1b343ab85e34e0e084c4f785a604cef6138544e86933",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 171168,
+      "sha256": "cd7f94634bd42974158d34c7307ab53407fed094e3a907038a30a67c08e4b989",
+      "visually_viewed": true
+    },
+    {
+      "relative_path": "frozen-test/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 171719,
+      "sha256": "e247a78ad89d23b1dc592a190ae82792b2fa186a4207e552b06e76deaf074b3b",
+      "visually_viewed": true
+    }
+  ],
+  "observations_reviewed": {
+    "frozen_Test_all8_LT_positive_overviews": true,
+    "target_LT_native_sample_detail": true,
+    "target_soma4_compartments": true,
+    "ordinary_full_negative_recovery_retained": true,
+    "target_one_output_after_last_input": true,
+    "foil_threshold_not_crossed_in_all7": true,
+    "actual_input_overlay_present": true,
+    "readable_positive_range_and_detail": true
+  },
+  "limitations": [
+    "Only these twelve PNGs were viewed; no full 150-PNG gallery QA claimed",
+    "Full-range LT overviews compress positive peaks because of deep negative recovery; labelled positive companion views and native-sample detail retained",
+    "Baseline threshold100 views may need a signal-range companion for scientific use",
+    "Independent restoration and reanalysis is a separate operation; visual review does not attest original runtime"
+  ],
+  "full_gallery_visual_acceptance_complete": false,
+  "figures_or_primary_modified": false,
+  "scientific_verdict": null
+}
