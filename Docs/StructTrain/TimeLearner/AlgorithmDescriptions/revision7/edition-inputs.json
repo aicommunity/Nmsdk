@@ -71,6 +71,10 @@
       "training_stop_reason": "maximum_sweeps_exhausted",
       "training_stop_source": "../../ClassicRsSearchLimits-20261201.json",
       "maximum_candidates_per_input": 8,
+      "declared_tip_resistance_minimum_ohms": 1000000,
+      "selected_local_effective_resistance_minimum_ohms": 8090169.943749473,
+      "selected_local_restores_at_effective_minimum": true,
+      "effective_resistance_domain_source": "../../ClassicRsEffectiveDomain-20261201.json",
       "maximum_sweeps": 1,
       "selected_local_amplitude_residuals_meet_tolerance": false,
       "local_residuals_are_final_certificate": false
@@ -295,6 +299,7 @@
     "../../ClassicNsEffectiveParameters-20261201.json",
     "../../ClassicNsSearchLimits-20261201.json",
     "../../ClassicRsSearchLimits-20261201.json",
+    "../../ClassicRsEffectiveDomain-20261201.json",
     "../../BranchRsCadence32Complete-20261201.json",
     "../../BranchRsBalancedShort16Complete-20261201.json",
     "../../ActualCadenceSpacing-20261201.json",
