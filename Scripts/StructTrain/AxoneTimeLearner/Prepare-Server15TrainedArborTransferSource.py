@@ -27,17 +27,18 @@ def git(repo,*args,payload=None):
     p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True,env=env)
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/90-main-matrix-runtime-recovery'),default=BRANCH);a=p.parse_args()
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','transfer_server15_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'transfer_fresh_control_namespace');out.mkdir()
     result={'kind':'axone_trained_arbor_transfer_source_preparation','schema_version':1,'analysis_complete':False,
         'models_executed':False,'native_checks_executed':False,'root_commit':a.root_commit,'checks':[],
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         result['module_commits']=modules;source=out/'source';source.mkdir()
         def location(name):
@@ -52,6 +53,14 @@ def main():
             repo,head,relative=location(name);groups.setdefault((repo,head),[]).append((name,relative))
         parsed=0
         for (repo,head),entries in groups.items():
+            wanted={relative for _,relative in entries}
+            listing=git(repo,'ls-tree','-r',head)
+            oids=sorted({line.split(b'\t',1)[0].split()[2] for line in listing.splitlines()
+                if line.split(b'\t',1)[1].decode() in wanted})
+            for start in range(0,len(oids),500):
+                git(repo,'-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags',
+                    '--no-auto-maintenance','--no-write-fetch-head','--recurse-submodules=no',
+                    '--filter=blob:none','origin','--stdin',payload=b'\n'.join(oids[start:start+500])+b'\n')
             raw=git(repo,'cat-file','--batch',payload=''.join(head+':'+relative+'\n' for _,relative in entries).encode());offset=0
             for name,relative in entries:
                 end=raw.index(b'\n',offset);header=raw[offset:end].split();need(len(header)==3 and header[1]==b'blob','transfer_source_blob_missing:'+name)
@@ -84,6 +93,11 @@ def main():
         gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','trained_arbor_transfer_gate')
         for protocol,count in (('P8-single-receiver-arbor-binding-v1',8),('P8-trained-arbor-transfer-admission-v1',5)):
             recipe=json.loads(first[BASE+'protocols/'+protocol+'.json']);need(len(gate.declared_tests(recipe,'','all'))==count,'transfer_native_inventory')
+            fixture='Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'
+            if b'AxoneJsonIdentitySnapshot.h' in (source/fixture).read_bytes():
+                header='Tests/Integration/Support/AxoneJsonIdentitySnapshot.h'
+                need(gen.source_record(source,header) in recipe['source_records'],'transfer_current_json_header_not_declared')
+        result['checks'].append({'id':'declare_current_fixture_json_ownership_header','passed':True})
         try:gate.require_executable_recipe(json.loads(first[gen.SOURCE+'manifest.json']))
         except RuntimeError:pass
         else:raise RuntimeError('transfer_source_manifest_allowed_execution')

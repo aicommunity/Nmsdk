@@ -23,6 +23,7 @@ OWN=[SCRIPTS+'trained_arbor_transfer.py',SCRIPTS+'Prepare-Server15TrainedArborTr
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborArchive.h','Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp',
     'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp','Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
     'Tests/Integration/Support/AxoneArborTransferPlan.h','Tests/Integration/Support/AxoneTrainedArborTransfer.inc',
+    'Tests/Integration/Support/AxoneJsonIdentitySnapshot.h',
     'Tests/Integration/Support/AxoneLocalEvaluationPlan.h','Docs/StructTrain/AxoneTimeLearner/TrainedArborTransferProtocol.ru.md']
 
 def need(value,reason):
