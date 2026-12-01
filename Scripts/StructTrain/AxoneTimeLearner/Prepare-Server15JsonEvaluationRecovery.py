@@ -56,7 +56,8 @@ def main():
             oids=sorted({line.split(b'\t',1)[0].split()[2] for line in listing.splitlines()
                 if line.split(b'\t',1)[1].decode() in wanted})
             for start in range(0,len(oids),500):
-                git(repo,'fetch','--quiet','--no-auto-maintenance','--no-write-fetch-head',
+                git(repo,'-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags',
+                    '--no-auto-maintenance','--no-write-fetch-head',
                     '--recurse-submodules=no','--filter=blob:none','origin','--stdin',
                     payload=b'\n'.join(oids[start:start+500])+b'\n')
             raw=git(repo,'cat-file','--batch',payload=''.join(head+':'+n+'\n' for _,n in entries).encode());offset=0
