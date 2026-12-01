@@ -118,6 +118,8 @@ def terminal(attempt, role):
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
                                         "axone_main_native_group_execution",
                                         "axone_main_group_matrix_dispatch",
+                                        "axone_local_evaluation_native_group_execution",
+                                        "axone_local_evaluation_group_matrix_dispatch",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",
@@ -156,6 +158,8 @@ def terminal(attempt, role):
                                         "axone_long_stream_readout_analysis", "axone_all_spans_robustness_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_summary",
+                                        "axone_all_span_local_evaluation_pipeline", "axone_local_evaluation_pipeline_source_preparation",
+                                        "axone_all_span_local_evaluation_matrix", "axone_local_evaluation_matrix_source_preparation",
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
                                         "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")

@@ -40,6 +40,22 @@ OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp','Tes
         'Tests/Integration/Support/AxoneStudyArtifacts.h','Tests/Integration/Support/ConsoleLikeInit.h','Tests/Integration/Libraries/CMakeLists.txt',
         'Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4EvaluationProtocol.ru.md']
 OWN += [SCRIPTS+n for n in ('Validate-Server15AllSpanLocalEvaluationAdmission.ps1','Launch-Server15AllSpanLocalEvaluationAdmission.ps1')]
+OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_pipeline.py','test_local_evaluation_pipeline.py',
+    'windows_owned_worker.py','windows_worker_probe.py','test_windows_owned_worker.py')]
+OWN += ['Scripts/StructTrain/TimeLearner/windows_process.py','Docs/StructTrain/AxoneTimeLearner/LocalEvaluationPipelineProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_batch.py','test_local_evaluation_batch.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationMatrixProtocol.ru.md']
+OWN += [SCRIPTS+'native_input_bundle.py','Docs/StructTrain/AxoneTimeLearner/LocalEvaluationSharedProfile.ru.md']
+OWN += [SCRIPTS+n for n in ('local_evaluation_group_admission.py','test_local_evaluation_group_admission.py',
+    'main_group_admission.py','main_training_claim.py','native_group_admission.py','windows_group_reservation.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupAdmissionProtocol.ru.md',
+        'Scripts/StructTrain/TimeLearner/runtime.py']
+OWN += [SCRIPTS+n for n in ('local_evaluation_group_state.py','run_local_evaluation_native_group.py',
+    'run_local_evaluation_group_batch.py','test_local_evaluation_native_groups.py','windows_group_coordinator.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationNativeGroupsProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('local_evaluation_group_publication.py','test_local_evaluation_group_publication.py',
+    'Validate-Server15LocalEvaluationGroups.ps1','Launch-Server15LocalEvaluationGroups.ps1','main_group_matrix_publication.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupControllerProtocol.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
@@ -78,7 +94,8 @@ def source_projection(config):
     """Remove only declared runtime bindings; all design fields must survive."""
     projected=deepcopy(config)
     for name in ('source_prototype_record','binding_source_commit','execution_limits','resource_forecast_basis',
-                 'capacity_policy','dispatch_claim_directory','declaration_admission','external_data_inputs'):
+                 'capacity_policy','dispatch_claim_directory','declaration_admission','external_data_inputs',
+                 'binding_version','group_resource_profile','group_control_admission'):
         projected.pop(name,None)
     projected.update(kind=SOURCE_KIND,runtime_execution_allowed=False,training_condition_record=None,
                      training_condition_sha256=None,training_inputs_record=None)
@@ -243,11 +260,18 @@ def admission(source,objects,commit,data,path,seal):
         h.need(a==b,'local_eval_admitted_library_tree_changed:'+module);trees[module]=a
     return pointer,trees
 
-def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_directory,output):
+def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_directory,output,*,ten_workers=False):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',commit),'local_eval_binding_server_and_source')
     h.need(not output.exists() and len(pairs)==5,'local_eval_fresh_binding_and_five_parents_required')
     seal=h.load('all_span_eval_binding_archive',source/(SCRIPTS+'Seal-Server15Attempt.py'));data,marker,_=seal.root_identity(data,h.ARCHIVE)
     admitted,trees=admission(source,objects,commit,data,admission_path,seal)
+    group_admission=None
+    if ten_workers:
+        sys.path.insert(0,str(source))
+        from Scripts.StructTrain.AxoneTimeLearner import local_evaluation_group_admission as group
+        from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as control
+        group_admission=control.verify_control(data,source,commit,seal,
+            data/'Seals'/control.TEN_ANALYSIS/'pointer.archive.json')
     parents={}
     for native_path,analysis_path in pairs:
         item=parent(data,native_path,analysis_path,cold_path,seal)
@@ -301,7 +325,11 @@ def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_dire
             ('training_archive',data/item['entry']['archive']['data_relative_path']),
             ('training_report',data/item['entry']['training_report']['data_relative_path']),('training_analysis',p['analysis_folder']/'result.json')]
         c['external_data_inputs']=[{'name':name,'path':str(path),**record(path)} for name,path in paths]
-        h.need(len({r['path'] for r in c['external_data_inputs']})==7 and all(0<r['bytes']<=64*1024**2 for r in c['external_data_inputs']) and
+        if ten_workers:
+            c=group.apply_resource_profile(c,group_admission)
+            control_path=Path(group_admission['control_pointer']['path'])
+            c['external_data_inputs'].append({'name':'ten_worker_control', 'path':str(control_path),**record(control_path)})
+        h.need(len({r['path'] for r in c['external_data_inputs']})==(8 if ten_workers else 7) and all(0<r['bytes']<=64*1024**2 for r in c['external_data_inputs']) and
                sum(r['bytes'] for r in c['external_data_inputs'])<=128*1024**2-4096,'local_eval_external_input_envelope')
         validate(c,original,h.read(source/c['corpus_workspace_path']));name=RUNTIME+case_id+'.json';write(files,output,name,c)
         configurations[case_id]=source_record(output,name);bound_values[case_id]=c
@@ -328,6 +356,9 @@ def bound_admission(source,objects,commit,data,record0,seal):
 
 def evaluation_case(data,path,seal):
     pointer=h.verified_pointer(data,path,seal,True);gate=h.member(data,pointer['attempt_relative']);verdict=h.read(gate/'result.json')
+    if (gate/'external-inputs.bundle.json').exists():
+        from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+        verify_gate(gate)
     protocol=h.read(gate/'source-protocol.json');selected=verdict['selected_test_id']
     h.need(protocol['kind']=='axone_all_spans_local_m4_evaluation_contract' and protocol['protocol_id']==PROTOCOL and
         protocol['runtime_execution_allowed'] is True and verdict['expected_cases']==1 and isinstance(selected,str) and selected.startswith(TEST_PREFIX) and
@@ -346,13 +377,14 @@ def main():
     for name in ('source-root','objects-root','data-root','admission-pointer','cold-analysis-pointer','capacity-directory','output-root'):
         binding.add_argument('--'+name,type=Path,required=True)
     binding.add_argument('--root-commit',required=True)
+    binding.add_argument('--ten-workers',action='store_true')
     binding.add_argument('--training-native-pointers',type=Path,nargs=5,required=True)
     binding.add_argument('--training-analysis-pointers',type=Path,nargs=5,required=True)
     a=p.parse_args();sys.dont_write_bytecode=True;h.need(socket.gethostname().upper()=='AQUA3060','server15_required')
     if a.command=='source':files=generate(a.source_root.resolve(strict=True),a.output_root.resolve())
     else:files=bind(a.source_root.resolve(strict=True),a.objects_root.resolve(strict=True),a.root_commit,
         a.data_root.resolve(strict=True),a.admission_pointer.resolve(strict=True),list(zip(a.training_native_pointers,a.training_analysis_pointers)),
-        a.cold_analysis_pointer.resolve(strict=True),a.capacity_directory.resolve(strict=True),a.output_root.resolve())
+        a.cold_analysis_pointer.resolve(strict=True),a.capacity_directory.resolve(strict=True),a.output_root.resolve(),ten_workers=a.ten_workers)
     print(json.dumps({'files':len(files),'models_executed':False,'runtime_binding_created':a.command=='bind'}))
 
 if __name__=='__main__':main()

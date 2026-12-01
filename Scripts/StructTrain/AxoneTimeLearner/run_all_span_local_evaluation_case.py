@@ -19,17 +19,25 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import all_span_local_evaluation as e
 import main_evaluation_lineage as h
 from main_capacity import DiskCapacity,record
-from main_evaluation_claim import acquire
+import main_evaluation_claim as claims
 from main_execution_budget import GIB,validate_limits
 
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 CLAIMS=Path(r'C:\Projects\nmsdk-axone-control\all-span-local-evaluation-claims-v1')
 
+
+def group_mode(ticket,reservation):
+    h.need((ticket is None)==(reservation is None),'local_eval_group_requires_preallocated_capacity')
+    return ticket is not None
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','runtime','cache','data-root'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-id',required=True)
+    p.add_argument('--native-group-ticket',type=Path);p.add_argument('--capacity-reservation',type=Path)
     a=p.parse_args();sys.dont_write_bytecode=True
+    grouped=group_mode(a.native_group_ticket,a.capacity_reservation)
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'local_eval_dispatch_server_and_source')
     source=a.source_root.resolve(strict=True);runtime=a.runtime.resolve(strict=True);cache=a.cache.resolve(strict=True)
     environment=dict(os.environ);environment['PATH']=str(Path(GIT).parent)+os.pathsep+environment.get('PATH','')
@@ -65,7 +73,8 @@ def main():
     h.need(Path(config['dispatch_claim_directory'])==CLAIMS,'local_eval_dispatch_claim_registry_changed');CLAIMS.mkdir(exist_ok=True)
     claim_binding={'case_id':a.condition_id,'native_pointer':{'manifest_sha256':parent['native']['pointer']['manifest']['sha256']},
                    'archive':{'raw_sha256':actual['entry']['archive']['raw_sha256']}}
-    claim=acquire(CLAIMS,a.condition_id,claim_binding,a.root_commit,attempt_id,protocol_id=e.PROTOCOL);control.mkdir(parents=True)
+    claim=(claims.existing if grouped else claims.acquire)(CLAIMS,a.condition_id,claim_binding,a.root_commit,attempt_id,protocol_id=e.PROTOCOL)
+    control.mkdir(parents=True)
     state={'kind':'axone_all_span_local_evaluation_dispatch','schema_version':1,'condition_id':a.condition_id,'span_ms':config['span_ms'],
         'root_commit':a.root_commit,'attempt_id':attempt_id,'primary_claim':{'path':str(claim),**record(claim)},
         'native_controller_started':False,'native_process_closure_verified':False,'independent_evaluation_audit_complete':False,
@@ -76,7 +85,12 @@ def main():
         h.need(record(pool.directory/'capability.json')==config['capacity_policy']['capability_record'] and
             pool.capability['storage_id']==h.ARCHIVE and pool.capability['volume_serial']==marker['volume_serial'] and
             Path(pool.capability['disk_root']).resolve(strict=True)==data,'local_eval_dispatch_capacity_changed')
-        ticket_path=pool.reserve(attempt_id,a.condition_id,a.root_commit,limits['maximum_primary_bytes']+GIB,str(uuid.uuid4()))
+        if grouped:
+            ticket_path=a.capacity_reservation.resolve(strict=True)
+            admitted=pool.admit(ticket_path,case_id=a.condition_id,root_commit=a.root_commit,storage_id=h.ARCHIVE,
+                minimum_bytes=limits['maximum_primary_bytes']+GIB)
+            h.need(admitted['ticket']['attempt_id']==attempt_id,'local_eval_preallocated_attempt_disagrees')
+        else:ticket_path=pool.reserve(attempt_id,a.condition_id,a.root_commit,limits['maximum_primary_bytes']+GIB,str(uuid.uuid4()))
         ticket=h.read(ticket_path);state['disk_reservation']={'path':str(ticket_path),**record(ticket_path)}
         arguments=[sys.executable,'-I','-S','-B',str(source/(h.SCRIPTS+'Run-Server15NativeGate.py')),
             '--source-root',str(source),'--runtime',str(runtime),'--cache',str(cache),
@@ -84,6 +98,9 @@ def main():
             '--archive-id',h.ARCHIVE,'--expected-root-commit',a.root_commit,'--partition','all','--case-id',e.TEST_PREFIX+a.condition_id,
             '--wall-seconds',str(limits['maximum_wall_seconds']),'--memory-bytes',str(limits['maximum_memory_bytes']),
             '--main-condition',str(source/config_record['workspace_path']),'--capacity-reservation',str(ticket_path)]
+        if grouped:
+            path=a.native_group_ticket.resolve(strict=True);arguments+=['--native-group-ticket',str(path)]
+            state['native_group_ticket']={'path':str(path),**record(path)}
         (control/'request.json').write_bytes(e.encoded({'arguments':arguments,'limits':limits}));state['native_controller_started']=True
         (control/'state.json').write_bytes(e.encoded(state))
         with (control/'supervisor.stdout.log').open('xb') as stdout,(control/'supervisor.stderr.log').open('xb') as stderr:

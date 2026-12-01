@@ -40,7 +40,11 @@ def main():
         'work/axone_timelearner/69-main-matrix-controller',
         'work/axone_timelearner/75-scientific-group-admission',
         'work/axone_timelearner/76-main-native-group',
-        'work/axone_timelearner/77-main-group-controller'),default=BRANCH)
+        'work/axone_timelearner/77-main-group-controller',
+        'work/axone_timelearner/78-local-evaluation-group-profile',
+        'work/axone_timelearner/79-local-evaluation-group-admission',
+        'work/axone_timelearner/80-local-evaluation-native-groups',
+        'work/axone_timelearner/81-local-evaluation-group-controller'),default=BRANCH)
     p.add_argument('--input-bundle-checks',action='store_true')
     p.add_argument('--main-group-checks',action='store_true')
     p.add_argument('--native-group-checks',action='store_true')
@@ -195,6 +199,13 @@ def main():
         if a.group_controller_checks:declaration.update(kind='axone_main_group_controller_source_declaration',
             controller_waits_exact_ten_worker_predecessor=True,publication_before_execution_build=True,
             publication_mode='ten-native-one-reader-v1',legacy_serial_publication_consumed=False)
+        if a.branch in ('work/axone_timelearner/78-local-evaluation-group-profile',
+                        'work/axone_timelearner/79-local-evaluation-group-admission',
+                        'work/axone_timelearner/80-local-evaluation-native-groups',
+        'work/axone_timelearner/81-local-evaluation-group-controller'):
+            generated_name='P4-shared-evaluation-profile-regression-source-v1.json'
+            declaration.update(kind='axone_shared_evaluation_profile_regression_source_declaration',
+                new_P4_controller_launched=False,legacy_frozen_controllers_unchanged=True)
         generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})
