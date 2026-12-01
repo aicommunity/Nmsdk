@@ -2,11 +2,13 @@
 from __future__ import annotations
 import argparse
 import ast
+from copy import deepcopy
 from contextlib import redirect_stdout
 import hashlib
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -30,9 +32,10 @@ def git(repo,*args,payload=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
-        'work/axone_timelearner/63-local-feedback-mechanism'),default=BRANCH)
+        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/64-trained-arbor-growth'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
     p.add_argument('--mechanism-checks',action='store_true')
+    p.add_argument('--growth-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
     sys.dont_write_bytecode=True
@@ -60,7 +63,11 @@ def main():
             bootstrap(SCRIPTS+name)
         for name in (BASE+'protocols/P8-arbor-foundations-v6.json',BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
         runtime=load(source/SCRIPTS/'arbor_transfer_runtime.py','arbor_transfer_runtime_preparation')
+        if a.growth_checks:
+            bootstrap(SCRIPTS+'trained_arbor_growth.py')
+            growth=load(source/SCRIPTS/'trained_arbor_growth.py','trained_arbor_growth_source')
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
+        if a.growth_checks:names|=set(growth.source_names(source))
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
         names|={BASE+'P5/all-spans-local-m4-runtime-v1/'+case+'.json' for case in runtime.design.ids()}
         if a.mechanism_checks:
@@ -85,6 +92,37 @@ def main():
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
         need(tests.wasSuccessful() and tests.testsRun==16 and not tests.skipped,'transfer_runtime_data_unit_tests')
         result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':16,'model_traces_generated':False})
+        if a.growth_checks:
+            first=growth.generate(source,out/'growth-generated');second=growth.generate(source,out/'growth-repeat')
+            need(first==second,'arbor_growth_generation_not_repeatable')
+            cases=[json.loads(raw) for name,raw in first.items() if name.startswith(growth.SOURCE) and not name.endswith('/manifest.json')]
+            need(len(cases)==50 and {c['id'] for c in cases}==set(runtime.design.ids()),'arbor_growth_full_fifty_inventory')
+            for c in cases:growth.validate(c,growth.transfer.read(source/(runtime.design.SOURCE+c['id']+'.json')))
+            result['checks'].append({'id':'all_fifty_growth_sources_repeat_bytewise_with_exact_inputs','passed':True,'files':len(first),
+                'planned_windows':1800,'planned_receiver_windows':14350,'models_executed':False})
+            c=next(c for c in cases if c['id']=='span25_uniform_managed');prototype=growth.transfer.read(source/(runtime.design.SOURCE+c['id']+'.json'))
+            mutations=(('different_duration_donor',lambda v:v['donor_ids'].__setitem__(0,'span50_uniform_managed')),
+                ('skip_retention_windows',lambda v:v.update(windows_per_condition=5)),
+                ('one_ulp_source',lambda v:v['source_isi_s'].__setitem__(0,math.nextafter(v['source_isi_s'][0],math.inf))),
+                ('drop_negative_outcomes',lambda v:v.update(include_failed_training=False)),
+                ('copies_as_independent_training',lambda v:v.update(copies_are_independent_training_replicates=True)),
+                ('source_runtime_flag',lambda v:v.update(runtime_execution_allowed=True)))
+            for name,change in mutations:
+                altered=deepcopy(c);change(altered)
+                try:growth.validate(altered,prototype)
+                except RuntimeError:pass
+                else:raise RuntimeError('arbor_growth_mutation_accepted:'+name)
+                result['checks'].append({'id':'growth_reject_'+name,'passed':True})
+            gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','arbor_growth_source_gate')
+            recipe=json.loads(first[BASE+'protocols/P8-trained-arbor-growth-admission-v1.json'])
+            need(len(gate.declared_tests(recipe,'','all'))==6,'arbor_growth_native_admission_roster')
+            for raw in (first[growth.SOURCE+'manifest.json'],first[growth.SOURCE+'span25_uniform_managed.json']):
+                try:gate.require_executable_recipe(json.loads(raw))
+                except RuntimeError:pass
+                else:raise RuntimeError('arbor_growth_unbound_source_allowed_execution')
+            result['checks'].append({'id':'six_native_decoder_checks_declared_and_source_execution_rejected','passed':True,
+                'native_checks_executed':False,'actual_P8_growth_cases_executed':0})
+            result['growth_generated_files']=[{'path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for name,raw in sorted(first.items())]
         if a.mechanism_checks:
             sys.path.insert(0,str(source/SCRIPTS))
             mechanism=load(source/SCRIPTS/'local_feedback_mechanism.py','local_feedback_mechanism')
