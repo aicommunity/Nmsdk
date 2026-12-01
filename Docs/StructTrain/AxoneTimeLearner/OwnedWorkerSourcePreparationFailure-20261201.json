@@ -1,0 +1,64 @@
+{
+  "kind": "axone_owned_worker_source_preparation",
+  "schema_version": 1,
+  "source_preparation_complete": false,
+  "root_commit": "82f9c432d05137081542720601cb1804a80a6f7a",
+  "models_executed": false,
+  "native_build_started": false,
+  "group_execution_accepted": false,
+  "native_worker_lock_touched": false,
+  "producer_sha256": "d791c7443c197381ebc66b9d1c6ed8ffa51f88e8ab605bd27cf3bfd7dc16f4d5",
+  "archive_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\owned-worker-process-qualification-82f9c432-01\\pointer.archive.json",
+    "bytes": 838,
+    "sha256": "c547262f62888edbafecad24675a6166dbc04e3a9289faa715a04a308101e47d"
+  },
+  "archive_readback_verified": true,
+  "process_result": {
+    "kind": "axone_windows_owned_worker_qualification",
+    "schema_version": 1,
+    "analysis_complete": false,
+    "root_commit": "82f9c432d05137081542720601cb1804a80a6f7a",
+    "models_executed": false,
+    "group_execution_accepted": false,
+    "auxiliary_preparer_process_closure_captured": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15OwnedWorkerSource-v1.py\", line 125, in main\n    need(run.returncode == 0 and count is not None and int(count[1]) == 11 and b'skipped=' not in run.stderr,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'owned_worker_process_tests_failed:'+run.stderr.decode(errors='replace')[-6000:])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15OwnedWorkerSource-v1.py\", line 33, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_process_tests_failed:test_abrupt_owner_exit_kills_worker_and_kernel_identity_is_observed (__main__.WindowsOwnedWorker.test_abrupt_owner_exit_kills_worker_and_kernel_identity_is_observed) ... ERROR\r\ntest_cancellation_of_one_job_does_not_close_another (__main__.WindowsOwnedWorker.test_cancellation_of_one_job_does_not_close_another) ... ok\r\ntest_changed_entry_file_invalidates_result_after_actual_closure (__main__.WindowsOwnedWorker.test_changed_entry_file_invalidates_result_after_actual_closure) ... ok\r\ntest_existing_output_cannot_be_overwritten (__main__.WindowsOwnedWorker.test_existing_output_cannot_be_overwritten) ... ok\r\ntest_identity_readback_mutation_invalidates_and_closes_exact_owned_handle (__main__.WindowsOwnedWorker.test_identity_readback_mutation_invalidates_and_closes_exact_owned_handle) ... ok\r\ntest_kernel_memory_limit_refuses_excess_allocation (__main__.WindowsOwnedWorker.test_kernel_memory_limit_refuses_excess_allocation) ... ok\r\ntest_kernel_process_limit_refuses_an_additional_child (__main__.WindowsOwnedWorker.test_kernel_process_limit_refuses_an_additional_child) ... ok\r\ntest_late_descendant_is_closed_after_main_process_exit (__main__.WindowsOwnedWorker.test_late_descendant_is_closed_after_main_process_exit) ... ok\r\ntest_positive_start_is_suspended_until_limits_and_identity_are_recorded (__main__.WindowsOwnedWorker.test_positive_start_is_suspended_until_limits_and_identity_are_recorded) ... ok\r\ntest_three_workers_overlap_with_distinct_jobs_processes_and_outputs (__main__.WindowsOwnedWorker.test_three_workers_overlap_with_distinct_jobs_processes_and_outputs) ... ok\r\ntest_timeout_closes_owned_job (__main__.WindowsOwnedWorker.test_timeout_closes_owned_job) ... ok\r\n\r\n======================================================================\r\nERROR: test_abrupt_owner_exit_kills_worker_and_kernel_identity_is_observed (__main__.WindowsOwnedWorker.test_abrupt_owner_exit_kills_worker_and_kernel_identity_is_observed)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Projects\\nmsdk-axone-control\\owned-worker-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_windows_owned_worker.py\", line 149, in test_abrupt_owner_exit_kills_worker_and_kernel_identity_is_observed\r\n    self.assertEqual(api.identity(child_handle),binding['identity'])\r\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^\r\n  File \"C:\\Projects\\nmsdk-axone-control\\owned-worker-source-01\\source\\Scripts\\StructTrain\\TimeLearner\\windows_process.py\", line 125, in identity\r\n    self.check(self.image_name(process, 0, path, C.byref(size)))\r\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Projects\\nmsdk-axone-control\\owned-worker-source-01\\source\\Scripts\\StructTrain\\TimeLearner\\windows_process.py\", line 99, in check\r\n    if not value:raise C.WinError(C.get_last_error())\r\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nPermissionError: [WinError 31] �������������� � ������� ���������� �� ��������.\r\n\r\n----------------------------------------------------------------------\r\nRan 11 tests in 2.622s\r\n\r\nFAILED (errors=1)\r\n\n"
+  },
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/owned-worker-qualification.json",
+      "bytes": 1159,
+      "sha256": "14dce298d547e63f78ae0bdd2b055cd05d49645104743be8f1c4898ff5691346"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/OwnedWorkerJobProtocol.ru.md",
+      "bytes": 5867,
+      "sha256": "9e18baa3ca0397384eb1bc86b8d4107944cdfef3217a028d33f5f067600e72be"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15OwnedWorkerSource.py",
+      "bytes": 10003,
+      "sha256": "d791c7443c197381ebc66b9d1c6ed8ffa51f88e8ab605bd27cf3bfd7dc16f4d5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 16247,
+      "sha256": "b370e5d49a48565a7531cb137f457532f90e1ad82bb5bfa606b4e5087e727990"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_windows_owned_worker.py",
+      "bytes": 9307,
+      "sha256": "1692d0db29ea9b1e8c723b7417d7138978bc9f9479780d8cf5be44e3235bb5b7"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py",
+      "bytes": 9865,
+      "sha256": "981255a9facce5e04e6c8aa43e7d6a973a42324e0a3cb96fa93b6a036d659b27"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_worker_probe.py",
+      "bytes": 2579,
+      "sha256": "444b2caf3c6bb1eb1b1f7dac8bfd10b71404d30ede72d50ef439ff2ca508f497"
+    }
+  ]
+}

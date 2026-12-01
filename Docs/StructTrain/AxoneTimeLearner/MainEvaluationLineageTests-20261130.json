@@ -1,0 +1,64 @@
+{
+  "kind": "axone_main_evaluation_lineage_tests",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_processes_started": false,
+  "new_main_evaluation_verified": false,
+  "source_root_commit": "5ab9c513670cc3cceb5454e70eff27db120d97bd",
+  "producer_sha256": "4616b8423f9efaf17f624d2a235ee0405c692adb4eda6da0f1588e288302ce2b",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py",
+      "bytes": 7213,
+      "sha256": "678c3ff6661bd441b835343d3a93a7b40d4b59b6fb1343c9f0ee54a406a223e7"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15MainEvaluation.py",
+      "bytes": 10867,
+      "sha256": "b7fa9c1330051fbe48cd58c0121241dd013cfda1dc5cb583b11c22408a6bd40d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 15216,
+      "sha256": "c073669fe63c2e0fd10bfba897d27fb07599c5b166d03e896944fcee95a1cd06"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Test-Server15MainEvaluationLineage.py",
+      "bytes": 6416,
+      "sha256": "4616b8423f9efaf17f624d2a235ee0405c692adb4eda6da0f1588e288302ce2b"
+    }
+  ],
+  "real_roles_accepted": {
+    "native_manifest_sha256": "e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02",
+    "analysis_manifest_sha256": "d217ae215fa213137ce8b06cc24aeb21ab1d39ad622e79219f92a5860b19a4fe",
+    "standard_analysis_has_complete": false
+  },
+  "failed_analysis_refused": true,
+  "other_passed_native_refused": true,
+  "real_wrapper_refusals": [
+    {
+      "input": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\canonical-pilot-full-379222ec-01\\pointer.archive.json",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-evaluation-lineage-refusals-01\\wrong-native",
+      "rejected": true,
+      "reason": "main_eval_wrong_native_scope"
+    },
+    {
+      "input": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\canonical-pilot-full-379222ec-01-analysis-03\\pointer.archive.json",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-evaluation-lineage-refusals-01\\wrong-role",
+      "rejected": true,
+      "reason": "main_eval_closed_captured_native_required"
+    }
+  ],
+  "refusal_sealed_verified": {
+    "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-evaluation-lineage-refusal-5ab9c513-01\\pointer.archive.json",
+    "sha256": "bb792fdbbbc67861006873c40785ff40b0dd96af71847252bf48fda369271261",
+    "manifest_sha256": "952b91d4bb91c7ec271860ace8d1aacb36d5b610405513b06fdc9a082a46dd3a",
+    "status": {
+      "role": "analysis",
+      "analysis_complete": false,
+      "process_closure": "not_captured_for_auxiliary_analysis_process",
+      "scientific_verdict": null
+    }
+  }
+}
