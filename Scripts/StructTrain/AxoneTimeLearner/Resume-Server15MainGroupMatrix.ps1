@@ -3,13 +3,15 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SealSha256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$PublicationHelperSha256,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControllerSourceCommit
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControllerSourceCommit,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$P6ExecutionRootCommit,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$P6LaunchSha256
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\main-group-matrix-control-03";$branch='work/axone_timelearner/77-main-group-controller'
+$output="$control\main-group-matrix-control-04";$branch='work/axone_timelearner/77-main-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py"
@@ -80,25 +82,25 @@ Assert-Producers
 $deadline=[DateTime]::UtcNow.AddDays(7)
 Set-ControlPhase 'waiting_for_actual_local_p6_completion'
 while($true){
-    $previous="$control\local-evaluation-group-matrix-control-06"
+    $previous="$control\json-evaluation-v3-matrix-control-01"
+    if((Get-FileHash -LiteralPath "$previous\launch.json").Hash -ne $P6LaunchSha256){throw 'P6 launch record changed'}
     $prior=Get-Content -LiteralPath "$previous\state.json" -Raw|ConvertFrom-Json
     $owner=Get-Content -LiteralPath "$previous\launch.json" -Raw|ConvertFrom-Json
-    if($owner.root_commit -ne '17867dbdc49305041e8538c5a71d23c0839ae37b' -or $prior.root_commit -ne $owner.root_commit -or
-       $owner.process_id -ne 288 -or $prior.process_id -ne 288 -or
-       $owner.process_creation_utc -ne '2026-12-01T19:08:44.7046290Z' -or
-       $owner.controller_source_commit -ne 'f7ea04dbb7271d8f7137f391d7181c94afddef4a'){throw 'P6 predecessor replaced'}
-    $process=Get-CimInstance Win32_Process -Filter 'ProcessId=288'
+    if($owner.root_commit -ne $P6ExecutionRootCommit -or $prior.root_commit -ne $owner.root_commit -or
+       $prior.kind -ne 'axone_json_evaluation_recovery_matrix' -or
+       $prior.process_id -ne $owner.process_id -or $prior.new_training -ne $false){throw 'P6 predecessor replaced'}
+    $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
     if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'P6 predecessor PID reused'}
     if($prior.finished -eq $true -and !$process){
-        if($prior.complete -ne $true -or $prior.evaluation_matrix_complete -ne $true -or $prior.classification_evaluated -ne $true){throw 'P6 predecessor not complete; no P4 work started'}
-        $p6Id='local-p6-group-matrix-da0e2350-execution-01'
+        if($prior.complete -ne $true -or $prior.evaluation_matrix_complete -ne $true){throw 'P6 predecessor not complete; no P4 work started'}
+        $p6Id="local-p6-group-matrix-$($P6ExecutionRootCommit.Substring(0,8))-execution-01"
         & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$p6Id\pointer.archive.json"
         if($LASTEXITCODE){throw 'P6 completed matrix archive is missing or changed'}
         $p6Pointer=Get-Content -LiteralPath "$data\Seals\$p6Id\pointer.archive.json" -Raw|ConvertFrom-Json
         if($p6Pointer.attempt_relative -ne "Experiments/$p6Id" -or $p6Pointer.status.role -ne 'analysis' -or
            $p6Pointer.status.analysis_complete -ne $true){throw 'P6 predecessor matrix pointer scope changed'}
         $p6=Get-Content -LiteralPath "$data\Experiments\$p6Id\result.json" -Raw|ConvertFrom-Json
-        if($p6.kind -ne 'axone_local_evaluation_group_matrix_dispatch' -or $p6.root_commit -ne 'da0e2350bad3766eef2d2d7a580d4944b3498038' -or
+        if($p6.kind -ne 'axone_local_evaluation_group_matrix_dispatch' -or $p6.root_commit -ne $P6ExecutionRootCommit -or
            $p6.analysis_complete -ne $true -or $p6.evaluation_matrix_complete -ne $true -or
            $p6.cases.Count -ne 50 -or $p6.native_groups.Count -ne 5){throw 'P6 complete fifty-case matrix required'}
         break

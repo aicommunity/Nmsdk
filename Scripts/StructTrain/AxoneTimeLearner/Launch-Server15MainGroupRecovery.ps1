@@ -4,12 +4,14 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ControllerSha256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SealSha256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$PublicationHelperSha256,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControllerSourceCommit
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ControllerSourceCommit,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$P6ExecutionRootCommit,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$P6LaunchSha256
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-03"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-04"
 $producer=Join-Path $PSScriptRoot 'Resume-Server15MainGroupMatrix.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
@@ -37,10 +39,12 @@ if($errors.Count){throw 'Main matrix controller syntax is invalid'}
 New-Item -ItemType Directory -Path $output|Out-Null
 $header="`$output='$output'`n`$rootCommit='$RootCommit'`n`$producer='$producer'`n`$sealSha='$SealSha256'`n`$helperSha='$PublicationHelperSha256'`n"
 $header+="`$controllerCommit='$ControllerSourceCommit'`n"
+$header+="`$p6Root='$P6ExecutionRootCommit'`n`$p6LaunchSha='$P6LaunchSha256'`n"
 $body=@'
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 $state=@{kind='axone_main_group_matrix_controller_sequence';schema_version=1;root_commit=$rootCommit;
     controller_source_commit=$controllerCommit;
+    p6_execution_root_commit=$p6Root;p6_launch_sha256=$p6LaunchSha;
     process_id=$PID;started_utc=[DateTime]::UtcNow.ToString('o');complete=$false;finished=$false;
     training_matrix_complete=$false;classification_evaluated=$false;scientific_matrix_complete=$false;native_parallelism=10;reader_parallelism=1}
 function Save-State {
@@ -49,7 +53,8 @@ function Save-State {
 }
 Save-State
 try {
-    & $producer -RootCommit $rootCommit -SealSha256 $sealSha -PublicationHelperSha256 $helperSha -ControllerSourceCommit $controllerCommit *> "$output\controller.log"
+    & $producer -RootCommit $rootCommit -SealSha256 $sealSha -PublicationHelperSha256 $helperSha -ControllerSourceCommit $controllerCommit `
+        -P6ExecutionRootCommit $p6Root -P6LaunchSha256 $p6LaunchSha *> "$output\controller.log"
     $state.complete=$true;$state.training_matrix_complete=$true
 } catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath "$output\controller.log"}
 finally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString('o');Save-State}
@@ -64,6 +69,7 @@ if($created.ReturnValue -ne 0){throw "Main matrix worker creation failed: $($cre
 $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($created.ProcessId)"
 @{kind='axone_main_group_matrix_controller_launch';schema_version=1;root_commit=$RootCommit;process_id=$created.ProcessId;
     controller_source_commit=$ControllerSourceCommit;
+    p6_execution_root_commit=$P6ExecutionRootCommit;p6_launch_sha256=$P6LaunchSha256;
     process_creation_utc=$process.CreationDate.ToUniversalTime().ToString('o');wrapper=$wrapper;
     controller_sha256=$ControllerSha256;seal_sha256=$SealSha256;publication_helper_sha256=$PublicationHelperSha256;
     launch_producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()}|
