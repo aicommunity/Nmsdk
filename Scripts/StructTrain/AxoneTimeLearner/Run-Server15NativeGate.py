@@ -15,6 +15,8 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_conduction_operating_envelope_contract": 468,
+    "axone_conduction_operating_envelope_admission_contract": 5,
     "axone_trained_arbor_transfer_contract": 50,
     "axone_arbor_binding_contract": 8,
     "axone_trained_arbor_transfer_admission_contract": 5,
