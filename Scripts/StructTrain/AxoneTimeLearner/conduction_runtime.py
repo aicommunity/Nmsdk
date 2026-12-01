@@ -39,6 +39,7 @@ OWN=[e.SCRIPTS+n for n in ('conduction_runtime.py','conduction_primary_claim.py'
     'main_evaluation_lineage.py','main_execution_budget.py','native_group_control_source.py',
     'test_main_group_admission.py','main_training_claim.py','native_group_control_gate.py',
     'native_input_bundle.py')]+control.CONTROL_READERS
+OWN += [e.BASE+'protocols/P1-conduction-matrix-dispatch-v1.json']
 
 
 def limits():

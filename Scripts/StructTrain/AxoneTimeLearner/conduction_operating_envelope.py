@@ -45,6 +45,9 @@ OWN += [SCRIPTS+n for n in ('conduction_execution.py','run_conduction_case.py','
     'Analyze-Server15RecoveryFollowup.py')]
 OWN += ['Scripts/StructTrain/TimeLearner/model_identity.py','Scripts/StructTrain/TimeLearner/native_evidence.py',
     'Docs/StructTrain/AxoneTimeLearner/ConductionNativeGroupsProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('conduction_matrix.py','run_conduction_reader.py','run_conduction_group_batch.py',
+    'test_conduction_matrix.py','Prepare-Server15ConductionBatchSource.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/ConductionMatrixDispatchProtocol.ru.md']
 
 
 def need(v,reason):
