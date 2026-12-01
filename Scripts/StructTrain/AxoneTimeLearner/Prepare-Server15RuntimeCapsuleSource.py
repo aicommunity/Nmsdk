@@ -43,7 +43,8 @@ def main():
         source=out/'source';source.mkdir();records=[]
         names=list(FILES)
         if a.local_p6:names += [SCRIPTS+'Resume-Server15LocalEvaluationGroups.ps1',SCRIPTS+'Launch-Server15LocalEvaluationRecovery.ps1',
-            'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationRuntimeRecoveryProtocol.ru.md']
+            'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationRuntimeRecoveryProtocol.ru.md',
+            'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-admission-v2-039cc70e-v1.json']
         for name in names:
             repo,head,path=(ROOT/'Bin',bin_head,name[4:]) if name.startswith('Bin/') else (ROOT,a.root_commit,name)
             raw=git(repo,'show',head+':'+path);target=source/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
@@ -73,6 +74,23 @@ def main():
                 raw=git(ROOT,'show',scientific+':'+SCRIPTS+name);need(path.read_bytes()==raw,'capsule_p6_staged_original_helper_changed')
                 staged.append(dict(path=str(path),sha256=sha(raw)))
             v.update(local_p6_recovery_scripts_checked=True,p6_scientific_root=scientific,p6_scientific_modules=pins,original_p6_staged_helpers=staged)
+            sdk=Path(r'C:\Projects\nmsdk-axone-sdks\039cc70e')
+            original=json.loads((sdk/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-admission-v2.json').read_bytes())
+            refreshed=json.loads((source/names[-1]).read_bytes())
+            need({k:v for k,v in original.items() if k!='source_records'}=={k:v for k,v in refreshed.items() if k!='source_records'},'capsule_decoder_protocol_semantics_changed')
+            for record in refreshed['source_records']:
+                raw=(sdk/record['workspace_path']).read_bytes().replace(b'\r\n',b'\n')
+                need(len(raw)==record['canonical_lf_bytes'] and sha(raw)==record['canonical_lf_sha256'],'capsule_decoder_protocol_source_changed')
+            data=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');decoder=data/'NativeChecks/p6-shared-decoder-full-039cc70e-02'
+            gate=json.loads((decoder/'result.json').read_bytes());native_recipe=json.loads((decoder/'source-protocol.json').read_bytes())
+            need(native_recipe==refreshed and gate['complete'] is True and gate['native_checks_passed'] is True and
+                gate['expected_cases']==5 and gate['selected_test_id'] is None and gate['source_commit']=='039cc70ef5406b62e54f9e1208ce9a4a7dc756f1',
+                'capsule_actual_refreshed_decoder_not_accepted')
+            q=subprocess.run([sys.executable,'-I','-S','-B',str(sdk/SCRIPTS/'Seal-Server15Attempt.py'),'--data-root',str(data),
+                '--archive-id','7d37d9df-beda-4bdd-9cc2-7068e364f154','--verify-pointer',
+                str(data/'Seals/p6-shared-decoder-full-039cc70e-02/pointer.archive.json')],capture_output=True,timeout=60)
+            need(q.returncode==0,'capsule_actual_decoder_archive_changed')
+            v.update(existing_shared_decoder_admission_checked=True,refreshed_decoder_protocol_sha256=sha((source/names[-1]).read_bytes()))
         else:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_runtime_execution_capsule.py')],capture_output=True,env=env,timeout=120)
             (out/'tests.stdout.log').write_bytes(q.stdout);(out/'tests.stderr.log').write_bytes(q.stderr)

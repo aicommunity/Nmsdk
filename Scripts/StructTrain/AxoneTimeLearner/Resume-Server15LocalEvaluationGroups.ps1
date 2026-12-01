@@ -9,7 +9,7 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 if($RootCommit -ne '85f20c36d3646900be92826c253086e17680be28'){throw 'Preserve the accepted P6 branch 81 scientific source'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\local-evaluation-group-matrix-control-02";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
+$output="$control\local-evaluation-group-matrix-control-03";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-local-p6-group-control-v1.py"
@@ -17,7 +17,8 @@ $helper="$control\local_evaluation_group_publication-v1.py";$initializer="$contr
 $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
-   $preparation.local_p6_recovery_scripts_checked -ne $true){throw 'Qualified auxiliary P6 recovery source required'}
+   $preparation.local_p6_recovery_scripts_checked -ne $true -or
+   $preparation.existing_shared_decoder_admission_checked -ne $true){throw 'Qualified auxiliary P6 recovery source and real decoder admission required'}
 $capsuleHelper=Join-Path $PSScriptRoot 'runtime_execution_capsule.py'
 $capsulePolicy=Join-Path $qualifiedSource 'Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\execution\runtime-capsule-v1.json'
 $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_0='0'
@@ -115,22 +116,17 @@ try {
     $decoderSdk="C:\Projects\nmsdk-axone-sdks\$decoderShort"
     $decoderRuntime="$data\Runtime\039cc70e-execution-01"
     $decoderBuild="C:\Projects\nmsdk-axone-builds\$decoderShort-release-01"
-    $decoderId='p6-shared-decoder-full-039cc70e-01'
+    $decoderId='p6-shared-decoder-full-039cc70e-02'
     $admission="$data\Seals\$decoderId\pointer.archive.json"
-    if((Test-Path -LiteralPath "$data\NativeChecks\$decoderId") -or (Test-Path -LiteralPath $admission)){
-        throw 'Fresh real P6 decoder attempt required; no automatic retry'
-    }
-    Set-ControlPhase 'executing_five_shared_profile_decoder_checks'
+    Set-ControlPhase 'verifying_five_completed_shared_profile_decoder_checks'
     & $python -I -S -B $capsuleHelper verify --data-root $data --evidence "$data\Experiments\runtime-capsule-039cc70e-01\capsule.json"
     if($LASTEXITCODE){throw 'Shared decoder execution capsule changed'}
-    & $python -I -S -B "$decoderSdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py" `
-        --source-root $decoderSdk --runtime $decoderRuntime --cache "$decoderBuild\CMakeCache.txt" `
-        --protocol "$decoderSdk\Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\protocols\P6-all-spans-local-m4-evaluation-admission-v2.json" `
-        --data-root $data --output "$data\NativeChecks\$decoderId" --archive-id $archive --expected-root-commit $decoderRoot `
-        --partition all --wall-seconds 600 --memory-bytes 4294967296
-    $decoderExit=$LASTEXITCODE
-    Seal-IfTerminal "$data\NativeChecks\$decoderId" $decoderId 'native' 'result.json'
-    if($decoderExit -or !(Test-Path -LiteralPath $admission)){throw 'Actual shared decoder checks did not pass'}
+    if(!(Test-Path -LiteralPath $admission)){throw 'Existing actual decoder admission required; this recovery never reruns it'}
+    & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer $admission
+    if($LASTEXITCODE){throw 'Actual decoder admission archive changed'}
+    $decoder=Get-Content -LiteralPath "$data\NativeChecks\$decoderId\result.json" -Raw|ConvertFrom-Json
+    if($decoder.complete -ne $true -or $decoder.native_checks_passed -ne $true -or $decoder.expected_cases -ne 5 -or
+       $null -ne $decoder.selected_test_id -or $decoder.source_commit -ne $decoderRoot){throw 'Complete five-case actual decoder admission required'}
     Set-ControlPhase 'initializing_authoring_clone'
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $authoring -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
