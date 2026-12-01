@@ -1,0 +1,476 @@
+{
+  "kind": "timelearner_recorded_confirmation_and_new_frozen_Test_after_observer_error",
+  "schema_version": 1,
+  "UTC": "2026-12-01T09:21:50.914384+00:00",
+  "original_process_diagnosis": {
+    "manifest_keys": [
+      "analysis",
+      "analysis_code",
+      "artifacts",
+      "evaluation_verdict",
+      "execution",
+      "independent_partition_verified",
+      "job_sha256",
+      "job_source_transport",
+      "kind",
+      "operation",
+      "preflight",
+      "process_policy",
+      "runtime_fingerprint",
+      "schema_version",
+      "sha256",
+      "source_closure",
+      "source_package_path",
+      "validity"
+    ],
+    "files": {
+      "native/execution.json": {
+        "artifacts": [
+          {
+            "bytes": 86330728,
+            "path": "job.json",
+            "sha256": "799910d9b86eb1f390da421063b194144f7e81e09dcd86469913218448e6771b"
+          },
+          {
+            "bytes": 82046400,
+            "path": "model.json",
+            "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3"
+          },
+          {
+            "bytes": 1815894,
+            "path": "trial-0.json",
+            "sha256": "ea56e86d6f98a517af0ded3edd088e77475b4fd6f2f178a284c88c79833fa307"
+          },
+          {
+            "bytes": 1745227,
+            "path": "trial-1.json",
+            "sha256": "a105359bda62a5cb767011fd5cba37add1e98318e7fa0b7411abcbcc527eea09"
+          },
+          {
+            "bytes": 1745212,
+            "path": "trial-2.json",
+            "sha256": "25785d71fac60cd8b6cabb84cafc05d3096cc5c72b1dbb06f37252ecef463dd6"
+          },
+          {
+            "bytes": 1744775,
+            "path": "trial-3.json",
+            "sha256": "ec4f490e3ce4f2ccd15ca6f815280ea5bb4a262c910b95232d4e85514be0dca0"
+          },
+          {
+            "bytes": 1745734,
+            "path": "trial-4.json",
+            "sha256": "70dfb0a96bd05dd692894686d42b91d6f5136cbcb2c5e33cd23b607c217c8bfe"
+          },
+          {
+            "bytes": 1749734,
+            "path": "trial-5.json",
+            "sha256": "8a879added568f321717db616eb071daa7afa5f803b6cd006893199b2f52110a"
+          },
+          {
+            "bytes": 1750315,
+            "path": "trial-6.json",
+            "sha256": "e2a58040ccf034e44c249cab46fc344820191c94234dd07cd6396551dbfc7a97"
+          },
+          {
+            "bytes": 1750386,
+            "path": "trial-7.json",
+            "sha256": "61d94d37eb3987fbc0eb1a405744d00cce0d4e4ee323edb2f6441d5917de2fba"
+          },
+          {
+            "bytes": 4618,
+            "path": "evaluation.json",
+            "sha256": "7cee1274faa545f1511561045286e7ddc3a8011aae1031b436944f38e21e3825"
+          },
+          {
+            "bytes": 82046400,
+            "path": "model-after.json",
+            "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3"
+          }
+        ],
+        "calibration_confirmed": false,
+        "controller_checkpoint_restored": false,
+        "data_only": true,
+        "evaluation_verdict": null,
+        "execution": "completed",
+        "expected_trials": 8,
+        "frequency_hz": 2000,
+        "job_sha256": "5dbfca28b8e8c7455716c1cec9c09655ab94cda683dd85feee4b19529c22a37b",
+        "kind": "timelearner_native_physical_model_evaluation_execution",
+        "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+        "model_sha256": "74a7befea17a30295e0cf7deb24ff35ec70e38090b3942e6f382fbb248a859f3",
+        "model_ticks": 32008,
+        "model_time_begin": 0,
+        "model_time_end": 16.004,
+        "observed_trials": 8,
+        "run_id": "M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-confirmation",
+        "schema_version": 1,
+        "sha256": "6b4088921cffe6adb9fccafd69934fd40c7ba8809b656ad1b87c16343ac92e69",
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+          "schema_version": 8,
+          "sha256": "3078742063554c9e84cdd199bd2b333f6f3bf10601a84934835bbff13b70bed9",
+          "state_kind": "diagnostic"
+        },
+        "training_certificate_transferred": false
+      },
+      "process/stdout.log": "",
+      "process/result.json": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "process_error",
+        "reason": "phase_output_budget",
+        "returncode": null,
+        "wall_seconds": 2243.249918114394,
+        "model_time": null,
+        "runtime_provenance": "invalid_or_incomplete_runtime",
+        "mapping_error": null,
+        "runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "needs_review",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 16,
+          "reasons": [],
+          "examples": [
+            {
+              "stream": "stderr.log",
+              "chunk": 1,
+              "severity": "unclassified",
+              "excerpt": "*** Aborted at 1796115814 (unix time) try \"date -d @1796115814\" if you are using GNU date ***"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 2,
+              "severity": "unclassified",
+              "excerpt": "PC: @                0x0 (unknown)"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 3,
+              "severity": "unclassified",
+              "excerpt": "*** SIGTERM (@0x3e800000d3d) received by PID 180247 (TID 0x7d5a546c4fc0) from PID 3389; stack trace: ***"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 4,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a54e36206 (unknown)"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 5,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a54045330 (unknown)"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 6,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a54098e31 (unknown)"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 7,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a5409b8ad pthread_cond_wait"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 8,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a54e63963 boost::thread::join_noexcept()"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 9,
+              "severity": "unclassified",
+              "excerpt": "    @     0x610398825cbe RDK::UEngineStateThread::Terminate()"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 10,
+              "severity": "unclassified",
+              "excerpt": "    @     0x6103987db161 RDK::UEngineControl::UnInit()"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 11,
+              "severity": "unclassified",
+              "excerpt": "    @     0x6103987e782e RDK::UApplication::UnInit()"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 12,
+              "severity": "unclassified",
+              "excerpt": "    @     0x610398735ca9 RDK::UAppCore<>::~UAppCore()"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 13,
+              "severity": "unclassified",
+              "excerpt": "    @     0x61039872084e main"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 14,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a5402a1ca (unknown)"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 15,
+              "severity": "unclassified",
+              "excerpt": "    @     0x7d5a5402a28b __libc_start_main"
+            },
+            {
+              "stream": "stderr.log",
+              "chunk": 16,
+              "severity": "unclassified",
+              "excerpt": "    @     0x610398724345 _start"
+            }
+          ],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 802,
+              "sha256": "cfaa91a21415bea8a25caf2d9e511c6b6afc556abd5200423adb5c014066859a"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      },
+      "process/stderr.log": "*** Aborted at 1796115814 (unix time) try \"date -d @1796115814\" if you are using GNU date ***\nPC: @                0x0 (unknown)\n*** SIGTERM (@0x3e800000d3d) received by PID 180247 (TID 0x7d5a546c4fc0) from PID 3389; stack trace: ***\n    @     0x7d5a54e36206 (unknown)\n    @     0x7d5a54045330 (unknown)\n    @     0x7d5a54098e31 (unknown)\n    @     0x7d5a5409b8ad pthread_cond_wait\n    @     0x7d5a54e63963 boost::thread::join_noexcept()\n    @     0x610398825cbe RDK::UEngineStateThread::Terminate()\n    @     0x6103987db161 RDK::UEngineControl::UnInit()\n    @     0x6103987e782e RDK::UApplication::UnInit()\n    @     0x610398735ca9 RDK::UAppCore<>::~UAppCore()\n    @     0x61039872084e main\n    @     0x7d5a5402a1ca (unknown)\n    @     0x7d5a5402a28b __libc_start_main\n    @     0x610398724345 _start\n",
+      "process/contained/stdout.log": "",
+      "process/contained/stderr.log": "*** Aborted at 1796115814 (unix time) try \"date -d @1796115814\" if you are using GNU date ***\nPC: @                0x0 (unknown)\n*** SIGTERM (@0x3e800000d3d) received by PID 180247 (TID 0x7d5a546c4fc0) from PID 3389; stack trace: ***\n    @     0x7d5a54e36206 (unknown)\n    @     0x7d5a54045330 (unknown)\n    @     0x7d5a54098e31 (unknown)\n    @     0x7d5a5409b8ad pthread_cond_wait\n    @     0x7d5a54e63963 boost::thread::join_noexcept()\n    @     0x610398825cbe RDK::UEngineStateThread::Terminate()\n    @     0x6103987db161 RDK::UEngineControl::UnInit()\n    @     0x6103987e782e RDK::UApplication::UnInit()\n    @     0x610398735ca9 RDK::UAppCore<>::~UAppCore()\n    @     0x61039872084e main\n    @     0x7d5a5402a1ca (unknown)\n    @     0x7d5a5402a28b __libc_start_main\n    @     0x610398724345 _start\n"
+    },
+    "group": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "820c91896676ae5524af5765d3f4d8e37a5768cc5ab9ab99a9a370694f996c28",
+        "unit": "timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service",
+        "invocation_id": "db083dac05f94fe885eb0325531bc97c",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service",
+        "initial_main_pid": 180247,
+        "initial_start_ticks": "518876884",
+        "sha256": "8ab56821d8b95ca410e33e36c5e2449a7ba2af4623672f3f7b60778c1d7a0f34"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "journal": "Dec 01 11:26:11 M40 systemd[3389]: Starting timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service - TimeLearner contained attempt 33c161c5-bfd8-44b9-a3ed-967e1aabae23...\nDec 01 11:26:11 M40 systemd[3389]: Started timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service - TimeLearner contained attempt 33c161c5-bfd8-44b9-a3ed-967e1aabae23.\nDec 01 12:03:34 M40 systemd[3389]: Stopping timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service - TimeLearner contained attempt 33c161c5-bfd8-44b9-a3ed-967e1aabae23...\nDec 01 12:03:34 M40 systemd[3389]: Stopped timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service - TimeLearner contained attempt 33c161c5-bfd8-44b9-a3ed-967e1aabae23.\nDec 01 12:03:34 M40 systemd[3389]: timelearner-33c161c5-bfd8-44b9-a3ed-967e1aabae23.service: Consumed 38min 42.214s CPU time, 818.1M memory peak, 0B memory swap peak.\n"
+  },
+  "source_file_and_semantic_binding": {
+    "file": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/confirmation/native/execution.json",
+      "sha256": "89e4593aa5619ead8ea30f60ff87f3e3dba0e823c2d187eea39ee50890705d42",
+      "size": 3388
+    },
+    "semantic_sha256": "6b4088921cffe6adb9fccafd69934fd40c7ba8809b656ad1b87c16343ac92e69",
+    "capture_files": [
+      {
+        "path": "process/capture-ready.json",
+        "size": 97
+      },
+      {
+        "path": "process/capture-ack.json",
+        "size": 113
+      },
+      {
+        "path": "process/loaded-files.json",
+        "size": 4839
+      }
+    ]
+  },
+  "retained_primary_evaluation": {
+    "frozen_model_verified": true,
+    "counts": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 7,
+      "TP": 1,
+      "accuracy": 1.0,
+      "foil_response_rate": 0.0,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "native_execution_verified": false
+  },
+  "recorded_target_timing": [
+    {
+      "at_or_after_last_input_count": 1,
+      "before_last_input_count": 0,
+      "declared_classification": "TP",
+      "first_actual_input": 0.01,
+      "label": "target",
+      "last_actual_input": 0.49,
+      "native_spike_times": [
+        0.4925
+      ],
+      "presentation_index": 0,
+      "reset_policy": "reset_per_trial",
+      "sample_id": "phasea-row-0",
+      "spike_times_from_last_input": [
+        0.0025000000000000022
+      ],
+      "spikes_at_or_after_last_input": [
+        0.4925
+      ],
+      "spikes_before_last_input": [],
+      "timing_verdict": null,
+      "trial_id": "M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-confirmation-0"
+    }
+  ],
+  "new_frozen_Test": {
+    "job_id": "M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2",
+    "control_commit": "9f42e7f5fd407d6db3dc8e77ee3330d3eb3c21c9",
+    "request_sha256": "7c1ae3fabb6d67c82a6574c251cffeaa9dc9ca58a6dc8cd6b6e52f5ffecdaf74",
+    "worker_sha256": "9103988092c565a0a27496666f9fc38a524074b8baac984eb6a8a9cff1578e42"
+  },
+  "new_frozen_Test_declaration": {
+    "all_failed_original_primary_retained": true,
+    "maximum_phase_output_bytes": 805306368,
+    "new_Train": false,
+    "new_recognition_model": false,
+    "new_threshold_selection": false,
+    "operation": "one new frozen Test using unchanged actual threshold candidate",
+    "reserved_total_new_output_bytes": 1073741824,
+    "scientific_verdict": null,
+    "source_model": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+      "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3",
+      "size": 82046400
+    },
+    "source_native_execution": "6b4088921cffe6adb9fccafd69934fd40c7ba8809b656ad1b87c16343ac92e69",
+    "source_original_process_error_retained": true,
+    "threshold": 0.018309197125642718
+  },
+  "same_model_and_threshold": true,
+  "new_Train": false,
+  "new_threshold_selection": false,
+  "original_process_error_not_relabelled": true,
+  "original_training_outcome": "budget_exhausted",
+  "training_completed": false,
+  "original_full_Train_primary_catalogue": {
+    "relative_path": "experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+    "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60"
+  },
+  "full_recognition_primary_archive_pending": true,
+  "new_Test_completed": false,
+  "figure_review_pending": true,
+  "independent_holdout": false,
+  "COn_independent_reader": {
+    "job_id": "M40-ClassicRs-COn-24-independent-primary-reader-20261201-r5",
+    "control_commit": "3a176047bddc805887f647dbbd9d3b2123bac207",
+    "request_sha256": "c548f6f93599282824e608bb556c0e5fc7cc679e5e4b181452618e165d77cebb",
+    "worker_sha256": "c2deb0462fb1ca12b28cec5a863bb0097e434fc68b6498ddd979fc85627f53d8"
+  },
+  "COn_reader_failed_attempts_preserved": [
+    "3d4da2b6623cd5426eff5609886cc87512860ce5",
+    "68f412ea6d1da9478147bc5d5f4b55e66a78683b",
+    "afdcd91bef5e465d0feb6d689207e6741c863387",
+    "fa0abbf47cf514ed27aeafce5ed714e214d71a20"
+  ],
+  "explicit_administrative_close": {
+    "proof_path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-COn-reader-r2-administrative-close-20261201.json",
+    "proof_sha256": "393bc333bcbd8743fc21d2beab1589d13c8c12cefc2fa8a19349b8df6d8a9b6c",
+    "released_only_job": "M40-ClassicRs-COn-24-independent-primary-reader-20261201-r2",
+    "source_status_preserved": true
+  },
+  "unstarted_wait_stopped": {
+    "stopped_only_unstarted_metadata_wait": "M40-ClassicRs-COn-24-independent-primary-reader-20261201-r3",
+    "no_data_or_Native_created": true
+  },
+  "Worker4_preventive_recognition_declaration": {
+    "job_id": "Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2",
+    "control_commit": "6db93e9b98096ed7acc1b803e2369cf0afe80f36",
+    "request_sha256": "c5fa5e3e9b11ef19ded814f91a78be654e4b3e4995d1454f935945d47542f40c",
+    "worker_sha256": "65b85cc89fe13c0178c9ae015c18530b70826d0c3a24705e00ecab2d84086641"
+  },
+  "Worker4_original_wait_closure": {
+    "old_unstarted_controller_stopped": true,
+    "unit_before": {
+      "MainPID": "3746914",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201.service",
+      "InvocationID": "21a97219a44547f6bf8cd4fdf2865b99"
+    },
+    "source_full_audit_not_stopped": true,
+    "no_Native_calculation_started": true
+  },
+  "Worker4_closed_cold_pair": {
+    "execution": "completed",
+    "cases": [
+      {
+        "profile_id": "asymrm_c1nf",
+        "native_execution": "completed",
+        "training_outcome": "budget_exhausted",
+        "execution": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/execution.json",
+          "sha256": "a658fa8728a784bcd79f2283253f0bfab7edb44e77c6d50bedd7e5635c363b9f",
+          "size": 414961
+        },
+        "full_primary_audit_pending": true,
+        "training_certificate_verified": false,
+        "classification_not_performed": true,
+        "scientific_verdict": null
+      },
+      {
+        "profile_id": "tau_h0_cquarter",
+        "native_execution": "completed",
+        "training_outcome": "budget_exhausted",
+        "execution": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/execution.json",
+          "sha256": "d87659cdb1b34aa880e6d6dcd58415cb11f7fad945a893140ed6490267a89917",
+          "size": 223645
+        },
+        "full_primary_audit_pending": true,
+        "training_certificate_verified": false,
+        "classification_not_performed": true,
+        "scientific_verdict": null
+      }
+    ],
+    "same_runtime_used": true,
+    "new_cold_Train_attempts": 2,
+    "full_primary_audit_pending": true,
+    "classification_not_performed": true,
+    "scientific_verdict": null,
+    "UTC": "2026-12-01T09:12:59.146059+00:00"
+  },
+  "scientific_verdict": null,
+  "full_goal_complete": false
+}
