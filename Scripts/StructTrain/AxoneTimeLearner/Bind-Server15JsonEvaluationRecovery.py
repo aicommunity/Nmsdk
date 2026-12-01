@@ -16,7 +16,7 @@ DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 ROOT='b5f0f2d82233f10bd79080eab5809b23013edf2c'
 SOURCE=Path(r'C:\Projects\nmsdk-axone-sdks')/ROOT[:8]
 OWNER=CONTROL/'json-evaluation-v3-control-01'
-OUTPUT=CONTROL/'json-evaluation-v3-binding-01'
+OUTPUT=CONTROL/'json-evaluation-v3-binding-02'
 
 
 def need(value,reason):
@@ -60,7 +60,17 @@ def claims_snapshot():
 def main():
     sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060','server15_required')
+    git_directory=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd')
+    need((git_directory/'git.exe').is_file(),'json_recovery_validated_git_missing')
+    os.environ['PATH']=str(git_directory)+os.pathsep+os.environ.get('PATH','')
+    os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',
+        GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false',GIT_TERMINAL_PROMPT='0')
     owner,state=predecessor();need(not OUTPUT.exists(),'json_recovery_fresh_binding_output')
+    previous=CONTROL/'json-evaluation-v3-binding-01'
+    previous_result=read(previous/'result.json')
+    need(previous_result['analysis_complete'] is False and previous_result['models_executed'] is False and
+        '[WinError 2]' in previous_result['traceback'] and 'source_closure(compiled)' in previous_result['traceback'] and
+        {p.name for p in previous.iterdir()}=={'result.json'},'json_recovery_known_prebinding_failure_required')
     sys.path.insert(0,str(SOURCE));sys.path.insert(0,str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'))
     import all_span_local_evaluation as evaluation
     import run_all_span_local_evaluation_pipeline as pipeline
@@ -68,7 +78,8 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as control
     result=dict(kind='axone_json_evaluation_recovery_runtime_binding',schema_version=1,
         root_commit=ROOT,analysis_complete=False,models_executed=False,new_training=False,
-        classification_evaluated=False,producer_sha256=sha(__file__))
+        classification_evaluated=False,producer_sha256=sha(__file__),
+        previous_binding_failure={'path':str(previous/'result.json'),'sha256':sha(previous/'result.json')})
     with pipeline.exclusive_dispatch(CONTROL/'local-evaluation-admission-worker.lock'):
         OUTPUT.mkdir()
         try:

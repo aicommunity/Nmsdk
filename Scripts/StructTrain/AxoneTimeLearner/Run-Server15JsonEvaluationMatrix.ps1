@@ -3,7 +3,7 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$Ex
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\json-evaluation-v3-matrix-control-01";$binding="$control\json-evaluation-v3-binding-01"
+$output="$control\json-evaluation-v3-matrix-control-01";$binding="$control\json-evaluation-v3-binding-02"
 $controlRoot='b5f0f2d82233f10bd79080eab5809b23013edf2c';$controlSdk='C:\Projects\nmsdk-axone-sdks\b5f0f2d8'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
