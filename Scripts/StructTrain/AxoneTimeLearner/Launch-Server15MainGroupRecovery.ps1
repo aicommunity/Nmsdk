@@ -26,8 +26,8 @@ $oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=13184'
 if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T11:52:56.3482300Z'){throw 'Prior grouped P4 controller still live'}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
-    @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v1.py";sha=$SealSha256},
-    @{path="$control\main_group_matrix_publication-v1.py";sha=$PublicationHelperSha256})) {
+    @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py";sha=$SealSha256},
+    @{path="$control\main_group_matrix_publication-main-recovery-v2.py";sha=$PublicationHelperSha256})) {
     if((Get-FileHash -LiteralPath $item.path).Hash -ne $item.sha){throw 'Main matrix staged producer changed'}
 }
 $tokens=$null;$errors=$null

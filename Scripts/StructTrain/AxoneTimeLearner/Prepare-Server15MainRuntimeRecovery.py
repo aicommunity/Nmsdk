@@ -79,9 +79,12 @@ def main():
         need(control['analysis_complete'] is True and len(rows)==1 and rows[0]['root_commit']==PREVIOUS and
             rows[0]['tests']==32 and rows[0]['actual_control_verified'] is True,'p4_recovery_control_lookup_not_qualified')
         staged=[]
-        for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-main-group-matrix-control-v1.py'),
-                          ('main_group_matrix_publication.py',CONTROL/'main_group_matrix_publication-v1.py')]:
-            raw=git(ROOT,'show',SCIENTIFIC+':'+SCRIPTS+name);need(path.read_bytes()==raw,'p4_recovery_original_helper_changed')
+        for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-main-group-matrix-control-v2.py'),
+                          ('main_group_matrix_publication.py',CONTROL/'main_group_matrix_publication-main-recovery-v2.py')]:
+            raw=git(ROOT,'show',SCIENTIFIC+':'+SCRIPTS+name)
+            if not path.exists():
+                with path.open('xb')as stream:stream.write(raw)
+            need(path.read_bytes()==raw,'p4_recovery_original_helper_changed')
             staged.append(dict(path=str(path),sha256=sha(raw)))
         parsed=[]
         for name in ('Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1'):

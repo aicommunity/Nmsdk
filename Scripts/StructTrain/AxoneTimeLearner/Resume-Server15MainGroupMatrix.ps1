@@ -12,8 +12,8 @@ $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data
 $output="$control\main-group-matrix-control-02";$branch='work/axone_timelearner/77-main-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$seal="$control\Seal-Server15Attempt-main-group-matrix-control-v1.py"
-$helper="$control\main_group_matrix_publication-v1.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
+$seal="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py"
+$helper="$control\main_group_matrix_publication-main-recovery-v2.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
 $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
