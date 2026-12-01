@@ -59,6 +59,26 @@ def write_json_record(path, value, *, output_root, attempts=6, pause_seconds=2,
                       allow_nan=False) + '\n').encode('utf-8')
     _require(json.loads(raw) == value, 'generated_json_lossy_value')
     _require(len(raw) <= maximum_bytes, 'generated_json_byte_budget')
+    return _write_new_encoded_json_record(path, raw, output_root=root,
+                                         attempts=attempts, pause_seconds=pause_seconds)
+
+
+def _write_new_encoded_json_record(path, raw, *, output_root, attempts=6,
+                                   pause_seconds=2):
+    """Internal creator for a producer's already encoded JSON inventory.
+
+    Bundle inventories retain their producer's existing size policy and wire
+    bytes. Ordinary metadata must use write_json_record and its 16 MiB limit.
+    This function also exclusively creates the file; it cannot adopt an old
+    source or an output created by another writer.
+    """
+    path, root = Path(path).absolute(), Path(output_root).absolute()
+    _require(type(attempts) is int and 1 <= attempts <= 6 and
+             type(pause_seconds) in (int, float) and math.isfinite(pause_seconds) and
+             0 <= pause_seconds <= 2, 'generated_json_capture_policy')
+    _require(type(raw) is bytes and bool(raw) and type(json.loads(raw)) is dict,
+             'generated_json_object_required')
+    _scope(path, root)
     # Existing primary data cannot be adopted or overwritten through this API.
     with path.open('xb') as stream:
         stream.write(raw)
