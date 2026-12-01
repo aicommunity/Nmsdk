@@ -142,4 +142,20 @@ class LocalGroupPublication(unittest.TestCase):
         value=self.index();key='span25_uniform_activity_frozen';del value['configurations'][key]
         with self.assertRaisesRegex(ValueError,'fifty_conditions'):pub.expected_names(value)
 
+    def test_rebinding_can_preserve_all_five_p5_input_blobs(self):
+        names=pub.expected_names(self.index());changed={n[4:] for n in names if '/inputs/'not in n}
+        self.assertEqual(len(changed),52);self.assertIsNone(pub.check_changes(['Bin'],changed,names))
+    def test_one_unchanged_input_does_not_require_a_spurious_git_change(self):
+        names=pub.expected_names(self.index());changed={n[4:] for n in names}-{(pub.RUNTIME+'inputs/span25.json')[4:]}
+        self.assertIsNone(pub.check_changes(['Bin'],changed,names))
+    def test_a_condition_cannot_be_omitted_from_the_rebinding_diff(self):
+        names=pub.expected_names(self.index());changed={n[4:] for n in names}-{(pub.RUNTIME+self.case+'.json')[4:]}
+        with self.assertRaisesRegex(ValueError,'publication_bin_changes'):pub.check_changes(['Bin'],changed,names)
+    def test_an_unchanged_index_cannot_hide_a_rebinding(self):
+        names=pub.expected_names(self.index());changed={n[4:] for n in names}-{pub.INDEX[4:]}
+        with self.assertRaisesRegex(ValueError,'publication_bin_changes'):pub.check_changes(['Bin'],changed,names)
+    def test_a_file_outside_the_fifty_seven_cannot_be_published(self):
+        names=pub.expected_names(self.index());changed={n[4:] for n in names}|{'Configs/unrelated.json'}
+        with self.assertRaisesRegex(ValueError,'publication_bin_changes'):pub.check_changes(['Bin'],changed,names)
+
 if __name__=='__main__':unittest.main()
