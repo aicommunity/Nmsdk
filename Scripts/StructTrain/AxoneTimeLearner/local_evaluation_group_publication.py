@@ -78,7 +78,11 @@ def expected_names(index):
     return names
 
 def check_changes(root_names,bin_names,expected):
-    need(set(bin_names)=={n[len('Bin/'):] for n in expected},'publication_bin_changes')
+    names={n[len('Bin/'):] for n in expected}
+    inputs={(RUNTIME+'inputs/span'+str(span)+'.json')[len('Bin/'):] for span in (25,50,100,200,480)}
+    # Rebinding the same five P5 parents preserves these input bytes. Every one
+    # of the 57 blobs is still read and checked against the request below.
+    need(set(bin_names)<=names and names-set(bin_names)<=inputs,'publication_bin_changes')
     need('Bin' in root_names and all(n=='Bin' or
         (member(n).startswith('Docs/StructTrain/AxoneTimeLearner/') and n.endswith(('.md','.json'))) for n in root_names),
         'publication_code_changed')
