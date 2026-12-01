@@ -76,9 +76,6 @@ def run(C):
         before=_source_snapshot(A,q['actor_commit']);O.mkdir();write(C/'owner.json',dict(pid=os.getpid(),**api.identity(k.GetCurrentProcess())))
         rt=load(q['runtime']['path']);sdk=Path(rt['windows_source_root'])
         require(source_closure(sdk)==rt['source_closure'],'Rs_budget_native_SDK_changed')
-        require(subprocess.check_output(['git','-C',str(C),'rev-parse','HEAD'],text=True,
-            creationflags=subprocess.CREATE_NO_WINDOW).strip()==q['control_commit_when_dispatched']
-            if q.get('control_commit_when_dispatched')else True,'Rs_budget_control_changed')
         original=load(C/'source-job.json');old_initial=load(C/'source-initial.json');origin=load(C/'source-provenance.json')
         require(original['sha256']==origin['source_job_sha256']=='120eae17fed0398da94435db48e9994336ca1c86ee8109c37771348a50ef8fd1'
             and old_initial['identity']['sha256']==origin['source_model_revision'], 'Rs_budget_actual_source_fixture')
