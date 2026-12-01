@@ -146,7 +146,10 @@ class WindowsOwnedWorker(unittest.TestCase):
                 self.assertTrue(api.running(child_handle))
                 release.write_text('{}'); self.assertEqual(parent.wait(timeout=10),73)
                 self.assertEqual(api.wait(child_handle,10000),0)
-                self.assertEqual(api.identity(child_handle),binding['identity'])
+                times = [api.W.FILETIME() for _ in range(4)]
+                api.check(api.process_times(child_handle,*[C.byref(t) for t in times]))
+                creation = str((int(times[0].dwHighDateTime)<<32)|int(times[0].dwLowDateTime))
+                self.assertEqual(creation,binding['identity']['creation_filetime'])
                 C.set_last_error(0); job = open_job(0x4,False,binding['job_name'])
                 if job:
                     try: self.assertEqual(api.pids(job),[])
@@ -156,6 +159,7 @@ class WindowsOwnedWorker(unittest.TestCase):
                     self.assertEqual(C.get_last_error(),2); job_state = 'object_absent_after_worker_exit'
                 (self.root/'crash-readback.json').write_text(json.dumps({'binding':binding,
                     'owner_returncode':73,'owned_process_handle_signalled':True,'job_state':job_state,
+                    'creation_filetime_after_exit':creation,
                     'cached_pid_status_used_for_closure':False}),encoding='utf-8')
             finally:
                 if parent.poll() is None: parent.terminate(); parent.wait(timeout=10)

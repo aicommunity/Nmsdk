@@ -122,6 +122,8 @@ def main():
             creationflags=subprocess.CREATE_NO_WINDOW)
         (primary/'unit.stdout.log').write_bytes(run.stdout); (primary/'unit.stderr.log').write_bytes(run.stderr)
         count = re.search(rb'Ran (\d+) tests',run.stderr)
+        result.update(observed_unit_tests=int(count[1]) if count is not None else None,
+                      unit_process_returncode=run.returncode)
         need(run.returncode == 0 and count is not None and int(count[1]) == 11 and b'skipped=' not in run.stderr,
              'owned_worker_process_tests_failed:'+run.stderr.decode(errors='replace')[-6000:])
         need(inventory(source) == before,'owned_worker_source_namespace_changed')
