@@ -32,7 +32,8 @@ $d=Get-Content -LiteralPath $resultPath -Raw|ConvertFrom-Json
 $analysisPointer="$data\Seals\$AnalysisId\pointer.archive.json";$nativePointer="$data\Seals\$nativeId\pointer.archive.json"
 $ap=Get-Content -LiteralPath $analysisPointer -Raw|ConvertFrom-Json
 $np=Get-Content -LiteralPath $nativePointer -Raw|ConvertFrom-Json
-if($d.analysis_complete -ne $true -or $d.span_ms -ne $Span -or $d.native_cases -ne 11 -or $d.conditions.Count -ne 10 -or
+if($d.kind -ne 'axone_all_spans_local_m4_training_analysis' -or $d.analysis_complete -ne $true -or
+   $d.calibration_and_test_executed -ne $false -or $d.span_ms -ne $Span -or $d.native_cases -ne 11 -or $d.conditions.Count -ne 10 -or
    $d.native_manifest_sha256 -ne $np.manifest.sha256 -or $d.native_pointer_sha256 -ne (File-Record $nativePointer).sha256 -or
    $d.mutation_checks.Count -ne 6 -or @($d.mutation_checks|Where-Object {$_.rejected -ne $true}).Count){throw 'Independent summary scope changed'}
 $summary=[ordered]@{kind="axone_p5_span$($Span)_independent_summary";schema_version=1;observed_utc=[DateTime]::UtcNow.ToString('o');
