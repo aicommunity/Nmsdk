@@ -40,6 +40,9 @@ OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp','Tes
         'Tests/Integration/Support/AxoneStudyArtifacts.h','Tests/Integration/Support/ConsoleLikeInit.h','Tests/Integration/Libraries/CMakeLists.txt',
         'Docs/StructTrain/AxoneTimeLearner/AllSpansLocalM4EvaluationProtocol.ru.md']
 OWN += [SCRIPTS+n for n in ('Validate-Server15AllSpanLocalEvaluationAdmission.ps1','Launch-Server15AllSpanLocalEvaluationAdmission.ps1')]
+OWN += [SCRIPTS+n for n in ('run_all_span_local_evaluation_pipeline.py','test_local_evaluation_pipeline.py',
+    'windows_owned_worker.py','windows_worker_probe.py','test_windows_owned_worker.py')]
+OWN += ['Scripts/StructTrain/TimeLearner/windows_process.py','Docs/StructTrain/AxoneTimeLearner/LocalEvaluationPipelineProtocol.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):

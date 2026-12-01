@@ -13,6 +13,24 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import all_span_local_evaluation as e
 import main_evaluation_lineage as h
 
+def producer_dependencies(source,seal):
+    root=Path(__file__).resolve().parents[3];paths=set()
+    for module in list(sys.modules.values()):
+        name=getattr(module,'__file__',None)
+        if name:
+            path=Path(name).resolve()
+            if path.is_relative_to(root):paths.add(path)
+    records=[]
+    for path in sorted(paths):
+        name=path.relative_to(root).as_posix();raw=path.read_bytes().replace(b'\r\n',b'\n')
+        h.need(path.suffix=='.py' and h.member(source,name).read_bytes().replace(b'\r\n',b'\n')==raw,
+            'local_eval_loaded_reader_dependency_changed:'+name)
+        records.append({'workspace_path':name,'canonical_lf_sha256':h.sha(raw)})
+    h.need(records and Path(seal.__file__).read_bytes().replace(b'\r\n',b'\n')==
+        (source/(h.SCRIPTS+'Seal-Server15Attempt.py')).read_bytes().replace(b'\r\n',b'\n'),'local_eval_reader_archive_adapter_changed')
+    return records
+
+
 def analyze(data,path,seal,output):
     h.need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','local_eval_reader_server15')
     data,_,_=seal.root_identity(data,h.ARCHIVE);output=output.resolve()
@@ -22,6 +40,7 @@ def analyze(data,path,seal,output):
         'producer_sha256':h.sha(Path(__file__).read_bytes())}
     try:
         native=e.evaluation_case(data,path,seal);source,declared=h.checked_source(native);case_id=native['case_id']
+        producer_dependencies(source,seal)
         for name in ('Analyze-Server15AllSpanLocalEvaluation.py','all_span_local_evaluation.py','main_evaluation_audit.py',
                      'main_training_audit.py','Analyze-Server15CanonicalStudy.py','main_evaluation_lineage.py'):
             h.need(h.SCRIPTS+name in declared,'local_eval_reader_not_declared:'+name)
@@ -91,6 +110,7 @@ def analyze(data,path,seal,output):
             native_pointer_relative=Path(path).resolve().relative_to(data).as_posix(),source_commit=source_commit,
             training_source_configuration_record=config['training_source_configuration_record'],
             declaration_admission_manifest_sha256=config['declaration_admission']['manifest_sha256'])
+        result['reader_dependencies']=producer_dependencies(source,seal)
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
     (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','case_id','actual_evaluation_windows','error')}))

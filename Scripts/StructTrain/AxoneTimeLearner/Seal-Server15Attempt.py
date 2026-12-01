@@ -143,6 +143,7 @@ def terminal(attempt, role):
                                         "axone_long_stream_readout_analysis", "axone_all_spans_robustness_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
                                         "axone_all_spans_local_m4_evaluation_summary",
+                                        "axone_all_span_local_evaluation_pipeline", "axone_local_evaluation_pipeline_source_preparation",
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
                                         "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")

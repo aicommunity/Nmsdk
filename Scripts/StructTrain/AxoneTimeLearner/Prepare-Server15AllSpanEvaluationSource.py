@@ -34,17 +34,18 @@ def git(repo,*args,payload=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();sys.dont_write_bytecode=True
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/71-local-evaluation-pipeline'),default=BRANCH)
+    p.add_argument('--pipeline-checks',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_and_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_P6_source_namespace_required');out.mkdir()
     result={'kind':'axone_all_spans_local_m4_evaluation_source_preparation','schema_version':1,'analysis_complete':False,
         'models_executed':False,'native_controller_started':False,'runtime_binding_created':False,'root_commit':a.root_commit,
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'checks':[]}
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         source=out/'source';source.mkdir()
         def location(name):
@@ -55,7 +56,11 @@ def main():
             repo,head,relative=location(name);path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(git(repo,'show',head+':'+relative))
         for name in (SCRIPTS+'all_span_local_evaluation.py',SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'main_capacity.py',
                      SCRIPTS+'main_execution_budget.py',BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
-        gen=load(source/SCRIPTS/'all_span_local_evaluation.py','all_span_eval_source_generator');names=gen.source_names(source);groups={}
+        gen=load(source/SCRIPTS/'all_span_local_evaluation.py','all_span_eval_source_generator');names=set(gen.source_names(source));groups={}
+        if a.pipeline_checks:
+            names|={n for n in git(ROOT,'ls-tree','-r','--name-only',a.root_commit,'Scripts/StructTrain/TimeLearner').decode().splitlines() if n.endswith('.py')}
+            names.add(gen.SOURCE+'manifest.json')
+            names|={gen.SOURCE+r['id']+'.json' for r in gen.h.read(source/(gen.TRAIN+'manifest.json'))['conditions']}
         for name in names:
             repo,head,relative=location(name);groups.setdefault((repo,head),[]).append((name,relative))
         parsed=0;parsed_powershell=0
@@ -73,6 +78,9 @@ def main():
             need(offset==len(raw),'P6_source_batch_trailing_bytes')
         first=gen.generate(source,out/'generated');second=gen.generate(source,out/'replay')
         need(first==second and len(first)==53,'P6_source_not_reproducible')
+        if a.pipeline_checks:
+            for name,raw in first.items():
+                if name.startswith(gen.SOURCE):need(raw==(source/name).read_bytes(),'local_pipeline_source_inputs_changed:'+name)
         result['checks'].append({'id':'replay_fifty_P6_configs_manifest_and_two_contracts','passed':True})
         prototypes=[json.loads(raw) for name,raw in first.items() if name.startswith(gen.SOURCE) and not name.endswith('/manifest.json')]
         need(len(prototypes)==50 and all(c['runtime_execution_allowed'] is False and c['training_inputs_record'] is None for c in prototypes),'P6_source_fifty_unbound')
@@ -175,6 +183,43 @@ def main():
         result['checks'].append({'id':'actual_repaired_span25_parent_and_twelve_provenance_mutations','passed':True})
         result['registered_reader_lineage_check']=reader_result
         need(len(result['checks'])==18 and all(c['passed'] for c in result['checks']),'P6_source_check_inventory')
+        if a.pipeline_checks:
+            need((source/SCRIPTS/'Prepare-Server15AllSpanEvaluationSource.py').read_bytes()==Path(__file__).read_bytes(),'local_pipeline_unregistered_preparer')
+            queued='73fcb55b2439c7c1717393b53e7c42ffbcd570a6';compared=[];trees={}
+            for name in sorted(names):
+                if not (name.endswith(('.cpp','.h','.inc')) or name.endswith('CMakeLists.txt')):continue
+                repo,_,relative=location(name);prefix=next((v for v in modules if name.startswith(v+'/')),None)
+                old=git(ROOT,'ls-tree',queued,prefix).decode().split()[2] if prefix else queued
+                need((source/name).read_bytes().replace(b'\r\n',b'\n')==git(repo,'show',old+':'+relative).replace(b'\r\n',b'\n'),
+                    'local_pipeline_queued_Cpp_changed:'+name);compared.append(name)
+            for prefix in ('Libraries/Nmsdk-PulseLib','Rdk'):
+                old=git(ROOT,'ls-tree',queued,prefix).decode().split()[2]
+                tree=git(ROOT/prefix,'rev-parse',old+'^{tree}').decode().strip()
+                need(tree==git(ROOT/prefix,'rev-parse',modules[prefix]+'^{tree}').decode().strip(),'local_pipeline_queued_library_changed')
+                trees[prefix]=tree
+            result['queued_profile_compatibility']={'queued_root':queued,'Cpp_records':len(compared),'production_library_trees':trees,
+                'native_admission_executed_by_this_check':False}
+            before={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
+            tests=out/'pipeline-tests';tests.mkdir();owned=out/'owned-worker-tests';owned.mkdir()
+            env=dict(os.environ,AXONE_LOCAL_PIPELINE_TEST_ROOT=str(tests),AXONE_LOCAL_PIPELINE_SOURCE_ROOT=str(source),
+                AXONE_OWNED_WORKER_TEST_ROOT=str(owned))
+            checks=[]
+            for script,count in (('test_local_evaluation_pipeline.py',16),('test_windows_owned_worker.py',11)):
+                q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
+                (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
+                need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
+                    'local_pipeline_tests_failed:'+script+':'+q.stderr.decode(errors='replace')[-4000:])
+                checks.append({'script':script,'tests':count,'passed':True,'neuronal_models_executed':False})
+            after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
+            need(before==after,'local_pipeline_qualification_changed_source')
+            result['pipeline_checks']=checks;result['source_files']=len(before)
+            records=[gen.source_record(source,name) for name in sorted(names)]
+            declaration={'kind':'axone_local_evaluation_pipeline_source_declaration','schema_version':1,'runtime_execution_allowed':False,
+                'conditions':50,'spans_ms':list(gen.SPANS),'new_training':False,'classification_executed':False,
+                'source_records':records,'neuronal_models_executed':False,'scientific_matrix_complete':False}
+            raw=gen.encoded(declaration);(out/'P6-local-evaluation-pipeline-source-v1.json').write_bytes(raw)
+            result['pipeline_source_declaration']={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+            result['kind']='axone_local_evaluation_pipeline_source_preparation'
         bundle=out/'all-span-local-evaluation-source-v2.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)
