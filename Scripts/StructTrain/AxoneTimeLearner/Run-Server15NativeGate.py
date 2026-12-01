@@ -378,6 +378,16 @@ def run(args) -> dict:
             write_new(output/'native-group-admission-before.json',group_admission)
             specification.update(schema_version=8,worker_lock=group_admission['slot_lock'],
                 data_inputs=external_inputs+group_admission['external_data_inputs'])
+        bundle = None
+        if len(specification.get('data_inputs', [])) > 8:
+            from Scripts.StructTrain.AxoneTimeLearner import native_input_bundle as bundled
+            require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py'
+                        for r in recipe.get('source_records',[])), 'native_input_bundle_helper_not_declared')
+            bundle_rows = specification['data_inputs']
+            bundle = output/'external-inputs.bundle.json'
+            specification['data_inputs'] = [bundled.create(bundle_rows, bundle)]
+            bundle_before = bundled.verify(bundle, expected_rows=bundle_rows)
+            write_new(output/'input-bundle-before.json', bundle_before)
         write_new(output / "gate-specification.json", specification)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
@@ -388,6 +398,10 @@ def run(args) -> dict:
             checked_group = admit_group(group_ticket,**group_arguments)
             require(checked_group == group_admission,'native_group_admission_changed_during_execution')
             write_new(output/'native-group-admission-after.json',checked_group)
+        if bundle is not None:
+            bundle_after = bundled.verify(bundle, expected_rows=bundle_rows)
+            require(bundle_after == bundle_before, 'native_input_bundle_changed_during_execution')
+            write_new(output/'input-bundle-after.json', bundle_after)
         after = inventory(runtime)
         write_new(output / "runtime-files-after.json", after)
         require(after == before and source_closure(source) == closure, "native_runtime_or_source_changed")

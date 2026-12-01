@@ -184,7 +184,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
     names.update(SCRIPTS+n for n in ('main_execution_budget.py', 'main_capacity.py', 'bind_main_axone_training.py',
                                    'run_main_axone_canonical_case.py','run_main_axone_case.py','main_canonical_phase.py',
                                    'main_evaluation_lineage.py','main_training_audit.py',
-                                   'main_analysis_storage.py',
+                                   'main_analysis_storage.py','native_input_bundle.py',
                                    'main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','windows_owned_worker.py',
                                    'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
     records = []

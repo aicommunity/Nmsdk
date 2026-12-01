@@ -37,7 +37,9 @@ def git(repo,*args,payload=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/68-main-matrix-dispatch',
-        'work/axone_timelearner/69-main-matrix-controller'),default=BRANCH)
+        'work/axone_timelearner/69-main-matrix-controller',
+        'work/axone_timelearner/75-scientific-group-admission'),default=BRANCH)
+    p.add_argument('--input-bundle-checks',action='store_true')
     p.add_argument('--dispatch-checks',action='store_true');p.add_argument('--controller-checks',action='store_true');a=p.parse_args()
     need(not a.controller_checks or a.dispatch_checks,'main_controller_requires_dispatch_checks')
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','main_storage_server15')
@@ -62,6 +64,10 @@ def main():
         names=set(OWN)|{r['workspace_path'] for recipe in recipes for r in recipe['source_records']}
         if a.dispatch_checks:names|=set(DISPATCH_OWN)
         if a.controller_checks:names|=set(CONTROLLER_OWN)
+        if a.input_bundle_checks:
+            names|={SCRIPTS+'native_input_bundle.py',SCRIPTS+'test_native_input_bundle.py',
+                'Docs/StructTrain/AxoneTimeLearner/NativeInputBundleProtocol.ru.md',
+                'Docs/StructTrain/AxoneTimeLearner/ScientificGroupAdmissionProtocol.ru.md'}
         if a.controller_checks:names.add(BASE+'P4/main-axone-training-index.json')
         names|={BASE+'protocols/'+n for n in ('P4-main-axone-admission-v1.json','P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')}
         manifest=json.loads(blob(BASE+'P4/main-matrix-inputs-v1/manifest.json'))
@@ -95,11 +101,13 @@ def main():
             'native_admission_executed_by_this_check':False}
         tests=out/'tests';tests.mkdir();prefix='p4-analysis-unit-'+a.root_commit[:8]+'-01'
         env=dict(os.environ,AXONE_MAIN_EXECUTION_TEST_ROOT=str(tests),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),
-            AXONE_MAIN_PIPELINE_TEST_ROOT=str(tests),AXONE_MAIN_PIPELINE_ROOT_COMMIT=a.root_commit,AXONE_MAIN_PIPELINE_DATA_ID=prefix)
+            AXONE_MAIN_PIPELINE_TEST_ROOT=str(tests),AXONE_MAIN_PIPELINE_ROOT_COMMIT=a.root_commit,AXONE_MAIN_PIPELINE_DATA_ID=prefix,
+            AXONE_INPUT_BUNDLE_TEST_ROOT=str(tests))
         checks=[]
         inventory=[('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)]
         if a.dispatch_checks:inventory.append(('test_main_matrix_dispatch.py',16))
         if a.controller_checks:inventory.append(('test_main_matrix_publication.py',16))
+        if a.input_bundle_checks:inventory.append(('test_native_input_bundle.py',21))
         for script,count in inventory:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
@@ -125,11 +133,15 @@ def main():
             'scientific_matrix_complete':False,'queued_profile_root':QUEUED}
         generated_name='P4-main-matrix-pipeline-source-v1.json' if a.dispatch_checks else 'P4-main-analysis-storage-source-v1.json'
         if a.controller_checks:generated_name='P4-main-matrix-controller-source-v1.json'
+        if a.input_bundle_checks:generated_name='P4-main-input-bundle-source-v1.json'
         if a.dispatch_checks:declaration.update(kind='axone_main_matrix_pipeline_source_declaration',persistent_primary_claims=True,
             canonical_phase_precedes_heterogeneous=True,analysis_failure_replays_native=False)
         if a.controller_checks:declaration.update(kind='axone_main_matrix_controller_source_declaration',
             publication_required_before_execution_build=True,existing_SDKs_mutated=False,
             controller_waits_exact_resource_predecessor=True,main_native_cases_executed=0)
+        if a.input_bundle_checks:declaration.update(kind='axone_main_input_bundle_source_declaration',
+            native_input_role_limit=8,maximum_bundled_members=32,maximum_bundled_source_bytes=32*1024**2,
+            scientific_group_dispatch_accepted=False,exact_original_and_staged_bytes_checked=True)
         generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})

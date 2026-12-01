@@ -72,6 +72,9 @@ def native_case(data,path,seal,phase,case_id=None):
     need(len(tests)==1 and tests[0].get('status')=='run' and tests[0].get('result')=='completed' and
         not list(tests[0].iter('failure')) and not list(tests[0].iter('skipped')) and
         tests[0].get('classname')+'.'+tests[0].get('name')==selected,'main_eval_native_xml_scope')
+    if (gate/'external-inputs.bundle.json').exists():
+        from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+        verify_gate(gate)
     return {'pointer':pointer,'pointer_path':Path(path).resolve(strict=True),'gate':gate,'protocol':protocol,'case_id':actual_id}
 
 

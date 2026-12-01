@@ -68,6 +68,10 @@ def analyze(data,pointer,archive_id,adapter,output,projection_root=None):
         scripts='Scripts/StructTrain/AxoneTimeLearner/';base='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
         need(all(scripts+n in declared for n in ('Analyze-Server15MainTraining.py','main_training_audit.py',
             'Analyze-Server15CanonicalStudy.py')),'main_training_reader_not_preregistered')
+        if (gate/'external-inputs.bundle.json').exists():
+            need(scripts+'native_input_bundle.py' in declared, 'main_training_bundle_reader_not_preregistered')
+            from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+            result['input_bundle'] = verify_gate(gate)
         need(Path(__file__).read_bytes().replace(b'\r\n',b'\n')==(source/(scripts+Path(__file__).name)).read_bytes().replace(b'\r\n',b'\n'),
             'main_training_reader_differs_from_declared_source')
         audit=load('main_training_audit_reader',source/(scripts+'main_training_audit.py'))
