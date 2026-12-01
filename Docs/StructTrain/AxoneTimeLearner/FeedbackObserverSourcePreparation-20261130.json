@@ -1,0 +1,68 @@
+{
+  "kind": "axone_feedback_observer_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_build_started": false,
+  "root_commit": "d85a2e6adc2ee42e1286cf3f80c9a79bc9b379d7",
+  "producer_sha256": "ba24f24e1107637119ebbb13729d1037ab52711caf87377842eafae989934e36",
+  "source_modules": {
+    "Bin": "07e5c28ff1a56a2dac914f54aacbfdbd38efadab",
+    "Libraries/Nmsdk-PulseLib": "8b7f28a766b129b5dc4d08358c103d8d290aff50",
+    "Rdk": "d7b680a7b57f0b015047e2469d667039ff3ce3b3"
+  },
+  "parsed_sources": {
+    "python": 855,
+    "powershell": 5
+  },
+  "protocols": [
+    {
+      "protocol_id": "P5-local-feedback-observer-v1",
+      "cases": 61,
+      "bytes": 632087,
+      "sha256": "ee038f6b15cd968fb97b81c59c654bc0c4ce703fbe7c26f4e3154e3b6593557d",
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P5-local-m4-observer-control-v1",
+      "cases": 1,
+      "bytes": 616535,
+      "sha256": "6a88f0ec9b13c703d92ea7555698a9f3a2801a7fad9a61e0db9d940e7a094501",
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P5-local-m4-initialization-v4",
+      "cases": 11,
+      "bytes": 615515,
+      "sha256": "3743f66c93f04baaea747ca1996db91f6fefaad74d5486befdbb957df655d8de",
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P4-main-axone-admission-v5",
+      "cases": 9,
+      "bytes": 615114,
+      "sha256": "fbcbba9dd35d765a38460d98a3113d6b0c394304a26785d25a3c8f0039017558",
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P6-main-axone-evaluation-admission-v8",
+      "cases": 9,
+      "bytes": 615054,
+      "sha256": "ba96316d9b909517fc659a312609f27baf7aea2fe746b6d6d3b0619b488a060c",
+      "replay_bytewise_equal": true
+    }
+  ],
+  "unique_source_records": 2250,
+  "files": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-feedback-observer-v1.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v1.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-initialization-v4.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-axone-admission-v5.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-axone-evaluation-admission-v8.json"
+  ],
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\feedback-observer-source-preparation-01\\feedback-observer-protocols-v1.zip",
+    "bytes": 578352,
+    "sha256": "211c11a5fabf5ca1f7015d1c0fd207540076b72d72c9ba650c1b2b41be58cd35"
+  }
+}
