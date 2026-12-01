@@ -84,7 +84,7 @@ def main():
         env=dict(os.environ,AXONE_MAIN_EXECUTION_TEST_ROOT=str(tests),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),
             AXONE_MAIN_PIPELINE_TEST_ROOT=str(tests),AXONE_MAIN_PIPELINE_ROOT_COMMIT=a.root_commit,AXONE_MAIN_PIPELINE_DATA_ID=prefix)
         checks=[]
-        for script,count in (('test_main_analysis_storage.py',15),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)):
+        for script,count in (('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)):
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
             need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,

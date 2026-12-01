@@ -13,6 +13,10 @@ def workspace(data,path,native_pointer,analysis_output):
     expected=data/'Cache/MainTrainingProjection'/analysis_output.name
     h.need(path==expected and not path.exists() and analysis_output.is_relative_to(data/'Experiments'),
         'main_projection_fresh_owned_cache_required')
+    for parent in path.parents:
+        if not parent.is_relative_to(data):break
+        if parent.exists():h.need(not parent.is_symlink() and not parent.is_junction() and parent.resolve(strict=True)==parent,
+            'main_projection_parent_reparse_path')
     native_pointer=Path(native_pointer).resolve(strict=True);h.need(native_pointer.is_relative_to(data/'Seals'),'main_projection_native_pointer_scope')
     path.mkdir(parents=True)
     h.need(path.resolve(strict=True)==expected and all(not p.is_symlink() and not p.is_junction() for p in (path,path.parent)),

@@ -140,5 +140,16 @@ class MainAnalysisStorage(unittest.TestCase):
         finally:
             self.assertTrue(link.resolve(strict=True).is_relative_to(self.control.resolve(strict=True)))
             os.rmdir(link)
+    def test_parent_junction_is_rejected_before_creating_any_cache_files(self):
+        data=self.control/'plain-metadata-scope';(data/'Cache').mkdir(parents=True)
+        output=data/'Experiments/unit';output.mkdir(parents=True);pointer=data/'Seals/plain-file';pointer.parent.mkdir();pointer.write_bytes(b'unit bytes, no native JSON')
+        target=self.control/'parent-link-target';target.mkdir();link=data/'Cache/MainTrainingProjection'
+        q=subprocess.run(['cmd','/c','mklink','/J',str(link),str(target)],capture_output=True,creationflags=0x08000000)
+        self.assertEqual(q.returncode,0,q.stderr.decode(errors='replace'))
+        try:
+            with self.assertRaisesRegex(RuntimeError,'parent_reparse_path'):cache.workspace(data,link/'unit',pointer,output)
+            self.assertFalse((target/'unit').exists())
+        finally:
+            self.assertTrue(link.resolve(strict=True).is_relative_to(self.control.resolve(strict=True)));os.rmdir(link)
 
 if __name__=='__main__':unittest.main()
