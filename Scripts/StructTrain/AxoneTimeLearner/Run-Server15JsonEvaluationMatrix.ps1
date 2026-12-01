@@ -67,6 +67,10 @@ try {
     $active=Get-CimInstance Win32_Process -Filter "Name='Test_PulseLib_StorageComponents.exe' OR Name='ninja.exe' OR Name='cl.exe' OR Name='link.exe' OR Name='cmake.exe'"|
         Where-Object {$_.CommandLine -and $_.CommandLine -match 'nmsdk-axone'}
     if($active){throw 'Another axon model or build is active'}
+    $volume=Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='E:'"
+    if($volume.FileSystem -ne 'NTFS' -or $volume.VolumeSerialNumber -ne 'CC129017' -or
+       $volume.FreeSpace -lt 80GB){throw 'Expected data volume and 80 GiB reserve required'}
+    if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024 -lt 8GB){throw 'Reserve 8 GiB before building'}
     foreach($path in @($sdk,$build,$setup,$buildEvidence,$fullRuntime,$runtime,$matrix,$capsule)){
         if(Test-Path -LiteralPath $path){throw 'Fresh execution namespaces required'}
     }
@@ -88,6 +92,8 @@ try {
         & $python -I -S -B $capsuleHelper create --data-root $data --source-runtime $fullRuntime --execution-runtime $runtime `
             --policy $capsulePolicy --copies 10 --evidence $capsule
         if($LASTEXITCODE){throw 'Execution capsule failed'}
+        & $python -I -S -B $capsuleHelper verify --data-root $data --evidence $capsule
+        if($LASTEXITCODE){throw 'Execution capsule did not verify before Native'}
         Copy-Item -LiteralPath $capsule -Destination "$buildEvidence\execution-capsule.json"
         $state.build_complete=$true;Save-State
     } finally {
