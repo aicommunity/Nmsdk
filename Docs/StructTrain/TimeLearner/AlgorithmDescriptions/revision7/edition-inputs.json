@@ -127,6 +127,23 @@
       "target_latency_from_last_input_seconds": 0.0025,
       "target_timing_scope": "original reset-per-trial matrix; see cadence study for continuous history",
       "original_nonspiking_target_minus_highest_foil": 0.0003761533173041176,
+      "balanced_short_study": {
+        "completed_cases": 16,
+        "complete_observations": 128,
+        "step_between_onsets_seconds": 0.69,
+        "reset_cases": 8,
+        "reset_each_case_counts": {"TP": 1, "FP": 0, "FN": 0, "TN": 7},
+        "continuous_cases": 8,
+        "continuous_cases_with_foil_FP": 7,
+        "continuous_foil_FP_presentations_total": 8,
+        "continuous_cases_with_early_target_output": 2,
+        "late_target_latency_from_last_input_seconds": 0.0025,
+        "all_immediate_predecessors_tested": true,
+        "higher_order_history_balanced": false,
+        "causal_predecessor_effect_isolated": false,
+        "primary_archive_and_independent_reader_and_figures_pending": true,
+        "source": "../../BranchRsBalancedShort16Complete-20261201.json"
+      },
       "cadence_study": {
         "completed_cases": 32,
         "complete_observations": 256,
@@ -276,6 +293,8 @@
     "../../ClassicNsSearchLimits-20261201.json",
     "../../ClassicRsSearchLimits-20261201.json",
     "../../BranchRsCadence32Complete-20261201.json",
+    "../../BranchRsBalancedShort16Complete-20261201.json",
+    "../../BranchRsCadence32IndependentReader-20261201.json",
     "../../ScientificParallelCheckpoint-20261201-late.json",
     "../../BranchNsCapacityPairRecognition-20261201.ru.md"
   ],
