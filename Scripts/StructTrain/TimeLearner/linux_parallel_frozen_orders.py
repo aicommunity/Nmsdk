@@ -165,8 +165,13 @@ def run(request):
             except BaseException:
                 cancelled.set();raise
     try:
-        for key in ['runtime','source_manifest','model','source_catalogue','predecessor_request','predecessor_owner']:
+        for key in ['runtime','source_manifest','model','source_catalogue','predecessor_request','predecessor_owner','design_gate_request']:
             require(file_record(Path(q[key]['path']))==q[key],'parallel_orders_input_changed:'+key)
+        gate_request=load(q['design_gate_request']['path']);gate=B/'readbacks'/gate_request['job_id']
+        require(gate_request['kind']=='timelearner_parallel_orders_metadata_preflight' and
+            gate_request['actor']==q['actor'] and gate_request['actor_commit']==q['actor_commit'] and
+            gate_request['source_manifest']==q['source_manifest'] and gate_request['runtime']==q['runtime'],
+            'parallel_orders_exact_source_design_gate_changed')
         old=load(q['predecessor_request']['path']);previous=B/'readbacks'/old['job_id'];old_owner=load(q['predecessor_owner']['path'])
         require(old['kind']=='timelearner_frozen_cadence_campaign' and old['model']==q['model'] and
             old['runtime']==q['runtime'] and old['model_revision']==q['model_revision'] and old['threshold']==q['threshold'] and
@@ -178,7 +183,14 @@ def run(request):
             require(not(C/'cancel.request').exists() and time.monotonic()-waiting<q['maximum_wait_seconds'],
                 'parallel_orders_wait_budget_or_cancel')
             require(not(previous/'failure.json').exists(),'parallel_orders_predecessor_failed_no_automatic_replay')
-            if(previous/'terminal.json').is_file():
+            require(not(gate/'failure.json').exists(),'parallel_orders_source_design_gate_failed')
+            if(previous/'terminal.json').is_file() and (gate/'terminal.json').is_file():
+                gate_terminal=load(gate/'terminal.json');gate_tests=load(gate/'tests.json')
+                require(gate_terminal['execution']=='completed' and gate_terminal['skipped']==0 and
+                    file_record(gate/'tests.json')==gate_terminal['tests'] and
+                    gate_tests['testsRun']==gate_tests['expected_tests'] and gate_tests['testsRun']>=7 and
+                    gate_tests['errors']==gate_tests['failures']==gate_tests['skipped']==0,
+                    'parallel_orders_complete_source_design_gate_required')
                 terminal=load(previous/'terminal.json')
                 require(terminal['execution']=='completed' and terminal['validity']=='valid' and terminal['completed_cases']==32,
                     'parallel_orders_requires_completed_predecessor_32')
@@ -220,6 +232,8 @@ def run(request):
                     'parallel_orders_admission_wait_budget')
                 time.sleep(5)
         write(O/'reservation.json',lease);started[0]=time.monotonic()
+        write(O/'accepted-source-design-gate.json',dict(terminal=file_record(gate/'terminal.json'),tests=file_record(gate/'tests.json'),
+            Native_calls_in_gate=gate_tests['new_Native_calls'],scope='metadata declarations and real ledger only'))
         require(source_closure(Path(q['sdk_source']))==rt['source_closure'] and
             audit_run_manifest(Path(q['source_manifest']['path']))['run_evidence_consistent'],'parallel_orders_original_runtime_or_source_invalid')
         source=Path(q['source_manifest']['path']).parent/'native/job.json';original=load(source);model=original['source_model_data']
