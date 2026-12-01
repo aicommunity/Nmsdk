@@ -3,7 +3,7 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$Ro
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $ctl='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$ctl\archive-lineage-runtime-01";$short=$RootCommit.Substring(0,8)
+$output="$ctl\archive-lineage-runtime-02";$short=$RootCommit.Substring(0,8)
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $branch='work/axone_timelearner/92-evaluation-lineage-recovery'
@@ -16,7 +16,8 @@ if(Test-Path -LiteralPath $output){throw 'Fresh controller directory required'}
 $null=New-Item -ItemType Directory -Path $output
 $state=@{kind='axone_archive_lineage_journal_validation';schema_version=1;root_commit=$RootCommit;
     process_id=$PID;started_utc=[DateTime]::UtcNow.ToString('o');finished=$false;complete=$false;
-    build_complete=$false;engineering_checks_complete=$false;scientific_evaluation_started=$false;new_training=$false}
+    build_complete=$false;engineering_checks_complete=$false;scientific_evaluation_started=$false;
+    new_scientific_training=$false;engineering_fixture_training=$true}
 function Save-State {$state|ConvertTo-Json -Depth 10|Set-Content -LiteralPath "$output\state.tmp.json" -Encoding UTF8
     Move-Item -LiteralPath "$output\state.tmp.json" -Destination "$output\state.json" -Force}
 function Phase([string]$Name){$state.phase=$Name;Save-State}
@@ -30,7 +31,7 @@ function Seal-Terminal([string]$Path,[string]$Role,[string]$Id,[string]$Terminal
 }
 $lock=$null;Save-State
 try {
-    $probe=Get-Content -LiteralPath "$ctl\archive-lineage-probe-02\result.json" -Raw|ConvertFrom-Json
+    $probe=Get-Content -LiteralPath "$ctl\archive-lineage-probe-03\result.json" -Raw|ConvertFrom-Json
     if($probe.analysis_complete -ne $true -or $probe.checks_passed -ne 18 -or $probe.models_executed -ne $false){throw 'Actual Qt policy probe required'}
     $previous=Get-Content -LiteralPath "$ctl\json-evaluation-v3-matrix-control-01\state.json" -Raw|ConvertFrom-Json
     if($previous.finished -ne $true -or $previous.complete -ne $false){throw 'Closed negative predecessor required'}

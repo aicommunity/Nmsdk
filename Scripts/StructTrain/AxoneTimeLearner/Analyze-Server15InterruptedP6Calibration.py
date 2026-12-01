@@ -27,6 +27,17 @@ def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
+def packets(samples,key):
+    result=[];onset=None
+    for tick,row in enumerate(samples):
+        need(row[key] in (0.,1.),'nonbinary_physical_event')
+        if row[key]==1. and onset is None:onset=tick
+        if row[key]==0. and onset is not None:
+            result.append(dict(onset_tick=onset,end_tick=tick,peak=1,right_censored=False));onset=None
+    if onset is not None:result.append(dict(onset_tick=onset,end_tick=len(samples)-1,peak=1,right_censored=True))
+    return result
+
+
 def analyze(output):
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     output=output.resolve();need(output.parent==DATA/'Experiments' and not output.exists(),'fresh_interrupted_cal_analysis');output.mkdir()
@@ -107,13 +118,11 @@ def analyze(output):
                 physical=json.loads(payload(name+'-physical.json'));identity=physical['identity']
                 raw=codec.payload(folder,trace);value,samples=codec.recognition(raw,observation,row,canonical)
                 need(identity==imported and observation['model_before']==canonical(identity),'calibration_changed_imported_physics')
-                need(physical['source_events']==observation['stimulus_times'] and
+                need(physical['source_events']==packets(samples,'source') and
                     len(physical['terminal_events'])==4,'calibration_physical_source_events_changed')
                 for channel,events in enumerate(physical['terminal_events'],1):
-                    fronts=[sample['time'] for tick,sample in enumerate(samples) if sample[f'path{channel}']==1. and
-                        (tick==0 or samples[tick-1][f'path{channel}']==0.)]
-                    need(len(events)==len(fronts) and all(codec.equal(a,b) for a,b in zip(events,fronts)),
-                         'calibration_physical_terminal_events_changed')
+                    need(events==packets(samples,f'path{channel}'),'calibration_physical_terminal_events_changed')
+                need(physical['neuron_events']==packets(samples,'neuron_output'),'calibration_neuron_events_changed')
                 for key,digest in [('tree_model_identity','tree_sha256'),('receiver_model_identity','receiver_sha256')]:
                     typed=physical[key]
                     need(typed['valid'] is True and typed['diagnostics']==[] and canonical(typed['model'])==typed['sha256']==identity[digest]

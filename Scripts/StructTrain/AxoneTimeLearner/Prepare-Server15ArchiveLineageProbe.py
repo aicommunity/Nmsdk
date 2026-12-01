@@ -99,7 +99,7 @@ def main():
             maximum_wall_seconds=900,maximum_memory_bytes=1073741824,maximum_expected_primary_bytes=134217728,
             scope='engineering_equivalence_and_strict_lineage_not_M4_scientific_evaluation',scientific_verdict=None)
         protocol=out/'generated/Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-archive-lineage-journal-admission-v1.json'
-        protocol.parent.mkdir(parents=True,exist_ok=True);protocol.write_text(json.dumps(recipe,indent=2)+'\n',encoding='utf-8')
+        protocol.parent.mkdir(parents=True,exist_ok=True);protocol.write_text(json.dumps(recipe,indent=2)+'\n',encoding='utf-8',newline='\n')
         v['generated_protocol']=dict(path=protocol.relative_to(out).as_posix(),bytes=protocol.stat().st_size,sha256=sha(protocol.read_bytes()))
     except Exception:v['error']=traceback.format_exc()
     (out/'result.json').write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
