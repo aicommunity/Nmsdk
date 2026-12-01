@@ -73,7 +73,8 @@ def main():
             raw = git(repo, 'show', head+':'+relative)
             if name.endswith('.py'): ast.parse(raw, filename=name)
             destination = source/name; destination.parent.mkdir(parents=True, exist_ok=True); destination.write_bytes(raw)
-        need((source/SCRIPTS/Path(__file__).name).read_bytes() == Path(__file__).read_bytes(), 'group_source_preparer_bytes')
+        need((source/SCRIPTS/'Prepare-Server15GroupResourceSource.py').read_bytes() == Path(__file__).read_bytes(),
+             'group_source_preparer_bytes')
         before = records(source)
         sys.path.insert(0, str(source/SCRIPTS))
         spec = importlib.util.spec_from_file_location('group_source_tests', source/SCRIPTS/'test_group_resource_plan.py')
