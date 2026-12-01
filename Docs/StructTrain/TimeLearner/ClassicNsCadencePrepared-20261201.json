@@ -1,0 +1,101 @@
+{
+  "UTC": "2026-12-01T13:09:24.111529+00:00",
+  "actual_readback": [
+    {
+      "files": {
+        "source-catalogue.json": {
+          "counts": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "frozen_Test_manifest": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/run-manifest.json",
+            "sha256": "ddc48d188abaa85426a741ac2f660346c586c22ec342841507b27098365ca0e1",
+            "size": 60864
+          },
+          "full_primary_catalogue": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+            "sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+            "size": 8944
+          },
+          "independent_holdout": false,
+          "kind": "timelearner_frozen_profile_campaign_source",
+          "model": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+            "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+            "size": 65708157
+          },
+          "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+          "native_execution_reattested": false,
+          "new_Train": false,
+          "new_threshold_selection": false,
+          "profile_id": "tau_h0_cquarter",
+          "same_matrix": true,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "source_training_outcome": "budget_exhausted",
+          "threshold": 0.013793543688814955,
+          "training_certificate_transferred": false,
+          "training_completed": false
+        },
+        "terminal.json": {
+          "actor_commit": "67050207245b768f2d7e6d5c85417d837cfec77f",
+          "execution": "completed",
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "source_catalogue": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-quarter-frozen-cadence-preflight-20261201/source-catalogue.json",
+            "sha256": "fc2323fb08a84fa76ac4e893846f8aa26c3e23fa7dde3cf32e613ea64a6ec682",
+            "size": 1655
+          },
+          "testsRun": 3
+        },
+        "tests.json": {
+          "actual_fixture": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/native/job.json",
+            "sha256": "6fd5ab1d4bd12bb587abc1ffd66623b20947ca74fb66190438237dea7001ad83",
+            "size": 69141254
+          },
+          "errors": 0,
+          "failures": 0,
+          "log": "test_all_32_bound_cases_cover_positions_cadences_and_reset_without_changing_model (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.ActualFrozenCadenceCampaign) ... ok\ntest_all_conditions_are_in_private_git_before_native_and_cannot_be_overwritten (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls) ... ok\ntest_request_rejects_lost_source_binding_and_duplicate_phases (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 746.316s\n\nOK\n",
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "testsRun": 3
+        }
+      },
+      "job": "Worker4-ClassicNs-quarter-frozen-cadence-preflight-20261201",
+      "state": "MainPID=0\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\nActiveState=inactive\nInvocationID=\n"
+    },
+    {
+      "files": {},
+      "job": "classic-ns-tau-cquarter-cadence32-worker4-20261201",
+      "kernel": {
+        "cpu_seconds": 237.11,
+        "executable": "/usr/bin/python3.10",
+        "pid": 1262206,
+        "start_ticks": "312683237",
+        "state": "R"
+      },
+      "state": "MainPID=1262206\nMemoryCurrent=283918336\nCPUUsageNSec=237629291000\nActiveState=active\nInvocationID=f281a2ea828746a6b30d64010bd2762f\n"
+    }
+  ],
+  "full_mode_matrix_accepted": false,
+  "kind": "timelearner_Classic_Ns_actual_frozen_cadence_preflight_passed",
+  "native_campaign_started": false,
+  "native_start_not_observed": true,
+  "preparation_completed": true,
+  "previous_admission": "ClassicNsCadenceAdmission-20261201.json",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_training_outcome_unchanged": "budget_exhausted",
+  "tests_are_declaration_and_control_checks_only": true
+}
