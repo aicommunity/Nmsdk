@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_report_cache_and_target_timing_gate",
   "schema_version": 1,
-  "UTC": "2026-12-01T08:27:11.880815+00:00",
+  "UTC": "2026-12-01T08:30:41.407708+00:00",
   "source_root_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
   "source_pack_sha256": "d80906f6734e26572f332bd54c5fe50e5afd46b8d7de041966169e85a17bf40b",
   "offline_selected_blobs_verified": true,
@@ -250,6 +250,74 @@
     "working_algorithm_criterion_met": false
   },
   "link_complete_copy_control_commit": "66157090d4e20837c0b7b622062da9a9d3c553c1",
-  "new_caches_pending": true,
-  "scientific_verdict": null
+  "new_caches_pending": false,
+  "scientific_verdict": null,
+  "new_caches": {
+    "Native_calls": 0,
+    "execution": "completed",
+    "old_caches_preserved": true,
+    "reports": [
+      {
+        "Native_calls": 0,
+        "expanded_bytes": 201466969,
+        "figures_recomputed": false,
+        "files": 1721,
+        "full_destination_read_passes": 2,
+        "indexes": [
+          "figures/index.html",
+          "index.html"
+        ],
+        "new_cache": {
+          "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-88-link-complete-20261201\\cache.json",
+          "sha256": "596bac832fa547117345de91911e72c6773dae56371c219d502c8f91ae82fac8",
+          "size": 421052
+        },
+        "old_cache_failure": {
+          "missing_or_outside_root_source_link_detected": true,
+          "old_cache_descriptor": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3\\cache.json",
+            "sha256": "aeb67155263e71c74d15ceac650fa9868faf8e52b103ea2dcb1b123d86baf576",
+            "size": 306948
+          },
+          "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+        },
+        "report": "classic-rs-88",
+        "source_observations_included": 88,
+        "visual_QA_complete": false
+      },
+      {
+        "Native_calls": 0,
+        "expanded_bytes": 55154297,
+        "figures_recomputed": false,
+        "files": 122,
+        "full_destination_read_passes": 2,
+        "indexes": [
+          "figures/index.html"
+        ],
+        "new_cache": {
+          "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-COn-24-link-complete-20261201\\cache.json",
+          "sha256": "e339134860bd129586f0a057c69a86e0ac11263b0ece5cc24375dd6b8e2677da",
+          "size": 40388
+        },
+        "old_cache_failure": {
+          "missing_or_outside_root_source_link_detected": true,
+          "old_cache_descriptor": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\classic-rs-con-actual-primary-win8-20261201\\cache.json",
+            "sha256": "1eefee905ec97184679f457f051983d8052cdf63ecdd4cc46d4e4d1a7a8bb496",
+            "size": 14848
+          },
+          "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+        },
+        "report": "classic-rs-con24",
+        "source_observations_included": 24,
+        "visual_QA_complete": false
+      }
+    ],
+    "source_namespace_unchanged": true
+  },
+  "copy_controller_kernel_identity_closed": {
+    "creation_filetime": "134405866253900828",
+    "executable": "C:\\Python313\\pythonw.exe",
+    "pid": 16604
+  }
 }
