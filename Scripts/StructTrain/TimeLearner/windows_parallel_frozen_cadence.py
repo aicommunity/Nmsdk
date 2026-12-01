@@ -172,6 +172,11 @@ def run(C):
 
 if __name__=='__main__':
     sys.dont_write_bytecode=True
-    if len(sys.argv)==1:run(Path(__file__).resolve().parent)
-    elif len(sys.argv)==4 and sys.argv[1]=='_case':case(Path(sys.argv[2]),sys.argv[3])
-    else:raise SystemExit('usage: worker.py [_case CONTROLS PHASE]')
+    try:
+        if len(sys.argv)==1:run(Path(__file__).resolve().parent)
+        elif len(sys.argv)==4 and sys.argv[1]=='_case':case(Path(sys.argv[2]),sys.argv[3])
+        else:raise SystemExit('usage: worker.py [_case CONTROLS PHASE]')
+    except BaseException as e:
+        if len(sys.argv)==1:
+            write(Path(__file__).resolve().parent/'startup-failure.json',dict(reason=repr(e),traceback=traceback.format_exc()))
+        raise
