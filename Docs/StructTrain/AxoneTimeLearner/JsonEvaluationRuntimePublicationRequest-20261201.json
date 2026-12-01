@@ -1,0 +1,247 @@
+{
+  "kind": "axone_local_evaluation_group_publication_request",
+  "schema_version": 1,
+  "branch": "work/axone_timelearner/91-local-evaluation-json-recovery",
+  "control_root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+  "execution_mode": "ten-native-one-reader-v1",
+  "native_workers": 10,
+  "reader_parallelism": 1,
+  "verifier_sha256": "529a53cf1893ca25734fd8f7759eaa86370afa6e5ebf6a60bb37a62077f62f5d",
+  "generated_files": {
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/conditions.json": {
+      "bytes": 19905,
+      "sha256": "8dde0b160992268bdd4d19b1b33370251beb04c510144bea42771f3dd86d8e99"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/inputs/span100.json": {
+      "bytes": 15755,
+      "sha256": "ea8d363aab209499d194c984202ee0f9c7022bd1a16c879b3f385a7979c94d4e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/inputs/span200.json": {
+      "bytes": 15755,
+      "sha256": "ad48119aa20c5093aa55a9b4d89be8eb945c4ad73c6f76c5317a01295cd4a261"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/inputs/span25.json": {
+      "bytes": 15701,
+      "sha256": "fe5eb0a15dd8fc1922d7c2689cb18ce87ded2f236c03435978cef24aca5700ee"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/inputs/span480.json": {
+      "bytes": 15755,
+      "sha256": "94727598cec25fd6458b0d5324487a88679e6f85443ae3b49bc924b40cebcc36"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/inputs/span50.json": {
+      "bytes": 15701,
+      "sha256": "761231379d4835fc26c3fc6fdd75b1978e5d0391eadf391a8004eb217734096e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_hetero_activity_frozen.json": {
+      "bytes": 9258,
+      "sha256": "3b2be10d827e7d469f6a53ad2ccc6ced9f8fce0fe1df05758d1b02d8c270fba6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_hetero_activity_plastic.json": {
+      "bytes": 9263,
+      "sha256": "daa239e26141d7a1c6ee355be03e59422cb425071e174066368816c6d67f7630"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_hetero_managed.json": {
+      "bytes": 9198,
+      "sha256": "b0a382490d6a45b6b5967e0d9b8bf58d2bf561de0bd8369fe31a6a175554f38f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_hetero_teacher_frozen.json": {
+      "bytes": 9251,
+      "sha256": "f6d6b8873326b1c453af66fe5ccf4b26492cd284e8488e7e288452d6e53ea109"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_hetero_teacher_plastic.json": {
+      "bytes": 9256,
+      "sha256": "a4c28f4fcd27536161c0d132984f43dc6a1ad4355da5d4b3dc059ef73aa7a23c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_uniform_activity_frozen.json": {
+      "bytes": 9264,
+      "sha256": "64040c7f67346eeb605a4a646a64cd8336151587380f99bf68e7d8388d92d145"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_uniform_activity_plastic.json": {
+      "bytes": 9269,
+      "sha256": "db23eb94669ffe932bf4d2b79cfdb9acbcab87c3890bd403635c9426e9c7d258"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_uniform_managed.json": {
+      "bytes": 9204,
+      "sha256": "5643c3c05a21073e5a95b02756e0b096bbb12376b11e71c3328210bcfda615bb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_uniform_teacher_frozen.json": {
+      "bytes": 9257,
+      "sha256": "9939d7f288d2ee7bb87e379938cc866d5ae7122006ea699726be1c402d0c74c7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span100_uniform_teacher_plastic.json": {
+      "bytes": 9262,
+      "sha256": "b7d2cd7e8b82e2179f4a3f477b01d83807d642b7023bac1e9cc33621d400833d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_hetero_activity_frozen.json": {
+      "bytes": 9257,
+      "sha256": "953103c86179fed957e351cb42d06c6b44500390da170a60ee915b0b5ceb500f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_hetero_activity_plastic.json": {
+      "bytes": 9262,
+      "sha256": "b9825ba4cc8b4a76693ae12476d4892ed166317be04f06fa880adc3845e2432c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_hetero_managed.json": {
+      "bytes": 9197,
+      "sha256": "4923bed59a45ed039386acd0475e252e997131bb13fb7cc5a4bb12abfa494b70"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_hetero_teacher_frozen.json": {
+      "bytes": 9250,
+      "sha256": "1f4ea04a0511fddef51b2a48139bdae6ed9f9c583f61f49d041fb80ce05bb05c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_hetero_teacher_plastic.json": {
+      "bytes": 9255,
+      "sha256": "859f46e317dd4d87a79f24e7f47f935304bcad1cab55393f1b23a85551972591"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_uniform_activity_frozen.json": {
+      "bytes": 9263,
+      "sha256": "1e3f833ecea9ab6a87cda4c7d30b6f656eb7cad5049d8e1aa721e66dd842a756"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_uniform_activity_plastic.json": {
+      "bytes": 9268,
+      "sha256": "9b2795cd30492687e247288d07771730dabb358d77b0494a5387336778b5d4fe"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_uniform_managed.json": {
+      "bytes": 9203,
+      "sha256": "75b1270cd087a9f0cecb90013cc3765b88bcb9c235b48c0fa85baf2e4962e5b7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_uniform_teacher_frozen.json": {
+      "bytes": 9256,
+      "sha256": "86093e0dc3bc93a40c456d5e4bf46eb9f80fa1eb16ef73dd2eb1aa360a7152cb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span200_uniform_teacher_plastic.json": {
+      "bytes": 9261,
+      "sha256": "d35cfcba28c8e468652f761a75168ee36b775b563b88965675aafc8d87f555bb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_hetero_activity_frozen.json": {
+      "bytes": 9244,
+      "sha256": "012543ebe76973d5c394e85d44306504487cf4466cae4a74fe0121f2f33ee1cd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_hetero_activity_plastic.json": {
+      "bytes": 9249,
+      "sha256": "d0463ea41b9210fbfe498555476a981bac090228b1ff95eaa9698d6725a42bf0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_hetero_managed.json": {
+      "bytes": 9184,
+      "sha256": "8e5ece471697acfd7a3585762c1487cc66cd17875c1bc9b4271d63ba9ce91a8e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_hetero_teacher_frozen.json": {
+      "bytes": 9237,
+      "sha256": "4faa5418018bb46b8542e6f791e7c92420bceb242a2f8cedb4baee1471fea9f1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_hetero_teacher_plastic.json": {
+      "bytes": 9242,
+      "sha256": "3ea3f98da6d19d2a757f08cf685978994383f7468849c173c105b8ec5f1c6d22"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_uniform_activity_frozen.json": {
+      "bytes": 9250,
+      "sha256": "462543e34dc85955c5f2e40a02472ab28c798932744a59d4dd952a64059b2734"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_uniform_activity_plastic.json": {
+      "bytes": 9255,
+      "sha256": "54dffda56f7e7670ef11e82ff89bed7cc4541f63462bfe119ad2ecc680fdeb13"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_uniform_managed.json": {
+      "bytes": 9190,
+      "sha256": "a8d4e43e4ecabbedab08535cc11d23ffffa7fd691a81a2e97514c0ba27605322"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_uniform_teacher_frozen.json": {
+      "bytes": 9243,
+      "sha256": "6cba44bc5b124251f1ff8894c6a9486ff6ec369dcfa28cdb8e485b3852afa8b3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span25_uniform_teacher_plastic.json": {
+      "bytes": 9248,
+      "sha256": "45380265630aba6cef4037c7f65cca788894d5ca8a2c02e16b81868e794d4c9a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_hetero_activity_frozen.json": {
+      "bytes": 9244,
+      "sha256": "958dbbed7b8c90201aadbd36b2b2055e51b824b2f634518c627ab94cc89690d3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_hetero_activity_plastic.json": {
+      "bytes": 9249,
+      "sha256": "d7173f4ec846c8b7c01b9d3ff9722eac2b40e6e8f72825ac5a932e9149725bf7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_hetero_managed.json": {
+      "bytes": 9184,
+      "sha256": "edfae50f5a440a4155b65998c52f56a900f628aa8ec4794253f42de269655b64"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_hetero_teacher_frozen.json": {
+      "bytes": 9237,
+      "sha256": "b819b65f7e36148dc04b18db13b11383d8a91dadbaef26fb39aaa0be77a30a39"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_hetero_teacher_plastic.json": {
+      "bytes": 9242,
+      "sha256": "64d624dc3a425e5f8444cf865e653193d1e632daba8f9c8bd82f426d33cdebea"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_uniform_activity_frozen.json": {
+      "bytes": 9250,
+      "sha256": "0cd433a18d9502210796fe7badd2dd9a2d7297f19f82fbdf1b47529d1db35c18"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_uniform_activity_plastic.json": {
+      "bytes": 9255,
+      "sha256": "a99fe4218719da9e4efddb71851472d9654e0a7a4893fd3bbbde89bd3634610d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_uniform_managed.json": {
+      "bytes": 9190,
+      "sha256": "c920f8cfbd52992282a4fa265596cd159b1a5f7cc1d7c5c96236ed2e89ba1e56"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_uniform_teacher_frozen.json": {
+      "bytes": 9243,
+      "sha256": "75a3ff2fd9fc676dd89707a0a521257e7e043124aa4cb4939992c2a08d2c5733"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span480_uniform_teacher_plastic.json": {
+      "bytes": 9248,
+      "sha256": "030417af294f3d58ca33d819496742893626a91f54e066069e60fcb12c1674b7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_hetero_activity_frozen.json": {
+      "bytes": 9243,
+      "sha256": "939ef5f25fbc6c83d9f4eb7a3fb3362aa09c06fa39174c576abc515cf357ecd7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_hetero_activity_plastic.json": {
+      "bytes": 9248,
+      "sha256": "26ff45b189c1288d8270f488ba8db8f1d61b24ec936e996c852efb938c0b47ec"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_hetero_managed.json": {
+      "bytes": 9183,
+      "sha256": "0ed3a2a068768cc9865c20915f34f22f09e88cad68ddff6ceb1d1e051f8c3628"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_hetero_teacher_frozen.json": {
+      "bytes": 9236,
+      "sha256": "d5af5906acd8aa0775434e55400ebf01a3ed272d61f6246bb6e395767e7059dc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_hetero_teacher_plastic.json": {
+      "bytes": 9241,
+      "sha256": "eb5c024c71bc36e902c9332e6adf62135453896b86329379b8d058c22da61bf8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_uniform_activity_frozen.json": {
+      "bytes": 9249,
+      "sha256": "372b2f613775aa78a86b97768a7650c1ccde0fd108d78f99a322e937ee02056d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_uniform_activity_plastic.json": {
+      "bytes": 9254,
+      "sha256": "e7aa41ccc38cfe1d2948df4356d24fe9ca46fc2d8c81d5b179a6f99fb457ccb6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_uniform_managed.json": {
+      "bytes": 9189,
+      "sha256": "4b02935e3e6aeffce9be1bdc71aa921e2b3f77196db224141cd96843cb041164"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_uniform_teacher_frozen.json": {
+      "bytes": 9242,
+      "sha256": "58872a5a873cf41c0c472857cff26e980a67abe847adfff02045f538746c0d85"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v3/span50_uniform_teacher_plastic.json": {
+      "bytes": 9247,
+      "sha256": "df1ae0660aab7bc0990e127568bb85bffab43fb5482cd61971b382c25e287171"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-v3.json": {
+      "bytes": 85992,
+      "sha256": "67c48eadd6d3ee1595b1fcc0e887679182f34f2ebc0db2a163bae4b610ecae1d"
+    }
+  },
+  "module_commits": {
+    "Bin": "5bffefd12854ea81c230a618f003b14f7c33273d",
+    "Libraries/Nmsdk-PulseLib": "c2f18108f8b6633ffda4fb0b1586b557782dfcd5",
+    "Rdk": "d65b1e3f2366f49ec998832bdd9b24c4e4a70b35"
+  },
+  "models_executed": false,
+  "publication_required_before_build": true
+}
