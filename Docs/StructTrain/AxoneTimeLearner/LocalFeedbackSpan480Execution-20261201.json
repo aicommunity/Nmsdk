@@ -1,0 +1,60 @@
+{
+  "kind": "axone_local_feedback_mechanism_execution",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "1e53c810e337c09e61a4bb54e9e0a671b110ec4a",
+  "producer_sha256": "3bd6622e2f39e99f00c4f4e0aeb33d394bb5d3c317c1f8f07f3c4a8daf034e90",
+  "models_executed": false,
+  "native_build_started": false,
+  "raw_waveforms_reaudited": false,
+  "classification_evaluated": false,
+  "threshold_bootstrap_cause_isolated": false,
+  "source_files": 1106,
+  "parsed_python": 1103,
+  "module_commits": {
+    "Bin": "23be27353e9c21738b88c209274398c46f6b4ac4",
+    "Libraries/Nmsdk-PulseLib": "19cc5d42af70bdf7f21b3c1922c4c6021df68afe",
+    "Rdk": "c77c4253b68e5858a0d18f2bf58cf7058b29623f"
+  },
+  "checks": [
+    {
+      "script": "test_local_feedback_mechanism.py",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "script": "test_feedback_mechanism_driver.py",
+      "tests": 8,
+      "passed": true
+    }
+  ],
+  "reader_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-83b4f5c7-a36f-45a5-ad68-6a486e7f0205",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134406154393748168",
+      "exit_filetime": "134406154449576919",
+      "kernel_time_100ns": "19375000",
+      "user_time_100ns": "13906250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 5.889693899953272
+  },
+  "stop_reason": null,
+  "conditions": 8,
+  "learning_windows": 960,
+  "analysis_result_sha256": "a61d028952a982aab308bd5ea307f7326e9fda7066f4cf81c42eeb5b400041a1"
+}
