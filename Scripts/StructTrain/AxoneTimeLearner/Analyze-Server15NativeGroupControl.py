@@ -1,4 +1,4 @@
-"""Join four actual native M4 controls; verify all raw rows and kernel intervals."""
+"""Join declared native M4 controls; verify raw rows and all kernel intervals."""
 import argparse
 import hashlib
 import importlib.util
@@ -42,7 +42,8 @@ def main():
             pointer=read(path); need(pointer['status']['role']==role,'native_group_pointer_role')
             return pointer,data/pointer['attempt_relative']
         pointer,execution=verify(a.execution_pointer,'analysis'); report=read(execution/'result.json')
-        names=['serial_0','parallel_0','parallel_1','parallel_2']
+        count=report.get('parallel_workers',3);need(type(count) is int and count in (3,10),'native_group_declared_worker_count')
+        names=['serial_0',*['parallel_'+str(i) for i in range(count)]]
         need(report['kind']=='axone_native_group_control_execution' and report['analysis_complete'] is True and
              report['native_controls_complete'] is True and set(report['cases'])==set(names),'native_group_actual_case_inventory')
         captures=read(execution/'group-capture.json'); directory=Path(captures['directory']).resolve(strict=True)
@@ -56,7 +57,7 @@ def main():
         state=read(directory/'groups'/report['group_id']/'state.json')
         need(group['all_owned_worker_jobs_closed'] is True and group['all_workers_completed'] is True and
              state['state']=='closed' and state['closure']['mode']=='owned_jobs_closed' and
-             all(r['pids']==[] for r in state['closure']['jobs']) and len(state['closure']['jobs'])==3,
+             all(r['pids']==[] for r in state['closure']['jobs']) and len(state['closure']['jobs'])==count,
              'native_group_outer_closure_missing')
         expected_native_id='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen'
         native_jobs=[]; intervals={}; raw_reference=None; trace_rows=[]; source=None; closure=None
@@ -115,22 +116,29 @@ def main():
             need(payloads==raw_reference,'native_group_parallel_trace_differs_from_serial')
             trace_rows.append({'case_id':case,'native_manifest_sha256':native['manifest']['sha256'],
                 'windows':9,'samples_per_window':30001,'trace_sha256':[hashlib.sha256(raw).hexdigest() for raw in payloads]})
-        need(len(set(native_jobs))==4,'native_group_reused_inner_job')
+        need(len(set(native_jobs))==count+1,'native_group_reused_inner_job')
         serial=read(execution/'serial-process/result.json')
         need(serial['all_processes_closed'] is True and serial['validity']=='valid' and serial['execution']=='completed',
              'native_group_serial_outer_job_not_closed')
         parallel=[intervals[n] for n in names[1:]]
         need(intervals['serial_0'][1]<=min(r[0] for r in parallel),'native_group_serial_reference_order')
-        need(max(r[0] for r in parallel)<min(r[1] for r in parallel),'native_group_three_native_processes_did_not_overlap')
+        need(max(r[0] for r in parallel)<min(r[1] for r in parallel),'native_group_all_declared_native_processes_did_not_overlap')
         from Scripts.StructTrain.TimeLearner.runtime import source_closure
         need(source_closure(source)==closure,'native_group_sdk_changed_during_audit')
-        result.update(analysis_complete=True,group_execution_accepted_for_m4_control=True,maximum_verified_workers=3,
-            source_commit=report['root_commit'],actual_native_cases=4,windows=36,samples_per_window=30001,
-            native_process_intervals_filetime=intervals,three_native_processes_overlapped=True,
+        result.update(analysis_complete=True,group_execution_accepted_for_m4_control=True,maximum_verified_workers=count,
+            source_commit=report['root_commit'],actual_native_cases=count+1,windows=9*(count+1),samples_per_window=30001,
+            native_process_intervals_filetime=intervals,all_declared_native_processes_overlapped=True,
             all_parallel_physical_traces_equal_serial_and_legacy=True,trace_rows=trace_rows,
             algorithm_speedup_measured=False,main_P4_P6_group_dispatch_accepted=False,
             execution_manifest_sha256=pointer['manifest']['sha256'])
-    except Exception: result['error']=traceback.format_exc()
+        serial_seconds=(intervals['serial_0'][1]-intervals['serial_0'][0])/1e7
+        group_seconds=(max(v[1] for v in parallel)-min(v[0] for v in parallel))/1e7
+        need(serial_seconds>0 and group_seconds>0,'native_group_positive_elapsed_intervals')
+        result['throughput']={'serial_native_seconds':serial_seconds,'parallel_group_native_seconds':group_seconds,
+            'parallel_windows':count*9,'serial_windows':9,'observed_window_throughput_ratio':count*serial_seconds/group_seconds,
+            'scope':'native_process_elapsed_including_startup_and_IO_not_isolated_algorithm_speed'}
+        result['three_native_processes_overlapped' if count==3 else 'ten_native_processes_overlapped']=True
+    except Exception: result.update(analysis_complete=False,error=traceback.format_exc())
     (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','maximum_verified_workers','actual_native_cases','error')}))
     return 0 if result['analysis_complete'] else 1

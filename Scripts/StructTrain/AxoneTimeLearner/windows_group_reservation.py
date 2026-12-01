@@ -56,7 +56,7 @@ def private(path):
 class GroupReservation:
     @classmethod
     def create(cls, directory, lock_file, *, disk_capacity_bytes, memory_capacity_bytes,
-               coordinator_memory_bytes, minimum_free_memory_bytes, minimum_free_disk_bytes):
+               coordinator_memory_bytes, minimum_free_memory_bytes, minimum_free_disk_bytes,maximum_workers=3):
         need(os.name == 'nt', 'group_registry_windows_required')
         directory = private(directory); lock_file = private(lock_file)
         need(not directory.exists() and directory.drive.upper() == 'E:' and lock_file.drive.upper() == 'E:' and
@@ -66,8 +66,10 @@ class GroupReservation:
             coordinator_memory_bytes=coordinator_memory_bytes,minimum_free_memory_bytes=minimum_free_memory_bytes,
             minimum_free_disk_bytes=minimum_free_disk_bytes)
         need(all(type(v) is int and 0 < v <= 2**63-1 for v in quantities.values()), 'group_registry_quantities')
+        need(type(maximum_workers) is int and 1<=maximum_workers<=10,'group_registry_maximum_workers')
         directory.mkdir(parents=True); (directory/'groups').mkdir()
-        capability = {'kind':'axone_windows_group_capability','schema_version':1,'pool_id':str(uuid.uuid4()),
+        capability = {'kind':'axone_windows_group_capability','schema_version':2,'pool_id':str(uuid.uuid4()),
+            'maximum_workers':maximum_workers,
             'directory':str(directory),'lock_file':str(lock_file),**quantities,
             'scope':'whole_worker_group_and_its_private_output_directory',
             'coordinator_limit_semantics':'polled_private_commit_not_atomic',
@@ -81,8 +83,11 @@ class GroupReservation:
         self.directory = private(directory).resolve(strict=True)
         self.capability = load(self.directory/'capability.json')
         need(self.capability['kind'] == 'axone_windows_group_capability' and
-             self.capability['schema_version'] == 1 and self.capability['directory'] == str(self.directory),
+             type(self.capability['schema_version']) is int and
+             self.capability['schema_version'] in (1,2) and self.capability['directory'] == str(self.directory),
              'group_registry_capability')
+        self.maximum_workers=3 if self.capability['schema_version']==1 else self.capability.get('maximum_workers')
+        need(type(self.maximum_workers) is int and 1<=self.maximum_workers<=10,'group_registry_maximum_workers')
         self.lock_file = private(self.capability['lock_file']); self.guard = self.lock_file.with_name(self.lock_file.name+'.group-active.json')
         self.allow_recovery = allow_recovery; self.lock = None; self.api = _Windows()
         kernel = C.WinDLL('kernel32',use_last_error=True)
@@ -138,7 +143,7 @@ class GroupReservation:
         require_no_group_reservation(self.lock_file)
         ledger = self._ledger()
         need(not any(a['state'] == 'held' for a in ledger['allocations']), 'group_registry_unresolved_allocation')
-        need(type(workers) is list and 1 <= len(workers) <= 3 and
+        need(type(workers) is list and 1 <= len(workers) <= self.maximum_workers and
              len({w['case_id'] for w in workers}) == len(workers), 'group_registry_worker_inventory')
         for w in workers:
             need(set(w) == {'case_id','python','entry','arguments','memory_bytes','maximum_processes','maximum_wall_seconds'} and

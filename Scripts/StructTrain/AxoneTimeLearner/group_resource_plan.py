@@ -45,9 +45,9 @@ def validate_profile(profile):
               'execution_enabled'}
     need(type(profile) is dict and set(profile) == fields and
          profile['kind'] == 'axone_windows_group_resource_profile' and
-         type(profile['schema_version']) is int and profile['schema_version'] == 1 and
+         type(profile['schema_version']) is int and profile['schema_version'] in (1,2) and
          profile['execution_enabled'] is False, 'group_profile_schema')
-    integer(profile['maximum_workers'], 1, 3, 'group_maximum_workers')
+    integer(profile['maximum_workers'], 1, 3 if profile['schema_version']==1 else 10, 'group_maximum_workers')
     integer(profile['native_memory_bytes'], 32*MIB, 4*GIB, 'group_native_memory')
     integer(profile['worker_tree_memory_bytes'], profile['native_memory_bytes']+256*MIB,
             9*GIB//2, 'group_worker_tree_memory')
@@ -73,9 +73,10 @@ def plan_group(profile, observation, requests):
               'available_memory_bytes', 'total_memory_bytes', 'free_disk_bytes',
               'registry_available_disk_bytes', 'physical_cores', 'observed_utc',
               'unfinished_owned_groups'}
+    if profile['schema_version']==2:fields.add('logical_processors')
     need(type(observation) is dict and set(observation) == fields and
          observation['kind'] == 'axone_windows_group_resource_observation' and
-         type(observation['schema_version']) is int and observation['schema_version'] == 1,
+         type(observation['schema_version']) is int and observation['schema_version'] == profile['schema_version'],
          'group_observation_schema')
     need(type(observation['host']) is str and observation['host'].upper() == 'AQUA3060' and
          observation['volume_serial'] == profile['volume_serial'] and
@@ -85,6 +86,9 @@ def plan_group(profile, observation, requests):
         integer(observation[key], 0, 2**63-1, 'group_observed_quantity:'+key)
     need(observation['available_memory_bytes'] <= observation['total_memory_bytes'], 'group_impossible_memory')
     cores = integer(observation['physical_cores'], 1, 1024, 'group_physical_cores')
+    cpu_slots=cores
+    if profile['schema_version']==2:
+        cpu_slots=integer(observation['logical_processors'],cores,2048,'group_logical_processors')
     need(type(observation['observed_utc']) is str and
          re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z', observation['observed_utc']),
          'group_observation_time')
@@ -127,7 +131,7 @@ def plan_group(profile, observation, requests):
         candidate_memory = memory+profile['worker_tree_memory_bytes']
         candidate_disk = disk+request['maximum_primary_bytes']+request['maximum_log_bytes']
         reasons = []
-        if len(selected) >= min(profile['maximum_workers'], cores): reasons.append('worker_or_core_limit')
+        if len(selected) >= min(profile['maximum_workers'], cpu_slots): reasons.append('worker_or_core_limit')
         if candidate_memory+profile['minimum_free_memory_bytes'] > observation['available_memory_bytes']:
             reasons.append('measured_available_memory')
         if candidate_disk+profile['minimum_free_disk_bytes'] > observation['free_disk_bytes']:
