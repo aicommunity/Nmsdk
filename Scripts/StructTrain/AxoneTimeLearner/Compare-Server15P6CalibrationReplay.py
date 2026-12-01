@@ -110,6 +110,8 @@ def main(args):
             before = old_native_folder / 'native-gate/native/AxoneAllSpansLocalM4Evaluation' / case_id
             row = actual['cases'][case_id]
             native = e.evaluation_case(data, Path(row['native_pointer']['path']), seal)
+            actual_source, _ = h.checked_source(native)
+            need(actual_source == source, 'replay_frozen_source_closure_changed')
             need(native['pointer']['manifest']['sha256'] == row['native_manifest_sha256'],
                  'replay_new_native_parent_changed')
             after = native['gate'] / 'native-gate/native/AxoneAllSpansLocalM4Evaluation' / case_id
