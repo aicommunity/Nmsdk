@@ -1,0 +1,9 @@
+{
+  "kind": "axone_source_binding_integration_analysis",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "scientific_verdict": null,
+  "model_executed": false,
+  "producer_sha256": "2b1b29ac3f9117f77acceda5373b94ba67b8aa9d03f33ec1bc051949086bce74",
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Analyze-Server15SourceBindingIntegration-0bed4987-correction-v1.py\", line 186, in main\n    recognition_reference,correction=corrected_recognition_reference(\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        args,data,adapter,helper,pointer,dendrite,dendritic_pointer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Analyze-Server15SourceBindingIntegration-0bed4987-correction-v1.py\", line 133, in corrected_recognition_reference\n    require(new['source_commit']==previous['source_commit']=='9db86b414e900878efb9d8de376d986e8d8aedd5' and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            new['runtime_fingerprint']==previous['runtime_fingerprint'] and\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            read(reference/'runtime.json')['source_closure']==read(dendrite/'runtime.json')['source_closure'],\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            'recognition_correction_previous_sdk_or_runtime_not_identical')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Analyze-Server15SourceBindingIntegration-0bed4987-correction-v1.py\", line 18, in require\n    raise RuntimeError(reason)\nRuntimeError: recognition_correction_previous_sdk_or_runtime_not_identical\n"
+}

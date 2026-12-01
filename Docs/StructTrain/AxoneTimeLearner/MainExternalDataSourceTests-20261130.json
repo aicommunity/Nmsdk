@@ -1,0 +1,28 @@
+{
+  "kind": "axone_main_windows_data_input_source_tests",
+  "schema_version": 1,
+  "complete": true,
+  "testsRun": 3,
+  "skipped": 0,
+  "errors": 0,
+  "failures": 0,
+  "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.162s\n\nOK\n",
+  "selected_tests": [
+    "Scripts.StructTrain.TimeLearner.tests.test_native_gate_inputs.NativeGateInputsTest.test_exact_captured_bytes_and_descriptor_are_retained",
+    "Scripts.StructTrain.TimeLearner.tests.test_native_gate_inputs.NativeGateInputsTest.test_source_changed_after_capture_is_not_a_successful_gate",
+    "Scripts.StructTrain.TimeLearner.tests.test_native_gate_inputs.NativeGateInputsTest.test_staged_bytes_changed_by_native_process_are_rejected"
+  ],
+  "models_executed": false,
+  "native_process_created": false,
+  "producer_sha256": "7fc4741cbdc1b3f9e2a9bd3540678d3a3d2706fab3494f6569264c92d5aefced",
+  "source_records": [
+    {
+      "path": "Scripts/StructTrain/TimeLearner/native_gate_inputs.py",
+      "sha256": "c608059327eac94b0e834739fb34123f0bc5c7b4ec2f75d558450e0adcafd0b1"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/tests/test_native_gate_inputs.py",
+      "sha256": "f7a2800a3ec9cfa8403d08dd799812abaa231e1d549f23e77fa985b76f1ed3e4"
+    }
+  ]
+}

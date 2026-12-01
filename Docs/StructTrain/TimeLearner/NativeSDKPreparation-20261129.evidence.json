@@ -1,0 +1,72 @@
+{
+  "kind": "timelearner_external_disk_native_sdk_preparation_evidence",
+  "schema_version": 1,
+  "actor_commit": "e3f66894a12b77327b50144b7c854d9c53b7932c",
+  "accepted_real_controls": {
+    "tests": 59,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "real_distinct_filesystems": true,
+    "actual_managed_units": true,
+    "strict_source_after_reverified": true,
+    "readback_files": 271,
+    "readback_bytes": 24779221
+  },
+  "metadata_manifest": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/metadata-manifest.json",
+    "size": 88125,
+    "sha256": "3dd8b51dad14525f9b542974ffe9f79ca9276368d55aa78ac714ae746189d2d0"
+  },
+  "objects": {
+    "readback_proof": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-volume-tests-readback-fr1340/readback-proof.json",
+      "size": 1699,
+      "sha256": "da64b301461925fb08eeace3d877e96f4249e24a1dd81f9734fe543175815476"
+    },
+    "accepted_terminal": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-volume-tests-readback-fr1340/1327/output/terminal.json",
+      "size": 620,
+      "sha256": "3355fbbf8b1d33b20d741cd6799380afc15ca00fa59a1b964d38dd78ad33da46"
+    },
+    "accepted_whole_group": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-volume-tests-readback-fr1340/accepted-whole-group-readback.json",
+      "size": 1213,
+      "sha256": "a15d3b662360611a4eae3ed0c1e403aaaac65323273c3d2c32af5c0851eabadf"
+    },
+    "strict_accepted_actor": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-volume-tests-readback-fr1340/accepted-actor-source-readback.json",
+      "size": 388878,
+      "sha256": "1e35e615eeaae441ec4e5469acd3301e31bbf8527483f663f9c0fea7fcacd787"
+    },
+    "declared_full_SDK_sources": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-native-SDK-AB-source-fr1299/source-declaration.json",
+      "size": 4019045,
+      "sha256": "be3c2f6c7afe21e5f42053d8b8d46cbb0510ddaf81a8e405279f670c985b8adb"
+    },
+    "native_build_live_frame": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/operations/timelearner/goal-progress-fr1342/timelearner-native-build-publication-poll-11-fr1341.json",
+      "size": 5290,
+      "sha256": "42a9f0e9f3ab683ece51c3ed480162b0b79333e88f8333fb478ac4ccb46fd106"
+    }
+  },
+  "native_build": {
+    "host": "11",
+    "attempt": "fr1335",
+    "controls": "/home/user/timelearner-refactor/controls/Native-SDK-Rs-quota-AB-fr1335",
+    "control_commit": "e2c1963ed8eb4bbf60fb3e99a5ae7a1412664feb",
+    "output": "/home/user/timelearner-refactor/readbacks/Native-SDK-Rs-quota-AB-fr1335",
+    "full_SDKs_admitted": false,
+    "actual_component_tests_executed": false,
+    "matched_scientific_AB_executed": false
+  },
+  "failed_control_attempts_preserved": [
+    1311,
+    1314,
+    1319,
+    1322
+  ],
+  "failed_source_copy_attempt_preserved": 1332,
+  "scope": "Infrastructure controls and preparation only; the 162 controller tests are a separate acceptance; no scientific admission",
+  "scientific_verdict": null
+}

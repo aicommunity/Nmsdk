@@ -1,0 +1,151 @@
+{
+  "kind": "axone_main_training_reader_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_execution_verified": false,
+  "main_condition_training_executed": false,
+  "source_root_commit": "0faa1724c37db1923608010fa8aabf6e21a9f2f2",
+  "producer_sha256": "683dc16e4934434067601b64ee0a9a6ed508cf460fd4ae5f868b454d111b32f0",
+  "receiver_reference": {
+    "reference_sha256": "8a98fa066ba8f0dc7b9529f2eaf5937b6a84d70045720c8f916a4f7b7a174341",
+    "identical_typed_nodes": 44,
+    "scope": "all receiver nodes, classes, parameters, frequency and child order; boundary links checked by native adapter"
+  },
+  "closed_pilot_regression": {
+    "case": "span25_c25pf_ns_b128",
+    "state": "Exact",
+    "presentations": 14,
+    "completed_observations": 14,
+    "exact": true,
+    "physical_negative_observation": false,
+    "delay_edits": 3,
+    "normalization_edits": 0,
+    "report_sha256": "c66dd1186f5df0e39e16910808609b4c149490c8ef9dac96392debf91feb041a",
+    "audit_scope": "accepted_canonical_regression",
+    "normalization": "synapse_count",
+    "tolerances": [
+      0.0,
+      0.01,
+      0.0001
+    ],
+    "final_revision": "255bba66fb4999d63063e74f23808aa7eb44d59dac30758a88dd7b18df89aae7",
+    "initial_parameters": [
+      {
+        "delay_ticks": 40,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 40,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 40,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 40,
+        "synapses": 1,
+        "resistance": 86000000.0
+      }
+    ],
+    "final_parameters": [
+      {
+        "delay_ticks": 540,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 455,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 293,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "delay_ticks": 40,
+        "synapses": 1,
+        "resistance": 86000000.0
+      }
+    ]
+  },
+  "closed_pilot_archive": {
+    "sha256": "1558ddc437bfea13e6a006d7f900a0a8b8af4d989eb262ff0af377a81cb7cb33",
+    "typed_graph_sha256": "7a895786dd2ed2d0d783b750a7e574e15e743752ccbf686c1ab6d9b137d641f1",
+    "nodes": 178,
+    "class_images": 39,
+    "matches_final_training_nodes": true,
+    "training_attested": false,
+    "dynamic_checkpoint": false,
+    "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+  },
+  "semantic_archive_mutations": [
+    {
+      "name": "wrong_final_physics",
+      "rejected": true,
+      "reason": "main_archive_not_final_training_physics"
+    },
+    {
+      "name": "wrong_lineage",
+      "rejected": true,
+      "reason": "main_archive_schema_digest_or_lineage"
+    },
+    {
+      "name": "changed_reference_resistance",
+      "rejected": true,
+      "reason": "main_initial_receiver_differs_from_accepted_reference"
+    }
+  ],
+  "counter_mutation": {
+    "rejected": true,
+    "reason": "pilot_primary_presentation_count"
+  },
+  "source_domain_fixtures": {
+    "domains": 260,
+    "normalizers": {
+      "ns": 130,
+      "rs": 130
+    },
+    "unbound_prototypes_rejected": 260,
+    "synthetic_binding_scope": "domain validation only; no executable configurations published",
+    "mutation_controls": [
+      {
+        "case": "axone_span100_c1000pf_ns_canonical_b128",
+        "mutation": "delay",
+        "rejected": true
+      },
+      {
+        "case": "axone_span100_c1000pf_ns_canonical_b128",
+        "mutation": "normalizer",
+        "rejected": true
+      },
+      {
+        "case": "axone_span100_c1000pf_ns_canonical_b2048",
+        "mutation": "delay",
+        "rejected": true
+      },
+      {
+        "case": "axone_span100_c1000pf_ns_canonical_b2048",
+        "mutation": "normalizer",
+        "rejected": true
+      },
+      {
+        "mutation": "rs_range",
+        "rejected": true,
+        "reason": "main_invalid_explicit_domain"
+      },
+      {
+        "mutation": "pilot_relative_tolerance_in_main",
+        "rejected": true,
+        "reason": "main_domain_does_not_match_preregistered_matrix"
+      }
+    ]
+  },
+  "wrong_real_native_gate_rejected": true
+}

@@ -1,0 +1,106 @@
+{
+  "kind": "axone_shared_delay_authority_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "native_tests_executed": false,
+  "root_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+  "producer_sha256": "b059b1f4a0e3a5a5f8a6b31405f9d169542d79fae9cbfafba1fef0cf47d1c83c",
+  "checks": [
+    {
+      "id": "reproduce_native_contract_exact_bytes",
+      "passed": true
+    },
+    {
+      "id": "all_22_actual_cpp_cases_declared_and_accepted_by_gate_parser",
+      "passed": true
+    },
+    {
+      "id": "all_native_contract_code_records_match_exact_published_blobs",
+      "passed": true
+    }
+  ],
+  "python_ast_checked": 3,
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_shared_delay_authority_contract.py",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 4237,
+      "sha256": "4f52aaeb737f09b9fb1f5c592ed22359ffb288bd4302ff4f791af7195631ccdc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15SharedAuthoritySource.py",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 6065,
+      "sha256": "b059b1f4a0e3a5a5f8a6b31405f9d169542d79fae9cbfafba1fef0cf47d1c83c"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 28064,
+      "sha256": "a716a79d8f28930d47038b24fa2f438d29438171f496ca8b2b243cff95b94c73"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 24207,
+      "sha256": "b85d1fb723aacff918fa44e54595949c5e97c0265307bf24ef222e25c44bb6c8"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 5539,
+      "sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "repository_commit": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+      "bytes": 2160,
+      "sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "repository_commit": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+      "bytes": 3381,
+      "sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "repository_commit": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+      "bytes": 46359,
+      "sha256": "09e034f51b6d002997c6e4a61f38896d78c8ac4b33cc4a263e5d40bbb07b82f5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.h",
+      "repository_commit": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+      "bytes": 1225,
+      "sha256": "50265d06d9b4a23194f72ef4e605862afdb563db757ff54fa9cfa43b23f40804"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.cpp",
+      "repository_commit": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+      "bytes": 3598,
+      "sha256": "fac6234b34c7b01fc92aa5b62707782a624ee071e39ea79180b95b7d48cd2e18"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "repository_commit": "f4c0d6fb7b220c462e4fd489038738fc84f26fc2",
+      "bytes": 24431,
+      "sha256": "240b0c784e685f53c7cc47f5dd893a57bc5dc737e08e4dcf72d8ee6fe013efce"
+    }
+  ],
+  "source_modules": {
+    "Bin": "6753b2998af3971049ef4c069ff958df82711e2a",
+    "Libraries/Nmsdk-PulseLib": "f4945af14dbfc157e02bd4212ab8534ffc1539ee",
+    "Rdk": "1f67e7d95e2df827416427dc0ba27af68043ad88"
+  },
+  "contract": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-shared-delay-authority-v1.json",
+    "bytes": 4720,
+    "sha256": "3f9847c72285a83ebfaba80d27a9bb5175e7f6a5527e0ebaa767e7efbfa38ea4"
+  },
+  "native_case_count": 22,
+  "actual_native_cases_completed": 0,
+  "production_status": "uncompiled child branch; this record proves declaration consistency only"
+}

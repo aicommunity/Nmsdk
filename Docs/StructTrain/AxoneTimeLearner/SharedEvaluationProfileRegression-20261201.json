@@ -1,0 +1,175 @@
+{
+  "kind": "axone_main_pipeline_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "c682de07e27db4ca4cd360c1aaf2d3b871244ee1",
+  "models_executed": false,
+  "native_build_started": false,
+  "runtime_conditions_bound": 0,
+  "scientific_matrix_complete": false,
+  "producer_sha256": "97d1d98b35504778a401e35bcbcb8c55ae6432706cf2c9a26c554c47a74deda5",
+  "queued_profile_compatibility": {
+    "queued_root": "2e062a6f901144f91a81a82396f0f8a24e550445",
+    "Cpp_records": 51,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "ee3da5ae934aadf795860f678c22de288501d24d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "native_admission_executed_by_this_check": false
+  },
+  "native_admission_fixture_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\mga-c682de07-01",
+  "native_admission_registries": 10,
+  "native_admission_closed_groups": 10,
+  "actual_scientific_group_cases_executed": 0,
+  "positive_scientific_group_admission_exercised": false,
+  "module_commits": {
+    "Bin": "5331a4d7e12165c15e163c348c35be9ddde82fee",
+    "Libraries/Nmsdk-PulseLib": "e3f5ec27e23888e097d7889aa7897f117ad3668a",
+    "Rdk": "3d0ab47697a4cb56604780b037a91a8aa23544ea"
+  },
+  "source_files": 2301,
+  "python_AST_files": 890,
+  "checks": [
+    {
+      "script": "test_main_analysis_storage.py",
+      "passed": true,
+      "tests": 16,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_phase_dispatch.py",
+      "passed": true,
+      "tests": 10,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_execution.py",
+      "passed": true,
+      "tests": 16,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_matrix_dispatch.py",
+      "passed": true,
+      "tests": 16,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_matrix_publication.py",
+      "passed": true,
+      "tests": 16,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_native_input_bundle.py",
+      "passed": true,
+      "tests": 21,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_group_admission.py",
+      "passed": true,
+      "tests": 24,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_native_group_admission.py",
+      "passed": true,
+      "tests": 10,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_native_group.py",
+      "passed": true,
+      "tests": 24,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "test_main_group_publication.py",
+      "passed": true,
+      "tests": 20,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "Validate-Server15MainMatrix.ps1",
+      "passed": true,
+      "PowerShell_syntax_only": true,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "Launch-Server15MainMatrix.ps1",
+      "passed": true,
+      "PowerShell_syntax_only": true,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "Validate-Server15MainGroupMatrix.ps1",
+      "passed": true,
+      "PowerShell_syntax_only": true,
+      "neuronal_models_executed": false
+    },
+    {
+      "script": "Launch-Server15MainGroupMatrix.ps1",
+      "passed": true,
+      "PowerShell_syntax_only": true,
+      "neuronal_models_executed": false
+    }
+  ],
+  "service_jobs": [
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-def2f36d-a0fa-4182-b145-e8a285b11cca",
+      "all_processes_closed": true,
+      "execution": "cancelled",
+      "validity": "valid",
+      "returncode": 1460,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406006202618785",
+        "exit_filetime": "134406006202698519",
+        "kernel_time_100ns": "0",
+        "user_time_100ns": "0"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "cancelled",
+      "wall_seconds": 0.01673500001197681
+    },
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-63a95a0e-54db-47f4-b583-b470efd01c31",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406006201411993",
+        "exit_filetime": "134406006202264840",
+        "kernel_time_100ns": "156250",
+        "user_time_100ns": "468750"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 0.1194334999890998
+    }
+  ],
+  "actual_main_cases_executed": 0,
+  "source_declaration": {
+    "bytes": 627394,
+    "sha256": "d848ab9637829a370b7d9785812dbfeb3f3b8f960ead3c2ea10f048bb9a1dfcf"
+  }
+}

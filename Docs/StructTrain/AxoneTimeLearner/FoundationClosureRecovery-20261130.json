@@ -1,0 +1,117 @@
+﻿{
+    "kind":  "foundation_closure_summary",
+    "schema_version":  1,
+    "recorded_utc":  "2026-11-30T12:18:37.5360847Z",
+    "native_models_replayed":  false,
+    "build_repeated":  false,
+    "native_expected_cases":  143,
+    "native_checks_passed":  true,
+    "source_analysis_complete":  false,
+    "source_analysis_failure":  "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\6d672d96\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15SourceBindingIntegration.py\", line 211, in main\n    raw, prior = (gate / relative).read_bytes(), (dendrite / relative).read_bytes()\n                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 625, in read_bytes\n    with self.open(mode=\u0027rb\u0027) as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \u0027E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\NativeChecks\\\\passive-transfer-full-9db86b41-01\\\\native-gate\\\\native-composite\\\\package6-recognition\\\\classic\\\\whole-target-trial.json\u0027\n",
+    "passive_analysis_complete":  true,
+    "passive_audited_scope_cases":  36,
+    "passive_actual_samples_checked":  600020,
+    "integration_analysis_complete":  false,
+    "integration_accepted":  false,
+    "records":  [
+                    {
+                        "id":  "prepare-6d672d96-01",
+                        "pointer_sha256":  "736c2c9368d365044fe24c2a5d34714bbe31d61b4cc1fc6b9a747ba2e3627477",
+                        "manifest_sha256":  "c20186d5d105380cee1d0094a056e3a900087dd5cf1b29454cc54a3ad6588e61",
+                        "file_count":  3,
+                        "status":  {
+                                       "role":  "setup",
+                                       "entrypoint_completed":  true,
+                                       "process_closure":  "not_captured_by_native_job_backend",
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  29704
+                    },
+                    {
+                        "id":  "build-6d672d96-01",
+                        "pointer_sha256":  "97ee0a78d99b79dc22b517940d92bc5a05aa424162de3f9012ee301830e50c72",
+                        "manifest_sha256":  "a673ee915727bebb1c2fdd6e306f74477887967be1e6f0122016e63e5b5cc39a",
+                        "file_count":  12,
+                        "status":  {
+                                       "role":  "build",
+                                       "entrypoint_completed":  true,
+                                       "configure_exit":  0,
+                                       "build_exit":  0,
+                                       "deployment_exit":  0,
+                                       "process_closure":  "not_captured_by_native_job_backend",
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  233117
+                    },
+                    {
+                        "id":  "foundation-smoke-6d672d96-01",
+                        "pointer_sha256":  "5342aac25d8b29c41c602bceafd9b77def582eaacd08c632e58f49a9179cbf86",
+                        "manifest_sha256":  "7bffb0b7dc1e77930b05683a215ad9e57f771a7e07aaa16beb1ab97c73575779",
+                        "file_count":  28,
+                        "status":  {
+                                       "role":  "native",
+                                       "process_closure":  "bound_windows_job_closed",
+                                       "process_evidence":  {
+                                                                "execution":  "completed",
+                                                                "validity":  "valid",
+                                                                "runtime_provenance":  "loaded_files_captured",
+                                                                "cooperative_capture":  "completed"
+                                                            },
+                                       "complete":  true,
+                                       "validity":  "valid",
+                                       "assertion_status":  "passed",
+                                       "native_checks_passed":  true,
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  133385
+                    },
+                    {
+                        "id":  "foundation-full-6d672d96-01",
+                        "pointer_sha256":  "5a00c57aecb01afff86b5a2aaf239741d40743cc3198231b8982edcdd201b650",
+                        "manifest_sha256":  "7e132134f98c39bccf5f0eb016215de6ab3e153c8e1750181ac651931a9283d9",
+                        "file_count":  628,
+                        "status":  {
+                                       "role":  "native",
+                                       "process_closure":  "bound_windows_job_closed",
+                                       "process_evidence":  {
+                                                                "execution":  "completed",
+                                                                "validity":  "valid",
+                                                                "runtime_provenance":  "loaded_files_captured",
+                                                                "cooperative_capture":  "completed"
+                                                            },
+                                       "complete":  true,
+                                       "validity":  "valid",
+                                       "assertion_status":  "passed",
+                                       "native_checks_passed":  true,
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  148095941
+                    },
+                    {
+                        "id":  "foundation-full-6d672d96-01-source-analysis-01",
+                        "pointer_sha256":  "443ab62faf634c5e8db7fbba45428eb77d354559ea024f26b40b255da8b72716",
+                        "manifest_sha256":  "21004dca1c71cd57257add8fd280d26cb2cb61f7737e5a65508e3af6a4e29ade",
+                        "file_count":  3,
+                        "status":  {
+                                       "role":  "analysis",
+                                       "analysis_complete":  false,
+                                       "process_closure":  "not_captured_for_auxiliary_analysis_process",
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  16900
+                    },
+                    {
+                        "id":  "foundation-full-6d672d96-01-passive-analysis-01",
+                        "pointer_sha256":  "705b8d92a46baa455b2bf057c65733eb50c644ca202b7cedddc3e7b19d13665e",
+                        "manifest_sha256":  "c98e2b1bab7f43e993dae0387707beb399045a6930eaf3564daa8943390a4225",
+                        "file_count":  3,
+                        "status":  {
+                                       "role":  "analysis",
+                                       "analysis_complete":  true,
+                                       "process_closure":  "not_captured_for_auxiliary_analysis_process",
+                                       "scientific_verdict":  null
+                                   },
+                        "total_bytes":  95470
+                    }
+                ]
+}

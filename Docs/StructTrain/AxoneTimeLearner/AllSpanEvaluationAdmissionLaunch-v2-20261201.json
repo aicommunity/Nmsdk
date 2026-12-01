@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$output=\u0027C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-admission-02\u0027\n$state=@{kind=\u0027axone_all_span_local_evaluation_admission_sequence\u0027;schema_version=1;root_commit=\u002773fcb55b2439c7c1717393b53e7c42ffbcd570a6\u0027;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15AllSpanLocalEvaluationAdmission-v2.ps1\u0027 -RootCommit \u002773fcb55b2439c7c1717393b53e7c42ffbcd570a6\u0027 -SealSha256 \u0027e9323425f10312ab38030d2f41be6807cbdd295295ce57ae844b64311ecb3a27\u0027 *\u003e \"$output\\controller.log\"\n    $state.complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_all_span_local_evaluation_admission_launch",
+    "seal_sha256":  "e9323425f10312ab38030d2f41be6807cbdd295295ce57ae844b64311ecb3a27",
+    "process_id":  14872,
+    "root_commit":  "73fcb55b2439c7c1717393b53e7c42ffbcd570a6",
+    "process_creation_utc":  "2026-11-30T22:21:56.1709760Z",
+    "producer_sha256":  "209f32cda1a5a1d43082e2a150577c7f4d57186576165ca300e49aa8667d8a23",
+    "launch_producer_sha256":  "76612fae093631ceae28f9ec326ea50e5479f5274b8e22883e4a7a45cc83a061"
+}
