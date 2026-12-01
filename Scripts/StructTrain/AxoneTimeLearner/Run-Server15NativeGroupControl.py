@@ -1,4 +1,4 @@
-"""One serial and three parallel M4 controls, with separate immutable evidence."""
+"""One serial and the declared parallel M4 controls with separate evidence."""
 from __future__ import annotations
 import argparse
 from contextlib import redirect_stdout
@@ -47,7 +47,9 @@ def seal_attempt(adapter,data,attempt,role):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','runtime','cache','data-root','output'): parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--root-commit',required=True); args=parser.parse_args(); sys.dont_write_bytecode=True
+    parser.add_argument('--root-commit',required=True)
+    parser.add_argument('--plan-workspace-path',default=BASE+'P5/native-group-control-v1/plan.json')
+    args=parser.parse_args(); sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060','native_control_server15_required')
     source=args.source_root.resolve(strict=True); runtime=args.runtime.resolve(strict=True); cache=args.cache.resolve(strict=True)
     data=args.data_root.resolve(strict=True); out=args.output.resolve(); short=args.root_commit[:8]
@@ -60,9 +62,13 @@ def main():
         'scientific_group_execution_accepted':False,'independent_group_audit_complete':False,
         'auxiliary_controller_process_closure_captured':False,'cases':{}}
     try:
-        plan_path=source/(BASE+'P5/native-group-control-v1/plan.json'); plan=load(plan_path)
-        need(plan['runtime_execution_allowed'] is True and plan['case_ids']==['serial_0','parallel_0','parallel_1','parallel_2'],
-             'native_control_four_declared_cases')
+        need(args.plan_workspace_path in (BASE+'P5/native-group-control-v1/plan.json',BASE+'P5/native-group-ten-control-v1/plan.json'),
+            'native_control_known_plan')
+        plan_path=source/args.plan_workspace_path; plan=load(plan_path)
+        count=plan.get('parallel_workers',3);need(type(count) is int and count in (3,10),'native_control_worker_count')
+        need(plan['runtime_execution_allowed'] is True and plan['case_ids']==['serial_0',*['parallel_'+str(i) for i in range(count)]],
+             'native_control_declared_cases')
+        result['parallel_workers']=count;total=count+1
         protocol_path=source/plan['protocol_workspace_path']; recipe=load(protocol_path)
         need(recipe['protocol_id']=='P5-local-m4-observer-control-v3','native_control_protocol')
         adapter=module(source/(SCRIPTS+'Seal-Server15Attempt.py'),'native_control_execution_sealer')
@@ -72,11 +78,11 @@ def main():
              pool.capability['volume_serial']==marker['volume_serial'],'native_control_capacity_policy')
         limits=recipe['execution_limits']; amount=limits['maximum_primary_bytes']+1024**3
         with pool.transaction() as connection: quantity=pool.quantities(connection)
-        need(quantity['capacity_bytes']-quantity['reserved_bytes']-quantity['committed_bytes']>=4*amount,
+        need(quantity['capacity_bytes']-quantity['reserved_bytes']-quantity['committed_bytes']>=total*amount,
              'native_control_total_primary_quantity')
         base_inventory=inventory(runtime); runtime_bytes=sum(r['bytes'] for r in base_inventory.values())
-        need(4*runtime_bytes<=plan['maximum_runtime_copy_bytes'] and
-             shutil.disk_usage(data).free>=plan['minimum_free_bytes']+4*amount+4*runtime_bytes+plan['group_metadata_reserved_bytes'],
+        need(total*runtime_bytes<=plan['maximum_runtime_copy_bytes'] and
+             shutil.disk_usage(data).free>=plan['minimum_free_bytes']+total*amount+total*runtime_bytes+plan['group_metadata_reserved_bytes'],
              'native_control_aggregate_disk_preflight')
         requests={}; specs={}; runtime_records={}
         for case in plan['case_ids']:
@@ -132,9 +138,9 @@ def main():
         registry=GroupReservation.create(data/'GroupWorkers'/('ngc-'+short+'-01'),data/'Locks'/'native-worker.lock',
             disk_capacity_bytes=plan['group_metadata_capacity_bytes'],memory_capacity_bytes=plan['group_memory_capacity_bytes'],
             coordinator_memory_bytes=plan['coordinator_memory_bytes'],minimum_free_memory_bytes=plan['minimum_free_memory_bytes'],
-            minimum_free_disk_bytes=plan['minimum_free_bytes'])
+            minimum_free_disk_bytes=plan['minimum_free_bytes'],maximum_workers=count)
         workers=[]
-        for i in range(3):
+        for i in range(count):
             case='parallel_'+str(i)
             workers.append(dict(case_id=case,python=str(Path(sys.executable).resolve()),entry=str(entry),
                 arguments=['--request',str(requests[case]),'--native-group-ticket','../native-'+str(i)+'.json'],
@@ -142,11 +148,11 @@ def main():
                 maximum_wall_seconds=plan['worker_maximum_wall_seconds']))
         with registry:
             with GroupRun(registry,workers,plan['group_metadata_reserved_bytes'],before_workers=lambda r,m:
-                prepare_tickets(r,m,{k:specs[k] for k in ('parallel_0','parallel_1','parallel_2')})) as run:
+                prepare_tickets(r,m,{k:specs[k] for k in ['parallel_'+str(i) for i in range(count)]})) as run:
                 group_result=run.wait()
             need(group_result['all_workers_completed'] is True,'native_control_parallel_outer_job_failed')
         write(out/'group-run.json',group_result)
-        for i in range(3): audit('parallel_'+str(i),run.workers['parallel_'+str(i)].output)
+        for i in range(count): audit('parallel_'+str(i),run.workers['parallel_'+str(i)].output)
         captured=[]
         for path in sorted(registry.directory.rglob('*')):
             if path.is_file(): captured.append(record(path))
@@ -155,7 +161,7 @@ def main():
              'native_control_runtime_changed_after_execution')
         result.update(analysis_complete=True,native_controls_complete=True,group_id=run.manifest['group_id'],
             group_registry=str(registry.directory),group_capture=record(out/'group-capture.json'),
-            serial_outer_job=record(serial.output/'result.json'),cases_complete=4,windows_per_case=9)
+            serial_outer_job=record(serial.output/'result.json'),cases_complete=total,windows_per_case=9)
     except Exception: result['error']=traceback.format_exc()
     write(out/'result.json',result)
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','cases_complete','native_controls_complete','error')}))

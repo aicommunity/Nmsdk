@@ -67,10 +67,13 @@ def main():
     parser.add_argument('--qualification-output',type=Path,required=True)
     parser.add_argument('--native-group-admission',action='store_true',help='Add metadata/kernel slot checks; never run native models.')
     parser.add_argument('--native-group-control',action='store_true',help='Prepare bounded real-control configs; still execute no models.')
+    parser.add_argument('--ten-workers',action='store_true',help='Qualify ten real service workers and prepare eleven neural controls.')
     args = parser.parse_args(); sys.dont_write_bytecode = True
+    if args.ten_workers:args.native_group_control=True
     if args.native_group_control: args.native_group_admission=True
     branch = 'work/axone_timelearner/57-native-group-admission' if args.native_group_admission else BRANCH
     if args.native_group_control: branch='work/axone_timelearner/58-native-group-control'
+    if args.ten_workers:branch='work/axone_timelearner/74-ten-worker-control'
     own = list(OWN)
     if args.native_group_admission:
         own += [SCRIPTS+n for n in ('native_group_admission.py','native_group_probe.py','test_native_group_admission.py',
@@ -84,6 +87,9 @@ def main():
             'Validate-Server15NativeGroupControl.ps1','Launch-Server15NativeGroupControl.ps1')]
         own += ['Docs/StructTrain/AxoneTimeLearner/NativeGroupControlProtocol.ru.md',
                 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-control-source-v1/plan.json']
+    if args.ten_workers:
+        own += [SCRIPTS+'test_ten_worker_group.py','Docs/StructTrain/AxoneTimeLearner/TenWorkerExecutionProtocol.ru.md',
+            'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-ten-control-source-v1/plan.json']
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}',args.root_commit),
          'coordinator_source_server_and_commit')
     out = args.output.resolve(); primary = args.qualification_output.resolve()
@@ -139,6 +145,8 @@ def main():
         worker_root = primary/'owned-worker-regression-fixtures'; worker_root.mkdir()
         environment = dict(os.environ,AXONE_GROUP_COORDINATOR_TEST_ROOT=str(coordinator_root),
                            AXONE_OWNED_WORKER_TEST_ROOT=str(worker_root))
+        if args.ten_workers:
+            ten_root=primary/'ten-worker-fixtures';ten_root.mkdir();environment['AXONE_TEN_WORKER_TEST_ROOT']=str(ten_root)
         suites = [('coordinator','test_windows_group_coordinator.py',12),
                   ('owned_worker','test_windows_owned_worker.py',15 if args.native_group_admission else 11),
                   ('resource_plan','test_group_resource_plan.py',18)]
@@ -159,6 +167,7 @@ def main():
             environment.update(AXONE_NATIVE_CONTROL_DATA_TEST_ROOT=str(control_data),
                                AXONE_NATIVE_CONTROL_CAPACITY_TEST_ROOT=str(control_capacity))
             suites.append(('control_quota','test_native_group_control_gate.py',6))
+        if args.ten_workers:suites.append(('ten_workers','test_ten_worker_group.py',10))
         for label,filename,expected in suites:
             run = subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/filename),'-v'],
                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=environment,timeout=180,
@@ -182,6 +191,12 @@ def main():
             allocations += [a for p in native_ledgers for a in json.loads(p.read_bytes())['allocations']]
             result['native_admission_registries'] = len(native_ledgers)
         need(all(a['state'] == 'closed' for a in allocations),'coordinator_fixture_reservation_still_held')
+        if args.ten_workers:
+            observed=json.loads((ten_root/'ten-overlap/observed-ten-worker-closure.json').read_bytes())
+            need(observed['all_workers_completed'] is True and observed['all_owned_worker_jobs_closed'] is True and
+                len(observed['workers'])==10,'ten_worker_actual_service_closure')
+            result.update(actual_simultaneous_service_workers=10,ten_service_worker_proof=record(ten_root/'ten-overlap/observed-ten-worker-closure.json'),
+                ten_neural_workers_executed=False)
         if args.native_group_control:
             syntax=primary/'parse-powershell.ps1'
             syntax.write_text("param([string]$Path)\n$tokens=$null;$errors=$null\n"+
@@ -195,8 +210,8 @@ def main():
                 (primary/(name+'.parse.stderr.log')).write_bytes(parsed.stderr)
                 need(parsed.returncode==0,'native_control_powershell_syntax:'+name); checked.append(name)
             generator=module(source/SCRIPTS/'native_group_control_source.py','Scripts.StructTrain.AxoneTimeLearner.native_control_source_generator')
-            generated=generator.generate(ROOT,args.root_commit,DATA,out/'generated',git,own)
-            repeated=generator.generate(ROOT,args.root_commit,DATA,out/'repeat',git,own)
+            generated=generator.generate(ROOT,args.root_commit,DATA,out/'generated',git,own,ten_workers=args.ten_workers)
+            repeated=generator.generate(ROOT,args.root_commit,DATA,out/'repeat',git,own,ten_workers=args.ten_workers)
             need(generated==repeated,'native_control_generation_metadata_repeat')
             need(all((out/'generated'/r['workspace_path']).read_bytes()==(out/'repeat'/r['workspace_path']).read_bytes()
                      for r in generated['generated']),'native_control_generation_bytes_repeat')

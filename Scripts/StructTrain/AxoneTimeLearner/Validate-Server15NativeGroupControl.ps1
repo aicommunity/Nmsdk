@@ -1,13 +1,15 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SealSha256
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SealSha256,
+    [switch]$TenWorkers
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe';$archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-native-group-control-v1.py"
+if($TenWorkers){$seal="$control\Seal-Server15Attempt-ten-worker-control-v1.py"}
 $initializer="$control\Initialize-Server15-managed-v3.ps1"
 if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'Native group archive adapter changed'}
 if((Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6BBC4B46DD28E18E414DC5A691719CD8069DBD26'){throw 'Initializer changed'}
@@ -15,25 +17,50 @@ $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_
 $env:GIT_CONFIG_KEY_1='maintenance.auto';$env:GIT_CONFIG_VALUE_1='false';$env:GIT_OPTIONAL_LOCKS='0'
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+$env:PATH
 $previous="$control\arbor-attachment-engineering-04";$deadline=[DateTime]::UtcNow.AddDays(7)
+$sequence='native-group-control-01';$branch='work/axone_timelearner/58-native-group-control'
+if($TenWorkers){$previous="$control\trained-arbor-admission-01";$sequence='native-group-ten-control-01';$branch='work/axone_timelearner/74-ten-worker-control'}
 function Set-ControlPhase([string]$Phase){
     @{phase=$Phase;root_commit=$RootCommit;observed_utc=[DateTime]::UtcNow.ToString('o')}|
-        ConvertTo-Json|Set-Content -LiteralPath "$control\native-group-control-01\progress.json" -Encoding UTF8
+        ConvertTo-Json|Set-Content -LiteralPath "$control\$sequence\progress.json" -Encoding UTF8
 }
 Set-ControlPhase 'waiting_engineering_predecessor'
 while($true){
     $prior=Get-Content -LiteralPath "$previous\state.json" -Raw|ConvertFrom-Json
     $owner=Get-Content -LiteralPath "$previous\launch.json" -Raw|ConvertFrom-Json
-    if($prior.root_commit -ne '2e062a6f901144f91a81a82396f0f8a24e550445' -or
+    if($TenWorkers -and ($owner.process_id -ne 16508 -or $owner.process_creation_utc -ne '2026-12-01T05:58:50.9309030Z')){throw 'Trained-arbor resource predecessor replaced'}
+    $expectedRoot='2e062a6f901144f91a81a82396f0f8a24e550445'
+    if($TenWorkers){$expectedRoot='79f35f27e9b072db006e776e015759c3a994beba'}
+    if($prior.root_commit -ne $expectedRoot -or
        $prior.process_id -ne $owner.process_id -or $owner.root_commit -ne $prior.root_commit){throw 'Engineering predecessor replaced'}
     $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
     if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'Engineering PID reused'}
     if($prior.finished -eq $true -and !$process){
-        if($prior.complete -ne $true -or $prior.m4_independent_analysis_complete -ne $true){throw 'Engineering predecessor did not pass; no group SDK started'}
+        if(!$TenWorkers -and ($prior.complete -ne $true -or $prior.m4_independent_analysis_complete -ne $true)){throw 'Engineering predecessor did not pass; no group SDK started'}
         break
     }
     if(!$process -and $prior.finished -ne $true){throw 'Engineering owner disappeared without terminal state'}
     if([DateTime]::UtcNow -gt $deadline){throw 'Engineering predecessor is still live; no group SDK started'}
     Start-Sleep -Seconds 15
+}
+if($TenWorkers){
+    # P4 binds first, then waits for publication without holding the common lock.
+    # Keep its publication pending until this ten-worker control has closed.
+    Set-ControlPhase 'waiting_for_main_publication_checkpoint'
+    while($true){
+        $p4="$control\main-matrix-control-01"
+        $state=Get-Content -LiteralPath "$p4\state.json" -Raw|ConvertFrom-Json
+        $owner=Get-Content -LiteralPath "$p4\launch.json" -Raw|ConvertFrom-Json
+        if($owner.process_id -ne 12740 -or $owner.process_creation_utc -ne '2026-12-01T09:28:13.3991380Z' -or
+           $owner.root_commit -ne '238176f69beb53f34c6f056a51d43bc3f0ebb83d'){throw 'Main publication owner replaced'}
+        $live=Get-CimInstance Win32_Process -Filter 'ProcessId=12740'
+        if($live -and $live.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){throw 'Main publication PID reused'}
+        if($state.finished -eq $true -and !$live){break}
+        if(!$live){throw 'Main publication owner missing without terminal state'}
+        $phase=Get-Content -LiteralPath "$p4\progress.json" -Raw|ConvertFrom-Json
+        if($phase.phase -eq 'waiting_for_publication' -and !(Test-Path -LiteralPath "$p4\publication.json")){break}
+        if([DateTime]::UtcNow -gt $deadline){throw 'Main publication checkpoint wait expired'}
+        Start-Sleep -Seconds 15
+    }
 }
 $short=$RootCommit.Substring(0,8);$sdk="C:\Projects\nmsdk-axone-sdks\$short"
 $build="C:\Projects\nmsdk-axone-builds\$short-release-01";$runtime="$data\Runtime\$short-release-01"
@@ -50,7 +77,7 @@ try {
     if((Get-Volume -DriveLetter E).SizeRemaining -lt 80GB){throw 'Reserve 80 GiB on E before controls'}
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch 'work/axone_timelearner/58-native-group-control' -ModuleWorkBranch 'work/axone_timelearner/58-native-group-control'
+            -RootBranch $branch -ModuleWorkBranch $branch
         if($LASTEXITCODE){throw 'Native group SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         & "$sdk\Scripts\StructTrain\AxoneTimeLearner\Build-Server15.ps1" -Action all `
@@ -75,8 +102,10 @@ try {
     }
     $execution="$data\Experiments\native-group-control-$short-execution-01"
     Set-ControlPhase 'serial_and_parallel_controls'
+    $plan='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-control-v1/plan.json'
+    if($TenWorkers){$plan='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-ten-control-v1/plan.json'}
     & $python -I -S -B "$sdk\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGroupControl.py" `
-        --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" --root-commit $RootCommit --data-root $data --output $execution
+        --source-root $sdk --runtime $runtime --cache "$build\CMakeCache.txt" --root-commit $RootCommit --data-root $data --output $execution --plan-workspace-path $plan
     $executionExit=$LASTEXITCODE
     if(!(Test-Path -LiteralPath "$execution\result.json")){throw 'Native group execution has no terminal record'}
     Copy-Item -LiteralPath $PSCommandPath -Destination "$execution\controller-producer.ps1"

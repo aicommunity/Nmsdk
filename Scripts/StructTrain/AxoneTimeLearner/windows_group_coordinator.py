@@ -1,4 +1,4 @@
-"""Run up to three owned Python workers under one durable host reservation.
+"""Run the declared worker count under one durable host reservation.
 
 No native/scientific dispatch is admitted by this module. The scientific
 adapter must still preserve claims, per-condition quotas, runtime provenance,
