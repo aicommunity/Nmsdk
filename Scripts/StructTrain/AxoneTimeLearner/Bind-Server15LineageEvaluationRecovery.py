@@ -17,7 +17,7 @@ from types import SimpleNamespace
 
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWNER=CONTROL/'lineage-evaluation-v4-control-04'
+OWNER=CONTROL/'lineage-evaluation-v4-control-05'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 
 

@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\lineage-evaluation-v4-control-04";$short=$RootCommit.Substring(0,8)
+$output="$control\lineage-evaluation-v4-control-05";$short=$RootCommit.Substring(0,8)
 $branch='work/axone_timelearner/93-local-evaluation-lineage-recovery'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
@@ -54,6 +54,11 @@ try {
     if($bootstrapFailure.finished -ne $true -or $bootstrapFailure.complete -ne $false -or
        $bootstrapFailure.build_complete -ne $false -or $bootstrapFailure.error -ne 'bootstrap-vcpkg failed: 1'){
         throw 'Retain the closed bootstrap download failure'
+    }
+    $refsFailure=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-04\state.json" -Raw|ConvertFrom-Json
+    if($refsFailure.finished -ne $true -or $refsFailure.complete -ne $false -or
+       $refsFailure.build_complete -ne $false -or $refsFailure.error -ne 'synchronize-cached-remote-refs failed: 128'){
+        throw 'Retain the closed PowerShell ref input failure'
     }
     $old=Get-Content -LiteralPath "$control\json-evaluation-v3-matrix-control-01\state.json" -Raw|ConvertFrom-Json
     if($old.finished -ne $true -or $old.complete -ne $false){throw 'Retain the closed negative P6 predecessor'}

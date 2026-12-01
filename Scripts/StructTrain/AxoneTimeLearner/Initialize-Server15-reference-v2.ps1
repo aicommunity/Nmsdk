@@ -68,14 +68,13 @@ $env:VCPKG_DOWNLOADS = Join-Path $DataRoot 'VcpkgDownloads'
 $env:VCPKG_DEFAULT_BINARY_CACHE = Join-Path $DataRoot 'VcpkgCache'
 $null = [IO.Directory]::CreateDirectory($env:VCPKG_DOWNLOADS)
 $null = [IO.Directory]::CreateDirectory($env:VCPKG_DEFAULT_BINARY_CACHE)
-function Native-Step([string]$Name,[string]$Executable,[string[]]$Arguments,[string[]]$InputLines=@()) {
+function Native-Step([string]$Name,[string]$Executable,[string[]]$Arguments) {
     $state.current_step = $Name
     Save-State
     Write-Output "START $Name"
     $previousError = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    if($InputLines.Count){$InputLines | & $Executable @Arguments 2>&1 | ForEach-Object { $_.ToString() }}
-    else {& $Executable @Arguments 2>&1 | ForEach-Object { $_.ToString() }}
+    & $Executable @Arguments 2>&1 | ForEach-Object { $_.ToString() }
     $code = $LASTEXITCODE
     $ErrorActionPreference = $previousError
     $state.steps += [ordered]@{name=$Name;exit_code=$code;finished_utc=[DateTime]::UtcNow.ToString('o')}
@@ -94,12 +93,16 @@ function Configure-Clone([string]$Directory) {
 function Sync-CachedRemoteRefs([string]$Directory,[string]$CachedRepository) {
     $rows=@(& $git -C $CachedRepository for-each-ref '--format=%(objectname) %(refname)' refs/remotes/origin/)
     if($LASTEXITCODE){throw 'Cached remote refs are unavailable'}
-    $updates=@(foreach($row in $rows){
+    $count=0
+    foreach($row in $rows){
         if($row -notmatch '^([0-9a-f]{40}) (refs/remotes/origin/\S+)$'){throw 'Invalid cached remote ref'}
-        if($Matches[2] -ne 'refs/remotes/origin/HEAD'){"update $($Matches[2]) $($Matches[1])"}
-    })
-    if(!$updates.Count){throw 'Cached remote refs must not be empty'}
-    Native-Step 'synchronize-cached-remote-refs' $git @('-C',$Directory,'update-ref','--stdin') -InputLines $updates
+        if($Matches[2] -ne 'refs/remotes/origin/HEAD'){
+            $ref=$Matches[2];$object=$Matches[1]
+            Native-Step 'synchronize-cached-remote-ref' $git @('-C',$Directory,'update-ref',$ref,$object)
+            ++$count
+        }
+    }
+    if(!$count){throw 'Cached remote refs must not be empty'}
 }
 try {
     $null = [IO.Directory]::CreateDirectory('C:\Projects')

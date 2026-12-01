@@ -49,9 +49,9 @@ function Assert-RetainedClaims {
 }
 $lock=$null;Save-State
 try {
-    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-04\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
-    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-04\state.json" -Raw|ConvertFrom-Json
-    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-04\launch.json" -Raw|ConvertFrom-Json
+    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-05\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
+    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-05\state.json" -Raw|ConvertFrom-Json
+    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-05\launch.json" -Raw|ConvertFrom-Json
     if($prior.root_commit -ne $controlRoot -or $prior.finished -ne $true -or $prior.complete -ne $true -or
        $prior.actual_ten_worker_control_complete -ne $true -or $prior.process_id -ne $owner.process_id -or
        $owner.root_commit -ne $controlRoot){throw 'Actual closed v4 controls required'}

@@ -8,7 +8,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\lineage-evaluation-v4-control-04"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\lineage-evaluation-v4-control-05"
 $producer=Join-Path $PSScriptRoot 'Validate-Server15LineageEvaluationRecoveryReference.ps1'
 $seal="$control\Seal-Server15Attempt-lineage-evaluation-v4-01.py"
 if(Test-Path -LiteralPath $output){throw 'Fresh control owner namespace required'}
