@@ -30,7 +30,7 @@ def private_commit_bytes(api):
 
 
 class GroupRun:
-    def __init__(self, reservation, workers, reserved_output_bytes):
+    def __init__(self, reservation, workers, reserved_output_bytes, *, before_workers=None):
         need(reservation.lock is not None, 'group_coordinator_host_lock_required')
         self.reservation = reservation; self.workers = {}; self.results = {}; self.finished = False
         self.stop_reason = None; self.peak_output_bytes = 0; self.peak_coordinator_private_bytes = 0
@@ -39,6 +39,8 @@ class GroupRun:
         self.manifest = reservation.begin(workers,reserved_output_bytes)
         self.directory = reservation.directory/'groups'/self.manifest['group_id']
         try:
+            need(before_workers is None or callable(before_workers), 'group_coordinator_preflight_callback')
+            if before_workers is not None: before_workers(reservation,self.manifest)
             for worker in self.manifest['workers']:
                 need(file_record(Path(worker['python']['path'])) == {
                     'path':worker['python']['path'],'size':worker['python']['bytes'],'sha256':worker['python']['sha256']} and

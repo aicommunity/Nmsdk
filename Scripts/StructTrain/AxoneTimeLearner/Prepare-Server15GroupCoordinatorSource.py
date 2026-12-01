@@ -23,6 +23,7 @@ GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Comm
 BRANCH = 'work/axone_timelearner/56-persistent-group-coordinator'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 PROTOCOL = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/coordinator-qualification.json'
+NATIVE_PROTOCOL = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/native-admission-qualification.json'
 OWN = [SCRIPTS+n for n in ('windows_group_reservation.py','windows_group_coordinator.py','windows_group_probe.py',
     'test_windows_group_coordinator.py','Prepare-Server15GroupCoordinatorSource.py','windows_owned_worker.py',
     'windows_worker_probe.py','test_windows_owned_worker.py','group_resource_plan.py','test_group_resource_plan.py',
@@ -64,7 +65,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root-commit',required=True); parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--qualification-output',type=Path,required=True)
+    parser.add_argument('--native-group-admission',action='store_true',help='Add metadata/kernel slot checks; never run native models.')
     args = parser.parse_args(); sys.dont_write_bytecode = True
+    branch = 'work/axone_timelearner/57-native-group-admission' if args.native_group_admission else BRANCH
+    own = list(OWN)
+    if args.native_group_admission:
+        own += [SCRIPTS+n for n in ('native_group_admission.py','native_group_probe.py','test_native_group_admission.py',
+                                    'Run-Server15NativeGate.py')]
+        own += [NATIVE_PROTOCOL,'Docs/StructTrain/AxoneTimeLearner/NativeGroupAdmissionProtocol.ru.md']
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}',args.root_commit),
          'coordinator_source_server_and_commit')
     out = args.output.resolve(); primary = args.qualification_output.resolve()
@@ -78,15 +86,18 @@ def main():
     result = {'kind':'axone_windows_group_coordinator_qualification','schema_version':1,'analysis_complete':False,
         'root_commit':args.root_commit,'models_executed':False,'group_execution_accepted':False,
         'auxiliary_preparer_process_closure_captured':False,'test_groups':[]}
+    if args.native_group_admission:
+        result.update(kind='axone_native_group_admission_qualification',native_runtime_executed=False,
+                      runtime_metadata_fixture_is_fake=True)
     seal = None
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
-        git(ROOT,'merge-base','--is-ancestor',args.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',branch)
+        git(ROOT,'merge-base','--is-ancestor',args.root_commit,'origin/'+branch)
         bin_head = git(ROOT,'ls-tree',args.root_commit,'Bin').decode().split()[2]
-        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',branch)
         supporting = [n for n in git(ROOT,'ls-tree','-r','--name-only',args.root_commit,
                                    'Scripts/StructTrain/TimeLearner').decode().splitlines() if n.endswith('.py')]
-        names = sorted(set(OWN+supporting))
+        names = sorted(set(own+supporting))
         for repo,head,selected in ((ROOT,args.root_commit,[n for n in names if not n.startswith('Bin/')]),
                                    (ROOT/'Bin',bin_head,[n for n in names if n.startswith('Bin/')])):
             raw = git(repo,'cat-file','--batch',payload=''.join(head+':'+(n[4:] if repo != ROOT else n)+'\n'
@@ -104,7 +115,7 @@ def main():
         seal = module(source/SCRIPTS/'Seal-Server15Attempt.py','coordinator_source_sealer')
         seal.root_identity(DATA,'7d37d9df-beda-4bdd-9cc2-7068e364f154')
         primary.mkdir(); (primary/'source-inventory.json').write_bytes(encoded(before))
-        for name in OWN:
+        for name in own:
             destination = primary/'producer'/name; destination.parent.mkdir(parents=True,exist_ok=True)
             destination.write_bytes((source/name).read_bytes())
         declaration = json.loads((source/PROTOCOL).read_bytes())
@@ -118,6 +129,17 @@ def main():
                            AXONE_OWNED_WORKER_TEST_ROOT=str(worker_root))
         suites = [('coordinator','test_windows_group_coordinator.py',12),('owned_worker','test_windows_owned_worker.py',11),
                   ('resource_plan','test_group_resource_plan.py',18)]
+        native_root = None
+        if args.native_group_admission:
+            native_declaration = json.loads((source/NATIVE_PROTOCOL).read_bytes())
+            native_tests = module(source/SCRIPTS/'test_native_group_admission.py','native_group_declared_tests')
+            native_methods = sorted(n for n in dir(native_tests.NativeGroupAdmission) if n.startswith('test_'))
+            need(native_methods == sorted(native_declaration['expected_test_methods']) and len(native_methods) == 10 and
+                 native_declaration['runtime_execution_allowed'] is False and
+                 native_declaration['runtime_metadata_fixture_is_fake'] is True,'native_group_exact_test_inventory')
+            native_root = primary/'native-fixtures'; native_root.mkdir()
+            environment['AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT'] = str(native_root)
+            suites.append(('native_admission','test_native_group_admission.py',10))
         for label,filename,expected in suites:
             run = subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/filename),'-v'],
                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=environment,timeout=180,
@@ -134,8 +156,14 @@ def main():
         ledgers = list(coordinator_root.rglob('ledger.json'))
         need(len(ledgers) == 12 and not list(coordinator_root.rglob('*.group-active.json')),'coordinator_fixture_registry_inventory')
         allocations = [a for p in ledgers for a in json.loads(p.read_bytes())['allocations']]
+        if native_root is not None:
+            native_ledgers = list(native_root.rglob('ledger.json'))
+            need(len(native_ledgers) == 10 and not list(native_root.rglob('*.group-active.json')),
+                 'native_group_fixture_registry_inventory')
+            allocations += [a for p in native_ledgers for a in json.loads(p.read_bytes())['allocations']]
+            result['native_admission_registries'] = len(native_ledgers)
         need(all(a['state'] == 'closed' for a in allocations),'coordinator_fixture_reservation_still_held')
-        result.update(analysis_complete=True,total_tests=41,coordinator_registries=len(ledgers),closed_groups=len(allocations),
+        result.update(analysis_complete=True,total_tests=sum(s[2] for s in suites),coordinator_registries=len(ledgers),closed_groups=len(allocations),
             declared_job_slots=sum(len(json.loads((Path(a['manifest']['path'])).read_bytes())['workers']) for a in allocations),
             source_files=len(before),source_inventory=record(primary/'source-inventory.json'),bin_commit=bin_head)
     except Exception:
@@ -153,7 +181,7 @@ def main():
                 summary.update(archive_pointer=record(pointer),archive_readback_verified=True)
             except Exception: summary['archive_error'] = traceback.format_exc()
     summary.update(source_preparation_complete=result['analysis_complete'] and summary.get('archive_readback_verified') is True,
-        process_result=result,source_records=[r for r in inventory(source) if r['workspace_path'] in OWN or
+        process_result=result,source_records=[r for r in inventory(source) if r['workspace_path'] in own or
             r['workspace_path'] == 'Scripts/StructTrain/TimeLearner/windows_process.py'])
     (out/'result.json').write_bytes(encoded(summary))
     print(json.dumps({k:summary.get(k) for k in ('source_preparation_complete','group_execution_accepted','archive_error')})+

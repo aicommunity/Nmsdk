@@ -165,7 +165,7 @@ class GroupReservation:
             'available_memory_bytes_before':int(status.available_physical),
             'created_utc':datetime.now(timezone.utc).isoformat(),'scientific_execution_authorized':False}
         write(directory/'manifest.json',manifest)
-        write(directory/'state.json',{'state':'held','bindings':{},'closure':None})
+        write(directory/'state.json',{'state':'held','bindings':{},'attachments':{},'closure':None})
         allocation = {'group_id':group_id,'state':'held','reserved_output_bytes':reserved_output_bytes,
                       'actual_output_bytes':None,'manifest':record(directory/'manifest.json')}
         ledger['allocations'].append(allocation); write(self.directory/'ledger.json',ledger,replace=True)
@@ -192,7 +192,22 @@ class GroupReservation:
              binding == {'job_name':binding['job_name'],**self.identity(binding['pid'])}, 'group_registry_worker_binding')
         state_path = self.directory/'groups'/group_id/'state.json'; state = load(state_path)
         need(state['state'] == 'held' and case_id not in state['bindings'], 'group_registry_binding_already_registered')
+        ordinal = [w['case_id'] for w in manifest['workers']].index(case_id)
+        write(state_path.parent/('registration-'+str(ordinal)+'.json'),{
+            'kind':'axone_windows_group_slot_registration','schema_version':1,'group_id':group_id,
+            'case_id':case_id,'manifest':record(state_path.parent/'manifest.json'),
+            'binding':binding,'attachment':state['attachments'].get(case_id)})
         state['bindings'][case_id] = binding; write(state_path,state,replace=True)
+
+    def attach_before_start(self, group_id, case_id, path):
+        need(self.lock is not None, 'group_registry_lock_required')
+        manifest,_ = self._manifest(group_id); need(manifest['owner'] == self.owner, 'group_registry_wrong_owner')
+        directory = self.directory/'groups'/group_id; path = private(path).resolve(strict=True)
+        need(path.parent == directory and case_id in {w['case_id'] for w in manifest['workers']},
+             'group_registry_attachment_scope')
+        state = load(directory/'state.json')
+        need(not state['bindings'] and case_id not in state['attachments'], 'group_registry_attachment_after_start_or_duplicate')
+        state['attachments'][case_id] = record(path); write(directory/'state.json',state,replace=True)
 
     def kernel_jobs(self, manifest):
         values = []

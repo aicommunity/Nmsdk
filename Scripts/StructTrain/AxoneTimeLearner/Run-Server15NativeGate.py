@@ -358,12 +358,30 @@ def run(args) -> dict:
             specification.update(schema_version=8, data_inputs=external_inputs)
             output_guard = OutputBudgetGuard(output, output/'resource-cancel.json', study_limits)
             write_new(output/'resource-preflight.json', output_guard.preflight())
+        group_ticket = getattr(args,'native_group_ticket',None)
+        group_admission = None
+        if group_ticket is not None:
+            group_ticket = group_ticket.resolve(strict=True)
+            require(main_condition is None and study_limits is None and len(expected) == 1,
+                    'native_group_scientific_conditions_not_admitted')
+            from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import admit as admit_group
+            group_arguments = dict(source_root=source,source_root_commit=args.expected_root_commit,
+                data_root=data,archive_id=args.archive_id,runtime=runtime,protocol=protocol,
+                selected_test_id=expected[0],output=output,memory_bytes=args.memory_bytes,wall_seconds=args.wall_seconds)
+            group_admission = admit_group(group_ticket,**group_arguments)
+            write_new(output/'native-group-admission-before.json',group_admission)
+            specification.update(schema_version=8,worker_lock=group_admission['slot_lock'],
+                data_inputs=external_inputs+group_admission['external_data_inputs'])
         write_new(output / "gate-specification.json", specification)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
         else:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate",
                                    monitor=output_guard, cancel_file=output_guard.cancel)
+        if group_admission is not None:
+            checked_group = admit_group(group_ticket,**group_arguments)
+            require(checked_group == group_admission,'native_group_admission_changed_during_execution')
+            write_new(output/'native-group-admission-after.json',checked_group)
         after = inventory(runtime)
         write_new(output / "runtime-files-after.json", after)
         require(after == before and source_closure(source) == closure, "native_runtime_or_source_changed")
@@ -399,6 +417,8 @@ def main() -> int:
     parser.add_argument('--main-canonical-phase',type=Path,help='Sealed sixty-case canonical phase required for heterogeneous main AX training.')
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
+    parser.add_argument('--native-group-ticket',type=Path,
+        help='Live owned slot for the M4 observer qualification only; scientific conditions remain disabled.')
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,
