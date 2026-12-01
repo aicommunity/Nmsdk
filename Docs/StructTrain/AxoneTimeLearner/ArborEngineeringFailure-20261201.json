@@ -1,0 +1,283 @@
+﻿{
+    "failures":  [
+                     {
+                         "id":  "AxoneDependencyCheck.PrivateSectionsFindActualRecipientsWithoutACallerList",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:167 Value of: first.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.PrimaryTreeOutputIncludesTheKnownCopyFromTheLastSection",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:175 Value of: first.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.StablePublicAliasesResolveToTheActualSectionOutput",
+                         "reason":  "dependency_bind_bank"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.ForeignBankConnectionAddsARecipientToTheAffectedSet",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:188 Value of: last.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.ReceiverFeedbackIsReportedInsteadOfGrantingFeedForwardSafety",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:194 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.DiscoversExactlyOneReceiver",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:158 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.DiscoversExactlyTwoReceivers",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:158 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.DiscoversExactlyFourReceivers",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:158 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.DiscoversExactlyEightReceivers",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:158 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneDependencyCheck.DiscoversExactlySixteenReceivers",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:158 Value of: result.complete   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneArborReadoutCheck.CapturesOneReceiverInOneSharedWindow",
+                         "reason":  "invalid_axone_arbor_source: explicit quiescent Reset required"
+                     },
+                     {
+                         "id":  "AxoneArborReadoutCheck.CapturesTwoReceiversInOneSharedWindow",
+                         "reason":  "invalid_axone_arbor_source: explicit quiescent Reset required"
+                     },
+                     {
+                         "id":  "AxoneArborReadoutCheck.CapturesFourReceiversInOneSharedWindow",
+                         "reason":  "invalid_axone_arbor_source: explicit quiescent Reset required"
+                     },
+                     {
+                         "id":  "AxoneArborReadoutCheck.CapturesEightReceiversInOneSharedWindow",
+                         "reason":  "invalid_axone_arbor_source: explicit quiescent Reset required"
+                     },
+                     {
+                         "id":  "AxoneArborReadoutCheck.CapturesSixteenReceiversInOneSharedWindow",
+                         "reason":  "invalid_axone_arbor_source: explicit quiescent Reset required"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PreservesDiagnosticOutcomesForOneReceiver",
+                         "reason":  "shared_delay_incomplete_or_feedback_dependencies"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PreservesDiagnosticOutcomesForTwoReceivers",
+                         "reason":  "shared_delay_incomplete_or_feedback_dependencies"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PreservesDiagnosticOutcomesForFourReceivers",
+                         "reason":  "shared_delay_incomplete_or_feedback_dependencies"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PreservesDiagnosticOutcomesForEightReceivers",
+                         "reason":  "shared_delay_incomplete_or_feedback_dependencies"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PreservesDiagnosticOutcomesForSixteenReceivers",
+                         "reason":  "shared_delay_incomplete_or_feedback_dependencies"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.FailedRawSinkDoesNotChangeTheLiveDelay",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:621 Expected equality of these values:   tx.Report()[\"windows\"].toArray().size()     Which is: 0"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.FailedLiveWriteAuditRollsBackEveryPhysicalParameter",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:627 Value of: tx.Evaluate(b,q)   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.ChangedWorkingPhysicsRevokesTheMeasuredCandidate",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:632 Value of: tx.Evaluate(b,TransactionConfig(b))   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.WorkingRootResetRevokesTheMeasuredCandidate",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:638 Value of: tx.Evaluate(b,TransactionConfig(b))   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.StrictBaselineCriterionCannotBeSilentlyRelaxed",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:644 Value of: tx.Report()[\"candidate_quality_evaluated\"].toBool()   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneSharedDelayTransactionCheck.PooledAccuracyCannotHideTheLossOfAPreviouslyCorrectTarget",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:652 Value of: report[\"candidate_quality_evaluated\"].toBool()   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesToOneExistingReceiverWithoutChangingItsTrace",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesToTwoExistingReceiversWithoutChangingTheirTraces",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesToFourExistingReceiversWithoutChangingTheirTraces",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesToEightExistingReceiversWithoutChangingTheirTraces",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesTheSixteenthReceiverWithoutChangingExistingTraces",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.AttachesAtAnActualInteriorRegenerativeSegment",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.PreparedPrimaryOutputMappingIsExplicit",
+                         "reason":  "attachment_initial_dependencies_not_closed"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.PartialSectionInstallationRollsBackBeforeAnyCalculation",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:703 Value of: result.physicalRollbackVerified   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.CompleteInstallationAuditFailureRestoresThePreviousGraph",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:703 Value of: result.physicalRollbackVerified   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.FailedFinalArchiveSinkRestoresThePreviousGraph",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:703 Value of: result.physicalRollbackVerified   Actual: false Expected: true"
+                     },
+                     {
+                         "id":  "AxoneArborAttachmentCheck.DifferentPreparedClockCannotBeSilentlyResampled",
+                         "reason":  "C:\\Projects\\nmsdk-axone-sdks\\fd4d786b\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp:740 Expected equality of these values:   result.report[\"reason\"].toString()     Which is: { 2-byte object \u003c61-00\u003e, 2-byte object \u003c74-00\u003e, 2-byte object \u003c74-00\u003e, 2-byte object \u003c61-00\u003e, 2-byte object \u003c63-00\u003e, 2-byte object \u003c68-00\u003e, 2-byte object \u003c6D-00\u003e, 2-byte object \u003c65-00\u003e, 2-byte object \u003c6E-00\u003e, 2-byte object \u003c74-00\u003e, 2-byte object \u003c5F-00\u003e, 2-byte object \u003c69-00\u003e, 2-byte object \u003c6E-00\u003e, 2-byte object \u003c69-00\u003e, 2-byte object \u003c74-00\u003e, 2-byte object \u003c69-00\u003e, 2-byte object \u003c61-00\u003e, 2-byte object \u003c6C-00\u003e, 2-byte object \u003c5F-00\u003e, 2-byte object \u003c64-00\u003e, 2-byte object \u003c65-00\u003e, 2-byte object \u003c70-00\u003e, 2-byte object \u003c65-00\u003e, 2-byte object \u003c6E-00\u003e, 2-byte object \u003c64-00\u003e, 2-byte object \u003c65-00\u003e, 2-byte object \u003c6E-00\u003e, 2-byte object \u003c63-00\u003e, 2-byte object \u003c69-00\u003e, 2-byte object \u003c65-00\u003e, 2-byte object \u003c73-00\u003e, 2-byte object \u003c5F-00\u003e, ... }"
+                     }
+                 ],
+    "actual_cases":  106,
+    "passed":  69,
+    "schema_version":  1,
+    "observed_utc":  "2026-11-30T22:41:01.5053208Z",
+    "native_manifest_sha256":  "085bbb0b74d3b120625d8aa74edf6420dba32805084cad17f02ad6b295b9743f",
+    "native_process_absent":  true,
+    "kind":  "axone_arbor_engineering_native_failure_summary",
+    "expected_cases":  106,
+    "build_result":  {
+                         "kind":  "axone_server15_build_result",
+                         "schema_version":  1,
+                         "configure_exit":  0,
+                         "preflight_exits":  [
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneTimeLearner.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneLocalTraining.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronAxoneTimeLearner.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NAxoneTreeChain.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneDelayAuthority.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneTreeDependencies.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborSandbox.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborReadout.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneSharedDelayTransaction.cpp.obj",
+                                                     "exit_code":  0
+                                                 },
+                                                 {
+                                                     "target":  "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborAttachment.cpp.obj",
+                                                     "exit_code":  0
+                                                 }
+                                             ],
+                         "build_exit":  0,
+                         "deployment_exit":  0,
+                         "completed":  true,
+                         "error":  null,
+                         "finished_utc":  "2026-11-30T22:23:10.5077231Z"
+                     },
+    "groups":  [
+                   {
+                       "suite":  "AxoneTimeLearner",
+                       "failed":  0,
+                       "total":  21
+                   },
+                   {
+                       "suite":  "AxoneDependencyCheck",
+                       "failed":  10,
+                       "total":  13
+                   },
+                   {
+                       "suite":  "AxoneArborArchiveCheck",
+                       "failed":  0,
+                       "total":  13
+                   },
+                   {
+                       "suite":  "AxoneArborSandboxCheck",
+                       "failed":  0,
+                       "total":  12
+                   },
+                   {
+                       "suite":  "AxoneArborReadoutCheck",
+                       "failed":  5,
+                       "total":  17
+                   },
+                   {
+                       "suite":  "AxoneSharedDelayTransactionCheck",
+                       "failed":  11,
+                       "total":  14
+                   },
+                   {
+                       "suite":  "AxoneArborAttachmentCheck",
+                       "failed":  11,
+                       "total":  15
+                   },
+                   {
+                       "suite":  "AxoneLocalPhysicalCheck",
+                       "failed":  0,
+                       "total":  1
+                   }
+               ],
+    "native_status":  {
+                          "role":  "native",
+                          "process_closure":  "bound_windows_job_closed",
+                          "process_evidence":  {
+                                                   "execution":  "process_error",
+                                                   "validity":  "valid",
+                                                   "runtime_provenance":  "loaded_files_captured",
+                                                   "cooperative_capture":  "completed"
+                                               },
+                          "complete":  true,
+                          "validity":  "valid",
+                          "assertion_status":  "failed",
+                          "native_checks_passed":  false,
+                          "scientific_verdict":  null
+                      },
+    "source_commit":  "fd4d786bbddd3f9d7ea1bbe9761751100a5ef7b2",
+    "failed":  37
+}
