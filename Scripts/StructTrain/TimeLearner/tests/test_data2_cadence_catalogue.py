@@ -1,8 +1,11 @@
 """Closed gallery catalogue identity and reused-native source selection."""
 from copy import deepcopy
+from pathlib import Path
+import tempfile
 import unittest
 
-from ..linux_data2_cadence_gallery import catalogue_cases
+from ..linux_data2_cadence_gallery import catalogue_cases,restoration_policy
+from ..portable_primary import ALIAS_ADAPTER,RETAIN_ALIASES,create_native_bundle,restore_native_bundle
 
 
 class CatalogueCasesTest(unittest.TestCase):
@@ -51,6 +54,41 @@ class CatalogueCasesTest(unittest.TestCase):
         for key,value in [('model_revision','b'*64),('threshold',.08),('threshold',True),('threshold',float('nan'))]:
             c=self.balanced();c['rows'][3][key]=value
             with self.subTest(field=key,value=value),self.assertRaises(ValueError):catalogue_cases(c)
+
+
+class RestorationPolicyTest(unittest.TestCase):
+    def test_existing_request_versions_keep_their_declared_pruning_contract(self):
+        for version in (1,2):
+            self.assertEqual(restoration_policy(dict(schema_version=version)),ALIAS_ADAPTER)
+            with self.assertRaisesRegex(ValueError,'legacy_restoration_override'):
+                restoration_policy(dict(schema_version=version,restoration_compatibility=RETAIN_ALIASES))
+
+    def test_explicit_retention_restores_interrupted_regular_alias_without_inventing_an_owner(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);source=root/'source';source.write_bytes(b'actual interrupted log\n')
+            alias='reused-original/reset-1/run/native.events-log/EventsLog/NeuroModeler.INFO'
+            bundle=create_native_bundle({alias:source},root/'bundle',dictionary_bytes=8*1024**2,deduplicate_content=True)
+            primary=root/'bundle/primary.tar.xz';before=primary.read_bytes()
+            request=dict(schema_version=3,restoration_compatibility=RETAIN_ALIASES)
+            restored=restore_native_bundle(root/'bundle/bundle.json',root/'restored',compatibility=restoration_policy(request))
+            self.assertEqual(restored['archive_members_verified'],len(bundle['members']))
+            self.assertEqual(restored['omitted_redundant_aliases'],[])
+            self.assertEqual((root/'restored'/alias).read_bytes(),source.read_bytes())
+            self.assertEqual(primary.read_bytes(),before)
+            self.assertFalse(restored['native_execution_attested'])
+            self.assertFalse((root/'restored/reused-original/reset-1/run/run-manifest.json').exists())
+
+    def test_unknown_implicit_and_boolean_policies_are_rejected(self):
+        for version in (None,True,0,4):
+            with self.subTest(version=version),self.assertRaisesRegex(ValueError,'request_schema'):
+                restoration_policy(dict(schema_version=version,restoration_compatibility=RETAIN_ALIASES))
+        for policy in (None,True,'unknown',''):
+            with self.subTest(policy=policy),self.assertRaisesRegex(ValueError,'explicit_restoration_policy'):
+                restoration_policy(dict(schema_version=3,restoration_compatibility=policy))
+
+    def test_new_policy_cannot_relabel_an_old_restoration(self):
+        with self.assertRaisesRegex(ValueError,'requires_fresh_restore'):
+            restoration_policy(dict(schema_version=3,restoration_compatibility=RETAIN_ALIASES,reused_restoration={'cache':'old'}))
 
 
 if __name__=='__main__':
