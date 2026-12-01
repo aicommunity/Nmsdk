@@ -96,6 +96,7 @@ def main():
                             h.member(data,inputs['cold_analysis_pointer']['archive_relative']),seal)
             final_checks[parent['native']['pointer_path']]=True;final_checks[parent['analysis_path']]=False;final_checks[parent['cold_path']]=False
             final_checks[h.member(data,config['declaration_admission']['archive_relative'])]=True
+            e.bound_admission(source,source,row['source_commit'],data,config['declaration_admission'],seal)
             h.need(row['parent_native_manifest_sha256']==parent['native']['pointer']['manifest']['sha256'] and
                 row['parent_analysis_manifest_sha256']==parent['analysis_pointer']['manifest']['sha256'],
                 'local_eval_summary_parent_lineage_changed')
@@ -107,8 +108,11 @@ def main():
         for path,native_role in final_checks.items():h.verified_pointer(data,path,seal,native_role)
         for path in a.analysis_pointers:h.verified_pointer(data,path,seal,False)
         h.checked_source(first_native)
-        result.update(joined,analysis_complete=True,verified_native_cases=50,windows_source_root=next(iter(sources)),parents=parents)
-    except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
+        reader=h.load('local_eval_summary_dependencies',source/(h.SCRIPTS+'Analyze-Server15AllSpanLocalEvaluation.py'))
+        dependencies=reader.producer_dependencies(source,seal)
+        result.update(joined,analysis_complete=True,verified_native_cases=50,windows_source_root=next(iter(sources)),parents=parents,
+            reader_dependencies=dependencies)
+    except Exception as error:result.update(analysis_complete=False,error=str(error),traceback=traceback.format_exc())
     (out/'result.json').write_bytes(e.encoded(result));print(json.dumps({k:result.get(k) for k in ('analysis_complete','condition_count','actual_windows','error')}))
     return 0 if result['analysis_complete'] else 1
 
