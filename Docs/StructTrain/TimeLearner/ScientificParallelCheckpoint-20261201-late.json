@@ -1,0 +1,2020 @@
+{
+  "BranchNs_recognition": {
+    "UTC": "2026-12-01T19:03:43.670354+00:00",
+    "cases": {
+      "asymrm_c1nf": {
+        "Test": {
+          "counts": {
+            "FN": 0,
+            "FP": 3,
+            "TN": 4,
+            "TP": 1,
+            "accuracy": 0.625,
+            "foil_response_rate": 0.42857142857142855,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "frozen_model_verified": true,
+          "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+          "source_job": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\asymrm_c1nf-Test\\native\\job.json",
+            "sha256": "a5f10da94247f33168f630c7abb728c0a97c74a9c844027dbed7355515a676f1",
+            "size": 32590107
+          },
+          "source_training_outcome": "invalid_observation",
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\asymrm_c1nf-Test\\terminal.json",
+            "sha256": "1bd79c6f127933e943ace81b382e5be068112984557524f225e3313f85e375b1",
+            "size": 1140
+          },
+          "threshold": 0.00672292430274829,
+          "timing": {
+            "declared_counts": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "full_declared_trial_set": true,
+            "kind": "timelearner_actual_trial_event_timing",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_classifications_unchanged": true,
+            "source_model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+            "source_run_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test",
+            "target_trials_with_at_or_after_last_output": [],
+            "target_trials_with_before_last_output": [
+              "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "trials": [
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 1,
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "label": "target",
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.2585
+                ],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-0",
+                "spike_times_from_last_input": [
+                  -0.23149999999999998
+                ],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [
+                  0.2585
+                ],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/0"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "label": "foil",
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-1",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/1"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 4.011,
+                "label": "foil",
+                "last_actual_input": 4.491,
+                "native_spike_times": [
+                  4.4965
+                ],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-2",
+                "spike_times_from_last_input": [
+                  0.0055000000000005045
+                ],
+                "spikes_at_or_after_last_input": [
+                  4.4965
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/2"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "label": "foil",
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-3",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/3"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 1,
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "label": "foil",
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.256
+                ],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-4",
+                "spike_times_from_last_input": [
+                  -0.23600000000000065
+                ],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [
+                  8.256
+                ],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/4"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 10.0125,
+                "label": "foil",
+                "last_actual_input": 10.4925,
+                "native_spike_times": [
+                  10.4945
+                ],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-5",
+                "spike_times_from_last_input": [
+                  0.002000000000000668
+                ],
+                "spikes_at_or_after_last_input": [
+                  10.4945
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/5"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 12.013,
+                "label": "foil",
+                "last_actual_input": 12.493,
+                "native_spike_times": [],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-6",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/6"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "label": "foil",
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-7",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/Test/7"
+              }
+            ]
+          }
+        },
+        "confirmation": {
+          "counts": {
+            "FN": 0,
+            "FP": 3,
+            "TN": 4,
+            "TP": 1,
+            "accuracy": 0.625,
+            "foil_response_rate": 0.42857142857142855,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "frozen_model_verified": true,
+          "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+          "source_job": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\asymrm_c1nf-confirmation\\native\\job.json",
+            "sha256": "6730932d74671e22742c810e1cb50dfb63d1938743d71ed6b2e5820e6b0c60e8",
+            "size": 32590243
+          },
+          "source_training_outcome": "invalid_observation",
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\asymrm_c1nf-confirmation\\terminal.json",
+            "sha256": "fe6553fcd2129d6d71811e9071822e8f67f62aee726d134d039941f82c97f462",
+            "size": 1148
+          },
+          "threshold": 0.00672292430274829,
+          "timing": {
+            "declared_counts": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "full_declared_trial_set": true,
+            "kind": "timelearner_actual_trial_event_timing",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_classifications_unchanged": true,
+            "source_model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+            "source_run_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation",
+            "target_trials_with_at_or_after_last_output": [],
+            "target_trials_with_before_last_output": [
+              "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "trials": [
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 1,
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "label": "target",
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.2585
+                ],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-0",
+                "spike_times_from_last_input": [
+                  -0.23149999999999998
+                ],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [
+                  0.2585
+                ],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/0"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "label": "foil",
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-1",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/1"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 4.011,
+                "label": "foil",
+                "last_actual_input": 4.491,
+                "native_spike_times": [
+                  4.4965
+                ],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-2",
+                "spike_times_from_last_input": [
+                  0.0055000000000005045
+                ],
+                "spikes_at_or_after_last_input": [
+                  4.4965
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/2"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "label": "foil",
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-3",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/3"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 1,
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "label": "foil",
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.256
+                ],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-4",
+                "spike_times_from_last_input": [
+                  -0.23600000000000065
+                ],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [
+                  8.256
+                ],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/4"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 10.0125,
+                "label": "foil",
+                "last_actual_input": 10.4925,
+                "native_spike_times": [
+                  10.4945
+                ],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-5",
+                "spike_times_from_last_input": [
+                  0.002000000000000668
+                ],
+                "spikes_at_or_after_last_input": [
+                  10.4945
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/5"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 12.013,
+                "label": "foil",
+                "last_actual_input": 12.493,
+                "native_spike_times": [],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-6",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/6"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "label": "foil",
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-7",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/asymrm_c1nf/confirmation/7"
+              }
+            ]
+          }
+        }
+      },
+      "tau_h0_cquarter": {
+        "Test": {
+          "counts": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "frozen_model_verified": true,
+          "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+          "source_job": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-Test\\native\\job.json",
+            "sha256": "bf29047d5b81799ed6f9b12ead43a65dd52e4c4da2fd7c9c7faad6a4180da366",
+            "size": 39362663
+          },
+          "source_training_outcome": "budget_exhausted",
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-Test\\terminal.json",
+            "sha256": "0cd0c49c1db7f13ece184639814627f25ebdb67688a14fc716b3aa60274f9110",
+            "size": 1144
+          },
+          "threshold": 0.035582060398696325,
+          "timing": {
+            "declared_counts": {
+              "FN": 0,
+              "FP": 2,
+              "TN": 5,
+              "TP": 1,
+              "accuracy": 0.75,
+              "foil_response_rate": 0.2857142857142857,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "full_declared_trial_set": true,
+            "kind": "timelearner_actual_trial_event_timing",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_classifications_unchanged": true,
+            "source_model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+            "source_run_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test",
+            "target_trials_with_at_or_after_last_output": [
+              "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/0"
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "trials": [
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "label": "target",
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.4925
+                ],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-0",
+                "spike_times_from_last_input": [
+                  0.0025000000000000022
+                ],
+                "spikes_at_or_after_last_input": [
+                  0.4925
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/0"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "label": "foil",
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-1",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/1"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "label": "foil",
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-2",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/2"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "label": "foil",
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-3",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/3"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "label": "foil",
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.4925
+                ],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-4",
+                "spike_times_from_last_input": [
+                  0.0004999999999988347
+                ],
+                "spikes_at_or_after_last_input": [
+                  8.4925
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/4"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "label": "foil",
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-5",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/5"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "label": "foil",
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.494
+                ],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-6",
+                "spike_times_from_last_input": [
+                  0.0009999999999994458
+                ],
+                "spikes_at_or_after_last_input": [
+                  12.494
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/6"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "label": "foil",
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-7",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/Test/7"
+              }
+            ]
+          }
+        },
+        "confirmation": {
+          "counts": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "frozen_model_verified": true,
+          "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+          "source_job": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-confirmation\\native\\job.json",
+            "sha256": "46efe011e631936dad247104c0e069c2c5947df23d865e178e87df365c9c6292",
+            "size": 39362799
+          },
+          "source_training_outcome": "budget_exhausted",
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-confirmation\\terminal.json",
+            "sha256": "c6e6b7f7805076b39d3474bebc5fd9c79c7d1497490fc384e33b06daa5eac064",
+            "size": 1152
+          },
+          "threshold": 0.035582060398696325,
+          "timing": {
+            "declared_counts": {
+              "FN": 0,
+              "FP": 2,
+              "TN": 5,
+              "TP": 1,
+              "accuracy": 0.75,
+              "foil_response_rate": 0.2857142857142857,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "full_declared_trial_set": true,
+            "kind": "timelearner_actual_trial_event_timing",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_classifications_unchanged": true,
+            "source_model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+            "source_run_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation",
+            "target_trials_with_at_or_after_last_output": [
+              "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/0"
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "trials": [
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "label": "target",
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.4925
+                ],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-0",
+                "spike_times_from_last_input": [
+                  0.0025000000000000022
+                ],
+                "spikes_at_or_after_last_input": [
+                  0.4925
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/0"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "label": "foil",
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-1",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/1"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "label": "foil",
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-2",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/2"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "label": "foil",
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-3",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/3"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 8.012,
+                "label": "foil",
+                "last_actual_input": 8.492,
+                "native_spike_times": [
+                  8.4925
+                ],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-4",
+                "spike_times_from_last_input": [
+                  0.0004999999999988347
+                ],
+                "spikes_at_or_after_last_input": [
+                  8.4925
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/4"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "label": "foil",
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-5",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/5"
+              },
+              {
+                "at_or_after_last_input_count": 1,
+                "before_last_input_count": 0,
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "label": "foil",
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.494
+                ],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-6",
+                "spike_times_from_last_input": [
+                  0.0009999999999994458
+                ],
+                "spikes_at_or_after_last_input": [
+                  12.494
+                ],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/6"
+              },
+              {
+                "at_or_after_last_input_count": 0,
+                "before_last_input_count": 0,
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "label": "foil",
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "sample_id": "phasea-row-7",
+                "spike_times_from_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "spikes_before_last_input": [],
+                "timing_verdict": null,
+                "trial_id": "branch-ns-cpair-recognition-win8-20261201-r2/tau_h0_cquarter/confirmation/7"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "independent_positive_holdout": false,
+    "new_Train": false,
+    "primary_archive_and_figures_pending": true,
+    "scientific_verdict": null,
+    "source_training_outcomes_unchanged": true,
+    "terminal": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\terminal.json",
+      "sha256": "dd84e41fef0563473da79a5e245f63880e95f7964083c4c40e9025a7ff250466",
+      "size": 22711
+    }
+  },
+  "BranchRs_complete32_primary": {
+    "UTC": "2026-12-01T18:56:01.796898+00:00",
+    "cache_files": [
+      {
+        "name": "bundle.json",
+        "size": 246434
+      },
+      {
+        "name": "primary.tar.xz",
+        "size": 10481456
+      }
+    ],
+    "collection_manifest_exists": true,
+    "files": {
+      "terminal.json": {
+        "archive_bytes": 10481456,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 40754,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/d8/d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2",
+          "schema_version": 1,
+          "sha256": "d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2"
+        },
+        "catalogue_relative_path": "experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201.json",
+        "execution": "completed",
+        "independent_reader_and_figures_pending": true,
+        "logical_members": 1412,
+        "new_Native_calls": 0,
+        "objects_on_Data2": true,
+        "original_files_not_deleted": true,
+        "scientific_verdict": null,
+        "source_outcome_unchanged": true,
+        "validity": "bytes_and_closure_verified"
+      }
+    },
+    "kernel": null,
+    "state": {
+      "ActiveState": "inactive",
+      "MainPID": "0",
+      "Result": "success"
+    }
+  },
+  "Linux_balanced_current": {
+    "UTC": "2026-12-01T19:14:53.856622+00:00",
+    "control_commit": "cf87db2f3ee350f48f53362591a1199794547f7e",
+    "declared_conditions": 16,
+    "files": {
+      "progress.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/progress.json",
+          "sha256": "73fe2f25143bb950a36a57ae4585da64599c60a7b3ab38ab93ac8480db0fdb46",
+          "size": 141
+        },
+        "value": {
+          "UTC": "2026-12-01T19:05:51.050857+00:00",
+          "completed_cases": 8,
+          "parallel_limit": 4,
+          "phase": "parallel-frozen-balanced-orders"
+        }
+      }
+    },
+    "groups": [
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/controller/contained/owned-unit.json",
+          "sha256": "cfaddd45a779335cb3a6b3eff27fd63f6ed633c83e3db6282d1675f5043068b0",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "293576704",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370417664",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/controller/contained",
+        "proc": {
+          "VmHWM": "307492 kB",
+          "VmRSS": "205956 kB",
+          "identity_live": true,
+          "pid": 3130428,
+          "state": "S (sleeping)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/controller/contained/request.json",
+          "sha256": "6d7be1cf06bd863019a7bb0d6256e21c27089806a3662258431c8e4036b15197",
+          "size": 1038
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/controller/contained/owned-unit.json",
+          "sha256": "f6ca7af77600546d294c70208c00d9c9e92d254694756b0c8c8cf15e5b716a79",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/controller/contained/request.json",
+          "sha256": "98d3e520c827f6e28198b8bfe0e05ae669519929c080aa4e88f4365a84e0419b",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/controller/contained/owned-unit.json",
+          "sha256": "43a60285c61f782b9577c8fd64efa88ec000dd4bb851238c1de74d683b2b6d96",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/controller/contained/request.json",
+          "sha256": "e3f174161f2619e10c60d9a039b397c95b40062dcb8970b22927c807dccafcad",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/controller/contained/owned-unit.json",
+          "sha256": "5a280b839b899790888f8bfe883b3b49444e4bcb666b89ea48b122aa5d664fc9",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/controller/contained/request.json",
+          "sha256": "9987516c0a63b3a05545be1427760ddc9e6036b0ee1328be0a9c82df7f4a51dc",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/controller/contained/owned-unit.json",
+          "sha256": "8e9e2d500da6158787a0298c3de6882d73fd680bf709001dd86ec79b3ddb34a6",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/controller/contained/request.json",
+          "sha256": "c4b77ce5677a30cc8a9783122314853b209f14476247df89039fc56d409f0bc4",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/controller/contained/owned-unit.json",
+          "sha256": "ce4140b62cfe55d841e18174e00f4dacdff58b8600f40f51136a85bee8035cf5",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "293519360",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370491392",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/controller/contained",
+        "proc": {
+          "VmHWM": "308000 kB",
+          "VmRSS": "205984 kB",
+          "identity_live": true,
+          "pid": 3131083,
+          "state": "S (sleeping)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/controller/contained/request.json",
+          "sha256": "ec194c25c5a3dc7c87e7499326240b515779382c71e60568c2edc7d3206968fc",
+          "size": 1038
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/controller/contained/owned-unit.json",
+          "sha256": "4c2dcce26933c391d13698303150fb8dddd054dce20d5e00d7104c73920f41d6",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "292102144",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370282496",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/controller/contained",
+        "proc": {
+          "VmHWM": "307472 kB",
+          "VmRSS": "205944 kB",
+          "identity_live": true,
+          "pid": 3131512,
+          "state": "S (sleeping)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/controller/contained/request.json",
+          "sha256": "2b7ee1759b84bbb1468f82b8231ac52fc3e21d5756d400e59fcac3b79140efa0",
+          "size": 1038
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/controller/contained/owned-unit.json",
+          "sha256": "325010b8cdd1b8cbf170a48a676946f3ba28b2817c5d5fe52d351f807109fa60",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/controller/contained/request.json",
+          "sha256": "83703bf576d96bdebe3335efa91262984779f9acaa7f83b704bba012f418859d",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/controller/contained/owned-unit.json",
+          "sha256": "517b2722a45c816f4c54f25bbee9530e219d0e257d5c3eb8fd1daa26760f2b54",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "293507072",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370434048",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/controller/contained",
+        "proc": {
+          "VmHWM": "308156 kB",
+          "VmRSS": "205936 kB",
+          "identity_live": true,
+          "pid": 3131727,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/controller/contained/request.json",
+          "sha256": "09a1ec66939dc200f0b7259dd84c5441f8f4a1d44ded7d5dd1d6d0b648faf855",
+          "size": 1038
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/controller/contained/owned-unit.json",
+          "sha256": "f1055b63fc942e89b59db51af4fa142920bd421b15196cb0858d8fcfbf8510fc",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/controller/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/controller/contained/request.json",
+          "sha256": "d61d36abc8a3da837df9b9f72eb6a3962d77c6491176ef84cf13ccc5a7d73593",
+          "size": 1035
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/run/process/contained/owned-unit.json",
+          "sha256": "1c716334fd60799a3fae6acf429cf58fa110a48030acc149cb6f86ec927ec884",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "307621888",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "341454848",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/run/process/contained",
+        "proc": {
+          "VmHWM": "320616 kB",
+          "VmRSS": "251180 kB",
+          "identity_live": true,
+          "pid": 3136061,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-0/run/process/contained/request.json",
+          "sha256": "c6889450b35cf0b2831149f8fe7aeb9563b6af98ddecf3a325df95e10d551cd0",
+          "size": 1459
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/run/process/contained/owned-unit.json",
+          "sha256": "051825580b32447d8d6ca3a7f915f38bfbfcfdd115a30d37c99221090d0c8228",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-7/run/process/contained/request.json",
+          "sha256": "c60366c0f88e123ede3046eb759e2b1e90cad0056d0cbcd6c0553f70ea8ac5ba",
+          "size": 1450
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/run/process/contained/owned-unit.json",
+          "sha256": "7b407ddadebbe9331c3c3eb51ff358a1a83a12a1ac29afde233fe1a6faabddde",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-3/run/process/contained/request.json",
+          "sha256": "53b2ea9ea12452f0852ad070b5807f9b1076a3b7cc93253fa6b4fccaa350d1a2",
+          "size": 1450
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/run/process/contained/owned-unit.json",
+          "sha256": "f9bc490bf70c6cbbeab2a488d3796c21c7a34126753f4c168f273ba0a50bdc29",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-5/run/process/contained/request.json",
+          "sha256": "f1b60b3e6cb7c46c56816dafa4085ceb5ae25164c3571b9b1284f34086cbfb55",
+          "size": 1450
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/run/process/contained/owned-unit.json",
+          "sha256": "31f04c27bd61f2548b9c206acd1bd8b3271140fdb99e52e9cdc583d10ba14f6a",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-2/run/process/contained/request.json",
+          "sha256": "1c143d87c92472e1d8f5d4159a6079aa108dc79caf9faa1b0014e3714060d18f",
+          "size": 1450
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/run/process/contained/owned-unit.json",
+          "sha256": "095c90448529c3049f59db3e56c185387a09ec9ea20baab8357afc1ddcc2b3ee",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "308363264",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "341221376",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/run/process/contained",
+        "proc": {
+          "VmHWM": "320308 kB",
+          "VmRSS": "251272 kB",
+          "identity_live": true,
+          "pid": 3137041,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-1/run/process/contained/request.json",
+          "sha256": "50e9cefbfcdef6fc8721599de9d2c6902fc4a69644ad55ce960e74897bb0661e",
+          "size": 1459
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/run/process/contained/owned-unit.json",
+          "sha256": "8b7e07e2db11a1819bc7c38ae1102d4d143e4d2e017e114cb8ff50f96f497e70",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "308350976",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "341286912",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/run/process/contained",
+        "proc": {
+          "VmHWM": "320828 kB",
+          "VmRSS": "251304 kB",
+          "identity_live": true,
+          "pid": 3137643,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-2/run/process/contained/request.json",
+          "sha256": "c936ff5e2bac924dfc1cbaf45e08de37fd4a9b37772af698b66be79dacaaa474",
+          "size": 1459
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/run/process/contained/owned-unit.json",
+          "sha256": "6f543ec8f34a5658d05e293a158bc4938c70593fd5d6ca3ad79885ec418b2841",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-4/run/process/contained/request.json",
+          "sha256": "a1d658dffc6a6a09dfb63da25e03a2b11d5d351993bf05dd8b043b54f1e09112",
+          "size": 1450
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/run/process/contained/owned-unit.json",
+          "sha256": "f36714560f5a3398c38625f9823e00e33a1fc297d40cc20c4c99cf911f03e765",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "308310016",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "341393408",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/run/process/contained",
+        "proc": {
+          "VmHWM": "320484 kB",
+          "VmRSS": "251148 kB",
+          "identity_live": true,
+          "pid": 3137817,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/preserve-3/run/process/contained/request.json",
+          "sha256": "d71ee0bc595f23be2d0f025ff9583d72d939ce35afe19fff6f6a1fb54d6794ee",
+          "size": 1459
+        }
+      },
+      {
+        "all_processes_closed": true,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/run/process/contained/owned-unit.json",
+          "sha256": "124a4acb402d0f6a3c01a7ee489c946178c550864908773e2abaeb08cfa8a07c",
+          "size": 566
+        },
+        "kernel": {},
+        "memory_max": null,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/run/process/contained",
+        "proc": {
+          "identity_live": false
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/reset-6/run/process/contained/request.json",
+          "sha256": "5bb7174a547114939e44ef00cbb88ac800b45e18cea80712ab0e2706c01a36fc",
+          "size": 1450
+        }
+      }
+    ],
+    "lease_demands": {
+      "disk_bytes": 12884901888,
+      "memory_bytes": 15032385536,
+      "slots": 1
+    },
+    "owner": {
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+      "pid": 2799853,
+      "start_ticks": "678573291",
+      "unit": "timelearner-branch-rs-balanced-short16-parallel4-jump12-20261201-r2"
+    },
+    "owner_state": {
+      "VmHWM": "300744 kB",
+      "VmRSS": "183880 kB",
+      "identity_live": true,
+      "pid": 2799853,
+      "state": "S (sleeping)"
+    }
+  },
+  "UTC": "2026-12-01T19:20:41.443134+00:00",
+  "Windows_cadence_current": {
+    "Native": [
+      {
+        "ParentProcessId": 14916,
+        "ProcessId": 15556,
+        "WorkingSetSize": 66052096
+      },
+      {
+        "ParentProcessId": 6196,
+        "ProcessId": 8004,
+        "WorkingSetSize": 66293760
+      }
+    ],
+    "UTC": "2026-12-01T19:19:15.485172+00:00",
+    "conditions_declared": true,
+    "files": {
+      "progress.json": {
+        "completed_cases": 0,
+        "parallel_limit": 2,
+        "phase": "frozen-cadence",
+        "wall_seconds": 264.3811459999997
+      }
+    },
+    "owner": {
+      "creation_filetime": "134406254726507933",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "pid": 16500
+    },
+    "owner_live": true,
+    "task": {
+      "instances": 0,
+      "last_result": 267009,
+      "state": 4
+    }
+  },
+  "all_original_stages1_to12_complete": false,
+  "current_DOCX_updated": false,
+  "exact_catalogue_index": {
+    "UTC": "2026-12-01T19:19:14.936533+00:00",
+    "bundle_summary": {
+      "archive_bytes": 10481456,
+      "archive_sha256": "bfab30d92e1aec21f545fc815eeaaac8d8adcc25cc3362c65314c4b628b2fef3",
+      "expanded_bytes": 6627665787,
+      "schema_version": 2,
+      "unique_content_bytes": 2366419573
+    },
+    "files": {
+      "terminal.json": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 40754,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/d8/d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2",
+          "schema_version": 1,
+          "sha256": "d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2"
+        },
+        "catalogue_relative_path": "experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201-reference-bytes-r2.json",
+        "exact_named_catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201-reference-bytes-r2.json",
+          "sha256": "d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2",
+          "size": 40754
+        },
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "old_named_bytes_match_object": false,
+        "old_named_catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201.json",
+          "sha256": "f2a3c3d7331de36f594d097512ef27a1ff476059f400d7dcedd7f163ac795be7",
+          "size": 40754
+        },
+        "old_named_file_retained": true,
+        "old_named_semantics_equal": true,
+        "primary_objects_changed": false,
+        "scientific_verdict": null,
+        "source_root_commit": "d24a995d6a570c7a9cb87ffcf7dd8f753e23d8dc"
+      }
+    },
+    "state": "MainPID=0\nResult=success\nActiveState=inactive\n"
+  },
+  "fleet": {
+    "UTC": "2026-12-01T19:12:22.824134+00:00",
+    "kind": "timelearner_fleet_load",
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "starts_or_stops_jobs": false,
+    "workers": [
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.11",
+        "build_processes": 0,
+        "disk_floor_satisfied": false,
+        "minimum_free_bytes": 17179869184,
+        "name": "Elder",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T19:12:22.307106+00:00",
+          "cpu": {
+            "busy_percent": 20.858895705521473,
+            "load_average": [
+              1.55712890625,
+              1.69287109375,
+              1.765625
+            ],
+            "logical_cpus": 8,
+            "sample_seconds": 1.001023872755468,
+            "used_logical_cores": 1.668711656441718
+          },
+          "disk": {
+            "free_bytes": 2204385280,
+            "path": "/home/user/timelearner-refactor",
+            "total_bytes": 502390513664
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+              "pid": 342180,
+              "progress": {
+                "calculation_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+                "completed_cases": 0,
+                "phase": "native-cold-train",
+                "role": "baseline"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 28644184064,
+            "total_bytes": 33520996352
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 11205.31,
+              "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 342762,
+              "resident_bytes": 758841344,
+              "role": "native",
+              "single_core_percent": 104.89260332113663,
+              "start_identity": "571120306"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 2.125
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.17",
+        "build_processes": 0,
+        "disk_floor_satisfied": false,
+        "minimum_free_bytes": 17179869184,
+        "name": "M40",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T19:12:25.460590+00:00",
+          "cpu": {
+            "busy_percent": 16.370967741935484,
+            "load_average": [
+              1.63134765625,
+              1.50927734375,
+              1.41845703125
+            ],
+            "logical_cpus": 12,
+            "sample_seconds": 1.0002410290762782,
+            "used_logical_cores": 1.964516129032258
+          },
+          "disk": {
+            "free_bytes": 8935870464,
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "total_bytes": 3936820731904
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201",
+              "pid": 571409,
+              "progress": {
+                "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201",
+                "completed_cases": 11,
+                "phase": "long-r5-preserve"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 44505890816,
+            "total_bytes": 50436325376
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 1250.41,
+              "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 1826917,
+              "resident_bytes": 538615808,
+              "role": "native",
+              "single_core_percent": 106.97421610352335,
+              "start_identity": "522633090"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 6.625
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.14",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Win14",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T19:12:13.215047+00:00",
+          "cpu": {
+            "busy_percent": 22.401774397972115,
+            "load_average": null,
+            "logical_cpus": 16,
+            "sample_seconds": 1.9782762001268566,
+            "used_logical_cores": 3.5842839036755385
+          },
+          "disk": {
+            "free_bytes": 862451642368,
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "total_bytes": 2047237681152
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter-budget32-cold-win14-20261201",
+              "pid": 26388,
+              "progress": {
+                "phase": "train",
+                "wall_seconds": 31.23336820001714
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 17889779712,
+            "total_bytes": 32107872256
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 7683.59375,
+              "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 28260,
+              "resident_bytes": 244633600,
+              "role": "native",
+              "single_core_percent": 100.30828859351148,
+              "start_identity": "134406182503618244"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 4.5
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.8",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Win8",
+        "native_processes": 2,
+        "observation": {
+          "UTC": "2026-12-01T19:12:21.612456+00:00",
+          "cpu": {
+            "busy_percent": 34.270270270270274,
+            "load_average": null,
+            "logical_cpus": 16,
+            "sample_seconds": 1.3730217998381704,
+            "used_logical_cores": 5.483243243243244
+          },
+          "disk": {
+            "free_bytes": 443898327040,
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "total_bytes": 510769754112
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-quarter-cadence32-parallel4-win8-20261201",
+              "pid": 16500,
+              "progress": null
+            },
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\branch-ns-quarter-cadence32-parallel4-win8-20261201",
+              "pid": 16500,
+              "progress": {
+                "completed_cases": 0,
+                "parallel_limit": 2,
+                "phase": "frozen-cadence",
+                "wall_seconds": 264.3811459999997
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 22983208960,
+            "total_bytes": 33718480896
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 187.984375,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 8004,
+              "resident_bytes": 129097728,
+              "role": "native",
+              "single_core_percent": 104.69607985608307,
+              "start_identity": "134406257533824147"
+            },
+            {
+              "cpu_seconds": 188.15625,
+              "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+              "name": "NeuroModelerConsole",
+              "pid": 15556,
+              "resident_bytes": 133419008,
+              "role": "native",
+              "single_core_percent": 103.55807898808217,
+              "start_identity": "134406257532849777"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 3.0309999999990396
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.12",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 34359738368,
+        "name": "Jump12",
+        "native_processes": 4,
+        "observation": {
+          "UTC": "2026-12-01T19:12:20.683557+00:00",
+          "cpu": {
+            "busy_percent": 29.933927032461938,
+            "load_average": [
+              8.91015625,
+              9.009765625,
+              8.03564453125
+            ],
+            "logical_cpus": 32,
+            "sample_seconds": 1.0003843028098345,
+            "used_logical_cores": 9.57885665038782
+          },
+          "disk": {
+            "free_bytes": 104963559424,
+            "path": "/home/user/Nmsdk",
+            "total_bytes": 982818799616
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2",
+              "pid": 2799853,
+              "progress": {
+                "UTC": "2026-12-01T19:05:51.050857+00:00",
+                "completed_cases": 8,
+                "parallel_limit": 4,
+                "phase": "parallel-frozen-balanced-orders"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 33879531520,
+            "total_bytes": 67253485568
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 381.66,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3136061,
+              "resident_bytes": 256253952,
+              "role": "native",
+              "single_core_percent": 114.95582215454259,
+              "start_identity": "678758702"
+            },
+            {
+              "cpu_seconds": 376.28,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3137041,
+              "resident_bytes": 255946752,
+              "role": "native",
+              "single_core_percent": 114.9558221545369,
+              "start_identity": "678759201"
+            },
+            {
+              "cpu_seconds": 373.15,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3137643,
+              "resident_bytes": 256286720,
+              "role": "native",
+              "single_core_percent": 115.95543799935808,
+              "start_identity": "678759500"
+            },
+            {
+              "cpu_seconds": 372.15,
+              "executable": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 3137817,
+              "resident_bytes": 256126976,
+              "role": "native",
+              "single_core_percent": 114.9558221545369,
+              "start_identity": "678759574"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 1.8279999999995198
+      },
+      {
+        "access": "ok",
+        "activity": "native_computation",
+        "address": "10.245.1.4",
+        "build_processes": 0,
+        "disk_floor_satisfied": true,
+        "minimum_free_bytes": 17179869184,
+        "name": "Worker4",
+        "native_processes": 1,
+        "observation": {
+          "UTC": "2026-12-01T19:12:21.071099+00:00",
+          "cpu": {
+            "busy_percent": 51.98019801980198,
+            "load_average": [
+              3.39892578125,
+              3.42138671875,
+              3.146484375
+            ],
+            "logical_cpus": 4,
+            "sample_seconds": 1.0008753649890423,
+            "used_logical_cores": 2.0792079207920793
+          },
+          "disk": {
+            "free_bytes": 141787697152,
+            "path": "/home/user/Nmsdk-experiments",
+            "total_bytes": 502392610816
+          },
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+              "pid": 1262206,
+              "progress": {
+                "calculation_output": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+                "completed_cases": 6,
+                "phase": "long-r3-reset"
+              }
+            }
+          ],
+          "memory": {
+            "available_bytes": 15721709568,
+            "total_bytes": 33551585280
+          },
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true,
+          "recognized_processes": [
+            {
+              "cpu_seconds": 1664.63,
+              "executable": "/home/user/Nmsdk-experiments/runtime-ported-Jump12-Pulse0d-20261201/NeuroModelerConsole",
+              "name": "NeuroModelerConsole",
+              "pid": 2081017,
+              "resident_bytes": 454479872,
+              "role": "native",
+              "single_core_percent": 107.90554326531742,
+              "start_identity": "314784826"
+            }
+          ],
+          "schema_version": 1,
+          "unreadable_owner_records": 0
+        },
+        "query_wall_seconds": 2.2340000000003783
+      }
+    ]
+  },
+  "independent_reader_current": {
+    "LT_figures": 0,
+    "UTC": "2026-12-01T19:19:14.920382+00:00",
+    "files": {},
+    "kernel": {
+      "Name": "python3",
+      "State": "D (disk sleep)",
+      "VmHWM": "35836 kB",
+      "VmRSS": "34092 kB"
+    },
+    "prepared": false,
+    "soma_figures": 0,
+    "state": {
+      "ActiveState": "active",
+      "MainPID": "1905246",
+      "Result": "success"
+    }
+  },
+  "independent_reader_dispatch": {
+    "control_commit": "88c38191ed51e7f86c1a6d6062b8b759f79dfb20",
+    "request_sha256": "e9d827f8210a4e0deaa0f9b04128e0476b18cf879cad02678448ad7a06494fa0",
+    "state": "MainPID=1905246\nActiveState=active\nSubState=running\nInvocationID=83b3d104a2d743d48327854b272dc7b1\n",
+    "unit": "timelearner-M40-BranchRs-cadence32-Data2-independent-gallery-20261201-r2"
+  },
+  "kind": "timelearner_scientific_parallel_checkpoint",
+  "new_Windows_cadence_dispatch": {
+    "control_commit": "fa371b28a05084299b6e941f5a94911e3bafb856",
+    "request_sha256": "15abd6dd91cd31ba8f25a5ffd68ff7d2a8f6d98a924c11dea1afd6753e06e8c7",
+    "task": {
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\branch-ns-quarter-cadence32-parallel4-win8-20261201\\worker.py\"",
+      "controller_console_expected": false,
+      "executable": "C:\\Python313\\pythonw.exe",
+      "instance_guid": "{A2ADAA5B-0679-4ACA-B9C9-CD6D5491D13A}",
+      "scientific_verdict": null,
+      "task_name": "TimeLearner-branch-ns-quarter-cadence32-parallel4-win8-20261201"
+    }
+  },
+  "new_Windows_cadence_request": {
+    "actor": "D:/Projects/TimeLearnerWorker/source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "base": "D:/Projects/TimeLearnerWorker",
+    "child_memory_bytes": 2684354560,
+    "concurrency": 4,
+    "job_id": "branch-ns-quarter-cadence32-parallel4-win8-20261201",
+    "kind": "timelearner_windows_parallel_frozen_cadence",
+    "maximum_output_bytes": 25769803776,
+    "maximum_wall_seconds": 82800,
+    "memory_bytes": 15032385536,
+    "minimum_free_bytes": 34359738368,
+    "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+    "native_memory_bytes": 1073741824,
+    "native_wall_seconds": 7200,
+    "original_training_outcome": "budget_exhausted",
+    "python": "C:/Python313/python.exe",
+    "runtime": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\native-runtime.json",
+      "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42",
+      "size": 22120
+    },
+    "schema_version": 1,
+    "source_job": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-Test\\native\\job.json",
+      "sha256": "bf29047d5b81799ed6f9b12ead43a65dd52e4c4da2fd7c9c7faad6a4180da366",
+      "size": 39362663
+    },
+    "source_root_commit": "bd7f88b448fec7060c06e221f214f22cd77a4e3f",
+    "source_terminal": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\tau_h0_cquarter-Test\\terminal.json",
+      "sha256": "0cd0c49c1db7f13ece184639814627f25ebdb67688a14fc716b3aa60274f9110",
+      "size": 1144
+    },
+    "threshold": 0.035582060398696325,
+    "worker_sha256": "e4e505a692a870a48164158a61d760868852cb75b7f65e74cfd05b847653d030"
+  },
+  "schema_version": 1,
+  "scientific_verdict": null
+}
