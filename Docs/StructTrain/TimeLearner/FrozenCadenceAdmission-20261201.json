@@ -1,0 +1,134 @@
+{
+  "UTC": "2026-12-01T11:49:01.505754+00:00",
+  "all_32_scientific_results_pending": true,
+  "full_mode_matrix_accepted": false,
+  "goal_scope_unchanged": true,
+  "kind": "timelearner_frozen_cadence_actual_admission",
+  "schema_version": 1,
+  "workers": {
+    "Jump12": {
+      "UTC": "2026-12-01T11:49:01.605697+00:00",
+      "campaign": {
+        "path": "/home/user/Nmsdk-experiments/requests/branch-rs-tau-cquarter-cadence32-jump12-20261201/campaign.json",
+        "sha256": "91bf4ad5e5dcaa863fa42e6f50561d1f0b63ce1949e6f37a891e320e82376cfd",
+        "size": 3829
+      },
+      "control_commit": "299a7fe8e6aaee37501d64b5088ff9443bf0a4f6",
+      "declaration": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-tau-cquarter-cadence32-jump12-20261201/declaration.json",
+        "sha256": "1f99619c6e3fc3f21fcad2e587e147bd2285d7b4a36fdec29c03c9c44e62e317",
+        "size": 658542
+      },
+      "declared_conditions_git_file": {
+        "path": "/home/user/Nmsdk-experiments/requests/branch-rs-tau-cquarter-cadence32-jump12-20261201/declared-conditions.json",
+        "sha256": "2e204703349d9d30f0a9d52a5881f8ede9ac04d5d247e866b1796c719bebe762",
+        "size": 658088
+      },
+      "job": "branch-rs-tau-cquarter-cadence32-jump12-20261201",
+      "main_pool": {
+        "disk_bytes": 12952010752,
+        "memory_bytes": 10737418240,
+        "slots": 1
+      },
+      "native_group": null,
+      "progress": {
+        "calculation_output": "/home/user/Nmsdk-experiments/readbacks/branch-rs-tau-cquarter-cadence32-jump12-20261201",
+        "completed_cases": 0,
+        "phase": "long-r0-reset"
+      },
+      "source_tests": {
+        "terminal.json": {
+          "file": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-portable-cadence-actor-91d2b4f25720-20261201/terminal.json",
+            "sha256": "bbac60b1c2b32d79fdbc9134589c853051ce5e87896a5dbdb5f13d3bbab7b691",
+            "size": 313
+          },
+          "value": {
+            "actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+            "actor_commit": "91d2b4f25720f25c21a8e919597b017febb35465",
+            "execution": "completed",
+            "new_Native_calls": 0,
+            "selected_python_AST_verified": 927,
+            "skipped": 0,
+            "source_bytes_verified": true,
+            "testsRun": 3
+          }
+        },
+        "tests.json": {
+          "file": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-portable-cadence-actor-91d2b4f25720-20261201/tests.json",
+            "sha256": "6299649ca4d361d8236f092582045d9d3b77ab5e8bba983ef3d7a292e80f6182",
+            "size": 1027
+          },
+          "value": {
+            "actual_fixture": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-actual-stopped-DATA-recognition-20261201/recovered_actual_model/frozen-test/native/job.json",
+            "errors": 0,
+            "failures": 0,
+            "log": "test_all_32_bound_cases_cover_positions_cadences_and_reset_without_changing_model (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.ActualFrozenCadenceCampaign) ... ok\ntest_all_conditions_are_in_private_git_before_native_and_cannot_be_overwritten (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls) ... ok\ntest_request_rejects_lost_source_binding_and_duplicate_phases (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 333.480s\n\nOK\n",
+            "native_calls": 0,
+            "runtime": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/runtime.json",
+            "skipped": 0,
+            "testsRun": 3
+          }
+        }
+      },
+      "unit": "MainPID=1201170\nActiveState=active\nInvocationID=5b78d00c0e9a4416812345979739996e\n"
+    },
+    "M40": {
+      "UTC": "2026-12-01T11:49:01.802101+00:00",
+      "campaign": {
+        "path": "/media/user/Data/TimeLearnerRefactor/requests/classic-rs-tau-cquarter-cadence32-m40-20261201/campaign.json",
+        "sha256": "276a8945572e3ce73a8e45a0701311592a6b710a8387ffa85c0245a8005417ca",
+        "size": 3867
+      },
+      "control_commit": "e62c7571197f35acdec1a3fc84c04afeb3039ba3",
+      "job": "classic-rs-tau-cquarter-cadence32-m40-20261201",
+      "main_pool": {
+        "disk_bytes": 67108864,
+        "memory_bytes": 10737418240,
+        "slots": 1
+      },
+      "native_group": null,
+      "separate_volume_pool": {
+        "disk_bytes": 25769803776
+      },
+      "source_tests": {
+        "terminal.json": {
+          "file": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-portable-cadence-actor-ce8ec986e414-20261201/terminal.json",
+            "sha256": "cac6280c120ece0dc0a228779e94d0f8b236545f0fd9051a01448747b7904fac",
+            "size": 321
+          },
+          "value": {
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/frozen-cadence-ce8ec986e414-20261201",
+            "actor_commit": "ce8ec986e4147bfe0560fe8dd4421affebbefe56",
+            "execution": "completed",
+            "new_Native_calls": 0,
+            "selected_python_AST_verified": 927,
+            "skipped": 0,
+            "source_bytes_verified": true,
+            "testsRun": 3
+          }
+        },
+        "tests.json": {
+          "file": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-portable-cadence-actor-ce8ec986e414-20261201/tests.json",
+            "sha256": "9891e5b68a580000a4f19ce104d8a10eea2a51d8ea9aa4fc0129eaa7fa3739ce",
+            "size": 1250
+          },
+          "value": {
+            "actual_fixture": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/job.json",
+            "errors": 0,
+            "failures": 0,
+            "log": "test_all_32_bound_cases_cover_positions_cadences_and_reset_without_changing_model (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.ActualFrozenCadenceCampaign.test_all_32_bound_cases_cover_positions_cadences_and_reset_without_changing_model) ... ok\ntest_all_conditions_are_in_private_git_before_native_and_cannot_be_overwritten (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls.test_all_conditions_are_in_private_git_before_native_and_cannot_be_overwritten) ... ok\ntest_request_rejects_lost_source_binding_and_duplicate_phases (Scripts.StructTrain.TimeLearner.tests.test_frozen_cadence_campaign.FrozenCadenceControls.test_request_rejects_lost_source_binding_and_duplicate_phases) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 488.060s\n\nOK\n",
+            "native_calls": 0,
+            "runtime": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+            "skipped": 0,
+            "testsRun": 3
+          }
+        }
+      },
+      "unit": "MainPID=571409\nActiveState=active\nInvocationID=d558def3ec0d4680af158b55c3bb7c22\n"
+    }
+  }
+}
