@@ -610,3 +610,20 @@ Managed pipeline schema2 добавляет вычисляемый ConditionSpec
 используются production native pipeline, ConditionSpec и первичные аудиторы.
 Это Same-Matrix diagnostic, не независимый Test и не сертификат сходимости.
 [Точная постановка и незавершённая приёмка](../../../Docs/StructTrain/TimeLearner/ClassicRoundRobinRecognitionContinuation-20261125.ru.md).
+
+`python -B -m Scripts.StructTrain.TimeLearner.linux_data2_cadence_gallery REQUEST.json`
+пересчитывает закрытые16/32 последовательности по внешнему первичному
+архиву и строит полные Soma/LT-графики без запуска модели. Вызывать
+в объявленной4-ГиБ группе с отдельным IO-резервом; полный кэш находится
+на disk2tb, локально сохраняются компактные результаты.
+
+Request schema1/2 сохраняют `dereferenced-glog-aliases-v1`. Schema3
+требует явное `restoration_compatibility`: этот adapter либо
+`retain-regular-glog-aliases-v1`. Последний сохраняет все регулярные
+байты, включая логи прерванной попытки без обычного owner manifest;
+он не восстанавливает отсутствующего владельца или исходную symlink.
+Новая policy допускается только для свежего восстановления. Не менять
+schema или policy старого запроса ради переоценки его прежнего отказа.
+Размеры, SHA, полнота наблюдений и аудит фактических модели/порога
+сохраняются в обоих режимах.
+[Схема, принятые проверки и ограничения](../../../Docs/StructTrain/TimeLearner/BalancedOrderArchiveAndReader-20261201.ru.md).

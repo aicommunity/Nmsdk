@@ -1,0 +1,426 @@
+{
+  "kind": "timelearner_matched_short_long_balanced_orders",
+  "schema_version": 1,
+  "UTC": "2026-12-01T21:38:34.921949+00:00",
+  "same_model_and_threshold": true,
+  "same_sample_order_and_reset_per_pair": true,
+  "comparisons": [
+    {
+      "case_id": "preserve-0",
+      "target_position": 1,
+      "target_predecessor": null,
+      "short_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0025000000000000022
+      ],
+      "long_target_latencies": [
+        0.0025000000000000022
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-1",
+      "target_position": 3,
+      "target_predecessor": "phasea-row-2",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.002500000000000391
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-2",
+      "target_position": 5,
+      "target_predecessor": "phasea-row-4",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.002500000000000391
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-3",
+      "target_position": 7,
+      "target_predecessor": "phasea-row-6",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.002500000000000391
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-4",
+      "target_position": 8,
+      "target_predecessor": "phasea-row-1",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999995026
+      ],
+      "long_target_latencies": [
+        0.002500000000001279
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-5",
+      "target_position": 6,
+      "target_predecessor": "phasea-row-3",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-6",
+      "target_position": 4,
+      "target_predecessor": "phasea-row-5",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        -0.23750000000000027,
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 1,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "preserve-7",
+      "target_position": 2,
+      "target_predecessor": "phasea-row-7",
+      "short_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        -0.2380000000000001,
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999999467
+      ],
+      "short_early_target_count": 1,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-0",
+      "target_position": 1,
+      "target_predecessor": null,
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0025000000000000022
+      ],
+      "long_target_latencies": [
+        0.0025000000000000022
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-1",
+      "target_position": 3,
+      "target_predecessor": "phasea-row-2",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.002500000000000391
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-2",
+      "target_position": 5,
+      "target_predecessor": "phasea-row-4",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.002500000000000391
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-3",
+      "target_position": 7,
+      "target_predecessor": "phasea-row-6",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.002500000000000391
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-4",
+      "target_position": 8,
+      "target_predecessor": "phasea-row-1",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999995026
+      ],
+      "long_target_latencies": [
+        0.002500000000001279
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-5",
+      "target_position": 6,
+      "target_predecessor": "phasea-row-3",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-6",
+      "target_position": 4,
+      "target_predecessor": "phasea-row-5",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999995026
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    },
+    {
+      "case_id": "reset-7",
+      "target_position": 2,
+      "target_predecessor": "phasea-row-7",
+      "short_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1
+      },
+      "long_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short_target_latencies": [
+        0.0024999999999999467
+      ],
+      "long_target_latencies": [
+        0.0024999999999999467
+      ],
+      "short_early_target_count": 0,
+      "long_early_target_count": 0
+    }
+  ],
+  "short_first_input_spacing_seconds": 0.6905,
+  "long_first_input_spacing_seconds": 2.0005,
+  "short_last_to_next_first_input_gap_seconds": 0.2105,
+  "long_last_to_next_first_input_gap_seconds": 1.5205,
+  "source_training_outcome": "unknown_after_external_timeout",
+  "new_Train": false,
+  "independent_stochastic_repetitions": false,
+  "higher_order_history_balanced": false,
+  "scientific_verdict": null,
+  "same_declared_pattern_hashes_and_protocol_verified": true,
+  "matched_short_declaration": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/declaration.json",
+    "sha256": "b70256dff8a1f0e117ca06c6610bf1d72704a7b6818f8ecce7abee572e6c0564",
+    "size": 355289
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "kind": "timelearner_observer_baseline_and_pair_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-01T21:55:27.461699+00:00",
+  "baseline_terminal": {
+    "record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-functional-baseline16-20261202/terminal.json",
+      "sha256": "096860d3b868e01524b592e6c6bb1d1bc20ad98a71a7328393486dc6fe8d99c7",
+      "size": 3277
+    },
+    "value": {
+      "execution": "completed",
+      "validity": "valid",
+      "assertion_status": "passed",
+      "observed_tests": 16,
+      "expected_test_ids": [
+        "NativeObserverMembership.ChildRenameAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.ComputingOrderAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.SameNamesCountAndOrderCannotHideSwappedInstances",
+        "NativeObserverMembership.IndexedOrderCannotReplaceNamedLookupConsistency",
+        "NativeObserverMembership.RemovedLiveChildIsNotAValidCacheHit",
+        "NativeObserverMembership.SameNamesAndCountCannotHideAReplacement",
+        "NativeObserverMembership.DirectTypedValueChangeAndRestoreStillRefresh",
+        "NativeObserverMembership.ChildResetWithSameSemanticHashCannotReuseTheSnapshot",
+        "ModelRevisionObserver.MatchesFullIdentityAcrossAllSupportedTypedParameterFamilies",
+        "ModelRevisionObserver.DoesNotHashDynamicsButDetectsMasksBindingsAliasesAndActivity",
+        "ModelRevisionObserver.InvalidNumbersAndUnknownBindingsNeverReuseAValidHash",
+        "ModelRevisionObserver.RealNativeGraphCachesOrderGrowthAndReuseMatchTheFullInspector",
+        "ModelRevisionObserver.DeclaredPortsAndUnsupportedModelsAreCheckedWithoutStaleParameterReads",
+        "ModelRevisionObserver.ActualGraphReadCostIsRecordedWithoutChangingIdentityOrDynamics",
+        "ModelRevisionObserver.PropertyReplacementChecksMembershipAndTypeBeforeDereferencingOldReaders",
+        "ModelRevisionObserver.DestroyedDeclaredSourceIsRejectedBeforeReadingItsStaleProperty"
+      ],
+      "native_gate": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-functional-baseline16-20261202/native-gate/result.json",
+        "sha256": "d865ff2593ce42ca90e3528114084942eed5bc5faf676a83e7531f1e97ced1d5",
+        "size": 440
+      },
+      "junit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-functional-baseline16-20261202/native-gate/native.xml",
+        "sha256": "7d210a599ca0fa4378ff719cf1082d4d4106b02244c5fd39e53b59258305d786",
+        "size": 6008
+      },
+      "source_root_commit": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+      "PulseLib_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "runtime_fingerprint": "7b184f9077b118a347e1ba88b5bae894331d719e65bcb950cce0f3edd0147dd8",
+      "all_native_groups_closed": true,
+      "source_bytes_unchanged": true,
+      "source_files": [
+        {
+          "path": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Tests/Integration/Libraries/Test_PulseLib_NativeObserverCost.cpp",
+          "sha256": "ca97a6b3d3f63fc3202c98cdeca5238f17fbcd3a1bd877fb50849dae3ed5a928",
+          "size": 23651
+        },
+        {
+          "path": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Tests/Integration/Libraries/Test_PulseLib_ModelIdentity.cpp",
+          "sha256": "c32876e7ecc1b95152645ab6c7bb1abe239450183254c46939852e61fab473b8",
+          "size": 30593
+        },
+        {
+          "path": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+          "sha256": "05f681169d956ff848932d3a4e2b221083716e48a4d1a964b838d61a0e19f814",
+          "size": 31885
+        }
+      ],
+      "new_Train": false,
+      "candidate_optimization_executed": false,
+      "full24_cost_protocol_complete": false,
+      "full_burst_AB_speedup_measured": false,
+      "scientific_verdict": null
+    }
+  },
+  "baseline_control_commit": "824d9e45da7ebc02219788ad6fc0c46287b94f7c",
+  "jobs": {
+    "Jump12-observer-sdk-pair-20261202": {
+      "state": {
+        "MainPID": "1233402",
+        "ActiveState": "active",
+        "InvocationID": "b97d193b3f1b4271bb1c39e2412d2d19"
+      },
+      "request": {
+        "path": "/home/user/Nmsdk-experiments/requests/Jump12-observer-sdk-pair-20261202/request.json",
+        "sha256": "8a539b5c740fce8f46f7e57b1c88ca4a4046c848efb84d638df862ac1055858f",
+        "size": 10012
+      },
+      "control_commit": "8059b7051ea1eea326a39568dc45c78be63c95e3",
+      "files": {}
+    },
+    "Jump12-BranchRs-balanced-long16-Data2-full-primary-20261202": {
+      "state": {
+        "MainPID": "1245273",
+        "ActiveState": "active",
+        "InvocationID": "0ac72b86f8d2455b9a52a483faab23a2"
+      },
+      "request": {
+        "path": "/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-balanced-long16-Data2-full-primary-20261202/request.json",
+        "sha256": "80dd1d616e151c8246ec7efa1258a0ed2500570043a2c5e366bd0615d186a624",
+        "size": 2888
+      },
+      "control_commit": "c07a71ec360a67ba0689e83d30557450d8077c62",
+      "files": {
+        "source-selection-tests.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-balanced-long16-Data2-full-primary-20261202/source-selection-tests.json",
+            "sha256": "a9ac8b011f12b326866e00baa17e1ecb51495dd6aaa9c7fd63068e45206fd86e",
+            "size": 187
+          },
+          "value": {
+            "testsRun": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "tested_module_sha256": "f46727927c5ceb4fd439e8be179c57bcec22f33909e3cc6ae7cada0ce9788d3b",
+            "new_Native_calls": 0
+          }
+        }
+      }
+    }
+  },
+  "current_reservations": {
+    "capacity": {
+      "disk_bytes": 17179869184,
+      "memory_bytes": 17179869184,
+      "slots": 1
+    },
+    "reserved": {
+      "disk_bytes": 12884901888,
+      "memory_bytes": 12884901888,
+      "slots": 1
+    },
+    "selected_leases": [
+      {
+        "job_id": "Jump12-observer-functional-baseline16-20261202",
+        "state": "released",
+        "demands": {
+          "disk_bytes": 536870912,
+          "memory_bytes": 6442450944,
+          "slots": 1
+        }
+      },
+      {
+        "job_id": "Jump12-observer-sdk-pair-20261202",
+        "state": "held",
+        "demands": {
+          "disk_bytes": 12884901888,
+          "memory_bytes": 12884901888,
+          "slots": 1
+        }
+      }
+    ]
+  },
+  "new_Native_calls": 0,
+  "candidate_PulseLib": "d7b723a42353f0f2b206948b74ab950ecff6429f",
+  "experimental_baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+  "experimental_candidate_root": "b6692220d6f784664e93ffa1891c8e8fe0a76249",
+  "experimental_root_branches_are_not_integration_targets": true,
+  "candidate_accepted": false,
+  "whole_burst_480ms_AB_pending": true,
+  "source_old_runtime_not_changed": true,
+  "scientific_verdict": null
+}

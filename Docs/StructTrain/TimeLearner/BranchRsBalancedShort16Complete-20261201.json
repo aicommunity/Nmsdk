@@ -2878,7 +2878,7 @@
   "new_Native_cases": 14,
   "new_Train": false,
   "new_threshold_selection": false,
-  "primary_archive_and_independent_reader_and_figures_pending": true,
+  "primary_archive_and_independent_reader_and_figures_pending": false,
   "reused_completed_cases": 2,
   "schema_version": 1,
   "scientific_verdict": null,
@@ -2890,5 +2890,30 @@
     "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/terminal.json",
     "sha256": "da1396123afe13824dbfba1bd7f2d73b14b59f84134c920be509b86d54016d05",
     "size": 176353
-  }
+  },
+  "primary_archive_pending": false,
+  "primary_archive": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 1,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "objects/sha256/70/70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6",
+    "sha256": "70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6",
+    "bytes": 179809
+  },
+  "catalogue_relative_path": "experiments/2026-12-01/Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201.json",
+  "primary_archive_terminal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201/terminal.json",
+    "sha256": "f44071140095556d6b457c960c90e358b26bb2871cb794dbc0936fee30edb8a6",
+    "size": 824
+  },
+  "independent_reader_and_figures_pending": false,
+  "independent_reader": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/independent-reader.json",
+    "size": 126441,
+    "sha256": "63d85d5a3594c4292894896de78769573889fc277fa1d8c773a7e5ccad409571"
+  },
+  "Soma_PNG": 256,
+  "LT_PNG": 384,
+  "selected_images_visually_reviewed": 4,
+  "complete_gallery_visual_review": false
 }
