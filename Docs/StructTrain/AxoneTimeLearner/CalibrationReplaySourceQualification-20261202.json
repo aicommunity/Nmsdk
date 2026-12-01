@@ -1,0 +1,33 @@
+{
+  "kind": "axone_p6_calibration_replay_source_qualification",
+  "schema_version": 1,
+  "source_commit": "2fb942d94524cf826e61bb5188bca908ee73fb43",
+  "analysis_complete": true,
+  "models_executed": false,
+  "actual_replay_comparison_complete": false,
+  "tests": 5,
+  "test_exit": 0,
+  "created_utc": "2026-12-01T23:47:31.552618+00:00",
+  "files": {
+    "Compare-Server15P6CalibrationReplay.py": {
+      "bytes": 8833,
+      "sha256": "56e0cbb67432e20188b43fb54bfb36ceeed8f1ba187e54beae57d7352deb5fab"
+    },
+    "Seal-Server15Attempt.py": {
+      "bytes": 18965,
+      "sha256": "338c2cdef701c0445cc0d7c6f22429615c1feba76021492f0096db13eed09cf6"
+    },
+    "tests.stderr.log": {
+      "bytes": 817,
+      "sha256": "fac645ee70fe92a0062e7eb139cd1893821d05eb2960d9117c3b3840937b84e1"
+    },
+    "tests.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_p6_calibration_replay.py": {
+      "bytes": 3570,
+      "sha256": "ee261f305877f4dfb33f6738764e7002fb2e547f688b925bbd4bc3f3f6e63139"
+    }
+  }
+}
