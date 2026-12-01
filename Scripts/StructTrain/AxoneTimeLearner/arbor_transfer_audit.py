@@ -114,6 +114,26 @@ def sandbox(value):
         all(value[k] is False for k in ('training_attested','classification_attested','dynamic_checkpoint_restored')),
         'cold_private_window_or_working_context')
 
+def producer_modules(source,seal):
+    # Imports may already be cached when a parent SDK is inspected. Check the
+    # actual loaded Python files, not only sys.path or the main reader's name.
+    reader_root=Path(__file__).resolve().parents[3];paths=set()
+    for module in list(sys.modules.values()):
+        value=getattr(module,'__file__',None)
+        if value:
+            path=Path(value).resolve()
+            if path.is_relative_to(reader_root):paths.add(path)
+    checked=[]
+    for path in sorted(paths):
+        relative=path.relative_to(reader_root).as_posix();native=source/relative
+        need(path.suffix=='.py' and native.is_file() and path.read_bytes().replace(b'\r\n',b'\n')==
+            native.read_bytes().replace(b'\r\n',b'\n'),'loaded_reader_dependency_changed:'+relative)
+        checked.append({'workspace_path':relative,'canonical_lf_sha256':hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()})
+    adapter=Path(seal.__file__).read_bytes().replace(b'\r\n',b'\n')
+    need(adapter==(source/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py').read_bytes().replace(b'\r\n',b'\n'),
+         'archive_adapter_differs_from_declared_source')
+    need(checked,'loaded_reader_dependency_inventory_empty');return checked
+
 def analyze(data,pointer_path,seal,output):
     from Scripts.StructTrain.AxoneTimeLearner import arbor_transfer_runtime as t
     h=t.h
@@ -134,6 +154,7 @@ def analyze(data,pointer_path,seal,output):
             tests[0].get('status')=='run' and tests[0].get('result')=='completed' and
             not list(tests[0].iter('failure')) and not list(tests[0].iter('skipped')),'native_XML_inventory')
         source,declared=h.checked_source({'gate':gate,'protocol':recipe})
+        producer_modules(source,seal)
         own=t.SCRIPTS+'arbor_transfer_audit.py'
         need(own in declared and Path(__file__).read_bytes().replace(b'\r\n',b'\n')==
             h.member(source,own).read_bytes().replace(b'\r\n',b'\n'),'reader_differs_from_declared_source')
@@ -186,12 +207,14 @@ def analyze(data,pointer_path,seal,output):
         changed['sha256']=canonical({k:v for k,v in changed.items() if k!='sha256'})
         reject('self_consistent_archive_with_wrong_training_lineage',lambda:archives(learned,changed,payloads['parent-training.json'],condition))
         h.verified_pointer(data,pointer_path,seal,True)
+        dependencies=producer_modules(source,seal)
         result.update(analysis_complete=True,native_execution_verified=True,condition_id=case,span_ms=condition['span_ms'],
             training_complete=binding['training_complete'],training_state=binding['training_state'],native_manifest_sha256=pointer['manifest']['sha256'],
             native_pointer_sha256=hashlib.sha256(Path(pointer_path).read_bytes()).hexdigest(),windows=3,samples=90003,signal_values=990033,
             archive=archive_result,frames=checked,mutation_checks=mutations,all_three_raw_recordings_bytewise_equal=True,
             parent_native_manifest_sha256=binding['native_pointer']['manifest_sha256'],
-            parent_analysis_manifest_sha256=binding['analysis_pointer']['manifest_sha256'],source_closure=h.read(gate/'runtime.json')['source_closure'])
+            parent_analysis_manifest_sha256=binding['analysis_pointer']['manifest_sha256'],source_closure=h.read(gate/'runtime.json')['source_closure'],
+            reader_dependencies=dependencies)
     except Exception:result['error']=traceback.format_exc()
     (output/'result.json').write_bytes(t.design.encoded(result));return result
 
