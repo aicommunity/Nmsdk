@@ -39,3 +39,7 @@ mga-d8f4ddd6-01 находится на E: .15: 331 файл, 1199941 байт;
 процесса подготовки отдельно не захватывалось. Декларация
 P4-main-group-admission-source-v1.json публикуется в Bin/Configs
 с runtime_execution_allowed=false и scientific_group_dispatch_accepted=false.
+
+После публикации на .15 сверены все 2291 source_records root
+428cc4a677cb1cebcf80f5f5dfeb602c4848cec9 и точные байты декларации:
+[сверка Git-объектов](MainGroupAdmissionSourceBinding-20261201.json).
