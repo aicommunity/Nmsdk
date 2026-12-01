@@ -1,0 +1,75 @@
+﻿{
+    "schema_version":  1,
+    "observed_utc":  "2026-11-30T21:41:13.3121782Z",
+    "original_states_preserved":  true,
+    "records":  [
+                    {
+                        "control":  "all-span-local-sequence-02",
+                        "state_sha256":  "f48c3db53b1ce61bcc3b20a83576a6335b3ea2ad75cae711bf6ee5445eadf45e",
+                        "pid_absent":  true,
+                        "state":  {
+                                      "complete":  false,
+                                      "schema_version":  1,
+                                      "process_id":  3700,
+                                      "kind":  "axone_all_spans_local_m4_sequence",
+                                      "error":  "All-span independent audit failed; original native data preserved",
+                                      "root_commit":  "0a8795faaffcb0b01921334ae2c899b70ce8da05",
+                                      "started_utc":  "2026-11-30T17:07:05.5851176Z",
+                                      "finished":  true,
+                                      "finished_utc":  "2026-11-30T21:13:02.8598867Z"
+                                  }
+                    },
+                    {
+                        "control":  "all-span-local-evaluation-admission-01",
+                        "state_sha256":  "1f96bd1de07212e8f76a9a64fa66aae41e25a5240d8db0aa76c546b991c3dbd8",
+                        "pid_absent":  true,
+                        "state":  {
+                                      "complete":  false,
+                                      "schema_version":  1,
+                                      "process_id":  9008,
+                                      "kind":  "axone_all_span_local_evaluation_admission_sequence",
+                                      "error":  "P5 did not complete; no evaluation SDK, build or model started",
+                                      "root_commit":  "58cbf5baed70aa4ed1784df427b64e568e4814d2",
+                                      "started_utc":  "2026-11-30T18:01:54.1529033Z",
+                                      "finished":  true,
+                                      "finished_utc":  "2026-11-30T21:13:07.7103016Z"
+                                  }
+                    },
+                    {
+                        "control":  "long-stream-readout-admission-01",
+                        "state_sha256":  "9ca87e47ce135ae9db243b49fe8ac37756fb66d77da20c71c74111d0e60a7942",
+                        "pid_absent":  true,
+                        "state":  {
+                                      "complete":  false,
+                                      "schema_version":  1,
+                                      "process_id":  3292,
+                                      "kind":  "axone_long_stream_readout_sequence",
+                                      "error":  "P6 admission failed; no long-stream SDK/build/model started",
+                                      "root_commit":  "32ffa4481115d81e721b991b6bee29291c6b8c8b",
+                                      "started_utc":  "2026-11-30T18:39:53.7491335Z",
+                                      "finished":  true,
+                                      "finished_utc":  "2026-11-30T21:13:10.6294617Z"
+                                  }
+                    },
+                    {
+                        "control":  "arbor-transaction-admission-01",
+                        "state_sha256":  "6adcfb5c29f4c16b8700b9127af8e68e9f6f6bbd8f2ae1f6060b866bb9b7ade0",
+                        "pid_absent":  true,
+                        "state":  {
+                                      "schema_version":  1,
+                                      "kind":  "axone_arbor_transaction_sequence",
+                                      "independent_analysis_complete":  false,
+                                      "error":  "Long-stream verification failed; no arbor-transaction SDK/build/model started",
+                                      "process_id":  14164,
+                                      "started_utc":  "2026-11-30T20:45:48.6521018Z",
+                                      "root_commit":  "8315701fbe12a8fb78ec128996d492d64901a7dc",
+                                      "native_execution_only":  true,
+                                      "full_P8_completed":  false,
+                                      "finished_utc":  "2026-11-30T21:13:15.6779891Z",
+                                      "finished":  true,
+                                      "complete":  false
+                                  }
+                    }
+                ],
+    "kind":  "axone_p5_dependent_queue_stop"
+}

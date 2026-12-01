@@ -1,0 +1,144 @@
+{
+  "kind": "axone_main_matrix_input_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "source_root_commit": "11374b3145b71ba5eb52e7cdc242f00ae001fffa",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_main_matrix_inputs.py",
+      "bytes": 13766,
+      "sha256": "52de3b1af0c83b647f74471ee41c29938f4d09b145a6de850a1a022cd9564eab"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/audit_main_matrix_inputs.py",
+      "bytes": 13100,
+      "sha256": "97eee457fde6b2e2a3741e2ba138ecc42817852ce1497ed1ffc127265a95b8aa"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_main_matrix_inputs.py",
+      "bytes": 5593,
+      "sha256": "c4dbd179a55d83f8169a44b19562c917c9e352f052c0989921ff4556d2ccd818"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_common_input_corpus.py",
+      "bytes": 7254,
+      "sha256": "7dd984c0d7fc6519b740e7a49c1976c65d218a536c157080a5327180dd4963f9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15MainMatrixInputs.py",
+      "bytes": 6402,
+      "sha256": "06bb1b6e15efb7fe75b57413d210d65a086d6fa490be7085dd23b1f8bc9f06ea"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/PassiveTransferMeasuredMap-20261130.json",
+      "bytes": 26182,
+      "sha256": "ce575f57c5ebbce6dfc9252dadde5f52aa898e2a6550e453135026064b60e998"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span25_f20000.json",
+      "bytes": 155525,
+      "sha256": "fe439b8d61f955142a548f034e218bbaef104a76609fd01e6c34dae6ced2c6aa"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span50_f20000.json",
+      "bytes": 155867,
+      "sha256": "b997a14b08cb0a82ca3e06c88e30dcbf52127b9e6b76c5d3b68c4f08d6ad2594"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span100_f20000.json",
+      "bytes": 156796,
+      "sha256": "b4b7c416197e581bed1c00c427b4950e5e563a5381cfc2b4de832d0b4b8d7176"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span200_f20000.json",
+      "bytes": 157046,
+      "sha256": "c8089b0dce44b186200e591eb4fb98827f101901eecd7ce28f0037ab229b52a0"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/common-inputs-v1/span480_f20000.json",
+      "bytes": 155535,
+      "sha256": "de609efb283eda78e4c4570d271507487359166195a5fbe9df7ddcabe3eb74eb"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/corpus.json",
+      "bytes": 156842,
+      "sha256": "b39c9b2393dc999136ad77ed3117a797bb935e5933bb1ca68deb430a4fa6d045"
+    }
+  ],
+  "models_executed": false,
+  "native_build_started": false,
+  "native_tests_run": false,
+  "producer_sha256": "06bb1b6e15efb7fe75b57413d210d65a086d6fa490be7085dd23b1f8bc9f06ea",
+  "source_root_tree": "f29b45c9a6893a96392ae943870492ec295c8bdb",
+  "source_modules": {
+    "Bin": "56dc50ef973b3f58233c2858869e058f3196354e",
+    "Libraries/Nmsdk-PulseLib": "87a580282817e9a6fe0fbb435a0da2e7bb37d4a0",
+    "Rdk": "f3fdd4be499c2dcbca6ad74cf03abace97c182f3"
+  },
+  "deterministic_replay": {
+    "files_compared": 786,
+    "byte_identical": true
+  },
+  "audit": {
+    "kind": "axone_main_matrix_input_audit",
+    "schema_version": 1,
+    "complete": true,
+    "conditions_verified": 780,
+    "canonical": 180,
+    "heterogeneous": 600,
+    "per_method": {
+      "classic": 260,
+      "branch": 260,
+      "axone": 260
+    },
+    "corpus_counts": [
+      {
+        "span_ms": 25,
+        "excluded_previous": 552,
+        "new_cal": 16,
+        "new_test": 256
+      },
+      {
+        "span_ms": 50,
+        "excluded_previous": 280,
+        "new_cal": 16,
+        "new_test": 256
+      },
+      {
+        "span_ms": 100,
+        "excluded_previous": 280,
+        "new_cal": 16,
+        "new_test": 256
+      },
+      {
+        "span_ms": 200,
+        "excluded_previous": 280,
+        "new_cal": 16,
+        "new_test": 256
+      },
+      {
+        "span_ms": 480,
+        "excluded_previous": 280,
+        "new_cal": 16,
+        "new_test": 256
+      }
+    ],
+    "actual_training_upper_bound": 1390080,
+    "runtime_execution_allowed": false,
+    "models_executed": false,
+    "scientific_result": null
+  },
+  "python_tests": {
+    "testsRun": 9,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.684s\n\nOK\n"
+  },
+  "source_package": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-matrix-input-preparation-01\\main-matrix-source-inputs-v1.zip",
+    "bytes": 1746808,
+    "sha256": "8fbbe3c28b7427a0b5d1cc5678cbf2689207576002c9e9a4de733f8b7913fc3a",
+    "contains_raw_model_data": false
+  }
+}
