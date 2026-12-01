@@ -130,7 +130,8 @@
       "balanced_short_study": {
         "completed_cases": 16,
         "complete_observations": 128,
-        "step_between_onsets_seconds": 0.69,
+        "declared_window_duration_seconds": 0.69,
+        "actual_first_input_spacing_seconds": 0.6905,
         "reset_cases": 8,
         "reset_each_case_counts": {"TP": 1, "FP": 0, "FN": 0, "TN": 7},
         "continuous_cases": 8,
@@ -147,7 +148,9 @@
       "cadence_study": {
         "completed_cases": 32,
         "complete_observations": 256,
-        "step_between_onsets_seconds": [2.0, 0.69],
+        "declared_window_durations_seconds": [2.0, 0.69],
+        "actual_first_input_spacing_seconds": [2.0005, 0.6905],
+        "actual_spacing_source": "../../ActualCadenceSpacing-20261201.json",
         "cyclic_rotations": 8,
         "reset_policies": ["reset_per_trial", "preserve_neuron_dynamics"],
         "each_case_counts": {"TP": 1, "FP": 0, "FN": 0, "TN": 7},
@@ -294,6 +297,7 @@
     "../../ClassicRsSearchLimits-20261201.json",
     "../../BranchRsCadence32Complete-20261201.json",
     "../../BranchRsBalancedShort16Complete-20261201.json",
+    "../../ActualCadenceSpacing-20261201.json",
     "../../BranchRsCadence32IndependentReader-20261201.json",
     "../../ScientificParallelCheckpoint-20261201-late.json",
     "../../BranchNsCapacityPairRecognition-20261201.ru.md"
