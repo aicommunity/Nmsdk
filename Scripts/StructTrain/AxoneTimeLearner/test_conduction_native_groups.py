@@ -62,8 +62,17 @@ class ConductionGroups(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'assignment_order'):a.association([False],[11],5)
     def test_native_label_mutation_is_detected(self):
         inputs=[{'onset_tick':10}];outputs=[{'onset_tick':12}];native=a.association([10],[12],5)
+        native['claim_scope']='Temporal association, not causal identification.'
         native['certain_pairs'][0]['lag_ticks']=1
         with self.assertRaisesRegex(RuntimeError,'disagrees_with_independent'):a.assignment(native,inputs,outputs,5,20000)
+    def test_native_scope_is_checked_along_with_all_matching_fields(self):
+        native=dict(a.association([10],[12],5),claim_scope='Temporal association, not causal identification.')
+        result=a.assignment(native,[{'onset_tick':10}],[{'onset_tick':12}],5,20000)
+        self.assertTrue(result['complete_one_to_one']);self.assertEqual(result['certain_lags_s'],[.0001])
+    def test_causal_claim_cannot_replace_temporal_scope(self):
+        native=dict(a.association([10],[12],5),claim_scope='causal identity')
+        with self.assertRaisesRegex(RuntimeError,'disagrees_with_independent'):
+            a.assignment(native,[{'onset_tick':10}],[{'onset_tick':12}],5,20000)
     def test_primary_group_id_is_order_invariant(self):
         ids=self.ids[:10]
         self.assertEqual(g.group_identity('a'*40,ids,self.recipe),g.group_identity('a'*40,list(reversed(ids)),self.recipe))

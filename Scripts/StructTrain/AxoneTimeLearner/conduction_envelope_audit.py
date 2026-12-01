@@ -45,7 +45,9 @@ def association(inputs,outputs,maximum):
 
 def assignment(declared,inputs,outputs,maximum,frequency):
     result=association([r['onset_tick'] for r in inputs],[r['onset_tick'] for r in outputs],maximum)
-    h.need(result==declared,'conduction_native_assignment_disagrees_with_independent_csv_matching')
+    h.need(set(declared)==set(result)|{'claim_scope'} and
+        declared['claim_scope']=='Temporal association, not causal identification.' and
+        result=={k:declared[k] for k in result},'conduction_native_assignment_disagrees_with_independent_csv_matching')
     return dict(result,certain_lags_s=[r['lag_ticks']/frequency for r in result['certain_pairs']],
         missing_event_count=len(inputs)-result['maximum_matched'],extra_event_count=len(outputs)-result['maximum_matched'])
 
