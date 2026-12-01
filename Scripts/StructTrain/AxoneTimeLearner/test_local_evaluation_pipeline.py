@@ -58,12 +58,13 @@ class LocalEvaluationPipeline(unittest.TestCase):
         job=self.root/'Experiments/pipeline-unit/reader-job';job.mkdir(parents=True)
         with self.assertRaisesRegex(RuntimeError,'unresolved_prior_reader'):p.require_closed_readers(self.root,'unit')
     def test_actual_closed_auxiliary_reader_allows_reanalysis(self):
-        job=self.root/'Experiments/pipeline-unit/reader-job';job.parent.mkdir(parents=True)
+        data=Path(os.environ['AXONE_LOCAL_PIPELINE_TEST_ROOT']).resolve(strict=True)/'actual-closed-aux-reader'
+        job=data/'Experiments/pipeline-unit/reader-job';job.parent.mkdir(parents=True)
         with OwnedWorker(python=sys.executable,entry=Path(__file__).with_name('windows_worker_probe.py'),arguments=['positive'],
             output=job,memory_bytes=256*1024**2,maximum_processes=8,maximum_wall_seconds=10) as worker:
             result=worker.wait()
         self.assertIs(result['all_processes_closed'],True);self.assertEqual(result['returncode'],0)
-        p.require_closed_readers(self.root,'unit')
+        p.require_closed_readers(data,'unit')
     def test_complete_source_inventory_contains_all_five_spans(self):
         source=Path(os.environ['AXONE_LOCAL_PIPELINE_SOURCE_ROOT']).resolve(strict=True);values=p.ids(source)
         self.assertEqual(len(values),50)
