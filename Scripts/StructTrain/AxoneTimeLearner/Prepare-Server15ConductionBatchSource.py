@@ -85,10 +85,15 @@ def main():
         for folder in ('generated','replay'):
             target=out/folder/config;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value)
         need(first==second and len(first)==472,'conduction_batch_exact_generation')
-        for name,raw in first.items():
-            if '/cases/' in name:
-                repo,head,relative=locate(name)
-                need(git(repo,'show',head+':'+relative)==raw,'conduction_batch_scientific_condition_changed')
+        scientific=[(name,raw) for name,raw in first.items() if '/cases/' in name]
+        request=''.join(modules['Bin']+':'+name[4:]+'\n' for name,_ in scientific).encode()
+        raw=git(ROOT/'Bin','cat-file','--batch',payload=request);offset=0
+        for name,expected in scientific:
+            end=raw.index(b'\n',offset);header=raw[offset:end].split()
+            need(len(header)==3 and header[1]==b'blob','conduction_batch_missing_scientific_condition')
+            size=int(header[2]);payload=raw[end+1:end+1+size];offset=end+size+2
+            need(payload==expected and raw[offset-1:offset]==b'\n','conduction_batch_scientific_condition_changed')
+        need(len(scientific)==468 and offset==len(raw),'conduction_batch_scientific_inventory')
         result.update(source_files=len(before),parsed_python=parsed,module_commits=modules,generated_files=472,
             unchanged_scientific_conditions=468,exact_replay=True)
         if a.mode=='qualify':
