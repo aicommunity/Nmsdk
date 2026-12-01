@@ -49,7 +49,7 @@
       "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
       "source_training_outcome": "budget_exhausted",
       "joint_training_tolerances_verified": false,
-      "specific_training_limit_for_narrative_verified": false,
+      "specific_training_limit_for_narrative_verified": true,
       "original24_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
       "original24_catalogue_sha256": "4e0dff95515a2ae1b37f31886bb1d2b6acc2c0b39b3f2674eba2eb0acc61aa30",
       "additional_panel_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary.json",
@@ -67,7 +67,13 @@
         "TN": 7
       },
       "target_outputs_before_last_input": 0,
-      "target_latency_from_last_input_seconds": 0.0025
+      "target_latency_from_last_input_seconds": 0.0025,
+      "training_stop_reason": "maximum_sweeps_exhausted",
+      "training_stop_source": "../../ClassicRsSearchLimits-20261201.json",
+      "maximum_candidates_per_input": 8,
+      "maximum_sweeps": 1,
+      "selected_local_amplitude_residuals_meet_tolerance": false,
+      "local_residuals_are_final_certificate": false
     },
     {
       "id": "branch-rs-cquarter-20261201",
@@ -193,7 +199,8 @@
     "../../FrozenCadenceStarted-20261201.json",
     "../../GoalProgress-20261201-ClassicNs-And-LT.json",
     "../../ClassicNsEffectiveParameters-20261201.json",
-    "../../ClassicNsSearchLimits-20261201.json"
+    "../../ClassicNsSearchLimits-20261201.json",
+    "../../ClassicRsSearchLimits-20261201.json"
   ],
   "still_required": [
     "Review current algorithm source and all inherited v6 mathematical claims",

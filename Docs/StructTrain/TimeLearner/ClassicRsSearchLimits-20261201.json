@@ -1,0 +1,1031 @@
+{
+  "UTC": "2026-12-01T14:19:08.719736+00:00",
+  "counterfactual_larger_search_not_yet_performed": true,
+  "historical_final_and_actual_restored_revisions_differ": true,
+  "kind": "timelearner_recorded_Classic_Rs_training_stop_scope",
+  "local_measurements_are_terminal_certificate": false,
+  "native_execution_reattested": false,
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_local_restores": [
+    {
+      "amplitude_residual": -0.0020423047234119363,
+      "input_index": 0,
+      "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/33/composite/22",
+      "measurement_purpose": "selected_state_restore",
+      "model_epoch": 8,
+      "model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+      "parameters": {
+        "length": 241,
+        "resistance": 8090169.943749473,
+        "synapses": 1
+      },
+      "timing_high": 0.007999999999981355,
+      "timing_low": 0.007999999999981355,
+      "within_amplitude": false,
+      "within_timing": true
+    },
+    {
+      "amplitude_residual": -0.0004874730381076997,
+      "input_index": 1,
+      "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/66/composite/40",
+      "measurement_purpose": "selected_state_restore",
+      "model_epoch": 16,
+      "model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+      "parameters": {
+        "length": 201,
+        "resistance": 8090169.943749473,
+        "synapses": 1
+      },
+      "timing_high": -0.0055000000000404725,
+      "timing_low": -0.0055000000000404725,
+      "within_amplitude": false,
+      "within_timing": true
+    },
+    {
+      "amplitude_residual": 0.0032097295387384372,
+      "input_index": 2,
+      "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/99/composite/58",
+      "measurement_purpose": "selected_state_restore",
+      "model_epoch": 24,
+      "model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+      "parameters": {
+        "length": 121,
+        "resistance": 8090169.943749473,
+        "synapses": 1
+      },
+      "timing_high": -0.0004999999999881766,
+      "timing_low": -0.0004999999999881766,
+      "within_amplitude": false,
+      "within_timing": true
+    }
+  ],
+  "source_read": {
+    "UTC": "2026-12-01T14:17:51.964037+00:00",
+    "current_read_is_full_audit": false,
+    "earlier_full_audits": [
+      {
+        "file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2/asymrm_c1nf-Train-audit.json",
+          "sha256": "396e2f4d0c66f1c48f6bc5a7f7bc97f2572f743af48a17351e5cb022fc722472",
+          "size": 43350
+        },
+        "historical_audit": {
+          "logical_groups": 32,
+          "mathematical_exact": null,
+          "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+          "native_execution_verified": false,
+          "native_probes": 192,
+          "package_digest_verified": true,
+          "sampled_frames": 691392,
+          "terminal_provenance_verified": false,
+          "training_outcome": "invalid_observation"
+        },
+        "profile": "asymrm_c1nf",
+        "stopped_audit": {
+          "certificate_consistent": false,
+          "exact": null,
+          "model_epoch": 12,
+          "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+          "package_digest_verified": true,
+          "training_outcome": "invalid_observation",
+          "transcript_model_epoch": 12
+        }
+      },
+      {
+        "file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2/tau_h0_cquarter-Train-audit.json",
+          "sha256": "f4153b678758fb65b5b21e1517d697acdc042e1a4a884e280a7ce54b5236a99e",
+          "size": 76587
+        },
+        "historical_audit": {
+          "logical_groups": 62,
+          "mathematical_exact": false,
+          "model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+          "native_execution_verified": false,
+          "native_probes": 372,
+          "package_digest_verified": true,
+          "sampled_frames": 1339572,
+          "terminal_provenance_verified": false,
+          "training_outcome": "budget_exhausted"
+        },
+        "profile": "tau_h0_cquarter",
+        "stopped_audit": {
+          "certificate_consistent": false,
+          "exact": null,
+          "model_epoch": 25,
+          "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+          "package_digest_verified": true,
+          "training_outcome": "budget_exhausted",
+          "transcript_model_epoch": 24
+        }
+      }
+    ],
+    "earlier_publication": {
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+        "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60",
+        "size": 7729
+      },
+      "execution": "completed",
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2/terminal.json",
+        "sha256": "adc96c3cb616b87b9188478d26d55c7f8ce105dbbf11adc64b7a62fec37007c4",
+        "size": 8523
+      }
+    },
+    "new_Native_calls": 0,
+    "original_execution_not_reattested": true,
+    "rows": [
+      {
+        "actual": {
+          "actual_model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+          "certificate": null,
+          "closed_boundary": true,
+          "model_epoch": 12,
+          "outcome": "invalid_observation",
+          "reason": "rejected_candidate_window:ambiguous",
+          "restored_live_authority": false,
+          "transcript_model_epoch": 12
+        },
+        "actual_parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 45,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "candidates": [
+          {
+            "amplitude_residual": 0,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/2/composite/6",
+            "measurement_purpose": "exploration",
+            "model_epoch": 0,
+            "model_revision": "afc6591cbec8c5bf68c66a472bbfe2473a9edc33a3fde5153f5d745890f28053",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.480000000000004,
+            "timing_low": -0.480000000000004,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0.22323192747669385,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/6/composite/8",
+            "measurement_purpose": "exploration",
+            "model_epoch": 1,
+            "model_revision": "7dbb770524cca8bddf83b892991c054d8dfe5b795a1533a8a52e221deba9f19e",
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_high": -0.48050000000000637,
+            "timing_low": -0.48050000000000637,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.0012075915512699265,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/10/composite/10",
+            "measurement_purpose": "exploration",
+            "model_epoch": 2,
+            "model_revision": "986730012c3f2121bcfa7b8623136d3a133eef17c76237a7b5f424c68f575c05",
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.47050000000000125,
+            "timing_low": -0.47050000000000125,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.0017889861791047235,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/14/composite/12",
+            "measurement_purpose": "exploration",
+            "model_epoch": 3,
+            "model_revision": "c50800a36ed377f0ca6c6007692bb189415f8a65ca8a9096f6e120ff16caa47d",
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4609999999999985,
+            "timing_low": -0.4609999999999985,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/33/composite/22",
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 8,
+            "model_revision": "afc6591cbec8c5bf68c66a472bbfe2473a9edc33a3fde5153f5d745890f28053",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4800000000000182,
+            "timing_low": -0.4800000000000182,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/35/composite/24",
+            "measurement_purpose": "exploration",
+            "model_epoch": 8,
+            "model_revision": "afc6591cbec8c5bf68c66a472bbfe2473a9edc33a3fde5153f5d745890f28053",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4000000000000057,
+            "timing_low": -0.4000000000000057,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0.22374610580132526,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/39/composite/26",
+            "measurement_purpose": "exploration",
+            "model_epoch": 9,
+            "model_revision": "22eb5fe9d0f88dc126ce53ce83dcbcd60ead27d0be0b08394975150d160adf75",
+            "parameters": {
+              "length": 1,
+              "resistance": 2880071.5552629367,
+              "synapses": 1
+            },
+            "timing_high": -0.40049999999996544,
+            "timing_low": -0.40049999999996544,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.00119508115125877,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/43/composite/28",
+            "measurement_purpose": "exploration",
+            "model_epoch": 10,
+            "model_revision": "321995cc826b2782acad1baea05247ef7c4a623f908b546eee6faa91b7faf07b",
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.39049999999997453,
+            "timing_low": -0.39049999999997453,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.0017603835663431155,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/47/composite/30",
+            "measurement_purpose": "exploration",
+            "model_epoch": 11,
+            "model_revision": "bf8c7681ee802bccaf83f3017915c62e6a06b77de09ea70e976c0f608b250147",
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.3815000000000168,
+            "timing_low": -0.3815000000000168,
+            "within_amplitude": false,
+            "within_timing": false
+          }
+        ],
+        "execution": {
+          "execution": "completed",
+          "job_sha256": "af809b884ad6846d873498774b6564dda13db742f778c42dd658e3ac4d9b2074",
+          "sha256": "f030f709512dcae58484be5c97d73a73949f15b003f68b24f8e3bfd6ac863c57",
+          "training_outcome": "invalid_observation"
+        },
+        "execution_file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/execution.json",
+          "sha256": "04ba0f08f8704ba858b766942b4c96d67114b555bf6d9a7d2a21381a02804cc7",
+          "size": 123147
+        },
+        "historical": {
+          "actual_model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+          "applied_edits": 12,
+          "final_group_ids": [],
+          "model_epoch": 12,
+          "outcome": "invalid_observation",
+          "reason": "rejected_candidate_window:ambiguous",
+          "reference_complete": true,
+          "search_probes": 28,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "plan": {
+          "maximum_model_seconds": 10000,
+          "maximum_wall_seconds": 32400,
+          "search": {
+            "bounds": [
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 1,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 86000000,
+                "minimum_synapses": 1
+              }
+            ],
+            "capacitance_search": null,
+            "invalid_measurement_recovery": "advance_rejected_candidate_window",
+            "maximum_candidates_per_input": 8,
+            "maximum_edits": 1280,
+            "maximum_invalid_observations": 4,
+            "maximum_probes": 160,
+            "maximum_sweeps": 1,
+            "n0_candidate_repeats": 1,
+            "normalization": "N1",
+            "resistance_subdivision_depth": 8,
+            "tolerances": {
+              "amplitude_absolute": 1e-05,
+              "amplitude_relative": 0,
+              "sync": 0.02
+            }
+          }
+        },
+        "profile": "asymrm_c1nf",
+        "rejections": [
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/18"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/22"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/26"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/30"
+          },
+          {
+            "reason": "rejected_candidate_window:ambiguous",
+            "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/51"
+          }
+        ],
+        "summary_file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_summary.json",
+          "sha256": "e0c2bcca10dd4d8479bbfcaa47754da62c1a38d527152a91764adeda29cf6e39",
+          "size": 11267956
+        }
+      },
+      {
+        "actual": {
+          "actual_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+          "certificate": null,
+          "closed_boundary": true,
+          "model_epoch": 25,
+          "outcome": "budget_exhausted",
+          "reason": "maximum_sweeps_exhausted",
+          "restored_live_authority": false,
+          "transcript_model_epoch": 24
+        },
+        "actual_parameters": [
+          {
+            "length": 241,
+            "resistance": 8090169.943749473,
+            "synapses": 1
+          },
+          {
+            "length": 201,
+            "resistance": 8090169.943749473,
+            "synapses": 1
+          },
+          {
+            "length": 121,
+            "resistance": 8090169.943749473,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "candidates": [
+          {
+            "amplitude_residual": 0,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/2/composite/6",
+            "measurement_purpose": "exploration",
+            "model_epoch": 0,
+            "model_revision": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4799999999999969,
+            "timing_low": -0.4799999999999969,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0.1912478226442187,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/6/composite/8",
+            "measurement_purpose": "exploration",
+            "model_epoch": 1,
+            "model_revision": "84a2dd0dc69bc6a03d7aedcf66cbb8ecd81cd6a4d562a2a9464e1a781b8c0042",
+            "parameters": {
+              "length": 1,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.480000000000004,
+            "timing_low": -0.480000000000004,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.004382574648176263,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/10/composite/10",
+            "measurement_purpose": "exploration",
+            "model_epoch": 2,
+            "model_revision": "2e76c31d32c160e30cffb4016b43996379739b886ceac1f5daebe8b00fb0ac49",
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.47799999999999443,
+            "timing_low": -0.47799999999999443,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.006678014874031413,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/14/composite/12",
+            "measurement_purpose": "exploration",
+            "model_epoch": 3,
+            "model_revision": "0b59418c315e4aba8e5ab519c3e109e3ffb96ff2338520f5ea5ea33ee07cc17a",
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4759999999999991,
+            "timing_low": -0.4759999999999991,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.016955229971481467,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/18/composite/14",
+            "measurement_purpose": "exploration",
+            "model_epoch": 4,
+            "model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+            "parameters": {
+              "length": 241,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": 0.008499999999969532,
+            "timing_low": 0.008499999999969532,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.0020423047234119363,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/22/composite/16",
+            "measurement_purpose": "exploration",
+            "model_epoch": 5,
+            "model_revision": "5530d378735b6f9f4808bd878288343eecd2bb314686071fbb48554307b601c0",
+            "parameters": {
+              "length": 241,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": 0.007999999999981355,
+            "timing_low": 0.007999999999981355,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.013434163623819217,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/26/composite/18",
+            "measurement_purpose": "exploration",
+            "model_epoch": 6,
+            "model_revision": "09868d1eca9035388479103f31c8f5a3006d6e9ec0b25730ac9718d2337d744d",
+            "parameters": {
+              "length": 241,
+              "resistance": 26377160.862429008,
+              "synapses": 1
+            },
+            "timing_high": 0.008000000000038199,
+            "timing_low": 0.008000000000038199,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.01695373148549073,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/30/composite/20",
+            "measurement_purpose": "exploration",
+            "model_epoch": 7,
+            "model_revision": "e3437b4122ca84efaaebeac0e48a785e50a8fdea208a6366f9ee82770a2b0d1f",
+            "parameters": {
+              "length": 240,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": 0.006000000000028649,
+            "timing_low": 0.006000000000028649,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.0020423047234119363,
+            "input_index": 0,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/33/composite/22",
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 8,
+            "model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+            "parameters": {
+              "length": 241,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": 0.007999999999981355,
+            "timing_low": 0.007999999999981355,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/35/composite/24",
+            "measurement_purpose": "exploration",
+            "model_epoch": 8,
+            "model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.4000000000000341,
+            "timing_low": -0.4000000000000341,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0.19124782264422058,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/39/composite/26",
+            "measurement_purpose": "exploration",
+            "model_epoch": 9,
+            "model_revision": "067fbbb13fc738de0c44fa81e4cdb9f183ffab67a322e09c73a3f12f930ef0a9",
+            "parameters": {
+              "length": 1,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.39999999999997726,
+            "timing_low": -0.39999999999997726,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.0043825746481748196,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/43/composite/28",
+            "measurement_purpose": "exploration",
+            "model_epoch": 10,
+            "model_revision": "33eab89a296b444cac3e3b55c59cdd02668652726f57415cdf25abea1845f78b",
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.39800000000002456,
+            "timing_low": -0.39800000000002456,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.006678014874023308,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/47/composite/30",
+            "measurement_purpose": "exploration",
+            "model_epoch": 11,
+            "model_revision": "bf616dc1ad64750adaef58dd2974f4e68f2666c8c402f940aef9e0b248ff951e",
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.396000000000015,
+            "timing_low": -0.396000000000015,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.01681620804151862,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/51/composite/32",
+            "measurement_purpose": "exploration",
+            "model_epoch": 12,
+            "model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+            "parameters": {
+              "length": 201,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.005499999999983629,
+            "timing_low": -0.005499999999983629,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.0004874730381076997,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/55/composite/34",
+            "measurement_purpose": "exploration",
+            "model_epoch": 13,
+            "model_revision": "4ee1313978bd6368609dc3fb5cf7c38b683b4fe7a583eaf38b8dd8391e1ecf6c",
+            "parameters": {
+              "length": 201,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.005499999999983629,
+            "timing_low": -0.005499999999983629,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.012960918050055836,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/59/composite/36",
+            "measurement_purpose": "exploration",
+            "model_epoch": 14,
+            "model_revision": "6a9c3a45cc38dfe3253f93a62add52d2842e556a0eedc6020377f5f258fac890",
+            "parameters": {
+              "length": 201,
+              "resistance": 26377160.862429008,
+              "synapses": 1
+            },
+            "timing_high": -0.005499999999983629,
+            "timing_low": -0.005499999999983629,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.01681368310081688,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/63/composite/38",
+            "measurement_purpose": "exploration",
+            "model_epoch": 15,
+            "model_revision": "8c2fc2d6d44f1963f640d1c9b564f3370093a9884b763e16a9256495eaf54376",
+            "parameters": {
+              "length": 200,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.006999999999948159,
+            "timing_low": -0.006999999999948159,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.0004874730381076997,
+            "input_index": 1,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/66/composite/40",
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 16,
+            "model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+            "parameters": {
+              "length": 201,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.0055000000000404725,
+            "timing_low": -0.0055000000000404725,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/68/composite/42",
+            "measurement_purpose": "exploration",
+            "model_epoch": 16,
+            "model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+            "parameters": {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.2400000000000091,
+            "timing_low": -0.2400000000000091,
+            "within_amplitude": true,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": 0.19124782264421847,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/72/composite/44",
+            "measurement_purpose": "exploration",
+            "model_epoch": 17,
+            "model_revision": "dd999e79bb161523931fb0e62fe3c6a040198836f64e260b6ae9788f3aaf7855",
+            "parameters": {
+              "length": 1,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.23999999999995225,
+            "timing_low": -0.23999999999995225,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.004382574648176152,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/76/composite/46",
+            "measurement_purpose": "exploration",
+            "model_epoch": 18,
+            "model_revision": "22663d67e27919bc1103b19bf1cc0ea594580aa64735364b56b98719f5cacefb",
+            "parameters": {
+              "length": 2,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.2379999999999427,
+            "timing_low": -0.2379999999999427,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.006678014874031302,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/80/composite/48",
+            "measurement_purpose": "exploration",
+            "model_epoch": 19,
+            "model_revision": "ace7570b1d137cec8b15a57583ad04111d8cd4372be246c0b434c03b16025ae7",
+            "parameters": {
+              "length": 3,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.23599999999999,
+            "timing_low": -0.23599999999999,
+            "within_amplitude": false,
+            "within_timing": false
+          },
+          {
+            "amplitude_residual": -0.016485564593087587,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/84/composite/50",
+            "measurement_purpose": "exploration",
+            "model_epoch": 20,
+            "model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+            "parameters": {
+              "length": 121,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": 0,
+            "timing_low": 0,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0.0032097295387384372,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/88/composite/52",
+            "measurement_purpose": "exploration",
+            "model_epoch": 21,
+            "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+            "parameters": {
+              "length": 121,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.0004999999999881766,
+            "timing_low": -0.0004999999999881766,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.01183545443311207,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/92/composite/54",
+            "measurement_purpose": "exploration",
+            "model_epoch": 22,
+            "model_revision": "060253055a986bc97fd798dce1731eeff856342156fbb077296b4291a0eb2e2d",
+            "parameters": {
+              "length": 121,
+              "resistance": 26377160.862429008,
+              "synapses": 1
+            },
+            "timing_high": 0,
+            "timing_low": 0,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": -0.01647753885097014,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/96/composite/56",
+            "measurement_purpose": "exploration",
+            "model_epoch": 23,
+            "model_revision": "03e01760aa044d70f63c1eee4cea9b6c86578a0d10b3eb88bd3e94d87e34d152",
+            "parameters": {
+              "length": 120,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            "timing_high": -0.0019999999999527063,
+            "timing_low": -0.0019999999999527063,
+            "within_amplitude": false,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0.0032097295387384372,
+            "input_index": 2,
+            "measurement_group_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/99/composite/58",
+            "measurement_purpose": "selected_state_restore",
+            "model_epoch": 24,
+            "model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+            "parameters": {
+              "length": 121,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            "timing_high": -0.0004999999999881766,
+            "timing_low": -0.0004999999999881766,
+            "within_amplitude": false,
+            "within_timing": true
+          }
+        ],
+        "execution": {
+          "execution": "completed",
+          "job_sha256": "120eae17fed0398da94435db48e9994336ca1c86ee8109c37771348a50ef8fd1",
+          "sha256": "2954db350caa02eaefee22c20cb9e69c12239a2dbc4ca64beba89e39aeb820d7",
+          "training_outcome": "budget_exhausted"
+        },
+        "execution_file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/execution.json",
+          "sha256": "bb66e38138d14e9858c3573e2384a8be6968c6606916e45a5484826c5fa76b8b",
+          "size": 235487
+        },
+        "historical": {
+          "actual_model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+          "applied_edits": 24,
+          "final_group_ids": [
+            "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/final/0/verify/24/1/composite/59",
+            "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/final/0/verify/24/2/composite/60",
+            "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/final/0/verify/24/3/composite/61",
+            "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/final/0/verify/24/4/composite/62"
+          ],
+          "model_epoch": 24,
+          "outcome": "budget_exhausted",
+          "reason": "maximum_sweeps_exhausted",
+          "reference_complete": true,
+          "search_probes": 58,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "plan": {
+          "maximum_model_seconds": 10000,
+          "maximum_wall_seconds": 32400,
+          "search": {
+            "bounds": [
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 256,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 1000000,
+                "minimum_synapses": 1
+              },
+              {
+                "maximum_length": 1,
+                "maximum_resistance": 86000000,
+                "maximum_synapses": 1,
+                "minimum_length": 1,
+                "minimum_resistance": 86000000,
+                "minimum_synapses": 1
+              }
+            ],
+            "capacitance_search": null,
+            "invalid_measurement_recovery": "advance_rejected_candidate_window",
+            "maximum_candidates_per_input": 8,
+            "maximum_edits": 1280,
+            "maximum_invalid_observations": 4,
+            "maximum_probes": 160,
+            "maximum_sweeps": 1,
+            "n0_candidate_repeats": 1,
+            "normalization": "N1",
+            "resistance_subdivision_depth": 8,
+            "tolerances": {
+              "amplitude_absolute": 1e-05,
+              "amplitude_relative": 0,
+              "sync": 0.02
+            }
+          }
+        },
+        "profile": "tau_h0_cquarter",
+        "rejections": [],
+        "summary_file": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_summary.json",
+          "sha256": "8e719bbe9e04458592c8c2696ccf6f9271fb7e168818df1cb216b7a0e9323f85",
+          "size": 280931239
+        }
+      }
+    ],
+    "source": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201"
+  },
+  "terminal_fresh_residuals_recomputed_in_this_read": false,
+  "whole_Train_reaudited_in_this_read": false
+}
