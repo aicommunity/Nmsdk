@@ -13,7 +13,8 @@ from .collector_provenance import _canonical, _relative
 from .native_evidence import require
 
 
-BASES = {Path('/home/user/timelearner-refactor'), Path('/media/user/Data/TimeLearnerRefactor')}
+BASES = {Path('/home/user/timelearner-refactor'), Path('/media/user/Data/TimeLearnerRefactor'),
+         Path('/home/user/Nmsdk-experiments')}
 
 
 def validate_manifest(value):

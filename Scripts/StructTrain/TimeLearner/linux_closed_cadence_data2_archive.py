@@ -1,0 +1,138 @@
+"""Collect a completed32-case cadence run onto the explicitly identified Data2.
+
+No Native is launched, no original file is deleted, no scientific verdict is
+inferred from successful storage. The existing production collector verifies
+the whole finite namespace and every retained child binding before and after.
+"""
+from pathlib import Path
+import argparse
+import datetime
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import traceback
+import _thread
+
+
+def load(p):return json.loads(Path(p).read_bytes())
+def require(value,reason):
+    if not value:raise ValueError(reason)
+def write(p,v):
+    with Path(p).open('x',encoding='utf-8')as f:json.dump(v,f,indent=2,allow_nan=False);f.write('\n')
+
+
+def run(request):
+    request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
+    require(sys.platform=='linux' and B==Path('/home/user/Nmsdk-experiments') and C==B/'requests'/q['job_id'] and
+        A.is_relative_to(B) and not O.exists() and q['kind']=='timelearner_closed_cadence_Data2_archive' and q['schema_version']==1,
+        'cadence_data2_archive_owned_scope')
+    sys.path.insert(0,str(A))
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot,_allocated_output_bytes
+    from Scripts.StructTrain.TimeLearner.external_archive import _data_root,store,store_data2
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    from Scripts.StructTrain.TimeLearner.archive_retirement import snapshot
+    from Scripts.StructTrain.TimeLearner.closed_primary_bundle import collect
+    from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    require(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cadence_data2_archive_worker_changed')
+    S=Path(q['source']);require(S.parent==B/'readbacks' and S!=O and file_record(S/'terminal.json')==q['source_terminal'],
+        'cadence_data2_archive_exact_source')
+    terminal=load(S/'terminal.json');require(terminal['execution']=='completed' and terminal['validity']=='valid' and
+        terminal['completed_cases']==len(terminal['rows'])==32,'cadence_data2_archive_complete32_required')
+    owner=load(S/'owner.json')
+    try:
+        fields=Path('/proc',str(owner['pid']),'stat').read_text().rsplit(') ',1)[1].split()
+        require(fields[19]!=owner['start_ticks'] or fields[0]in('Z','X'),'cadence_data2_archive_source_controller_live')
+    except(FileNotFoundError,ProcessLookupError):pass
+    state=dict(line.split('=',1)for line in subprocess.check_output(['systemctl','--user','show',q['source_unit'],
+        '-p','InvocationID','-p','MainPID'],text=True).splitlines())
+    require(state['InvocationID']in('',q['source_invocation_id']) and state['MainPID']=='0',
+        'cadence_data2_archive_source_unit_not_closed')
+    data=_data_root(q['data_root']);nas=Path(q['archive_root'])
+    require(file_record(nas/'archive.root.json')['sha256']==q['archive_marker_sha256'],'cadence_data2_archive_primary_identity')
+    cache=data/'archive-preparation'/q['job_id'];require(not cache.exists(),'cadence_data2_archive_fresh_cache')
+    for key in ['memory_bytes','maximum_local_output_bytes','maximum_data_bytes','maximum_source_bytes','maximum_archive_bytes']:
+        require(type(q[key])is int and q[key]>0,'cadence_data2_archive_positive_budget:'+key)
+    require(q['memory_bytes']<=2*1024**3 and q['maximum_local_output_bytes']<=64*1024**2 and
+        q['maximum_data_bytes']>=3*q['maximum_archive_bytes'] and q['maximum_source_bytes']<=32*1024**3,
+        'cadence_data2_archive_bounded_request')
+    O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]))
+    log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
+    before=_source_snapshot(A,q['actor_commit']);lease=data_lease=None;done=threading.Event();errors=[];thread=None
+    main=Reservations.open_existing(B/'resource-reservations.sqlite3')
+    io_pool=Reservations(B/'closed-cadence-data2-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
+    data_pool=Reservations(B/'closed-cadence-data2-volume-20261201.sqlite3',capacity=dict(disk_bytes=q['maximum_data_bytes']),disk_root=data)
+    def guard():
+        require(not errors and not(C/'cancel.request').exists(),'cadence_data2_archive_cancelled_or_guard_failed')
+        budget=main.inspect();require(budget['reserved']['memory_bytes']+q['memory_bytes']<=budget['capacity']['memory_bytes'] and
+            budget['reserved']['disk_bytes']+q['maximum_local_output_bytes']<=budget['capacity']['disk_bytes'],
+            'cadence_data2_archive_combined_host_budget')
+        require(shutil.disk_usage(B).free>=32*1024**3 and shutil.disk_usage(data).free>=64*1024**3 and
+            shutil.disk_usage(nas).free>=8*1024**3+16*1024**2,'cadence_data2_archive_free_floor')
+        require(_allocated_output_bytes(O)<=q['maximum_local_output_bytes'] and
+            (not cache.exists()or _allocated_output_bytes(cache)<=q['maximum_archive_bytes']+64*1024**2),
+            'cadence_data2_archive_output_limit')
+    try:
+        guard();require(shutil.disk_usage(data).free>=64*1024**3+q['maximum_data_bytes'],'cadence_data2_archive_data_admission')
+        lease=io_pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(S,'read'),(A,'read'),(C,'read'),(O,'write')]],
+            ttl_seconds=1200,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
+        data_lease=data_pool.reserve(q['job_id'],[dict(path=str(cache),access='write'),dict(path=str(data/'archive'),access='write')],
+            ttl_seconds=1200,demands=dict(disk_bytes=q['maximum_data_bytes']))
+        write(O/'reservations.json',dict(local=lease,data=data_lease))
+        def watch():
+            while not done.wait(5):
+                try:io_pool.heartbeat(lease['token'],ttl_seconds=1200);data_pool.heartbeat(data_lease['token'],ttl_seconds=1200);guard()
+                except BaseException as e:errors.append(str(e));_thread.interrupt_main();return
+        thread=threading.Thread(target=watch,daemon=True);thread.start()
+        results=list(S.glob('*-result.json'));require(len(results)==32,'cadence_data2_archive_result_set')
+        for p in results:
+            row=load(p);require(file_record(Path(row['native_manifest']['path']))==row['native_manifest'],
+                'cadence_data2_archive_source_manifest_changed')
+        units=[]
+        for p in sorted(S.rglob('owned-unit.json')):
+            observed=inspect(p.parent);require(observed['all_processes_closed'],'cadence_data2_archive_live_child')
+            units.append(dict(directory=str(p.parent),binding=observed['binding']))
+        require(len(units)==32,'cadence_data2_archive_expected_Native_groups')
+        inventory=snapshot(S.parent,[S.name]);regular=inventory['regular'][S.name];links=inventory['links'][S.name]
+        require(sum(r['bytes']for r in regular.values())<=q['maximum_source_bytes'],'cadence_data2_archive_source_limit')
+        manifest=dict(kind='timelearner_closed_primary_bundle',schema_version=1,base=str(B),
+            roots=[dict(directory=str(S),prefix='cadence',files={n:{k:r[k]for k in ['bytes','sha256']}for n,r in regular.items()},links=links)],
+            closed_units=units,bounds=dict(maximum_file_bytes=512*1024**2,maximum_total_bytes=q['maximum_source_bytes'],
+                maximum_archive_bytes=q['maximum_archive_bytes']),scientific_verdict=None)
+        write(O/'collection-manifest.json',manifest);cache.parent.mkdir(parents=True,exist_ok=True)
+        bundle=collect(manifest,cache,guard,lambda name,value:write(O/name,value));guard()
+        references={p.name:store_data2(p,data)for p in [cache/'primary.tar.xz',cache/'bundle.json',O/'primary-bundle-proof.json',O/'collection-manifest.json']}
+        catalogue=dict(kind='timelearner_closed_frozen_cadence_primary',schema_version=2,storage='explicit_Data2_schema2_objects',
+            complete_conditions=32,complete_observations=256,logical_members=len(bundle['members']),objects=references,
+            source_terminal=q['source_terminal'],source_training_outcome=terminal['original_training_outcome'],
+            model_revision=terminal['model_revision'],rows=terminal['rows'],new_Train=False,new_Native_calls=0,
+            independent_primary_reader_complete=False,temporal_figures_complete=False,scientific_verdict=None)
+        write(O/'catalogue.json',catalogue);catalogue_reference=store(O/'catalogue.json',nas)
+        target=nas/'experiments/2026-12-01'/(q['job_id']+'.json')
+        write_json_record(target,catalogue,output_root=nas/'experiments/2026-12-01');guard()
+        require(_source_snapshot(A,q['actor_commit'])==before,'cadence_data2_archive_actor_changed')
+        write(O/'terminal.json',dict(execution='completed',validity='bytes_and_closure_verified',catalogue=catalogue_reference,
+            catalogue_relative_path=target.relative_to(nas).as_posix(),objects_on_Data2=True,
+            archive_bytes=bundle['archive_bytes'],logical_members=len(bundle['members']),original_files_not_deleted=True,
+            source_outcome_unchanged=True,independent_reader_and_figures_pending=True,new_Native_calls=0,scientific_verdict=None))
+    except BaseException as e:write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),monitor_errors=errors,new_Native_calls=0));raise
+    finally:
+        done.set()
+        if thread is not None:thread.join(timeout=10)
+        if data_lease is not None:data_pool.release(data_lease['token'],note='Owned archive writer closed; sources and proof files retained.')
+        if lease is not None:io_pool.release(lease['token'],note='I/O only; no Native launched or source deleted.')
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('request',type=Path)
+    run(parser.parse_args(argv).request)
+
+
+if __name__=='__main__':
+    sys.dont_write_bytecode=True
+    main()
