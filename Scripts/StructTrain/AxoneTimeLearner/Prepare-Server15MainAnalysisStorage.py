@@ -21,6 +21,8 @@ OWN=[SCRIPTS+n for n in ('main_capacity.py','main_analysis_storage.py','test_mai
     'main_execution_budget.py','run_main_axone_case.py','run_main_axone_canonical_case.py','Run-Server15NativeGate.py',
     'Seal-Server15Attempt.py','Prepare-Server15MainAnalysisStorage.py')]
 OWN+=['Docs/StructTrain/AxoneTimeLearner/MainMatrixExecutionStorageProtocol.ru.md']
+DISPATCH_OWN=[SCRIPTS+n for n in ('main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','test_main_matrix_dispatch.py')]
+DISPATCH_OWN+=['Docs/StructTrain/AxoneTimeLearner/MainMatrixPipelineProtocol.ru.md']
 
 def need(value,reason):
     if not value:raise RuntimeError(reason)
@@ -30,7 +32,9 @@ def git(repo,*args,payload=None):
     need(p.returncode==0,p.stderr.decode(errors='replace')[-2000:]);return p.stdout
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/68-main-matrix-dispatch'),default=BRANCH)
+    p.add_argument('--dispatch-checks',action='store_true');a=p.parse_args()
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','main_storage_server15')
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'main_storage_fresh_control_output');out.mkdir()
@@ -38,9 +42,9 @@ def main():
         'models_executed':False,'native_build_started':False,'runtime_conditions_bound':0,'scientific_matrix_complete':False,
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={p:git(ROOT,'ls-tree',a.root_commit,p).decode().split()[2] for p in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
-        for prefix in modules:git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        for prefix in modules:git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
         def location(name,commit=a.root_commit):
             for prefix in modules:
                 if name.startswith(prefix+'/'):
@@ -51,6 +55,7 @@ def main():
             repo,head,relative=location(name,commit);return git(repo,'show',head+':'+relative)
         recipes=[json.loads(blob(BASE+'protocols/'+n)) for n in ('P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')]
         names=set(OWN)|{r['workspace_path'] for recipe in recipes for r in recipe['source_records']}
+        if a.dispatch_checks:names|=set(DISPATCH_OWN)
         names|={BASE+'protocols/'+n for n in ('P4-main-axone-admission-v1.json','P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')}
         manifest=json.loads(blob(BASE+'P4/main-matrix-inputs-v1/manifest.json'))
         names|={r['workspace_path'] for r in manifest['cases'] if '/axone_' in r['workspace_path']}
@@ -66,6 +71,7 @@ def main():
                 path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(payload)
                 if name.endswith('.py'):ast.parse(payload,filename=name);parsed+=1
         before={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
+        need((source/SCRIPTS/'Prepare-Server15MainAnalysisStorage.py').read_bytes()==Path(__file__).read_bytes(),'main_pipeline_unregistered_preparer')
         compared=[]
         for r in recipes[0]['source_records']:
             name=r['workspace_path']
@@ -84,7 +90,9 @@ def main():
         env=dict(os.environ,AXONE_MAIN_EXECUTION_TEST_ROOT=str(tests),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),
             AXONE_MAIN_PIPELINE_TEST_ROOT=str(tests),AXONE_MAIN_PIPELINE_ROOT_COMMIT=a.root_commit,AXONE_MAIN_PIPELINE_DATA_ID=prefix)
         checks=[]
-        for script,count in (('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)):
+        inventory=[('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)]
+        if a.dispatch_checks:inventory.append(('test_main_matrix_dispatch.py',16))
+        for script,count in inventory:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
             need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
@@ -99,7 +107,10 @@ def main():
         declaration={'kind':'axone_main_analysis_storage_source_declaration','schema_version':1,'runtime_execution_allowed':False,
             'conditions':260,'canonical_cases':60,'heterogeneous_cases':200,'source_records':records,'neuronal_models_executed':False,
             'scientific_matrix_complete':False,'queued_profile_root':QUEUED}
-        generated=out/'P4-main-analysis-storage-source-v1.json';generated.write_bytes(encoded(declaration))
+        generated_name='P4-main-matrix-pipeline-source-v1.json' if a.dispatch_checks else 'P4-main-analysis-storage-source-v1.json'
+        if a.dispatch_checks:declaration.update(kind='axone_main_matrix_pipeline_source_declaration',persistent_primary_claims=True,
+            canonical_phase_precedes_heterogeneous=True,analysis_failure_replays_native=False)
+        generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})
     except Exception:result['error']=traceback.format_exc()
