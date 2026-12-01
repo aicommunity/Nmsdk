@@ -1,0 +1,797 @@
+{
+  "kind": "axone_all_spans_local_m4_initialization_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "training_performed": false,
+  "classification_evaluated": false,
+  "scientific_verdict": null,
+  "producer_sha256": "fd683501fee9982833cdc81abbd2870eb37086f70e8e98a57d9c3f1552978409",
+  "native_cases": 50,
+  "methods": {
+    "managed": 10,
+    "physical_teacher": 20,
+    "receiver_activity": 20
+  },
+  "conditions": [
+    {
+      "id": "span100_hetero_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 100,
+      "full_model_sha256": "e2b5ebdcf5024f308ca7838bb03fa79519e83f0d40397880bbe0b2535bc1ff1d",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_hetero_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 100,
+      "full_model_sha256": "e2b5ebdcf5024f308ca7838bb03fa79519e83f0d40397880bbe0b2535bc1ff1d",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_hetero_managed",
+      "method": "managed",
+      "span_ms": 100,
+      "full_model_sha256": "cc08413b77b39d504d00abe54a95b01900265673c83a726ac760eb11ef323586",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_hetero_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 100,
+      "full_model_sha256": "fc72446d1fc8dc7f7bf9a607164ac48e819b9ee7bfec6b456c48ce46e70eaf96",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_hetero_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 100,
+      "full_model_sha256": "fc72446d1fc8dc7f7bf9a607164ac48e819b9ee7bfec6b456c48ce46e70eaf96",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_uniform_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 100,
+      "full_model_sha256": "a857ff5266881040f792d2d4ad04654c794a74229fedb1721c1a77e5dba134d9",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_uniform_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 100,
+      "full_model_sha256": "a857ff5266881040f792d2d4ad04654c794a74229fedb1721c1a77e5dba134d9",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_uniform_managed",
+      "method": "managed",
+      "span_ms": 100,
+      "full_model_sha256": "bebf26d48da9fc97675eaf8563c0901b30781f6bdc6d644bf7d3e97facfc05e9",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_uniform_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 100,
+      "full_model_sha256": "8a7daa05fb4c067c3585274fec02d383cc8d542ecb3903a016508e410ff35200",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span100_uniform_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 100,
+      "full_model_sha256": "8a7daa05fb4c067c3585274fec02d383cc8d542ecb3903a016508e410ff35200",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_hetero_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 200,
+      "full_model_sha256": "f72ef18c4387cd273cf874c99e9b4c41d0f118c64f7a17f701aa3b2075f4fd7c",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_hetero_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 200,
+      "full_model_sha256": "f72ef18c4387cd273cf874c99e9b4c41d0f118c64f7a17f701aa3b2075f4fd7c",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_hetero_managed",
+      "method": "managed",
+      "span_ms": 200,
+      "full_model_sha256": "dd1e4be9455f3bbd4ee6160f6bbf846871b646395cc2fd217317ba9e8d3185ed",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_hetero_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 200,
+      "full_model_sha256": "9632b2ac22cedcdeb0465e73d8ac864c426c78169e758b5dac0cd6ce46389f7c",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_hetero_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 200,
+      "full_model_sha256": "9632b2ac22cedcdeb0465e73d8ac864c426c78169e758b5dac0cd6ce46389f7c",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_uniform_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 200,
+      "full_model_sha256": "d089a56a7310b6710cddcf51b56bfce823ee5fc8d3bfe1258de5c830222e3eeb",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_uniform_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 200,
+      "full_model_sha256": "d089a56a7310b6710cddcf51b56bfce823ee5fc8d3bfe1258de5c830222e3eeb",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_uniform_managed",
+      "method": "managed",
+      "span_ms": 200,
+      "full_model_sha256": "d28f63ae212e5bfa39c0b73150466f0875ba11c480a94af217096f403aab3487",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_uniform_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 200,
+      "full_model_sha256": "23e29680b893864ef2f7e18d6c730993a256ea09f59f47de3331aeda9ca354e2",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span200_uniform_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 200,
+      "full_model_sha256": "23e29680b893864ef2f7e18d6c730993a256ea09f59f47de3331aeda9ca354e2",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_hetero_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 25,
+      "full_model_sha256": "4cb43c28836d9b55e9185001781c6d3f0b8712970921611f8b1f2d24c5e146b3",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_hetero_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 25,
+      "full_model_sha256": "4cb43c28836d9b55e9185001781c6d3f0b8712970921611f8b1f2d24c5e146b3",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_hetero_managed",
+      "method": "managed",
+      "span_ms": 25,
+      "full_model_sha256": "4af02dc47ee3a9fbe3e07f32fc64350837e963cb5a1365f40073986baf106c63",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_hetero_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 25,
+      "full_model_sha256": "1c3cbd6914d55a40ea399d03167784610f858200ec5b848210d058938b5d77ea",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_hetero_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 25,
+      "full_model_sha256": "1c3cbd6914d55a40ea399d03167784610f858200ec5b848210d058938b5d77ea",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_uniform_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 25,
+      "full_model_sha256": "c38de996fce8f043a01bb796e2519e5ea94458cf8f7fae67f64ae62c2bde7813",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_uniform_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 25,
+      "full_model_sha256": "c38de996fce8f043a01bb796e2519e5ea94458cf8f7fae67f64ae62c2bde7813",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_uniform_managed",
+      "method": "managed",
+      "span_ms": 25,
+      "full_model_sha256": "f7ff73d2316c53739dba75e247df5b8c249567ef36ef9991f8d836bd6287d544",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_uniform_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 25,
+      "full_model_sha256": "60d870c8f121e2242b37faf9a984307c4bf25a6e34793171a92187aa52e13d3b",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span25_uniform_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 25,
+      "full_model_sha256": "60d870c8f121e2242b37faf9a984307c4bf25a6e34793171a92187aa52e13d3b",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_hetero_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 480,
+      "full_model_sha256": "9977e371926f3dc30d349d546f5deadb879e6d881861f9fdee820e14b4157167",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_hetero_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 480,
+      "full_model_sha256": "9977e371926f3dc30d349d546f5deadb879e6d881861f9fdee820e14b4157167",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_hetero_managed",
+      "method": "managed",
+      "span_ms": 480,
+      "full_model_sha256": "e4f630ad6d2ff257901fec7c5f2d22d4621e41c6b272bfeda6effa0daddc41ea",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_hetero_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 480,
+      "full_model_sha256": "3f0fbb46e5ffaa1eef1455a528febc2b5737ae2b4e0abaefaa2b06e1d18c8f9d",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_hetero_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 480,
+      "full_model_sha256": "3f0fbb46e5ffaa1eef1455a528febc2b5737ae2b4e0abaefaa2b06e1d18c8f9d",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_uniform_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 480,
+      "full_model_sha256": "edf9b3cc663a6f6aac974c75abda8f7f3869d886b9224dc946154d468ecad740",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_uniform_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 480,
+      "full_model_sha256": "edf9b3cc663a6f6aac974c75abda8f7f3869d886b9224dc946154d468ecad740",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_uniform_managed",
+      "method": "managed",
+      "span_ms": 480,
+      "full_model_sha256": "a15ec210f0753eca24c5befced7dc5084199357d0ea098245d3920b52d40c5d1",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_uniform_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 480,
+      "full_model_sha256": "753b67c5d9ab0b8c2db19829e1b211dac69ffb7b7274e421f43974af3d3b6a80",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span480_uniform_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 480,
+      "full_model_sha256": "753b67c5d9ab0b8c2db19829e1b211dac69ffb7b7274e421f43974af3d3b6a80",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_hetero_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 50,
+      "full_model_sha256": "e03b74d89b4b35e7985a3c86bd0a88822e8ddcfce3a5c90bc891c78a4153de9f",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_hetero_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 50,
+      "full_model_sha256": "e03b74d89b4b35e7985a3c86bd0a88822e8ddcfce3a5c90bc891c78a4153de9f",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_hetero_managed",
+      "method": "managed",
+      "span_ms": 50,
+      "full_model_sha256": "be69aad8e2848e8c827eada82e11966f9dda6189bcbf27e290d9d1c9e048a791",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_hetero_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 50,
+      "full_model_sha256": "d53110ed6a884a5995d2940d8dd875e6360a3d2251a32066a825887f36b17fc1",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_hetero_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 50,
+      "full_model_sha256": "d53110ed6a884a5995d2940d8dd875e6360a3d2251a32066a825887f36b17fc1",
+      "tree_sha256": "508f17c19530f1a8f8b43e7e5e43d6af3e5e4ddc9962920bfb28426cbafe3b99",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_uniform_activity_frozen",
+      "method": "receiver_activity",
+      "span_ms": 50,
+      "full_model_sha256": "b095964db23e05e83ae791327c6b90146f08ef1a48943e58974a10e897e80794",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_uniform_activity_plastic",
+      "method": "receiver_activity",
+      "span_ms": 50,
+      "full_model_sha256": "b095964db23e05e83ae791327c6b90146f08ef1a48943e58974a10e897e80794",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_uniform_managed",
+      "method": "managed",
+      "span_ms": 50,
+      "full_model_sha256": "1469b88d63ebee2e1ae2db7d18e3a9ab0be0e839470be004430b6dc4b5adfedc",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_uniform_teacher_frozen",
+      "method": "physical_teacher",
+      "span_ms": 50,
+      "full_model_sha256": "9e4959c34d75c22028d0cb0b874a7e7489e8cc694d174ce51d0a4c299c2aa4c8",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    },
+    {
+      "id": "span50_uniform_teacher_plastic",
+      "method": "physical_teacher",
+      "span_ms": 50,
+      "full_model_sha256": "9e4959c34d75c22028d0cb0b874a7e7489e8cc694d174ce51d0a4c299c2aa4c8",
+      "tree_sha256": "0f9dbb508dc6c4144644a674294ed99be2740fc022fd9c4044b14adcbc8d69a9",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "new_roots": [
+        "Teacher",
+        "Feedback1",
+        "Feedback2",
+        "Feedback3",
+        "Feedback4"
+      ],
+      "physical_samples_observed": 0
+    }
+  ],
+  "construction_coverage": {
+    "25": 10,
+    "50": 10,
+    "100": 10,
+    "200": 10,
+    "480": 10
+  },
+  "mutation_checks": [
+    "feedforward_identities_preserved",
+    "feedforward_physics_preserved",
+    "new_roots_initialized_explicitly"
+  ],
+  "native_pointer_sha256": "3c52b6721624397138f4155c71d0404d868aa9ddcc7b402be159f82704402560",
+  "native_manifest_sha256": "a3b9f3d151f2116909c32024733e928676bbfe8fe7dd0f72e4b504f75a0bd743",
+  "native_pointer_archive_relative": "Seals/p5-all-spans-cold-full-0a8795fa-01/pointer.archive.json",
+  "windows_source_root": "C:\\Projects\\nmsdk-axone-sdks\\0a8795fa",
+  "source_closure": {
+    "root": {
+      "head": "0a8795faaffcb0b01921334ae2c899b70ce8da05",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "728c988126e2cd6d9aa6c6c699992f4e9e93ece6",
+      "head": "728c988126e2cd6d9aa6c6c699992f4e9e93ece6",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "4fd4c0ced52d7e0ac078a5e7588a003f5b6d3ddd",
+      "head": "4fd4c0ced52d7e0ac078a5e7588a003f5b6d3ddd",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "a3aeb4e9060ff9bdd1916633f61bb9e17c3714db",
+      "head": "a3aeb4e9060ff9bdd1916633f61bb9e17c3714db",
+      "status": ""
+    }
+  },
+  "duration_coverage_result": false,
+  "scope": "Cold construction only; no training or classification result."
+}
