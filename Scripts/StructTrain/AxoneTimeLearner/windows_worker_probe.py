@@ -11,7 +11,7 @@ import time
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('positive','wait-file','late-child','descendant','sleep',
-                                        'memory-excess','owner-crash'))
+                                        'memory-excess','owner-crash','short-child','short-descendant'))
     parser.add_argument('--release', type=Path)
     args = parser.parse_args()
     Path('ready.json').write_text(json.dumps({'pid':os.getpid(),'mode':args.mode}), encoding='utf-8')
@@ -40,15 +40,18 @@ def main():
     elif args.mode == 'memory-excess':
         value = bytearray(512*1024**2)
         print(len(value),flush=True)
-    elif args.mode == 'late-child':
+    elif args.mode in ('late-child','short-child'):
         Path('child').mkdir()
-        child = subprocess.Popen([sys.executable,'-I','-S','-B',str(Path(__file__).resolve()),'descendant'],
+        mode = 'short-descendant' if args.mode == 'short-child' else 'descendant'
+        child = subprocess.Popen([sys.executable,'-I','-S','-B',str(Path(__file__).resolve()),mode],
                                  cwd=Path('child').resolve())
         deadline = time.monotonic()+5
         while not Path('child/ready.json').exists():
             if time.monotonic() > deadline: raise TimeoutError('descendant not ready')
             time.sleep(.025)
         Path('child-pid.json').write_text(json.dumps({'pid':child.pid}), encoding='utf-8')
+    elif args.mode == 'short-descendant':
+        time.sleep(.1)
     else:
         time.sleep(20)
 

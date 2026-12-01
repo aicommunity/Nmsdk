@@ -71,6 +71,12 @@ class WindowsOwnedWorker(unittest.TestCase):
         child = json.loads((worker.output/'child-pid.json').read_bytes())
         self.assertIn(child['pid'], result['descendants_at_main_exit'])
 
+    def test_short_lived_descendant_can_close_naturally_within_grace(self):
+        with self.start('short','short-child') as worker:
+            result = worker.wait(); self.assert_closed(result,'completed')
+        self.assertIs(result['descendants_terminated'],False)
+        self.assertEqual(result['natural_job_closure_grace_seconds'],.25)
+
     def test_timeout_closes_owned_job(self):
         with self.start('timeout','sleep',wall=.5) as worker:
             self.assert_closed(worker.wait(),'timeout')
@@ -120,6 +126,30 @@ class WindowsOwnedWorker(unittest.TestCase):
                 raise PermissionError(5,'fixture_image_query_after_actual_exit')
             worker.api.identity = exit_during_query
             self.assert_closed(worker.poll(),'completed')
+
+    def test_image_query_failure_while_process_stays_live_remains_invalid(self):
+        with self.start('live-query-failure','sleep') as worker:
+            self.ready(worker)
+            def unavailable(_): raise PermissionError(5,'fixture_image_query_while_alive')
+            worker.api.identity = unavailable; result = worker.poll()
+        self.assertIs(result['all_processes_closed'],True)
+        self.assertEqual(result['validity'],'invalid_or_incomplete')
+        self.assertIn('fixture_image_query_while_alive',result['reason'])
+
+    def test_exited_main_in_delayed_job_accounting_is_not_a_descendant(self):
+        release = self.root/'release.json'
+        with self.start('accounting-race','wait-file',arguments=['--release',str(release)]) as worker:
+            self.ready(worker); release.write_text('{}')
+            self.assertEqual(worker.api.wait(worker.process.process,5000),0)
+            original = worker.api.pids; calls = []
+            def delayed_main_snapshot(job):
+                calls.append(True)
+                return [int(worker.process.pid)] if len(calls) == 1 else original(job)
+            def unexpected_termination(*_): raise AssertionError('exited main must not trigger termination')
+            worker.api.pids = delayed_main_snapshot; worker.api.terminate_job = unexpected_termination
+            result = worker.wait(); self.assert_closed(result,'completed')
+        self.assertEqual(result['descendants_at_main_exit'],[])
+        self.assertEqual(len(result['job_pids_after_main_signal']),1)
 
     def test_kernel_memory_limit_refuses_excess_allocation(self):
         with self.start('memory','memory-excess') as worker:

@@ -14,7 +14,7 @@ import subprocess
 import time
 import uuid
 
-from Scripts.StructTrain.TimeLearner.windows_process import _Windows
+from Scripts.StructTrain.TimeLearner.windows_process import _Windows,drain_after_main_exit
 from Scripts.StructTrain.TimeLearner.runtime import file_record
 
 
@@ -127,12 +127,10 @@ class OwnedWorker:
                 need(api.wait(self.process.process, 10000) == 0, 'owned_worker_main_not_closed')
                 code = api.W.DWORD(); api.check(api.exit_code(self.process.process, C.byref(code)))
                 self.result['returncode'] = int(code.value)
-            remaining = api.pids(self.job) if self.job else []
-            self.result['descendants_at_main_exit'] = remaining
-            if remaining:
-                api.check(api.terminate_job(self.job, 1460)); reason = reason or 'descendants_remaining'
-                deadline = time.monotonic()+10
-                while api.pids(self.job) and time.monotonic() < deadline: time.sleep(.025)
+            if self.job and self.process.process:
+                drained = drain_after_main_exit(api,self.job,self.process.process,int(self.process.pid))
+                self.result.update(drained)
+                if drained['descendants_terminated']: reason = reason or 'descendants_remaining'
             closed = not self.job or not api.pids(self.job)
             need(closed, 'owned_worker_job_closure_unknown')
             if self.job: write(self.output/'limits-after.json', api.limits(self.job))
@@ -165,7 +163,7 @@ class OwnedWorker:
                     # The exact retained handle can become signalled between
                     # the liveness and image queries. An exited process may
                     # reject its image query; this is not PID reuse.
-                    if not self.api.running(self.process.process): return self._finish()
+                    if self.api.wait(self.process.process,1000) == 0: return self._finish()
                     raise
                 need(observed == self.identity, 'owned_worker_identity_changed')
                 if time.monotonic()-self.start_time < self.maximum_wall_seconds:
