@@ -132,8 +132,8 @@ def main():
             growth_tests=load(source/SCRIPTS/'test_arbor_growth_audit.py','arbor_growth_audit_unit_tests');growth_log=io.StringIO()
             checked=unittest.TextTestRunner(stream=growth_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(growth_tests))
             (out/'growth-audit-tests.log').write_text(growth_log.getvalue(),encoding='utf-8')
-            need(checked.wasSuccessful() and checked.testsRun==14 and not checked.skipped,'growth_artifact_reader_unit_tests')
-            result['checks'].append({'id':'fourteen_growth_artifact_reader_guards','passed':True,'tests':14,
+            need(checked.wasSuccessful() and checked.testsRun==16 and not checked.skipped,'growth_artifact_reader_unit_tests')
+            result['checks'].append({'id':'sixteen_growth_artifact_reader_guards','passed':True,'tests':16,
                 'native_execution_attested':False,'model_traces_generated':False})
         if a.mechanism_checks:
             sys.path.insert(0,str(source/SCRIPTS))

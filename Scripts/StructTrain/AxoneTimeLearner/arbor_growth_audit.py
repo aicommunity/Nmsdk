@@ -169,25 +169,47 @@ def observations(doc,frames,arbor):
 def retained_traces(previous,current,added):
     need(len(current)==len(previous)+int(added) and all(a==b for a,b in zip(previous,current)),'old_receiver_waveform_changed')
 
+def runtime_schema(c):
+    need(c.get('kind')=='axone_trained_arbor_growth_condition' and c.get('runtime_execution_allowed') is True and
+        c.get('id') in design.transfer.ids(),'bound_runtime_required')
+    required=set([c['id'],*design.donor_ids(c['id'])])
+    need(all(type(c.get(k)) is dict and set(c[k])==required for k in ('training_bindings','transfer_bindings')),
+        'ten_actual_parent_bindings_required')
+    for parent in required:
+        p=c['training_bindings'][parent];t=c['transfer_bindings'][parent]
+        need(p['id']==t['id']==parent and type(p['training_complete']) is bool and type(p['training_state']) is str and p['training_state'] and
+            all(type(p.get(k)) is dict for k in ('native_pointer','analysis_pointer','archive','training_report')) and
+            all(type(t.get(k)) is dict for k in ('native_pointer','analysis_pointer','arbor_archive')),'actual_parent_record_schema')
+    need(c['donor_ids']==design.donor_ids(c['id']) and c['windows_per_condition']==36 and c['receiver_windows_per_condition']==287,
+        'runtime_measurement_scope_changed')
+    return required
+
 def study(folder,condition,parents,codec):
     """Read all artifacts; does not itself attest closure of the native process."""
+    required=runtime_schema(condition)
     folder=folder.resolve(strict=True);s=json.loads((folder/'study.json').read_bytes());rows=s['index'];index(rows)
     need(s['kind']=='axone_trained_arbor_growth_observation' and s['id']==condition['id'] and s['complete'] is True and
         s['windows']==36 and s['receiver_windows']==287 and s['samples_per_window']==30001 and
         s['all_old_traces_preserved'] is True and s['physical_rollback_replays']==15 and s['cold_private_replays']==5 and
+        s['donor_order']==condition['donor_ids'] and
         all(s[k] is False for k in ('new_training','classification_evaluated','old_training_attestation_reused')),'study_scope')
     roster={r['path']:r for r in s['artifacts']};used=set()
-    need(len(roster)==len(s['artifacts']) and {p.name for p in folder.iterdir()}=={'study.json',*roster},'artifact_inventory')
+    need(len(roster)==len(s['artifacts']) and {p.name for p in folder.iterdir()}=={'study.json',*roster} and
+        all(p.is_file() and not p.is_symlink() and not p.is_junction() for p in folder.iterdir()),'artifact_inventory')
     def raw(record):
         need(type(record) is dict and record['path'] in roster and record==roster[record['path']],'foreign_or_changed_artifact_record')
         used.add(record['path']);return codec.payload(folder,record)
     def named(name):return raw(roster[name+'.zlib'])
     def doc(name):return json.loads(named(name))
     need(canonical(doc('condition.json'))==canonical(condition),'executed_condition_changed')
-    required=set([condition['id'],*condition['donor_ids']]);need(set(parents)==required and len(required)==10,'ten_verified_parent_payloads_required')
+    need(set(parents)==required and len(required)==10,'ten_verified_parent_payloads_required')
     prepared={}
     for parent in sorted(required):
         actual=parents[parent]
+        report=json.loads(actual['report_raw']);binding=condition['training_bindings'][parent]
+        need(report['run_id']==parent and report['training_complete'] is binding['training_complete'] and
+            report['state']==binding['training_state'] and report['actual_presentations']==binding['training_presentations'],
+            'bound_parent_outcome_changed')
         for suffix,key in (('training','report_raw'),('network','network_raw'),('prepared-arbor','arbor_raw')):
             need(named(parent+'-'+suffix+'.json')==actual[key],'parent_payload_changed')
         prepared[parent]=json.loads(actual['arbor_raw']);archive(prepared[parent],condition['source_isi_s'],1)
@@ -223,6 +245,7 @@ def study(folder,condition,parents,codec):
         if purpose in ('initial_host','after_attachment'):baseline=raws
         checked.append({'id':name,'receiver_count':count,'samples':30001,'receiver_trace_sha256':[v['trace_sha256'] for v in frames]})
     need(used==set(roster),'unexamined_or_extra_artifacts')
-    return {'artifact_analysis_complete':True,'native_execution_verified_by_this_function':False,'condition_id':condition['id'],
+    return {'artifact_analysis_complete':True,'native_execution_verified_by_this_function':False,
+        'parent_provenance_verified_by_this_function':False,'condition_id':condition['id'],
         'windows':36,'samples':1080036,'receiver_windows':287,'receiver_samples':8610287,'frames':checked,
         'new_training':False,'classification_evaluated':False,'actual_parent_count':10}

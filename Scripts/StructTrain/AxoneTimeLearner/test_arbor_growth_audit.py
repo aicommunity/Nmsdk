@@ -18,6 +18,12 @@ def semantic_table():
         'caches':[{'path':'$.Unit','cached_channels':[],'cached_membranes':[]}]}}}}
 
 class ArborGrowthAuditTests(unittest.TestCase):
+    def test_source_configuration_cannot_be_analyzed_as_executed(self):
+        with self.assertRaisesRegex(ValueError,'bound_runtime_required'):
+            audit.runtime_schema({'kind':'axone_trained_arbor_growth_source','runtime_execution_allowed':False,'id':'span25_uniform_managed'})
+    def test_true_flag_does_not_create_actual_parent_bindings(self):
+        with self.assertRaisesRegex(ValueError,'ten_actual_parent_bindings_required'):
+            audit.runtime_schema({'kind':'axone_trained_arbor_growth_condition','runtime_execution_allowed':True,'id':'span25_uniform_managed'})
     def test_complete_ordered_inventory_has_36_windows_and_287_recipient_records(self):
         value=rows();audit.index(value);self.assertEqual(sum(r['receiver_count'] for r in value),287)
     def test_one_missing_intermediate_window_is_rejected(self):
