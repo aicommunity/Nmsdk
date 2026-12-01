@@ -78,7 +78,11 @@ def main():
             old['training_inputs_workspace_path']=old['training_inputs_workspace_path'].replace('evaluation-v2/','evaluation-v3/')
             need(new==old,'recovery_scientific_configuration_changed:'+old['id'])
         result['checks'].append(dict(id='fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace',passed=True))
-        env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',AXONE_LOCAL_PIPELINE_SOURCE_ROOT=str(source))
+        tests=DATA/'Reviews'/('json-evaluation-tests-'+out.name);tests.mkdir()
+        env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',AXONE_LOCAL_PIPELINE_SOURCE_ROOT=str(source),
+            AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),AXONE_LOCAL_PIPELINE_TEST_ROOT=str(tests),
+            AXONE_LOCAL_GROUP_TEST_ROOT=str(tests),AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT=str(tests),
+            TEMP=str(tests),TMP=str(tests))
         for name in ('test_local_evaluation_json_recovery.py','test_local_evaluation_group_publication.py',
                      'test_local_evaluation_pipeline.py','test_local_evaluation_batch.py',
                      'test_local_evaluation_native_groups.py','test_local_evaluation_group_admission.py',
@@ -94,7 +98,7 @@ def main():
             'Run-Server15NativeGroupControl.py','run_native_group_control_slot.py','Analyze-Server15NativeGroupControl.py')}
         controls=control_source.generate(ROOT,a.root_commit,DATA,out/'control-generated',git,sorted(own),ten_workers=True)
         result.update(analysis_complete=True,parsed_python=parsed,source_files=total,source_modules=modules,
-            generated_files=sorted(first),control_files=sorted(controls),models_executed=False)
+            generated_files=sorted(first),control_files=controls['generated'],models_executed=False)
     except Exception as error:result.update(error=str(error),traceback=traceback.format_exc())
     (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','parsed_python','source_files','error')}))
