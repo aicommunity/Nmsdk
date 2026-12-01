@@ -22,7 +22,7 @@ $matrix="$data\Experiments\local-p6-group-matrix-$short-execution-01"
 $capsule="$data\Experiments\runtime-capsule-$short-01\capsule.json"
 $seal="$controlSdk\Scripts\StructTrain\AxoneTimeLearner\Seal-Server15Attempt.py"
 $helper="$controlSdk\Scripts\StructTrain\AxoneTimeLearner\local_evaluation_group_publication.py"
-$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v1.ps1'
+$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v2.ps1'
 $capsuleHelper="$control\json-evaluation-v3-auxiliary-01\runtime_execution_capsule.py"
 $capsulePolicy="$control\json-evaluation-v3-auxiliary-01\runtime-capsule-v1.json"
 $state=@{kind='axone_lineage_evaluation_recovery_matrix';schema_version=1;root_commit=$ExecutionRootCommit;
@@ -49,9 +49,9 @@ function Assert-RetainedClaims {
 }
 $lock=$null;Save-State
 try {
-    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-02\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
-    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-02\state.json" -Raw|ConvertFrom-Json
-    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-02\launch.json" -Raw|ConvertFrom-Json
+    if((Get-FileHash -LiteralPath "$control\lineage-evaluation-v4-control-03\launch.json").Hash.ToLowerInvariant() -ne $ControlLaunchSha256){throw 'Control launch identity changed'}
+    $prior=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-03\state.json" -Raw|ConvertFrom-Json
+    $owner=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-03\launch.json" -Raw|ConvertFrom-Json
     if($prior.root_commit -ne $controlRoot -or $prior.finished -ne $true -or $prior.complete -ne $true -or
        $prior.actual_ten_worker_control_complete -ne $true -or $prior.process_id -ne $owner.process_id -or
        $owner.root_commit -ne $controlRoot){throw 'Actual closed v4 controls required'}

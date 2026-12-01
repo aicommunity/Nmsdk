@@ -8,11 +8,11 @@ param(
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\lineage-evaluation-v4-control-02";$short=$RootCommit.Substring(0,8)
+$output="$control\lineage-evaluation-v4-control-03";$short=$RootCommit.Substring(0,8)
 $branch='work/axone_timelearner/93-local-evaluation-lineage-recovery'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v1.ps1'
+$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v2.ps1'
 $seal="$control\Seal-Server15Attempt-lineage-evaluation-v4-01.py"
 $sdk="C:\Projects\nmsdk-axone-sdks\$short";$build="C:\Projects\nmsdk-axone-builds\$short-release-01"
 $runtime="$data\Runtime\$short-release-01";$executionRuntime="$data\Runtime\$short-execution-01"
@@ -45,6 +45,11 @@ try {
     $failed=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-01\state.json" -Raw|ConvertFrom-Json
     if($failed.finished -ne $true -or $failed.complete -ne $false -or $failed.build_complete -ne $false -or
        $failed.error -ne 'pin-Libraries/Rdk-CvBasicLib failed: 128'){throw 'Retain the closed initialization failure'}
+    $failedReference=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-02\state.json" -Raw|ConvertFrom-Json
+    if($failedReference.finished -ne $true -or $failedReference.complete -ne $false -or
+       $failedReference.build_complete -ne $false -or $failedReference.error -ne 'clone-Bin failed: 128'){
+        throw 'Retain the closed reference-clone network failure'
+    }
     $old=Get-Content -LiteralPath "$control\json-evaluation-v3-matrix-control-01\state.json" -Raw|ConvertFrom-Json
     if($old.finished -ne $true -or $old.complete -ne $false){throw 'Retain the closed negative P6 predecessor'}
     $engineering=Get-Content -LiteralPath "$control\archive-lineage-runtime-02\state.json" -Raw|ConvertFrom-Json
