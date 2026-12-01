@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ..linux_parallel_frozen_orders import aggregate_memory,main
+from ..linux_parallel_frozen_orders import aggregate_memory,execution_waves,main
 from ..resource_reservations import Reservations,ReservationError
 
 GIB=1024**3
@@ -16,6 +16,16 @@ class ParallelOrderAdmissionTest(unittest.TestCase):
     def test_sibling_Native_and_worker_limits_are_both_charged(self):
         self.assertEqual(aggregate_memory(2,3*GIB,3*GIB,2*GIB),13*GIB)
         self.assertEqual(aggregate_memory(4,3*GIB,3*GIB,2*GIB),23*GIB)
+        self.assertEqual(aggregate_memory(4,2*GIB,2*GIB,GIB),14*GIB)
+
+    def test_expansion_starts_after_a_complete_pair_without_repeating_cases(self):
+        cases=['case-'+str(i)for i in range(16)]
+        waves=execution_waves(cases,4)
+        self.assertEqual(waves,[(2,cases[:2]),(4,cases[2:])])
+        self.assertEqual([x for _,selected in waves for x in selected],cases)
+        self.assertEqual(execution_waves(cases,1),[(1,cases[:1]),(1,cases[1:])])
+        for ids,n in [([],4),(['same','same'],4),(cases,False),(cases,0)]:
+            with self.assertRaises(ValueError):execution_waves(ids,n)
 
     def test_unbounded_and_bool_limits_are_refused(self):
         for n in (False,0,16,2.0):

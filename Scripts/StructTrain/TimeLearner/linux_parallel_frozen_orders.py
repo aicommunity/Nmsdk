@@ -34,6 +34,16 @@ def aggregate_memory(concurrency, controller, worker, native):
     return controller+concurrency*(worker+native)
 
 
+def execution_waves(case_ids,concurrency):
+    """Complete the first pair before admitting the declared wider batch."""
+    require(type(case_ids)is list and case_ids and len(set(case_ids))==len(case_ids) and
+        all(type(case_id)is str and case_id for case_id in case_ids) and
+        type(concurrency)is int and 1<=concurrency<=15,'parallel_orders_wave_declaration')
+    first=min(2,concurrency,len(case_ids));waves=[(first,case_ids[:first])]
+    if first<len(case_ids):waves.append((concurrency,case_ids[first:]))
+    return waves
+
+
 def context(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B in (Path('/home/user/Nmsdk-experiments'),Path('/media/user/Data/TimeLearnerRefactor'),
@@ -242,12 +252,13 @@ def run(request):
             build_flags=dict(role='bounded Python controller; no compiled-neural-runtime claim'))
         py['runtime_identity']=runtime_content_identity(py);py['runtime_fingerprint']=digest_json(py['runtime_identity'])
         write(O/'case-controller-runtime.json',py)
-        with ThreadPoolExecutor(q['concurrency'])as executor:
-            futures={executor.submit(execute_case,case_id,py):case_id for case_id in rows}
-            for future in as_completed(futures):
-                row=future.result();results.append(row)
-                write(O/(row['case_id']+'-result.json'),row)
-                progress(phase='parallel-frozen-balanced-orders',completed_cases=len(results),parallel_limit=q['concurrency'])
+        for parallel_limit,selected in execution_waves(list(rows),q['concurrency']):
+            with ThreadPoolExecutor(parallel_limit)as executor:
+                futures={executor.submit(execute_case,case_id,py):case_id for case_id in selected}
+                for future in as_completed(futures):
+                    row=future.result();results.append(row)
+                    write(O/(row['case_id']+'-result.json'),row)
+                    progress(phase='parallel-frozen-balanced-orders',completed_cases=len(results),parallel_limit=parallel_limit)
         require(len(results)==16 and _source_snapshot(A,q['actor_commit'])==before and
             all(file_record(Path(q[key]['path']))==q[key]for key in ['runtime','source_manifest','model','source_catalogue']),
             'parallel_orders_final_context_changed')
