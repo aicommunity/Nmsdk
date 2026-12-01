@@ -16,12 +16,18 @@ CAPACITY=Path(r'C:\Projects\nmsdk-axone-control\native-group-control-primary-cap
 def encoded(value): return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 
 
-def generate(objects,commit,data,output,git,own,*,ten_workers=False):
+def generate(objects,commit,data,output,git,own,*,ten_workers=False,source_branch=None):
     source_plan=BASE+'P5/native-group-ten-control-source-v1/plan.json' if ten_workers else SOURCE_PLAN
     runtime_plan=BASE+'P5/native-group-ten-control-v1/plan.json' if ten_workers else RUNTIME_PLAN
     capacity_directory=CAPACITY.with_name('native-group-ten-control-primary-capacity-v1') if ten_workers else CAPACITY
     capacity_bytes=(64 if ten_workers else 32)*1024**3
     branch='work/axone_timelearner/74-ten-worker-control' if ten_workers else 'work/axone_timelearner/58-native-group-control'
+    if source_branch is not None:
+        import re
+        need(ten_workers and type(source_branch) is str and
+             re.fullmatch(r'work/axone_timelearner/[a-z0-9-]+',source_branch),'native_control_source_branch')
+        branch=source_branch
+    git(objects,'merge-base','--is-ancestor',commit,'origin/'+branch)
     modules={name:git(objects,'ls-tree',commit,name).decode().split()[2] for name in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
     for name in modules:
         git(objects/name,'fetch','--quiet','--no-recurse-submodules','origin',branch)

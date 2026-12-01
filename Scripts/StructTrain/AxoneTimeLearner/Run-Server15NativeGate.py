@@ -17,6 +17,7 @@ import traceback
 OBSERVATION_COUNTS = {
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
+    "axone_conduction_operating_envelope_runtime_contract": 468,
     "axone_trained_arbor_transfer_contract": 50,
     "axone_arbor_binding_contract": 8,
     "axone_trained_arbor_transfer_admission_contract": 5,
@@ -242,8 +243,11 @@ def run(args) -> dict:
         require(phase_path is None or recipe.get('protocol_id')=='P4-main-axone-training-v3',
                 'main_canonical_phase_requires_main_training_v3')
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
-                'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract') or condition_path is not None,
+                'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract',
+                'axone_conduction_operating_envelope_runtime_contract') or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
+        require(recipe.get('kind')!='axone_conduction_operating_envelope_runtime_contract' or
+                getattr(args,'native_group_ticket',None) is not None,'conduction_runtime_requires_owned_native_group')
         if condition_path is not None:
             from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard, validate_limits, guarded_selection
             from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity, record as capacity_record
@@ -387,6 +391,11 @@ def run(args) -> dict:
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py'
                             for r in recipe['source_records']), 'main_group_verifier_not_declared')
                 group_arguments.update(main_condition=condition_path,canonical_phase=phase_path)
+            elif main_condition is not None and recipe.get('kind')=='axone_conduction_operating_envelope_runtime_contract':
+                from Scripts.StructTrain.AxoneTimeLearner.conduction_group_admission import admit as admit_group
+                require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/conduction_group_admission.py'
+                            for r in recipe['source_records']),'conduction_group_verifier_not_declared')
+                group_arguments.update(main_condition=condition_path)
             elif main_condition is not None and recipe.get('kind')=='axone_all_spans_local_m4_evaluation_contract':
                 from Scripts.StructTrain.AxoneTimeLearner.local_evaluation_group_admission import admit as admit_group
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/local_evaluation_group_admission.py'

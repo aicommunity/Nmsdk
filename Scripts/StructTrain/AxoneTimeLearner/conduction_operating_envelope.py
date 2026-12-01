@@ -30,6 +30,15 @@ OWN=[SCRIPTS+n for n in ('conduction_operating_envelope.py','test_conduction_ope
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/StrictNativeJson.h','Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h',
     'Libraries/Nmsdk-PulseLib/Core/NAxoneSegment.cpp','Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneConductionObservation.cpp',
     'Docs/StructTrain/AxoneTimeLearner/ConductionOperatingEnvelopeProtocol.ru.md',BASE+'P1/recovery-alternative-profile-v1.json']
+OWN += [SCRIPTS+n for n in ('conduction_runtime.py','conduction_primary_claim.py','conduction_group_admission.py',
+    'test_conduction_runtime.py','Prepare-Server15ConductionRuntimeSource.py','main_evaluation_lineage.py',
+    'main_execution_budget.py','native_group_control_source.py','test_main_group_admission.py',
+    'main_training_claim.py','native_input_bundle.py','Analyze-Server15NativeGroupControl.py',
+    'Analyze-Server15LocalFeedbackM4Control.py','Analyze-Server15CanonicalStudy.py',
+    'native_group_admission.py','native_group_control_gate.py','windows_group_reservation.py',
+    'windows_group_coordinator.py','windows_owned_worker.py','main_group_admission.py','main_capacity.py')]
+OWN += ['Scripts/StructTrain/TimeLearner/'+n for n in ('windows_process.py','native_gate.py','runtime.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/ConductionRuntimeProtocol.ru.md']
 
 
 def need(v,reason):
@@ -128,7 +137,7 @@ def generate(root,output):
     names=set(OWN)|{source_name(s) for s in SPANS}
     records=[source_record(root,n) for n in sorted(names)]+rows+[source_record(output,manifest)]
     put(PROTOCOL,{'kind':'axone_conduction_operating_envelope_contract','schema_version':1,'protocol_id':'P1-operating-envelope-v1',
-        'status':'source_prepared_requires_new_build_and_native_validation','runtime_execution_allowed':True,
+        'status':'source_only_use_bound_runtime_after_real_metadata_and_ten_process_controls','runtime_execution_allowed':False,
         'test_target':'Test_PulseLib_StorageComponents','expected_test_ids':[PREFIX+r['id'] for r in values],
         'source_records':records,'condition_manifest':manifest,'model_training_allowed':False,'classification_evaluated':False,
         'family_counts':{name:sum(v['family']==name for v in values) for name in sorted({v['family'] for v in values})},

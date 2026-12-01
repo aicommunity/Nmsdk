@@ -45,6 +45,16 @@ class MainGroupAdmission(unittest.TestCase):
         value=g.control_summary(self.proof)
         self.assertEqual(value['windows'],99);self.assertFalse(value['execution_authorized'])
 
+    def test_explicit_new_profile_metadata_remains_non_authoritative(self):
+        self.proof['source_commit']='a'*40
+        value=g.control_summary(self.proof,control_root_commit='a'*40)
+        self.assertFalse(value['execution_authorized'])
+        with self.assertRaisesRegex(RuntimeError,'full_ten_control'):g.control_summary(self.proof)
+
+    def test_new_profile_requires_full_commit_not_abbreviation(self):
+        with self.assertRaisesRegex(RuntimeError,'exact_source_required'):
+            g.control_summary(self.proof,control_root_commit='a'*8)
+
     def test_old_three_worker_result_cannot_admit_ten(self):
         self.proof['maximum_verified_workers']=3
         with self.assertRaisesRegex(RuntimeError,'full_ten_control'):g.control_summary(self.proof)
