@@ -37,7 +37,7 @@ def aggregate_memory(concurrency, controller, worker, native):
 def declared_cadence(request):
     """Legacy requests retain short cadence; new studies declare it explicitly."""
     version=request['schema_version']
-    require(type(version)is int and version in (1,2,3),'parallel_orders_request_schema')
+    require(type(version)is int and version in (1,2,3,4),'parallel_orders_request_schema')
     if version<3:
         require('cadence'not in request,'parallel_orders_legacy_cadence_override')
         return 'short'
@@ -70,24 +70,31 @@ def verify_closed_limits(directory,observed,expected_memory):
 
 
 def context(request):
-    request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
+    request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor'])
     require(sys.platform=='linux' and B in (Path('/home/user/Nmsdk-experiments'),Path('/media/user/Data/TimeLearnerRefactor'),
         Path('/home/user/timelearner-refactor')) and B.resolve(strict=True)==B and C==B/'requests'/q['job_id']
         and A.is_relative_to(B) and q['unit']=='timelearner-'+q['job_id'],'parallel_orders_owned_scope')
-    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2,3),
+    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2,3,4),
         'parallel_orders_request_schema')
     require((q['schema_version']==1 and 'completed_case_reuse'not in q)or
-        (q['schema_version']in (2,3) and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
+        (q['schema_version']in (2,3,4) and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
+    require((q['schema_version']<4 and 'model_branch'not in q)or
+        (q['schema_version']==4 and type(q.get('model_branch'))is bool),'parallel_orders_topology_declaration')
     declared_cadence(q)
     aggregate_memory(q['concurrency'],q['controller_memory_bytes'],q['worker_memory_bytes'],q['native_memory_bytes'])
     for key in ['maximum_wait_seconds','maximum_campaign_seconds','native_wall_seconds','maximum_output_bytes',
-                'maximum_case_output_bytes','minimum_free_bytes']:
+                'maximum_case_output_bytes']:
         require(type(q[key])is int and q[key]>0,'parallel_orders_positive_limit:'+key)
     require(q['native_wall_seconds']<=36000 and q['maximum_campaign_seconds']<=172800 and
-        q['maximum_wait_seconds']<=259200 and q['maximum_case_output_bytes']<=q['maximum_output_bytes']<=64*1024**3
-        and q['minimum_free_bytes']>=32*1024**3,'parallel_orders_declared_bounds')
+        q['maximum_wait_seconds']<=259200 and q['maximum_case_output_bytes']<=q['maximum_output_bytes']<=64*1024**3,
+        'parallel_orders_declared_bounds')
+    if q['schema_version']<4:
+        require(type(q['minimum_free_bytes'])is int and q['minimum_free_bytes']>=32*1024**3,
+            'parallel_orders_declared_bounds')
     sys.path.insert(0,str(A))
+    from Scripts.StructTrain.TimeLearner.parallel_output_budget import ParallelOutputBudget
     from Scripts.StructTrain.TimeLearner.runtime import file_record
+    O=ParallelOutputBudget(q,B).output
     require(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'parallel_orders_worker_changed')
     return q,B,A,C,O
 
@@ -113,7 +120,9 @@ def case(request,case_id):
     write(P/'job.json',job)
     def guard(_):
         from Scripts.StructTrain.TimeLearner.owned_python_job import _allocated_output_bytes
-        require(not(C/'cancel.request').exists() and shutil.disk_usage(B).free>=q['minimum_free_bytes'] and
+        from Scripts.StructTrain.TimeLearner.parallel_output_budget import ParallelOutputBudget
+        budget=ParallelOutputBudget(q,B)
+        require(not(C/'cancel.request').exists() and shutil.disk_usage(budget.parent).free>=budget.output_floor and
             _allocated_output_bytes(P)<=q['maximum_case_output_bytes'],'parallel_orders_case_guard')
     result=run_job('physical-model-evaluate',P/'job.json',Path(q['model']['path']),Path(q['runtime']['path']),
         P/'run',q['native_wall_seconds'],process_policy=dict(kind='timelearner_native_process_policy',schema_version=1,
@@ -135,6 +144,9 @@ def case(request,case_id):
 
 def run(request):
     q,B,A,C,O=context(request);require(not O.exists(),'parallel_orders_fresh_output')
+    from Scripts.StructTrain.TimeLearner.parallel_output_budget import ParallelOutputBudget
+    outputs=ParallelOutputBudget(q,B);M=outputs.meta
+    require(not M.exists(),'parallel_orders_fresh_metadata')
     group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
     require((group/'memory.max').read_text().strip()==str(q['controller_memory_bytes']) and
         (group/'memory.swap.max').read_text().strip()=='0','parallel_orders_controller_kernel_limit')
@@ -146,23 +158,24 @@ def run(request):
     from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_run_manifest
     from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
     from Scripts.StructTrain.TimeLearner.frozen_physical_order_study import declare_job,condition
-    O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],
+    M.mkdir();write(M/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],
         boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']))
-    log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
+    log=(M/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
     before=_source_snapshot(A,q['actor_commit']);lease=None;pool=Reservations.open_existing(B/'resource-reservations.sqlite3')
     cancelled=threading.Event();guard_lock=threading.Lock();last=[0.];started=[None];attempted=[];results=[]
     total_memory=aggregate_memory(q['concurrency'],q['controller_memory_bytes'],q['worker_memory_bytes'],q['native_memory_bytes'])
     def progress(**v):
-        p=O/'progress.pending.json';write(p,dict(UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),**v));os.replace(p,O/'progress.json')
+        p=M/'progress.pending.json';write(p,dict(UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),calculation_output=str(O),**v));os.replace(p,M/'progress.json')
     def guard(_=None):
         require(not cancelled.is_set() and not(C/'cancel.request').exists(),'parallel_orders_cancelled')
         with guard_lock:
             if time.monotonic()-last[0]<2:return
             last[0]=time.monotonic()
-            require(time.monotonic()-started[0]<q['maximum_campaign_seconds'] and
-                shutil.disk_usage(B).free>=q['minimum_free_bytes'] and _allocated_output_bytes(O)<=q['maximum_output_bytes'],
+            require(time.monotonic()-started[0]<q['maximum_campaign_seconds'],
                 'parallel_orders_campaign_guard')
+            outputs.guard()
             pool.heartbeat(lease['token'],ttl_seconds=1200)
+            outputs.heartbeat()
     def execute_case(case_id,python_runtime):
         P=O/case_id
         try:
@@ -237,8 +250,8 @@ def run(request):
             require(file_record(manifest)==row['native_manifest'] and closed_group(manifest.parent/'process/contained'),
                 'parallel_orders_predecessor_group_not_closed')
         mem=int(next(l.split()[1]for l in Path('/proc/meminfo').read_text().splitlines()if l.startswith('MemAvailable:')))*1024
-        require(mem>=total_memory+3*1024**3 and shutil.disk_usage(B).free>=q['minimum_free_bytes']+q['maximum_output_bytes'],
-            'parallel_orders_resource_admission')
+        require(mem>=total_memory+3*1024**3,'parallel_orders_resource_admission')
+        outputs.admit()
         physical={(p.read_text().strip(),(p.parent/'physical_package_id').read_text().strip())for p in Path('/sys/devices/system/cpu').glob('cpu[0-9]*/topology/core_id')}
         require(q['concurrency']<=max(1,len(physical)-1),'parallel_orders_physical_CPU_allowance')
         rt=load(q['runtime']['path'])
@@ -246,29 +259,37 @@ def run(request):
         require(catalogue.get('original_training_outcome',catalogue.get('source_training_outcome'))==
             q['original_training_outcome'],'parallel_orders_original_outcome_changed')
         resources=[(A,'read'),(C,'read'),(Path(q['sdk_source']),'read'),(Path(rt['executable']['path']).parent,'read'),
-            (Path(q['source_manifest']['path']).parent,'read'),(Path(q['model']['path']).parent,'read'),(previous,'read'),(O,'write')]
-        demand=dict(slots=1,memory_bytes=total_memory,disk_bytes=q['maximum_output_bytes'])
+            (Path(q['source_manifest']['path']).parent,'read'),(Path(q['model']['path']).parent,'read'),(previous,'read'),(M,'write')]
+        if not outputs.separate and O!=M:resources.append((O,'write'))
+        demand=dict(slots=1,memory_bytes=total_memory,disk_bytes=outputs.main_disk_bytes)
         require(all(demand[k]<=pool.capacity[k]for k in demand),'parallel_orders_batch_exceeds_persisted_capacity')
         resources=coalesce_resource_requests([dict(path=str(p),access=a)for p,a in resources])
         while True:
             try:
+                outputs.admit()
                 lease=pool.reserve(q['job_id'],resources,ttl_seconds=1200,demands=demand)
+                outputs.reserve_volume()
                 break
             except ReservationError as error:
                 if str(error)not in ('reservation_capacity_exhausted','reservation_resource_conflict'):raise
+                if lease is not None:
+                    pool.release(lease['token'],note='No case started; output volume admission unavailable.')
+                    lease=None
                 require(time.monotonic()-waiting<q['maximum_wait_seconds'] and not(C/'cancel.request').exists(),
                     'parallel_orders_admission_wait_budget')
                 time.sleep(5)
-        write(O/'reservation.json',lease);started[0]=time.monotonic()
+        write(M/'reservation.json',dict(host=lease,output_volume=outputs.lease)if q['schema_version']==4 else lease)
+        if O!=M:O.mkdir()
+        started[0]=time.monotonic()
         progress(phase='admitted-real-batch-lease',completed_cases=0)
-        write(O/'accepted-source-design-gate.json',dict(terminal=file_record(gate/'terminal.json'),tests=file_record(gate/'tests.json'),
+        write(M/'accepted-source-design-gate.json',dict(terminal=file_record(gate/'terminal.json'),tests=file_record(gate/'tests.json'),
             Native_calls_in_gate=gate_tests['new_Native_calls'],scope='metadata declarations and real ledger only'))
         require(source_closure(Path(q['sdk_source']))==rt['source_closure'] and
             audit_run_manifest(Path(q['source_manifest']['path']))['run_evidence_consistent'],'parallel_orders_original_runtime_or_source_invalid')
         source=Path(q['source_manifest']['path']).parent/'native/job.json';original=load(source);model=original['source_model_data']
         require(load(q['model']['path'])==model and model['model_revision']==q['model_revision'] and
             audit_physical_model_data(model,frozen=True)['effective_threshold']==q['threshold'] and
-            model['configuration']['model']['branch']is True and model['configuration']['model']['frequency_hz']==2000,
+            model['configuration']['model']['branch']is q.get('model_branch',True) and model['configuration']['model']['frequency_hz']==2000,
             'parallel_orders_source_model_changed')
         rows={}
         for policy in ['reset_per_trial','preserve_neuron_dynamics']:
@@ -287,7 +308,7 @@ def run(request):
         write(C/'declared-cases.json',declaration);subprocess.run(['git','-C',str(C),'add','--','declared-cases.json'],check=True,capture_output=True)
         subprocess.run(['git','-C',str(C),'-c','user.name=TimeLearner','-c','user.email=timelearner@local','commit','-qm',
             'Declare all sixteen balanced conditions before first Native case'],check=True,capture_output=True)
-        write(O/'declaration.json',declaration);del original,model;gc.collect()
+        write(M/'declaration.json',declaration);del original,model;gc.collect()
         for case_id,reference in q.get('completed_case_reuse',{}).items():
             require(case_id in rows and type(reference)is dict and set(reference)=={'path','sha256','size'},
                 'parallel_orders_reuse_case_schema')
@@ -329,7 +350,7 @@ def run(request):
                 {k:m['analysis']['metrics']['pooled_counts'][k]for k in ['TP','FP','FN','TN']}==
                 {k:row['counts'][k]for k in ['TP','FP','FN','TN']},'parallel_orders_reuse_execution_or_metrics_changed')
             recovered={**row,'reused_completed_case':reference,'new_Native_call_for_this_case':False}
-            write(O/(case_id+'-result.json'),recovered);results.append(recovered)
+            write(M/(case_id+'-result.json'),recovered);results.append(recovered)
         progress(phase='declared-and-recovered-completed-cases',completed_cases=len(results),declared_cases=len(rows))
         py=dict(schema_version=2,source_closure=dict(kind='timelearner_frozen_order_case_controller',actor=q['actor_commit'],
             worker_sha256=q['worker_sha256'],source_root_commit=q['source_root_commit']),executable=file_record(Path(sys.executable)),
@@ -345,22 +366,24 @@ def run(request):
                 futures={executor.submit(execute_case,case_id,py):case_id for case_id in selected}
                 for future in as_completed(futures):
                     row=future.result();results.append(row)
-                    write(O/(row['case_id']+'-result.json'),row)
+                    write(M/(row['case_id']+'-result.json'),row)
                     progress(phase='parallel-frozen-balanced-orders',completed_cases=len(results),parallel_limit=parallel_limit)
         require(len(results)==16 and _source_snapshot(A,q['actor_commit'])==before and
             all(file_record(Path(q[key]['path']))==q[key]for key in ['runtime','source_manifest','model','source_catalogue']),
             'parallel_orders_final_context_changed')
-        write(O/'terminal.json',dict(execution='completed',validity='valid',completed_cases=16,observations=128,
+        write(M/'terminal.json',dict(execution='completed',validity='valid',completed_cases=16,observations=128,
             cases=sorted(results,key=lambda x:x['case_id']),aggregate_memory_bytes=total_memory,concurrency=q['concurrency'],
             original_training_outcome=q['original_training_outcome'],new_Train=False,new_threshold_selection=False,
             all_permutations_checked=False,higher_order_history_balanced=False,
             reused_completed_cases=len(q.get('completed_case_reuse',{})),new_Native_cases=len(remaining),
+            calculation_output=str(O),separate_output_disk_lease=outputs.separate,
             full_primary_archive_and_independent_reader_and_figures_pending=True,scientific_verdict=None))
     except BaseException as e:
-        cancelled.set();write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),
+        cancelled.set();write(M/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),
             completed_cases=[r['case_id']for r in results],no_automatic_Native_retry=True));raise
     finally:
         if lease is not None and all(closed_group(p/'controller/contained')and closed_group(p/'run/process/contained')for p in attempted):
+            outputs.release()
             pool.release(lease['token'],note='All admitted parallel Python and Native groups closed; files retained.')
 
 
