@@ -2831,7 +2831,7 @@
   "higher_order_history_balanced": false,
   "all_permutations_checked": false,
   "all_positions_and_directed_adjacent_pairs_balanced": true,
-  "primary_archive_and_independent_reader_and_figures_pending": true,
+  "primary_archive_and_independent_reader_and_figures_pending": false,
   "source_manifest_verification_not_a_fresh_waveform_rescore": true,
   "scientific_verdict": null,
   "same_declared_pattern_hashes_and_protocol_verified": true,
@@ -2839,5 +2839,22 @@
     "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201-r2/declaration.json",
     "sha256": "b70256dff8a1f0e117ca06c6610bf1d72704a7b6818f8ecce7abee572e6c0564",
     "size": 355289
-  }
+  },
+  "independent_reader": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-long16-independent-gallery-20261202/independent-reader.json",
+    "size": 124340,
+    "sha256": "d5e0a073cb8268b12bcaa25e32a9987420a8646240916f931ed9e363ab47496a"
+  },
+  "primary_archive_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 176464,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/d5/d5abeba3a0e29d5cd130d6e7b2db5b38c13c98b8a2221d7348104308668b68c9",
+    "schema_version": 1,
+    "sha256": "d5abeba3a0e29d5cd130d6e7b2db5b38c13c98b8a2221d7348104308668b68c9"
+  },
+  "Soma_PNG": 256,
+  "LT_PNG": 384,
+  "selected_images_visually_reviewed": 4,
+  "complete_gallery_visual_review": false
 }

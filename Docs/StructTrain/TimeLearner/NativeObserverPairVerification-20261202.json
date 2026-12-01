@@ -1,0 +1,648 @@
+{
+  "UTC": "2026-12-01T22:44:01.632752+00:00",
+  "candidate_merged_into_develop": false,
+  "comparison": {
+    "record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/comparison.json",
+      "sha256": "cf39a8daafa2a4c42b8602cae081804346d5468a56a4af32cbbf9c51928510c9",
+      "size": 4380
+    },
+    "value": {
+      "cases": [
+        {
+          "baseline_observer_seconds": 0.1012251839999999,
+          "candidate_observer_seconds": 0.09630106300000002,
+          "native_evidence_sha256": "e903e00e8f64237844e1ed4f9e216125afbe461679c7bbada0e17d2f995b7904",
+          "profile": "ObserverNativeCost_Classic_2000_L1",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 51,
+          "scope": "complete_short_native_probe",
+          "source_events": 4,
+          "trace_sha256": "16b3865338de249badb1637e5c9eb447308f6bc59cfb02f05789d9919a603dd3"
+        },
+        {
+          "baseline_observer_seconds": 2.972212597000001,
+          "candidate_observer_seconds": 2.9140115559999997,
+          "native_evidence_sha256": "7d89a85866532de8cb49de30d6e51e1f2bc8b5644f57bbc619daeb761fa82e9d",
+          "profile": "ObserverNativeCost_Classic_2000_L201",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 6,
+          "scope": "bounded_native_prefix",
+          "source_events": 1,
+          "trace_sha256": "e14538983896608639df4a9b9d5c4029b0aac804901e60588eeea4ff4fdda08a"
+        },
+        {
+          "baseline_observer_seconds": 0.350015888,
+          "candidate_observer_seconds": 0.3497788919999999,
+          "native_evidence_sha256": "972f510f5948e27cf93d0f061903cff17769bbf1d876b9ce2342c48cf567b458",
+          "profile": "ObserverNativeCost_Classic_20000_L1",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 501,
+          "scope": "complete_short_native_probe",
+          "source_events": 4,
+          "trace_sha256": "7a53afbd49d3c166a3879fe02ff41f964bf4a0722ed8abcb533b2a769a46e863"
+        },
+        {
+          "baseline_observer_seconds": 3.986105269999999,
+          "candidate_observer_seconds": 3.8161670950000004,
+          "native_evidence_sha256": "f9432d42596a1b4078b0a59d70e52784f45e756bf2bcd12e4db4fb8a87b001c2",
+          "profile": "ObserverNativeCost_Classic_20000_L201",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 24,
+          "scope": "bounded_native_prefix",
+          "source_events": 1,
+          "trace_sha256": "522899b06963a932bf5be453215b47110131b41768e273adebd970b2ed0fa885"
+        },
+        {
+          "baseline_observer_seconds": 0.03949959300000001,
+          "candidate_observer_seconds": 0.04828790099999999,
+          "native_evidence_sha256": "ab097277bc4dfb635a39ee041a8d5ce88c5afba3538aec63c0d7b7f46ffbde17",
+          "profile": "ObserverNativeCost_Branch_2000_L1",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 51,
+          "scope": "complete_short_native_probe",
+          "source_events": 4,
+          "trace_sha256": "a6ba69aea3a73232534b69b9301d24b435a1464263ff715063d242397401ce8b"
+        },
+        {
+          "baseline_observer_seconds": 0.723032621,
+          "candidate_observer_seconds": 0.7177274469999999,
+          "native_evidence_sha256": "1eb324c9c8b63c06ac4dc1e3cadd9c92d66fc9c76e13a2bc6582717b503a468b",
+          "profile": "ObserverNativeCost_Branch_2000_L201",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 6,
+          "scope": "bounded_native_prefix",
+          "source_events": 1,
+          "trace_sha256": "e9c39059aedf0c2873422c1b2a2fda2df137019429c7026a5545b42d462a6856"
+        },
+        {
+          "baseline_observer_seconds": 0.12375319099999989,
+          "candidate_observer_seconds": 0.11992542000000014,
+          "native_evidence_sha256": "6009c78448635d8489405c39181a5478e35924094fd3c010495e98f022f86b13",
+          "profile": "ObserverNativeCost_Branch_20000_L1",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 501,
+          "scope": "complete_short_native_probe",
+          "source_events": 4,
+          "trace_sha256": "b56b91108910f3f7becf45844742da9bfee36fe09399518367fb77228b86e1d8"
+        },
+        {
+          "baseline_observer_seconds": 0.9959210900000002,
+          "candidate_observer_seconds": 0.9822931679999999,
+          "native_evidence_sha256": "22a202fde458537d91bd47e76db80593fef114ca04281e924ccbc1b99212ebd4",
+          "profile": "ObserverNativeCost_Branch_20000_L201",
+          "same_native_evidence": true,
+          "same_trace": true,
+          "sampled_frames": 24,
+          "scope": "bounded_native_prefix",
+          "source_events": 1,
+          "trace_sha256": "847981b2e2fa5586116ef75841bcccdee125513f03f326d3119ea267bbac64b4"
+        }
+      ],
+      "full_burst_AB_speedup_measured": false,
+      "no_speedup_threshold": true,
+      "repeat_count_per_profile": 1,
+      "scientific_training_result": false
+    }
+  },
+  "control_commit": "8059b7051ea1eea326a39568dc45c78be63c95e3",
+  "full_480ms_followup": {
+    "all_11_pairs_rehashed_identical": true,
+    "completed": true,
+    "job_id": "Jump12-observer-full480-frozen-AB-20261202",
+    "launch": {
+      "control_commit": "792938851eb4240075d4b0c5a2c45a407d691d6c",
+      "request_sha256": "ea0f7390096ec2a12676842a6e4b302807c9ed6d14f8d6cbd26ecfc12d9d5e69",
+      "state": "MainPID=1417291\nActiveState=active\nSubState=running\nInvocationID=42ef21954491447d886ee9fc389d22f0\n",
+      "unit": "timelearner-Jump12-observer-full480-frozen-AB-20261202"
+    },
+    "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "original_training_outcome": "unknown_after_external_timeout",
+    "repeats_per_variant": 1,
+    "source_job": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-long16-parallel7-jump12-20261201/reset-0/job.json",
+      "sha256": "65f5aac5e0a0b927fe178c89c04ea067b0dbeb0e46fd236e79b584ad8d1812de",
+      "size": 27346198
+    },
+    "source_model": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-actual-stopped-DATA-recognition-20261201-recovered_actual_model-threshold/native/model.json",
+      "sha256": "4c738340dd9620b931ff4039588a9ec5333c17320524424124c9ce9736f039cd",
+      "size": 35633555
+    },
+    "verification": "NativeObserverFull480Verification-20261202.json"
+  },
+  "full_burst_speedup_established": false,
+  "independently_checked_JUnit_and_artifacts": {
+    "baseline": {
+      "artifacts": [
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L1.native.json",
+            "sha256": "e903e00e8f64237844e1ed4f9e216125afbe461679c7bbada0e17d2f995b7904",
+            "size": 4869
+          },
+          "profile": "ObserverNativeCost_Classic_2000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L1.csv",
+            "sha256": "16b3865338de249badb1637e5c9eb447308f6bc59cfb02f05789d9919a603dd3",
+            "size": 5207
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L201.native.json",
+            "sha256": "7d89a85866532de8cb49de30d6e51e1f2bc8b5644f57bbc619daeb761fa82e9d",
+            "size": 4588
+          },
+          "profile": "ObserverNativeCost_Classic_2000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L201.csv",
+            "sha256": "e14538983896608639df4a9b9d5c4029b0aac804901e60588eeea4ff4fdda08a",
+            "size": 219
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L1.native.json",
+            "sha256": "972f510f5948e27cf93d0f061903cff17769bbf1d876b9ce2342c48cf567b458",
+            "size": 4852
+          },
+          "profile": "ObserverNativeCost_Classic_20000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L1.csv",
+            "sha256": "7a53afbd49d3c166a3879fe02ff41f964bf4a0722ed8abcb533b2a769a46e863",
+            "size": 50758
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L201.native.json",
+            "sha256": "f9432d42596a1b4078b0a59d70e52784f45e756bf2bcd12e4db4fb8a87b001c2",
+            "size": 4598
+          },
+          "profile": "ObserverNativeCost_Classic_20000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L201.csv",
+            "sha256": "522899b06963a932bf5be453215b47110131b41768e273adebd970b2ed0fa885",
+            "size": 784
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L1.native.json",
+            "sha256": "ab097277bc4dfb635a39ee041a8d5ce88c5afba3538aec63c0d7b7f46ffbde17",
+            "size": 4809
+          },
+          "profile": "ObserverNativeCost_Branch_2000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L1.csv",
+            "sha256": "a6ba69aea3a73232534b69b9301d24b435a1464263ff715063d242397401ce8b",
+            "size": 2039
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L201.native.json",
+            "sha256": "1eb324c9c8b63c06ac4dc1e3cadd9c92d66fc9c76e13a2bc6582717b503a468b",
+            "size": 4528
+          },
+          "profile": "ObserverNativeCost_Branch_2000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L201.csv",
+            "sha256": "e9c39059aedf0c2873422c1b2a2fda2df137019429c7026a5545b42d462a6856",
+            "size": 150
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L1.native.json",
+            "sha256": "6009c78448635d8489405c39181a5478e35924094fd3c010495e98f022f86b13",
+            "size": 4792
+          },
+          "profile": "ObserverNativeCost_Branch_20000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L1.csv",
+            "sha256": "b56b91108910f3f7becf45844742da9bfee36fe09399518367fb77228b86e1d8",
+            "size": 19912
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L201.native.json",
+            "sha256": "22a202fde458537d91bd47e76db80593fef114ca04281e924ccbc1b99212ebd4",
+            "size": 4538
+          },
+          "profile": "ObserverNativeCost_Branch_20000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L201.csv",
+            "sha256": "847981b2e2fa5586116ef75841bcccdee125513f03f326d3119ea267bbac64b4",
+            "size": 607
+          }
+        }
+      ],
+      "junit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/native.xml",
+        "sha256": "735a731561c70158cedfee0793d53f705edab8b515fe1f495934f1d017d87373",
+        "size": 23966
+      },
+      "loader_environment": {},
+      "old_runtime_directory": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+      "skipped": 0,
+      "test_ids": [
+        "ModelRevisionObserver.MatchesFullIdentityAcrossAllSupportedTypedParameterFamilies",
+        "ModelRevisionObserver.DoesNotHashDynamicsButDetectsMasksBindingsAliasesAndActivity",
+        "ModelRevisionObserver.InvalidNumbersAndUnknownBindingsNeverReuseAValidHash",
+        "ModelRevisionObserver.RealNativeGraphCachesOrderGrowthAndReuseMatchTheFullInspector",
+        "ModelRevisionObserver.DeclaredPortsAndUnsupportedModelsAreCheckedWithoutStaleParameterReads",
+        "ModelRevisionObserver.ActualGraphReadCostIsRecordedWithoutChangingIdentityOrDynamics",
+        "ModelRevisionObserver.PropertyReplacementChecksMembershipAndTypeBeforeDereferencingOldReaders",
+        "ModelRevisionObserver.DestroyedDeclaredSourceIsRejectedBeforeReadingItsStaleProperty",
+        "NativeObserverMembership.ChildRenameAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.ComputingOrderAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.SameNamesCountAndOrderCannotHideSwappedInstances",
+        "NativeObserverMembership.IndexedOrderCannotReplaceNamedLookupConsistency",
+        "NativeObserverMembership.RemovedLiveChildIsNotAValidCacheHit",
+        "NativeObserverMembership.SameNamesAndCountCannotHideAReplacement",
+        "NativeObserverMembership.DirectTypedValueChangeAndRestoreStillRefresh",
+        "NativeObserverMembership.ChildResetWithSameSemanticHashCannotReuseTheSnapshot",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/0",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/1",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/2",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/3",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/4",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/5",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/6",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/7",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/0",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/1",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/2",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/3",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/4",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/5",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/6",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/7"
+      ],
+      "variant": {
+        "build": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/baseline/build",
+        "pulse_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "pulse_projection": null,
+        "root_commit": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+        "root_projection": "baseline-root.json",
+        "runtime": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/baseline/runtime",
+        "source": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202"
+      }
+    },
+    "candidate": {
+      "artifacts": [
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L1.native.json",
+            "sha256": "e903e00e8f64237844e1ed4f9e216125afbe461679c7bbada0e17d2f995b7904",
+            "size": 4869
+          },
+          "profile": "ObserverNativeCost_Classic_2000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L1.csv",
+            "sha256": "16b3865338de249badb1637e5c9eb447308f6bc59cfb02f05789d9919a603dd3",
+            "size": 5207
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L201.native.json",
+            "sha256": "7d89a85866532de8cb49de30d6e51e1f2bc8b5644f57bbc619daeb761fa82e9d",
+            "size": 4588
+          },
+          "profile": "ObserverNativeCost_Classic_2000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_2000_L201.csv",
+            "sha256": "e14538983896608639df4a9b9d5c4029b0aac804901e60588eeea4ff4fdda08a",
+            "size": 219
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L1.native.json",
+            "sha256": "972f510f5948e27cf93d0f061903cff17769bbf1d876b9ce2342c48cf567b458",
+            "size": 4852
+          },
+          "profile": "ObserverNativeCost_Classic_20000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L1.csv",
+            "sha256": "7a53afbd49d3c166a3879fe02ff41f964bf4a0722ed8abcb533b2a769a46e863",
+            "size": 50758
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L201.native.json",
+            "sha256": "f9432d42596a1b4078b0a59d70e52784f45e756bf2bcd12e4db4fb8a87b001c2",
+            "size": 4598
+          },
+          "profile": "ObserverNativeCost_Classic_20000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Classic_20000_L201.csv",
+            "sha256": "522899b06963a932bf5be453215b47110131b41768e273adebd970b2ed0fa885",
+            "size": 784
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L1.native.json",
+            "sha256": "ab097277bc4dfb635a39ee041a8d5ce88c5afba3538aec63c0d7b7f46ffbde17",
+            "size": 4809
+          },
+          "profile": "ObserverNativeCost_Branch_2000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L1.csv",
+            "sha256": "a6ba69aea3a73232534b69b9301d24b435a1464263ff715063d242397401ce8b",
+            "size": 2039
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L201.native.json",
+            "sha256": "1eb324c9c8b63c06ac4dc1e3cadd9c92d66fc9c76e13a2bc6582717b503a468b",
+            "size": 4528
+          },
+          "profile": "ObserverNativeCost_Branch_2000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_2000_L201.csv",
+            "sha256": "e9c39059aedf0c2873422c1b2a2fda2df137019429c7026a5545b42d462a6856",
+            "size": 150
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L1.native.json",
+            "sha256": "6009c78448635d8489405c39181a5478e35924094fd3c010495e98f022f86b13",
+            "size": 4792
+          },
+          "profile": "ObserverNativeCost_Branch_20000_L1",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L1.csv",
+            "sha256": "b56b91108910f3f7becf45844742da9bfee36fe09399518367fb77228b86e1d8",
+            "size": 19912
+          }
+        },
+        {
+          "native": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L201.native.json",
+            "sha256": "22a202fde458537d91bd47e76db80593fef114ca04281e924ccbc1b99212ebd4",
+            "size": 4538
+          },
+          "profile": "ObserverNativeCost_Branch_20000_L201",
+          "trace": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/test-artifacts/observer-probes/ObserverNativeCost_Branch_20000_L201.csv",
+            "sha256": "847981b2e2fa5586116ef75841bcccdee125513f03f326d3119ea267bbac64b4",
+            "size": 607
+          }
+        }
+      ],
+      "junit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/native.xml",
+        "sha256": "3100b0bdd4c486099404d4fe3cf1e44c828757ddfee87cbdaa08f33764776674",
+        "size": 23999
+      },
+      "loader_environment": {},
+      "old_runtime_directory": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+      "skipped": 0,
+      "test_ids": [
+        "ModelRevisionObserver.MatchesFullIdentityAcrossAllSupportedTypedParameterFamilies",
+        "ModelRevisionObserver.DoesNotHashDynamicsButDetectsMasksBindingsAliasesAndActivity",
+        "ModelRevisionObserver.InvalidNumbersAndUnknownBindingsNeverReuseAValidHash",
+        "ModelRevisionObserver.RealNativeGraphCachesOrderGrowthAndReuseMatchTheFullInspector",
+        "ModelRevisionObserver.DeclaredPortsAndUnsupportedModelsAreCheckedWithoutStaleParameterReads",
+        "ModelRevisionObserver.ActualGraphReadCostIsRecordedWithoutChangingIdentityOrDynamics",
+        "ModelRevisionObserver.PropertyReplacementChecksMembershipAndTypeBeforeDereferencingOldReaders",
+        "ModelRevisionObserver.DestroyedDeclaredSourceIsRejectedBeforeReadingItsStaleProperty",
+        "NativeObserverMembership.ChildRenameAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.ComputingOrderAndRestoreRefreshTheActualIdentity",
+        "NativeObserverMembership.SameNamesCountAndOrderCannotHideSwappedInstances",
+        "NativeObserverMembership.IndexedOrderCannotReplaceNamedLookupConsistency",
+        "NativeObserverMembership.RemovedLiveChildIsNotAValidCacheHit",
+        "NativeObserverMembership.SameNamesAndCountCannotHideAReplacement",
+        "NativeObserverMembership.DirectTypedValueChangeAndRestoreStillRefresh",
+        "NativeObserverMembership.ChildResetWithSameSemanticHashCannotReuseTheSnapshot",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/0",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/1",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/2",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/3",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/4",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/5",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/6",
+        "ClassicBranchL1L201At2k20k/NativeObserverCost.BoundedCachedReadsMatchIndependentActualIdentity/7",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/0",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/1",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/2",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/3",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/4",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/5",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/6",
+        "ClassicBranchL1CompleteL201PrefixAt2k20k/NativeObserverDynamicCost.ActualNativeTicksRetainIndependentIdentityParityAndReportReadCounts/7"
+      ],
+      "variant": {
+        "build": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/candidate/build",
+        "pulse_commit": "d7b723a42353f0f2b206948b74ab950ecff6429f",
+        "pulse_projection": "candidate-pulse.json",
+        "root_commit": "b6692220d6f784664e93ffa1891c8e8fe0a76249",
+        "root_projection": "candidate-root.json",
+        "runtime": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/candidate/runtime",
+        "source": "/home/user/Nmsdk-operators/observer-candidate-Pulsed7-20261202"
+      }
+    }
+  },
+  "kind": "timelearner_observer_runtime_pair_verification",
+  "native_gates": {
+    "baseline": {
+      "record": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/result.json",
+        "sha256": "9390eddc96fb0bb92e5e00f912a76097785fa006180105fd90fd867788da4807",
+        "size": 440
+      },
+      "value": {
+        "assertion_status": "passed",
+        "execution": "completed",
+        "inventory": {
+          "assertion_status": "passed",
+          "expected": 32,
+          "failed_test_ids": [],
+          "observed": 32,
+          "sha256": "735a731561c70158cedfee0793d53f705edab8b515fe1f495934f1d017d87373"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid"
+      }
+    },
+    "candidate": {
+      "record": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/result.json",
+        "sha256": "3efd70e01ba2c7066803dfe3275848fc8b6939120e19ba7de0f8ede5910a261a",
+        "size": 440
+      },
+      "value": {
+        "assertion_status": "passed",
+        "execution": "completed",
+        "inventory": {
+          "assertion_status": "passed",
+          "expected": 32,
+          "failed_test_ids": [],
+          "observed": 32,
+          "sha256": "3100b0bdd4c486099404d4fe3cf1e44c828757ddfee87cbdaa08f33764776674"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid"
+      }
+    }
+  },
+  "new_Train": false,
+  "pair_terminal": {
+    "record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/terminal.json",
+      "sha256": "175436173dcc60fbf8902288068ea99f29f70f20c55c7019e6b4d087da1431eb",
+      "size": 4910
+    },
+    "value": {
+      "all_native_groups_closed": true,
+      "comparison": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/comparison.json",
+        "sha256": "cf39a8daafa2a4c42b8602cae081804346d5468a56a4af32cbbf9c51928510c9",
+        "size": 4380
+      },
+      "execution": "completed",
+      "full_burst_AB_speedup_measured": false,
+      "new_Train": false,
+      "observed_tests_per_variant": 32,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "validity": "valid",
+      "variants": {
+        "baseline": {
+          "junit": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/native.xml",
+            "sha256": "735a731561c70158cedfee0793d53f705edab8b515fe1f495934f1d017d87373",
+            "size": 23966
+          },
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/native-gate/result.json",
+            "sha256": "9390eddc96fb0bb92e5e00f912a76097785fa006180105fd90fd867788da4807",
+            "size": 440
+          },
+          "runtime_fingerprint": "03aac893884c970e651c5dc6680cac60bcca0ce78478c7e10fb656abb5a6533b",
+          "source": {
+            "Bin": {
+              "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "status": ""
+            },
+            "Libraries/Nmsdk-MotionControlLib": {
+              "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "status": ""
+            },
+            "Libraries/Nmsdk-PulseLib": {
+              "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+              "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+              "status": ""
+            },
+            "Libraries/Rdk-BasicLib": {
+              "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "status": ""
+            },
+            "Libraries/Rdk-CvBasicLib": {
+              "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "status": ""
+            },
+            "Libraries/Rdk-HardwareLib": {
+              "head": "de40b008e990105856726e01230dde19f42a90a9",
+              "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+              "status": ""
+            },
+            "Rdk": {
+              "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "status": ""
+            },
+            "root": {
+              "head": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+              "status": ""
+            }
+          }
+        },
+        "candidate": {
+          "junit": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/native.xml",
+            "sha256": "3100b0bdd4c486099404d4fe3cf1e44c828757ddfee87cbdaa08f33764776674",
+            "size": 23999
+          },
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/candidate/native-gate/result.json",
+            "sha256": "3efd70e01ba2c7066803dfe3275848fc8b6939120e19ba7de0f8ede5910a261a",
+            "size": 440
+          },
+          "runtime_fingerprint": "35757be08dd3b074a81b3f3b17731472ba85726034d10624270ff2eb57a796b8",
+          "source": {
+            "Bin": {
+              "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "status": ""
+            },
+            "Libraries/Nmsdk-MotionControlLib": {
+              "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "status": ""
+            },
+            "Libraries/Nmsdk-PulseLib": {
+              "head": "d7b723a42353f0f2b206948b74ab950ecff6429f",
+              "recorded_gitlink": "d7b723a42353f0f2b206948b74ab950ecff6429f",
+              "status": ""
+            },
+            "Libraries/Rdk-BasicLib": {
+              "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "status": ""
+            },
+            "Libraries/Rdk-CvBasicLib": {
+              "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "status": ""
+            },
+            "Libraries/Rdk-HardwareLib": {
+              "head": "de40b008e990105856726e01230dde19f42a90a9",
+              "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+              "status": ""
+            },
+            "Rdk": {
+              "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "status": ""
+            },
+            "root": {
+              "head": "b6692220d6f784664e93ffa1891c8e8fe0a76249",
+              "status": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "repeated_performance_benchmark": false,
+  "request_sha256": "8a539b5c740fce8f46f7e57b1c88ca4a4046c848efb84d638df862ac1055858f",
+  "schema_version": 1,
+  "scientific_verdict": null
+}
