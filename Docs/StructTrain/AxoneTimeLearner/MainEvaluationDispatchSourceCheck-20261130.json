@@ -1,0 +1,62 @@
+{
+  "kind": "axone_main_evaluation_dispatch_source_check",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_controller_started": false,
+  "P6_evaluation_accepted": false,
+  "root_commit": "3047220f20070a330bd4755a137e8952cc2d81b8",
+  "producer_sha256": "5c9c7049ce6d24b4f9ac5fe24df1e253ff244f06efe7801f9cf522e5688d5cf6",
+  "checks": [
+    {
+      "id": "accept_real_nine_case_P4_v4",
+      "passed": true,
+      "manifest_sha256": "ba9d51d227354ee780620c5f25858c4fd76995f7bd49896413f33eab42eebcec"
+    },
+    {
+      "id": "accept_real_nine_case_P6_v7_actual_prefix",
+      "passed": true,
+      "manifest_sha256": "8d550aa46f41d65d049d672ac3cae92768a93d481c210eab1b7427409a8408cd"
+    },
+    {
+      "id": "reject_P4_as_P6_admission",
+      "passed": true,
+      "rejection": "main_eval_binding_full_nine_case_admission_required"
+    },
+    {
+      "id": "reject_P6_as_P4_admission",
+      "passed": true,
+      "rejection": "main_binding_wrong_declaration_admission"
+    },
+    {
+      "id": "reject_old_P6_for_changed_library_tree",
+      "passed": true,
+      "rejection": "main_eval_binding_library_tree_changed:Libraries/Nmsdk-PulseLib"
+    },
+    {
+      "id": "eight_racing_claimants_one_winner_across_metadata_roots",
+      "passed": true
+    },
+    {
+      "id": "new_native_manifest_is_distinct",
+      "passed": true
+    },
+    {
+      "id": "new_archive_is_distinct",
+      "passed": true
+    },
+    {
+      "id": "missing_owner_record_does_not_release_claim",
+      "passed": true
+    },
+    {
+      "id": "invalid_identity_rejected_before_writing",
+      "passed": true
+    }
+  ],
+  "parsed_python": 8,
+  "tests_run": 10,
+  "skipped": 0,
+  "errors": 0,
+  "claim_tests_scope": "Local filesystem concurrency and no-replay semantics only; no native provenance fixtures."
+}

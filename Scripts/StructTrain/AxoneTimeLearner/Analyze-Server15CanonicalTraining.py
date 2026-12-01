@@ -84,11 +84,18 @@ def wave_diagnostics(rows,observation,auditor):
 def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.02)):
     absolute,relative_tolerance,sync=tolerances
     require(all(math.isfinite(v) and v>=0. for v in tolerances),'canonical_training_invalid_tolerances')
+    maximum_presentations=case.get('maximum_presentations',128)
+    maximum_synapses=case.get('maximum_synapses',128)
+    initial_ticks=case.get('initial_delay_ticks',[40]*4)
+    require(type(maximum_presentations) is int and 8<=maximum_presentations<=2048 and
+            type(maximum_synapses) is int and 1<=maximum_synapses<=128 and
+            len(initial_ticks)==4 and all(type(v) is int and 1<=v<=12000 for v in initial_ticks) and
+            initial_ticks[-1]==40,'canonical_training_invalid_explicit_domain')
     report=read(folder/'attempt.json');protocol=report['verification_protocol'];frequency=case['frequency_hz'];M=4
     historical=read(source/case['historical_recipe']);isi=[float(v) for v in historical['target']['historical_isi_decimal_s']]
     require(report['kind']=='axone_managed_training_attempt' and report['schema_version']==1 and report['pilot_case_id']==case['id'] and
-            report['source_isi_s']==isi and report['maximum_presentations']==128 and report['maximum_delay_ticks']==12000 and
-            report['window_end_tick']==30000 and report['normalization']=='synapse_count' and report['maximum_synapses']==128 and
+            report['source_isi_s']==isi and report['maximum_presentations']==maximum_presentations and report['maximum_delay_ticks']==12000 and
+            report['window_end_tick']==30000 and report['normalization']=='synapse_count' and report['maximum_synapses']==maximum_synapses and
             report['receiver_channel_capacity_f']==case['receiver']['channel_capacity_f'],'pilot_declared_configuration_changed')
     require(protocol['schema_version']==3 and protocol['routing']=='axone_full_burst' and
             protocol['wave_assignment']=='ordered_whole_burst' and protocol['peak_selection']=='assigned_burst_wave' and
@@ -97,7 +104,7 @@ def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.
             protocol['pattern_hash']==canonical(isi),'pilot_protocol_changed')
     require(report['classification_evaluated'] is False and report['portable_training_proof'] is False,'pilot_unsupported_final_claim')
     files=sorted(folder.glob('probe*.csv'),key=lambda p:int(p.stem[5:]));N=len(files)
-    require(1<=N<=128 and [p.stem for p in files]==['probe'+str(i) for i in range(N)] and
+    require(1<=N<=maximum_presentations and [p.stem for p in files]==['probe'+str(i) for i in range(N)] and
             report['requested_presentations']==report['actual_presentations']==report['saved_trials']==N,'pilot_primary_presentation_count')
     presentations=[e for e in report['journal'] if e['kind']=='presentation'];captures=[];seen=set();baseline=None;templates={}
     for index,primary in enumerate(files):
@@ -121,11 +128,11 @@ def audit_case(folder,case,source,output,auditor,canonical,tolerances=(1e-5,0.,.
                 'pilot_receiver_threshold_or_short_structure_changed')
         parameters=[]
         for i in range(1,M+1):
-            bank=f'$.Dendrite{i}_1';ns=scalar(rn[bank],'NumExcitatorySynapses');require(1<=ns<=128,'pilot_synapse_count_domain')
+            bank=f'$.Dendrite{i}_1';ns=scalar(rn[bank],'NumExcitatorySynapses');require(1<=ns<=maximum_synapses,'pilot_synapse_count_domain')
             delay=scalar(tn[f'$.Leaf{i}.Delay1'],'DelayTime');require(0<=delay<=.6,'pilot_delay_domain')
             if index==0:
                 templates[i]=copy.deepcopy(rn[bank+'.ExcSynapse1']);del templates[i]['path']
-                require(ns==1 and delay==.002,'pilot_initial_parameters_changed')
+                require(ns==1 and delay==initial_ticks[i-1]/frequency,'pilot_initial_parameters_changed')
             for k in range(1,ns+1):
                 synapse=copy.deepcopy(rn[bank+f'.ExcSynapse{k}']);del synapse['path']
                 require(synapse==templates[i] and scalar(rn[bank+f'.ExcSynapse{k}'],'Resistance')==86e6,'pilot_synapse_physics_changed')
