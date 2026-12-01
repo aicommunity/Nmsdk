@@ -14,7 +14,7 @@ ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 BRANCH='work/axone_timelearner/90-main-matrix-runtime-recovery'
-SCIENTIFIC='dc62491351152e4562af6eca54f111a27b114461'
+SCIENTIFIC='696fc1a72bd6e5be97ed305c82c7c4689e32df1d'
 PREVIOUS='0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 POLICY='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json'
@@ -65,8 +65,17 @@ def main():
             repo,head,member=(ROOT/'Bin',pin(old_root,'Bin'),name[4:])if name.startswith('Bin/')else(ROOT,old_root,name)
             need((source/name).read_bytes()==git(repo,'show',head+':'+member),'p4_recovery_tested_capsule_changed')
         delta=git(ROOT,'diff','--name-only',PREVIOUS,SCIENTIFIC).decode().splitlines()
-        need(all(n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')or n.startswith('Docs/StructTrain/AxoneTimeLearner/')for n in delta),
+        expected_python={SCRIPTS+'run_main_native_group.py',SCRIPTS+'test_main_native_group.py'}
+        need(all(n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')or n in expected_python or n.startswith('Docs/StructTrain/AxoneTimeLearner/')for n in delta),
             'p4_recovery_scientific_code_changed')
+        memory_check=CONTROL/'main-memory-wait-source-01/result.json';memory=json.loads(memory_check.read_bytes())
+        need(memory['analysis_complete'] is True and memory['root_commit']==SCIENTIFIC and memory['tests_executed']==30 and
+            memory['models_executed'] is False,'p4_recovery_memory_admission_not_qualified')
+        for record in memory['source_records']:
+            raw=git(ROOT,'show',SCIENTIFIC+':'+record['workspace_path'])
+            need(len(raw)==record['bytes']and sha(raw)==record['sha256'],'p4_recovery_memory_admission_source_changed')
+        v.update(memory_admission_checked=True,reused_memory_admission_tests=30,
+            memory_admission_qualification_sha256=sha(memory_check.read_bytes()))
         trees={}
         for name in ('Libraries/Nmsdk-PulseLib','Rdk'):
             before,after=(git(ROOT/name,'rev-parse',pin(root,name)+'^{tree}').decode().strip()for root in (PREVIOUS,SCIENTIFIC))

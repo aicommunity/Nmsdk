@@ -8,22 +8,23 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne 'dc62491351152e4562af6eca54f111a27b114461'){throw 'Qualified P4 scientific source required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-02"
+if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
+$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-03"
 $producer=Join-Path $PSScriptRoot 'Resume-Server15MainGroupMatrix.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
-   $preparation.p4_scientific_root -ne $RootCommit -or $preparation.main_p4_recovery_scripts_checked -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
+   $preparation.p4_scientific_root -ne $RootCommit -or $preparation.main_p4_recovery_scripts_checked -ne $true -or
+   $preparation.memory_admission_checked -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
 foreach($record in $preparation.source_records){
     $path=Join-Path $source $record.workspace_path
     if((Get-Item -LiteralPath $path).Length -ne $record.bytes -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $record.sha256){throw 'Qualified P4 recovery source changed'}
 }
-$old=Get-Content -LiteralPath "$control\main-group-matrix-control-01\state.json" -Raw|ConvertFrom-Json
+$old=Get-Content -LiteralPath "$control\main-group-matrix-control-02\state.json" -Raw|ConvertFrom-Json
 if($old.finished -ne $true -or $old.complete -ne $false -or $old.training_matrix_complete -ne $false -or
-   $old.root_commit -ne 'da28fd52a4c1d83988f20a002fd9f0e66f147ec3' -or $old.process_id -ne 13184){throw 'Prior grouped P4 controller not terminal'}
-$oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=13184'
-if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T11:52:56.3482300Z'){throw 'Prior grouped P4 controller still live'}
+   $old.root_commit -ne 'dc62491351152e4562af6eca54f111a27b114461' -or $old.process_id -ne 6236){throw 'Prior grouped P4 controller not terminal'}
+$oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=6236'
+if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:46:42.1022780Z'){throw 'Prior grouped P4 controller still live'}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
     @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py";sha=$SealSha256},
