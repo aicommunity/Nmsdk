@@ -64,7 +64,13 @@ def supervise_reader(*,python,entry,arguments,output,metadata_paths,policy,minim
             result=worker.cancel() if stop else worker.poll()
             if result is not None:break
             time.sleep(.1)
+    # Include files written immediately before the final process signal.
+    final_bytes=tree_bytes(metadata_paths);peak=max(peak,final_bytes)
+    if final_bytes>=policy['metadata_retention_reservation_bytes']-policy['metadata_stop_margin_bytes']:
+        stop=stop or 'metadata_retention_threshold'
+    if shutil.disk_usage(output).free<minimum_free_bytes:stop=stop or 'minimum_free_disk_bytes'
     return {'worker':result,'stop_reason':stop,'peak_metadata_bytes':peak,
+        'final_metadata_bytes':final_bytes,'final_guard_after_job_closure':True,
         'metadata_stop_is_atomic_ceiling':False,'models_started_by_this_reader_wrapper':False}
 
 def context(a):
@@ -76,7 +82,8 @@ def context(a):
     os.environ.update({k:env[k] for k in ('GIT_CONFIG_COUNT','GIT_CONFIG_KEY_0','GIT_CONFIG_VALUE_0',
         'GIT_CONFIG_KEY_1','GIT_CONFIG_VALUE_1','PATH')})
     head=subprocess.check_output([t.GIT,'-C',str(source),'rev-parse','HEAD'],env=env).decode().strip()
-    h.need(head==a.root_commit,'arbor_dispatch_frozen_source_revision')
+    h.need(head==a.root_commit and not subprocess.check_output([t.GIT,'-C',str(source),'status','--porcelain','--untracked-files=all'],env=env).strip(),
+        'arbor_dispatch_frozen_source_revision')
     index=h.read(source/(t.RUNTIME+'conditions.json'))
     h.need(index['runtime_execution_allowed'] is True and index['protocol_id']==t.PROTOCOL and
         set(index['configurations'])==set(index['bound_condition_ids'])==set(t.design.ids()) and a.condition_id in index['configurations'],
@@ -229,6 +236,8 @@ def main():
     if not a.analysis_only:
         a.runtime=a.runtime.resolve(strict=True);a.cache=a.cache.resolve(strict=True)
         h.need(a.runtime.is_dir() and a.cache.is_file(),'arbor_dispatch_runtime_and_cache_paths')
-    with exclusive_dispatch(Path(r'C:\Projects\nmsdk-axone-control\local-evaluation-admission-worker.lock')):state=execute(a)
+    with exclusive_dispatch(Path(r'C:\Projects\nmsdk-axone-control\local-evaluation-admission-worker.lock')):
+        h.need(not (a.data_root/'Locks/native-worker.lock.group-active.json').exists(),'arbor_dispatch_unresolved_native_group')
+        state=execute(a)
     print(json.dumps({k:state.get(k) for k in ('condition_id','status','complete','failure')}));return 0 if state['complete'] else 1
 if __name__=='__main__':raise SystemExit(main())

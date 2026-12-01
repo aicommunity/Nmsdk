@@ -61,6 +61,8 @@ class ArborTransferDispatch(unittest.TestCase):
             arguments=['positive'],output=self.root/'reader-job',metadata_paths=[self.root],policy=self.policy(),minimum_free_bytes=0)
         self.assertIs(result['worker']['all_processes_closed'],True);self.assertEqual(result['worker']['execution'],'completed')
         self.assertEqual(result['worker']['returncode'],0);self.assertIsNone(result['stop_reason'])
+        self.assertIs(result['final_guard_after_job_closure'],True)
+        self.assertLessEqual(result['final_metadata_bytes'],result['peak_metadata_bytes'])
     def test_metadata_budget_cancels_the_owned_service_job(self):
         policy=self.policy();policy['metadata_retention_reservation_bytes']=policy['metadata_stop_margin_bytes']
         result=dispatch.supervise_reader(python=sys.executable,entry=Path(__file__).with_name('windows_worker_probe.py'),

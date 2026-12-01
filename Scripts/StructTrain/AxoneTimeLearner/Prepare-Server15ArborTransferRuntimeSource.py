@@ -29,10 +29,12 @@ def git(repo,*args,payload=None):
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch'),default=BRANCH)
-    p.add_argument('--dispatch-checks',action='store_true')
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
+        'work/axone_timelearner/70-trained-arbor-matrix'),default=BRANCH)
+    p.add_argument('--dispatch-checks',action='store_true');p.add_argument('--matrix-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
+    need(not a.matrix_checks or a.dispatch_checks,'transfer_matrix_requires_dispatch_checks')
     sys.dont_write_bytecode=True
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     need(socket.gethostname().upper()=='AQUA3060','transfer_runtime_server15')
@@ -41,6 +43,7 @@ def main():
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'models_executed':False,'native_build_started':False,
         'runtime_conditions_bound':0,'actual_P8_transfer_cases_executed':0,'checks':[]}
     if a.dispatch_checks:result['kind']='axone_trained_arbor_dispatch_source_preparation'
+    if a.matrix_checks:result['kind']='axone_trained_arbor_matrix_source_preparation'
     try:
         git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
@@ -75,6 +78,23 @@ def main():
                 path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(payload)
                 if name.endswith('.py'):ast.parse(payload,filename=name);parsed+=1
         before={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
+        need((source/SCRIPTS/'Prepare-Server15ArborTransferRuntimeSource.py').read_bytes()==Path(__file__).read_bytes(),
+            'transfer_runtime_unregistered_preparer')
+        if a.matrix_checks:
+            queued='79f35f27e9b072db006e776e015759c3a994beba';compared=[];trees={}
+            for name in sorted(names):
+                if not (name.endswith(('.cpp','.h','.inc')) or name.endswith('CMakeLists.txt')):continue
+                repo,_,relative=location(name);prefix=next((v for v in modules if name.startswith(v+'/')),None)
+                old=git(ROOT,'ls-tree',queued,prefix).decode().split()[2] if prefix else queued
+                need((source/name).read_bytes().replace(b'\r\n',b'\n')==git(repo,'show',old+':'+relative).replace(b'\r\n',b'\n'),
+                    'transfer_matrix_queued_Cpp_changed:'+name);compared.append(name)
+            for prefix in ('Libraries/Nmsdk-PulseLib','Rdk'):
+                old=git(ROOT,'ls-tree',queued,prefix).decode().split()[2]
+                old_tree=git(ROOT/prefix,'rev-parse',old+'^{tree}').decode().strip()
+                need(old_tree==git(ROOT/prefix,'rev-parse',modules[prefix]+'^{tree}').decode().strip(),'transfer_matrix_queued_library_changed')
+                trees[prefix]=old_tree
+            result['queued_profile_compatibility']={'queued_root':queued,'Cpp_records':len(compared),
+                'production_library_trees':trees,'native_admission_executed_by_this_check':False}
         unit=load(source/SCRIPTS/'test_arbor_transfer_audit.py','arbor_transfer_data_tests');log=io.StringIO()
         tests=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(unit))
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
@@ -92,6 +112,13 @@ def main():
             result['service_jobs']=jobs
             result['checks'].append({'id':'atomic_claims_retained_metadata_quota_and_two_actual_service_jobs','passed':True,'tests':8,
                 'production_native_lock_touched':False,'neuronal_models_executed':False})
+        if a.matrix_checks:
+            unit_batch=load(source/SCRIPTS/'test_arbor_transfer_batch.py','arbor_transfer_batch_tests');batch_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=batch_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(unit_batch))
+            (out/'batch-tests.log').write_text(batch_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==16 and not checked.skipped,'transfer_matrix_metadata_tests')
+            result['checks'].append({'id':'fifty_case_order_negative_outcomes_lineage_and_mutation_scope','passed':True,'tests':16,
+                'neuronal_models_executed':False,'synthetic_metadata_is_not_execution_attestation':True})
         seal=runtime.h.load('transfer_runtime_source_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
         codec=runtime.h.load('transfer_runtime_source_codec',source/(SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         cold=DATA/'Seals/p5-all-spans-cold-full-0a8795fa-01-analysis-01/pointer.archive.json'
@@ -116,6 +143,14 @@ def main():
         after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
         need(before==after,'transfer_runtime_source_namespace_changed')
         result.update(source_files=len(before),python_AST_files=parsed,analysis_complete=True)
+        if a.matrix_checks:
+            records=[runtime.design.source_record(source,name) for name in sorted(names)]
+            declaration={'kind':'axone_trained_arbor_matrix_source_declaration','schema_version':1,'runtime_execution_allowed':False,
+                'conditions':50,'condition_order':runtime.design.ids(),'spans_ms':list(runtime.design.SPANS),
+                'planned_windows':150,'planned_samples':4500150,'new_training':False,'include_failed_training':True,
+                'classification_evaluated':False,'scientific_matrix_complete':False,'source_records':records}
+            path=out/'P8-trained-arbor-matrix-source-v1.json';path.write_bytes(runtime.design.encoded(declaration))
+            result['source_declaration']={'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
     except BaseException as error:result.update(error=str(error),traceback=traceback.format_exc())
     (out/'result.json').write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode())
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','root_commit','runtime_conditions_bound','error')}))

@@ -37,6 +37,8 @@ OWN += [SCRIPTS+n for n in ('run_arbor_transfer_case.py','test_arbor_transfer_di
     'main_evaluation_claim.py','windows_owned_worker.py','windows_worker_probe.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/TrainedArborRuntimeProtocol.ru.md']
 OWN += ['Docs/StructTrain/AxoneTimeLearner/TrainedArborDispatchProtocol.ru.md']
+OWN += [SCRIPTS+n for n in ('run_arbor_transfer_batch.py','test_arbor_transfer_batch.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/TrainedArborMatrixProtocol.ru.md']
 
 def limits():
     return {'maximum_wall_seconds':3600,'maximum_memory_bytes':4*GIB,'maximum_primary_bytes':2*GIB,
