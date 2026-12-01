@@ -1112,11 +1112,14 @@ calibration/controller/worker, независимые auditors.
 
 ### Этап 9 Пакет скриптов и окончание миграции
 
-**Есть:** `Scripts/StructTrain/TimeLearner`, библиотечные модули и CLI,
-357 retired и 4 moved. Production history verify-migration проверил
-361/361 на M40 и Elder; negative restored-old-path control отвергнут.
-Последняя адресная группа — четыре исторических AsymRm leaf-инструмента;
-отдельная LtzCalibrate-копия verify_pattern_span ещё открыта.
+**Есть:** `Scripts/StructTrain/TimeLearner`, библиотечные модули и CLI.
+Текущий manifest содержит358 retired и4 moved. Предыдущий production
+history verify-migration проверил361/361 на M40 и Elder; negative
+restored-old-path control отвергнут. Последняя LtzCalibrate-копия
+verify_pattern_span уже удалена в Bin e0036af и добавлена в manifest.
+Все362 записи прошли локальный Git-аудит и отрицательный контроль возврата
+этого пути; исходный полный JSON сохранён внешне. Серверная приёмка362
+ещё нужна. [Точные границы](LtzSpanCheckerRetirement-20261201.ru.md).
 
 **Остаётся:**
 

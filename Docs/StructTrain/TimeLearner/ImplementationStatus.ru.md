@@ -1,5 +1,12 @@
 # Карта реализации TimeLearner
 
+Проверка общего статуса01.12: [готовые части, остатки всех этапов и прогноз](PlanProgressReview-20261201.ru.md).
+Последние завершённые условия: Classic/Rs4/32, Branch/Rs10/32,
+Classic/Ns1/32; сводки проверяют каждую строку и фактические времена
+выходов. На всех шести машинах подтверждены живые Native-процессы.
+Формальная приёмка этапов1–12 остаётся частичной; отдельный положительный
+Test не закрывает алгоритмическую, режимную и общую интеграционную матрицы.
+
 Срез 01.12, около 12:48 UTC: [новые результаты и действующие расчёты](CurrentStatus-20261201.ru.md).
 Новые Classic/Rs и Branch/Rs дали по 1 TP / 0 FP / 0 FN / 7 TN
 на исходной матрице и на семи дополнительных отрицательных паттернах
@@ -182,18 +189,18 @@ Source SDK root74e5d206d4b619fcf81f77f11b54ebec7b8f0f6e/Pulse7c6c94785af0c83104d
 | Этап | Подтверждено в ограниченной области | Что ещё требуется для полного этапа |
 |---|---|---|
 |0. Начальное объединение|Исходные merge commits/develop/gitlinks согласованы.|Новые этапы объединяются children-first через --no-ff после своей полной приёмки; текущая feature не объявлена завершённым develop-релизом.|
-|1. Доказательства и параметры|Исторические anchors,217 property declarations и source review, реестры дефектов и режимов.|Обновить семантику изменившихся consumers/helpers и inherited Rdk properties; закрыть audit unknowns и runtime/effective-factor matrix.|
+|1. Доказательства и параметры|Исторические anchors, реестры дефектов и режимов. [Текущий source-каталог](PropertySourceRefresh-20261201.ru.md):217 собственных деклараций и9 общих Rdk properties; из85 зарегистрированных setters83 прежние, два Delay уже рассмотрены.132 декларации не регистрируют setter.|Полная семантическая таблица всех свойств, aliases и owners; оставшиеся helpers/consumers и runtime/effective-factor matrix. Совпадение source slices не является runtime-приёмкой.|
 |2. Сборки/runtime|Изолированные source/build/runtime, manifests, owned processes, сохранение и восстановление primary.|Полная build/resource/fault matrix и доступная Git closure всех принятых результатов. [Полный Elder publication7 corpus сохранён](ValidationPlans/ElderPublicationReceipt7PrimaryA1-20261113/RESULT.ru.md):498 members/1.83MB XZ. [Независимый M40 semantic replay принят1/1](ValidationPlans/M40Publication7SemanticReplayA3-20261114/RESULT.ru.md): все498 archived members, четыре package exports/оба wire bases/pre-source scopes, foreign-ledger и corrupted external CSV refusal; нового Console execution нет.|
 |3. Наблюдения/scorer|Strict ID/completeness/finite checks, arbitrary dimensions, реальные frozen observations и versioned metrics.|Все применимые исторические adapters/режимы/профили, единый verdict по полной области; распространить единый verdict на оставшиеся режимы; large-model primary прошёл independent Elder replay1/1.|
 |4. Lifecycle/storage|Реальные native fixtures, readback графа/порядка/динамики и boundary checks.|Полная fresh/reuse/Copy/Load/Build/growth/heterogeneous physics и compatibility matrix. Не считать Alloc/Copy checkpoint динамики.|
 |5. Export/import|Completed/stopped state, storage/graph archive, boundary continuation, fresh destination controls.|Остальные варианты физики/связей, сохранность индивидуальных Rs/C и independent corpus replay. Mid-probe resume не обещается.|
 |6. Общий контроллер|Общий native service, configured controller, Classic/Branch adapters.|Оставшийся общий срез, legacy/V2 A/B, дублирующиеся hooks и отдельная multirate verification.|
-|7. Алгоритмы|Measured bounded L/Ns/Rs search, N0 repeats, final verification, explicit invalid/budget outcomes.|Полная bounds/quantization/nonmonotonicity/invalid-probe/physics/reset matrix, приёмка bounded C-search, полный разбор stock measurement/search. C-trim по умолчанию Off.|
+|7. Алгоритмы|Measured bounded L/Ns/Rs search, N0 repeats, final verification, explicit invalid/budget outcomes. [Причины остановки Rs](ClassicRsSearchLimits-20261201.ru.md) и [Ns](ClassicNsSearchLimits-20261201.ru.md) сопоставлены с реальными остатками и ревизиями.|Полная bounds/quantization/nonmonotonicity/invalid-probe/physics/reset matrix, приёмка bounded C-search, оставшийся разбор stock measurement/search. Расширенный Rs-поиск ещё не выполнен. C-trim по умолчанию Off.|
 |8. Recognition/PostTune/calibration|Versioned solo/recognition, transactions, measured threshold confirmation и scoped frozen controls.|Все реализованные PostTune/inhibition/reset modes, commit/rollback/interruption, independent frozen evaluation. Старый Exact не переносится после преобразования.|
 |9. Скрипты|Корневой пакет и CLI; текущий manifest362=358 retired+4 moved, complete=false. [Production357 и restored-last-path negative приняты на M40 и Elder](Migration357CliVerification.ru.md); прежние приёмки сохранены. [Последняя LTZ-копия удалена и локально проверена](LtzSpanCheckerRetirement-20261201.ru.md).|Серверная приёмка362; оставшиеся Bin analysis/matrix/shared tools и callers; общий scope review и фактическая полнота миграции. Не оставлять wrappers/копии на старых местах.|
 |10. Запуск/provenance/publish|Owned groups, leases/budgets, fail-closed publisher, coordinator/ConditionSpec controls.|Полная effective-factor attestation и scheduler/cancel/recovery/publication fault matrix; declared binding не равен effective execution.|
-|11. Научные проверки|Исторические replay/cold results; реальные современные отрицательные Train и diagnostic; читаемые временные отчёты прежних снимков.|Продолжить разбор измеренного stock поиска после принятого полного N4 опыта; legacy/V2 A/B, target в каждой позиции, order/ITI/reset, физические профили и independent frozen matrix.8/8 не обязательно.|
-|12. Документация|Текущие сводки отделены от истории, исходные наблюдения сохраняются.|Сквозная сверка root/PulseLib/Bin/config/ClDesc/defaults и ссылок после завершения миграции.|
+|11. Научные проверки|Исторические replay/cold results; [12 условий нормализации/физики](MatchedNormalizationMatrix-20261130.ru.md); новые Rs-модели с1TP/0FP/0FN/7TN на исходной и дополнительной отрицательной восьмёрках. [Текущая проверка](CurrentStatus-20261201.ru.md) порядка/интервала/сброса ещё выполняется.|Завершить текущие серии и их primary/temporal приёмку; legacy/V2 A/B, оставшиеся сочетания режимов и физики, independent frozen matrix и полная карта отрицательных результатов.8/8 не обязательно.|
+|12. Документация|Текущие сводки отделены от истории, исходные наблюдения сохраняются. Выпущена v5; воспроизведён датированный черновик v6. [V7](AlgorithmDescriptions/revision7/edition-inputs.json) находится в подготовке и DOCX ещё не собран.|Актуальная пара Classic/Branch с новыми результатами и полным просмотром страниц; сквозная сверка root/PulseLib/Bin/config/ClDesc/defaults, ссылок и интеграция принятых этапов.|
 
 
 ## Следующий научный шаг и ограничения
