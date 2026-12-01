@@ -193,6 +193,8 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
                                    'main_evaluation_lineage.py','main_training_audit.py',
                                    'main_analysis_storage.py','native_input_bundle.py',
                                    'main_group_admission.py','native_group_admission.py','windows_group_reservation.py',
+                                   'run_main_native_group.py','main_native_group_state.py','run_main_group_batch.py',
+                                   'windows_group_coordinator.py',
                                    'main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','windows_owned_worker.py',
                                    'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
     records = []

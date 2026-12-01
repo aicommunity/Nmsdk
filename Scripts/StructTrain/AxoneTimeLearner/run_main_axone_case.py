@@ -41,7 +41,10 @@ def main(canonical_only=False):
         p.add_argument('--'+name, required=True, type=Path)
     p.add_argument('--root-commit', required=True); p.add_argument('--condition-id', required=True)
     p.add_argument('--canonical-phase-pointer',type=Path)
+    p.add_argument('--native-group-ticket',type=Path)
+    p.add_argument('--capacity-reservation',type=Path,help='Preallocated group ticket; never allocate a second native reservation.')
     a = p.parse_args()
+    need((a.native_group_ticket is None)==(a.capacity_reservation is None),'main_case_group_requires_preallocated_capacity')
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}', a.root_commit), 'main_case_server_and_source')
     source, runtime, cache = a.source_root.resolve(strict=True), a.runtime.resolve(strict=True), a.cache.resolve(strict=True)
     need(subprocess.check_output([GIT, '-C', str(source), 'rev-parse', 'HEAD']).decode().strip() == a.root_commit,
@@ -77,7 +80,13 @@ def main(canonical_only=False):
         pool = DiskCapacity(config['capacity_policy']['registry_directory'])
         need(record(pool.directory/'capability.json') == config['capacity_policy']['capability_record'] and
              pool.capability['volume_serial'] == marker['volume_serial'], 'main_case_quantity_capability_changed')
-        ticket_path = pool.reserve(attempt_id, a.condition_id, a.root_commit, limits['maximum_primary_bytes']+GIB, str(uuid.uuid4()))
+        if a.capacity_reservation is None:
+            ticket_path = pool.reserve(attempt_id, a.condition_id, a.root_commit, limits['maximum_primary_bytes']+GIB, str(uuid.uuid4()))
+        else:
+            ticket_path=a.capacity_reservation.resolve(strict=True)
+            admitted=pool.admit(ticket_path,case_id=a.condition_id,root_commit=a.root_commit,storage_id=config['archive_id'],
+                minimum_bytes=limits['maximum_primary_bytes']+GIB)
+            need(admitted['ticket']['attempt_id']==attempt_id,'main_case_preallocated_attempt_disagrees')
         ticket = read(ticket_path); state['disk_reservation'] = {'path': str(ticket_path), **record(ticket_path)}
         environment = dict(os.environ)
         environment['PATH'] = str(Path(GIT).parent)+os.pathsep+environment.get('PATH', '')
@@ -91,6 +100,9 @@ def main(canonical_only=False):
             '--main-condition', str(config_path), '--capacity-reservation', str(ticket_path)]
         if a.canonical_phase_pointer is not None:
             arguments+=['--main-canonical-phase',str(a.canonical_phase_pointer.resolve(strict=True))]
+        if a.native_group_ticket is not None:
+            arguments+=['--native-group-ticket',str(a.native_group_ticket.resolve(strict=True))]
+            state['native_group_ticket']={'path':str(a.native_group_ticket.resolve(strict=True)),**record(a.native_group_ticket)}
         (control/'request.json').write_text(json.dumps({'arguments': arguments, 'limits': limits}, indent=2)+'\n', encoding='utf-8')
         state['native_controller_started'] = True
         (control/'state.json').write_text(json.dumps(state, indent=2)+'\n', encoding='utf-8')

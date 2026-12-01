@@ -30,6 +30,11 @@ def record(path):
     return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
+def _persist_ticket(path, ticket):
+    with path.open('xb') as stream:
+        stream.write(encoded(ticket)); stream.flush(); os.fsync(stream.fileno())
+
+
 class DiskCapacity:
     @classmethod
     def create(cls, directory, disk_root, storage_id, volume_serial, capacity_bytes):
@@ -85,32 +90,54 @@ class DiskCapacity:
                 'capacity_bytes': self.capability['capacity_bytes']}
 
     def reserve(self, attempt_id, case_id, root_commit, amount, owner_nonce, purpose='native'):
-        need(re.fullmatch('[a-z][a-z0-9-]{1,95}', attempt_id) and re.fullmatch('[a-z0-9_]+', case_id), 'main_capacity_attempt_identity')
-        need(re.fullmatch('[0-9a-f]{40}', root_commit) and type(amount) is int and amount > 0 and
-             type(owner_nonce) is str and len(owner_nonce) >= 16, 'main_capacity_reservation_arguments')
-        need(purpose in ('native','analysis'),'main_capacity_reservation_purpose')
+        requests=[dict(attempt_id=attempt_id,case_id=case_id,root_commit=root_commit,amount=amount,
+                       owner_nonce=owner_nonce,purpose=purpose)]
+        return self.reserve_many(requests)[attempt_id]
+
+    def reserve_many(self, requests):
+        """Publish the complete allocation set in one SQLite transaction.
+
+        No member is admissible until every ticket and database row is written.
+        A filesystem failure rolls back all rows; orphan ticket files are kept
+        as negative evidence and cannot be admitted or silently overwritten.
+        """
+        need(type(requests) is list and 1<=len(requests)<=32,'main_capacity_batch_inventory')
+        for r in requests:
+            need(type(r) is dict and set(r)=={'attempt_id','case_id','root_commit','amount','owner_nonce','purpose'},
+                 'main_capacity_batch_request')
+            need(type(r['attempt_id']) is str and re.fullmatch('[a-z][a-z0-9-]{1,95}',r['attempt_id']) and
+                 type(r['case_id']) is str and re.fullmatch('[a-z0-9_]+',r['case_id']),'main_capacity_attempt_identity')
+            need(type(r['root_commit']) is str and re.fullmatch('[0-9a-f]{40}',r['root_commit']) and
+                 type(r['amount']) is int and 0<r['amount']<=2**63-1 and
+                 type(r['owner_nonce']) is str and len(r['owner_nonce'])>=16,'main_capacity_reservation_arguments')
+            need(r['purpose'] in ('native','analysis'),'main_capacity_reservation_purpose')
+        need(len({r['attempt_id'] for r in requests})==len(requests),'main_capacity_batch_duplicate_attempt')
+        need(len({r['root_commit'] for r in requests})==1,'main_capacity_batch_mixed_source')
         ticket_root = Path(self.capability['disk_root'])/'Reservations'/'MainDisk'
         ticket_root.mkdir(parents=True, exist_ok=True)
         need(not ticket_root.is_symlink() and not ticket_root.is_junction(), 'main_capacity_ticket_reparse')
-        ticket_path = ticket_root/(attempt_id+'.json')
+        paths={r['attempt_id']:ticket_root/(r['attempt_id']+'.json') for r in requests}
         with self.transaction() as db:
-            need(db.execute('SELECT 1 FROM allocations WHERE attempt_id=?', (attempt_id,)).fetchone() is None,
-                 'main_capacity_attempt_already_registered')
+            for r in requests:
+                need(db.execute('SELECT 1 FROM allocations WHERE attempt_id=?',(r['attempt_id'],)).fetchone() is None,
+                     'main_capacity_attempt_already_registered')
+                need(not paths[r['attempt_id']].exists(),'main_capacity_ticket_path_already_exists')
             q = self.quantities(db)
-            need(q['reserved_bytes']+q['committed_bytes']+amount <= q['capacity_bytes'], 'main_capacity_quantity_exhausted')
-            ticket = {'kind': 'axone_main_disk_reservation', 'schema_version': 1, 'token': str(uuid.uuid4()),
-                'pool_id': self.capability['pool_id'], 'storage_id': self.capability['storage_id'],
-                'volume_serial': self.capability['volume_serial'], 'disk_root': self.capability['disk_root'],
-                'registry_directory': str(self.directory), 'attempt_id': attempt_id, 'case_id': case_id,
-                'root_commit': root_commit, 'reserved_bytes': amount, 'owner_nonce': owner_nonce,'purpose':purpose,
-                'owner_pid_at_reservation': os.getpid(), 'created_utc_unix': time.time()}
-            with ticket_path.open('xb') as stream:
-                stream.write(encoded(ticket)); stream.flush(); os.fsync(stream.fileno())
-            ticket_record = record(ticket_path)
-            db.execute('INSERT INTO allocations VALUES (?,?,?,?,?,NULL,?,?,?,?,NULL,?)',
-                (ticket['token'], attempt_id, case_id, root_commit, amount, 'reserved', owner_nonce,
-                 str(ticket_path), json.dumps(ticket_record, sort_keys=True), ticket['created_utc_unix']))
-        return ticket_path
+            need(q['reserved_bytes']+q['committed_bytes']+sum(r['amount'] for r in requests)<=q['capacity_bytes'],
+                 'main_capacity_quantity_exhausted')
+            for r in requests:
+                path=paths[r['attempt_id']]
+                ticket={'kind':'axone_main_disk_reservation','schema_version':1,'token':str(uuid.uuid4()),
+                    'pool_id':self.capability['pool_id'],'storage_id':self.capability['storage_id'],
+                    'volume_serial':self.capability['volume_serial'],'disk_root':self.capability['disk_root'],
+                    'registry_directory':str(self.directory),'attempt_id':r['attempt_id'],'case_id':r['case_id'],
+                    'root_commit':r['root_commit'],'reserved_bytes':r['amount'],'owner_nonce':r['owner_nonce'],
+                    'purpose':r['purpose'],'owner_pid_at_reservation':os.getpid(),'created_utc_unix':time.time()}
+                _persist_ticket(path,ticket)
+                db.execute('INSERT INTO allocations VALUES (?,?,?,?,?,NULL,?,?,?,?,NULL,?)',
+                    (ticket['token'],r['attempt_id'],r['case_id'],r['root_commit'],r['amount'],'reserved',
+                     r['owner_nonce'],str(path),json.dumps(record(path),sort_keys=True),ticket['created_utc_unix']))
+        return paths
 
     def admit(self, ticket_path, *, case_id, root_commit, storage_id, minimum_bytes):
         path = Path(ticket_path).resolve(strict=True); ticket = json.loads(path.read_bytes())
