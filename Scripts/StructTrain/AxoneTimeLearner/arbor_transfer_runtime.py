@@ -33,7 +33,10 @@ OWN=[SCRIPTS+n for n in ('arbor_transfer_runtime.py','arbor_transfer_audit.py','
     'Prepare-Server15ArborTransferRuntimeSource.py','Run-Server15NativeGate.py','main_execution_budget.py',
     'main_capacity.py','all_span_local_evaluation.py','main_evaluation_lineage.py','p5_reader_registration.py',
     'Analyze-Server15CanonicalStudy.py','Seal-Server15Attempt.py')]
+OWN += [SCRIPTS+n for n in ('run_arbor_transfer_case.py','test_arbor_transfer_dispatch.py',
+    'main_evaluation_claim.py','windows_owned_worker.py','windows_worker_probe.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/TrainedArborRuntimeProtocol.ru.md']
+OWN += ['Docs/StructTrain/AxoneTimeLearner/TrainedArborDispatchProtocol.ru.md']
 
 def limits():
     return {'maximum_wall_seconds':3600,'maximum_memory_bytes':4*GIB,'maximum_primary_bytes':2*GIB,
@@ -41,10 +44,15 @@ def limits():
         'maximum_windows':3,'maximum_samples':90003,'forecast_is_measurement_of_current_condition':False,
         'primary_limit_semantics':'sampled_stop_threshold_not_atomic_byte_ceiling'}
 
+def dispatch_limits():
+    return {'metadata_retention_reservation_bytes':128*1024**2,'metadata_stop_margin_bytes':1024**2,
+        'analysis_job_memory_bytes':4*GIB,'analysis_job_maximum_processes':16,'analysis_job_wall_seconds':3600,
+        'metadata_reservation_automatically_released':False,'native_replay_after_analysis_failure_allowed':False}
+
 def source_projection(c):
     result=deepcopy(c)
     for key in ('source_prototype_record','training_condition_record','training_condition_sha256','component_admissions',
-                'binding_source_commit','execution_limits','capacity_policy','dispatch_claim_directory','external_data_inputs'):
+                'binding_source_commit','execution_limits','dispatch_limits','capacity_policy','dispatch_claim_directory','external_data_inputs'):
         result.pop(key,None)
     result.update(kind='axone_trained_arbor_transfer_source',runtime_execution_allowed=False,training_binding=None)
     return result
@@ -53,7 +61,7 @@ def runtime_configuration(source,c,declared=None):
     h.need(c.get('kind')==KIND and c.get('runtime_execution_allowed') is True and c.get('id') in design.ids(),
            'arbor_transfer_bound_condition_required')
     h.need({'source_prototype_record','training_condition_record','training_condition_sha256','training_binding',
-        'component_admissions','execution_limits','capacity_policy','dispatch_claim_directory','external_data_inputs'}<=set(c),
+        'component_admissions','execution_limits','dispatch_limits','capacity_policy','dispatch_claim_directory','external_data_inputs'}<=set(c),
         'arbor_transfer_real_runtime_bindings_required')
     def document(r):
         if declared is not None:return h.source_document(source,declared,r)
@@ -70,6 +78,7 @@ def runtime_configuration(source,c,declared=None):
         isinstance(binding['training_state'],str) and binding['training_state'] and set(c['component_admissions'])==set(ADMISSIONS),
         'arbor_transfer_parent_or_admission_scope')
     validate_limits(c['execution_limits']);h.need(c['execution_limits']==limits(),'arbor_transfer_resource_scope')
+    h.need(c['dispatch_limits']==dispatch_limits(),'arbor_transfer_dispatch_resource_scope')
     h.need(c['dispatch_claim_directory']==str(CLAIMS),'arbor_transfer_claim_registry_changed')
     h.need({r['name'] for r in c['external_data_inputs']}=={'archive_marker','decoder_admission','binding_admission',
         'training_native_pointer','training_analysis_pointer','training_archive','training_report'} and
@@ -176,7 +185,7 @@ def bind(source,objects,commit,data,admission_paths,pairs,cold_path,capacity_dir
         h.need(h.member(source,runtime_name).read_bytes()==item['condition_raw'],'arbor_transfer_training_runtime_not_published')
         c=deepcopy(prototype);c.update(kind=KIND,runtime_execution_allowed=True,source_prototype_record=r,binding_source_commit=commit,
             training_condition_record=design.source_record(source,runtime_name),training_condition_sha256=h.sha(item['condition_raw']),
-            training_binding=binding_for(data,p,item),component_admissions=admitted,execution_limits=limits(),
+            training_binding=binding_for(data,p,item),component_admissions=admitted,execution_limits=limits(),dispatch_limits=dispatch_limits(),
             capacity_policy={'registry_directory':str(pool.directory),'capability_record':record(pool.directory/'capability.json')},
             dispatch_claim_directory=str(CLAIMS))
         c['external_data_inputs']=external_inputs(data,c)

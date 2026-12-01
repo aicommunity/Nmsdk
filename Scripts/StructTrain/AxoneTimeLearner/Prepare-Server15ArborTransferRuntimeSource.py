@@ -28,7 +28,11 @@ def git(repo,*args,payload=None):
     p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True)
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch'),default=BRANCH)
+    p.add_argument('--dispatch-checks',action='store_true')
+    p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
+    need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
     sys.dont_write_bytecode=True
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     need(socket.gethostname().upper()=='AQUA3060','transfer_runtime_server15')
@@ -36,11 +40,12 @@ def main():
     result={'kind':'axone_trained_arbor_runtime_source_preparation','schema_version':1,'analysis_complete':False,'root_commit':a.root_commit,
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'models_executed':False,'native_build_started':False,
         'runtime_conditions_bound':0,'actual_P8_transfer_cases_executed':0,'checks':[]}
+    if a.dispatch_checks:result['kind']='axone_trained_arbor_dispatch_source_preparation'
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         source=out/'source';source.mkdir();result['module_commits']=modules
         def location(name):
@@ -75,11 +80,24 @@ def main():
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
         need(tests.wasSuccessful() and tests.testsRun==16 and not tests.skipped,'transfer_runtime_data_unit_tests')
         result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':16,'model_traces_generated':False})
+        if a.dispatch_checks:
+            test_root=out/'dispatch-tests';test_root.mkdir();os.environ['AXONE_ARBOR_DISPATCH_TEST_ROOT']=str(test_root)
+            unit_dispatch=load(source/SCRIPTS/'test_arbor_transfer_dispatch.py','arbor_transfer_dispatch_tests');dispatch_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=dispatch_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(unit_dispatch))
+            (out/'dispatch-tests.log').write_text(dispatch_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==8 and not checked.skipped,'transfer_dispatch_service_tests')
+            jobs=[json.loads(path.read_bytes()) for path in test_root.glob('*/reader-job/result.json')]
+            need(len(jobs)==2 and len({j['job_name'] for j in jobs})==2 and all(j['all_processes_closed'] is True for j in jobs),
+                'transfer_dispatch_two_actual_service_jobs_closed')
+            result['service_jobs']=jobs
+            result['checks'].append({'id':'atomic_claims_retained_metadata_quota_and_two_actual_service_jobs','passed':True,'tests':8,
+                'production_native_lock_touched':False,'neuronal_models_executed':False})
         seal=runtime.h.load('transfer_runtime_source_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
         codec=runtime.h.load('transfer_runtime_source_codec',source/(SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         cold=DATA/'Seals/p5-all-spans-cold-full-0a8795fa-01-analysis-01/pointer.archive.json'
         audits=[]
-        for span,version in ((25,'03'),(50,'01')):
+        for span in a.parent_spans:
+            version='03' if span==25 else '01'
             native=DATA/f'Seals/p5-local-span{span}-full-0a8795fa-01/pointer.archive.json'
             analysis=DATA/f'Seals/p5-local-span{span}-full-0a8795fa-01-analysis-{version}/pointer.archive.json'
             with redirect_stdout(io.StringIO()):parent=runtime.e.parent(DATA,native,analysis,cold,seal)
@@ -91,9 +109,10 @@ def main():
                     'archive_raw_sha256':hashlib.sha256(item['archive_raw']).hexdigest(),'graph_nodes':len(nodes),
                     'native_manifest_sha256':parent['native']['pointer']['manifest']['sha256'],
                     'analysis_manifest_sha256':parent['analysis_pointer']['manifest']['sha256']})
-        need(len(audits)==20,'transfer_runtime_twenty_actual_P5_archives')
+        need(len(audits)==len(a.parent_spans)*10,'transfer_runtime_actual_P5_archive_inventory')
         result['actual_parent_archive_inspections']=audits
-        result['checks'].append({'id':'read_twenty_real_M4_P5_archives_with_registered_independent_readers','passed':True,'archives':20,'spans_ms':[25,50]})
+        result['checks'].append({'id':'read_real_M4_P5_archives_with_registered_independent_readers','passed':True,
+            'archives':len(audits),'spans_ms':a.parent_spans})
         after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
         need(before==after,'transfer_runtime_source_namespace_changed')
         result.update(source_files=len(before),python_AST_files=parsed,analysis_complete=True)
