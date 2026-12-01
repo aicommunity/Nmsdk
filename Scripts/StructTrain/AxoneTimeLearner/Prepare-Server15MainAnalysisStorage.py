@@ -23,6 +23,9 @@ OWN=[SCRIPTS+n for n in ('main_capacity.py','main_analysis_storage.py','test_mai
 OWN+=['Docs/StructTrain/AxoneTimeLearner/MainMatrixExecutionStorageProtocol.ru.md']
 DISPATCH_OWN=[SCRIPTS+n for n in ('main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','test_main_matrix_dispatch.py')]
 DISPATCH_OWN+=['Docs/StructTrain/AxoneTimeLearner/MainMatrixPipelineProtocol.ru.md']
+CONTROLLER_OWN=[SCRIPTS+n for n in ('main_matrix_publication.py','test_main_matrix_publication.py',
+    'Validate-Server15MainMatrix.ps1','Launch-Server15MainMatrix.ps1')]
+CONTROLLER_OWN+=['Docs/StructTrain/AxoneTimeLearner/MainMatrixControllerProtocol.ru.md']
 
 def need(value,reason):
     if not value:raise RuntimeError(reason)
@@ -33,8 +36,10 @@ def git(repo,*args,payload=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/68-main-matrix-dispatch'),default=BRANCH)
-    p.add_argument('--dispatch-checks',action='store_true');a=p.parse_args()
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/68-main-matrix-dispatch',
+        'work/axone_timelearner/69-main-matrix-controller'),default=BRANCH)
+    p.add_argument('--dispatch-checks',action='store_true');p.add_argument('--controller-checks',action='store_true');a=p.parse_args()
+    need(not a.controller_checks or a.dispatch_checks,'main_controller_requires_dispatch_checks')
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','main_storage_server15')
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'main_storage_fresh_control_output');out.mkdir()
@@ -56,6 +61,8 @@ def main():
         recipes=[json.loads(blob(BASE+'protocols/'+n)) for n in ('P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')]
         names=set(OWN)|{r['workspace_path'] for recipe in recipes for r in recipe['source_records']}
         if a.dispatch_checks:names|=set(DISPATCH_OWN)
+        if a.controller_checks:names|=set(CONTROLLER_OWN)
+        if a.controller_checks:names.add(BASE+'P4/main-axone-training-index.json')
         names|={BASE+'protocols/'+n for n in ('P4-main-axone-admission-v1.json','P4-main-axone-admission-v6.json','P4-main-axone-training-source-v1.json')}
         manifest=json.loads(blob(BASE+'P4/main-matrix-inputs-v1/manifest.json'))
         names|={r['workspace_path'] for r in manifest['cases'] if '/axone_' in r['workspace_path']}
@@ -92,12 +99,21 @@ def main():
         checks=[]
         inventory=[('test_main_analysis_storage.py',16),('test_main_phase_dispatch.py',10),('test_main_execution.py',16)]
         if a.dispatch_checks:inventory.append(('test_main_matrix_dispatch.py',16))
+        if a.controller_checks:inventory.append(('test_main_matrix_publication.py',16))
         for script,count in inventory:
             q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
             (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
             need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
                 'main_storage_tests_failed:'+script+':'+q.stderr.decode(errors='replace')[-4000:])
             checks.append({'script':script,'passed':True,'tests':count,'neuronal_models_executed':False})
+        if a.controller_checks:
+            for name in ('Validate-Server15MainMatrix.ps1','Launch-Server15MainMatrix.ps1'):
+                path=source/SCRIPTS/name
+                code="$tokens=$null;$errors=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(path)+"',[ref]$tokens,[ref]$errors)|Out-Null;if($errors.Count){$errors|Out-String;exit 1}"
+                q=subprocess.run(['powershell.exe','-NoProfile','-Command',code],capture_output=True,timeout=60)
+                (out/(name+'.parse.stdout.log')).write_bytes(q.stdout);(out/(name+'.parse.stderr.log')).write_bytes(q.stderr)
+                need(q.returncode==0,'main_controller_PowerShell_syntax:'+name)
+                checks.append({'script':name,'passed':True,'PowerShell_syntax_only':True,'neuronal_models_executed':False})
         jobs=[json.loads(p.read_bytes()) for p in tests.glob('job-*/result.json')]
         need(len(jobs)==2 and len({j['job_name'] for j in jobs})==2 and all(j['all_processes_closed'] is True for j in jobs),'main_storage_two_actual_service_jobs_closed')
         after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
@@ -108,8 +124,12 @@ def main():
             'conditions':260,'canonical_cases':60,'heterogeneous_cases':200,'source_records':records,'neuronal_models_executed':False,
             'scientific_matrix_complete':False,'queued_profile_root':QUEUED}
         generated_name='P4-main-matrix-pipeline-source-v1.json' if a.dispatch_checks else 'P4-main-analysis-storage-source-v1.json'
+        if a.controller_checks:generated_name='P4-main-matrix-controller-source-v1.json'
         if a.dispatch_checks:declaration.update(kind='axone_main_matrix_pipeline_source_declaration',persistent_primary_claims=True,
             canonical_phase_precedes_heterogeneous=True,analysis_failure_replays_native=False)
+        if a.controller_checks:declaration.update(kind='axone_main_matrix_controller_source_declaration',
+            publication_required_before_execution_build=True,existing_SDKs_mutated=False,
+            controller_waits_exact_resource_predecessor=True,main_native_cases_executed=0)
         generated=out/generated_name;generated.write_bytes(encoded(declaration))
         result.update(analysis_complete=True,module_commits=modules,source_files=len(before),python_AST_files=parsed,checks=checks,
             service_jobs=jobs,actual_main_cases_executed=0,source_declaration={'bytes':generated.stat().st_size,'sha256':hashlib.sha256(generated.read_bytes()).hexdigest()})
