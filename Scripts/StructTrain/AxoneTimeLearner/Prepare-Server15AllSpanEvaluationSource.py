@@ -34,8 +34,10 @@ def git(repo,*args,payload=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/71-local-evaluation-pipeline'),default=BRANCH)
-    p.add_argument('--pipeline-checks',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/71-local-evaluation-pipeline',
+        'work/axone_timelearner/72-local-evaluation-matrix'),default=BRANCH)
+    p.add_argument('--pipeline-checks',action='store_true');p.add_argument('--matrix-checks',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
+    need(not a.matrix_checks or a.pipeline_checks,'local_matrix_requires_pipeline_checks')
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_and_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_P6_source_namespace_required');out.mkdir()
     result={'kind':'axone_all_spans_local_m4_evaluation_source_preparation','schema_version':1,'analysis_complete':False,
@@ -199,12 +201,15 @@ def main():
                 trees[prefix]=tree
             result['queued_profile_compatibility']={'queued_root':queued,'Cpp_records':len(compared),'production_library_trees':trees,
                 'native_admission_executed_by_this_check':False}
+            names.add(runtime_name)  # The earlier projection check bootstraps this real fixture.
             before={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
             tests=out/'pipeline-tests';tests.mkdir();owned=out/'owned-worker-tests';owned.mkdir()
             env=dict(os.environ,AXONE_LOCAL_PIPELINE_TEST_ROOT=str(tests),AXONE_LOCAL_PIPELINE_SOURCE_ROOT=str(source),
                 AXONE_OWNED_WORKER_TEST_ROOT=str(owned))
             checks=[]
-            for script,count in (('test_local_evaluation_pipeline.py',16),('test_windows_owned_worker.py',15)):
+            inventory=[('test_local_evaluation_pipeline.py',16),('test_windows_owned_worker.py',15)]
+            if a.matrix_checks:inventory.append(('test_local_evaluation_batch.py',16))
+            for script,count in inventory:
                 q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
                 (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
                 need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
@@ -217,9 +222,17 @@ def main():
             declaration={'kind':'axone_local_evaluation_pipeline_source_declaration','schema_version':1,'runtime_execution_allowed':False,
                 'conditions':50,'spans_ms':list(gen.SPANS),'new_training':False,'classification_executed':False,
                 'source_records':records,'neuronal_models_executed':False,'scientific_matrix_complete':False}
-            raw=gen.encoded(declaration);(out/'P6-local-evaluation-pipeline-source-v1.json').write_bytes(raw)
+            filename='P6-local-evaluation-pipeline-source-v1.json'
+            if a.matrix_checks:
+                declaration.update(kind='axone_local_evaluation_matrix_source_declaration',
+                    condition_order=[f'span{s}_{state}_{method}' for s in gen.SPANS for state in ('uniform','hetero') for method in
+                        ('managed','teacher_plastic','teacher_frozen','activity_plastic','activity_frozen')],
+                    independent_fifty_outcome_join_required=True,native_replay_on_resume=False)
+                filename='P6-local-evaluation-matrix-source-v1.json'
+            raw=gen.encoded(declaration);(out/filename).write_bytes(raw)
             result['pipeline_source_declaration']={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
             result['kind']='axone_local_evaluation_pipeline_source_preparation'
+            if a.matrix_checks:result['kind']='axone_local_evaluation_matrix_source_preparation'
         bundle=out/'all-span-local-evaluation-source-v2.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:
             for name in sorted(first):z.write(out/'generated'/name,name)
