@@ -13,8 +13,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from main_capacity import DiskCapacity,record
-from windows_group_reservation import load,need,write
+from main_capacity import DiskCapacity
+from windows_group_reservation import load,need,write,record
 
 
 def main():

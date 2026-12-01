@@ -57,8 +57,8 @@ def generate(objects,commit,data,output,git,own):
         execution_limits=plan['execution_limits'],capacity_case_id='native_group_m4_control',
         archive_id=marker['archive_id'],data_root=str(data),
         capacity_policy={'registry_directory':str(pool.directory),'capability_record':record(pool.directory/'capability.json')},
-        external_data_inputs=[{'name':'archive_marker',**record(data/'archive.root.json')},
-            {'name':'group_control_capacity_policy',**record(pool.directory/'capability.json')}],
+        external_data_inputs=[{'name':'archive_marker','path':str(data/'archive.root.json'),**record(data/'archive.root.json')},
+            {'name':'group_control_capacity_policy','path':str(pool.directory/'capability.json'),**record(pool.directory/'capability.json')}],
         source_records=sorted(records,key=lambda r:r['workspace_path']),
         qualification_scope='one_serial_and_three_parallel_identical_M4_controls_not_independent_training_replicates')
     generated={RUNTIME_PLAN:plan_raw,PROTOCOL:encoded(recipe)}

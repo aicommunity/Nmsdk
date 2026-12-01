@@ -20,7 +20,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from windows_group_reservation import GroupReservation,load,need,record,write
 from windows_group_coordinator import GroupRun
 from windows_owned_worker import OwnedWorker
-from main_capacity import DiskCapacity
+from main_capacity import DiskCapacity,record as capacity_record
 from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import prepare_tickets,inventory
 
 ARCHIVE='7d37d9df-beda-4bdd-9cc2-7068e364f154'
@@ -68,7 +68,7 @@ def main():
         adapter=module(source/(SCRIPTS+'Seal-Server15Attempt.py'),'native_control_execution_sealer')
         _,marker,_=adapter.root_identity(data,ARCHIVE)
         pool=DiskCapacity(recipe['capacity_policy']['registry_directory'])
-        need(record(pool.directory/'capability.json')==recipe['capacity_policy']['capability_record'] and
+        need(capacity_record(pool.directory/'capability.json')==recipe['capacity_policy']['capability_record'] and
              pool.capability['volume_serial']==marker['volume_serial'],'native_control_capacity_policy')
         limits=recipe['execution_limits']; amount=limits['maximum_primary_bytes']+1024**3
         with pool.transaction() as connection: quantity=pool.quantities(connection)

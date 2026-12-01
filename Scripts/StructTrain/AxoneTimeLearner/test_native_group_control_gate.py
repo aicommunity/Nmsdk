@@ -29,8 +29,8 @@ class NativeControlGate(unittest.TestCase):
         self.recipe=dict(kind='axone_local_m4_observer_control_contract',protocol_id='P5-local-m4-observer-control-v3',
             execution_limits=self.limits,capacity_case_id='native_group_m4_control',archive_id=ARCHIVE,data_root=str(self.data),
             capacity_policy={'registry_directory':str(directory),'capability_record':record(directory/'capability.json')},
-            external_data_inputs=[{'name':'archive_marker',**record(self.data/'archive.root.json')},
-                {'name':'group_control_capacity_policy',**record(directory/'capability.json')}])
+            external_data_inputs=[{'name':'archive_marker','path':str(self.data/'archive.root.json'),**record(self.data/'archive.root.json')},
+                {'name':'group_control_capacity_policy','path':str(directory/'capability.json'),**record(directory/'capability.json')}])
         self.ticket=self.pool.reserve('unit-native-control','native_group_m4_control','0'*40,3*GIB,str(uuid.uuid4()))
         self.args=SimpleNamespace(wall_seconds=3600,memory_bytes=4*GIB,study_capacity_reservation=self.ticket,
                                   expected_root_commit='0'*40,archive_id=ARCHIVE)
@@ -61,7 +61,8 @@ class NativeControlGate(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'capacity_policy'): self.check(recipe=recipe)
 
     def test_undeclared_external_input_is_refused(self):
-        recipe=deepcopy(self.recipe); recipe['external_data_inputs'].append({'name':'other',**record(self.data/'archive.root.json')})
+        path=self.data/'other.json'; write(path,{'fixture':'undeclared'})
+        recipe=deepcopy(self.recipe); recipe['external_data_inputs'].append({'name':'other','path':str(path),**record(path)})
         with self.assertRaisesRegex(ValueError,'external_inputs'): self.check(recipe=recipe)
 
 
