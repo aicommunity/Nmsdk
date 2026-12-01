@@ -133,7 +133,7 @@
       "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
       "source_training_outcome": "budget_exhausted",
       "joint_training_tolerances_verified": false,
-      "morphology_readback_pending": true,
+      "morphology_readback_pending": false,
       "complete_primary_catalogue": "experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
       "complete_primary_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
       "original_frozen_counts": {
@@ -144,7 +144,38 @@
       },
       "target_outputs_before_last_input": 0,
       "target_latency_from_last_input_seconds": 0.0025,
-      "additional_negatives_not_yet_tested": true
+      "additional_negatives_not_yet_tested": true,
+      "lengths": [
+        241,
+        201,
+        1,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000,
+        86000000,
+        86000000,
+        86000000
+      ],
+      "synapse_counts": [
+        12,
+        1,
+        1,
+        1
+      ],
+      "parameters_source": "../../ClassicNsEffectiveParameters-20261201.json",
+      "effective_model_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+        "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+        "size": 65708157
+      },
+      "specific_training_limit_for_narrative_verified": true,
+      "training_stop_reason": "native_training_time_budget_exhausted",
+      "training_time_axis_verified": false,
+      "training_stop_source": "../../ClassicNsSearchLimits-20261201.json",
+      "maximum_candidates_per_input": 8,
+      "maximum_sweeps": 1,
+      "n0_candidate_repeats": 2
     }
   ],
   "figure_requirements_per_case": {
@@ -160,7 +191,9 @@
   "evidence": [
     "../../GoalProgress-20261201-FrozenCadence32.json",
     "../../FrozenCadenceStarted-20261201.json",
-    "../../GoalProgress-20261201-ClassicNs-And-LT.json"
+    "../../GoalProgress-20261201-ClassicNs-And-LT.json",
+    "../../ClassicNsEffectiveParameters-20261201.json",
+    "../../ClassicNsSearchLimits-20261201.json"
   ],
   "still_required": [
     "Review current algorithm source and all inherited v6 mathematical claims",
