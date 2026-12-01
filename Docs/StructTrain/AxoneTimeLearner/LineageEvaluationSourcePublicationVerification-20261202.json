@@ -1,0 +1,20 @@
+{
+  "kind": "axone_lineage_evaluation_source_publication_verification",
+  "schema_version": 1,
+  "verified": true,
+  "root_commit": "57e8f75a8b1d17cfd9b9dbaa0390715eb98f1251",
+  "bin_commit": "f0f492b508dda1a5188a0c897d775357b1d8adc0",
+  "files": 55,
+  "transported_root_blobs": 26,
+  "archive_eol_conversion_reversed_only_after_git_oid_match": [
+    "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp"
+  ],
+  "models_executed": false,
+  "producer_files": {
+    "Validate-Server15LineageEvaluationRecovery.ps1": "d950dd26a8bf369e9ddafff36a4e05fb42fd680d2234fd5f65348271ff4f988e",
+    "Launch-Server15LineageEvaluationRecovery.ps1": "142de55116d686ec791e1ad1d76db7f40adff081e21f66c5e32e32d68df967fc",
+    "Seal-Server15Attempt.py": "fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112"
+  },
+  "transport": "SSH sources verified against published Git blob identities",
+  "previous_staging_network_failures": 2
+}
