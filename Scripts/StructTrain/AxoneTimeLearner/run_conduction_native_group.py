@@ -16,6 +16,7 @@ from types import SimpleNamespace
 import uuid
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from Scripts.StructTrain.AxoneTimeLearner import conduction_execution as x
 from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
 from Scripts.StructTrain.AxoneTimeLearner.windows_group_reservation import GroupReservation,record,write
