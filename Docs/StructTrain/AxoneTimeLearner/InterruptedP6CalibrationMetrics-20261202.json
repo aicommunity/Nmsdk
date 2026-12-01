@@ -1,0 +1,98 @@
+{
+  "kind": "axone_complete_no_gap_calibration_metrics",
+  "schema_version": 1,
+  "span_ms": 25,
+  "independent_reader_manifest_sha256": "f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061",
+  "classification_evaluated": false,
+  "failed_native_accepted": false,
+  "calibrations": [
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.04555830245186604,
+      "upper_bound": 0.017484265436048113,
+      "target_minimum_inside": 0.017484265436048113,
+      "target_maximum_outside": 0.03171163941492039,
+      "foil_maximum_full": 0.04555830245186604
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.04555830245186604,
+      "upper_bound": 0.017484265436048113,
+      "target_minimum_inside": 0.017484265436048113,
+      "target_maximum_outside": 0.03171163941492039,
+      "foil_maximum_full": 0.04555830245186604
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.04555830245186604,
+      "upper_bound": 0.017484265436048113,
+      "target_minimum_inside": 0.017484265436048113,
+      "target_maximum_outside": 0.03171163941492039,
+      "foil_maximum_full": 0.04555830245186604
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.05795699837081922,
+      "upper_bound": 0.054384873327951555,
+      "target_minimum_inside": 0.054384873327951555,
+      "target_maximum_outside": 0.05729424240504494,
+      "foil_maximum_full": 0.05795699837081922
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.060139133087778074,
+      "upper_bound": 0.057666011492658376,
+      "target_minimum_inside": 0.057666011492658376,
+      "target_maximum_outside": 0.058604897534128786,
+      "foil_maximum_full": 0.060139133087778074
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.060139133087778074,
+      "upper_bound": 0.057666011492658376,
+      "target_minimum_inside": 0.057666011492658376,
+      "target_maximum_outside": 0.058604897534128786,
+      "foil_maximum_full": 0.060139133087778074
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.060139133087778074,
+      "upper_bound": 0.057666011492658376,
+      "target_minimum_inside": 0.057666011492658376,
+      "target_maximum_outside": 0.058604897534128786,
+      "foil_maximum_full": 0.060139133087778074
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "confirmed": false,
+      "state": "NoMeasuredGap",
+      "threshold": 1.0,
+      "lower_bound": 0.05795699837081922,
+      "upper_bound": 0.054384873327951555,
+      "target_minimum_inside": 0.054384873327951555,
+      "target_maximum_outside": 0.05729424240504494,
+      "foil_maximum_full": 0.05795699837081922
+    }
+  ]
+}
