@@ -1,0 +1,15 @@
+{
+  "kind": "axone_json_evaluation_recovery_matrix_launch",
+  "schema_version": 1,
+  "root_commit": "d72d40bffe136ff4abfa7475309703d501ab0d88",
+  "control_root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+  "controller_source_commit": "d8736a0e7191f8e265b05c136a6e3c358f9759e1",
+  "source_record": {
+    "bytes": 9801,
+    "sha256": "8021454b7a16d24ea621aef9ab94cb56cf3886a815e7a802dbe016525ae13822"
+  },
+  "publication_sha256": "56b491edd918077618b8f2deac1bc446338c7ef77498e55f12b3ad48acf12a33",
+  "wrapper": "$ErrorActionPreference='Stop'; & 'C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-next-source-02\\Run-Server15JsonEvaluationMatrix.ps1' -ExecutionRootCommit 'd72d40bffe136ff4abfa7475309703d501ab0d88' *> 'C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-matrix-control-01\\controller.log';exit $LASTEXITCODE",
+  "process_creation_utc": "2026-12-01T21:02:24.9408320Z",
+  "process_id": 5468
+}
