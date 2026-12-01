@@ -10,14 +10,14 @@ import socket
 import subprocess
 
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/81-local-evaluation-group-controller'
+BRANCH='work/axone_timelearner/91-local-evaluation-json-recovery'
 MODE='ten-native-one-reader-v1'
 PROFILE='local-evaluation-ten-native-1GiB-v1'
 CONTROL_POINTER=r'E:\Nmsdk-AxoneTimeLearner-Data\Seals\native-group-control-039cc70e-analysis-01\pointer.archive.json'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v2/'
+RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v3/'
 INDEX=RUNTIME+'conditions.json'
-PROTOCOL=BASE+'protocols/P6-all-spans-local-m4-evaluation-v2.json'
+PROTOCOL=BASE+'protocols/P6-all-spans-local-m4-evaluation-v3.json'
 MODULES=('Bin','Libraries/Nmsdk-PulseLib','Rdk')
 
 
@@ -60,7 +60,7 @@ def head(repo,root,name):return git(repo,'ls-tree',root,'--',name).decode().spli
 
 def expected_names(index):
     need(index.get('kind')=='axone_all_spans_local_m4_evaluation_index' and
-        index.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v2' and
+        index.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v3' and
         index.get('runtime_execution_allowed') is True,'publication_bound_index')
     configs=index['configurations']
     ids={f'span{span}_{state}_{method}' for span in (25,50,100,200,480) for state in ('uniform','hetero')
@@ -97,10 +97,15 @@ def group_configuration(value,root,case_id):
         value['execution_limits']['maximum_memory_bytes']==1024**3,'group_publication_explicit_memory_profile')
     admitted=value.get('group_control_admission',{})
     pointer=admitted.get('control_pointer',{})
+    control_root=admitted.get('control_root_commit')
+    need(type(control_root) is str and re.fullmatch('[0-9a-f]{40}',control_root),
+         'group_publication_actual_control_binding')
+    expected_pointer=str(Path(r'E:\Nmsdk-AxoneTimeLearner-Data')/'Seals'/
+        ('native-group-control-'+control_root[:8]+'-analysis-01')/'pointer.archive.json')
     need(admitted.get('kind')=='axone_main_group_control_admission' and admitted.get('current_root_commit')==root and
         type(admitted.get('workers')) is int and admitted['workers']==10 and
         type(admitted.get('windows')) is int and admitted['windows']==99 and
-        admitted.get('models_executed_by_verifier') is False and pointer.get('path')==CONTROL_POINTER and
+        admitted.get('models_executed_by_verifier') is False and pointer.get('path')==expected_pointer and
         type(pointer.get('bytes')) is int and pointer['bytes']>0 and
         type(pointer.get('sha256')) is str and re.fullmatch('[0-9a-f]{64}',pointer['sha256']),
         'group_publication_actual_control_binding')
@@ -144,7 +149,7 @@ def prepare(source,root,generated,output):
     recipe=read(generated/PROTOCOL)
     prefix='P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
     need(recipe.get('kind')=='axone_all_spans_local_m4_evaluation_contract' and
-        recipe.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v2' and
+        recipe.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v3' and
         recipe.get('runtime_execution_allowed') is True and len(recipe['expected_test_ids'])==50 and
         set(recipe['expected_test_ids'])=={prefix+key for key in index['configurations']},'publication_protocol_scope')
     for item in recipe['source_records']:

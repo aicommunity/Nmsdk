@@ -22,16 +22,17 @@ class LocalGroupPublication(unittest.TestCase):
             'binding_source_commit':self.root,'binding_version':3,'group_resource_profile':pub.PROFILE,
             'execution_limits':{'maximum_memory_bytes':1024**3},'group_control_admission':{
                 'kind':'axone_main_group_control_admission','current_root_commit':self.root,'workers':10,'windows':99,
-                'models_executed_by_verifier':False,'control_pointer':{'path':pub.CONTROL_POINTER,'bytes':1000,'sha256':'b'*64}}}
+                'models_executed_by_verifier':False,'control_root_commit':'039cc70ef5406b62e54f9e1208ce9a4a7dc756f1',
+                'control_pointer':{'path':pub.CONTROL_POINTER,'bytes':1000,'sha256':'b'*64}}}
         self.mode={'execution_mode':pub.MODE,'native_workers':10,'reader_parallelism':1}
 
     def check(self):pub.group_configuration(self.config,self.root,self.case)
 
     def index(self):
         source=Path(os.environ['AXONE_LOCAL_PIPELINE_SOURCE_ROOT'])
-        manifest=pub.read(source/(pub.BASE+'P6/all-spans-local-m4-evaluation-source-v2/manifest.json'))
+        manifest=pub.read(source/(pub.BASE+'P6/all-spans-local-m4-evaluation-source-v3/manifest.json'))
         ids=[Path(r['workspace_path']).stem for r in manifest['condition_records']]
-        return {'kind':'axone_all_spans_local_m4_evaluation_index','protocol_id':'P6-all-spans-local-m4-evaluation-v2',
+        return {'kind':'axone_all_spans_local_m4_evaluation_index','protocol_id':'P6-all-spans-local-m4-evaluation-v3',
             'runtime_execution_allowed':True,'bound_condition_ids':ids,
             'configurations':{key:{'workspace_path':pub.RUNTIME+key+'.json'} for key in ids},
             'training_inputs_records':{str(s):{'workspace_path':pub.RUNTIME+'inputs/span'+str(s)+'.json'} for s in (25,50,100,200,480)}}

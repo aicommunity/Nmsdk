@@ -20,9 +20,16 @@ from main_execution_budget import evaluation_resource_limits
 
 BASE=h.BASE;SCRIPTS=h.SCRIPTS;SPANS=(25,50,100,200,480)
 TRAIN=BASE+'P5/all-spans-local-m4-source-v1/'
-SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v2/'
-RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v2/'
-PROTOCOL='P6-all-spans-local-m4-evaluation-v2'
+SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v3/'
+RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v3/'
+PROTOCOL='P6-all-spans-local-m4-evaluation-v3'
+RECOVERY={'implementation_revision':'owned-json-identity-v3',
+    'previous_protocol_id':'P6-all-spans-local-m4-evaluation-v2',
+    'previous_group_seal':'local-p6-native-da0e2350-span25-01',
+    'previous_group_manifest_sha256':'5e5e5f87fd6d0ef6751738326cad8f9c27dd53e0bedbb29742fbcf6eaccf1231',
+    'failed_native_cases':10,'captured_equal_import_identities':8,'seh_cases':2,
+    'seh_calculate_start_established':False,'previous_claims_retained':True,
+    'repeat_training':False,'scientific_design_changed':False}
 SOURCE_KIND='axone_all_spans_local_m4_evaluation_source_configuration'
 RUNTIME_KIND='axone_all_spans_local_m4_evaluation_condition'
 TEST_PREFIX='P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
@@ -57,6 +64,8 @@ OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationNativeGroupsProtocol.r
 OWN += [SCRIPTS+n for n in ('local_evaluation_group_publication.py','test_local_evaluation_group_publication.py',
     'Validate-Server15LocalEvaluationGroups.ps1','Launch-Server15LocalEvaluationGroups.ps1','main_group_matrix_publication.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupControllerProtocol.ru.md']
+OWN += [SCRIPTS+'test_local_evaluation_json_recovery.py',
+        'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationJsonRecoveryProtocol.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
@@ -70,6 +79,7 @@ def doubles(values):
     return [struct.pack('>d',v) for v in values]
 
 def validate(c,training,corpus,source=False):
+    h.need(c.get('implementation_recovery')==RECOVERY,'local_eval_recovery_lineage_changed')
     h.need(c['kind']==(SOURCE_KIND if source else RUNTIME_KIND) and c['runtime_execution_allowed'] is (not source),
            'local_eval_configuration_scope')
     span=c['span_ms'];h.need(type(span) is int and span in SPANS and span==training['span_ms']==corpus['nominal_span_ms'] and
@@ -147,7 +157,8 @@ def generate(root,output):
         name=row['workspace_path'];training=h.read(root/name);span=training['span_ms']
         h.need(record(root/name)=={k:row[k] for k in ('bytes','sha256')},'local_eval_training_source_changed')
         corpus_name=BASE+f'P6/main-inputs-v1/span{span}_f20000.json';corpus=h.read(root/corpus_name)
-        c={'kind':SOURCE_KIND,'schema_version':1,'id':training['id'],'span_ms':span,'method':training['method'],
+        c={'kind':SOURCE_KIND,'schema_version':1,'implementation_recovery':deepcopy(RECOVERY),
+           'id':training['id'],'span_ms':span,'method':training['method'],
            'role':training['role'],'plasticity_enabled':training['plasticity_enabled'],'runtime_execution_allowed':False,
            'frequency_hz':20000,'end_tick':30000,'M':4,'source_isi_s':training['source_isi_s'],
            'expected_source_ticks':training['expected_source_ticks'],'archive_id':training['archive_id'],'data_root':training['data_root'],
@@ -168,12 +179,12 @@ def generate(root,output):
     for name in sorted(set(names)):declared.append(source_record(output if name in files else root,name))
     common={'schema_version':1,'test_target':'Test_PulseLib_StorageComponents','source_records':declared,
             'condition_count':50,'spans_ms':list(SPANS),'models_executed':False,'scientific_result':None}
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v2.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v2',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v3.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v3',
         runtime_execution_allowed=False,expected_test_ids=[TEST_PREFIX+c['id'] for c in cases],
         maximum_evaluation_windows_per_condition=317,maximum_evaluation_windows=15850,full_matrix_execution_allowed=False))
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v2.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v2',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v3.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v3',
         runtime_execution_allowed=True,model_calculate_called_by_tests=False,scope='declaration_decoder_only_no_model_calculation',
         expected_test_ids=['AxoneAllSpanEvaluationPlan.'+name for name in PLAN_TESTS],maximum_wall_seconds=600,
         maximum_memory_bytes=4*1024**3,maximum_expected_primary_bytes=128*1024**2))
@@ -239,7 +250,7 @@ def admission(source,objects,commit,data,path,seal):
     pointer=h.verified_pointer(data,path,seal,True);folder=h.member(data,pointer['attempt_relative'])
     protocol=h.read(folder/'source-protocol.json');verdict=h.read(folder/'result.json');expected={'AxoneAllSpanEvaluationPlan.'+n for n in PLAN_TESTS}
     h.need(protocol['kind']=='axone_all_spans_local_m4_evaluation_admission_contract' and
-        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v2' and protocol['model_calculate_called_by_tests'] is False and
+        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v3' and protocol['model_calculate_called_by_tests'] is False and
         verdict['expected_cases']==5 and verdict['selected_test_id'] is None and set(protocol['expected_test_ids'])==expected,
         'local_eval_full_five_case_declaration_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))
@@ -261,7 +272,7 @@ def admission(source,objects,commit,data,path,seal):
         h.need(a==b,'local_eval_admitted_library_tree_changed:'+module);trees[module]=a
     return pointer,trees
 
-def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_directory,output,*,ten_workers=False):
+def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_directory,output,*,ten_workers=False,control_root_commit=None):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',commit),'local_eval_binding_server_and_source')
     h.need(not output.exists() and len(pairs)==5,'local_eval_fresh_binding_and_five_parents_required')
     seal=h.load('all_span_eval_binding_archive',source/(SCRIPTS+'Seal-Server15Attempt.py'));data,marker,_=seal.root_identity(data,h.ARCHIVE)
@@ -271,8 +282,11 @@ def bind(source,objects,commit,data,admission_path,pairs,cold_path,capacity_dire
         sys.path.insert(0,str(source))
         from Scripts.StructTrain.AxoneTimeLearner import local_evaluation_group_admission as group
         from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as control
-        group_admission=control.verify_control(data,source,commit,seal,
-            data/'Seals'/control.TEN_ANALYSIS/'pointer.archive.json')
+        h.need(isinstance(control_root_commit,str) and re.fullmatch('[0-9a-f]{40}',control_root_commit),
+               'local_eval_new_compiled_control_required')
+        group_admission=control._verify_control(data,source,commit,seal,
+            data/'Seals'/('native-group-control-'+control_root_commit[:8]+'-analysis-01')/'pointer.archive.json',
+            control_root_commit=control_root_commit)
     parents={}
     for native_path,analysis_path in pairs:
         item=parent(data,native_path,analysis_path,cold_path,seal)
@@ -379,13 +393,15 @@ def main():
         binding.add_argument('--'+name,type=Path,required=True)
     binding.add_argument('--root-commit',required=True)
     binding.add_argument('--ten-workers',action='store_true')
+    binding.add_argument('--control-root-commit')
     binding.add_argument('--training-native-pointers',type=Path,nargs=5,required=True)
     binding.add_argument('--training-analysis-pointers',type=Path,nargs=5,required=True)
     a=p.parse_args();sys.dont_write_bytecode=True;h.need(socket.gethostname().upper()=='AQUA3060','server15_required')
     if a.command=='source':files=generate(a.source_root.resolve(strict=True),a.output_root.resolve())
     else:files=bind(a.source_root.resolve(strict=True),a.objects_root.resolve(strict=True),a.root_commit,
         a.data_root.resolve(strict=True),a.admission_pointer.resolve(strict=True),list(zip(a.training_native_pointers,a.training_analysis_pointers)),
-        a.cold_analysis_pointer.resolve(strict=True),a.capacity_directory.resolve(strict=True),a.output_root.resolve(),ten_workers=a.ten_workers)
+        a.cold_analysis_pointer.resolve(strict=True),a.capacity_directory.resolve(strict=True),a.output_root.resolve(),
+        ten_workers=a.ten_workers,control_root_commit=a.control_root_commit)
     print(json.dumps({'files':len(files),'models_executed':False,'runtime_binding_created':a.command=='bind'}))
 
 if __name__=='__main__':main()

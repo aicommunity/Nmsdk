@@ -39,7 +39,7 @@ def main():
         'work/axone_timelearner/78-local-evaluation-group-profile',
         'work/axone_timelearner/79-local-evaluation-group-admission',
         'work/axone_timelearner/80-local-evaluation-native-groups',
-        'work/axone_timelearner/81-local-evaluation-group-controller'),default=BRANCH)
+        'work/axone_timelearner/91-local-evaluation-json-recovery'),default=BRANCH)
     p.add_argument('--shared-group-profile',action='store_true')
     p.add_argument('--group-admission-checks',action='store_true')
     p.add_argument('--group-execution-checks',action='store_true')
@@ -50,15 +50,15 @@ def main():
         a.branch in ('work/axone_timelearner/78-local-evaluation-group-profile',
                      'work/axone_timelearner/79-local-evaluation-group-admission',
                      'work/axone_timelearner/80-local-evaluation-native-groups',
-        'work/axone_timelearner/81-local-evaluation-group-controller')),'local_shared_profile_requires_full_matrix_checks')
+        'work/axone_timelearner/91-local-evaluation-json-recovery')),'local_shared_profile_requires_full_matrix_checks')
     need(not a.group_admission_checks or (a.shared_group_profile and
         a.branch in ('work/axone_timelearner/79-local-evaluation-group-admission',
                      'work/axone_timelearner/80-local-evaluation-native-groups',
-        'work/axone_timelearner/81-local-evaluation-group-controller')),'local_group_admission_requires_shared_profile')
+        'work/axone_timelearner/91-local-evaluation-json-recovery')),'local_group_admission_requires_shared_profile')
     need(not a.group_execution_checks or (a.group_admission_checks and
         a.branch in ('work/axone_timelearner/80-local-evaluation-native-groups',
-                     'work/axone_timelearner/81-local-evaluation-group-controller')),'local_group_execution_requires_slot_admission')
-    need(not a.group_controller_checks or (a.group_execution_checks and a.branch=='work/axone_timelearner/81-local-evaluation-group-controller'),
+                     'work/axone_timelearner/91-local-evaluation-json-recovery')),'local_group_execution_requires_slot_admission')
+    need(not a.group_controller_checks or (a.group_execution_checks and a.branch=='work/axone_timelearner/91-local-evaluation-json-recovery'),
         'local_group_controller_requires_execution_checks')
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_and_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_P6_source_namespace_required');out.mkdir()
@@ -127,12 +127,12 @@ def main():
             else:raise RuntimeError('P6_mutation_accepted:'+label)
             result['checks'].append({'id':'reject_'+label,'passed':True})
         gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','all_span_eval_source_gate')
-        declaration=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v2.json'])
+        declaration=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v3.json'])
         try:gate.require_executable_recipe(declaration)
         except RuntimeError as error:need(str(error)=='source_declaration_is_not_executable','P6_source_wrong_refusal')
         else:raise RuntimeError('P6_source_declaration_was_executable')
         result['checks'].append({'id':'reject_source_declaration_before_native_dispatch','passed':True})
-        admission=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v2.json'])
+        admission=json.loads(first[BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v3.json'])
         need(len(gate.declared_tests(admission,'','all'))==5,'P6_five_metadata_checks_not_declared')
         result['checks'].append({'id':'declare_five_Cpp_decoder_checks_without_model','passed':True})
         # Runtime-schema and aggregation unit data below contain no fabricated
