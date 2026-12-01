@@ -1,12 +1,15 @@
 """Bind P6 v3 only after its real rebuilt controls have closed successfully."""
 from pathlib import Path
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 import os
 import socket
 import subprocess
 import sys
 import traceback
+from types import SimpleNamespace
 
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
@@ -74,7 +77,12 @@ def main():
             need(evaluation.PROTOCOL=='P6-all-spans-local-m4-evaluation-v3','json_recovery_protocol')
             seal=evaluation.h.load('json_recovery_binding_seal',SOURCE/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
             old=DATA/'Seals'/evaluation.RECOVERY['previous_group_seal']/'pointer.archive.json'
-            pointer=evaluation.h.verified_pointer(DATA,old,seal,False)
+            # The predecessor is deliberately negative. Verify its complete
+            # archive without passing it to a positive scientific-parent gate.
+            with redirect_stdout(io.StringIO()):
+                seal.verify(SimpleNamespace(data_root=DATA,archive_id=evaluation.h.ARCHIVE,verify_pointer=old,
+                    maximum_bytes=64*1024**3,maximum_files=1000000))
+            pointer=read(old)
             need(pointer['manifest']['sha256']==evaluation.RECOVERY['previous_group_manifest_sha256'] and
                 pointer['status']['analysis_complete'] is False,'json_recovery_previous_failure_changed')
             proof=control._verify_control(DATA,SOURCE,ROOT,seal,
