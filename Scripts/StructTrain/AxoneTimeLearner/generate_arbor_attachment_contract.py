@@ -10,8 +10,8 @@ import socket
 
 _spec=importlib.util.spec_from_file_location('shared_transaction_inventory',Path(__file__).with_name('generate_shared_delay_transaction_contract.py'))
 _previous=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_previous)
-OUTPUT=_previous._old.BASE+'P8-prepared-arbor-attachment-v4.json'
-FOUNDATIONS_OUTPUT=_previous._old.BASE+'P8-arbor-foundations-v6.json'
+OUTPUT=_previous._old.BASE+'P8-prepared-arbor-attachment-v5.json'
+FOUNDATIONS_OUTPUT=_previous._old.BASE+'P8-arbor-foundations-v7.json'
 CODE=_previous.CODE+['Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.cpp',
     'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
@@ -38,14 +38,17 @@ def generate(source,output):
         raw=(source/name).read_bytes().replace(b'\r\n',b'\n')
         records.append({'workspace_path':name,'canonical_lf_bytes':len(raw),'canonical_lf_sha256':hashlib.sha256(raw).hexdigest()})
     results=[]
-    for name,kind,protocol,selected in [(OUTPUT,'axone_arbor_attachment_contract','P8-prepared-arbor-attachment-v4',ids),
-            (FOUNDATIONS_OUTPUT,'axone_arbor_attachment_foundations_contract','P8-arbor-foundations-v6',previous+ids)]:
+    for name,kind,protocol,selected in [(OUTPUT,'axone_arbor_attachment_contract','P8-prepared-arbor-attachment-v5',ids),
+            (FOUNDATIONS_OUTPUT,'axone_arbor_attachment_foundations_contract','P8-arbor-foundations-v7',previous+ids)]:
         value={'kind':kind,'schema_version':1,'protocol_id':protocol,'test_target':'Test_PulseLib_StorageComponents',
             'runtime_execution_allowed':True,'expected_test_ids':selected,'source_records':records,
             'maximum_wall_seconds':3600,'maximum_memory_bytes':4294967296,'maximum_expected_primary_bytes':2147483648,
             'native_execution_performed':False,'scientific_result':None,'full_P8_completed':False,
             'scope':'Clone the complete prepared carrier physics, attach at a real existing SegmentN, add one receiver, preserve old identities and traces, and roll back partial/complete structural installation failures.',
             'source_pattern_scope':'Engineering M=2. The five common M=4 corpora remain mandatory for the scientific P8 study.',
+            'direct_trace_files':{'attachment':['before_attachment.csv','after_attachment_direct.csv'],
+                'rollback':['before_rollback.csv','after_rollback.csv'],
+                'unchanged_readout_controls':'direct.csv','existing_files_must_not_be_overwritten':True},
             'endpoint_transform':'The prepared primary tree Output is explicitly mapped to its copied terminal section, with the old working primary Output unchanged. No calibration certificate is transferred.',
             'not_attested':['Recognition after upstream attachment.','Training or calibration certificate reuse.','Dynamic checkpoint restoration.','Scientific multiple-recipient interference results.'],
             'remaining_before_scientific_use':['Compile and run the complete native inventory with captured process and archive evidence.',

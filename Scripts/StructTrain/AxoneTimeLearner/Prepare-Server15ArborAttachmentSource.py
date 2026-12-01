@@ -15,7 +15,7 @@ import traceback
 
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner');CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/52-main-phase-dispatch';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
+BRANCH='work/axone_timelearner/87-arbor-fixture-capture';SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 
 
 def need(value,reason):
