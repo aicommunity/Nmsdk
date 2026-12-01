@@ -37,16 +37,22 @@ def main():
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/71-local-evaluation-pipeline',
         'work/axone_timelearner/72-local-evaluation-matrix',
         'work/axone_timelearner/78-local-evaluation-group-profile',
-        'work/axone_timelearner/79-local-evaluation-group-admission'),default=BRANCH)
+        'work/axone_timelearner/79-local-evaluation-group-admission',
+        'work/axone_timelearner/80-local-evaluation-native-groups'),default=BRANCH)
     p.add_argument('--shared-group-profile',action='store_true')
     p.add_argument('--group-admission-checks',action='store_true')
+    p.add_argument('--group-execution-checks',action='store_true')
     p.add_argument('--pipeline-checks',action='store_true');p.add_argument('--matrix-checks',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
     need(not a.matrix_checks or a.pipeline_checks,'local_matrix_requires_pipeline_checks')
     need(not a.shared_group_profile or (a.matrix_checks and a.pipeline_checks and
         a.branch in ('work/axone_timelearner/78-local-evaluation-group-profile',
-                     'work/axone_timelearner/79-local-evaluation-group-admission')),'local_shared_profile_requires_full_matrix_checks')
+                     'work/axone_timelearner/79-local-evaluation-group-admission',
+                     'work/axone_timelearner/80-local-evaluation-native-groups')),'local_shared_profile_requires_full_matrix_checks')
     need(not a.group_admission_checks or (a.shared_group_profile and
-        a.branch=='work/axone_timelearner/79-local-evaluation-group-admission'),'local_group_admission_requires_shared_profile')
+        a.branch in ('work/axone_timelearner/79-local-evaluation-group-admission',
+                     'work/axone_timelearner/80-local-evaluation-native-groups')),'local_group_admission_requires_shared_profile')
+    need(not a.group_execution_checks or (a.group_admission_checks and
+        a.branch=='work/axone_timelearner/80-local-evaluation-native-groups'),'local_group_execution_requires_slot_admission')
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_and_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_P6_source_namespace_required');out.mkdir()
     result={'kind':'axone_all_spans_local_m4_evaluation_source_preparation','schema_version':1,'analysis_complete':False,
@@ -230,6 +236,7 @@ def main():
                     AXONE_MAIN_PHASE_SOURCE_ROOT=str(source))
                 inventory += [('test_local_evaluation_group_admission.py',22),('test_main_group_admission.py',24),
                               ('test_native_group_admission.py',10)]
+                if a.group_execution_checks:inventory.append(('test_local_evaluation_native_groups.py',24))
             for script,count in inventory:
                 q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/script)],capture_output=True,env=env,timeout=600)
                 (out/(script+'.stdout.log')).write_bytes(q.stdout);(out/(script+'.stderr.log')).write_bytes(q.stderr)
@@ -277,6 +284,15 @@ def main():
                 raw=gen.encoded(declaration);need(len(raw)<=1024**2,'local_group_admission_source_size')
                 (out/filename).write_bytes(raw)
                 result.update(group_admission_checks_complete=True,scientific_execution_authorized=False,
+                    source_declaration={'name':filename,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+            if a.group_execution_checks:
+                filename='P6-local-evaluation-native-groups-source-v1.json'
+                declaration.update(kind='axone_local_evaluation_native_groups_source_declaration',
+                    local_group_dispatch_implemented=True,native_groups=5,reader_parallelism=1,
+                    independent_fifty_outcome_join_required=True,native_replay_on_resume=False)
+                raw=gen.encoded(declaration);need(len(raw)<=1024**2,'local_native_groups_source_size')
+                (out/filename).write_bytes(raw)
+                result.update(group_execution_checks_complete=True,
                     source_declaration={'name':filename,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
         bundle=out/'all-span-local-evaluation-source-v2.zip'
         with zipfile.ZipFile(bundle,'x',zipfile.ZIP_DEFLATED) as z:

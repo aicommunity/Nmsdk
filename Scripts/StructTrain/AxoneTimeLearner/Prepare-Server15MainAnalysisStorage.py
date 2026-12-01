@@ -42,7 +42,8 @@ def main():
         'work/axone_timelearner/76-main-native-group',
         'work/axone_timelearner/77-main-group-controller',
         'work/axone_timelearner/78-local-evaluation-group-profile',
-        'work/axone_timelearner/79-local-evaluation-group-admission'),default=BRANCH)
+        'work/axone_timelearner/79-local-evaluation-group-admission',
+        'work/axone_timelearner/80-local-evaluation-native-groups'),default=BRANCH)
     p.add_argument('--input-bundle-checks',action='store_true')
     p.add_argument('--main-group-checks',action='store_true')
     p.add_argument('--native-group-checks',action='store_true')
@@ -198,7 +199,8 @@ def main():
             controller_waits_exact_ten_worker_predecessor=True,publication_before_execution_build=True,
             publication_mode='ten-native-one-reader-v1',legacy_serial_publication_consumed=False)
         if a.branch in ('work/axone_timelearner/78-local-evaluation-group-profile',
-                        'work/axone_timelearner/79-local-evaluation-group-admission'):
+                        'work/axone_timelearner/79-local-evaluation-group-admission',
+                        'work/axone_timelearner/80-local-evaluation-native-groups'):
             generated_name='P4-shared-evaluation-profile-regression-source-v1.json'
             declaration.update(kind='axone_shared_evaluation_profile_regression_source_declaration',
                 new_P4_controller_launched=False,legacy_frozen_controllers_unchanged=True)

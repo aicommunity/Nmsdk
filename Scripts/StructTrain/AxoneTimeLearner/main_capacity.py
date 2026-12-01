@@ -139,9 +139,10 @@ class DiskCapacity:
                      r['owner_nonce'],str(path),json.dumps(record(path),sort_keys=True),ticket['created_utc_unix']))
         return paths
 
-    def admit(self, ticket_path, *, case_id, root_commit, storage_id, minimum_bytes):
+    def admit(self, ticket_path, *, case_id, root_commit, storage_id, minimum_bytes, purpose='native'):
+        need(purpose in ('native','analysis'),'main_capacity_admission_purpose')
         path = Path(ticket_path).resolve(strict=True); ticket = json.loads(path.read_bytes())
-        need(ticket['kind'] == 'axone_main_disk_reservation' and ticket['schema_version'] == 1 and ticket.get('purpose','native')=='native' and
+        need(ticket['kind'] == 'axone_main_disk_reservation' and ticket['schema_version'] == 1 and ticket.get('purpose','native')==purpose and
              ticket['case_id'] == case_id and ticket['root_commit'] == root_commit and
              ticket['pool_id'] == self.capability['pool_id'] and ticket['storage_id'] == storage_id and
              ticket['storage_id'] == self.capability['storage_id'] and ticket['volume_serial'] == self.capability['volume_serial'] and

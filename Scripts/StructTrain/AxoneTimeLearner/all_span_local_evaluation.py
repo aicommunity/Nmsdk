@@ -50,6 +50,9 @@ OWN += [SCRIPTS+n for n in ('local_evaluation_group_admission.py','test_local_ev
     'main_group_admission.py','main_training_claim.py','native_group_admission.py','windows_group_reservation.py')]
 OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupAdmissionProtocol.ru.md',
         'Scripts/StructTrain/TimeLearner/runtime.py']
+OWN += [SCRIPTS+n for n in ('local_evaluation_group_state.py','run_local_evaluation_native_group.py',
+    'run_local_evaluation_group_batch.py','test_local_evaluation_native_groups.py','windows_group_coordinator.py')]
+OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationNativeGroupsProtocol.ru.md']
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
 def source_record(root,name):
