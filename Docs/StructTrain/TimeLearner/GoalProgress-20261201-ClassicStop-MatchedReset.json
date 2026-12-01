@@ -1,0 +1,507 @@
+{
+  "kind": "timelearner_goal_progress_Classic_stop_and_matched_reset_followup",
+  "schema_version": 1,
+  "UTC": "2026-12-01T00:13:21.714776+00:00",
+  "goal_complete": false,
+  "stages1_to12_fully_accepted": false,
+  "previous_turn_classification": "progress",
+  "M40_C1": {
+    "diagnostic_summary": {
+      "summary": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_summary.json",
+        "sha256": "e0c2bcca10dd4d8479bbfcaa47754da62c1a38d527152a91764adeda29cf6e39",
+        "size": 11267956
+      },
+      "summary_reason": "rejected_candidate_window:ambiguous",
+      "summary_outcome": "invalid_observation",
+      "closed_boundary": true,
+      "actual_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 45,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "accepted_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 45,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "applied_edits": 12,
+      "search_probes": 28,
+      "candidates": [
+        {
+          "input_index": 0,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.480000000000004,
+          "timing_high": -0.480000000000004,
+          "amplitude_residual": 0,
+          "within_amplitude": true,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/2"
+        },
+        {
+          "input_index": 0,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 1,
+            "resistance": 2880071.5552629367,
+            "synapses": 1
+          },
+          "timing_low": -0.48050000000000637,
+          "timing_high": -0.48050000000000637,
+          "amplitude_residual": 0.22323192747669385,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/6"
+        },
+        {
+          "input_index": 0,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 2,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.47050000000000125,
+          "timing_high": -0.47050000000000125,
+          "amplitude_residual": -0.0012075915512699265,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/10"
+        },
+        {
+          "input_index": 0,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 3,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.4609999999999985,
+          "timing_high": -0.4609999999999985,
+          "amplitude_residual": -0.0017889861791047235,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/14"
+        },
+        {
+          "input_index": 0,
+          "measurement_purpose": "selected_state_restore",
+          "parameters": {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.4800000000000182,
+          "timing_high": -0.4800000000000182,
+          "amplitude_residual": 0,
+          "within_amplitude": true,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/33"
+        },
+        {
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.4000000000000057,
+          "timing_high": -0.4000000000000057,
+          "amplitude_residual": 0,
+          "within_amplitude": true,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/35"
+        },
+        {
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 1,
+            "resistance": 2880071.5552629367,
+            "synapses": 1
+          },
+          "timing_low": -0.40049999999996544,
+          "timing_high": -0.40049999999996544,
+          "amplitude_residual": 0.22374610580132526,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/39"
+        },
+        {
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 2,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.39049999999997453,
+          "timing_high": -0.39049999999997453,
+          "amplitude_residual": -0.00119508115125877,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/43"
+        },
+        {
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "parameters": {
+            "length": 3,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_low": -0.3815000000000168,
+          "timing_high": -0.3815000000000168,
+          "amplitude_residual": -0.0017603835663431155,
+          "within_amplitude": false,
+          "within_timing": false,
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/47"
+        }
+      ],
+      "rejections": [
+        {
+          "reason": "rejected_candidate_window:ambiguous",
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/18"
+        },
+        {
+          "reason": "rejected_candidate_window:ambiguous",
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/22"
+        },
+        {
+          "reason": "rejected_candidate_window:ambiguous",
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/26"
+        },
+        {
+          "reason": "rejected_candidate_window:ambiguous",
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/30"
+        },
+        {
+          "reason": "rejected_candidate_window:ambiguous",
+          "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/session/1/search/51"
+        }
+      ],
+      "reference_complete": true
+    },
+    "terminal_null_proof": {
+      "summary": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_summary.json",
+        "sha256": "e0c2bcca10dd4d8479bbfcaa47754da62c1a38d527152a91764adeda29cf6e39",
+        "size": 11267956
+      },
+      "terminal_event_is_null": true,
+      "terminal_journal_length": 0,
+      "completed_boundary": false,
+      "training_outcome": "invalid_observation",
+      "native_execution_counts": {
+        "native_trials": 192,
+        "sampled_frames": 691392
+      },
+      "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+      "original_group_closed": true
+    },
+    "full_primary_audit_passed": false,
+    "classification_performed": false,
+    "actual_model_not_replaced_with_template": true,
+    "terminal_selection_source": {
+      "repository": "Nmsdk-PulseLib",
+      "commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "path": "Core/TimeLearner/NativeTrainingService.cpp",
+      "blob": "d5d915884db520e6419ce59a50431510179e7d92",
+      "line": 375,
+      "rule": "BudgetExhausted + explicit policy + measuredBoundary + search + no certificate"
+    }
+  },
+  "Elder": {
+    "jobs": {
+      "Elder-ClassicRs-candidate-remaining-short-positions-20261201-r3": {
+        "progress.json": {
+          "phase": "frozen-native-evaluation",
+          "rotation": 7,
+          "target_position": 1,
+          "completed_cases": 3,
+          "output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-candidate-remaining-short-positions-20261201-r3/rotation7",
+          "UTC": "2026-11-30T23:50:34.663980+00:00"
+        },
+        "unit_state": "MainPID=2552825\nResult=success\nActiveState=active\n"
+      },
+      "Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201": {
+        "unit_state": "MainPID=2702278\nResult=success\nActiveState=active\n"
+      }
+    },
+    "closed_results": [
+      {
+        "result": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-candidate-remaining-short-positions-20261201-r3/rotation5/result.json",
+          "sha256": "2e6c3e731d4152b78d84e57b2022ce322e292d042ac72b644aca372c3c73caf3",
+          "size": 11602
+        },
+        "rotation": 5,
+        "target_position": 3,
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "offsets": [
+          -0.23750000000000027,
+          0.0029999999999996696
+        ],
+        "group_closed": true
+      },
+      {
+        "result": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-candidate-remaining-short-positions-20261201-r3/rotation6/result.json",
+          "sha256": "9c8ece809cc46c50492004ec3f3210f785559337a93cdee4a430e5ad0eef05e6",
+          "size": 11572
+        },
+        "rotation": 6,
+        "target_position": 2,
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "offsets": [
+          -0.23750000000000004,
+          0.0030000000000001137
+        ],
+        "group_closed": true
+      }
+    ]
+  },
+  "control_declarations": [
+    {
+      "job_id": "Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201",
+      "control_commit": "f397922071155c7291ef50c62aebf37199e5ff3a",
+      "request_sha256": "ec6820768782abce4facbcc3b93073012f7efff28fb4b37dfa41db08b362a0a0",
+      "unit": "timelearner-Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201",
+      "base": "/home/user/timelearner-refactor",
+      "declaration": {
+        "base": "/home/user/timelearner-refactor",
+        "actor": "/home/user/timelearner-refactor/operators/generated-json-197819aee79e-20261201",
+        "actor_commit": "197819aee79ee153cdc8bc8c30cd8ce62ef6c8d5",
+        "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test",
+        "data": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+        "catalogue_relative": "experiments/2026-11-30/Elder-ClassicRs-pair-actual-Test-primary-20261130.json",
+        "catalogue_sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
+        "source_member_prefix": "source-2/candidate-Classic-Rs-frozen-test/",
+        "runtime": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
+        "runtime_sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f",
+        "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
+        "minimum_local_free_bytes": 2147483648,
+        "maximum_local_outputs": 67108864,
+        "maximum_shared_outputs": 3221225472,
+        "per_case_wall_seconds": 19800,
+        "whole_wall_seconds": 70000,
+        "job_id": "Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201",
+        "unit": "timelearner-Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201",
+        "wait_for": "Elder-ClassicRs-candidate-remaining-short-positions-20261201-r3",
+        "wait_seconds": 71000,
+        "rotations": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "worker_sha256": "3ceb7ae0e5cf2ef20bab4bf1d9b3a19bdf96abf7d46093b01080a0502490bb2b"
+      },
+      "waiting_at_dispatch": true,
+      "control_files": {
+        ".gitattributes": {
+          "size": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        "request.json": {
+          "size": 1796,
+          "sha256": "ec6820768782abce4facbcc3b93073012f7efff28fb4b37dfa41db08b362a0a0"
+        },
+        "worker.py": {
+          "size": 10337,
+          "sha256": "3ceb7ae0e5cf2ef20bab4bf1d9b3a19bdf96abf7d46093b01080a0502490bb2b"
+        }
+      }
+    },
+    {
+      "job_id": "M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201",
+      "control_commit": "1172e90529bcb74b94ab45c83d44477753af1eff",
+      "request_sha256": "653d623ff7527685a2bbc4c80ebb9d1cd5da70be1ee115e8d19fb80ef69719ba",
+      "unit": "timelearner-M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "declaration": {
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/profile-cold-probes-72a93c5585ee-20261201",
+        "actor_commit": "72a93c5585ee7577f7ec5b2aea4bc03c70f62486",
+        "sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "runtime": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+        "runtime_sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+        "archive": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+        "job_id": "M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201",
+        "unit": "timelearner-M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201",
+        "source": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201",
+        "source_controls": "/media/user/Data/TimeLearnerRefactor/requests/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201",
+        "source_control_commit": "49daa10930645a167c170b2dd7c8bdeee9f4b15a",
+        "minimum_free_bytes": 8589934592,
+        "wait_seconds": 71000,
+        "worker_sha256": "d7a8c1f809f3c6d28ff6b02994c218ea6192f426837c08d8338b447f1e0f1bec"
+      },
+      "waiting_at_dispatch": true,
+      "control_files": {
+        ".gitattributes": {
+          "size": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        "request.json": {
+          "size": 1311,
+          "sha256": "653d623ff7527685a2bbc4c80ebb9d1cd5da70be1ee115e8d19fb80ef69719ba"
+        },
+        "worker.py": {
+          "size": 9480,
+          "sha256": "d7a8c1f809f3c6d28ff6b02994c218ea6192f426837c08d8338b447f1e0f1bec"
+        }
+      }
+    }
+  ],
+  "already_completed_rotation1_reset_control": {
+    "catalogue_relative": "experiments/2026-11-30/ClassicRs-candidate-short-reset-and-stream-full-primary-20261130.json",
+    "sha256": "babafef7bb6257d0e9708e7fa7029988218491708e30b64e6d84dc961542b65e",
+    "new_native_repeat_requested": false
+  },
+  "space_inventory": {
+    "disk_free": 2258735104,
+    "largest": [
+      {
+        "bytes": 3194941440,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-count8-all-order-elder-fr577"
+      },
+      {
+        "bytes": 2656124928,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-all-order-remainder-fr677"
+      },
+      {
+        "bytes": 2467549184,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-n0-length-policy0-elder-dh3"
+      },
+      {
+        "bytes": 2438021120,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-n0-proposal-cold-elder-ab3"
+      },
+      {
+        "bytes": 2427805696,
+        "path": "/home/user/timelearner-refactor/readbacks/s11-classic-count-training-elder-a1"
+      },
+      {
+        "bytes": 2392895488,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-measured-count-recognition-elder-s1-threshold-inputs"
+      },
+      {
+        "bytes": 2311462912,
+        "path": "/home/user/timelearner-refactor/readbacks/s11-offline-n4-classic-on-elder-a2"
+      },
+      {
+        "bytes": 2076160000,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-candidate-round-robin-q3-cold-elder-dv31"
+      },
+      {
+        "bytes": 2037538816,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-q3-cadence32-elder-ep11"
+      },
+      {
+        "bytes": 1918906368,
+        "path": "/home/user/timelearner-refactor/readbacks/classic-proposal-stopped-recognition-elder-at22-threshold"
+      },
+      {
+        "bytes": 1913237504,
+        "path": "/home/user/timelearner-refactor/readbacks/s11-classic-count-recognition-elder-a1-threshold"
+      },
+      {
+        "bytes": 1911898112,
+        "path": "/home/user/timelearner-refactor/readbacks/s11-long-model-baseline-elder-a1"
+      }
+    ],
+    "directories": 1911,
+    "read_only": true
+  },
+  "deletions_performed": false,
+  "Pulse_documentation": {
+    "base": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+    "branch": "codex/timelearner-terminal-selection-docs-20261201",
+    "origin_reachability_verified": true,
+    "changed_files": [
+      "Core/TimeLearner/NativeTerminalSelection.md"
+    ],
+    "CPP_changed": false,
+    "numerical_runtime_rebuilt": false,
+    "original_source_worktree_unchanged": true,
+    "preexisting_ModelIdentity_patch_preserved": true,
+    "merged_into_develop": false
+  },
+  "scientific_verdict": null,
+  "remaining": [
+    "finish remaining continuous target position and all matched reset controls",
+    "archive and independently reanalyze every new response with readable Soma/LT/input figures",
+    "finish M40 physical pair then full primary audit and actual frozen evaluation",
+    "finish extended Branch/Rs search and all previously running Win14/Win8/Worker4 jobs",
+    "all original stages1-12 acceptance requirements, semantic parameter/runtime matrix, historical comparisons, migration and updated DOCX remain in scope"
+  ]
+}

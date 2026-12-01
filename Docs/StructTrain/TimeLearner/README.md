@@ -1,4 +1,11 @@
-Последнее дополнение01.12: [Branch/Rs: две ёмкости и восстановление постобработки](BranchRsCapacityPairAndMetadataRecovery-20261201.ru.md),
+Последнее дополнение01.12: [Classic/Rs: диагностическая остановка и сопоставимые сбросы](ClassicRsStopAndMatchedResetFollowup-20261201.ru.md),
+[проверяемые объявления](GoalProgress-20261201-ClassicStop-MatchedReset.json).
+На Elder подготовлены семь недублирующих коротких reset-контролей после
+действующей серии. На M40 отдельный аудитор ждёт закрытия пары. Документ
+PulseLib уточняет текущий budget-only контракт финального выбора; C++
+и runtime действующих заданий не менялись.
+
+Предыдущее дополнение01.12: [Branch/Rs: две ёмкости и восстановление постобработки](BranchRsCapacityPairAndMetadataRecovery-20261201.ru.md),
 [проверяемая ведомость](GoalProgress-20261201-BranchCapacity-MetadataRecovery.json).
 Обе новые модели с C=1 и0,25 нФ прошли настоящий перенос, подтверждение
 порога и Test:1 TP/6 FP/1 TN, с досрочным ответом цели; оба Train
