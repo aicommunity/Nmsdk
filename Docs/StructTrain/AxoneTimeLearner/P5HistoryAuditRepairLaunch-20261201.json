@@ -1,0 +1,12 @@
+﻿{
+    "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$out=\u0027C:\\Projects\\nmsdk-axone-control\\p5-history-cache-audit-02\u0027\n$s=@{kind=\u0027axone_p5_history_cache_reanalysis\u0027;schema_version=1;process_id=$PID;\n    reader_source_commit=\u0027ebe73005a0da134be5e1e5810caa726bce8381b3\u0027;native_source_commit=\u00270a8795faaffcb0b01921334ae2c899b70ce8da05\u0027;\n    started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;model_reexecuted=$false}\n$s|ConvertTo-Json|Set-Content -LiteralPath \"$out\\state.json\" -Encoding UTF8\ntry {\n    \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Repair-Server15P5HistoryAudit-v2.ps1\u0027 -ReaderCommit \u0027ebe73005a0da134be5e1e5810caa726bce8381b3\u0027 `\n        -ReaderSha256 \u002768a79e3c4e9b663116e5083c3cf91b249089f387d790e29ec6e28296a8aa279c\u0027 *\u003e \"$out\\controller.log\"\n    $s.complete=$true\n} catch {$s.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$out\\controller.log\"}\nfinally {$s.finished=$true;$s.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);$s|ConvertTo-Json|Set-Content -LiteralPath \"$out\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_p5_history_cache_reanalysis_launch",
+    "launch_producer_sha256":  "f166136ec880442b8cb8c198757dba68d35db9202b91004fc9fec5162d6bf9fa",
+    "reader_source_commit":  "ebe73005a0da134be5e1e5810caa726bce8381b3",
+    "process_id":  13868,
+    "driver_source_commit":  "fecbf35a5df6c5f73375f2816e3f3a22abe141a2",
+    "model_reexecuted":  false,
+    "reader_sha256":  "68a79e3c4e9b663116e5083c3cf91b249089f387d790e29ec6e28296a8aa279c",
+    "process_creation_utc":  "2026-11-30T21:34:11.0991720Z"
+}

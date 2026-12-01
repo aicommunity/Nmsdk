@@ -1,0 +1,273 @@
+{
+  "kind": "axone_group_coordinator_source_preparation",
+  "schema_version": 1,
+  "source_preparation_complete": false,
+  "root_commit": "4de5dbdd2511dc62a692d05819d801e4dc267056",
+  "models_executed": false,
+  "native_build_started": false,
+  "group_execution_accepted": false,
+  "production_native_worker_lock_touched": false,
+  "producer_sha256": "c562bd77af7ef0d56e1cbeb39773d2e9bc5fa83852a28d6584ae2b6e3410bd2d",
+  "archive_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-source-qualification-4de5dbdd-01\\pointer.archive.json",
+    "bytes": 853,
+    "sha256": "fa7a111f32043201cc4b5a890ad6a73cea4f68ad416c6984ee6424df0af3165b"
+  },
+  "archive_readback_verified": true,
+  "process_result": {
+    "kind": "axone_native_group_control_source_qualification",
+    "schema_version": 1,
+    "analysis_complete": false,
+    "root_commit": "4de5dbdd2511dc62a692d05819d801e4dc267056",
+    "models_executed": false,
+    "group_execution_accepted": false,
+    "auxiliary_preparer_process_closure_captured": false,
+    "test_groups": [
+      {
+        "id": "coordinator",
+        "expected": 12,
+        "observed": 12,
+        "returncode": 0,
+        "passed": true,
+        "stdout": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\coordinator.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\coordinator.stderr.log",
+          "bytes": 2052,
+          "sha256": "583d6a47ec56ca907b93ee77b107a93e75a8adfeec8777d8943495a0b2aa11d3"
+        }
+      },
+      {
+        "id": "owned_worker",
+        "expected": 15,
+        "observed": 15,
+        "returncode": 0,
+        "passed": true,
+        "stdout": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\owned_worker.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\owned_worker.stderr.log",
+          "bytes": 2452,
+          "sha256": "c584ef15f82b97aad3ee40cba1005c87a90ebf4a7420d234046e2bd56bdf8f74"
+        }
+      },
+      {
+        "id": "resource_plan",
+        "expected": 18,
+        "observed": 18,
+        "returncode": 0,
+        "passed": true,
+        "stdout": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\resource_plan.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\resource_plan.stderr.log",
+          "bytes": 2696,
+          "sha256": "6ff0c73288877202b69d910ad478414b5bfaa742315b148a221c2d59157d6e68"
+        }
+      },
+      {
+        "id": "native_admission",
+        "expected": 10,
+        "observed": 10,
+        "returncode": 0,
+        "passed": true,
+        "stdout": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\native_admission.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\native_admission.stderr.log",
+          "bytes": 1632,
+          "sha256": "65d63335ba88530b73af301c3c44415448146d87f423f2d15d7ff5f5d9bf6b1f"
+        }
+      },
+      {
+        "id": "control_quota",
+        "expected": 6,
+        "observed": null,
+        "returncode": 1,
+        "passed": false,
+        "stdout": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\control_quota.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-source-qualification-4de5dbdd-01\\control_quota.stderr.log",
+          "bytes": 388,
+          "sha256": "195bca113f9a6b7636c50c6ce3f93db9999edf447241ba3c6c28508e4d93bdee"
+        }
+      }
+    ],
+    "native_runtime_executed": false,
+    "runtime_metadata_fixture_is_fake": true,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15NativeGroupControl-v1.py\", line 173, in main\n    need(all(t['passed'] for t in result['test_groups']),'coordinator_or_regression_suite_failed_see_primary_logs')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15NativeGroupControl-v1.py\", line 34, in need\n    if not value: raise RuntimeError(reason)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: coordinator_or_regression_suite_failed_see_primary_logs\n"
+  },
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-control-source-v1/plan.json",
+      "bytes": 1369,
+      "sha256": "cf04322a367813437c8da663ae2508d5f4f77f81565e2586eb3d47645bacdb78"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/coordinator-qualification.json",
+      "bytes": 1567,
+      "sha256": "0d0f426d6366b075d92f04c81e22cddebabde0ef99d467e48727d998bc699e64"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/group-execution-source-v1/native-admission-qualification.json",
+      "bytes": 1300,
+      "sha256": "0d073b04fe81115bae4001f7707ebb4622a752f61e1a611377ab48388e806351"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/GroupCoordinatorProtocol.ru.md",
+      "bytes": 11051,
+      "sha256": "089f4416de8d28de22bbafa99fab32a9d2fec19ef94ff6d1bf51f798c0c725de"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/NativeGroupAdmissionProtocol.ru.md",
+      "bytes": 9894,
+      "sha256": "5e2088ceb16f47245d50863dfe1021f3c6b792c929c52873b190c2982f9fa4a0"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/NativeGroupControlProtocol.ru.md",
+      "bytes": 6083,
+      "sha256": "09f5fa6556e9d32c35aff102f127a1e078c65e9f7bfc66a77a1dc4a104e40071"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LocalFeedbackM4Control.py",
+      "bytes": 7585,
+      "sha256": "99a4d7ecbc6b672884f366c1e5b358de1b1c98f60e8205e91c409b7d3ba16a4c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeGroupControl.py",
+      "bytes": 10644,
+      "sha256": "ba67c949e30e741443953b2b4f320e7be5220494a9537b08fa10c186f66b3247"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/group_resource_plan.py",
+      "bytes": 8964,
+      "sha256": "e2adf0a3405a83e0f97a9c6ebc4a50ee35491496f96c70f5287e9cac7dda33cf"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-Server15NativeGroupControl.ps1",
+      "bytes": 3501,
+      "sha256": "ed0c6e11c291c9737ee4be1226691b7d73e9a2b228e925eaf2f3ab32102c45cd"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_admission.py",
+      "bytes": 10279,
+      "sha256": "5722f7eb5a61e7acf42b7a5860b34d91da51a863b5c9a40ebbb58a940a9969d5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_control_gate.py",
+      "bytes": 2436,
+      "sha256": "427856fcfa9c551eaf8f428632b1ab4c51343db7a078195dbe5f793656954ee4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_control_source.py",
+      "bytes": 4963,
+      "sha256": "94215f4e3235cbfc6f04b129eb227f8c4869bbe5eaf86b292a7745e12a8459a2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_probe.py",
+      "bytes": 2023,
+      "sha256": "8571af735f5e7ff0095ea5b37c12e493d94e70f839f5ebaae654acb7573fcec1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15GroupCoordinatorSource.py",
+      "bytes": 16654,
+      "sha256": "c562bd77af7ef0d56e1cbeb39773d2e9bc5fa83852a28d6584ae2b6e3410bd2d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "bytes": 28122,
+      "sha256": "4f356475ea12f3a52be0fa113d8622cf0303bf1c1f11c02ab2a4155242b76a4a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGroupControl.py",
+      "bytes": 11767,
+      "sha256": "6a8fa10f15433a5428f482f3e2c030f8dbbf86d04b9f4d9672e8967ab4b88936"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_native_group_control_slot.py",
+      "bytes": 4885,
+      "sha256": "8720a4f2475469d821bea9dfb143797e721c46135155fc80036da5b7c9594102"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 16672,
+      "sha256": "843435cca079d3e352438e263990e8d6efc3eb23e59ebdb9bb0c86dd15e436b5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_group_resource_plan.py",
+      "bytes": 8946,
+      "sha256": "126595159e89cf5500657c061207e07d116c5a37a65d5425cce995a641545269"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_native_group_admission.py",
+      "bytes": 9164,
+      "sha256": "a1dfb428862f894e0c3145364af560665094f62031a0249cb296e46487218961"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_native_group_control_gate.py",
+      "bytes": 3843,
+      "sha256": "5b844ae69816ce8e9b60cc2c24db2e7d8406f8e3f61d20b88067477ce3cf570e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_windows_group_coordinator.py",
+      "bytes": 14163,
+      "sha256": "24cd8dec98ceed0b1ca341cb053e7ae849d4dcadc8ffad25683530422777326b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_windows_owned_worker.py",
+      "bytes": 12309,
+      "sha256": "eda739ba6367b4a6f4cfaf5bbbd54bf740cda161681a8502aa346e23b4ea9e08"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15NativeGroupControl.ps1",
+      "bytes": 8315,
+      "sha256": "20ea69f707825eb0df85ba328f524910c372c0d546a925a471b8ed64fb8ba486"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_coordinator.py",
+      "bytes": 7331,
+      "sha256": "7bb2dcb2a47ebbf24c4939bec2fd9e508822bb73558ceab9ddd40dc119f358af"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_probe.py",
+      "bytes": 1589,
+      "sha256": "b61e4b973e68aa7e9c4c082319cb37b35eb0174610529a5b97f6810571665a1a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_reservation.py",
+      "bytes": 16447,
+      "sha256": "dbdcb886ca9722e21e3dec258ca20f1d9bafb8ca7d1cbce146839470fa4c2ac6"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py",
+      "bytes": 11179,
+      "sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_worker_probe.py",
+      "bytes": 2767,
+      "sha256": "3ddf57aa9c1972d06e4c24ff3f4784e8e909cab0ab9852eb41a53c61c2e7251a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/windows_process.py",
+      "bytes": 24268,
+      "sha256": "cf051505ec62e3d1e026f3b1082f2482c3bbf360ec49b694222b5a31a8e00d6b"
+    }
+  ]
+}
