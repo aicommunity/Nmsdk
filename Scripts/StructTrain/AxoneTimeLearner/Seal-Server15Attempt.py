@@ -145,6 +145,8 @@ def terminal(attempt, role):
                                         "axone_trained_arbor_runtime_source_preparation",
                                         "axone_trained_arbor_transfer_dispatch",
                                         "axone_trained_arbor_dispatch_source_preparation",
+                                        "axone_local_feedback_mechanism_analysis",
+                                        "axone_local_feedback_mechanism_execution",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",

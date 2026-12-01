@@ -1,7 +1,10 @@
 """Analytic trace identities, not native execution or training-success fixtures."""
 from copy import deepcopy
 import math
+from pathlib import Path
+import sys
 import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import local_feedback_mechanism as m
 
 RULE={'trace_time_constant_s':.02,'learning_rate_s':.005,'desired_lead_s':.001,'declared_feedback_latency_s':.002}
