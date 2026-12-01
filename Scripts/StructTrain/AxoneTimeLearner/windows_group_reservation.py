@@ -41,7 +41,7 @@ def write(path, value, *, replace=False):
         with path.open('xb') as stream:
             stream.write(encoded(value)); stream.flush(); os.fsync(stream.fileno())
     else:
-        temporary = path.with_name(path.name+'.pending-'+str(uuid.uuid4()))
+        temporary = path.with_name('.'+uuid.uuid4().hex+'.tmp')
         write(temporary,value); os.replace(temporary,path)
 
 
@@ -59,7 +59,8 @@ class GroupReservation:
                coordinator_memory_bytes, minimum_free_memory_bytes, minimum_free_disk_bytes):
         need(os.name == 'nt', 'group_registry_windows_required')
         directory = private(directory); lock_file = private(lock_file)
-        need(not directory.exists() and directory.drive.upper() == 'E:' and lock_file.drive.upper() == 'E:',
+        need(not directory.exists() and directory.drive.upper() == 'E:' and lock_file.drive.upper() == 'E:' and
+             len(str(directory)) <= 160,
              'group_registry_fresh_data_volume_required')
         quantities = dict(disk_capacity_bytes=disk_capacity_bytes,memory_capacity_bytes=memory_capacity_bytes,
             coordinator_memory_bytes=coordinator_memory_bytes,minimum_free_memory_bytes=minimum_free_memory_bytes,
@@ -154,10 +155,10 @@ class GroupReservation:
              'group_registry_available_disk')
         group_id = str(uuid.uuid4()); directory = self.directory/'groups'/group_id; directory.mkdir()
         declared = []
-        for worker in workers:
+        for ordinal, worker in enumerate(workers):
             declared.append({**worker,'python':record(private(worker['python']).resolve(strict=True)),
                 'entry':record(private(worker['entry']).resolve(strict=True)),
-                'job_name':'Local\\AxoneWorker-'+str(uuid.uuid4()),'output':str(directory/worker['case_id'])})
+                'job_name':'Local\\AxoneWorker-'+str(uuid.uuid4()),'output':str(directory/('w'+str(ordinal)))})
         manifest = {'kind':'axone_windows_group_manifest','schema_version':1,'group_id':group_id,
             'pool_id':self.capability['pool_id'],'owner':self.owner,'workers':declared,
             'reserved_output_bytes':reserved_output_bytes,'reserved_memory_bytes':amount,

@@ -1,6 +1,7 @@
 """Actual Windows host lock, durable quantities, crashes and kernel recovery."""
 from copy import deepcopy
 import ctypes as C
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,8 +23,10 @@ GIB = 1024**3
 
 class WindowsGroupCoordinator(unittest.TestCase):
     def setUp(self):
-        self.root = Path(os.environ['AXONE_GROUP_COORDINATOR_TEST_ROOT']).resolve(strict=True)/self._testMethodName
+        name = 'case-'+hashlib.sha256(self._testMethodName.encode()).hexdigest()[:12]
+        self.root = Path(os.environ['AXONE_GROUP_COORDINATOR_TEST_ROOT']).resolve(strict=True)/name
         self.root.mkdir(exist_ok=False)
+        write(self.root/'case-name.json',{'test_method':self._testMethodName})
         self.entry = Path(__file__).with_name('windows_worker_probe.py')
 
     def registry(self, **overrides):
