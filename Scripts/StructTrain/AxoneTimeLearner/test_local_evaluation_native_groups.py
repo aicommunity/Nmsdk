@@ -33,7 +33,7 @@ class LocalNativeGroups(unittest.TestCase):
             'native_preexecuted':False,'native_group_pointer':None,**kw}))
     def requests(self):
         return [dict(attempt_id='unit-'+str(i)+'-01',case_id='case_'+str(i),root_commit='1'*40,amount=10,
-            owner_nonce='unit-only-owner',purpose='native' if i<10 else 'analysis') for i in range(11)]
+            owner_nonce='unit-only-owner-nonce',purpose='native' if i<10 else 'analysis') for i in range(11)]
     def test_all_fifty_inputs_are_partitioned_once(self):
         groups=batch.partitions();ids=[i for _,values in groups for i in values]
         source=Path(os.environ['AXONE_LOCAL_PIPELINE_SOURCE_ROOT']).resolve(strict=True)
@@ -43,7 +43,9 @@ class LocalNativeGroups(unittest.TestCase):
         for span,values in groups:
             rows=[c for c in configs if c['id'] in values]
             self.assertEqual(len(rows),10);self.assertEqual({c['span_ms'] for c in rows},{span})
-            self.assertEqual({c['method'] for c in rows},set(state.METHODS))
+            self.assertEqual({(c['method'],c['plasticity_enabled']) for c in rows},
+                {('managed',True),('physical_teacher',True),('physical_teacher',False),
+                 ('receiver_activity',True),('receiver_activity',False)})
     def test_partition_order_is_the_declared_duration_order(self):self.assertEqual([s for s,_ in batch.partitions()],[25,50,100,200,480])
     def test_one_duration_contains_two_states_and_every_method(self):
         self.assertEqual(self.ids,[f'span25_{s}_{m}' for s in ('uniform','hetero') for m in state.METHODS])
@@ -107,7 +109,7 @@ class LocalNativeGroups(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'not_active'):
             self.pool.admit(files[0],case_id=value['case_id'],root_commit=value['root_commit'],storage_id='metadata-fixture',minimum_bytes=10)
     def test_native_ticket_cannot_be_relabelled_as_metadata(self):
-        path=self.pool.reserve('unit-native-01','case','1'*40,10,'unit-only-owner')
+        path=self.pool.reserve('unit-native-01','case','1'*40,10,'unit-only-owner-nonce')
         with self.assertRaisesRegex(ValueError,'ticket_mismatch'):
             self.pool.admit(path,case_id='case',root_commit='1'*40,storage_id='metadata-fixture',minimum_bytes=10,purpose='analysis')
     def test_incomplete_group_is_never_an_actual_native_proof(self):
