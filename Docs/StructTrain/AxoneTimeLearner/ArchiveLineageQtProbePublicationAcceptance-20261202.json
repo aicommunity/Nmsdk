@@ -1,0 +1,133 @@
+{
+  "kind": "axone_archive_lineage_qt_probe",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "8fd3d39e1cddab1031301aef611aae7e4eb6da63",
+  "models_executed": false,
+  "neuron_models_created": 0,
+  "cpp_sdk_compiled": false,
+  "standalone_cpp_compiled": true,
+  "scientific_verdict": null,
+  "native_job_closure_attested": false,
+  "producer_sha256": "5acbcc2098543ae6155f6ed5232eb0042380fdc3669cb8e8ce0e1a4b2491cbf4",
+  "compiler_returncode": 0,
+  "probe_returncode": 0,
+  "checks_passed": 18,
+  "pulse_commit": "579d82af09294db793fcef2242e5ba49b6d41546",
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneEvaluationLineage.h",
+      "bytes": 1116,
+      "sha256": "2a3357cca02d07b29fa32720c6b47fcc0d0a597c0fc496c4cb066f7a34e7c85d"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArchiveLineageProbe.cpp",
+      "bytes": 2483,
+      "sha256": "299c7122c969f4a3f889c2bfc31ce803953af474f614d1a04cab9fdb1463ef59"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15ArchiveLineageProbe.py",
+      "bytes": 8785,
+      "sha256": "5acbcc2098543ae6155f6ed5232eb0042380fdc3669cb8e8ce0e1a4b2491cbf4"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "bytes": 90030,
+      "sha256": "fa9215520d0831f72339462b56ace34f3875b4fbe2a71346dee6229b282bbbd4"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainEvaluation.inc",
+      "bytes": 18368,
+      "sha256": "620a2315c840ec52403b6f84759922e34317c2d90d0991c25879986b99bc7d71"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/EvaluationArchiveLineageRecoveryProtocol.ru.md",
+      "bytes": 5448,
+      "sha256": "fa454105bd52cacc166fbdbec468138473b9791cd2fdaf3ca598fdecdcd2462e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArchiveLineage.h",
+      "bytes": 1092,
+      "sha256": "2c4633cca76e10f9ce254c3122047b3b725ebe0d92ffc6fff0b29d5b60f3126a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "bytes": 95779,
+      "sha256": "fe491de2fdfcead2892b6186cacead8583087e59685061f6d155630f237aa3d1"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneThresholdCalibration.h",
+      "bytes": 1986,
+      "sha256": "8be1cc91885476ebe66a02f0a84ff4ae4be7f94c199fab5517966bc916b0c791"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneThresholdCalibration.cpp",
+      "bytes": 14700,
+      "sha256": "7f9e545e0b75df084b646336920707cb58e37c74dbd550ae04033b2dd8407fc5"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "bytes": 46605,
+      "sha256": "0a319b37c33a8b5ef17a4d39cf4068862b8de71f86d63ff5a6fff0386c4d26e0"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/ConsoleLikeInit.h",
+      "bytes": 1290,
+      "sha256": "cda88745ef1a917a125dca92d69c72ba1aabfba7f949b2d1bb557861109b4f02"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "bytes": 17822,
+      "sha256": "2c406163b8edd7e56cb80968e6328756ebfe83fde1c1e4f3811372a2ff0a5615"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "bytes": 32066,
+      "sha256": "8571d1c5cb2206161cb945886b9a2f6926d4cddc6e495af603a5dcb0e743bccd"
+    }
+  ],
+  "artifacts_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\archive-lineage-probe-03",
+  "dependencies": [
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "bytes": 39,
+      "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+      "bytes": 851936,
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qjsonobject.h",
+      "bytes": 13334,
+      "sha256": "2d75b2a17b90b7a1f4eb62335762114c11d50add3d73ed2a3136f1e7d992ea35"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qjsonvalue.h",
+      "bytes": 8998,
+      "sha256": "f5952cd473ed6834a3f273f5b08f133537277ee14f2fdf32a004c2bc36d1dd96"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Core.lib",
+      "bytes": 2965236,
+      "sha256": "745b11319d24cac1d2427ffb52bdba6aed7ad51fc1b62e7d8f7aaecbd54b360c"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "bytes": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    }
+  ],
+  "executable": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\archive-lineage-probe-03\\lineage_probe.exe",
+    "bytes": 30208,
+    "sha256": "f022c870bf4eea80a80b85d6b955885871056ab43f76a09022ffb8f0eaabd1cd"
+  },
+  "process_closure": "subprocess_returned; no bound Native Job capture",
+  "generated_protocol": {
+    "path": "generated/Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-archive-lineage-journal-admission-v1.json",
+    "bytes": 3987,
+    "sha256": "ba064e6467363a55e935fd96e442f98fe8083103b48152390fbcffb66ed56f12"
+  }
+}
