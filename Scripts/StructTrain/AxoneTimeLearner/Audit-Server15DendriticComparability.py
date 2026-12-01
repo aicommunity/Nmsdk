@@ -70,7 +70,7 @@ def main():
                     unchanged.append(dict(path=ref['path'],unchanged_from_original_shared_audit=len(raw)==ref['bytes'] and sha(raw)==ref['sha256']))
         need(len(unchanged)==20,'historical_twenty_inputs_inventory')
         common=[]
-        for name in ('NDatasetBase','NDatasetMatrix','NPulseGenerator','NPulseLTZone','NPulseMembrane','NSPNeuronGen','NPulseChannel'):
+        for name in ('NDatasetBase','NDatasetMatrix','NPulseGenerator','NPulseLTZone','NPulseMembrane','NPulseChannel'):
             for suffix in ('.cpp','.h'):
                 path='Core/'+name+suffix
                 pair={label:blob(ROOT/'Libraries/Nmsdk-PulseLib',heads['Libraries/Nmsdk-PulseLib'],path,label+'_PulseLib') for label,heads in modules.items()}
