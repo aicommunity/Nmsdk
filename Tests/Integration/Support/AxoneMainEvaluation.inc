@@ -115,14 +115,15 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         Need(sourceTree==archive["physical_identity"].toObject()["tree_sha256"] &&
             sourceReceiver==archive["physical_identity"].toObject()["receiver_sha256"] && zone->Threshold.GetData()==1.,"main_eval_import_changed_graph");
         const auto target=corpus["target"].toObject();const auto patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(Isi(target))).toStdString();
-        const QJsonObject lineage{{"run_id",QString::fromStdString(GetParam())},{"training_report_sha256",Sha(trainingRaw)},
-            {"parent_training_manifest_sha256",inputs["native_manifest_sha256"]},{"parent_training_analysis_sha256",inputs["analysis_manifest_sha256"]}};
+        const auto lineage=NmsdkTests::AxoneEvaluationLineage(QString::fromStdString(GetParam()),Sha(trainingRaw),
+            inputs.value("native_manifest_sha256"),inputs.value("analysis_manifest_sha256"));
         // Shared evaluation sequence is copied from the admitted P5/P6 recorder:
         // Cal only, immutable pre-Test lock, all Test/history rows, cold replay.
         QJsonArray calibrationRows;calibrationRows.append(target);for(const auto& value:corpus["calibration_foils"].toArray())calibrationRows.append(value);
         Need(calibrationRows.size()==17,"main_eval_calibration_inventory");bool confirmed=false;unsigned calCount=0;
         {
             AxoneThresholdCalibrationConfig c;c.runId=GetParam()+"/cal";c.trainingPatternHash=patternHash;c.maximumPresentations=51;
+            c.retainFullJournal=false;
             c.minimumThreshold=1e-9;c.maximumThreshold=1.;c.window.anchor=CalibrationAnchor::LastStimulus;c.window.beginOffset=0.;
             c.window.endOffset.reset();c.window.rejectTargetOutsideWindow=true;c.onSample=Sink();
             for(const auto& row:calibrationRows)c.trials.push_back(Request(row.toObject(),GetParam()+"/cal-template",row.toObject()["id"].toString().toStdString()));
@@ -137,7 +138,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
             Prepare(Request(target,GetParam()+"/cal-restore","target"));auto report=calibration.Report();const auto journal=report["journal"].toArray();
             Need(journal.size()==int(hashes.size()),"main_eval_calibration_journal_count");QJsonArray references;
             for(int i=0;i<journal.size();++i){const auto e=journal[i].toObject();
-                Need(NmsdkTools::CanonicalModelDataSha256(e["observation"])==hashes[i] && e["threshold"]==index[i].toObject()["threshold"],"main_eval_sampling_threshold_or_observation_changed");
+                Need(e["observation_sha256"]==hashes[i] && !e.contains("observation") && e["threshold"]==index[i].toObject()["threshold"],"main_eval_sampling_threshold_or_observation_changed");
                 references.append(QJsonObject{{"id","cal"+QString::number(i)},{"purpose",e["purpose"]},{"threshold",e["threshold"]},{"observation_sha256",hashes[i]}});}
             report.remove("journal");report["external_observation_index"]=references;report["full_journal_retained_in_primary_window_files"]=true;
             files.Json("calibration.json",report);confirmed=calibration.Confirmed();summary["calibration_state"]=report["state"];
