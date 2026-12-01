@@ -1,0 +1,58 @@
+{
+  "kind": "axone_lineage_evaluation_recovery_source_preparation",
+  "schema_version": 1,
+  "root_commit": "2a4ad6307d13af8cea3770681038262bcb66f453",
+  "analysis_complete": false,
+  "models_executed": false,
+  "new_training": false,
+  "checks": [
+    {
+      "id": "fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace",
+      "passed": true
+    },
+    {
+      "id": "test_local_evaluation_json_recovery.py",
+      "tests": 5,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_group_publication.py",
+      "tests": 30,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_pipeline.py",
+      "tests": 16,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_batch.py",
+      "tests": 16,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_native_groups.py",
+      "tests": 30,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_group_admission.py",
+      "tests": 22,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true,
+      "models_executed": false
+    }
+  ],
+  "error": "recovery_git:",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-preparer-source-01\\Prepare-Server15LineageEvaluationRecovery.py\", line 110, in main\n    controls=control_source.generate(ROOT,a.root_commit,DATA,out/'control-generated',git,sorted(own),ten_workers=True)\n  File \"C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-recovery-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\native_group_control_source.py\", line 30, in generate\n    git(objects,'merge-base','--is-ancestor',commit,'origin/'+branch)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-preparer-source-01\\Prepare-Server15LineageEvaluationRecovery.py\", line 30, in git\n    need(p.returncode==0,'recovery_git:'+p.stderr.decode(errors='replace')[-1000:]);return p.stdout\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-preparer-source-01\\Prepare-Server15LineageEvaluationRecovery.py\", line 24, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: recovery_git:\n"
+}
