@@ -27,6 +27,13 @@ class ModuleInventoryError(OSError):
         super().__init__(winerror, 'windows_module_inventory_failed:'+operation)
 
 
+def require_no_group_reservation(lock_file):
+    """Called under this lock; a lost group owner never silently frees a host."""
+    path = Path(lock_file).resolve()
+    require(not path.with_name(path.name+'.group-active.json').exists(),
+            'windows_unresolved_group_reservation')
+
+
 def _module_error(error, phase):
     return {'phase': phase, 'detail': getattr(error, 'record', None),
             'reason': str(error), 'exception': type(error).__name__}
@@ -194,6 +201,7 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
               'wall_budget_scope': 'whole_attempt_including_preparation'}
     start = time.monotonic();name = 'Local\\TimeLearner-'+str(uuid.uuid4())
     try:
+        require_no_group_reservation(lock_file)
         require(source_closure(source) == manifest['source_closure'], 'windows_source_context_changed')
         status = api.Memory();status.length = C.sizeof(status);api.check(api.memory_status(C.byref(status)))
         require(status.available_physical >= memory_bytes+256*1024**2, 'insufficient_windows_available_memory')
@@ -318,6 +326,10 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
             while api.pids(job) and time.monotonic() < deadline:time.sleep(.05)
             result['all_processes_closed'] = not api.pids(job)
             api.close(job)
+        elif not process.pid:
+            # A guard/source refusal before CreateJob/CreateProcess owns no
+            # children; retain this negative attempt without inventing a PID.
+            result['all_processes_closed'] = True
         # Write each immutable report once, after owned-process cleanup. A
         # storage failure must still release the host reservation.
         try:

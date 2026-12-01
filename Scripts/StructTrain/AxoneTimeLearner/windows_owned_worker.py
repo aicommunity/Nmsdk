@@ -32,7 +32,7 @@ def write(path, value):
 class OwnedWorker:
     """The object retains kernel handles; PID alone is never used for cleanup."""
     def __init__(self, *, python, entry, arguments, output, memory_bytes,
-                 maximum_processes, maximum_wall_seconds):
+                 maximum_processes, maximum_wall_seconds, job_name=None, before_resume=None):
         need(os.name == 'nt', 'owned_worker_windows_required')
         need(type(memory_bytes) is int and 64*1024**2 <= memory_bytes <= 64*1024**3,
              'owned_worker_memory_limit')
@@ -42,6 +42,11 @@ class OwnedWorker:
              0 < maximum_wall_seconds <= 7*86400, 'owned_worker_wall_limit')
         need(type(arguments) is list and all(type(v) is str and '\0' not in v for v in arguments),
              'owned_worker_arguments')
+        need(before_resume is None or callable(before_resume), 'owned_worker_registration_callback')
+        if job_name is not None:
+            need(type(job_name) is str and job_name.startswith('Local\\AxoneWorker-') and
+                 str(uuid.UUID(job_name[len('Local\\AxoneWorker-'):])) == job_name[len('Local\\AxoneWorker-'):],
+                 'owned_worker_job_name')
         self.python = Path(python).resolve(strict=True); self.entry = Path(entry).resolve(strict=True)
         need(self.python.is_file() and self.entry.is_file() and self.entry.suffix == '.py', 'owned_worker_entry')
         self.output = Path(output).resolve()
@@ -51,7 +56,8 @@ class OwnedWorker:
         self.assigned = False; self.resumed = False; self.finished = False; self.identity = None
         self.memory_bytes = memory_bytes; self.maximum_processes = maximum_processes
         self.maximum_wall_seconds = maximum_wall_seconds
-        self.name = 'Local\\AxoneWorker-'+str(uuid.uuid4()); self.start_time = time.monotonic()
+        self.name = job_name or 'Local\\AxoneWorker-'+str(uuid.uuid4()); self.start_time = time.monotonic()
+        self.before_resume = before_resume
         self.inputs = {'python': file_record(self.python), 'entry': file_record(self.entry)}
         self.output.mkdir(parents=True, exist_ok=False)
         self.result = {'kind': 'axone_windows_owned_worker_result', 'schema_version': 1,
@@ -100,6 +106,8 @@ class OwnedWorker:
             need(os.path.samefile(self.identity['executable'], self.python), 'owned_worker_image_mismatch')
             write(self.output/'owned-process.json', {**self.identity, 'pid': int(self.process.pid),
                 'job_name': self.name, 'suspended_until_limits_applied': True})
+            if self.before_resume is not None:
+                self.before_resume({**self.identity, 'pid': int(self.process.pid), 'job_name': self.name})
             need(self.api.resume(self.process.thread) != 0xffffffff, 'owned_worker_resume_failed')
             self.resumed = True; self.api.close(self.process.thread); self.process.thread = None
         finally:
