@@ -279,14 +279,16 @@ def run(request):
             require(case_id in rows and type(reference)is dict and set(reference)=={'path','sha256','size'},
                 'parallel_orders_reuse_case_schema')
             terminal=Path(reference['path']);P=terminal.parent
-            require(P.parent!=O and P.parent.parent==B/'readbacks' and terminal.name=='terminal.json' and
+            require(P.parent!=O and P.parent.parent==B/'readbacks' and
+                terminal.name in('terminal.json','postprocessing-recovered-terminal.json') and
                 file_record(terminal)==reference,'parallel_orders_reuse_owned_terminal')
             row=load(terminal);manifest=Path(row['native_manifest']['path'])
             require(row['execution']=='completed' and row['validity']=='valid' and row['case_id']==case_id and
                 row['model_revision']==q['model_revision'] and row['threshold']==q['threshold'] and
                 row['condition_fingerprint']==rows[case_id]['condition']['condition_fingerprint'] and
                 row['design']==rows[case_id]['design'] and row['source_training_outcome']==q['original_training_outcome'] and
-                manifest==P/'run/run-manifest.json' and file_record(manifest)==row['native_manifest'],
+                manifest.parent==P/'run' and manifest.name in('run-manifest.json','postprocessing-recovered-run-manifest.json') and
+                file_record(manifest)==row['native_manifest'],
                 'parallel_orders_reuse_condition_or_model_changed')
             outer=inspect(P/'controller/contained');inner=inspect(P/'run/process/contained')
             verify_closed_limits(P/'controller/contained',outer,q['worker_memory_bytes'])
@@ -295,7 +297,18 @@ def run(request):
             require(native_request['controller']==dict(pid=outer['binding']['initial_main_pid'],
                 start_ticks=outer['binding']['initial_start_ticks']),'parallel_orders_reuse_controller_changed')
             r=load(P/'controller/result.json');m=load(manifest)
-            require(r['execution']=='completed' and r['all_processes_closed'] and m['execution']=='completed' and
+            if r['execution']!='completed':
+                recovery_reference=row['controller_postprocessing_recovery'];proof_path=Path(recovery_reference['path'])
+                require(file_record(proof_path)==recovery_reference,'parallel_orders_reuse_recovery_proof_changed')
+                proof=load(proof_path)
+                require(r['execution']=='process_error' and r['reason']=='parallel_orders_cancelled' and
+                    proof['kind']=='timelearner_closed_Native_postprocessing_recovery' and proof['schema_version']==1 and
+                    proof['original_case_directory']==str(P) and proof['original_controller_result']==file_record(P/'controller/result.json') and
+                    proof['completed_native_result']==file_record(P/'run/process/result.json') and
+                    proof['recovered_manifest']==row['native_manifest'] and proof['original_files_unchanged']is True and
+                    proof['original_failed_controller_not_relabelled']is True and proof['new_Native_calls']==0,
+                    'parallel_orders_reuse_completed_Native_recovery_required')
+            require(r['all_processes_closed'] and m['execution']=='completed' and
                 m['validity']=='valid' and m['analysis']['frozen_model_verified'] and
                 m['runtime_fingerprint']==rt['runtime_fingerprint'] and
                 condition(load(P/'job.json'),row['design'],rt,threshold=q['threshold'])==rows[case_id]['condition'] and
