@@ -16,7 +16,9 @@ def primary_identity(case_id,binding,protocol_id='P6-main-axone-evaluation-v3'):
     need(all(isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value) for value in (manifest,archive)),
          'main_eval_claim_parent_identity')
     need(protocol_id in ('P6-main-axone-evaluation-v3','P6-all-spans-local-m4-evaluation-v1',
-                        'P6-all-spans-local-m4-evaluation-v2','P8-trained-arbor-transfer-v1'),'main_eval_claim_protocol')
+                        'P6-all-spans-local-m4-evaluation-v2',
+                        'P6-all-spans-local-m4-evaluation-v3',
+                        'P8-trained-arbor-transfer-v1'),'main_eval_claim_protocol')
     identity={'protocol_id':protocol_id,'condition_id':case_id,
               'training_native_manifest_sha256':manifest,'training_archive_raw_sha256':archive}
     raw=json.dumps(identity,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()

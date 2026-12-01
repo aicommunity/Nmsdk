@@ -13,7 +13,7 @@ from .windows_group_reservation import load, need, private, record, write
 
 SCOPE = 'local_evaluation_ten_workers_v1'
 PROFILE = 'local-evaluation-ten-native-1GiB-v1'
-PROTOCOL = 'P6-all-spans-local-m4-evaluation-v2'
+PROTOCOL = 'P6-all-spans-local-m4-evaluation-v3'
 PREFIX = 'P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
 GIB = 1024**3
 
@@ -82,7 +82,8 @@ def binding_valid(binding_path, spec, seal, *, expected_condition=None):
     ten = control.checked_record(binding['ten_control_pointer'])
     need(binding['ten_control_pointer'] == config['group_control_admission']['control_pointer'],
          'local_group_bound_control_pointer_disagrees')
-    admitted = control.verify_control(data, source, spec['source_root_commit'], seal, ten)
+    admitted = control._verify_control(data, source, spec['source_root_commit'], seal, ten,
+        control_root_commit=config['group_control_admission']['control_root_commit'])
     return admitted, binding
 
 
