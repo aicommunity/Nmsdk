@@ -1,0 +1,608 @@
+{
+  "UTC": "2026-12-01T16:23:12.272021+00:00",
+  "kind": "timelearner_parallel_capacity_research",
+  "new_concurrency_admission_implemented": false,
+  "parallel_native_throughput_measured": false,
+  "recommendations_are_initial_estimates": true,
+  "reviewed_sources": [
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\App\\NeuroModelerConsole\\main.cpp",
+      "sha256": "67bf322246265c5ec98d5c62c54dffb1e3d7cdcfb97ad9f583eb2c83f3db6098",
+      "size": 38905
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Scripts\\StructTrain\\TimeLearner\\windows_process.py",
+      "sha256": "1c6d47dfd88c5988bee47b2c7693d760fa7b7ec55c5e2b04866c836b467e5147",
+      "size": 22163
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Scripts\\StructTrain\\TimeLearner\\resource_reservations.py",
+      "sha256": "9bb5de7f4e5b6148b11eb8028f3048530280d5289e9ce90fad48d788cbf2254c",
+      "size": 36065
+    }
+  ],
+  "running_jobs_modified": false,
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_root_commit": "103d6a5ee63b22042244fea614b1da419a372b85",
+  "workers": [
+    {
+      "UTC": "2026-12-01T16:05:12.537119+00:00",
+      "cpu": {
+        "CPU(s):": "8",
+        "Core(s) per socket:": "4",
+        "Model name:": "Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz",
+        "Socket(s):": "1",
+        "Thread(s) per core:": "2"
+      },
+      "disks": [
+        {
+          "free": 2210381824,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sda3",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user/timelearner-refactor",
+          "total": 502390513664
+        },
+        {
+          "free": 2210381824,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sda3",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user",
+          "total": 502390513664
+        },
+        {
+          "free": 1877942108160,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk2tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.15/E",
+                "target": "/mnt/disk2tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        },
+        {
+          "free": 8936325120,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.17/disk4tb",
+                "target": "/mnt/disk4tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+          "total": 3936820731904
+        }
+      ],
+      "io": {
+        "UTC": "2026-12-01T16:16:55.801413+00:00",
+        "cpu_iowait_percent": 0.0,
+        "local_disks": [
+          {
+            "busy_percent": 0.0,
+            "device": "sda",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.0
+          }
+        ],
+        "parallel_throughput_benchmark": false,
+        "pressure": {
+          "cpu": "some avg10=0.00 avg60=0.00 avg300=0.00 total=147573136503\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=139592580563\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=112777385672",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=523712773\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=402590343"
+        },
+        "sample_seconds": 1.0011689346283674,
+        "vm_delta": {
+          "pgmajfault": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      },
+      "memory": {
+        "MemAvailable": 29373693952,
+        "MemTotal": 33520996352,
+        "SwapFree": 75210752,
+        "SwapTotal": 2147479552
+      },
+      "registry": {
+        "capacity": {
+          "disk_bytes": 15032385536,
+          "memory_bytes": 25769803776,
+          "slots": 1
+        },
+        "held": [],
+        "reserved": {
+          "disk_bytes": 0,
+          "memory_bytes": 0,
+          "slots": 0
+        }
+      },
+      "worker": "Elder"
+    },
+    {
+      "UTC": "2026-12-01T16:05:11.389093+00:00",
+      "cpu": {
+        "CPU(s):": "12",
+        "Core(s) per socket:": "6",
+        "Model name:": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+        "Socket(s):": "1",
+        "Thread(s) per core:": "2"
+      },
+      "disks": [
+        {
+          "free": 8936325120,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sda",
+                "target": "/media/user/Data"
+              }
+            ]
+          },
+          "path": "/media/user/Data/TimeLearnerRefactor",
+          "total": 3936820731904
+        },
+        {
+          "free": 98952261632,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sdb2",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user",
+          "total": 243885932544
+        },
+        {
+          "free": 1877942108160,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk2tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.15/E",
+                "target": "/mnt/disk2tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        }
+      ],
+      "io": {
+        "UTC": "2026-12-01T16:16:54.469412+00:00",
+        "cpu_iowait_percent": 0.0,
+        "local_disks": [
+          {
+            "busy_percent": 0.0,
+            "device": "sda",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.0
+          },
+          {
+            "busy_percent": 0.0,
+            "device": "sdb",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.0
+          }
+        ],
+        "parallel_throughput_benchmark": false,
+        "pressure": {
+          "cpu": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19087019665\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=25651219985\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=24124590490",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=365789748\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=352985300"
+        },
+        "sample_seconds": 1.0004900638014078,
+        "vm_delta": {
+          "pgmajfault": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      },
+      "memory": {
+        "MemAvailable": 44587794432,
+        "MemTotal": 50436325376,
+        "SwapFree": 2060890112,
+        "SwapTotal": 8589930496
+      },
+      "registry": {
+        "capacity": {
+          "disk_bytes": 34359738368,
+          "memory_bytes": 34359738368,
+          "slots": 1
+        },
+        "held": [
+          {
+            "demands": {
+              "disk_bytes": 67108864,
+              "memory_bytes": 10737418240,
+              "slots": 1
+            },
+            "job_id": "classic-rs-tau-cquarter-cadence32-m40-20261201",
+            "state": "held"
+          }
+        ],
+        "reserved": {
+          "disk_bytes": 67108864,
+          "memory_bytes": 10737418240,
+          "slots": 1
+        }
+      },
+      "worker": "M40"
+    },
+    {
+      "UTC": "2026-12-01T16:05:09.541149+00:00",
+      "cpu": {
+        "CPU(s):": "32",
+        "Core(s) per socket:": "16",
+        "Model name:": "Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz",
+        "Socket(s):": "1",
+        "Thread(s) per core:": "2"
+      },
+      "disks": [
+        {
+          "free": 110301528064,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sda3",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user/Nmsdk-experiments",
+          "total": 982818799616
+        },
+        {
+          "free": 110301528064,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sda3",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user",
+          "total": 982818799616
+        },
+        {
+          "free": 1877942108160,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk2tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.15/E",
+                "target": "/mnt/disk2tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        },
+        {
+          "free": 8936325120,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk4tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.17/disk4tb",
+                "target": "/mnt/disk4tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+          "total": 3936820731904
+        }
+      ],
+      "io": {
+        "UTC": "2026-12-01T16:16:54.031586+00:00",
+        "cpu_iowait_percent": 0.0,
+        "local_disks": [
+          {
+            "busy_percent": 0.9980221926263826,
+            "device": "sda",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.011695572569840421
+          }
+        ],
+        "parallel_throughput_benchmark": false,
+        "pressure": {
+          "cpu": "some avg10=0.00 avg60=0.00 avg300=0.00 total=21226826675\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1284502032\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1222746235",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=11771318\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=11452111"
+        },
+        "sample_seconds": 1.001981726847589,
+        "vm_delta": {
+          "pgmajfault": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      },
+      "memory": {
+        "MemAvailable": 35247755264,
+        "MemTotal": 67253485568,
+        "SwapFree": 155648,
+        "SwapTotal": 2147479552
+      },
+      "registry": {
+        "capacity": {
+          "disk_bytes": 17179869184,
+          "memory_bytes": 17179869184,
+          "slots": 1
+        },
+        "held": [
+          {
+            "demands": {
+              "disk_bytes": 12952010752,
+              "memory_bytes": 10737418240,
+              "slots": 1
+            },
+            "job_id": "branch-rs-tau-cquarter-cadence32-jump12-20261201",
+            "state": "held"
+          }
+        ],
+        "reserved": {
+          "disk_bytes": 12952010752,
+          "memory_bytes": 10737418240,
+          "slots": 1
+        }
+      },
+      "worker": "Jump12"
+    },
+    {
+      "UTC": "2026-12-01T16:05:10.950771+00:00",
+      "cpu": {
+        "CPU(s):": "4",
+        "Core(s) per socket:": "4",
+        "Model name:": "Intel(R) Core(TM) i5-3570 CPU @ 3.40GHz",
+        "Socket(s):": "1",
+        "Thread(s) per core:": "1"
+      },
+      "disks": [
+        {
+          "free": 142943182848,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sdb2",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user/Nmsdk-experiments",
+          "total": 502392610816
+        },
+        {
+          "free": 142943182848,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "ext4",
+                "source": "/dev/sdb2",
+                "target": "/"
+              }
+            ]
+          },
+          "path": "/home/user",
+          "total": 502392610816
+        },
+        {
+          "free": 1877942108160,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk2tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.15/E",
+                "target": "/mnt/disk2tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+          "total": 2000397791232
+        },
+        {
+          "free": 8936325120,
+          "mount": {
+            "filesystems": [
+              {
+                "fstype": "autofs",
+                "source": "systemd-1",
+                "target": "/mnt/disk4tb"
+              },
+              {
+                "fstype": "cifs",
+                "source": "//10.245.1.17/disk4tb",
+                "target": "/mnt/disk4tb"
+              }
+            ]
+          },
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+          "total": 3936820731904
+        }
+      ],
+      "io": {
+        "UTC": "2026-12-01T16:16:54.545549+00:00",
+        "cpu_iowait_percent": 1.272264631043257,
+        "local_disks": [
+          {
+            "busy_percent": 0.0,
+            "device": "sda",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.0
+          },
+          {
+            "busy_percent": 0.0,
+            "device": "sdb",
+            "read_MiB_s": 0.0,
+            "write_MiB_s": 0.0
+          }
+        ],
+        "parallel_throughput_benchmark": false,
+        "pressure": {
+          "cpu": "some avg10=8.23 avg60=7.19 avg300=7.04 total=58538197976\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "io": "some avg10=0.38 avg60=0.40 avg300=0.46 total=12733520195\nfull avg10=0.07 avg60=0.11 avg300=0.15 total=11024251905",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49547388\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=46824736"
+        },
+        "sample_seconds": 1.0014439248479903,
+        "vm_delta": {
+          "pgmajfault": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      },
+      "memory": {
+        "MemAvailable": 15794561024,
+        "MemTotal": 33551585280,
+        "SwapFree": 268693504,
+        "SwapTotal": 2147479552
+      },
+      "registry": {
+        "capacity": {
+          "disk_bytes": 25769803776,
+          "memory_bytes": 17179869184,
+          "slots": 1
+        },
+        "held": [
+          {
+            "demands": {
+              "disk_bytes": 12952010752,
+              "memory_bytes": 10737418240,
+              "slots": 1
+            },
+            "job_id": "classic-ns-tau-cquarter-cadence32-worker4-20261201",
+            "state": "held"
+          }
+        ],
+        "reserved": {
+          "disk_bytes": 12952010752,
+          "memory_bytes": 10737418240,
+          "slots": 1
+        }
+      },
+      "worker": "Worker4"
+    },
+    {
+      "UTC": "2026-12-01T16:11:18.597851+00:00",
+      "controller_live": false,
+      "disk": {
+        "free_bytes": 863553605632,
+        "path": "C:\\Projects\\TimeLearnerWorker",
+        "total_bytes": 2047237681152
+      },
+      "host_lock": "C:\\Projects\\TimeLearnerWorker\\locks\\worker.lock",
+      "resources": {
+        "available_ram_bytes": 18632843264,
+        "cpu": [
+          {
+            "Name": "AMD Ryzen 7 5825U with Radeon Graphics         ",
+            "NumberOfCores": 8,
+            "NumberOfLogicalProcessors": 16
+          }
+        ],
+        "native": [],
+        "total_ram_bytes": 32107872256
+      },
+      "task": {
+        "instances": 0,
+        "last_result": 1,
+        "state": 3
+      },
+      "terminal_files": {
+        "failure.json": {
+          "controller_execution": null,
+          "execution": null,
+          "new_cold_Train_attempts": null,
+          "reason": "KeyError('runtime_provenance')"
+        }
+      },
+      "worker": "Win14"
+    },
+    {
+      "UTC": "2026-12-01T16:11:25.766842+00:00",
+      "controller_live": false,
+      "disk": {
+        "free_bytes": 445242724352,
+        "path": "D:\\Projects\\TimeLearnerWorker",
+        "total_bytes": 510769754112
+      },
+      "host_lock": "D:\\Projects\\TimeLearnerWorker\\locks\\worker.lock",
+      "resources": {
+        "available_ram_bytes": 23683362816,
+        "cpu": [
+          {
+            "Name": "AMD Ryzen 7 5800U with Radeon Graphics         ",
+            "NumberOfCores": 8,
+            "NumberOfLogicalProcessors": 16
+          }
+        ],
+        "native": [],
+        "total_ram_bytes": 33718480896
+      },
+      "task": {
+        "instances": 0,
+        "last_result": 0,
+        "state": 3
+      },
+      "terminal_files": {
+        "terminal.json": {
+          "controller_execution": null,
+          "execution": "completed",
+          "new_cold_Train_attempts": 2,
+          "reason": null
+        }
+      },
+      "worker": "Win8"
+    }
+  ]
+}
