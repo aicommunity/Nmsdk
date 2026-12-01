@@ -44,12 +44,21 @@ def physical_trial_title(observation):
     return labels[label]+' · '+policies[policy]+' · '+(values+' мс' if values else 'один импульс')
 
 
+def response_label(response, stimulus_times, spike_times):
+    """Describe a trial classification without hiding pre-completion events."""
+    from ..native_evidence import after, require
+    labels={'TP':'Целевой ответ в заданном окне','FP':'Ложное срабатывание',
+            'TN':'Правильное отклонение','FN':'Пропуск целевого паттерна'}
+    require(response in labels and bool(stimulus_times), 'figure_response_timing_required')
+    if response == 'TP' and any(after(stimulus_times[-1],t) for t in spike_times):
+        return 'Целевой ответ; есть преждевременный выход'
+    return labels[response]
+
+
 def _index(output, records, *, observation_root=None):
     from ..native_evidence import require
     output = Path(output).resolve(strict=True)
     root = Path(observation_root if observation_root is not None else output.parent).resolve(strict=True)
-    response_ru={'TP':'Правильное обнаружение','FP':'Ложное срабатывание',
-                 'TN':'Правильное отклонение','FN':'Пропуск целевого паттерна'}
     sections=[];sources=[]
     for i,row in enumerate(records,1):
         positive=next(p['name'] for p in row['positive_full_view']['files'] if p['name'].endswith('.png'))
@@ -70,7 +79,8 @@ def _index(output, records, *, observation_root=None):
             'в моменты '+stimuli+' с от первого зарегистрированного входа. '+events+' '+
             'Полное окно сохраняет поздние отклики; шкала положительного потенциала одинакова '+
             'для одного участка во всех показанных паттернах этого примера.')
-        caption='Рисунок '+str(i)+' — '+response_ru[row['response']]+' паттерна '+row['sample_id']
+        label=response_label(row['response'],row['relative_stimulus_times'],spikes)
+        caption='Рисунок '+str(i)+' — '+label+' · '+row['sample_id']
         if spikes:
             delta=spikes[0]-row['relative_stimulus_times'][-1]
             relation=('через '+format(delta*1000,'.8g')+' мс после последнего входного импульса'
@@ -88,7 +98,9 @@ def _index(output, records, *, observation_root=None):
         else:
             analysis+=('Впервые наибольшие записанные потенциалы участков достигнуты в моменты '+maxima+
                        '. Времена отсчитаны от первого входного импульса. ')
-        analysis+='Результат по принятому в опыте критерию: '+response_ru[row['response']].lower()+'.'
+        analysis+='Результат по принятому в опыте критерию: '+label.lower()+'.'
+        if row['response']=='TP' and 'преждевременный' in label:
+            analysis+=' Оконный целевой ответ сопровождается выходом до завершения паттерна; это отдельное ограничение временной избирательности.'
         sections.append('<section><h2>'+html.escape(row['title'])+'</h2><p>'+html.escape(description)+
             '</p><figure><a href="'+positive+'"><img src="'+positive+
             '" alt="Потенциалы участков сомы с входными импульсами"></a><figcaption>'+html.escape(caption)+
@@ -207,8 +219,6 @@ def render(specification, output, *, matplotlib_libs=None):
         prepared.append((row,observation,times,potentials,stimuli,spikes,begin-onset,end-onset))
     output.mkdir(parents=True)
     records=[]
-    response_ru={'TP':'Правильное обнаружение','FP':'Ложное срабатывание',
-                 'TN':'Правильное отклонение','FN':'Пропуск целевого паттерна'}
     style={'font.family':'DejaVu Sans','font.size':10.5,'axes.titlesize':10.5,
            'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,
            'svg.fonttype':'none','savefig.facecolor':'white'}
@@ -218,7 +228,7 @@ def render(specification, output, *, matplotlib_libs=None):
             count=len(potentials)
             heading = [part for line in row['title'].splitlines()
                        for part in textwrap.wrap(line, width=66, break_on_hyphens=False)]
-            heading.append(response_ru[row['response']])
+            heading.append(response_label(row['response'],stimuli,spikes))
             extra_header = .2 * max(0, len(heading)-2)
             height=max(3.,1.7*count+.6) + extra_header
             fig,axes=plt.subplots(count,2,figsize=(6.35,height),squeeze=False)
