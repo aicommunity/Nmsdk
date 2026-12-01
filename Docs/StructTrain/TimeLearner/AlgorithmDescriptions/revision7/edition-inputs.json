@@ -1,0 +1,182 @@
+{
+  "kind": "timelearner_algorithm_reports_edition_inputs",
+  "schema_version": 1,
+  "edition": 7,
+  "status": "authoring",
+  "both_topologies_required": true,
+  "full_algorithm_descriptions_required": true,
+  "families": [
+    "geometry_and_synapse_count",
+    "geometry_and_tip_resistance",
+    "optional_capacitance_adjustment"
+  ],
+  "complete_historical_family_inventory": false,
+  "mathematical_method_source": "RecognitionProtocol.ru.md",
+  "format_profile": "../gost-next-edition-profile.json",
+  "previous_dated_recipe_preserved": "../revision6/recipe.json",
+  "method_diagrams_and_UML_required": true,
+  "all_pages_must_be_rendered_and_reviewed": true,
+  "DOCX_built": false,
+  "released": false,
+  "new_cases": [
+    {
+      "id": "classic-rs-cquarter-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_tip_resistance",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "lengths": [
+        241,
+        201,
+        121,
+        1
+      ],
+      "tip_resistance_ohms": [
+        8090169.943749473,
+        8090169.943749473,
+        8090169.943749473,
+        86000000
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.018309197125642718,
+      "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+      "source_training_outcome": "budget_exhausted",
+      "joint_training_tolerances_verified": false,
+      "specific_training_limit_for_narrative_verified": false,
+      "original24_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
+      "original24_catalogue_sha256": "4e0dff95515a2ae1b37f31886bb1d2b6acc2c0b39b3f2674eba2eb0acc61aa30",
+      "additional_panel_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary.json",
+      "additional_panel_catalogue_sha256": "cb5b88683b8307b2ff4a952b9a71444ec0d8a984464b03f397e1228e46e5dfea",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "additional_panel_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025
+    },
+    {
+      "id": "branch-rs-cquarter-20261201",
+      "topology": "Branch",
+      "family": "geometry_and_tip_resistance",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "attach_positions": [
+        238,
+        199,
+        121,
+        1
+      ],
+      "tip_resistance_ohms": [
+        8090169.943749473,
+        8090169.943749473,
+        8090169.943749473,
+        86000000
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.07104421360862034,
+      "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+      "source_training_outcome": "unknown_after_external_timeout",
+      "external_source_wall_limit_seconds": 33000,
+      "source_Train_not_promoted_by_recognition": true,
+      "joint_training_tolerances_verified": false,
+      "original24_catalogue": "experiments/2026-12-01/Jump12-BranchRs-candidate24-actual-DATA-24-primary-20261201.json",
+      "original24_catalogue_sha256": "1491b2743870267ba60a5e54b7c8fd1dc8d0b390df5a0295efc4fb0839d6ffd7",
+      "additional_panel_catalogue": "experiments/2026-12-01/Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary.json",
+      "additional_panel_catalogue_sha256": "b5ca6564da6011056fde5fb931cd2fa9a7df21432fe0bdeaf9c9b00ad746e2d6",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "additional_panel_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "original_nonspiking_target_minus_highest_foil": 0.0003761533173041176
+    },
+    {
+      "id": "classic-ns-cquarter-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "threshold": 0.013793543688814955,
+      "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "source_training_outcome": "budget_exhausted",
+      "joint_training_tolerances_verified": false,
+      "morphology_readback_pending": true,
+      "complete_primary_catalogue": "experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "complete_primary_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "additional_negatives_not_yet_tested": true
+    }
+  ],
+  "figure_requirements_per_case": {
+    "original_frozen_trials": 8,
+    "additional_foils": 7,
+    "repeated_target_controls": 1,
+    "soma_and_LT_are_separate_recorded_channels": true,
+    "actual_inputs_and_actual_LT_events": true,
+    "complete_window_and_positive_range": true,
+    "native_grid_detail": true,
+    "matrices_are_not_independent_positive_classes": true
+  },
+  "evidence": [
+    "../../GoalProgress-20261201-FrozenCadence32.json",
+    "../../FrozenCadenceStarted-20261201.json",
+    "../../GoalProgress-20261201-ClassicNs-And-LT.json"
+  ],
+  "still_required": [
+    "Review current algorithm source and all inherited v6 mathematical claims",
+    "Complete the inventory of qualifying historical Ns and Rs families",
+    "Integrate both full manuscripts with formulas flowcharts and UML",
+    "Generate all required original and additional response pages",
+    "Render and inspect every page of both DOCX files",
+    "Complete scientific and GOST editorial acceptance"
+  ],
+  "training_method_source": "TrainingFamilies.ru.md",
+  "training_method_source_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "training_method_source_review_scope": [
+    "BoundedTraining config candidate ranking and cyclic traversal",
+    "Fresh anchor and input measurement residuals with plateau endpoints",
+    "Measured Ns count proposals repeats and quantization",
+    "Measured Rs proposals and per-input bounds",
+    "Optional C baseline and topology restrictions"
+  ]
+}
