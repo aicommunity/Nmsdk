@@ -1,4 +1,4 @@
-"""Collect a completed32-case cadence run onto the explicitly identified Data2.
+"""Collect a finite closed cadence/order study onto the identified Data2.
 
 No Native is launched, no original file is deleted, no scientific verdict is
 inferred from successful storage. The existing production collector verifies
@@ -25,10 +25,32 @@ def write(p,v):
     with Path(p).open('x',encoding='utf-8')as f:json.dump(v,f,indent=2,allow_nan=False);f.write('\n')
 
 
+def completed_rows(q,terminal):
+    require(terminal['execution']=='completed' and terminal['validity']=='valid',
+        'cadence_data2_archive_source_not_completed')
+    if q['schema_version']==1:
+        rows=terminal['rows']
+        require(terminal['completed_cases']==len(rows)==32,'cadence_data2_archive_complete32_required')
+        return rows
+    require(q['schema_version']==2 and q['source_protocol']=='balanced_orders' and
+        type(q['expected_case_ids'])is list and len(q['expected_case_ids'])==len(set(q['expected_case_ids']))==16,
+        'cadence_data2_archive_balanced_case_declaration')
+    rows=terminal['cases']
+    require(terminal['completed_cases']==len(rows)==16 and terminal['observations']==128 and
+        {r['case_id']for r in rows}==set(q['expected_case_ids']) and
+        all(r['execution']=='completed' and r['validity']=='valid' and len(r['timing']['trials'])==8 and
+            r['design']['protocol_id']=='frozen_eight_pattern_predecessor_balanced_order_and_reset_v1' and
+            r['model_revision']==q['model_revision'] and r['threshold']==q['threshold'] and
+            r['source_training_outcome']==terminal['original_training_outcome']for r in rows),
+        'cadence_data2_archive_balanced_source_incomplete_or_changed')
+    return rows
+
+
 def run(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B==Path('/home/user/Nmsdk-experiments') and C==B/'requests'/q['job_id'] and
-        A.is_relative_to(B) and not O.exists() and q['kind']=='timelearner_closed_cadence_Data2_archive' and q['schema_version']==1,
+        A.is_relative_to(B) and not O.exists() and q['kind']=='timelearner_closed_cadence_Data2_archive' and
+        type(q['schema_version'])is int and q['schema_version']in (1,2),
         'cadence_data2_archive_owned_scope')
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.runtime import file_record
@@ -42,8 +64,18 @@ def run(request):
     require(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cadence_data2_archive_worker_changed')
     S=Path(q['source']);require(S.parent==B/'readbacks' and S!=O and file_record(S/'terminal.json')==q['source_terminal'],
         'cadence_data2_archive_exact_source')
-    terminal=load(S/'terminal.json');require(terminal['execution']=='completed' and terminal['validity']=='valid' and
-        terminal['completed_cases']==len(terminal['rows'])==32,'cadence_data2_archive_complete32_required')
+    terminal=load(S/'terminal.json');rows=completed_rows(q,terminal)
+    directories=[S];frozen_inputs=B/'readbacks'/('captured-inputs-'+q['job_id'])
+    if q['schema_version']==2:
+        for row in rows:
+            parent=Path(row['native_manifest']['path']).parent.parent.parent
+            require(parent.parent==B/'readbacks','cadence_data2_archive_case_outside_owned_roots')
+            if parent not in directories:directories.append(parent)
+        require(len(directories)<=2 and set(map(str,directories))==set(q['source_directories']),
+            'cadence_data2_archive_explicit_source_roots_changed')
+        require(not frozen_inputs.exists() and type(q['control_repositories'])is list and
+            1<=len(q['control_repositories'])<=4 and type(q['auxiliary_records'])is list,
+            'cadence_data2_archive_frozen_input_declaration')
     owner=load(S/'owner.json')
     try:
         fields=Path('/proc',str(owner['pid']),'stat').read_text().rsplit(') ',1)[1].split()
@@ -63,7 +95,7 @@ def run(request):
         'cadence_data2_archive_bounded_request')
     O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]))
     log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
-    before=_source_snapshot(A,q['actor_commit']);lease=data_lease=None;done=threading.Event();errors=[];thread=None
+    before=_source_snapshot(A,q['actor_commit']);lease=data_lease=main_lease=None;done=threading.Event();errors=[];thread=None
     main=Reservations.open_existing(B/'resource-reservations.sqlite3')
     io_pool=Reservations(B/'closed-cadence-data2-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
     data_pool=Reservations(B/'closed-cadence-data2-volume-20261201.sqlite3',capacity=dict(disk_bytes=q['maximum_data_bytes']),disk_root=data)
@@ -74,43 +106,98 @@ def run(request):
             'cadence_data2_archive_combined_host_budget')
         require(shutil.disk_usage(B).free>=32*1024**3 and shutil.disk_usage(data).free>=64*1024**3 and
             shutil.disk_usage(nas).free>=8*1024**3+16*1024**2,'cadence_data2_archive_free_floor')
-        require(_allocated_output_bytes(O)<=q['maximum_local_output_bytes'] and
+        require(_allocated_output_bytes(O)+(0 if not frozen_inputs.exists()else _allocated_output_bytes(frozen_inputs))<=q['maximum_local_output_bytes'] and
             (not cache.exists()or _allocated_output_bytes(cache)<=q['maximum_archive_bytes']+64*1024**2),
             'cadence_data2_archive_output_limit')
     try:
+        if q['schema_version']==2:
+            from Scripts.StructTrain.TimeLearner.resource_reservations import ReservationError,coalesce_resource_requests
+            require(type(q['maximum_wait_seconds'])is int and 0<q['maximum_wait_seconds']<=172800,
+                'cadence_data2_archive_wait_bound')
+            waiting=time.monotonic()
+            while True:
+                require(not(C/'cancel.request').exists() and time.monotonic()-waiting<q['maximum_wait_seconds'],
+                    'cadence_data2_archive_wait_budget_or_cancel')
+                try:
+                    main_lease=main.reserve(q['job_id'],coalesce_resource_requests([
+                        *[dict(path=str(p),access='read')for p in directories+[A,C]],dict(path=str(O),access='write'),
+                        dict(path=str(frozen_inputs),access='write')]),
+                        ttl_seconds=1200,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
+                    break
+                except ReservationError as error:
+                    if str(error)not in ('reservation_capacity_exhausted','reservation_resource_conflict'):raise
+                    time.sleep(5)
+            write(O/'main-reservation.json',main_lease)
         guard();require(shutil.disk_usage(data).free>=64*1024**3+q['maximum_data_bytes'],'cadence_data2_archive_data_admission')
-        lease=io_pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(S,'read'),(A,'read'),(C,'read'),(O,'write')]],
+        lease=io_pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [*[(p,'read')for p in directories],(A,'read'),(C,'read'),(O,'write')]],
             ttl_seconds=1200,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
         data_lease=data_pool.reserve(q['job_id'],[dict(path=str(cache),access='write'),dict(path=str(data/'archive'),access='write')],
             ttl_seconds=1200,demands=dict(disk_bytes=q['maximum_data_bytes']))
         write(O/'reservations.json',dict(local=lease,data=data_lease))
         def watch():
             while not done.wait(5):
-                try:io_pool.heartbeat(lease['token'],ttl_seconds=1200);data_pool.heartbeat(data_lease['token'],ttl_seconds=1200);guard()
+                try:
+                    io_pool.heartbeat(lease['token'],ttl_seconds=1200);data_pool.heartbeat(data_lease['token'],ttl_seconds=1200)
+                    if main_lease is not None:main.heartbeat(main_lease['token'],ttl_seconds=1200)
+                    guard()
                 except BaseException as e:errors.append(str(e));_thread.interrupt_main();return
         thread=threading.Thread(target=watch,daemon=True);thread.start()
-        results=list(S.glob('*-result.json'));require(len(results)==32,'cadence_data2_archive_result_set')
+        if q['schema_version']==2:
+            frozen_inputs.mkdir();captured=[]
+            for index,entry in enumerate(q['control_repositories']):
+                repository=Path(entry['path'])
+                require(repository.parent==B/'requests' and repository!=C,'cadence_data2_archive_control_scope')
+                actual=subprocess.check_output(['git','-C',str(repository),'rev-parse','HEAD'],text=True).strip()
+                require(actual==entry['commit'],'cadence_data2_archive_control_HEAD_changed')
+                subprocess.run(['git','-C',str(repository),'diff','--quiet','HEAD','--'],check=True,capture_output=True)
+                packed=subprocess.check_output(['git','-C',str(repository),'pack-objects','--revs','--stdout'],input=(actual+'\n').encode())
+                require(len(packed)<=4*1024**2,'cadence_data2_archive_control_pack_bound')
+                path=frozen_inputs/('control-'+str(index)+'.pack');path.write_bytes(packed)
+                captured.append(dict(role='exact_control_Git_pack',source=entry,file=file_record(path)))
+            for index,record in enumerate(q['auxiliary_records']):
+                source=Path(record['path'])
+                require(source.is_relative_to(B/'readbacks') and record['size']<=2*1024**2 and
+                    file_record(source)==record,'cadence_data2_archive_auxiliary_record_changed')
+                path=frozen_inputs/('auxiliary-'+str(index)+'-'+source.name);path.write_bytes(source.read_bytes())
+                require(file_record(path)['sha256']==record['sha256'] and file_record(source)==record,
+                    'cadence_data2_archive_auxiliary_copy_changed')
+                captured.append(dict(role='retained_auxiliary_evidence',source=record,file=file_record(path)))
+            write(frozen_inputs/'captured-sources.json',dict(records=captured,original_files_modified=False,new_Native_calls=0))
+            directories.append(frozen_inputs);guard()
+        results=list(S.glob('*-result.json'));require(len(results)==len(rows),'cadence_data2_archive_result_set')
         for p in results:
             row=load(p);require(file_record(Path(row['native_manifest']['path']))==row['native_manifest'],
                 'cadence_data2_archive_source_manifest_changed')
         units=[]
-        for p in sorted(S.rglob('owned-unit.json')):
+        for p in sorted(p for directory in directories for p in directory.rglob('owned-unit.json')):
             observed=inspect(p.parent);require(observed['all_processes_closed'],'cadence_data2_archive_live_child')
             units.append(dict(directory=str(p.parent),binding=observed['binding']))
-        require(len(units)==32,'cadence_data2_archive_expected_Native_groups')
-        inventory=snapshot(S.parent,[S.name]);regular=inventory['regular'][S.name];links=inventory['links'][S.name]
-        require(sum(r['bytes']for r in regular.values())<=q['maximum_source_bytes'],'cadence_data2_archive_source_limit')
+        require(len(units)==32,'cadence_data2_archive_expected_bound_groups')
+        inventory=snapshot(S.parent,[p.name for p in directories]);roots=[]
+        for index,directory in enumerate(directories):
+            regular=inventory['regular'][directory.name];links=inventory['links'][directory.name]
+            roots.append(dict(directory=str(directory),prefix=('cadence'if index==0 else'captured-inputs'if directory==frozen_inputs else'reused-original'),
+                files={n:{k:r[k]for k in ['bytes','sha256']}for n,r in regular.items()},links=links))
+        require(sum(r['bytes']for root in roots for r in root['files'].values())<=q['maximum_source_bytes'],
+            'cadence_data2_archive_source_limit')
         manifest=dict(kind='timelearner_closed_primary_bundle',schema_version=1,base=str(B),
-            roots=[dict(directory=str(S),prefix='cadence',files={n:{k:r[k]for k in ['bytes','sha256']}for n,r in regular.items()},links=links)],
+            roots=roots,
             closed_units=units,bounds=dict(maximum_file_bytes=512*1024**2,maximum_total_bytes=q['maximum_source_bytes'],
                 maximum_archive_bytes=q['maximum_archive_bytes']),scientific_verdict=None)
         write(O/'collection-manifest.json',manifest);cache.parent.mkdir(parents=True,exist_ok=True)
         bundle=collect(manifest,cache,guard,lambda name,value:write(O/name,value));guard()
         references={p.name:store_data2(p,data)for p in [cache/'primary.tar.xz',cache/'bundle.json',O/'primary-bundle-proof.json',O/'collection-manifest.json']}
-        catalogue=dict(kind='timelearner_closed_frozen_cadence_primary',schema_version=2,storage='explicit_Data2_schema2_objects',
-            complete_conditions=32,complete_observations=256,logical_members=len(bundle['members']),objects=references,
+        catalogue_rows=[]
+        for row in rows:
+            copy=dict(row);native=Path(row['native_manifest']['path']).parent/'native'
+            root=next(r for r in roots if native.is_relative_to(Path(r['directory'])))
+            copy['native_member_prefix']=root['prefix']+'/'+native.relative_to(Path(root['directory'])).as_posix()
+            catalogue_rows.append(copy)
+        catalogue=dict(kind='timelearner_closed_frozen_cadence_primary'if q['schema_version']==1 else'timelearner_closed_frozen_orders_primary',
+            schema_version=2,storage='explicit_Data2_schema2_objects',
+            complete_conditions=len(rows),complete_observations=8*len(rows),logical_members=len(bundle['members']),objects=references,
             source_terminal=q['source_terminal'],source_training_outcome=terminal['original_training_outcome'],
-            model_revision=terminal['model_revision'],rows=terminal['rows'],new_Train=False,new_Native_calls=0,
+            model_revision=terminal['model_revision']if q['schema_version']==1 else q['model_revision'],rows=catalogue_rows,new_Train=False,new_Native_calls=0,
             independent_primary_reader_complete=False,temporal_figures_complete=False,scientific_verdict=None)
         write_json_record(O/'catalogue.json',catalogue,output_root=O);catalogue_reference=store(O/'catalogue.json',nas)
         target=nas/'experiments/2026-12-01'/(q['job_id']+'.json')
@@ -128,6 +215,7 @@ def run(request):
         if thread is not None:thread.join(timeout=10)
         if data_lease is not None:data_pool.release(data_lease['token'],note='Owned archive writer closed; sources and proof files retained.')
         if lease is not None:io_pool.release(lease['token'],note='I/O only; no Native launched or source deleted.')
+        if main_lease is not None:main.release(main_lease['token'],note='Exclusive archive batch closed; all original scientific files retained.')
 
 
 def main(argv=None):
