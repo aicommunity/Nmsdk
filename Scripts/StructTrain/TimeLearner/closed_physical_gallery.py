@@ -19,9 +19,9 @@ from .runtime import file_record
 
 
 def _write(path, value):
-    with Path(path).open('x', encoding='utf-8') as stream:
-        json.dump(value, stream, ensure_ascii=False, indent=2, allow_nan=False)
-        stream.write('\n')
+    from .generated_metadata import write_json_record
+    path=Path(path)
+    write_json_record(path,value,output_root=path.parent)
 
 
 def _identifier(value):
@@ -137,8 +137,8 @@ def prepare(plan_path, output):
                 title=case['context_title']+'\n'+title
             name = case['id']+'-'+str(index)+'.json'
             target = output/'primary'/name
-            shutil.copyfile(source, target)
-            copied = file_record(target)
+            from .generated_metadata import _write_new_encoded_json_record
+            copied = _write_new_encoded_json_record(target,source.read_bytes(),output_root=target.parent)['file']
             require((copied['size'], copied['sha256']) == (record['size'], record['sha256']),
                     'closed_gallery_observation_copy_changed')
             records.append(dict(id=case['id']+'-'+str(index), case_id=case['scale_group'], title=title,
