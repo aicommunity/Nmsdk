@@ -78,6 +78,7 @@ def main():
         own += [NATIVE_PROTOCOL,'Docs/StructTrain/AxoneTimeLearner/NativeGroupAdmissionProtocol.ru.md']
     if args.native_group_control:
         own += [SCRIPTS+n for n in ('native_group_control_gate.py','native_group_control_source.py',
+            'main_capacity.py','main_execution_budget.py',
             'test_native_group_control_gate.py','run_native_group_control_slot.py','Run-Server15NativeGroupControl.py',
             'Analyze-Server15NativeGroupControl.py','Analyze-Server15LocalFeedbackM4Control.py',
             'Validate-Server15NativeGroupControl.ps1','Launch-Server15NativeGroupControl.ps1')]
