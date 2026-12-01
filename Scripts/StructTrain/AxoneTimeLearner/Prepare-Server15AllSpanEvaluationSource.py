@@ -224,7 +224,8 @@ def main():
             if a.matrix_checks:inventory.append(('test_local_evaluation_batch.py',16))
             if a.group_admission_checks:
                 local_group=out/'local-group-tests';local_group.mkdir()
-                native_group=out/'native-group-tests';native_group.mkdir()
+                native_group=DATA/'Experiments'/('p6ga-'+a.root_commit[:8]+'-01')
+                need(not native_group.exists(),'local_group_fresh_kernel_fixture_root');native_group.mkdir()
                 env.update(AXONE_LOCAL_GROUP_TEST_ROOT=str(local_group),AXONE_NATIVE_GROUP_ADMISSION_TEST_ROOT=str(native_group),
                     AXONE_MAIN_PHASE_SOURCE_ROOT=str(source))
                 inventory += [('test_local_evaluation_group_admission.py',22),('test_main_group_admission.py',24),
