@@ -7,18 +7,19 @@ param(
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne 'a16b2b379b7cb94056fd13ede31e706222ae2290'){throw 'Preserve the qualified P6 branch 81 scientific source'}
+if($RootCommit -ne '17867dbdc49305041e8538c5a71d23c0839ae37b'){throw 'Preserve the qualified P6 branch 81 scientific source'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\local-evaluation-group-matrix-control-05";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
+$output="$control\local-evaluation-group-matrix-control-06";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-local-p6-group-control-v1.py"
-$helper="$control\local_evaluation_group_publication-v1.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
+$helper="$control\local_evaluation_group_publication-v2.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
 $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
    $preparation.p6_scientific_root -ne $RootCommit -or
    $preparation.local_memory_admission_checked -ne $true -or
+   $preparation.rebinding_publication_checked -ne $true -or
    $preparation.local_p6_recovery_scripts_checked -ne $true -or
    $preparation.existing_shared_decoder_admission_checked -ne $true){throw 'Qualified auxiliary P6 recovery source and real decoder admission required'}
 $capsuleHelper=Join-Path $PSScriptRoot 'runtime_execution_capsule.py'
@@ -28,6 +29,7 @@ $env:GIT_CONFIG_KEY_1='maintenance.auto';$env:GIT_CONFIG_VALUE_1='false';$env:GI
 $env:GCM_INTERACTIVE='Never'
 $env:PATH='C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+$env:PATH
 function Assert-Producers {
+    if(Test-Path -LiteralPath "$control\local-evaluation-group-matrix-control-05\publication.json"){throw 'Superseded P6 queue 05 must remain unpublished'}
     foreach($record in $preparation.source_records){
         $path=Join-Path $qualifiedSource $record.workspace_path
         if((Get-Item -LiteralPath $path).Length -ne $record.bytes -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $record.sha256){throw 'Auxiliary P6 recovery producer changed'}

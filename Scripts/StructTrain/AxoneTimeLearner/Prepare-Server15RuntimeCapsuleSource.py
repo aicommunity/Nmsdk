@@ -64,22 +64,33 @@ def main():
                 repo,head,path=(ROOT/'Bin',old_bin,name[4:]) if name.startswith('Bin/') else (ROOT,prior_root,name)
                 need((source/name).read_bytes()==git(repo,'show',head+':'+path),'capsule_previously_tested_code_changed')
             v.update(unit_tests_executed_now=0,reused_unit_test_count=17,prior_qualification_sha256=sha((prior/'result.json').read_bytes()))
-            scientific='a16b2b379b7cb94056fd13ede31e706222ae2290'
+            scientific='17867dbdc49305041e8538c5a71d23c0839ae37b'
             memory_check=CONTROL/'local-memory-wait-source-01/result.json'
             memory=json.loads(memory_check.read_bytes())
-            need(memory['analysis_complete'] is True and memory['root_commit']==scientific and memory['tests_executed']==30 and
+            need(memory['analysis_complete'] is True and memory['root_commit']=='a16b2b379b7cb94056fd13ede31e706222ae2290' and memory['tests_executed']==30 and
                  memory['models_executed'] is False,'capsule_p6_memory_admission_not_qualified')
             for record in memory['source_records']:
                 raw=git(ROOT,'show',scientific+':'+record['workspace_path'])
                 need(len(raw)==record['bytes'] and sha(raw)==record['sha256'],'capsule_p6_tested_memory_admission_changed')
             v.update(local_memory_admission_checked=True,memory_admission_qualification_sha256=sha(memory_check.read_bytes()))
+            publication_check=CONTROL/'local-rebinding-publication-source-01/result.json'
+            publication=json.loads(publication_check.read_bytes())
+            need(publication['analysis_complete'] is True and publication['root_commit']==scientific and
+                 publication['tests_executed']==30 and publication['models_executed'] is False,'capsule_p6_rebinding_publication_not_qualified')
+            for record in publication['source_records']:
+                raw=git(ROOT,'show',scientific+':'+record['workspace_path'])
+                need(len(raw)==record['bytes'] and sha(raw)==record['sha256'],'capsule_p6_tested_rebinding_publication_changed')
+            v.update(rebinding_publication_checked=True,publication_qualification_sha256=sha(publication_check.read_bytes()))
             pins={n:git(ROOT,'ls-tree',scientific,n).decode().split()[2] for n in ('Libraries/Nmsdk-PulseLib','Rdk')}
             need(pins=={'Libraries/Nmsdk-PulseLib':'c2f18108f8b6633ffda4fb0b1586b557782dfcd5',
                 'Rdk':'d65b1e3f2366f49ec998832bdd9b24c4e4a70b35'},'capsule_p6_scientific_profile_changed')
             staged=[]
             for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-local-p6-group-control-v1.py'),
-                ('local_evaluation_group_publication.py',CONTROL/'local_evaluation_group_publication-v1.py')]:
-                raw=git(ROOT,'show',scientific+':'+SCRIPTS+name);need(path.read_bytes()==raw,'capsule_p6_staged_original_helper_changed')
+                ('local_evaluation_group_publication.py',CONTROL/'local_evaluation_group_publication-v2.py')]:
+                raw=git(ROOT,'show',scientific+':'+SCRIPTS+name)
+                if name=='local_evaluation_group_publication.py' and not path.exists():
+                    with path.open('xb')as stream:stream.write(raw)
+                need(path.read_bytes()==raw,'capsule_p6_staged_original_helper_changed')
                 staged.append(dict(path=str(path),sha256=sha(raw)))
             v.update(local_p6_recovery_scripts_checked=True,p6_scientific_root=scientific,p6_scientific_modules=pins,original_p6_staged_helpers=staged)
             sdk=Path(r'C:\Projects\nmsdk-axone-sdks\039cc70e')
