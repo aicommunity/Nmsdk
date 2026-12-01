@@ -1,0 +1,102 @@
+{
+  "kind": "axone_json_evaluation_source_preparation_history",
+  "attempts": [
+    {
+      "attempt": 1,
+      "root_commit": "cf43c5da369c9fa4dbb8592d37535bb61d951118",
+      "analysis_complete": false,
+      "models_executed": false,
+      "error": "recovery_tests:test_local_evaluation_json_recovery.py:Traceback (most recent call last):\r\n  File \"C:\\Projects\\nmsdk-axone-control\\json-evaluation-recovery-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_local_evaluation_json_recovery.py\", line 11, in <module>\r\n    import main_group_admission as control\r\n  File \"C:\\Projects\\nmsdk-axone-control\\json-evaluation-recovery-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_group_admission.py\", line 14, in <module>\r\n    from . import native_group_admission as common\r\nImportError: attempted relative import with no known parent package\r\n",
+      "checks": [
+        {
+          "id": "fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "root_commit": "d7cb92c15a946ca35c73203072ca85c6f1fb0c75",
+      "analysis_complete": false,
+      "models_executed": false,
+      "error": "recovery_tests:test_local_evaluation_group_publication.py:...................F..........\r\n======================================================================\r\nFAIL: test_old_serial_helper_branch_is_unchanged (__main__.LocalGroupPublication.test_old_serial_helper_branch_is_unchanged)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Projects\\nmsdk-axone-control\\json-evaluation-recovery-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_local_evaluation_group_publication.py\", line 109, in test_old_serial_helper_branch_is_unchanged\r\n    self.assertEqual(pub.BRANCH,'work/axone_timelearner/81-local-evaluation-group-controller')\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'work/axone_timelearner/91-local-evaluation-json-recovery' != 'work/axone_timelearner/81-local-evaluation-group-controller'\r\n- work/axone_timelearner/91-local-evaluation-json-recovery\r\n?                        ^                   ^^  ^ -- ^  -\r\n+ work/axone_timelearner/81-local-evaluation-group-controller\r\n?                        ^                   ^^^^^^^  ^  ^^\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 30 tests in 0.024s\r\n\r\nFAILED (failures=1)\r\n",
+      "checks": [
+        {
+          "id": "fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace",
+          "passed": true
+        },
+        {
+          "id": "test_local_evaluation_json_recovery.py",
+          "tests": 5,
+          "passed": true,
+          "models_executed": false
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "root_commit": "b32b867bdb9749b2082a7c966dd94424d2842194",
+      "analysis_complete": false,
+      "models_executed": false,
+      "error": "recovery_git:fatal: bad revision '687d33ab1b82a75fd8b929ca864d659a962c3040'\nerror: https://github.com/aicommunity/Nmsdk.git did not send all necessary objects\n\n",
+      "checks": []
+    },
+    {
+      "attempt": 4,
+      "root_commit": "f90d3feb84a748aa6fd8e835ee9bc8787eeb7c8c",
+      "analysis_complete": true,
+      "models_executed": false,
+      "error": null,
+      "checks": [
+        {
+          "id": "fifty_v3_designs_equal_v2_except_explicit_recovery_and_namespace",
+          "passed": true
+        },
+        {
+          "id": "test_local_evaluation_json_recovery.py",
+          "tests": 5,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_local_evaluation_group_publication.py",
+          "tests": 30,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_local_evaluation_pipeline.py",
+          "tests": 16,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_local_evaluation_batch.py",
+          "tests": 16,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_local_evaluation_native_groups.py",
+          "tests": 30,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_local_evaluation_group_admission.py",
+          "tests": 22,
+          "passed": true,
+          "models_executed": false
+        },
+        {
+          "id": "test_main_group_admission.py",
+          "tests": 24,
+          "passed": true,
+          "models_executed": false
+        }
+      ]
+    }
+  ],
+  "new_training": false,
+  "neuronal_models_executed": false
+}

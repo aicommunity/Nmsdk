@@ -1,0 +1,13 @@
+{
+  "kind": "axone_json_evaluation_recovery_controls_launch",
+  "root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+  "preparation_root_commit": "f90d3feb84a748aa6fd8e835ee9bc8787eeb7c8c",
+  "auxiliary_root_commit": "c478fc6020833d03f7c3cd9a8c9578f215a47e99",
+  "producer": {
+    "bytes": 8759,
+    "sha256": "47472603bed5365da7c1af9f3fbf85880cff72d46ccccba331c9fa858cd40c14"
+  },
+  "wrapper": "$ErrorActionPreference='Stop'; & 'C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-auxiliary-01\\Validate-Server15JsonEvaluationRecovery.ps1' -RootCommit 'b5f0f2d82233f10bd79080eab5809b23013edf2c' -PreparationPath 'C:\\Projects\\nmsdk-axone-control\\json-evaluation-recovery-source-04\\result.json' -SealSha256 'f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c' *> 'C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-control-01\\controller.log';exit $LASTEXITCODE",
+  "process_creation_utc": "2026-12-01T20:23:35.7133850Z",
+  "process_id": 4648
+}
