@@ -36,13 +36,15 @@ def guarded_selection(recipe,condition,selected_id):
     scopes={'axone_main_training_contract':('axone_main_training_configuration','P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'),
             'axone_main_evaluation_contract':('axone_main_evaluation_configuration','P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'),
             'axone_all_spans_local_m4_evaluation_contract':('axone_all_spans_local_m4_evaluation_condition',
-                'P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/')}
+                'P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'),
+            'axone_trained_arbor_transfer_contract':('axone_trained_arbor_transfer_condition',
+                'P8TrainedM4/AxoneTrainedArborTransfer.PreservesTheRealM4ArchiveInSingleJointAndColdPrivateReadouts/')}
     need(recipe.get('kind') in scopes,'main_condition_requires_guarded_protocol')
     kind,prefix=scopes[recipe['kind']]
     need(isinstance(condition,dict) and condition.get('kind')==kind and condition.get('runtime_execution_allowed') is True and
          isinstance(condition.get('id'),str) and condition['id'] and selected_id==prefix+condition['id'],
          'main_condition_selection_mismatch')
-    if recipe['kind'] in ('axone_main_evaluation_contract','axone_all_spans_local_m4_evaluation_contract'):
+    if recipe['kind'] in ('axone_main_evaluation_contract','axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract'):
         need(condition['id'] in recipe.get('bound_condition_ids',[]),'main_eval_condition_not_bound_by_protocol')
 
 
