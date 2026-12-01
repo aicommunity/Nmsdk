@@ -113,7 +113,7 @@ def terminal(attempt, role):
                 "scientific_verdict": None}
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",
@@ -124,7 +124,17 @@ def terminal(attempt, role):
                                         "axone_managed_training_figures", "axone_managed_m4_pilot_analysis",
                                         "axone_numerical_refinement_analysis", "axone_uniform_node_profile_analysis",
                                         "axone_native_readout_analysis", "axone_managed_m4_pilot_figures",
-                                        "axone_network_archive_analysis", "axone_local_training_analysis",
+                                        "axone_network_archive_analysis", "axone_local_training_analysis", "axone_main_training_analysis", "axone_main_evaluation_analysis",
+                                        "axone_main_canonical_phase_analysis",
+                                        "axone_arbor_archive_sandbox_analysis",
+                                        "axone_arbor_archive_sandbox_figures",
+                                        "axone_windows_owned_worker_qualification",
+                                        "axone_windows_group_coordinator_qualification",
+                                        "axone_native_group_admission_qualification",
+                                        "axone_native_group_control_execution",
+                                        "axone_native_group_control_analysis",
+                                        "axone_native_group_control_source_qualification",
+                                        "axone_trained_arbor_transfer_source_preparation",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
@@ -134,7 +144,17 @@ def terminal(attempt, role):
                                         "axone_receiver_kernel_analysis", "axone_receiver_kernel_figures",
                                         "axone_canonical_study_analysis", "axone_canonical_study_figures",
                                         "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
-                                        "passive_dendritic_transfer_analysis", "passive_dendritic_transfer_figures") and
+                                        "axone_typed_source_guard_analysis", "passive_dendritic_transfer_analysis",
+                                        "passive_dendritic_transfer_figures",
+                                        "axone_local_m4_training_analysis", "axone_local_m4_initialization_analysis", "axone_local_m4_shared_reader_analysis",
+                                        "axone_all_spans_local_m4_training_analysis", "axone_all_spans_local_m4_initialization_analysis",
+                                        "axone_all_spans_local_m4_training_summary",
+                                        "axone_local_feedback_m4_control_analysis",
+                                        "axone_long_stream_readout_analysis", "axone_all_spans_robustness_source_preparation",
+                                        "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
+                                        "axone_all_spans_local_m4_evaluation_summary",
+                                        "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
+                                        "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
