@@ -29,8 +29,10 @@ def git(repo,*args,payload=None):
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch'),default=BRANCH)
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
+        'work/axone_timelearner/63-local-feedback-mechanism'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
+    p.add_argument('--mechanism-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
     sys.dont_write_bytecode=True
@@ -61,6 +63,9 @@ def main():
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
         names|={BASE+'P5/all-spans-local-m4-runtime-v1/'+case+'.json' for case in runtime.design.ids()}
+        if a.mechanism_checks:
+            names|={SCRIPTS+'local_feedback_mechanism.py',SCRIPTS+'test_local_feedback_mechanism.py',
+                'Docs/StructTrain/AxoneTimeLearner/LocalFeedbackMechanismProtocol.ru.md'}
         names|={n for n in git(ROOT,'ls-tree','-r','--name-only',a.root_commit,'Scripts/StructTrain/TimeLearner').decode().splitlines() if n.endswith('.py')}
         groups={}
         for name in sorted(names):
@@ -80,6 +85,15 @@ def main():
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
         need(tests.wasSuccessful() and tests.testsRun==16 and not tests.skipped,'transfer_runtime_data_unit_tests')
         result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':16,'model_traces_generated':False})
+        if a.mechanism_checks:
+            sys.path.insert(0,str(source/SCRIPTS))
+            mechanism=load(source/SCRIPTS/'local_feedback_mechanism.py','local_feedback_mechanism')
+            sys.modules['local_feedback_mechanism']=mechanism
+            unit_mechanism=load(source/SCRIPTS/'test_local_feedback_mechanism.py','local_feedback_mechanism_tests');mechanism_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=mechanism_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(unit_mechanism))
+            (out/'mechanism-tests.log').write_text(mechanism_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==8 and not checked.skipped,'local_mechanism_analytic_tests')
+            result['checks'].append({'id':'local_trace_update_analytic_identities','passed':True,'tests':8,'model_traces_generated':False})
         if a.dispatch_checks:
             test_root=out/'dispatch-tests';test_root.mkdir();os.environ['AXONE_ARBOR_DISPATCH_TEST_ROOT']=str(test_root)
             unit_dispatch=load(source/SCRIPTS/'test_arbor_transfer_dispatch.py','arbor_transfer_dispatch_tests');dispatch_log=io.StringIO()
@@ -95,13 +109,17 @@ def main():
         seal=runtime.h.load('transfer_runtime_source_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
         codec=runtime.h.load('transfer_runtime_source_codec',source/(SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         cold=DATA/'Seals/p5-all-spans-cold-full-0a8795fa-01-analysis-01/pointer.archive.json'
-        audits=[]
+        audits=[];mechanisms=[];mechanism_curves={};mechanism_parents=[]
         for span in a.parent_spans:
             version='03' if span==25 else '01'
             native=DATA/f'Seals/p5-local-span{span}-full-0a8795fa-01/pointer.archive.json'
             analysis=DATA/f'Seals/p5-local-span{span}-full-0a8795fa-01-analysis-{version}/pointer.archive.json'
             with redirect_stdout(io.StringIO()):parent=runtime.e.parent(DATA,native,analysis,cold,seal)
             need(parent['span']==span,'transfer_runtime_actual_parent_span')
+            if a.mechanism_checks:
+                mechanism_parents.append({'span_ms':span,'native':runtime.e.pointer_record(DATA,native,parent['native']['pointer']),
+                    'analysis':runtime.e.pointer_record(DATA,analysis,parent['analysis_pointer']),
+                    'registered_raw_reader':parent['reader_provenance']})
             for case in (case for case in runtime.design.ids() if case.startswith(f'span{span}_')):
                 item=runtime.e.training_entry(DATA,parent,case,codec);archive=json.loads(item['archive_raw'])
                 nodes=unit.audit.archive(archive,item['condition']['source_isi_s'],True)
@@ -109,10 +127,27 @@ def main():
                     'archive_raw_sha256':hashlib.sha256(item['archive_raw']).hexdigest(),'graph_nodes':len(nodes),
                     'native_manifest_sha256':parent['native']['pointer']['manifest']['sha256'],
                     'analysis_manifest_sha256':parent['analysis_pointer']['manifest']['sha256']})
+                if a.mechanism_checks and item['condition']['method']!='managed':
+                    accepted=next(row for row in parent['analysis']['conditions'] if row['id']==case)
+                    summary,curve=mechanism.analyze_report(json.loads(item['report_raw']),item['condition'],
+                        accepted['initial_ticks'],accepted['final_ticks'])
+                    summary['training_report_sha256']=hashlib.sha256(item['report_raw']).hexdigest()
+                    mechanisms.append(summary);mechanism_curves[case]=curve
         need(len(audits)==len(a.parent_spans)*10,'transfer_runtime_actual_P5_archive_inventory')
         result['actual_parent_archive_inspections']=audits
         result['checks'].append({'id':'read_real_M4_P5_archives_with_registered_independent_readers','passed':True,
             'archives':len(audits),'spans_ms':a.parent_spans})
+        if a.mechanism_checks:
+            need(len(mechanisms)==8*len(a.parent_spans),'local_mechanism_all_local_cases_required')
+            explanation={'kind':'axone_local_feedback_mechanism_analysis','schema_version':1,'analysis_complete':True,
+                'scope':'posthoc event/edit journal decomposition; raw waveforms rely on the registered accepted independent P5 audits',
+                'root_commit':a.root_commit,'spans_ms':a.parent_spans,'conditions':mechanisms,'parents':mechanism_parents,
+                'models_executed':False,'raw_waveforms_reaudited':False,'classification_evaluated':False,
+                'threshold_bootstrap_cause_isolated':False}
+            (out/'mechanism-result.json').write_bytes(runtime.e.encoded(explanation))
+            (out/'mechanism-curves.json').write_bytes(runtime.e.encoded(mechanism_curves))
+            result['checks'].append({'id':'actual_P5_local_event_edit_decomposition','passed':True,'conditions':len(mechanisms),
+                'spans_ms':a.parent_spans,'new_model_executed':False})
         after={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
         need(before==after,'transfer_runtime_source_namespace_changed')
         result.update(source_files=len(before),python_AST_files=parsed,analysis_complete=True)
