@@ -7,9 +7,9 @@ param(
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne '85f20c36d3646900be92826c253086e17680be28'){throw 'Preserve the accepted P6 branch 81 scientific source'}
+if($RootCommit -ne '0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'){throw 'Preserve the qualified P6 branch 81 scientific source'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\local-evaluation-group-matrix-control-03";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
+$output="$control\local-evaluation-group-matrix-control-04";$branch='work/axone_timelearner/81-local-evaluation-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 $seal="$control\Seal-Server15Attempt-local-p6-group-control-v1.py"
@@ -17,6 +17,7 @@ $helper="$control\local_evaluation_group_publication-v1.py";$initializer="$contr
 $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
+   $preparation.p6_scientific_root -ne $RootCommit -or
    $preparation.local_p6_recovery_scripts_checked -ne $true -or
    $preparation.existing_shared_decoder_admission_checked -ne $true){throw 'Qualified auxiliary P6 recovery source and real decoder admission required'}
 $capsuleHelper=Join-Path $PSScriptRoot 'runtime_execution_capsule.py'
@@ -142,13 +143,20 @@ try {
         $number=if($span -eq 25){'03'}else{'01'}
         $trainingAnalysis+="$data\Seals\$parent-analysis-$number\pointer.archive.json"
     }
+    # Windows PowerShell otherwise promotes the first native stderr line to a
+    # terminating error before the complete traceback reaches its saved log.
+    $bindingPreference=$ErrorActionPreference
+    try {
+    $ErrorActionPreference='Continue'
     & $python -I -S -B "$authoring\Scripts\StructTrain\AxoneTimeLearner\all_span_local_evaluation.py" bind `
         --source-root $authoring --objects-root $authoring --root-commit $RootCommit --data-root $data `
         --admission-pointer $admission --capacity-directory "$control\main-capacity-v1" --output-root $generated --ten-workers `
         --cold-analysis-pointer "$data\Seals\p5-all-spans-cold-full-0a8795fa-01-analysis-01\pointer.archive.json" `
         --training-native-pointers $trainingNative --training-analysis-pointers $trainingAnalysis `
         1> "$output\binding.stdout.log" 2> "$output\binding.stderr.log"
-    if($LASTEXITCODE){throw 'Local P6 matrix binding failed; no publication or build started'}
+    $bindingExit=$LASTEXITCODE
+    } finally {$ErrorActionPreference=$bindingPreference}
+    if($bindingExit){throw "Local P6 matrix binding failed; see $output\binding.stderr.log; no publication or build started"}
     & $python -I -S -B $helper prepare --source-root $authoring --root-commit $RootCommit --generated-root $generated `
         --output "$output\binding-publication-request.json"
     if($LASTEXITCODE){throw 'Local P6 matrix generated publication request failed'}

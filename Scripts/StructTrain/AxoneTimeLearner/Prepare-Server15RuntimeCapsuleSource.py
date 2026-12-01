@@ -64,7 +64,7 @@ def main():
                 repo,head,path=(ROOT/'Bin',old_bin,name[4:]) if name.startswith('Bin/') else (ROOT,prior_root,name)
                 need((source/name).read_bytes()==git(repo,'show',head+':'+path),'capsule_previously_tested_code_changed')
             v.update(unit_tests_executed_now=0,reused_unit_test_count=17,prior_qualification_sha256=sha((prior/'result.json').read_bytes()))
-            scientific='85f20c36d3646900be92826c253086e17680be28'
+            scientific='0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'
             pins={n:git(ROOT,'ls-tree',scientific,n).decode().split()[2] for n in ('Libraries/Nmsdk-PulseLib','Rdk')}
             need(pins=={'Libraries/Nmsdk-PulseLib':'c2f18108f8b6633ffda4fb0b1586b557782dfcd5',
                 'Rdk':'d65b1e3f2366f49ec998832bdd9b24c4e4a70b35'},'capsule_p6_scientific_profile_changed')
