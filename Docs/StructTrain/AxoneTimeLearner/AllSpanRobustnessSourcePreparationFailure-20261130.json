@@ -1,0 +1,13 @@
+{
+  "kind": "axone_all_spans_robustness_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "models_executed": false,
+  "native_controller_started": false,
+  "runtime_binding_created": false,
+  "cpp_compiled_or_native_tests_executed": false,
+  "root_commit": "4d3f0d2874411205ced4319f502e72afb508de94",
+  "producer_sha256": "e2364b01e7441a6c68450df448407023fcd7fec224cc50b29413f9c27803ddc3",
+  "checks": [],
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15RobustnessSource-v1.py\", line 81, in main\n    need((source/SCRIPTS/Path(__file__).name).read_bytes() == Path(__file__).read_bytes(), 'P7_uncommitted_preparation_producer')\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\all-span-robustness-source-01\\\\source\\\\Scripts\\\\StructTrain\\\\AxoneTimeLearner\\\\Prepare-Server15RobustnessSource-v1.py'\n"
+}
