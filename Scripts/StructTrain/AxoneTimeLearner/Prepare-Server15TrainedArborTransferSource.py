@@ -49,7 +49,10 @@ def main():
             repo,head,relative=location(name);path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(git(repo,'show',head+':'+relative))
         for name in (SCRIPTS+'trained_arbor_transfer.py',BASE+'protocols/P8-arbor-foundations-v6.json'):bootstrap(name)
         gen=load(source/SCRIPTS/'trained_arbor_transfer.py','trained_arbor_transfer_source');groups={}
-        for name in gen.source_names(source):
+        names=set(gen.source_names(source))
+        if a.branch!=BRANCH:
+            names|={gen.SOURCE+case+'.json' for case in gen.ids()}|{gen.SOURCE+'manifest.json'}
+        for name in sorted(names):
             repo,head,relative=location(name);groups.setdefault((repo,head),[]).append((name,relative))
         parsed=0
         for (repo,head),entries in groups.items():
@@ -71,6 +74,11 @@ def main():
         before={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
         first=gen.generate(source,out/'generated');second=gen.generate(source,out/'repeat')
         need(first==second,'transfer_generation_not_bytewise_repeatable')
+        if a.branch!=BRANCH:
+            designs={name:raw for name,raw in first.items() if name.startswith(gen.SOURCE)}
+            need(len(designs)==51 and all((source/name).read_bytes()==raw for name,raw in designs.items()),
+                 'transfer_published_fifty_designs_changed')
+            result['checks'].append({'id':'published_fifty_designs_and_index_bytewise_unchanged','passed':True,'files':51})
         result['checks'].append({'id':'repeatable_exact_Git_source_generation','passed':True,'files':len(first)})
         cases=[json.loads(raw) for name,raw in first.items() if name.startswith(gen.SOURCE) and not name.endswith('/manifest.json')]
         need(len(cases)==50 and {c['id'] for c in cases}==set(gen.ids()) and all(c['training_binding'] is None for c in cases),
