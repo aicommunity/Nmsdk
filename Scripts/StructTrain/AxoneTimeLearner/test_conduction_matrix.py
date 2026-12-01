@@ -108,6 +108,23 @@ class ConductionMatrix(unittest.TestCase):
     def test_pipeline_cannot_claim_independence_after_model_execution(self):
         v=self.pipeline();v['model_executed']=True
         with self.assertRaisesRegex(RuntimeError,'not_independent_or_closed'):m.checked_pipeline(v,'one','a'*40,'b'*64)
+    def test_new_completed_analysis_kinds_are_supported_by_the_real_archive_adapter(self):
+        seal=m.x.h.load('conduction_matrix_test_seal',self.root/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)
+            for kind in (m.PIPELINE,m.BATCH,'axone_conduction_matrix_source_preparation'):
+                (path/'result.json').write_text(json.dumps(dict(kind=kind,analysis_complete=True)))
+                self.assertTrue(seal.terminal(path,'analysis')['analysis_complete'])
+    def test_negative_analysis_kind_remains_negative_in_the_archive(self):
+        seal=m.x.h.load('conduction_matrix_negative_seal',self.root/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d);(path/'result.json').write_text(json.dumps(dict(kind=m.BATCH,analysis_complete=False)))
+            self.assertFalse(seal.terminal(path,'analysis')['analysis_complete'])
+    def test_unknown_analysis_kind_is_not_admitted(self):
+        seal=m.x.h.load('conduction_matrix_unknown_seal',self.root/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d);(path/'result.json').write_text(json.dumps(dict(kind='unknown',analysis_complete=True)))
+            with self.assertRaisesRegex(RuntimeError,'analysis_not_terminal'):seal.terminal(path,'analysis')
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

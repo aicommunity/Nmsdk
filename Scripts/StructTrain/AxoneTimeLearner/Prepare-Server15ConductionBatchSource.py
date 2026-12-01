@@ -97,7 +97,7 @@ def main():
             env=dict(os.environ,AXONE_CONDUCTION_SOURCE_ROOT=str(source),AXONE_MAIN_PHASE_SOURCE_ROOT=str(source),TEMP=str(scratch),TMP=str(scratch))
             checks=[]
             for name,count in (('test_conduction_operating_envelope.py',16),('test_conduction_runtime.py',23),
-                ('test_main_group_admission.py',26),('test_conduction_native_groups.py',21),('test_conduction_matrix.py',24)):
+                ('test_main_group_admission.py',26),('test_conduction_native_groups.py',21),('test_conduction_matrix.py',27)):
                 q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/name)],capture_output=True,env=env,timeout=180)
                 (out/(name+'.stdout.log')).write_bytes(q.stdout);(out/(name+'.stderr.log')).write_bytes(q.stderr)
                 need(q.returncode==0 and ('Ran '+str(count)+' tests').encode() in q.stderr and b'skipped=' not in q.stderr,
