@@ -30,7 +30,7 @@ def git(repo,*args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();sys.dont_write_bytecode=True
+    p.add_argument('--local-p6',action='store_true');a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_exact_source_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_capsule_qualification_required');out.mkdir()
     v=dict(kind='axone_runtime_capsule_source_qualification',schema_version=1,root_commit=a.root_commit,analysis_complete=False,
@@ -41,7 +41,10 @@ def main():
         bin_head=git(ROOT,'ls-tree',a.root_commit,'Bin').decode().split()[2]
         git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
         source=out/'source';source.mkdir();records=[]
-        for name in FILES:
+        names=list(FILES)
+        if a.local_p6:names += [SCRIPTS+'Resume-Server15LocalEvaluationGroups.ps1',SCRIPTS+'Launch-Server15LocalEvaluationRecovery.ps1',
+            'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationRuntimeRecoveryProtocol.ru.md']
+        for name in names:
             repo,head,path=(ROOT/'Bin',bin_head,name[4:]) if name.startswith('Bin/') else (ROOT,a.root_commit,name)
             raw=git(repo,'show',head+':'+path);target=source/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
             if name.endswith('.py'):ast.parse(raw,filename=name)
@@ -49,11 +52,36 @@ def main():
         need((source/SCRIPTS/'Prepare-Server15RuntimeCapsuleSource.py').read_bytes()==Path(__file__).read_bytes(),'capsule_unregistered_preparer')
         scratch=Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Temporary')/out.name;scratch.mkdir(parents=True)
         env=dict(os.environ,TEMP=str(scratch),TMP=str(scratch),GIT_OPTIONAL_LOCKS='0')
-        q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_runtime_execution_capsule.py')],capture_output=True,env=env,timeout=120)
-        (out/'tests.stdout.log').write_bytes(q.stdout);(out/'tests.stderr.log').write_bytes(q.stderr)
-        need(q.returncode==0 and b'Ran 17 tests' in q.stderr and b'skipped=' not in q.stderr,'capsule_tests_failed:'+q.stderr.decode(errors='replace')[-3000:])
+        if a.local_p6:
+            prior_root='4abe34bc3fc22b230c33241d13ac98ff2c1a93a7'
+            prior=CONTROL/'runtime-capsule-source-01';old=json.loads((prior/'result.json').read_bytes())
+            need(old['analysis_complete'] is True and old['unit_tests']==17 and old['root_commit']==prior_root,'capsule_prior_tests_not_qualified')
+            log=(prior/'tests.stderr.log').read_bytes()
+            need(b'Ran 17 tests' in log and b'OK' in log and b'skipped=' not in log,'capsule_prior_tests_incomplete')
+            old_bin=git(ROOT,'ls-tree',prior_root,'Bin').decode().split()[2]
+            for name in (SCRIPTS+'runtime_execution_capsule.py',SCRIPTS+'test_runtime_execution_capsule.py',FILES[-2]):
+                repo,head,path=(ROOT/'Bin',old_bin,name[4:]) if name.startswith('Bin/') else (ROOT,prior_root,name)
+                need((source/name).read_bytes()==git(repo,'show',head+':'+path),'capsule_previously_tested_code_changed')
+            v.update(unit_tests_executed_now=0,reused_unit_test_count=17,prior_qualification_sha256=sha((prior/'result.json').read_bytes()))
+            scientific='85f20c36d3646900be92826c253086e17680be28'
+            pins={n:git(ROOT,'ls-tree',scientific,n).decode().split()[2] for n in ('Libraries/Nmsdk-PulseLib','Rdk')}
+            need(pins=={'Libraries/Nmsdk-PulseLib':'c2f18108f8b6633ffda4fb0b1586b557782dfcd5',
+                'Rdk':'d65b1e3f2366f49ec998832bdd9b24c4e4a70b35'},'capsule_p6_scientific_profile_changed')
+            staged=[]
+            for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-local-p6-group-control-v1.py'),
+                ('local_evaluation_group_publication.py',CONTROL/'local_evaluation_group_publication-v1.py')]:
+                raw=git(ROOT,'show',scientific+':'+SCRIPTS+name);need(path.read_bytes()==raw,'capsule_p6_staged_original_helper_changed')
+                staged.append(dict(path=str(path),sha256=sha(raw)))
+            v.update(local_p6_recovery_scripts_checked=True,p6_scientific_root=scientific,p6_scientific_modules=pins,original_p6_staged_helpers=staged)
+        else:
+            q=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_runtime_execution_capsule.py')],capture_output=True,env=env,timeout=120)
+            (out/'tests.stdout.log').write_bytes(q.stdout);(out/'tests.stderr.log').write_bytes(q.stderr)
+            need(q.returncode==0 and b'Ran 17 tests' in q.stderr and b'skipped=' not in q.stderr,'capsule_tests_failed:'+q.stderr.decode(errors='replace')[-3000:])
+            v['unit_tests_executed_now']=17
         parsed=[]
-        for name in ('Resume-Server15TenWorkerControl.ps1','Launch-Server15TenWorkerRecovery.ps1'):
+        scripts=['Resume-Server15TenWorkerControl.ps1','Launch-Server15TenWorkerRecovery.ps1']
+        if a.local_p6:scripts+=['Resume-Server15LocalEvaluationGroups.ps1','Launch-Server15LocalEvaluationRecovery.ps1']
+        for name in scripts:
             script=source/SCRIPTS/name
             command="$t=$null;$e=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(script)+"',[ref]$t,[ref]$e)|Out-Null;if($e.Count){$e|Out-String;exit 1}"
             q=subprocess.run(['powershell.exe','-NoProfile','-Command',command],capture_output=True,timeout=30)
