@@ -112,9 +112,11 @@ def run(request):
             source_terminal=q['source_terminal'],source_training_outcome=terminal['original_training_outcome'],
             model_revision=terminal['model_revision'],rows=terminal['rows'],new_Train=False,new_Native_calls=0,
             independent_primary_reader_complete=False,temporal_figures_complete=False,scientific_verdict=None)
-        write(O/'catalogue.json',catalogue);catalogue_reference=store(O/'catalogue.json',nas)
+        write_json_record(O/'catalogue.json',catalogue,output_root=O);catalogue_reference=store(O/'catalogue.json',nas)
         target=nas/'experiments/2026-12-01'/(q['job_id']+'.json')
-        write_json_record(target,catalogue,output_root=nas/'experiments/2026-12-01');guard()
+        published=write_json_record(target,catalogue,output_root=nas/'experiments/2026-12-01')['file']
+        require(published['sha256']==catalogue_reference['sha256'] and published['size']==catalogue_reference['bytes'],
+            'cadence_data2_archive_catalogue_named_and_object_bytes_differ');guard()
         require(_source_snapshot(A,q['actor_commit'])==before,'cadence_data2_archive_actor_changed')
         write(O/'terminal.json',dict(execution='completed',validity='bytes_and_closure_verified',catalogue=catalogue_reference,
             catalogue_relative_path=target.relative_to(nas).as_posix(),objects_on_Data2=True,
