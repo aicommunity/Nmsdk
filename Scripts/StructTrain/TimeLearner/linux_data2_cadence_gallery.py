@@ -1,4 +1,4 @@
-"""Independent full restoration,32-case rescoring and Soma/LT gallery on Data2.
+"""Independent finite cadence/order rescoring and Soma/LT gallery on Data2.
 
 No Native is launched. Only derived cache files are created; source archive,
 source outcomes and original process ownership remain unchanged.
@@ -6,6 +6,7 @@ source outcomes and original process ownership remain unchanged.
 from pathlib import Path
 import argparse
 import json
+import math
 import os
 import shutil
 import sys
@@ -22,10 +23,41 @@ def write(p,v):
     p=Path(p);write_json_record(p,v,output_root=p.parent)
 
 
+def catalogue_cases(catalogue):
+    kind=catalogue['kind']
+    require(kind in ('timelearner_closed_frozen_cadence_primary','timelearner_closed_frozen_orders_primary') and
+        type(catalogue['schema_version'])is int and catalogue['schema_version']==2,'data2_gallery_catalogue_schema')
+    expected=32 if kind=='timelearner_closed_frozen_cadence_primary'else 16
+    rows=catalogue['rows']
+    require(catalogue['complete_conditions']==len(rows)==expected and catalogue['complete_observations']==8*expected,
+        'data2_gallery_complete_catalogue')
+    revision=catalogue['model_revision']
+    require(type(revision)is str and len(revision)==64 and all(c in '0123456789abcdef'for c in revision),
+        'data2_gallery_model_revision')
+    threshold=rows[0]['threshold']
+    require(type(threshold)in (int,float) and math.isfinite(threshold),'data2_gallery_threshold')
+    result=[]
+    for row in rows:
+        phase=row['phase']if expected==32 else row['case_id']
+        require(type(phase)is str and phase.replace('-','').isalnum() and len(phase)<60,'data2_gallery_phase_scope')
+        prefix=row.get('native_member_prefix','cadence/'+phase+'/run/native')
+        require(row['model_revision']==revision and type(row['threshold'])in (int,float) and
+            row['threshold']==threshold,'data2_gallery_frozen_model_or_threshold_changed')
+        require(prefix in ('cadence/'+phase+'/run/native','reused-original/'+phase+'/run/native') and
+            (expected==32 or 'native_member_prefix'in row),'data2_gallery_native_member_binding')
+        result.append(dict(row,phase=phase,native_member_prefix=prefix))
+    require(len({r['phase']for r in result})==expected,'data2_gallery_duplicate_case')
+    if expected==16:
+        require({r['phase']for r in result}=={p+'-'+str(i)for p in ('reset','preserve')for i in range(8)},
+            'data2_gallery_balanced_case_set')
+    return result
+
+
 def run(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B==Path('/media/user/Data/TimeLearnerRefactor') and C==B/'requests'/q['job_id'] and
-        A.is_relative_to(B) and not O.exists() and q['kind']=='timelearner_Data2_closed32_independent_gallery' and q['schema_version']in(1,2),
+        A.is_relative_to(B) and not O.exists() and q['kind']in ('timelearner_Data2_closed32_independent_gallery',
+            'timelearner_Data2_closed_orders_independent_gallery') and q['schema_version']in(1,2),
         'data2_gallery_owned_scope')
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.external_archive import _data_root,resolve
@@ -75,9 +107,9 @@ def run(request):
                 except BaseException as e:errors.append(str(e));_thread.interrupt_main();return
         thread=threading.Thread(target=watch,daemon=True);thread.start();cache.mkdir()
         catalogue_path=resolve(q['catalogue'],nas);catalogue=load(catalogue_path)
-        require(catalogue['kind']=='timelearner_closed_frozen_cadence_primary' and catalogue['schema_version']==2 and
-            catalogue['complete_conditions']==len(catalogue['rows'])==32 and catalogue['complete_observations']==256,
-            'data2_gallery_complete_catalogue')
+        rows=catalogue_cases(catalogue)
+        require((len(rows)==32)==(q['kind']=='timelearner_Data2_closed32_independent_gallery'),
+            'data2_gallery_request_catalogue_kind_mismatch')
         package=cache/'package';package.mkdir()
         for name in ['primary.tar.xz','bundle.json']:
             reference=catalogue['objects'][name];resolve(reference,data_root=data)
@@ -113,33 +145,36 @@ def run(request):
                 source_archive_reextracted=False,original_failure_retained=True,new_Native_calls=0))
         require(restoration['archive_members_verified']==catalogue['logical_members'],'data2_gallery_member_count')
         write(O/'restoration.json',restoration);guard();cases=[]
-        for row in catalogue['rows']:
+        for row in rows:
             phase=row['phase'];require(phase.replace('-','').isalnum() and len(phase)<60,'data2_gallery_phase_scope')
             cases.append(dict(id=phase,scale_group='branch-rs-quarter',title_mode='pattern',
-                native_directory=str(restored/'cadence'/phase/'run/native'),bundle=file_record(resolve(catalogue['objects']['bundle.json'],data_root=data)),
-                primary=catalogue['objects']['primary.tar.xz'],primary_member_prefix='cadence/'+phase+'/run/native',
+                native_directory=str(restored/row['native_member_prefix']),bundle=file_record(resolve(catalogue['objects']['bundle.json'],data_root=data)),
+                primary=catalogue['objects']['primary.tar.xz'],primary_member_prefix=row['native_member_prefix'],
                 source_catalog=dict(relative_path=q['catalogue_relative_path'],bytes=q['catalogue']['bytes'],sha256=q['catalogue']['sha256']),
                 context_title='Branch · Rs · '+phase))
         write(cache/'gallery-plan.json',dict(kind='timelearner_closed_physical_gallery_plan',schema_version=1,cases=cases))
         preparation=prepare(cache/'gallery-plan.json',cache/'prepared');timings=[]
-        for row in catalogue['rows']:
+        for row in rows:
             phase=row['phase'];audit=load(cache/'prepared/audits'/(phase+'.json'));counts=audit['metrics']['pooled_counts']
+            require(audit['frozen_model_verified'] and audit['metrics']['model_revision']==row['model_revision'] and
+                audit['metrics']['effective_threshold']==row['threshold'],'data2_gallery_actual_model_or_threshold_differ:'+phase)
             require({k:counts[k]for k in ['TP','FP','FN','TN']}=={k:row['counts'][k]for k in ['TP','FP','FN','TN']},
                 'data2_gallery_recomputed_counts_differ:'+phase)
-            N=restored/'cadence'/phase/'run/native';spec,observations=load_physical_model_data_evaluation(N/'evaluation.json')
+            N=restored/row['native_member_prefix'];spec,observations=load_physical_model_data_evaluation(N/'evaluation.json')
             timings.append(dict(phase=phase,counts=counts,timing=summarize_trial_timing(spec,observations,audit['metrics'])))
-        require(preparation['observations']==256 and len(timings)==32,'data2_gallery_complete_reanalysis')
+        require(preparation['observations']==8*len(rows) and len(timings)==len(rows),'data2_gallery_complete_reanalysis')
+        compatibility=dict(all32_counts_match=True)if len(rows)==32 else {}
         write(O/'independent-reader.json',dict(execution='completed',all_logical_members_verified=catalogue['logical_members'],
-            all32_counts_match=True,observations=256,cases=timings,source_native_ownership_reattested=False,
+            **compatibility,all_declared_counts_match=True,observations=8*len(rows),cases=timings,source_native_ownership_reattested=False,
             original_training_outcome=catalogue['source_training_outcome'],new_Native_calls=0,scientific_verdict=None))
         from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import render
         soma=render(cache/'prepared/sources.json',cache/'soma-figures',matplotlib_libs=Path(q['plotting_site']),channel_source='soma')
         guard();lt=render(cache/'prepared/sources.json',cache/'LT-figures',matplotlib_libs=Path(q['plotting_site']),
-            channel_source='lt_potential',decision_thresholds={'branch-rs-quarter':catalogue['rows'][0]['threshold']})
+            channel_source='lt_potential',decision_thresholds={'branch-rs-quarter':rows[0]['threshold']})
         guard();require(_source_snapshot(A,q['actor_commit'])==before,'data2_gallery_actor_changed')
-        write(O/'terminal.json',dict(execution='completed',independent_primary_readback=True,observations=256,
+        write(O/'terminal.json',dict(execution='completed',independent_primary_readback=True,observations=8*len(rows),
             soma_figures=len(soma['figures']),LT_figures=len(lt['figures']),cache=str(cache),catalogue=q['catalogue'],
-            original_training_outcome=catalogue['source_training_outcome'],all32_counts_match=True,
+            original_training_outcome=catalogue['source_training_outcome'],**compatibility,all_declared_counts_match=True,
             visually_reviewed=False,new_Native_calls=0,scientific_verdict=None))
     except BaseException as e:write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),monitor_errors=errors,new_Native_calls=0));raise
     finally:
