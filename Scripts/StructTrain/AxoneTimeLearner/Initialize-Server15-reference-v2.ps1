@@ -112,9 +112,22 @@ try {
     if(!(Test-Path -LiteralPath (Join-Path $VcpkgRoot '.git'))) { throw 'Existing vcpkg path is not a Git clone.' }
     Configure-Clone $VcpkgRoot
     Native-Step 'select-vcpkg' $git @('-C',$VcpkgRoot,'checkout','--detach',$state.vcpkg_commit)
-    Push-Location $VcpkgRoot
-    try { Native-Step 'bootstrap-vcpkg' $env:ComSpec @('/d','/c','bootstrap-vcpkg.bat -disableMetrics') }
-    finally { Pop-Location }
+    $vcpkgExecutable=Join-Path $VcpkgRoot 'vcpkg.exe'
+    if(!(Test-Path -LiteralPath $vcpkgExecutable)){
+        Push-Location $VcpkgRoot
+        try { Native-Step 'bootstrap-vcpkg' $env:ComSpec @('/d','/c','bootstrap-vcpkg.bat -disableMetrics') }
+        finally { Pop-Location }
+    }
+    $toolHash=(Get-FileHash -LiteralPath $vcpkgExecutable).Hash.ToLowerInvariant()
+    if($toolHash -ne '191ee64b0887af80aad3eff6c5e888ab733d3ef2182885ed4747b4574c201834'){
+        throw 'Pinned reference vcpkg executable differs'
+    }
+    $toolSignature=Get-AuthenticodeSignature -LiteralPath $vcpkgExecutable
+    if($toolSignature.Status -ne 'Valid' -or $toolSignature.SignerCertificate.Subject -notmatch 'Microsoft Corporation'){
+        throw 'Pinned vcpkg executable signature is invalid'
+    }
+    $state.vcpkg_executable_sha256=$toolHash
+    Native-Step 'verified-vcpkg-version' $vcpkgExecutable @('version','--disable-metrics')
 
     $pythonDirectory = Join-Path $env:LOCALAPPDATA 'Programs/Python/Python313'
     $python = Join-Path $pythonDirectory 'python.exe'

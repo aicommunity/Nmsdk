@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\lineage-evaluation-v4-control-03";$short=$RootCommit.Substring(0,8)
+$output="$control\lineage-evaluation-v4-control-04";$short=$RootCommit.Substring(0,8)
 $branch='work/axone_timelearner/93-local-evaluation-lineage-recovery'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
@@ -16,7 +16,7 @@ $initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v2.ps1'
 $seal="$control\Seal-Server15Attempt-lineage-evaluation-v4-01.py"
 $sdk="C:\Projects\nmsdk-axone-sdks\$short";$build="C:\Projects\nmsdk-axone-builds\$short-release-01"
 $runtime="$data\Runtime\$short-release-01";$executionRuntime="$data\Runtime\$short-execution-01"
-$setup="$data\Setup\prepare-$short-01";$buildEvidence="$data\Builds\build-$short-01"
+$setup="$data\Setup\prepare-$short-02";$buildEvidence="$data\Builds\build-$short-01"
 $capsule="$data\Experiments\runtime-capsule-$short-01\capsule.json"
 $state=@{kind='axone_lineage_evaluation_recovery_controls';schema_version=1;root_commit=$RootCommit;
     process_id=$PID;started_utc=[DateTime]::UtcNow.ToString('o');finished=$false;complete=$false;
@@ -49,6 +49,11 @@ try {
     if($failedReference.finished -ne $true -or $failedReference.complete -ne $false -or
        $failedReference.build_complete -ne $false -or $failedReference.error -ne 'clone-Bin failed: 128'){
         throw 'Retain the closed reference-clone network failure'
+    }
+    $bootstrapFailure=Get-Content -LiteralPath "$control\lineage-evaluation-v4-control-03\state.json" -Raw|ConvertFrom-Json
+    if($bootstrapFailure.finished -ne $true -or $bootstrapFailure.complete -ne $false -or
+       $bootstrapFailure.build_complete -ne $false -or $bootstrapFailure.error -ne 'bootstrap-vcpkg failed: 1'){
+        throw 'Retain the closed bootstrap download failure'
     }
     $old=Get-Content -LiteralPath "$control\json-evaluation-v3-matrix-control-01\state.json" -Raw|ConvertFrom-Json
     if($old.finished -ne $true -or $old.complete -ne $false){throw 'Retain the closed negative P6 predecessor'}
@@ -104,7 +109,7 @@ try {
         if($LASTEXITCODE){throw 'Recovery SDK build failed'}
         $state.build_complete=$true;Save-State
     } finally {
-        Seal-Terminal $setup 'setup' "prepare-$short-01" 'initialization.json'
+        Seal-Terminal $setup 'setup' "prepare-$short-02" 'initialization.json'
         Seal-Terminal $buildEvidence 'build' "build-$short-01" 'build-result.json'
     }
     Phase 'preparing_execution_capsule'
