@@ -161,8 +161,7 @@ def run(a):
             verified_native(c,native_path,a.root_commit,a.condition_id)
             binding={'case_id':a.condition_id,'native_pointer':{'manifest_sha256':c.parent['native']['pointer']['manifest']['sha256']},
                 'archive':{'raw_sha256':c.entry['entry']['archive']['raw_sha256']}}
-            key,_=claims.primary_identity(a.condition_id,binding,e.PROTOCOL);claim=h.read(CLAIMS/key/'claim.json')
-            h.need(claim['attempt_id']==c.attempt and claim['root_commit_at_dispatch']==a.root_commit,'local_pipeline_analysis_existing_claim')
+            claims.existing(CLAIMS,a.condition_id,binding,a.root_commit,c.attempt,protocol_id=e.PROTOCOL)
         else:h.need(not (c.data/'NativeChecks'/c.attempt).exists() and not native_path.exists() and
             not (c.data/'Experiments'/('dispatch-'+c.attempt)).exists(),'local_pipeline_no_native_retry')
         output.mkdir();state={'kind':'axone_all_span_local_evaluation_pipeline','schema_version':1,'condition_id':a.condition_id,

@@ -42,3 +42,24 @@ def acquire(directory,case_id,binding,root_commit,attempt_id,protocol_id='P6-mai
         stream.write((json.dumps(record,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode())
         stream.flush();os.fsync(stream.fileno())
     return path/'claim.json'
+
+
+def existing(directory,case_id,binding,root_commit,attempt_id,protocol_id='P6-main-axone-evaluation-v3'):
+    """Verify an existing permanent claim without acquiring or releasing it."""
+    key,identity=primary_identity(case_id,binding,protocol_id)
+    need(re.fullmatch('[0-9a-f]{40}',root_commit) is not None and
+         re.fullmatch('[a-z0-9-]{1,100}',attempt_id) is not None,'main_eval_claim_dispatch_identity')
+    directory=Path(directory)
+    for path in (directory,directory/key,directory/key/'claim.json'):
+        need(not path.is_symlink() and not path.is_junction(),'main_eval_claim_registry')
+    directory=directory.resolve(strict=True);path=directory/key/'claim.json'
+    need(directory.is_dir() and path.is_file(),'main_eval_claim_registry')
+    value=json.loads(path.read_bytes())
+    need(value.get('kind')=='axone_main_evaluation_dispatch_claim' and
+         type(value.get('schema_version')) is int and value['schema_version']==1 and
+         value.get('claim_key')==key and value.get('primary_identity')==identity and
+         value.get('root_commit_at_dispatch')==root_commit and value.get('attempt_id')==attempt_id and
+         type(value.get('owner_pid_at_claim')) is int and value['owner_pid_at_claim']>0 and
+         value.get('expiry_releases_claim') is False and value.get('metadata_change_releases_claim') is False,
+         'main_eval_claim_not_the_same_attempt')
+    return path
