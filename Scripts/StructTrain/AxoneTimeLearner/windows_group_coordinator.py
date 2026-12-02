@@ -6,6 +6,7 @@ and the native physical-trace qualification before using this backend.
 """
 from __future__ import annotations
 import ctypes as C
+from functools import lru_cache
 from pathlib import Path
 import shutil
 import time
@@ -15,17 +16,27 @@ from windows_owned_worker import OwnedWorker
 from windows_group_reservation import load, need, write
 
 
-def private_commit_bytes(api):
-    class Counters(C.Structure):
-        _fields_ = [('size',api.W.DWORD),('page_faults',api.W.DWORD)]+[
-            (n,C.c_size_t) for n in ('peak_working_set','working_set','peak_paged_pool','paged_pool',
-                'peak_nonpaged_pool','nonpaged_pool','pagefile','peak_pagefile','private_usage')]
-    need(C.sizeof(Counters) == 80, 'group_coordinator_memory_abi')
+class _MemoryCounters(C.Structure):
+    # POINTER types are cached by ctypes. Defining this class inside the
+    # polling function permanently retained one new type on every sample.
+    _fields_ = [('size',C.c_uint32),('page_faults',C.c_uint32)]+[
+        (n,C.c_size_t) for n in ('peak_working_set','working_set','peak_paged_pool','paged_pool',
+            'peak_nonpaged_pool','nonpaged_pool','pagefile','peak_pagefile','private_usage')]
+
+
+@lru_cache(maxsize=1)
+def _process_memory_query():
+    need(C.sizeof(_MemoryCounters) == 80, 'group_coordinator_memory_abi')
     kernel = C.WinDLL('kernel32',use_last_error=True); current = kernel.GetCurrentProcess
-    current.restype = api.W.HANDLE; current.argtypes = []
+    current.restype = C.c_void_p; current.argtypes = []
     getter = C.WinDLL('psapi',use_last_error=True).GetProcessMemoryInfo
-    getter.restype = api.W.BOOL; getter.argtypes = [api.W.HANDLE,C.POINTER(Counters),api.W.DWORD]
-    values = Counters(); values.size = C.sizeof(values)
+    getter.restype = C.c_int; getter.argtypes = [C.c_void_p,C.POINTER(_MemoryCounters),C.c_uint32]
+    return current, getter
+
+
+def private_commit_bytes(api):
+    current, getter = _process_memory_query()
+    values = _MemoryCounters(); values.size = C.sizeof(values)
     api.check(getter(current(),C.byref(values),values.size)); return int(values.private_usage)
 
 
