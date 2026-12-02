@@ -19,7 +19,9 @@ class GroupPlan(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         rp.ResourceProjection.setUpClass()
-        cls.files = rp.ResourceProjection.files
+        cls.files = dict(rp.ResourceProjection.files)
+        published_profile = b.BASE+'group-plan-source-v1/profile.json'
+        cls.files[published_profile] = (rp.SOURCE/published_profile).read_bytes()
         cls.index = json.loads(cls.files[BASE+'index.json'])
         cls.groups = [json.loads(cls.files[ref['workspace_path']]) for ref in cls.index['groups']]
         cls.group = cls.groups[0]
