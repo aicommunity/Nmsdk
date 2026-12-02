@@ -9,9 +9,9 @@ import sys
 from datetime import datetime, timezone
 
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
-SDK = Path(r'C:\Projects\nmsdk-axone-sdks\d85617e4')
+SDK = Path(r'C:\Projects\nmsdk-axone-sdks\d85617e4-source-02')
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-SETUP = DATA/'Setup/prepare-d85617e4-P7-source-01'
+SETUP = DATA/'Setup/prepare-d85617e4-P7-source-02'
 QUALIFICATION = CONTROL/'p7-engineering-pipeline-source-01/result.json'
 EXPECTED = 'd85617e44f8f343ed4266306393785b5d61bf0f5'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
@@ -43,10 +43,13 @@ def main():
          'qualified_engineering_source_required')
     wrapper = Path(__file__).with_name('Initialize-Server15P7SourceSdk.ps1')
     wrapper_hash = digest(wrapper)
-    stdout, stderr = run(['powershell.exe', '-NoLogo', '-NoProfile', '-NonInteractive',
-                         '-ExecutionPolicy', 'Bypass', '-File', str(wrapper)], 3300)
-    (SETUP/'wrapper.stdout.log').write_bytes(stdout)
-    (SETUP/'wrapper.stderr.log').write_bytes(stderr)
+    process = subprocess.run(['powershell.exe', '-NoLogo', '-NoProfile', '-NonInteractive',
+                              '-ExecutionPolicy', 'Bypass', '-File', str(wrapper)],
+                             capture_output=True, timeout=3300)
+    if SETUP.exists():
+        (SETUP/'wrapper.stdout.log').write_bytes(process.stdout)
+        (SETUP/'wrapper.stderr.log').write_bytes(process.stderr)
+    need(process.returncode == 0, ('initializer_failed', process.returncode, process.stderr[-3000:]))
     initialization = json.loads((SETUP/'initialization.json').read_bytes())
     need(initialization['completed'] is True and initialization['root_commit'] == EXPECTED,
          'source_initialization_incomplete')

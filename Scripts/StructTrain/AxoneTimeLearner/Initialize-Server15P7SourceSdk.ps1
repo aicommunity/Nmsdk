@@ -8,8 +8,8 @@ $expected='5e63a0f9a1e5d90fbffc2099ace2306acacea778d614a826c9ba797c5a1b7b14'
 if((Get-FileHash -LiteralPath $initializer -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){
     throw 'Qualified initializer differs'
 }
-$sdk='C:\Projects\nmsdk-axone-sdks\d85617e4'
-$evidence='E:\Nmsdk-AxoneTimeLearner-Data\Setup\prepare-d85617e4-P7-source-01'
+$sdk='C:\Projects\nmsdk-axone-sdks\d85617e4-source-02'
+$evidence='E:\Nmsdk-AxoneTimeLearner-Data\Setup\prepare-d85617e4-P7-source-02'
 if((Test-Path -LiteralPath $sdk) -or (Test-Path -LiteralPath $evidence)){
     throw 'Fresh source SDK and evidence namespaces required'
 }
