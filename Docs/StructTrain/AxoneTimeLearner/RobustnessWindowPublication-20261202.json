@@ -1,0 +1,73 @@
+{
+  "kind": "axone_robustness_window_publication_readback",
+  "schema_version": 1,
+  "root_commit": "8b40754f0facf5a45aae0a3b91d6bb6b4ffc6634",
+  "Bin": "8de619523e62f1c8eb7b33d7e309860d5a172d97",
+  "source_qualification_root": "ffebabf3d7a25f21a3332dfc860e89d1c43eaf21",
+  "code_unchanged": true,
+  "source_archive_manifest_sha256": "452b5fbf3e6d205138843e9ed22eddfe0b44e63fffda5844e8c2d60459186b44",
+  "published_source_files_checked": 6,
+  "every_published_byte_matches_qualified_source": true,
+  "files": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/manifest.json",
+      "bytes": 1378,
+      "sha256": "0cc2c5d2df391497f9cf3de1c1aa44a26fe4df005d42a66bdcb9c33ba3ea0340"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span25_f20000.json",
+      "bytes": 14547,
+      "sha256": "078359fd3c6715efa893355dec96735e44e2e2c99dfaf6668161233a9bd09b4e",
+      "span_ms": 25,
+      "batch_count": 54,
+      "group_count": 469,
+      "root_windows": 637,
+      "samples_per_frozen_model": 24454997
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span50_f20000.json",
+      "bytes": 14547,
+      "sha256": "9fc8990ba3b41753cda8275c84ecc75ae940fb13be1c7afd3849c1b593bc7ef4",
+      "span_ms": 50,
+      "batch_count": 54,
+      "group_count": 469,
+      "root_windows": 637,
+      "samples_per_frozen_model": 24647477
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span100_f20000.json",
+      "bytes": 14615,
+      "sha256": "0198a8ce15c6a084f0fd093301d25b0171d7529861deecca7eea5a5d17541dec",
+      "span_ms": 100,
+      "batch_count": 54,
+      "group_count": 470,
+      "root_windows": 638,
+      "samples_per_frozen_model": 25062486
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span200_f20000.json",
+      "bytes": 14615,
+      "sha256": "230324a86328ff755c6b859622e59b1e0c82d07437dd7d7f3ae67bd46fefc7d0",
+      "span_ms": 200,
+      "batch_count": 54,
+      "group_count": 470,
+      "root_windows": 638,
+      "samples_per_frozen_model": 25832502
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span480_f20000.json",
+      "bytes": 14623,
+      "sha256": "f55c231a06f0ed25e5ba325ec37c95895662aada8c9f71d419e4de4414d994d1",
+      "span_ms": 480,
+      "batch_count": 54,
+      "group_count": 470,
+      "root_windows": 638,
+      "samples_per_frozen_model": 27988470
+    }
+  ],
+  "new_native_calls": 0,
+  "new_build_calls": 0,
+  "models_executed": false,
+  "actual_parent_bindings_created": 0,
+  "observed_utc": "2026-12-02T03:40:27.579056+00:00"
+}
