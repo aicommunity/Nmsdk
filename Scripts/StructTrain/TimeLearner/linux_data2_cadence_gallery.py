@@ -114,7 +114,9 @@ def run(request):
     require(not cache.exists() and q['memory_bytes']==4*1024**3 and q['maximum_local_bytes']==32*1024**2 and
         q['maximum_cache_bytes']==16*1024**3 and q['maximum_gallery_bytes']==4*1024**3,'data2_gallery_finite_limits')
     O.mkdir();log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
-    write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]))
+    write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],
+        boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit'],
+        executable=str(Path(sys.executable).resolve(strict=True))))
     before=_source_snapshot(A,q['actor_commit']);lease=data_lease=None;done=threading.Event();errors=[];thread=None
     main=Reservations.open_existing(B/'resource-reservations.sqlite3')
     pool=main if local_cache else Reservations(B/'Data2-gallery-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_bytes']))
