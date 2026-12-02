@@ -1,4 +1,4 @@
-"""Finite scientific32-case Windows cadence cohort, two cases then up to four.
+"""Finite scientific32-case Windows cadence cohort, two cases then up to seven.
 
 One ordinary host lock and one aggregate Job Object cover every child. Model,
 threshold and source outcome stay fixed; each case uses the production Native
@@ -23,15 +23,55 @@ def write(p,v):
     with Path(p).open('x',encoding='utf-8')as f:json.dump(v,f,indent=2,allow_nan=False);f.write('\n')
 
 
+def declared_limits(q):
+    """Keep v1 unchanged; v2 accounts for complete nested child Job Objects."""
+    version=q.get('schema_version')
+    require(type(version)is int and version in (1,2),'parallel_cadence_request_schema')
+    keys=['concurrency','memory_bytes','child_memory_bytes','native_memory_bytes',
+        'maximum_output_bytes','minimum_free_bytes','maximum_wall_seconds','native_wall_seconds']
+    require(all(type(q.get(key))is int for key in keys),'parallel_cadence_integer_limits')
+    require(q['child_memory_bytes']==2560*1024**2 and q['native_memory_bytes']==1024**3 and
+        q['maximum_output_bytes']==24*1024**3 and q['minimum_free_bytes']==32*1024**3 and
+        q['maximum_wall_seconds']==82800 and q['native_wall_seconds']==7200,
+        'parallel_cadence_declared_limits')
+    if version==1:
+        require(q['concurrency']==4 and q['memory_bytes']==14*1024**3,
+            'parallel_cadence_legacy_limits_changed')
+    else:
+        # Native is a member of its child's Job Object, not a sibling cgroup.
+        # Charge that entire child once; preserve two GiB for the coordinator.
+        require(2<=q['concurrency']<=7 and q['memory_bytes']==
+            2*1024**3+q['concurrency']*q['child_memory_bytes'],
+            'parallel_cadence_aggregate_limits')
+
+
+def admit_resources(q,available_memory,free_disk,physical_cores=None):
+    declared_limits(q)
+    require(type(available_memory)is int and type(free_disk)is int and
+        available_memory>=q['memory_bytes']+3*1024**3 and
+        free_disk>=q['minimum_free_bytes']+q['maximum_output_bytes'],
+        'parallel_cadence_admission')
+    if q['schema_version']==2:
+        require(type(physical_cores)is int and physical_cores>0 and
+            q['concurrency']<=max(1,physical_cores-1),'parallel_cadence_physical_CPU_allowance')
+
+
+def physical_cpu_count():
+    result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',
+        '(Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfCores -Sum).Sum'],
+        capture_output=True,text=True,timeout=20,check=True,creationflags=subprocess.CREATE_NO_WINDOW)
+    count=int(result.stdout.strip());require(count>0,'parallel_cadence_CPU_inventory_failed')
+    return count
+
+
 def context(C):
     C=Path(C).resolve(strict=True);q=load(C/'request.json');B=Path(q['base']);A=Path(q['actor']);O=B/'jobs'/q['job_id']
-    require(os.name=='nt' and B==Path('D:/Projects/TimeLearnerWorker') and C==B/'controls'/q['job_id'] and
-        A.is_relative_to(B) and q['kind']=='timelearner_windows_parallel_frozen_cadence' and q['schema_version']==1,
+    declared_limits(q)
+    allowed=(Path('D:/Projects/TimeLearnerWorker'),)if q['schema_version']==1 else (
+        Path('D:/Projects/TimeLearnerWorker'),Path('C:/Projects/TimeLearnerWorker'))
+    require(os.name=='nt' and B in allowed and C==B/'controls'/q['job_id'] and
+        A.is_relative_to(B) and q['kind']=='timelearner_windows_parallel_frozen_cadence',
         'parallel_cadence_owned_scope')
-    require(q['concurrency']==4 and q['memory_bytes']==14*1024**3 and q['child_memory_bytes']==2560*1024**2 and
-        q['native_memory_bytes']==1024**3 and q['maximum_output_bytes']==24*1024**3 and
-        q['minimum_free_bytes']==32*1024**3 and q['maximum_wall_seconds']==82800 and
-        q['native_wall_seconds']==7200,'parallel_cadence_declared_limits')
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.runtime import file_record
     from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import _kernel
@@ -44,6 +84,9 @@ def own_job(api,k,name,memory,processes):
     handle=api.create_job(None,name);api.check(handle);v=api.Limits();v.basic.flags=0x2000|0x200|0x8|0x20
     v.basic.priority=0x4000;v.basic.processes=processes;v.job_memory=memory
     api.check(api.set_job(handle,9,ctypes.byref(v),ctypes.sizeof(v)));api.check(api.assign(handle,k.GetCurrentProcess()))
+    actual=api.limits(handle)
+    require(actual['flags']==v.basic.flags and actual['memory_bytes']==memory and
+        actual['maximum_processes']==processes,'parallel_cadence_kernel_limits_not_applied')
     return handle
 
 
@@ -79,10 +122,15 @@ def case(C,phase):
         require(analysis['frozen_model_verified'] and len(observations)==8 and metrics['effective_threshold']==q['threshold'] and
             metrics['model_revision']==q['model_revision'] and observations[-1]['end']-observations[-1]['stimulus_times'][-1]>=2-1e-12,
             'parallel_cadence_frozen_model_or_window_changed')
+        # This peak includes Python, its postprocessing and the nested Native.
+        # Native's own peak alone is insufficient to size the next cohort.
+        write(P/'child-limits-after-audit.json',dict(actual=api.limits(handle),
+            identity=api.identity(k.GetCurrentProcess()),phase=phase,scope='whole_child_including_Native_and_audit'))
         write(P/'terminal.json',dict(execution='completed',validity='valid',phase=phase,design=design,counts=metrics['pooled_counts'],
             timing=summarize_trial_timing(spec,observations,metrics),source_training_outcome=q['original_training_outcome'],
             model_revision=q['model_revision'],threshold=q['threshold'],condition_fingerprint=decl['condition']['condition_fingerprint'],
             Native_peak_bytes=load(P/'process/limits-after.json')['peak_job_memory_bytes'],Native_wall_seconds=result['wall_seconds'],
+            child_limits=record(P/'child-limits-after-audit.json'),
             native_execution=record(P/'native/execution.json'),audit=record(P/'audit.json'),process_result=record(P/'process-result.json'),
             new_Train=False,new_threshold_selection=False,all_Native_groups_closed=True,scientific_verdict=None))
     except BaseException as e:write(P/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc()));raise
@@ -101,9 +149,8 @@ def run(C):
     lock=None;children=[];streams=[];started=time.monotonic()
     try:
         memory=api.Memory();memory.length=ctypes.sizeof(memory);api.check(api.memory_status(ctypes.byref(memory)))
-        require(memory.available_physical>=q['memory_bytes']+3*1024**3 and
-            shutil.disk_usage(B).free>=q['minimum_free_bytes']+q['maximum_output_bytes'] and
-            q['concurrency']*q['child_memory_bytes']+2*1024**3<=q['memory_bytes'],'parallel_cadence_admission')
+        cores=physical_cpu_count()if q['schema_version']==2 else None
+        admit_resources(q,memory.available_physical,shutil.disk_usage(B).free,cores)
         path=B/'locks/worker.lock';lock=path.open('a+b');lock.seek(0)
         if path.stat().st_size==0:lock.write(b'0');lock.flush();lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
@@ -130,6 +177,8 @@ def run(C):
                      ('-c','user.name=TimeLearner','-c','user.email=timelearner@local','commit','-qm','Declare all32 scientific conditions before first Native')]:
             subprocess.run(['git','-C',str(F),*args],check=True,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
         write(O/'admission.json',dict(actual_aggregate_job_limits=api.limits(handle),host_lock=str(path),source_root_commit=q['source_root_commit'],
+            physical_cores=cores,available_memory_bytes=memory.available_physical,
+            aggregate_includes_all_nested_children=True,
             all32_declared_before_Native=True,all_permutations_checked=False,predecessors_balanced=False))
         def progress(**fields):
             p=C/'progress.pending.json';write(p,dict(wall_seconds=time.monotonic()-started,**fields));os.replace(p,C/'progress.json')
@@ -148,12 +197,18 @@ def run(C):
                 for p,phase in list(children):
                     if p.poll()is None:continue
                     require(p.returncode==0 and(O/phase/'terminal.json').is_file(),'parallel_cadence_child_failed:'+phase)
-                    row=load(O/phase/'terminal.json');results.append(row);write(O/(phase+'-result.json'),row);children.remove((p,phase))
+                    row=load(O/phase/'terminal.json');limits=load(O/phase/'child-limits-after-audit.json')['actual']
+                    require(record(O/phase/'child-limits-after-audit.json')==row['child_limits'] and
+                        limits['memory_bytes']==q['child_memory_bytes'] and limits['maximum_processes']==32 and
+                        0<limits['peak_job_memory_bytes']<=q['child_memory_bytes'],
+                        'parallel_cadence_child_limits_or_peak_changed')
+                    results.append(row);write(O/(phase+'-result.json'),row);children.remove((p,phase))
                     progress(phase='frozen-cadence',completed_cases=len(results),parallel_limit=limit)
                 time.sleep(1)
         require(len(results)==32 and _source_snapshot(A,q['actor_commit'])==before,'parallel_cadence_complete_or_actor_changed')
         for key in ['runtime','source_job','source_terminal']:require(record(q[key]['path'])==q[key],'parallel_cadence_final_input_changed')
         write(O/'terminal.json',dict(execution='completed',validity='valid',completed_cases=32,observations=256,cases=results,
+            aggregate_job_limits_after_audit=api.limits(handle),concurrency=q['concurrency'],
             model_revision=q['model_revision'],threshold=q['threshold'],original_training_outcome=q['original_training_outcome'],
             all_Native_groups_closed=True,new_Train=False,new_threshold_selection=False,all_permutations_checked=False,
             full_primary_archive_and_independent_reader_and_figures_pending=True,scientific_verdict=None))
