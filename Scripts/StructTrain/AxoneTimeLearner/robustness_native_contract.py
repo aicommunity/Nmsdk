@@ -24,6 +24,7 @@ OWN = [h.SCRIPTS+name for name in (
     'main_native_group_state.py', 'main_canonical_phase.py', 'run_main_matrix_case.py', 'main_group_admission.py',
     'robustness_group_plan.py',
     'robustness_group_admission.py', 'robustness_archived_group.py', 'native_group_admission.py', 'windows_group_reservation.py',
+    'run_robustness_native_group.py',
     'windows_group_coordinator.py', 'windows_owned_worker.py',
     'robustness_window_control.py', 'Analyze-Server15RobustnessWindowControl.py',
     'run_robustness_control_slot.py', 'run_robustness_control_controller.py',
