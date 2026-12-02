@@ -119,6 +119,14 @@ def run(request):
         restoration = restore_native_bundle(package/'bundle.json', output/'restored', compatibility=RETAIN_ALIASES)
         require(restoration['archive_members_verified'] == catalogue['members'], 'cadence_reader_inventory_incomplete')
         write('restoration.json', restoration)
+        declaration_path = output/'restored/native-job/declared-controls/conditions.json'
+        declaration_record = file_record(declaration_path)
+        require(all(declaration_record[k] == q['source_declaration'][k] for k in ('size', 'sha256')),
+                'cadence_reader_original_declaration_changed')
+        declaration = load(declaration_path)['cases']
+        require(set(declaration) == {r['phase'] for r in q['cases']} and len({
+            r['condition']['condition_fingerprint'] for r in declaration.values()}) == 32,
+            'cadence_reader_original_conditions_incomplete')
         cases = []
         group = 'model-'+q['model_revision'][:16]
         for row in q['cases']:
@@ -126,7 +134,9 @@ def run(request):
             phase = row['phase']
             prefix = 'native-job/'+phase+'/native'
             native = output/'restored'/prefix
-            profile = load(native/'job.json')['source_model_data']['configuration']['model']
+            job = load(native/'job.json')
+            require(job['sha256'] == declaration[phase]['job_sha256'], 'cadence_reader_job_not_as_declared')
+            profile = job['source_model_data']['configuration']['model']
             require(profile['branch'] is q['expected_branch'] and profile['normalization'] == q['expected_normalization'],
                     'cadence_reader_actual_model_profile_changed')
             process = load(native.parent/'process-result.json')
@@ -152,6 +162,7 @@ def run(request):
             spec, observations = load_physical_model_data_evaluation(
                 output/'restored/native-job'/phase/'native/evaluation.json')
             rows.append(dict(phase=phase, counts=metrics['pooled_counts'],
+                condition_fingerprint=declaration[phase]['condition']['condition_fingerprint'],
                 timing=summarize_trial_timing(spec, observations, metrics)))
         require(prepared['observations'] == 256, 'cadence_reader_incomplete_observation_set')
         reader = write('independent-reader.json', dict(execution='completed', validity='valid', cases=rows,
