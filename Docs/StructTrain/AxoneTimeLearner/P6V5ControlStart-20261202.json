@@ -1,0 +1,88 @@
+{
+  "observed_utc": "2026-12-02T11:15:13.896688+00:00",
+  "launch": {
+    "operations_commit": "0379430e056a3336e03a5eeb0d87daeaaf05a54f",
+    "preparation_sha256": "5165c55c2bd04971e9fa745b302ca95f36ea2fd04635ef811fa28a1867b802e2",
+    "launch_producer_sha256": "00a4e2ae047ef53726791456a90d71040c40f163d814c97faea2b3a87038d25a",
+    "controller_sha256": "db67b40c8bf2ef1cca6a1a8bf43c8b7c261ca9a1c19cc3a5c26a71d550c8ec0c",
+    "schema_version": 2,
+    "preparation_path": "C:\\Projects\\nmsdk-axone-control\\p6-memory-v5-source-01\\result.json",
+    "process_id": 16944,
+    "initializer_sha256": "5e63a0f9a1e5d90fbffc2099ace2306acacea778d614a826c9ba797c5a1b7b14",
+    "kind": "axone_lineage_evaluation_control_launch",
+    "wrapper": "$output='C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-memory-v5-control-01'\n$rootCommit='5a7068e2e8954cc627474e32cb85e2cb02e809a8'\n$producer='C:\\Projects\\nmsdk-axone-control\\p6-v5-control-producers-01\\Validate-Server15P6V5Controls.ps1'\n$preparationPath='C:\\Projects\\nmsdk-axone-control\\p6-memory-v5-source-01\\result.json'\n$sealSha='53d6ae931180969df9aa578c2ba3c4bf104c2de89b2f874530413ac5d4212e47'\n$initializerSha='5e63a0f9a1e5d90fbffc2099ace2306acacea778d614a826c9ba797c5a1b7b14'\n$operationsCommit='0379430e056a3336e03a5eeb0d87daeaaf05a54f'\n$capsuleSha='616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19'\n$capsulePolicySha='11e055ea78084cf4d4bc443b3a38095d56343d71aabf35db711cf434cf7a151a'\n$configurationSha='67fb421ac5a460b2bafb2265e14e011f109bb8eff9a3b8197fb8d09041c25088'\n$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'\ntry {\n    & $producer -RootCommit $rootCommit -PreparationPath $preparationPath -SealSha256 $sealSha -InitializerSha256 $initializerSha `\n        -OperationsCommit $operationsCommit -CapsuleSha256 $capsuleSha -CapsulePolicySha256 $capsulePolicySha `\n        -ConfigurationSha256 $configurationSha *> \"$output\\controller.log\"\n    if($LASTEXITCODE){throw 'Control producer returned a failure'}\n} catch {\n    $_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"\n    if(!(Test-Path -LiteralPath \"$output\\state.json\")){\n        @{kind='axone_lineage_evaluation_recovery_controls';schema_version=1;root_commit=$rootCommit;\n          process_id=$PID;finished=$true;complete=$false;error=$_.Exception.Message}|\n            ConvertTo-Json|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\n    }\n    exit 1\n}",
+    "configuration_sha256": "67fb421ac5a460b2bafb2265e14e011f109bb8eff9a3b8197fb8d09041c25088",
+    "root_commit": "5a7068e2e8954cc627474e32cb85e2cb02e809a8",
+    "capsule_sha256": "616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19",
+    "process_creation_utc": "2026-12-02T11:12:32.4400220Z",
+    "capsule_policy_sha256": "11e055ea78084cf4d4bc443b3a38095d56343d71aabf35db711cf434cf7a151a",
+    "seal_sha256": "53d6ae931180969df9aa578c2ba3c4bf104c2de89b2f874530413ac5d4212e47"
+  },
+  "state": {
+    "operations_commit": "0379430e056a3336e03a5eeb0d87daeaaf05a54f",
+    "scientific_evaluation_started": false,
+    "complete": false,
+    "schema_version": 2,
+    "declaration_admission_complete": false,
+    "new_training": false,
+    "process_id": 16944,
+    "build_complete": false,
+    "kind": "axone_lineage_evaluation_recovery_controls",
+    "root_commit": "5a7068e2e8954cc627474e32cb85e2cb02e809a8",
+    "started_utc": "2026-12-02T11:12:32.6784038Z",
+    "phase": "building_sdk",
+    "actual_ten_worker_control_complete": false,
+    "finished": false
+  },
+  "actual_processes": [
+    {
+      "ProcessId": 16944,
+      "ParentProcessId": 6824,
+      "Name": "powershell.exe",
+      "creation_utc": "2026-12-02T11:12:32.4400220Z"
+    },
+    {
+      "ProcessId": 15504,
+      "ParentProcessId": 2072,
+      "Name": "ninja.exe",
+      "creation_utc": "2026-12-02T11:13:33.8913530Z"
+    },
+    {
+      "ProcessId": 12512,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:09.3561770Z"
+    },
+    {
+      "ProcessId": 16396,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:09.3709480Z"
+    },
+    {
+      "ProcessId": 13540,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:10.2779960Z"
+    },
+    {
+      "ProcessId": 5200,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:10.4378360Z"
+    },
+    {
+      "ProcessId": 7440,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:10.7045760Z"
+    },
+    {
+      "ProcessId": 12940,
+      "ParentProcessId": 15504,
+      "Name": "cl.exe",
+      "creation_utc": "2026-12-02T11:15:13.4256710Z"
+    }
+  ],
+  "scientific_matrix_executed": false
+}
