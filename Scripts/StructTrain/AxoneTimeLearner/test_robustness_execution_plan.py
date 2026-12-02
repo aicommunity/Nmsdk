@@ -57,11 +57,12 @@ class RobustnessExecutionPlanTests(unittest.TestCase):
 
     def test_all_five_spans_retain_every_presentation(self):
         self.assertEqual(list(self.plans), [25, 50, 100, 200, 480])
-        for plan in self.plans.values():
-            self.assertEqual(plan['group_count'], 469)
-            self.assertEqual(plan['root_windows'], 637)
+        for span, plan in self.plans.items():
+            interventions = len(self.corpora[span]['causal_interventions'])
+            self.assertEqual(plan['group_count'], 1+400+interventions+48)
+            self.assertEqual(plan['root_windows'], 1+400+interventions+216)
             self.assertEqual(Counter(g['phase'] for g in plan['groups']),
-                             {'nominal': 1, 'jitter': 400, 'causal_intervention': 20, 'stream': 48})
+                             {'nominal': 1, 'jitter': 400, 'causal_intervention': interventions, 'stream': 48})
 
     def test_finite_support_repetitions_are_not_deduplicated(self):
         groups = [g for g in self.plans[25]['groups']
