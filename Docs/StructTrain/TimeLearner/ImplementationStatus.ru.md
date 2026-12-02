@@ -1,3 +1,5 @@
+Текущий срез принятого порядка02.12: [адресная Console/Live-приёмка и остаток](AcceptedCompletionOrderProgress-20261202.ru.md).
+
 # Карта реализации TimeLearner
 
 02.12 пользователь принял [конечный порядок приёмки](CompletionBoundaryProposal-20261202.ru.md):

@@ -1,0 +1,94 @@
+{
+  "kind": "timelearner_independent_console_live_physical_first_reader",
+  "schema_version": 1,
+  "catalogue_sha256": "bc95c4d755aacb6abab46366f1289a58e9d363f23a252f4c967406912fa54839",
+  "inventory_verified": true,
+  "cases": [
+    {
+      "id": "classic-ok",
+      "model_revision": "1283ad39bd9a60c1b72b9f5ae0fcd6481643c59fa542718ca83aae7ea63abc7c",
+      "original_source_execution": "completed",
+      "complete_frozen_observations": 8,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "physical_snapshot_audited": true,
+      "training_authority_inferred": false
+    },
+    {
+      "id": "classic-refusal",
+      "model_revision": "1283ad39bd9a60c1b72b9f5ae0fcd6481643c59fa542718ca83aae7ea63abc7c",
+      "original_source_execution": "process_error",
+      "complete_frozen_observations": 8,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "physical_snapshot_audited": true,
+      "training_authority_inferred": false
+    },
+    {
+      "id": "branch-live-ok",
+      "model_revision": "93d4bc03ca247a2567a7300986eb110bec5acf24d5178abb2d760d348b6e2d73",
+      "original_source_execution": "completed",
+      "complete_frozen_observations": 8,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "physical_snapshot_audited": true,
+      "training_authority_inferred": false
+    },
+    {
+      "id": "branch-live-refusal",
+      "model_revision": "93d4bc03ca247a2567a7300986eb110bec5acf24d5178abb2d760d348b6e2d73",
+      "original_source_execution": "process_error",
+      "complete_frozen_observations": 8,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "physical_snapshot_audited": true,
+      "training_authority_inferred": false
+    }
+  ],
+  "new_native_calls": 0,
+  "new_Train": false,
+  "compiled_runtime_readmitted": false,
+  "source_execution_reclassified": false,
+  "whole_L8_closed": false,
+  "scientific_verdict": null
+}
