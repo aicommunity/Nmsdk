@@ -186,11 +186,19 @@ def ready(data, specification, seal):
     need(p4launch.get('launch_producer_sha256') == p4['launch_producer_sha256'], 'P4_launcher_source_changed')
     progress = h.read(p4folder/'progress.json')
     need(progress.get('control_root_commit') == p4['root_commit'], 'P4_progress_source_changed')
-    mode = p4_barrier(p4state, progress, p4launch, rows, (p4folder/'publication.json').exists(),
-                      (p4folder/'binding-publication-request.json').exists())
+    terminal_readback = None
+    if p4state.get('finished') is True and p4state.get('complete') is True:
+        import p4_completed_handoff
+        terminal_readback = p4_completed_handoff.readback(data, p4folder, p4launch, p4state, progress, seal,
+                                                        owned_instance(rows, p4launch))
+        mode = 'closed_training_matrix_read_back'
+    else:
+        mode = p4_barrier(p4state, progress, p4launch, rows, (p4folder/'publication.json').exists(),
+                          (p4folder/'binding-publication-request.json').exists())
     return {'kind': 'axone_robustness_engineering_handoff_observation', 'schema_version': 1,
             'P6_manifest_sha256': pointer['manifest']['sha256'], 'P6_owner_instance_closed': True,
             'P6_recovery_owner':closure,
+            'P4_terminal_readback': terminal_readback,
             'P4_barrier_mode': mode, 'P4_control_directory': str(p4folder),
             'P4_progress_record': {'bytes': (p4folder/'progress.json').stat().st_size,
                                    'sha256': h.sha((p4folder/'progress.json').read_bytes())},
@@ -199,8 +207,18 @@ def ready(data, specification, seal):
 
 
 def handoff_changed(observation):
-    """Cheap monitor: stop our own P7 worker if the P4 publication is released."""
+    """Stop our own P7 work if its actual predecessor boundary changes."""
     folder = Path(observation['P4_control_directory'])
+    if observation['P4_barrier_mode'] == 'closed_training_matrix_read_back':
+        from main_capacity import record
+        value = observation['P4_terminal_readback']
+        for name, expected in value['control_records'].items():
+            path = folder/name
+            if not path.is_file() or record(path) != expected:return 'P4_closed_control_changed'
+        path = Path(value['matrix_pointer']['path'])
+        if not path.is_file() or record(path) != {k:value['matrix_pointer'][k] for k in ('bytes','sha256')}:
+            return 'P4_closed_matrix_pointer_changed'
+        return None
     if (folder/'publication.json').exists():
         return 'P4_publication_released'
     if observation['P4_barrier_mode'] == 'live_publication_wait':

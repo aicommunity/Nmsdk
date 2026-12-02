@@ -20,6 +20,8 @@ OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
     'robustness_runtime_projection.py',
     'run_robustness_engineering_pipeline.py', 'robustness_compute_guard.py', 'robustness_primary_claim.py',
+    'p4_completed_handoff.py', 'main_group_matrix_publication.py', 'run_main_matrix_batch.py',
+    'main_native_group_state.py', 'main_canonical_phase.py', 'run_main_matrix_case.py', 'main_group_admission.py',
     'robustness_group_plan.py',
     'robustness_window_control.py', 'Analyze-Server15RobustnessWindowControl.py',
     'run_robustness_control_slot.py', 'run_robustness_control_controller.py',
