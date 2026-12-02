@@ -46,7 +46,7 @@ def main():
     marker=json.loads((DATA/'archive.root.json').read_bytes())
     need(marker['archive_id']=='7d37d9df-beda-4bdd-9cc2-7068e364f154' and marker['volume_serial']=='CC129017' and
         shutil.disk_usage(DATA).free>64*1024**3,'P7_window_source_archive_or_disk_reserve')
-    out.mkdir();jobs=[]
+    out.mkdir();jobs=[];phases=[]
     result={'kind':'axone_robustness_window_source_qualification','schema_version':1,'analysis_complete':False,
         'root_commit':a.root_commit,'branch':BRANCH,'native_sdk_linked':False,'neuron_models_created':0,
         'scientific_windows_executed':0,'actual_parent_bindings_created':0,'producer_sha256':sha(Path(__file__).read_bytes())}
@@ -88,7 +88,6 @@ def main():
         sys.path.insert(0,str(source));owned=load('P7_source_owned_worker',source/SCRIPTS/'windows_owned_worker.py')
         sdk=Path(r'C:\Projects\nmsdk-axone-sdks')/a.root_commit[:8];artifacts=DATA/'Reviews'/out.name
         need(not sdk.exists() and not artifacts.exists(),'P7_private_sdk_or_artifacts_already_exist')
-        phases=[]
         for action in ('setup','python','metadata','object'):
             with owned.OwnedWorker(python=sys.executable,entry=source/SCRIPTS/'robustness_window_probe_worker.py',
                 arguments=['--action',action,'--source-root',str(source),'--artifact-root',str(artifacts),
@@ -116,6 +115,10 @@ def main():
             production_numerical_lock_touched=False,artifacts_directory=str(artifacts))
     except Exception:result['error']=traceback.format_exc()
     result['service_jobs']=jobs
+    result['service_phases']=phases
+    for phase in phases:
+        if phase['action']=='python':result['python_tests_passed']=phase['tests_passed']
+        if phase['action']=='metadata':result['metadata_checks_passed']=phase['metadata_probe']['checks_passed']
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:result.get(k) for k in ('analysis_complete','metadata_checks_passed','native_object_compiled','error')}))
     return 0 if result['analysis_complete'] else 1

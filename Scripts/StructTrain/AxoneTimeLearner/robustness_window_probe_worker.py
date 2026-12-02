@@ -119,13 +119,17 @@ def main():
         else:
             obj=artifacts/'window_native_compile_only.obj';need(obj.is_file() and obj.stat().st_size>0,'P7_native_object_missing')
             result['native_object']=file_record(obj);result['native_sdk_linked']=False
-        spec=importlib.util.spec_from_file_location('P7_service_cleanup',source/'Scripts/StructTrain/AxoneTimeLearner/framed_artifact_probe_worker.py')
-        cleanup=importlib.util.module_from_spec(spec);spec.loader.exec_module(cleanup)
-        memory,processes=(2*1024**3,64) if a.action=='setup' else (2*1024**3,32) if a.action=='object' else (512*1024**2,8)
-        result['owned_service_cleanup']=cleanup.close_owned_compiler_helpers(source,allow_msvc=a.action in ('metadata','object'),
-            memory_bytes=memory,maximum_processes=processes)
         result['complete']=True
     except Exception:result['error']=traceback.format_exc()
+    finally:
+        try:
+            spec=importlib.util.spec_from_file_location('P7_service_cleanup',source/'Scripts/StructTrain/AxoneTimeLearner/framed_artifact_probe_worker.py')
+            cleanup=importlib.util.module_from_spec(spec);spec.loader.exec_module(cleanup)
+            memory,processes=(2*1024**3,64) if a.action=='setup' else (2*1024**3,32) if a.action=='object' else (512*1024**2,8)
+            result['owned_service_cleanup']=cleanup.close_owned_compiler_helpers(source,allow_msvc=a.action in ('metadata','object'),
+                memory_bytes=memory,maximum_processes=processes)
+        except Exception:
+            result['cleanup_error']=traceback.format_exc();result['complete']=False
     with (Path.cwd()/'phase-result.json').open('x',encoding='utf-8',newline='\n') as stream:json.dump(result,stream,indent=2);stream.write('\n')
     print(json.dumps({k:result.get(k) for k in ('action','complete','error')}))
     return 0 if result['complete'] else 1

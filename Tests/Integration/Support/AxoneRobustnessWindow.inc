@@ -54,7 +54,7 @@ protected:
     QByteArray ParentFile(const QDir& data,const QJsonObject& pointer,const QJsonObject& record){
         const auto manifestPath=RobustnessRelative(pointer["manifest_relative"],"Seals/");
         const auto manifestRaw=Read(data.filePath(manifestPath));const auto manifest=Json(manifestRaw);
-        Need(Sha(manifestRaw)==pointer["manifest"].toObject()["sha256"] &&
+        Need(Sha(manifestRaw)==pointer["manifest"].toObject()["sha256"].toString() &&
             manifestRaw.size()==pointer["manifest"].toObject()["bytes"].toInt() &&
             manifest["attempt_relative"]==pointer["attempt_relative"],"P7_parent_manifest_changed");
         const auto base=RobustnessRelative(pointer["attempt_relative"],"")+"/";
@@ -92,7 +92,7 @@ protected:
         p6Study=Json(ParentFile(data,native,binding["evaluation_native_study"].toObject()));
         const auto corpusRaw=ParentFile(data,native,binding["evaluation_corpus"].toObject());p6Corpus=Json(corpusRaw);
         Need(evaluationAnalysis["native_manifest_sha256"]==native["manifest"].toObject()["sha256"] &&
-            Sha(corpusRaw)==corpus["parent_corpus_record"].toObject()["sha256"],"P7_parent_case_or_corpus_digest_changed");
+            Sha(corpusRaw)==corpus["parent_corpus_record"].toObject()["sha256"].toString(),"P7_parent_case_or_corpus_digest_changed");
         NmsdkTests::AxoneRobustnessPlan::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus);
         // The entire declaration/parent check above creates no neural model.
         AxoneCanonicalStudy::SetUp();
@@ -166,7 +166,7 @@ TEST_P(AxoneRobustnessWindowBatch,ExecutesEveryWholeDeclaredConditionOnItsFrozen
     try{
         files.Write("condition.json",conditionRaw,false);files.Write("parent-binding.json",bindingRaw);
         files.Write("parent-evaluation-archive.json",archiveRaw);files.Json("parent-pre-test-lock.json",locked);
-        ColdImport(evaluationArchive);Need(InspectAxoneNativeModel(b)==locked["identity"] &&
+        ColdImport(evaluationArchive);Need(InspectAxoneNativeModel(b)==locked["identity"].toObject() &&
             zone->Threshold.GetData()==locked["threshold"].toDouble(),"P7_cold_parent_changed");
         for(const auto& selected:condition["group_indices"].toArray()){
             const auto group=plan["groups"].toArray()[selected.toInt()].toObject();env->GetTime().SetTime(0);
