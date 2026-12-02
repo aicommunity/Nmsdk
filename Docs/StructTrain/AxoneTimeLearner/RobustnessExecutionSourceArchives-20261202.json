@@ -1,0 +1,52 @@
+{
+  "kind": "axone_robustness_execution_source_archive_receipts",
+  "schema_version": 1,
+  "models_executed": false,
+  "archives": [
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-execution-a671f532-negative-source-01\\pointer.archive.json",
+      "pointer_sha256": "0769e2637aeb81a5ab9745f834db643b8b91b462146820f602cbf438edd79086",
+      "manifest_sha256": "d54b75e718f4a32eabd7cae262f3269276678464d57ee8f82551a86a66584cd6",
+      "file_count": 31,
+      "total_bytes": 10271188,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": false,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    },
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-execution-5b0658a7-source-02\\pointer.archive.json",
+      "pointer_sha256": "c4bb7f9b72187e9d654f204a620c314e179e6ea1f83327a47e855d0785774c5e",
+      "manifest_sha256": "140b635bf1c834aaa9a9ac574380f7c3740659f120549b688ed848aab4638469",
+      "file_count": 32,
+      "total_bytes": 10395693,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    },
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-execution-c08a2f5c-source-03\\pointer.archive.json",
+      "pointer_sha256": "127af30173a2cc1087fcef1c9140351e82a0c6fff1b7ed517a759baf2aca638a",
+      "manifest_sha256": "bb6dd821f7925ba18f292b12362a0a656d649afec58e395e7dbcd17046cd10cd",
+      "file_count": 32,
+      "total_bytes": 10395791,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    }
+  ],
+  "sealer_sha256": "789838da642c81724c19887ff5def2c7baa2e40ecd6f4cc1f812826ff198ed6d",
+  "only_registered_analysis_kind_added": true,
+  "observed_utc": "2026-12-02T01:51:12.458049+00:00"
+}
