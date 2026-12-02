@@ -1,0 +1,295 @@
+{
+  "kind": "axone_framed_artifact_interop_qualification",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "724bbdd74b1a864dbddaf28a3d046d448c48d6f3",
+  "models_executed": false,
+  "native_sdk_built": false,
+  "scientific_P7_windows_executed": 0,
+  "standalone_cpp_compiled": true,
+  "producer_sha256": "1144a209e3fdb9fcc53de5db9017da1998e26272b6b3f6f478eb603862ca6659",
+  "cpp_checks_passed": 14,
+  "reader_tests_passed": 17,
+  "service_jobs": [
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-303cb50d-7b12-435c-82b2-dfdf49a92390",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406516355078829",
+        "exit_filetime": "134406516543903063",
+        "kernel_time_100ns": "1406250",
+        "user_time_100ns": "2968750"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 18.949009499978274
+    },
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-4a2b1ac8-f02b-49bc-b333-0d5348556203",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406516544386704",
+        "exit_filetime": "134406516556351254",
+        "kernel_time_100ns": "1250000",
+        "user_time_100ns": "3125000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 1.22247590002371
+    },
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-38d47916-2a67-42ef-a595-44e2b2d8e0fd",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406516556797280",
+        "exit_filetime": "134406516576962465",
+        "kernel_time_100ns": "1250000",
+        "user_time_100ns": "3437500"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 2.0416238000034355
+    }
+  ],
+  "service_phases": [
+    {
+      "kind": "axone_framed_artifact_service_phase",
+      "schema_version": 1,
+      "action": "compile",
+      "complete": true,
+      "models_executed": false,
+      "owned_compiler_helper_cleanup": [
+        {
+          "pid": 3424,
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "creation_filetime": "134406516355258236",
+          "file": {
+            "path": "C:\\Windows\\System32\\conhost.exe",
+            "bytes": 867840,
+            "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+          },
+          "closed": true,
+          "action": "wait_for_owned_console_host"
+        },
+        {
+          "pid": 11796,
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "creation_filetime": "134406516514236824",
+          "file": {
+            "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+            "bytes": 333976,
+            "sha256": "addacab18d298e89aa7efedba984448e06beec879160eb0b71927adc79fca811"
+          },
+          "closed": true,
+          "action": "close_private_msvc_helper"
+        }
+      ],
+      "dependencies": [
+        {
+          "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+          "bytes": 39,
+          "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\Tools\\VsDevCmd.bat",
+          "bytes": 11526,
+          "sha256": "4cfb396a94f0ac50094a170804068bcade694129c711a6898e1411ea6a36f620"
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+          "bytes": 851936,
+          "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+        },
+        {
+          "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qbytearray.h",
+          "bytes": 33616,
+          "sha256": "79ff22ade3412b91574c82dd383b3289f31ffd98d6ccf1c3dbb821a37483ac87"
+        },
+        {
+          "path": "C:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore\\qfile.h",
+          "bytes": 5880,
+          "sha256": "4e171116e34d75cefd475d13c23b157a5bd799911cd2d11d019a7924bed188af"
+        },
+        {
+          "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Core.lib",
+          "bytes": 2965236,
+          "sha256": "745b11319d24cac1d2427ffb52bdba6aed7ad51fc1b62e7d8f7aaecbd54b360c"
+        },
+        {
+          "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+          "bytes": 6023664,
+          "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\robustness-framed-probe-04\\framed_probe.exe",
+          "bytes": 49664,
+          "sha256": "aa858ad89612924022659f9425827131e3373f1cf27b7379455c9f693589da45"
+        }
+      ]
+    },
+    {
+      "kind": "axone_framed_artifact_service_phase",
+      "schema_version": 1,
+      "action": "run",
+      "complete": true,
+      "models_executed": false,
+      "cpp_probe": {
+        "checks": [
+          "framed_record_dimensions",
+          "raw_pending_buffer_bounded",
+          "stored_file_size_matches",
+          "double_finish_rejected",
+          "append_after_finish_rejected",
+          "existing_file_rejected",
+          "zero_budget_rejected",
+          "negative_directory_created",
+          "empty_stream_rejected",
+          "over_budget_append_rejected",
+          "failed_stream_cannot_finish",
+          "oversized_append_rejected",
+          "foreign_stream_not_added",
+          "study_index_retains_both_formats"
+        ],
+        "checks_passed": 14,
+        "fixture_rows": 12000,
+        "kind": "axone_framed_artifact_cpp_probe",
+        "loaded_qt_core": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+        "models_executed": false,
+        "raw_pending_peak_bytes": 65536,
+        "valid_study_relative": "AxoneFramedProbe/valid/study.json"
+      },
+      "owned_service_cleanup": [
+        {
+          "pid": 8080,
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "creation_filetime": "134406516544600310",
+          "file": {
+            "path": "C:\\Windows\\System32\\conhost.exe",
+            "bytes": 867840,
+            "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+          },
+          "closed": true,
+          "action": "wait_for_owned_console_host"
+        }
+      ]
+    },
+    {
+      "kind": "axone_framed_artifact_service_phase",
+      "schema_version": 1,
+      "action": "tests",
+      "complete": true,
+      "models_executed": false,
+      "reader_tests_passed": 17,
+      "owned_service_cleanup": [
+        {
+          "pid": 8212,
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "creation_filetime": "134406516557029461",
+          "file": {
+            "path": "C:\\Windows\\System32\\conhost.exe",
+            "bytes": 867840,
+            "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+          },
+          "closed": true,
+          "action": "wait_for_owned_console_host"
+        }
+      ]
+    }
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15FramedArtifactProbe.py",
+      "bytes": 8945,
+      "sha256": "1144a209e3fdb9fcc53de5db9017da1998e26272b6b3f6f478eb603862ca6659"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 19146,
+      "sha256": "ffe1c4b270704836755b2d9009386bc268574432a7c7cb8271b6354f8e06c509"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/framed_artifact_probe_worker.py",
+      "bytes": 11061,
+      "sha256": "02d07980d25e96f47a89007c750fb69ca8688b89ca10e08cf61f75da18a183eb"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/framed_artifacts.py",
+      "bytes": 5318,
+      "sha256": "a96401bce0a68df011e39689ef3e9aa01cff4a84667cbbba986ae2686f26dca5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_framed_artifacts.py",
+      "bytes": 7935,
+      "sha256": "4c5610703839801b2d39b3d9362ee5f571aa13d953e3e05c2a514f5bed6cd3f4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py",
+      "bytes": 11179,
+      "sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneFramedArtifact.h",
+      "bytes": 4432,
+      "sha256": "f5cf378499770d8a5d9846db4ea69f5f81c27f8e7f93e065a37a8318ca91960e"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneFramedArtifactProbe.cpp",
+      "bytes": 4461,
+      "sha256": "04d6ce5f08facd346ac16f84744db2513e5776d92d280f8f0d1d35360da033a4"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneStudyArtifacts.h",
+      "bytes": 3330,
+      "sha256": "efb2ee8ad8b4f0eb399a4724bfde56c5588b88aea427cb21cc000d5f53aefd01"
+    }
+  ],
+  "full_python_dependency_records": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\robustness-framed-probe-04\\source-files.json",
+    "bytes": 171659,
+    "sha256": "799832d8d2d983b69540426797261af7acd6a998b2f9a5999e1f35bef30d62ad"
+  },
+  "source_files": 834,
+  "artifacts_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\robustness-framed-probe-04",
+  "production_numerical_lock_touched": false,
+  "generated_protocol": {
+    "path": "generated/Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-framed-artifact-v1.json",
+    "bytes": 3129,
+    "sha256": "2d58f75e6fced3a4c4b461bf1f4c265df990019d3994982dc90c83c48ab7fe6c"
+  }
+}
