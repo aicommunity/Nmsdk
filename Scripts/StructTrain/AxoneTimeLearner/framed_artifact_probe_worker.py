@@ -8,7 +8,6 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
-import time
 import traceback
 
 QT = Path(r'C:\Qt\5.15.2\msvc2019_64')
@@ -78,6 +77,14 @@ def close_owned_compiler_helpers(source, allow_msvc=True):
             finally:
                 if handle:
                     api.close(handle)
+        # A private console host may remain attached to this service worker.
+        # Detach only the calling worker; inherited stdout/stderr are files.
+        free_console = C.WinDLL('kernel32', use_last_error=True).FreeConsole
+        free_console.argtypes = []
+        free_console.restype = api.W.BOOL
+        console_detached = bool(free_console())
+        console_error = 0 if console_detached else C.get_last_error()
+        need(console_detached or console_error == 6, 'framed_probe_console_detach_failed')
         for handle, item in consoles:
             need(api.wait(handle, 10000) == 0, 'framed_probe_owned_console_host_not_closed')
             item['closed'] = True
@@ -86,7 +93,9 @@ def close_owned_compiler_helpers(source, allow_msvc=True):
         for handle, _ in consoles:
             api.close(handle)
         with (Path.cwd()/'service-helpers.json').open('x', encoding='utf-8', newline='\n') as stream:
-            json.dump({'scope': 'current_bounded_compiler_job_only', 'helpers': observed}, stream, indent=2)
+            json.dump({'scope': 'current_bounded_compiler_job_only', 'helpers': observed,
+                       'calling_worker_free_console_succeeded': locals().get('console_detached'),
+                       'calling_worker_free_console_error': locals().get('console_error')}, stream, indent=2)
             stream.write('\n')
     return observed
 
