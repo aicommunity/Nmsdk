@@ -31,6 +31,8 @@ def analyze(data,pointer_path,seal,output):
         index=h.read(source/(r.design.RUNTIME+'conditions.json'));condition=h.source_document(source,declared,index['configurations'][case])
         r.configuration(source,condition,declared);root=h.read(gate/'runtime.json')['source_closure']['root']['head']
         actual=r.recheck(source,source,root,data,condition,seal)
+        dispatcher=h.load('growth_archived_primary_claim',source/(r.SCRIPTS+'run_arbor_growth_case.py'))
+        claim=dispatcher.archived_claim(gate,condition,actual['parents'],root)
         folder=gate/'native-gate/native/AxoneTrainedArborGrowth'/case
         codec=h.load('growth_full_artifact_codec',source/(r.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         checked=r.audit.study(folder,condition,actual['parents'],codec)
@@ -55,7 +57,7 @@ def analyze(data,pointer_path,seal,output):
             span_ms=condition['span_ms'],native_manifest_sha256=pointer['manifest']['sha256'],
             native_pointer_sha256=hashlib.sha256(Path(pointer_path).read_bytes()).hexdigest(),artifact_analysis=checked,
             windows=36,samples=1080036,receiver_windows=287,receiver_samples=8610287,mutation_checks=mutations,
-            source_closure=h.read(gate/'runtime.json')['source_closure'],reader_dependencies=dependencies)
+            source_closure=h.read(gate/'runtime.json')['source_closure'],reader_dependencies=dependencies,primary_claim=claim)
     except Exception:result['error']=traceback.format_exc()
     (output/'result.json').write_bytes(r.design.transfer.encoded(result));return result
 

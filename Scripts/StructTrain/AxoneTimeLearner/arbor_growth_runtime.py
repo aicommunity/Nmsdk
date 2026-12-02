@@ -26,6 +26,8 @@ CLAIMS=CONTROL/'trained-arbor-growth-claims-v1'
 CAPACITY_BYTES=512*GIB
 OWN=[SCRIPTS+n for n in ('arbor_growth_runtime.py','analyze_arbor_growth.py','test_arbor_growth_runtime.py')]
 OWN+=['Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthRuntimeProtocol.ru.md']
+OWN+=[SCRIPTS+'run_arbor_growth_case.py',SCRIPTS+'test_arbor_growth_dispatch.py',
+      'Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthDispatchProtocol-20261203.ru.md']
 
 def limits():
     return {'maximum_wall_seconds':14400,'maximum_memory_bytes':8*GIB,'maximum_primary_bytes':8*GIB,

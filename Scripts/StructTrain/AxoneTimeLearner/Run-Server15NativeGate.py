@@ -302,7 +302,7 @@ def run(args) -> dict:
                 from Scripts.StructTrain.AxoneTimeLearner import arbor_growth_runtime as growth
                 growth_seal=growth.h.load('arbor_growth_native_parent_archive',source/
                     'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
-                growth.recheck(source,source,args.expected_root_commit,data,main_condition,growth_seal)
+                growth_actual=growth.recheck(source,source,args.expected_root_commit,data,main_condition,growth_seal)
             write_new(output/'main-condition.json', main_condition)
         if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
                                   'axone_all_spans_local_m4_span_training_contract'):
@@ -429,6 +429,12 @@ def run(args) -> dict:
             specification['data_inputs'] = [bundled.create(bundle_rows, bundle)]
             bundle_before = bundled.verify(bundle, expected_rows=bundle_rows)
             write_new(output/'input-bundle-before.json', bundle_before)
+        if recipe.get('kind')=='axone_trained_arbor_growth_contract':
+            growth_dispatch_name='Scripts/StructTrain/AxoneTimeLearner/run_arbor_growth_case.py'
+            require(any(r['workspace_path']==growth_dispatch_name for r in recipe['source_records']),
+                    'growth_dispatch_verifier_not_declared')
+            growth_dispatch=growth.h.load('growth_primary_native_admission',source/growth_dispatch_name)
+            growth_dispatch.admit_native(main_condition,growth_actual['parents'],args.expected_root_commit,output)
         write_new(output / "gate-specification.json", specification)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
