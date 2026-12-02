@@ -37,6 +37,8 @@ class PhysicalSnapshotNativeTest(unittest.TestCase):
             self.assertEqual(solo['schema_version'], 4)
             self.assertEqual(solo['source_boundary']['sha256'], solo['capture_record']['sha256'])
             self.assertEqual(solo['capture_record']['training_outcome'], 'external_stop')
+            self.assertEqual(solo['capture_record']['run_id'], solo['configuration']['run_id'])
+            self.assertNotEqual(solo['capture_record']['session_run_id'], solo['capture_record']['run_id'])
             self.assertEqual(audit['frequency_hz'], frequency)
             self.assertEqual(audit['branch'], topology == 'Branch')
             self.assertEqual(solo['configuration']['model']['normalization'], normalization)
@@ -72,6 +74,19 @@ class PhysicalSnapshotNativeTest(unittest.TestCase):
                 if version == 1:
                     bad.pop('capture_record'); bad.pop('capacitance_state')
                 with self.assertRaises(EvidenceError): audit_physical_model_data(signed(bad))
+
+    def test_real_native_individual_capacitance_and_dimensions(self):
+        root = Path(os.environ['TIMELEARNER_PHYSICAL_SNAPSHOT_DIR'])
+        for topology in ('Classic', 'Branch'):
+            c0 = load(root / f'physical-model-roundtrip-{topology}-C0-model-data.json')
+            audit_physical_model_data(c0)
+            self.assertIsInstance(c0['capacitance_state'], dict)
+            scales = c0['capacitance_state']['membrane_scales']
+            self.assertEqual(sorted(value for value in scales.values() if value != 1.), [.93, 1.07])
+            self.assertTrue(all(value in (.93, 1., 1.07) for value in scales.values()))
+            for size in (1, 4, 5):
+                model = load(root / f'physical-snapshot-{topology}-2000-N0-M{size}-solo.json')
+                self.assertEqual(audit_physical_model_data(model)['pattern_size'], size)
 
 
 if __name__ == '__main__':

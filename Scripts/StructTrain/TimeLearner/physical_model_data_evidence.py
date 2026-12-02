@@ -142,7 +142,7 @@ def _snapshot_source(package):
     """A closed physical capture record cannot stand in for training history."""
     record = package['capture_record']; boundary = package['source_boundary']
     keys(record, set(('kind schema_version state_kind dynamic_checkpoint certificate implementation_id '
-        'model_revision model_epoch session_attempt training_outcome training_reason run_id observed_probes '
+        'model_revision model_epoch session_attempt training_outcome training_reason run_id session_run_id observed_probes '
         'configuration_sha256 protocol_sha256 parameters_sha256 controls_sha256 neuron_sha256 dataset_sha256 '
         'capacitance_state_sha256 reference_complete capture_revision capture_epoch references sha256').split()),
         'physical_snapshot_capture_record_fields')
@@ -155,6 +155,7 @@ def _snapshot_source(package):
         require(0 <= count(record[name]) <= 2147483647, 'physical_snapshot_capture_record_count')
     require(1 <= count(record['session_attempt']) <= 2147483647 and type(record['training_outcome']) is str
             and bool(record['training_outcome'].strip()) and type(record['training_reason']) is str
+            and type(record['session_run_id']) is str and bool(record['session_run_id'].strip())
             and type(record['capture_revision']) is str and type(record['reference_complete']) is bool,
             'physical_snapshot_capture_record_types')
     for name in ('configuration', 'protocol', 'parameters', 'controls', 'dataset'):
