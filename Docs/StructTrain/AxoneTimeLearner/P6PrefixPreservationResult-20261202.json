@@ -1,0 +1,127 @@
+{
+  "kind": "axone_interrupted_p6_prefix_preservation",
+  "schema_version": 1,
+  "root_commit": "e5b285c831c25e53a2456c7877e8cb7de9c5f28f",
+  "bin_commit": "8e6cfeadac0a63f90072642c3fa7a3db1e69093b",
+  "analysis_complete": true,
+  "service_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-9c1b4cfb-a4bb-46fb-b7e3-a3a7d58792ba",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134406680380494707",
+      "exit_filetime": "134406681552143828",
+      "kernel_time_100ns": "131562500",
+      "user_time_100ns": "48906250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 117.18641639995622
+  },
+  "classification_attested": false,
+  "failed_native_accepted": false,
+  "new_training": false,
+  "models_executed": false,
+  "original_attempts_mutated": false,
+  "preservation": {
+    "complete": true,
+    "primary_files": 7369,
+    "primary_bytes": 973478056,
+    "originals_unchanged": true,
+    "copy_bytewise_verified": true,
+    "exact_jobs_checked": 20
+  },
+  "cases": [
+    {
+      "attempt_id": "alme-e61b9117-020-01",
+      "case_id": "span25_hetero_activity_frozen",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 220
+    },
+    {
+      "attempt_id": "alme-e61b9117-021-01",
+      "case_id": "span25_hetero_activity_plastic",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 220
+    },
+    {
+      "attempt_id": "alme-e61b9117-022-01",
+      "case_id": "span25_hetero_managed",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 51,
+      "candidate_test_triples": 184
+    },
+    {
+      "attempt_id": "alme-e61b9117-023-01",
+      "case_id": "span25_hetero_teacher_frozen",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 220
+    },
+    {
+      "attempt_id": "alme-e61b9117-024-01",
+      "case_id": "span25_hetero_teacher_plastic",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 215
+    },
+    {
+      "attempt_id": "alme-e61b9117-025-01",
+      "case_id": "span25_uniform_activity_frozen",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 213
+    },
+    {
+      "attempt_id": "alme-e61b9117-026-01",
+      "case_id": "span25_uniform_activity_plastic",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 218
+    },
+    {
+      "attempt_id": "alme-e61b9117-027-01",
+      "case_id": "span25_uniform_managed",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 51,
+      "candidate_test_triples": 178
+    },
+    {
+      "attempt_id": "alme-e61b9117-028-01",
+      "case_id": "span25_uniform_teacher_frozen",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 219
+    },
+    {
+      "attempt_id": "alme-e61b9117-029-01",
+      "case_id": "span25_uniform_teacher_plastic",
+      "final_native_result_present": false,
+      "final_study_present": false,
+      "candidate_cal_triples": 17,
+      "candidate_test_triples": 218
+    }
+  ]
+}
