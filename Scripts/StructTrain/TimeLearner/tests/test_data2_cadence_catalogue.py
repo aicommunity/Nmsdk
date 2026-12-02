@@ -28,6 +28,22 @@ class CatalogueCasesTest(unittest.TestCase):
             rows=[dict(phase='case-'+str(i),model_revision='a'*64,threshold=.07)for i in range(32)])
         self.assertEqual(catalogue_cases(c)[17]['native_member_prefix'],'cadence/case-17/run/native')
 
+    def test_split_volume_orders_read_the_producers_native_output_layout(self):
+        c=self.balanced()
+        for row in c['rows']:
+            row['native_member_prefix']='native-output/'+row['case_id']+'/run/native'
+        before=deepcopy(c);rows=catalogue_cases(c)
+        self.assertEqual(c,before)
+        self.assertEqual({row['native_member_prefix']for row in rows},
+            {'native-output/'+p+'-'+str(i)+'/run/native'for p in ('reset','preserve')for i in range(8)})
+
+    def test_split_layout_is_not_inferred_for_a_cyclic32_catalogue(self):
+        c=dict(kind='timelearner_closed_frozen_cadence_primary',schema_version=2,
+            model_revision='a'*64,complete_conditions=32,complete_observations=256,
+            rows=[dict(phase='case-'+str(i),model_revision='a'*64,threshold=.07,
+                native_member_prefix='native-output/case-'+str(i)+'/run/native')for i in range(32)])
+        with self.assertRaisesRegex(ValueError,'native_member_binding'):catalogue_cases(c)
+
     def test_duplicate_missing_unexpected_and_wrong_total_cases_are_rejected(self):
         for mutation in ('duplicate','missing','unexpected','total'):
             c=self.balanced()
@@ -39,7 +55,8 @@ class CatalogueCasesTest(unittest.TestCase):
             with self.subTest(mutation=mutation),self.assertRaises(ValueError):catalogue_cases(c)
 
     def test_missing_escaped_absolute_or_cross_case_native_root_is_rejected(self):
-        for prefix in (None,'../outside/run/native','/absolute/run/native','cadence/reset-1/run/native'):
+        for prefix in (None,'../outside/run/native','/absolute/run/native','cadence/reset-1/run/native',
+                       'native-output/reset-1/run/native'):
             c=self.balanced()
             if prefix is None:del c['rows'][0]['native_member_prefix']
             else:c['rows'][0]['native_member_prefix']=prefix
