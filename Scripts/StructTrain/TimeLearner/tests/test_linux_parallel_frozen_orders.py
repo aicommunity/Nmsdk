@@ -7,8 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ..linux_parallel_frozen_orders import aggregate_memory,declared_cadence,execution_waves,main,verify_closed_limits
+from ..linux_parallel_frozen_orders import aggregate_memory,declared_cadence,execution_waves,main,verify_closed_limits,verify_source_design_gate
 from ..resource_reservations import Reservations,ReservationError
+from ..runtime import file_record
 
 GIB=1024**3
 
@@ -57,10 +58,10 @@ class ParallelOrderAdmissionTest(unittest.TestCase):
         for version in (1,2):
             self.assertEqual(declared_cadence(dict(schema_version=version)),'short')
             with self.assertRaises(ValueError):declared_cadence(dict(schema_version=version,cadence='long'))
-        for version in (3,4):
+        for version in (3,4,5):
             for cadence in ('short','long'):
                 self.assertEqual(declared_cadence(dict(schema_version=version,cadence=cadence)),cadence)
-        for request in [dict(schema_version=3),dict(schema_version=True),dict(schema_version=5),
+        for request in [dict(schema_version=3),dict(schema_version=True),dict(schema_version=6),
                         dict(schema_version=3,cadence=''),dict(schema_version=3,cadence=True)]:
             with self.assertRaises(ValueError):declared_cadence(request)
 
@@ -112,3 +113,86 @@ class ParallelOrderActualLedgerTest(unittest.TestCase):
                 pool.reserve('cohort-four',[dict(path=str(root/'outputs'),access='write')],
                     demands=dict(slots=1,memory_bytes=aggregate_memory(4,3*GIB,3*GIB,2*GIB),disk_bytes=12*GIB))
             self.assertEqual(pool.inspect()['leases'],[])
+
+
+class ParallelRuntimeTransitionBindingTest(unittest.TestCase):
+    """File-bound control metadata; no synthetic neural-execution claim."""
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory(prefix='timelearner-runtime-transition-');self.addCleanup(tmp.cleanup)
+        self.root=Path(tmp.name);self.gate=self.root/'gate';self.gate.mkdir()
+        source=self.root/'source';current=self.root/'baseline'
+        for p in (source,current):(p/'native').mkdir(parents=True)
+        def write(p,v):
+            p.write_text(json.dumps(v),encoding='utf8');return file_record(p)
+        self.write=write
+        before=dict(executable=dict(sha256='unchanged-native'),app_ini=dict(sha256='unchanged-config'),
+            source_closure=dict(root='unchanged-source'),resolved_libraries=[dict(sha256='old-dependency')],
+            runtime_identity=dict(dependencies='old'),runtime_fingerprint='old')
+        self.after={**before,'resolved_libraries':[dict(sha256='new-dependency')],
+            'runtime_identity':dict(dependencies='new'),'runtime_fingerprint':'new'}
+        old=write(self.root/'old-runtime.json',before);new=write(self.root/'runtime.json',self.after)
+        self.old=dict(runtime=old)
+        source_manifest=write(source/'run-manifest.json',dict(role='binding-fixture-not-a-neural-run'))
+        baseline_manifest=write(current/'run-manifest.json',dict(role='binding-fixture-not-a-neural-run'))
+        self.q=dict(schema_version=5,runtime=new,source_manifest=source_manifest,model=dict(sha256='same-model'),
+            model_revision='same-model',threshold=.018,sdk_source=str(self.root/'sdk'))
+        self.request=dict(kind='timelearner_platform_baseline_closed_postprocess_recovery',schema_version=4,
+            old_runtime=old,new_runtime=new,source_manifest=source_manifest,source_model=self.q['model'],
+            sdk_source=self.q['sdk_source'],model_revision=self.q['model_revision'],threshold=self.q['threshold'],
+            completed_manifest=baseline_manifest,completed_baseline=str(current))
+        rows=[]
+        for i in range(8):
+            name='trial-'+str(i)+'.json';a=write(source/'native'/name,dict(binding_fixture=i))
+            b=write(current/'native'/name,dict(binding_fixture=i))
+            rows.append(dict(name=name,original=a,current=b,equal_bytes=True))
+        self.comparison=dict(all8_equal=True,new_Native_calls=0,model_revision='same-model',threshold=.018,
+            baseline_manifest=baseline_manifest,files=rows)
+        self.tests=dict(testsRun=30,expected_tests=30,errors=0,failures=0,skipped=0)
+        self.terminal=dict(execution='completed',validity='valid',all_native_groups_closed=True,
+            all8_baseline_observations_identical=True,new_Native_calls=0,original_failed_controller_not_relabelled=True,
+            runtime=new,tests=write(self.gate/'tests.json',self.tests),
+            exact_eight_pattern_comparison=write(self.gate/'comparison.json',self.comparison))
+        self.q['runtime_transition']=dict(kind='verified_platform_baseline8',schema_version=1,old_runtime=old)
+        self.refresh()
+
+    def refresh(self):
+        self.terminal['exact_eight_pattern_comparison']=self.write(self.gate/'comparison.json',self.comparison)
+        self.q['runtime_transition']['acceptance_terminal']=self.write(self.gate/'terminal.json',self.terminal)
+
+    def verify(self):
+        return verify_source_design_gate(self.q,self.old,self.request,self.terminal,self.tests,self.gate)
+
+    def test_completed_eight_trial_binding_keeps_old_runtime_and_limits_its_claim(self):
+        proof=self.verify()
+        self.assertEqual(proof['old_runtime'],self.old['runtime'])
+        self.assertEqual(proof['runtime'],self.q['runtime'])
+        self.assertFalse(proof['universal_platform_equivalence'])
+
+    def test_legacy_request_cannot_silently_switch_runtime(self):
+        self.q['schema_version']=4;del self.q['runtime_transition']
+        with self.assertRaises(ValueError):self.verify()
+
+    def test_changed_binary_is_not_a_system_dependency_transition(self):
+        self.after['executable']=dict(sha256='changed-native')
+        new=self.write(self.root/'runtime.json',self.after)
+        self.q['runtime']=self.request['new_runtime']=self.terminal['runtime']=new;self.refresh()
+        with self.assertRaisesRegex(ValueError,'unchanged_project_runtime'):self.verify()
+
+    def test_missing_trial_and_changed_observation_bytes_are_refused(self):
+        row=self.comparison['files'][-1];p=Path(row['current']['path']);p.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'observation_changed'):self.verify()
+        p.unlink()
+        with self.assertRaises((ValueError,FileNotFoundError)):self.verify()
+
+    def test_partial_control_and_failed_assertion_cannot_authorize_new_cases(self):
+        self.comparison['files'].pop();self.refresh()
+        with self.assertRaisesRegex(ValueError,'eight_observations'):self.verify()
+        self.tests['failures']=1;self.terminal['tests']=self.write(self.gate/'tests.json',self.tests);self.refresh()
+        with self.assertRaisesRegex(ValueError,'complete_source_design_gate'):self.verify()
+
+    def test_wrong_model_or_relabelled_failure_is_refused(self):
+        self.request['model_revision']='another-model'
+        with self.assertRaisesRegex(ValueError,'transition_control'):self.verify()
+        self.request['model_revision']=self.q['model_revision']
+        self.terminal['original_failed_controller_not_relabelled']=False;self.refresh()
+        with self.assertRaisesRegex(ValueError,'transition_control'):self.verify()

@@ -37,7 +37,7 @@ def aggregate_memory(concurrency, controller, worker, native):
 def declared_cadence(request):
     """Legacy requests retain short cadence; new studies declare it explicitly."""
     version=request['schema_version']
-    require(type(version)is int and version in (1,2,3,4),'parallel_orders_request_schema')
+    require(type(version)is int and version in (1,2,3,4,5),'parallel_orders_request_schema')
     if version<3:
         require('cadence'not in request,'parallel_orders_legacy_cadence_override')
         return 'short'
@@ -69,17 +69,80 @@ def verify_closed_limits(directory,observed,expected_memory):
             observed['reason']=='bound_unit_and_group_absent'),'parallel_orders_bound_kernel_limits_changed')
 
 
+def verify_source_design_gate(q,old,gate_request,terminal,tests,gate):
+    """A platform transition needs a completed, file-bound eight-trial control.
+
+    This verifies its metadata and exact observation bytes. The coordinator
+    additionally audits the complete baseline run manifest before any Native.
+    Historical manifests and the predecessor's runtime are never rewritten.
+    """
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    require(terminal['execution']=='completed' and file_record(gate/'tests.json')==terminal['tests'] and
+        tests['testsRun']==tests['expected_tests'] and tests['testsRun']>=7 and
+        tests['errors']==tests['failures']==tests['skipped']==0,
+        'parallel_orders_complete_source_design_gate_required')
+    if q['schema_version']<5:
+        require('runtime_transition'not in q and old['runtime']==q['runtime'] and
+            gate_request['kind']=='timelearner_parallel_orders_metadata_preflight' and
+            gate_request['actor']==q['actor'] and gate_request['actor_commit']==q['actor_commit'] and
+            gate_request['source_manifest']==q['source_manifest'] and gate_request['runtime']==q['runtime'] and
+            terminal['skipped']==0,'parallel_orders_exact_source_design_gate_changed')
+        return None
+    transition=q['runtime_transition']
+    require(type(transition)is dict and set(transition)=={'kind','schema_version','old_runtime','acceptance_terminal'} and
+        transition['kind']=='verified_platform_baseline8' and type(transition['schema_version'])is int and
+        transition['schema_version']==1 and transition['old_runtime']==old['runtime'] and
+        transition['acceptance_terminal']==file_record(gate/'terminal.json'),
+        'parallel_orders_runtime_transition_declaration')
+    require(gate_request['kind']=='timelearner_platform_baseline_closed_postprocess_recovery' and
+        gate_request['schema_version']==4 and gate_request['old_runtime']==old['runtime'] and
+        gate_request['new_runtime']==q['runtime'] and gate_request['source_manifest']==q['source_manifest'] and
+        gate_request['source_model']==q['model'] and gate_request['sdk_source']==q['sdk_source'] and
+        gate_request['model_revision']==q['model_revision'] and gate_request['threshold']==q['threshold'] and
+        tests['testsRun']==30 and terminal['validity']=='valid' and terminal['all_native_groups_closed']is True and
+        terminal['all8_baseline_observations_identical']is True and terminal['new_Native_calls']==0 and
+        terminal['original_failed_controller_not_relabelled']is True,
+        'parallel_orders_runtime_transition_control')
+    for ref in [old['runtime'],q['runtime'],terminal['runtime'],terminal['exact_eight_pattern_comparison'],
+                gate_request['completed_manifest']]:
+        require(file_record(Path(ref['path']))==ref,'parallel_orders_runtime_transition_file_changed')
+    before=load(old['runtime']['path']);after=load(q['runtime']['path'])
+    changed={'resolved_libraries','runtime_identity','runtime_fingerprint'}
+    require({k:v for k,v in before.items()if k not in changed}==
+        {k:v for k,v in after.items()if k not in changed} and
+        before['resolved_libraries']!=after['resolved_libraries'] and
+        load(terminal['runtime']['path'])==after,'parallel_orders_transition_requires_unchanged_project_runtime')
+    comparison=load(terminal['exact_eight_pattern_comparison']['path'])
+    require(comparison['all8_equal']is True and comparison['new_Native_calls']==0 and
+        comparison['model_revision']==q['model_revision'] and comparison['threshold']==q['threshold'] and
+        comparison['baseline_manifest']==gate_request['completed_manifest'] and len(comparison['files'])==8,
+        'parallel_orders_runtime_transition_eight_observations')
+    original=Path(q['source_manifest']['path']).parent/'native'
+    current=Path(gate_request['completed_baseline'])/'native'
+    for i,row in enumerate(comparison['files']):
+        name='trial-'+str(i)+'.json'
+        require(row['name']==name and row['equal_bytes']is True and
+            row['original']==file_record(original/name) and row['current']==file_record(current/name) and
+            row['original']['size']==row['current']['size'] and row['original']['sha256']==row['current']['sha256'],
+            'parallel_orders_runtime_transition_observation_changed')
+    return dict(acceptance_terminal=transition['acceptance_terminal'],old_runtime=old['runtime'],
+        runtime=q['runtime'],baseline_manifest=gate_request['completed_manifest'],
+        comparison=terminal['exact_eight_pattern_comparison'],universal_platform_equivalence=False)
+
+
 def context(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor'])
     require(sys.platform=='linux' and B in (Path('/home/user/Nmsdk-experiments'),Path('/media/user/Data/TimeLearnerRefactor'),
         Path('/home/user/timelearner-refactor')) and B.resolve(strict=True)==B and C==B/'requests'/q['job_id']
         and A.is_relative_to(B) and q['unit']=='timelearner-'+q['job_id'],'parallel_orders_owned_scope')
-    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2,3,4),
+    require(q['kind']=='timelearner_linux_parallel_frozen_orders' and type(q['schema_version'])is int and q['schema_version']in(1,2,3,4,5),
         'parallel_orders_request_schema')
     require((q['schema_version']==1 and 'completed_case_reuse'not in q)or
-        (q['schema_version']in (2,3,4) and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
+        (q['schema_version']in (2,3,4,5) and type(q.get('completed_case_reuse'))is dict),'parallel_orders_reuse_declaration')
     require((q['schema_version']<4 and 'model_branch'not in q)or
-        (q['schema_version']==4 and type(q.get('model_branch'))is bool),'parallel_orders_topology_declaration')
+        (q['schema_version']>=4 and type(q.get('model_branch'))is bool),'parallel_orders_topology_declaration')
+    require((q['schema_version']<5 and 'runtime_transition'not in q)or
+        (q['schema_version']==5 and type(q.get('runtime_transition'))is dict),'parallel_orders_runtime_transition_schema')
     declared_cadence(q)
     aggregate_memory(q['concurrency'],q['controller_memory_bytes'],q['worker_memory_bytes'],q['native_memory_bytes'])
     for key in ['maximum_wait_seconds','maximum_campaign_seconds','native_wall_seconds','maximum_output_bytes',
@@ -209,17 +272,17 @@ def run(request):
         for key in ['runtime','source_manifest','model','source_catalogue','predecessor_request','predecessor_owner','design_gate_request']:
             require(file_record(Path(q[key]['path']))==q[key],'parallel_orders_input_changed:'+key)
         gate_request=load(q['design_gate_request']['path']);gate=B/'readbacks'/gate_request['job_id']
-        require(gate_request['kind']=='timelearner_parallel_orders_metadata_preflight' and
+        require(q['schema_version']==5 or (gate_request['kind']=='timelearner_parallel_orders_metadata_preflight' and
             gate_request['actor']==q['actor'] and gate_request['actor_commit']==q['actor_commit'] and
-            gate_request['source_manifest']==q['source_manifest'] and gate_request['runtime']==q['runtime'],
+            gate_request['source_manifest']==q['source_manifest'] and gate_request['runtime']==q['runtime']),
             'parallel_orders_exact_source_design_gate_changed')
         old=load(q['predecessor_request']['path']);previous=B/'readbacks'/old['job_id'];old_owner=load(q['predecessor_owner']['path'])
         require(old['kind']=='timelearner_frozen_cadence_campaign' and old['model']==q['model'] and
-            old['runtime']==q['runtime'] and old['model_revision']==q['model_revision'] and old['threshold']==q['threshold'] and
+            (q['schema_version']==5 or old['runtime']==q['runtime']) and old['model_revision']==q['model_revision'] and old['threshold']==q['threshold'] and
             old['source_manifest']==q['source_manifest'] and old['source_catalogue']==q['source_catalogue'] and
             old['sdk_source']==q['sdk_source'] and old['original_training_outcome']==q['original_training_outcome'],
             'parallel_orders_exact_predecessor_changed')
-        waiting=time.monotonic()
+        waiting=time.monotonic();transition_proof=None
         while True:
             require(not(C/'cancel.request').exists() and time.monotonic()-waiting<q['maximum_wait_seconds'],
                 'parallel_orders_wait_budget_or_cancel')
@@ -227,11 +290,7 @@ def run(request):
             require(not(gate/'failure.json').exists(),'parallel_orders_source_design_gate_failed')
             if(previous/'terminal.json').is_file() and (gate/'terminal.json').is_file():
                 gate_terminal=load(gate/'terminal.json');gate_tests=load(gate/'tests.json')
-                require(gate_terminal['execution']=='completed' and gate_terminal['skipped']==0 and
-                    file_record(gate/'tests.json')==gate_terminal['tests'] and
-                    gate_tests['testsRun']==gate_tests['expected_tests'] and gate_tests['testsRun']>=7 and
-                    gate_tests['errors']==gate_tests['failures']==gate_tests['skipped']==0,
-                    'parallel_orders_complete_source_design_gate_required')
+                transition_proof=verify_source_design_gate(q,old,gate_request,gate_terminal,gate_tests,gate)
                 terminal=load(previous/'terminal.json')
                 require(terminal['execution']=='completed' and terminal['validity']=='valid' and terminal['completed_cases']==32,
                     'parallel_orders_requires_completed_predecessor_32')
@@ -278,12 +337,19 @@ def run(request):
                 require(time.monotonic()-waiting<q['maximum_wait_seconds'] and not(C/'cancel.request').exists(),
                     'parallel_orders_admission_wait_budget')
                 time.sleep(5)
-        write(M/'reservation.json',dict(host=lease,output_volume=outputs.lease)if q['schema_version']==4 else lease)
+        write(M/'reservation.json',dict(host=lease,output_volume=outputs.lease)if q['schema_version']>=4 else lease)
         if O!=M:O.mkdir()
         started[0]=time.monotonic()
         progress(phase='admitted-real-batch-lease',completed_cases=0)
         write(M/'accepted-source-design-gate.json',dict(terminal=file_record(gate/'terminal.json'),tests=file_record(gate/'tests.json'),
-            Native_calls_in_gate=gate_tests['new_Native_calls'],scope='metadata declarations and real ledger only'))
+            Native_calls_in_gate=gate_tests.get('new_Native_calls',gate_tests.get('new_Native_calls_in_design_tests')),
+            runtime_transition=transition_proof,scope='metadata declarations, real ledger and explicitly declared platform control'))
+        if transition_proof is not None:
+            baseline=Path(transition_proof['baseline_manifest']['path']);value=load(baseline)
+            require(audit_run_manifest(baseline)['run_evidence_consistent'] and value['execution']=='completed' and
+                value['validity']=='valid' and value['analysis']['frozen_model_verified'] and
+                value['runtime_fingerprint']==load(q['runtime']['path'])['runtime_fingerprint'] and
+                closed_group(baseline.parent/'process/contained'),'parallel_orders_transition_baseline_not_accepted')
         require(source_closure(Path(q['sdk_source']))==rt['source_closure'] and
             audit_run_manifest(Path(q['source_manifest']['path']))['run_evidence_consistent'],'parallel_orders_original_runtime_or_source_invalid')
         source=Path(q['source_manifest']['path']).parent/'native/job.json';original=load(source);model=original['source_model_data']
