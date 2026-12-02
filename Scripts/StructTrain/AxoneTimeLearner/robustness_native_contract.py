@@ -19,6 +19,7 @@ PREFIX = 'P7Windows/AxoneRobustnessWindowBatch.ExecutesEveryWholeDeclaredConditi
 OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
     'robustness_runtime_projection.py',
+    'run_robustness_engineering_pipeline.py', 'robustness_compute_guard.py',
     'robustness_window_reader.py', 'robustness_execution_plan.py', 'robustness_batches.py',
     'Analyze-Server15RobustnessBatch.py', 'Analyze-Server15CanonicalStudy.py',
     'Analyze-Server15LongStreamReadout.py', 'Run-Server15NativeGate.py',
@@ -28,6 +29,7 @@ OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
         'Tests/Integration/Support/AxoneRobustnessWindow.inc',
         'Tests/Integration/Support/AxoneRobustnessWindowPlan.h',
         'Tests/Integration/Support/AxoneStudyArtifacts.h']
+OWN += [BASE+'engineering-pipeline-source-v1/compute-predecessor.json']
 
 
 def need(value, reason):
