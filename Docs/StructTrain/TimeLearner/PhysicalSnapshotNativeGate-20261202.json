@@ -243,5 +243,495 @@
   "large_train_memory_failure_reproduced": false,
   "phase5_complete": false,
   "whole_plan_complete": false,
-  "new_scientific_Train": false
+  "new_scientific_Train": false,
+  "follow_up_native18_r5_and_r6_20261202": {
+    "r5": {
+      "state": "MainPID=0\nActiveState=failed\nInvocationID=dbfcc4c81a864b35bda2d0508bf482be\n",
+      "failure.json": {
+        "reason": "ValueError('terminal_fixture_actual_tests_failed')",
+        "monitor_errors": []
+      },
+      "snapshot/native-gate/result.json": {
+        "reason": "complete_declared_test_inventory",
+        "execution": "process_error",
+        "validity": "valid",
+        "assertion_status": "failed",
+        "inventory": {
+          "expected": 18,
+          "observed": 18,
+          "failed_test_ids": [
+            "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+            "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport"
+          ],
+          "assertion_status": "failed",
+          "sha256": "919f642807de034761b4a97297674a1a4f6141a16c085e71729ccfd206a990eb"
+        }
+      }
+    },
+    "r5_failed_tests": [
+      {
+        "test": "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "message": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary",
+        "text": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary"
+      },
+      {
+        "test": "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "message": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary",
+        "text": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary"
+      }
+    ],
+    "diagnosed_scope": "Fixture omitted a consumed real probe before a C edit; native production guard correctly rejected it. Not evidence of failed import.",
+    "corrected_fixture_commit": "0569dcd2371e1f2db9f69547218062b274eb4217",
+    "r6": {
+      "control_commit": "78c32c44610558197015ee0abd04eca696384326",
+      "request_sha256": "e4bed5c34e48d753a440590bb371ba6e500e94e9837dbcdf1c2430ef76fb0ee5",
+      "unit": "timelearner-Jump12-physical-before-history-native18-20261202-r6",
+      "state": "MainPID=666571\nActiveState=active\nSubState=running\nInvocationID=1d24dd847b19412fa3c0b0de9e24fd60\n"
+    },
+    "r6_root": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "r6_pulse": "aff4a110f98ed760cedb5aa772f797137981eb60",
+    "r6_passed": true,
+    "whole_stage5_accepted": false
+  },
+  "accepted_r6": {
+    "evidence": {
+      "terminal.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/terminal.json",
+          "size": 11931,
+          "sha256": "ace08288fe57a8eb3ded437e1922f41c8cff6dfea6e8cd9c361bb6f4952e8c70"
+        },
+        "value": {
+          "execution": "completed",
+          "validity": "valid",
+          "variants": {
+            "snapshot": {
+              "source": {
+                "root": {
+                  "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+                  "status": ""
+                },
+                "Bin": {
+                  "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                  "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                  "status": ""
+                },
+                "Libraries/Nmsdk-MotionControlLib": {
+                  "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                  "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                  "status": ""
+                },
+                "Libraries/Nmsdk-PulseLib": {
+                  "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                  "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                  "status": ""
+                },
+                "Libraries/Rdk-BasicLib": {
+                  "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                  "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                  "status": ""
+                },
+                "Libraries/Rdk-CvBasicLib": {
+                  "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                  "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                  "status": ""
+                },
+                "Libraries/Rdk-HardwareLib": {
+                  "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+                  "head": "de40b008e990105856726e01230dde19f42a90a9",
+                  "status": ""
+                },
+                "Rdk": {
+                  "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                  "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                  "status": ""
+                }
+              },
+              "runtime_fingerprint": "2131ed5dad386b71fd7b4249fb766b404bd8c7bbcb17b478e685167fede7b7a1",
+              "native_gate": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/result.json",
+                "size": 440,
+                "sha256": "b27ebd5c3237caecdc795f86c6f7f0951353ae2d3cb4c186fb9ec3190ef44df3"
+              },
+              "junit": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native.xml",
+                "size": 5896,
+                "sha256": "17c9847b8e719ea8fbdcf0ce96e1a45f74c30d6a1dba3804904b9cff7ffd818e"
+              },
+              "proofs": [
+                {
+                  "profile": "physical-snapshot-Classic-2000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-solo.json",
+                      "size": 386062,
+                      "sha256": "c5f0497bad54c97a4f05fa207fb57417cc89fa76860db0abdb6a9e2b10460182"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-recognition.json",
+                      "size": 773020,
+                      "sha256": "8cd74322fc0a8c00c2cf0ff9a0f7d0b20a10ad8966fc4b3c24390c873cd86477"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-candidate.json",
+                      "size": 1160806,
+                      "sha256": "ce4623b900b1030d1b04b8f20ec242fb07acb56d7fc9483790aa141bab1751ab"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-2000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-solo.json",
+                      "size": 381166,
+                      "sha256": "e1e8565e54948895f3d5afa3cc94fee68373e2c827c03f047375e62f27e5879e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-recognition.json",
+                      "size": 763228,
+                      "sha256": "da682a2582656c3dfef2e4cb10cdcfa498901fbca900bdf830c6974b9dc6b062"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-candidate.json",
+                      "size": 1146118,
+                      "sha256": "7f9d72a59388c2cafb38326aba50aa8617158d74ae2314660e390180dee88bff"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-20000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-solo.json",
+                      "size": 386163,
+                      "sha256": "803e827d4ccc958c5723fe388a35a31b6b57c9078581de43e952916d27909f84"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-recognition.json",
+                      "size": 773222,
+                      "sha256": "f7b223c0194d4d4fac43ec25c1dd29a4866a29cb422acc9e385add9e1d8cf464"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-candidate.json",
+                      "size": 1161109,
+                      "sha256": "15eef06a39b03a9bb4db0c95c8631989e2eb11b71d0eb7dc3f711212dc2d5b81"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-20000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-solo.json",
+                      "size": 381264,
+                      "sha256": "243e0d1d76abc357acdb5a95d2962235de141d660056f875fc56a59ea0fd837e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-recognition.json",
+                      "size": 763424,
+                      "sha256": "5489236746adab22a627a41bcfeaf348c9ba23db65fe82813c68a8cd4cab93bb"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-candidate.json",
+                      "size": 1146412,
+                      "sha256": "ed678761b0c3f77004cbd289c507c5abdfa6940490c4a968c44bc770dc7bb9d1"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-2000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-solo.json",
+                      "size": 341986,
+                      "sha256": "95ec6ecf6b8e140edbc26afc8e6fbf69d70eb6052ebafed2f696d93a7ea9f037"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-recognition.json",
+                      "size": 684870,
+                      "sha256": "a3fadaff0432bba56ec36c4ee2f8a1fe04fc64d70a982725b56c28c6f2c77821"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-candidate.json",
+                      "size": 1028582,
+                      "sha256": "c57c2f7f8dcd0f838117f4b9b5e919c41a852c0298e43d046ee061682e5d0e87"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-2000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-solo.json",
+                      "size": 337090,
+                      "sha256": "c869d083f72be1a9257f4082b1cdd34c59bce7dcdc4a8f8b5023fed0ac490311"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-recognition.json",
+                      "size": 675078,
+                      "sha256": "1de9525dd511146cc59d323520a776a363894e7f5c91326c61e577e56927dd52"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-candidate.json",
+                      "size": 1013894,
+                      "sha256": "7ee577cf3e5156f48c9cffbe4e31ef1a65b14676fbabc135916bbc745e707bcb"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-20000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-solo.json",
+                      "size": 342057,
+                      "sha256": "5c34c04e90085661e1722022038430b19263256cdc966fb0185d5b52de6f89b6"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-recognition.json",
+                      "size": 685012,
+                      "sha256": "ae9938d8def1f5c67d51ec6235fb40bce0cfe8ebe1a3c1f91c6d642fe073d3b5"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-candidate.json",
+                      "size": 1028795,
+                      "sha256": "6cc4d0e30081a7b173322f6eebd4a75d0cb573427b38eb01a7bcfd9575c4bab1"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-20000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-solo.json",
+                      "size": 337158,
+                      "sha256": "65d71bb07e5ba934b752fd9f669ecf2a9fcad0d763a637662edf8f9275deac5e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-recognition.json",
+                      "size": 675214,
+                      "sha256": "c193b849281c02f8c5fe2bb9c3a79b376ae8dd78d818bf31e0bfbce3aa7e89f3"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-candidate.json",
+                      "size": 1014098,
+                      "sha256": "3254c82aac683b4f3fdbe7dc111730ae2202e1026788cbf0adf37b4466fcfd49"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "observed_tests": 18,
+          "source_bytes_unchanged": true,
+          "all_native_groups_closed": true,
+          "new_scientific_Train": false,
+          "whole_phase5_or_phase7_accepted": false,
+          "scientific_verdict": null
+        }
+      },
+      "snapshot/terminal.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/terminal.json",
+          "size": 163,
+          "sha256": "02f475f18da1f4f17efdb998d761d86c680113876a3a6ba30cfccd6da4ae85ce"
+        },
+        "value": {
+          "execution": "completed",
+          "validity": "valid",
+          "observed_tests": 18,
+          "source_bytes_unchanged": true,
+          "all_groups_closed": true,
+          "new_Train": false
+        }
+      },
+      "snapshot/native-gate/result.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/result.json",
+          "size": 440,
+          "sha256": "b27ebd5c3237caecdc795f86c6f7f0951353ae2d3cb4c186fb9ec3190ef44df3"
+        },
+        "value": {
+          "kind": "timelearner_native_test_gate_result",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "assertion_status": "passed",
+          "reason": "complete_declared_test_inventory",
+          "inventory": {
+            "expected": 18,
+            "observed": 18,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "17c9847b8e719ea8fbdcf0ce96e1a45f74c30d6a1dba3804904b9cff7ffd818e"
+          },
+          "scientific_verdict": null
+        }
+      },
+      "snapshot/python-reader.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/python-reader.json",
+          "size": 102,
+          "sha256": "1492a2c47380bff2628da9b7b06644c4dcb4775bc439a34ab99e7e5cf0dc8af8"
+        },
+        "value": {
+          "testsRun": 5,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "uses_real_native_corpus": true
+        }
+      },
+      "snapshot/test-runtime.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/test-runtime.json",
+          "size": 12795,
+          "sha256": "edafd13cff36097ac784e640b66355fe63a0a793c05905de9c1992a6817fe6bc"
+        },
+        "value": null
+      }
+    },
+    "selected_validation_metadata": {
+      "execution": "completed",
+      "native18_actual_groups_closed": true,
+      "native18_source_root": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+      "Pulse_commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "native18_expected": 18,
+      "native18_passed": 18,
+      "python_checks": 5,
+      "bundle_objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/73/73646aac8e39204aa8a4b494a2206f3c9a271f904a3cb98fc477e3c1c029aefa",
+          "sha256": "73646aac8e39204aa8a4b494a2206f3c9a271f904a3cb98fc477e3c1c029aefa",
+          "bytes": 1854,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/fc/fc99c15e05fb622d59bf8701fb17a4dcaad91125234dd030da9fbeaa7a36be77",
+          "sha256": "fc99c15e05fb622d59bf8701fb17a4dcaad91125234dd030da9fbeaa7a36be77",
+          "bytes": 10108,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "bundle_members": 9,
+      "expanded_bytes": 161567,
+      "long16_reader": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/77/77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+        "sha256": "77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+        "bytes": 127200,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "new_Native_calls": 0,
+      "selected_validation_artifacts_not_full_runtime_backup": true
+    },
+    "actual_physical_corpus": {
+      "execution": "completed",
+      "raw_physical_corpus": true,
+      "members": 52,
+      "expanded_bytes": 35376448,
+      "objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/49/49a35462561064c097812446c63ae6a81233581ab3934f241b7d417ca9e5adde",
+          "sha256": "49a35462561064c097812446c63ae6a81233581ab3934f241b7d417ca9e5adde",
+          "bytes": 9652,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/26/262e127d883e8ccf24bd533fc4ffa3ce9399aba4bbc1aa10cd51dc3de94854a8",
+          "sha256": "262e127d883e8ccf24bd533fc4ffa3ce9399aba4bbc1aa10cd51dc3de94854a8",
+          "bytes": 110456,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "new_Native_calls": 0
+    },
+    "whole_stage5_accepted": false,
+    "large_Console_Train_and_Live_failure_path_accepted": false
+  },
+  "Windows14_build_followup": {
+    "declaration": {
+      "control_commit": "c2eb81e9530134318ca873a6b6d00f13630a293b",
+      "request_sha256": "84b372a0fc007b6e95e00482801edb85320fabf7bdbc0fbe29828b6ad1646ea0",
+      "task": {
+        "hidden": true,
+        "instance": "{B45E5383-8009-4C3E-B67D-C20CAD0AA013}",
+        "task": "TimeLearner-Win14-physical-snapshot-r6-20261202-r2",
+        "interactive_token": true,
+        "state": 4
+      }
+    },
+    "last_progress": {
+      "win14-physical-snapshot-r6-sdk-20261202-r2": [
+        "build-stderr.log",
+        "build-stdout.log",
+        "generated-packets",
+        "materialization-Bin.json",
+        "materialization-Libraries-Nmsdk-MotionControlLib.json",
+        "materialization-Libraries-Rdk-BasicLib.json",
+        "materialization-Libraries-Rdk-CvBasicLib.json",
+        "materialization-Libraries-Rdk-HardwareLib.json",
+        "materialization-Pulse.json",
+        "materialization-Rdk.json",
+        "materialization-root.json",
+        "old-SDK-after.json",
+        "old-SDK-before.json",
+        "owner.json",
+        "prepared-controls.json",
+        "progress.json",
+        "projection-Bin.json",
+        "projection-Libraries-Nmsdk-MotionControlLib.json",
+        "projection-Libraries-Rdk-BasicLib.json",
+        "projection-Libraries-Rdk-CvBasicLib.json",
+        "projection-Libraries-Rdk-HardwareLib.json",
+        "projection-Pulse.json",
+        "projection-Rdk.json",
+        "projection-root.json",
+        "source-closure.json"
+      ],
+      "win14-physical-snapshot-r6-sdk-20261202-r2/progress.json": {
+        "stage": "owned-native-SDK-build",
+        "new_scientific_models": false
+      },
+      "win14-physical-snapshot-r6-sdk-20261202-r2-bootstrap": [
+        "bootstrap.log"
+      ],
+      "sdk-ps-r6-build-20261202-r2": [
+        "producer.py",
+        "source-before.json",
+        "specification.json"
+      ]
+    },
+    "build_accepted": null,
+    "scientific_experiment": false
+  }
 }
