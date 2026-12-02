@@ -1,0 +1,103 @@
+{
+  "kind": "axone_lineage_evaluation_build_and_control_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "scientific_matrix_complete": false,
+  "new_training": false,
+  "root_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+  "control_launch_record": {
+    "bytes": 2264,
+    "sha256": "d9927e083fed89fd9512892b2bf487f87d5c82c5ad2c5b87837d8b73d9ec23c2"
+  },
+  "finished_utc": "2026-12-01T23:56:37.2693859Z",
+  "cpp_declaration_checks": 5,
+  "actual_control_native_cases": 11,
+  "control_windows": 99,
+  "samples_per_control_window": 30001,
+  "ten_actual_native_processes_overlapped": true,
+  "all_parallel_physical_traces_equal_serial_and_legacy": true,
+  "proofs": {
+    "setup": {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\prepare-f7fd5c1e-02\\pointer.archive.json",
+      "pointer_record": {
+        "bytes": 765,
+        "sha256": "f0f444de893e32adf9b67af791889868655c1e9d15841afd166d037722c8f8e1"
+      },
+      "manifest_sha256": "7021f635a3058b07039c6b03ce5c4d2057a1b029959064c6abc7427b9b464193",
+      "status": {
+        "role": "setup",
+        "entrypoint_completed": true,
+        "process_closure": "not_captured_by_native_job_backend",
+        "scientific_verdict": null
+      }
+    },
+    "build": {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\build-f7fd5c1e-01\\pointer.archive.json",
+      "pointer_record": {
+        "bytes": 834,
+        "sha256": "3347a50a9ce7fbf66bd8b0ef56e7c3ba8950d057fb36320286becadbe5d186cb"
+      },
+      "manifest_sha256": "c7a3c7e309be43859dd312435dea673ac197faf5365ad75207c42ab544832480",
+      "status": {
+        "role": "build",
+        "entrypoint_completed": true,
+        "configure_exit": 0,
+        "build_exit": 0,
+        "deployment_exit": 0,
+        "process_closure": "not_captured_by_native_job_backend",
+        "scientific_verdict": null
+      }
+    },
+    "declaration": {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p6-shared-decoder-full-f7fd5c1e-01\\pointer.archive.json",
+      "pointer_record": {
+        "bytes": 1061,
+        "sha256": "4bc8d6efe9dce8e229cf3ae3ac1183b8d391c3ee40b322d59abcba8537c1fc69"
+      },
+      "manifest_sha256": "e463baac7e0e62e1bcf52f4878c5846c7c720263170cd1ef73a3137177cf295c",
+      "status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "completed",
+          "validity": "valid",
+          "runtime_provenance": "loaded_files_captured",
+          "cooperative_capture": "completed"
+        },
+        "complete": true,
+        "validity": "valid",
+        "assertion_status": "passed",
+        "native_checks_passed": true,
+        "scientific_verdict": null
+      }
+    },
+    "execution": {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-f7fd5c1e-execution-01\\pointer.archive.json",
+      "pointer_record": {
+        "bytes": 827,
+        "sha256": "2ed487b5aafce3a6d5b3a7ff312cb173ef08464528a9693966ef9b97412d4a39"
+      },
+      "manifest_sha256": "d937ffc96d482fdf37d69ec025213484aafe5c728deec1f1bfb77cdba1469d90",
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      }
+    },
+    "analysis": {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-f7fd5c1e-analysis-01\\pointer.archive.json",
+      "pointer_record": {
+        "bytes": 822,
+        "sha256": "0d276ca1ddface435443fa0360f3162c8a22f654e68dade10f47d55af25d356e"
+      },
+      "manifest_sha256": "0f1a1462cbceba7ef0ae780ac78203b6eef1cd915a7b612cbbdc3ee362536bc7",
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      }
+    }
+  }
+}
