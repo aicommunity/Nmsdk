@@ -103,7 +103,7 @@ class ResourceProjection(unittest.TestCase):
         projected = p.projection_files(files, lambda name: (SOURCE/name).read_bytes(), self.shared,
                                        '0'*40, '1'*40, self.policy, self.rows)
         index, shards, _ = native.selectors(projected.__getitem__)
-        self.assertEqual(len(projected), 113)
+        self.assertEqual(len(projected), 115)
         self.assertEqual(index['scope'], b.ENGINEERING)
         self.assertEqual(sum(len(shard['tasks']) for shard in shards), 54)
         self.assertEqual(index['model_count'], 1)

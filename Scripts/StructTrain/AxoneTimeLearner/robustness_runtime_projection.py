@@ -133,6 +133,8 @@ def projection_files(bound_files, scientific_load, shared_records, root_commit, 
     need(len(files) == len(bound_files)+index['task_count']+len(shards), 'all_source_copies_and_protocols')
     from robustness_group_plan import declaration_files as group_declarations
     files.update(group_declarations(load, selection))
+    from robustness_window_control import declaration_files as control_declarations
+    files.update(control_declarations(load, selection))
     return files
 
 

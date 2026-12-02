@@ -81,7 +81,7 @@ class GroupPlan(unittest.TestCase):
         bound = b.declaration_files([rp.fixture(sorted(b.expected_parents())[0])], rp.ResourceProjection.inputs, b.ENGINEERING)
         files = runtime.projection_files(bound, lambda name: (rp.SOURCE/name).read_bytes(), rp.ResourceProjection.shared,
             '0'*40, '1'*40, *rp.resources())
-        self.assertEqual(len(files), 113)
+        self.assertEqual(len(files), 115)
         self.assertFalse(any(name.startswith(BASE) for name in files))
 
     def test_reuse_keeps_group_identity_and_all_other_members(self):

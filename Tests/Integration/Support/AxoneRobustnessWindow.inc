@@ -40,6 +40,7 @@ std::vector<std::string> RobustnessTaskIds(){
 }
 class AxoneRobustnessWindowBatch:public AxoneLocalM4Evaluation {
 protected:
+    virtual std::string SelectedCaseId()const{return GetParam();}
     QJsonObject condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus;
     QByteArray conditionRaw,bindingRaw,archiveRaw;
     QJsonObject ParentPointer(const QDir& data,const QJsonObject& record,bool native){
@@ -75,8 +76,8 @@ protected:
     }
     void SetUp()override{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
-        conditionRaw=RobustnessDeclared(root,RobustnessTaskRecord(root,GetParam()));condition=Json(conditionRaw);
-        Need(condition["id"]==QString::fromStdString(GetParam()),"P7_selected_task_changed");
+        conditionRaw=RobustnessDeclared(root,RobustnessTaskRecord(root,SelectedCaseId()));condition=Json(conditionRaw);
+        Need(condition["id"]==QString::fromStdString(SelectedCaseId()),"P7_selected_task_changed");
         bindingRaw=RobustnessDeclared(root,condition["parent_binding_record"].toObject());binding=Json(bindingRaw);
         plan=Json(RobustnessDeclared(root,condition["plan_record"].toObject()));
         partition=Json(RobustnessDeclared(root,condition["batch_source_record"].toObject()));
@@ -122,7 +123,7 @@ protected:
         const auto prefix="window"+std::to_string(ordinal);const auto maximum=Integer(w["maximum_samples"]);
         auto stream=files.BeginFramed(prefix+".csv",std::uint64_t(maximum)*512+512);
         stream->Append("tick,time,source,path1,path2,path3,path4,soma1,soma2,soma3,soma4,lt_input,lt_decision,lt_output,neuron_output\n");
-        AxoneNativeReadoutRequest request;request.runId=GetParam();request.trialId=w["id"].toString().toStdString();
+        AxoneNativeReadoutRequest request;request.runId=condition["id"].toString().toStdString();request.trialId=w["id"].toString().toStdString();
         request.expectedTreeSha256=frozen["tree_sha256"].toString().toStdString();request.expectedReceiverSha256=frozen["receiver_sha256"].toString().toStdString();
         request.endTick=Integer(w["local_end_tick"]);request.maximumSamples=maximum;
         for(const auto& value:NmsdkTests::AxoneRobustnessPlan::Resolve(corpus,w["source_isi_pointer"].toString()).toArray())request.sourceIsi.push_back(value.toDouble());
@@ -157,11 +158,11 @@ protected:
         return QJsonObject{{"id",w["id"]},{"group_id",group["id"]},{"window",w},{"threshold",zone->Threshold.GetData()},
             {"trace",trace},{"physical",physical},{"samples",int(rows)}};
     }
-};
-TEST_P(AxoneRobustnessWindowBatch,ExecutesEveryWholeDeclaredConditionOnItsFrozenParent){
-    NmsdkTests::AxoneStudyArtifacts files("AxoneRobustnessWindowBatch/"+GetParam());
-    QJsonObject study{{"kind","axone_robustness_window_batch_observation"},{"schema_version",1},{"id",QString::fromStdString(GetParam())},
+    void RunWholeBatch(const std::string& category,const QJsonObject& extra=QJsonObject()){
+    NmsdkTests::AxoneStudyArtifacts files(category+GetParam());
+    QJsonObject study{{"kind","axone_robustness_window_batch_observation"},{"schema_version",1},{"id",condition["id"]},
         {"complete",false},{"training_performed",false},{"calibration_performed",false},{"classification_calculated",false}};
+    for(const auto& key:extra.keys())study[key]=extra[key];
     QJsonArray index;unsigned ordinal=0,samples=0;
     try{
         files.Write("condition.json",conditionRaw,false);files.Write("parent-binding.json",bindingRaw);
@@ -181,8 +182,48 @@ TEST_P(AxoneRobustnessWindowBatch,ExecutesEveryWholeDeclaredConditionOnItsFrozen
     }catch(const std::exception& error){study["failure"]=QString::fromUtf8(error.what());study["index"]=index;
         study["actual_complete_windows"]=index.size();study["actual_complete_window_samples"]=int(samples);
         study["partial_current_stream_may_lack_final_buffer"]=true;files.Finish(study);throw;}
+    }
+};
+TEST_P(AxoneRobustnessWindowBatch,ExecutesEveryWholeDeclaredConditionOnItsFrozenParent){
+    RunWholeBatch("AxoneRobustnessWindowBatch/");
 }
 INSTANTIATE_TEST_SUITE_P(P7Windows,AxoneRobustnessWindowBatch,::testing::ValuesIn(RobustnessTaskIds()),
     [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(AxoneRobustnessWindowBatch);
+
+const QString RobustnessControlPlanPath=RobustnessBase+"window-control-v1/plan.json";
+QJsonObject RobustnessControlPlan(){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+    const auto plan=Json(Read(root.filePath(RobustnessControlPlanPath)));
+    QJsonArray expected;expected.append("serial_0");for(int i=0;i<10;++i)expected.append("parallel_"+QString::number(i));
+    Need(plan["kind"]==QJsonValue("axone_robustness_window_control_plan") && plan["schema_version"]==QJsonValue(1) &&
+        plan["runtime_execution_allowed"]==QJsonValue(true) && plan["engineering_only"]==QJsonValue(true) &&
+        plan["primary_scientific_replicates"]==QJsonValue(0) && plan["case_ids"].toArray()==expected,"P7_control_plan_scope");return plan;
+}
+std::vector<std::string> RobustnessControlIds(){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+    if(!QFile::exists(root.filePath(RobustnessControlPlanPath)))return {};
+    std::vector<std::string> ids;for(const auto& id:RobustnessControlPlan()["case_ids"].toArray())ids.push_back(id.toString().toStdString());return ids;
+}
+class AxoneRobustnessWindowControl:public AxoneRobustnessWindowBatch {
+protected:
+    std::string SelectedCaseId()const override{
+        const auto control=RobustnessControlPlan();const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+        Need(control["case_ids"].toArray().contains(QString::fromStdString(GetParam())),"P7_control_alias_not_declared");
+        const auto id=control["controlled_condition_id"].toString();
+        Need(NmsdkTests::AxoneRobustnessPlan::Id(id) &&
+            control["condition_record"].toObject()==RobustnessTaskRecord(root,id.toStdString()),"P7_control_condition_record_changed");
+        return id.toStdString();
+    }
+    void RunControl(){
+        const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto raw=Read(root.filePath(RobustnessControlPlanPath));
+        RunWholeBatch("AxoneRobustnessWindowControl/",QJsonObject{{"engineering_control",true},
+            {"control_case_id",QString::fromStdString(GetParam())},{"primary_scientific_replicates",0},
+            {"control_plan_record",QJsonObject{{"workspace_path",RobustnessControlPlanPath},{"bytes",raw.size()},{"sha256",Sha(raw)}}}});
+    }
+};
+TEST_P(AxoneRobustnessWindowControl,ReplaysOneWholeFrozenParentBatch){RunControl();}
+INSTANTIATE_TEST_SUITE_P(P7Control,AxoneRobustnessWindowControl,::testing::ValuesIn(RobustnessControlIds()),
+    [](const ::testing::TestParamInfo<std::string>& info){return info.param;});
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(AxoneRobustnessWindowControl);
 }

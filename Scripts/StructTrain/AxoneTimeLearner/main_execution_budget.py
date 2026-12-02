@@ -33,6 +33,10 @@ def evaluation_resource_limits(basis):
 
 
 def guarded_selection(recipe,condition,selected_id):
+    if recipe.get('kind') == 'axone_robustness_window_control_contract':
+        from .robustness_window_control import condition_valid
+        condition_valid(recipe, condition, selected_id)
+        return
     if recipe.get('kind') == 'axone_robustness_window_batch_contract':
         from .robustness_native_contract import condition_valid
         condition_valid(recipe, condition, selected_id)
