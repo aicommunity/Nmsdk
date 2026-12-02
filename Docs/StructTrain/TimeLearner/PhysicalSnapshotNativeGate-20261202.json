@@ -731,7 +731,177 @@
         "specification.json"
       ]
     },
-    "build_accepted": null,
-    "scientific_experiment": false
-  }
+    "build_accepted": false,
+    "scientific_experiment": false,
+    "closed_failure_20261202": {
+      "jobs": [
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-sdk-20261202-r2",
+          "files": [
+            "build-stderr.log",
+            "build-stdout.log",
+            "failure.json",
+            "materialization-Bin.json",
+            "materialization-Libraries-Nmsdk-MotionControlLib.json",
+            "materialization-Libraries-Rdk-BasicLib.json",
+            "materialization-Libraries-Rdk-CvBasicLib.json",
+            "materialization-Libraries-Rdk-HardwareLib.json",
+            "materialization-Pulse.json",
+            "materialization-Rdk.json",
+            "materialization-root.json",
+            "old-SDK-after.json",
+            "old-SDK-before.json",
+            "owner.json",
+            "prepared-controls.json",
+            "progress.json",
+            "projection-Bin.json",
+            "projection-Libraries-Nmsdk-MotionControlLib.json",
+            "projection-Libraries-Rdk-BasicLib.json",
+            "projection-Libraries-Rdk-CvBasicLib.json",
+            "projection-Libraries-Rdk-HardwareLib.json",
+            "projection-Pulse.json",
+            "projection-Rdk.json",
+            "projection-root.json",
+            "source-closure.json"
+          ],
+          "failure.json": {
+            "reason": "",
+            "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-sdk-20261202-r2\\worker.py\", line 54, in <module>\n    build=load(B/'jobs/sdk-ps-r6-build-20261202-r2/terminal.json');assert z.returncode==0 and build['build_accepted']\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "scientific_models_executed": false,
+            "no_automatic_retry": true
+          },
+          "progress.json": {
+            "stage": "owned-native-SDK-build",
+            "new_scientific_models": false
+          }
+        },
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\sdk-ps-r6-build-20261202-r2",
+          "files": [
+            "build-result.json",
+            "build-runtime.json",
+            "build.cmd",
+            "commands.json",
+            "dependencies-before.json.gz",
+            "exception.json",
+            "producer.py",
+            "source-before.json",
+            "specification.json",
+            "terminal.json",
+            "tools-before.json",
+            "vcvars.log"
+          ],
+          "terminal.json": {
+            "kind": "timelearner_windows_sdk_build",
+            "build_accepted": false,
+            "scientific_models_executed": false,
+            "scientific_worker_admitted": false,
+            "scientific_verdict": null
+          },
+          "build-result.json": {
+            "kind": "timelearner_windows_process_result",
+            "schema_version": 1,
+            "execution": "descendants_remaining",
+            "validity": "valid",
+            "reason": "descendants_remaining",
+            "returncode": 0,
+            "scientific_verdict": null,
+            "thread_limit_enforced": false,
+            "memory_limit_semantics": "job_committed_virtual_memory",
+            "wall_budget_scope": "whole_attempt_including_preparation",
+            "descendants_at_main_exit": [
+              20924
+            ],
+            "all_processes_closed": true,
+            "cooperative_capture": "not_requested",
+            "runtime_provenance": "loaded_files_captured",
+            "observed_module_files": 12,
+            "wall_seconds": 2437.944781599799,
+            "child_resumed": true,
+            "job_name": "Local\\TimeLearner-635564e1-e051-4477-89c0-f02e120b93b3"
+          }
+        },
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-sdk-20261202-r2-bootstrap",
+          "files": [
+            "bootstrap.log"
+          ],
+          "bootstrap.log": "Traceback (most recent call last):\r\n  File \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-sdk-20261202-r2\\worker.py\", line 54, in <module>\r\n    build=load(B/'jobs/sdk-ps-r6-build-20261202-r2/terminal.json');assert z.returncode==0 and build['build_accepted']\r\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+        }
+      ],
+      "task": "{\"State\":\"Ready\",\"LastTaskResult\":1}\n"
+    },
+    "returncode_zero_does_not_override_descendant_failure": true
+  },
+  "current_scientific_Train_20261202": {
+    "declaration": {
+      "request": {
+        "kind": "timelearner_linux_cold_Rs_budget_search",
+        "schema_version": 1,
+        "base": "/home/user/Nmsdk-experiments",
+        "job_id": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "unit": "timelearner-classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "actor": "/home/user/Nmsdk-experiments/operators/closed-catalogue-reader-69cad669d494-20261202",
+        "actor_commit": "69cad669d4947e07b441c831328dca5c0439c3cf",
+        "controller_module": {
+          "path": "/home/user/Nmsdk-experiments/requests/classic-rs-cold32-snapshot-r6-jump12-20261202/controller-module.py",
+          "size": 10427,
+          "sha256": "f4c54ab150d125a2c001c9a3edc7359dc15e0fbb0ba8d20f1ef44d49217c6e3d"
+        },
+        "controller_source": {
+          "commit": "070a7a3c435e4417ea5ddc73b2696c1eba848c97",
+          "path": "Scripts/StructTrain/TimeLearner/linux_cold_rs_budget.py",
+          "git_blob": "4e200f997227d8960ec07fac8ac3fee6ddc09225"
+        },
+        "sdk_source": "/home/user/Nmsdk-operators/physical-before-history-r6-20261202",
+        "runtime_directory": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime",
+        "build_cache": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/build/CMakeCache.txt",
+        "test_runtime": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/test-runtime.json",
+          "size": 12795,
+          "sha256": "edafd13cff36097ac784e640b66355fe63a0a793c05905de9c1992a6817fe6bc"
+        },
+        "controller_memory_bytes": 6442450944,
+        "native_memory_bytes": 8589934592,
+        "maximum_output_bytes": 12884901888,
+        "minimum_free_bytes": 34359738368,
+        "native_wall_seconds": 64800,
+        "maximum_wall_seconds": 82800,
+        "old_terminal_attempt": "classic-rs-quarter-budget32-cold-win14-20261201",
+        "old_failure_preserved": "bad allocation during end-state export; no final model",
+        "new_cold_attempt": true,
+        "new_amplitude_target": false,
+        "new_tolerances": false,
+        "full_history_audit_is_separate": true,
+        "assets": {
+          "controller-module.py": "f4c54ab150d125a2c001c9a3edc7359dc15e0fbb0ba8d20f1ef44d49217c6e3d",
+          "factor.json": "22d88c4ed866d357dccae605fbe11ee8daf22cc910e6fab900682cad21cfd43a",
+          "source-initial.json": "115a914ec6ce2bf5f9b404aad356a8226b93eb351fbc6c83840bd3260e6115ac",
+          "source-job.json": "2c73c2657d5735b9015b8641001300a84087b2c5af7aae0908803dc06a63d908",
+          "source-provenance.json": "74f6e23d41c998631e5ceb46259de13596e1277401364bea6658367cc01dbf0a"
+        },
+        "worker_sha256": "72e919e9405256a2804e2abbe54af7daf22a04885231f19ec3c302d9f75926ee"
+      },
+      "launch": {
+        "control_commit": "b8a4a50efb340fa6e02b2817f2bddd7e3e23f813",
+        "request_sha256": "5ce7c8755c2bf0e044ea17e32b50c48ddf7688993fbd39ed2e7c651be9e5b969",
+        "unit": "timelearner-classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "state": "MainPID=862428\nActiveState=active\nSubState=running\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n"
+      }
+    },
+    "latest_owned_readback": [
+      {
+        "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "unit": "MainPID=862428\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
+        "progress.json": {
+          "phase": "train",
+          "wall_seconds": 31.665823976509273
+        },
+        "csv_files": 90
+      }
+    ],
+    "result_pending": true,
+    "old_failed_attempt_not_relabelled": true
+  },
+  "historical_top_level_flags_scope": "Original declaration only; accepted_r6 and current_scientific_Train_20261202 describe later attempts."
 }
