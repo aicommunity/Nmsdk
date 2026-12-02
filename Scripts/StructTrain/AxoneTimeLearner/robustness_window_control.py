@@ -17,7 +17,9 @@ CONTRACT = BASE+'native-contract.json'
 CASES = ['serial_0', *['parallel_'+str(i) for i in range(10)]]
 SCOPE = 'P7_whole_window_batch_engineering_control_only'
 CODE = [b.h.SCRIPTS+n for n in ('robustness_window_control.py', 'Analyze-Server15RobustnessWindowControl.py',
-                               'run_robustness_control_slot.py', 'run_robustness_control_controller.py')]
+                               'run_robustness_control_slot.py', 'run_robustness_control_controller.py',
+                               'robustness_control_aggregate.py', 'Analyze-Server15RobustnessControlAggregate.py',
+                               'run_robustness_control_aggregate.py')]
 
 
 def need(value, reason):
