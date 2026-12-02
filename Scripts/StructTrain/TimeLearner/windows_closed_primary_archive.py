@@ -63,6 +63,22 @@ def validate_request(q):
     return q
 
 
+def validate_closed_identity_observation(row, owner):
+    """Bind a completed observer's immutable process-lifetime observation.
+
+    A terminated PID/filetime identity cannot become live again when Windows
+    reuses its PID. The archive token need not query an unrelated new process.
+    This does not upgrade the retained result to a fresh whole-group attestation.
+    """
+    require(type(row) is dict and row.get('original_identity_live') is False and
+            type(row.get('identity')) is dict and row['identity'] == owner and
+            type(owner.get('pid')) is int and owner['pid'] > 0 and
+            type(owner.get('creation_filetime')) is str and
+            owner['creation_filetime'].isdigit() and
+            type(owner.get('executable')) is str and bool(owner['executable']),
+            'closed_windows_archive_unproven_or_changed_source_identity')
+
+
 def run(request):
     request = Path(request).resolve(strict=True)
     q = validate_request(json.loads(request.read_bytes()))
@@ -82,7 +98,7 @@ def run(request):
     from .portable_primary import create_native_bundle, _name
     from .runtime import file_record
     from .windows_cold_frequency_matrix import live_output_bytes
-    from .windows_stopped_recognition_study import _kernel, live
+    from .windows_stopped_recognition_study import _kernel
 
     def write(name, value):
         return write_json_record(output/name, value, output_root=output)['file']
@@ -187,9 +203,10 @@ def run(request):
                     'closed_windows_archive_scientific_binding_changed')
         closure = []
         for row in inventory['owned_processes']:
-            require(file_record(Path(row['owner']['path'])) == row['owner'] and
-                    live(api, kernel, row['identity']) is False,
-                    'closed_windows_archive_source_identity_live_or_changed')
+            owner_path = Path(row['owner']['path'])
+            require(file_record(owner_path) == row['owner'],
+                    'closed_windows_archive_source_owner_changed')
+            validate_closed_identity_observation(row, json.loads(owner_path.read_bytes()))
             closure.append(row['owner'])
         for case in inventory['source_cases']:
             for phase in case['phases']:
@@ -221,7 +238,9 @@ def run(request):
             members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
             source_cases=inventory['source_cases'], source_roots=inventory['roots'],
             source_inventory=q['inventory'], source_statuses_preserved=True,
-            new_Native_calls=0, source_process_identity_checks=len(closure),
+            new_Native_calls=0, bound_closed_identity_records=len(closure),
+            identity_observation_source='bound_precollection_observer',
+            identity_observation_UTC=inventory['UTC'],
             retained_native_group_closure_rechecked=True,
             fresh_full_group_ownership_attested=False, sources_deleted=False,
             independent_primary_reader_complete=False, scientific_verdict=None)
@@ -238,8 +257,8 @@ def run(request):
         require(_source_snapshot(actor, q['actor_commit']) == before,
                 'closed_windows_archive_actor_changed')
         for row in inventory['owned_processes']:
-            require(live(api, kernel, row['identity']) is False,
-                    'closed_windows_archive_source_identity_restarted')
+            require(file_record(Path(row['owner']['path'])) == row['owner'],
+                    'closed_windows_archive_source_owner_changed_after_collection')
         guard()
         write('terminal.json', dict(execution='completed', validity='valid',
             members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],

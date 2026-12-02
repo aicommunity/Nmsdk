@@ -66,6 +66,22 @@ class ClosedWindowsPrimaryDeclaration(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(q)
 
+    def test_only_a_proven_closed_identity_is_accepted(self):
+        owner = dict(pid=1234, creation_filetime='134400000000000000', executable='C:/model.exe')
+        row = dict(identity=owner, original_identity_live=False)
+        module.validate_closed_identity_observation(row, owner)
+        for value in (True, None, 0):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                module.validate_closed_identity_observation(dict(row, original_identity_live=value), owner)
+
+    def test_another_lifetime_cannot_borrow_the_closed_observation(self):
+        owner = dict(pid=1234, creation_filetime='134400000000000000', executable='C:/model.exe')
+        row = dict(identity=owner, original_identity_live=False)
+        for changed in (dict(owner, creation_filetime='134400000000000001'),
+                        dict(owner, pid=1235), dict(owner, executable='C:/other.exe')):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                module.validate_closed_identity_observation(row, changed)
+
 
 if __name__ == '__main__':
     unittest.main()
