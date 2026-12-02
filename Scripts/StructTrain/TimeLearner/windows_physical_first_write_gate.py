@@ -54,7 +54,7 @@ def run(request):
         return json.loads(Path(path).read_bytes())
 
     def write(name, value):
-        return write_json_record(output/name, value, output_root=output)
+        return write_json_record(output/name, value, output_root=output)['file']
 
     def signed(value):
         value = copy.deepcopy(value)
@@ -118,6 +118,26 @@ def run(request):
 
         def native(label, mode, job_path, *, refuse_write=False, live=False):
             guard()
+            retained = q.get('retained_native', {}).get(label)
+            if retained is not None:
+                require(not refuse_write, 'refusal_case_requires_actual_injection')
+                directory = Path(retained['directory']).resolve(strict=True)
+                require(directory.is_relative_to(base/'jobs') and not directory.is_relative_to(output),
+                        'retained_native_output_scope')
+                result_path = Path(retained['process']['path'])
+                require(file_record(result_path) == retained['process'], 'retained_native_process_changed')
+                result = load(result_path)
+                require(result['execution'] == 'completed' and result['all_processes_closed']
+                        and result['runtime_provenance'] == 'loaded_files_captured'
+                        and result['cooperative_capture'] == 'completed', 'retained_native_incomplete')
+                require(load(directory/'native/job.json') == load(job_path), 'retained_native_job_changed')
+                retained_runtime = Path(retained['runtime']['path'])
+                require(file_record(retained_runtime) == retained['runtime']
+                        and load(retained_runtime)['runtime_identity'] == runtime['runtime_identity'],
+                        'retained_native_runtime_changed')
+                write(label+'-retained-source.json', retained)
+                write(label+'-process.json', result)
+                return directory, result
             directory = output/label
             directory.mkdir()
             native_output = directory/'native'
