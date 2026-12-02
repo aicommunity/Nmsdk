@@ -1,0 +1,1028 @@
+{
+  "kind": "timelearner_finite_lifecycle_and_platform_checks_declaration",
+  "schema_version": 1,
+  "new_Train": false,
+  "original_scope_retained": true,
+  "new_requirements_added": false,
+  "Windows14": {
+    "kind": "timelearner_declared_finite_native_gate",
+    "schema_version": 1,
+    "job_id": "win14-physical-snapshot-r6-native18-20261202-r2",
+    "worker_root": "C:/Projects/TimeLearnerWorker",
+    "task_name": "TimeLearner-Win14-physical-r6-native18-20261202-r2",
+    "python_executable": "C:/Users/User/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+    "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "source_root": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+    "source_closure": {
+      "Bin": {
+        "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+        "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+        "status": ""
+      }
+    },
+    "runtime_mode": "closed_build",
+    "audit_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-closed-acceptance-20261202-audit",
+    "runtime_root": "C:\\Projects\\TimeLearnerWorker\\runtime-ps-r6-20261202-r2",
+    "cmake_cache": "C:\\Projects\\TimeLearnerWorker\\build-ps-r6-20261202-r2/CMakeCache.txt",
+    "output_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-native18-20261202-r2",
+    "expected_test_ids": [
+      "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+      "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+      "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+      "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+      "NativePhysicalSnapshot.ClassicN0At2000",
+      "NativePhysicalSnapshot.ClassicN1At2000",
+      "NativePhysicalSnapshot.BranchN0At2000",
+      "NativePhysicalSnapshot.BranchN1At2000",
+      "NativePhysicalSnapshot.ClassicN0At20000",
+      "NativePhysicalSnapshot.ClassicN1At20000",
+      "NativePhysicalSnapshot.BranchN0At20000",
+      "NativePhysicalSnapshot.BranchN1At20000",
+      "NativePhysicalSnapshot.ClassicM1",
+      "NativePhysicalSnapshot.BranchM1",
+      "NativePhysicalSnapshot.ClassicM4",
+      "NativePhysicalSnapshot.BranchM4",
+      "NativePhysicalSnapshot.ClassicM5",
+      "NativePhysicalSnapshot.BranchM5"
+    ],
+    "aggregate_memory_bytes": 8589934592,
+    "native_memory_bytes": 6442450944,
+    "native_maximum_wall_seconds": 1800,
+    "original_failure": "win14-physical-snapshot-r6-closed-acceptance-20261202/native18-stderr.log; unsupported empty DATA inputs in schema3; zero Native calls",
+    "new_Train": false,
+    "audit_record": {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-closed-acceptance-20261202-audit\\audit.json",
+      "size": 3029,
+      "sha256": "13a59449434af622c63106c708ec611fe16a33881ace5c409f5f91dd90c8ef8d"
+    },
+    "worker_sha256": "aad2c42cf644cacc2015105ab6e2ecb4407f32974d67bbc0fdeb72985f51531c",
+    "reader_sha256": "5fd76b149c9fa52225500a5dc11db049280253c453ca2fb1e98957eb25174f3e"
+  },
+  "Windows8": {
+    "kind": "timelearner_declared_finite_native_gate",
+    "schema_version": 1,
+    "job_id": "win8-finite-lifecycle-transfer15-20261202",
+    "worker_root": "D:/Projects/TimeLearnerWorker",
+    "task_name": "TimeLearner-Win8-finite-transfer15-20261202",
+    "python_executable": "C:/Python313/python.exe",
+    "actor": "D:/Projects/TimeLearnerWorker/source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "source_root": "D:\\Projects\\TimeLearnerWorker\\source-native-declared-envelope-fr1564",
+    "source_closure": {
+      "Bin": {
+        "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+        "status": ""
+      }
+    },
+    "runtime_mode": "existing_console",
+    "console_runtime": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\native-runtime.json",
+      "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42",
+      "size": 22120
+    },
+    "test_executable": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\Test_PulseLib_StorageComponents.exe",
+      "size": 28011008,
+      "sha256": "22e5ac778d70fe5a081dbda7c62bdf9bb85e99cb708e191590fef8a3967da9c0"
+    },
+    "output_root": "D:/Projects/TimeLearnerWorker/jobs/win8-finite-lifecycle-transfer15-20261202",
+    "expected_test_ids": [
+      "NativeModelEditor.ClassicN0_2000",
+      "NativeModelEditor.ClassicN0_20000",
+      "NativeModelEditor.ClassicN1_2000",
+      "NativeModelEditor.ClassicN1_20000",
+      "NativeModelEditor.BranchN0_2000",
+      "NativeModelEditor.BranchN0_20000",
+      "NativeModelEditor.BranchN1_2000",
+      "NativeModelEditor.BranchN1_20000",
+      "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+      "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+      "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+      "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+      "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+      "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+      "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback"
+    ],
+    "aggregate_memory_bytes": 8589934592,
+    "native_memory_bytes": 4294967296,
+    "native_maximum_wall_seconds": 1800,
+    "requirement_ids": [
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ],
+    "scope": "Exact growth, lost-graph, clipping and retarget assertions; existing positive transfer/continuation evidence is retained.",
+    "new_Train": false,
+    "worker_sha256": "aad2c42cf644cacc2015105ab6e2ecb4407f32974d67bbc0fdeb72985f51531c"
+  },
+  "no_auto_retry": true,
+  "purpose": "Close named acceptance gaps after assertion/source review; no blanket re-audit or requirement for scientific8/8.",
+  "follow_up_after_zero_Native_bootstrap_failures": {
+    "Windows14": {
+      "kind": "timelearner_declared_finite_native_gate",
+      "schema_version": 1,
+      "job_id": "win14-physical-snapshot-r6-native18-20261202-r3",
+      "worker_root": "C:/Projects/TimeLearnerWorker",
+      "task_name": "TimeLearner-Win14-physical-r6-native18-20261202-r3",
+      "python_executable": "C:/Users/User/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+      "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+      "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+      "source_root": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+      "source_closure": {
+        "Bin": {
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+          "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+          "status": ""
+        }
+      },
+      "runtime_mode": "closed_build",
+      "audit_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-closed-acceptance-20261202-audit",
+      "runtime_root": "C:\\Projects\\TimeLearnerWorker\\runtime-ps-r6-20261202-r2",
+      "cmake_cache": "C:\\Projects\\TimeLearnerWorker\\build-ps-r6-20261202-r2/CMakeCache.txt",
+      "output_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-native18-20261202-r3",
+      "expected_test_ids": [
+        "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.ClassicN0At2000",
+        "NativePhysicalSnapshot.ClassicN1At2000",
+        "NativePhysicalSnapshot.BranchN0At2000",
+        "NativePhysicalSnapshot.BranchN1At2000",
+        "NativePhysicalSnapshot.ClassicN0At20000",
+        "NativePhysicalSnapshot.ClassicN1At20000",
+        "NativePhysicalSnapshot.BranchN0At20000",
+        "NativePhysicalSnapshot.BranchN1At20000",
+        "NativePhysicalSnapshot.ClassicM1",
+        "NativePhysicalSnapshot.BranchM1",
+        "NativePhysicalSnapshot.ClassicM4",
+        "NativePhysicalSnapshot.BranchM4",
+        "NativePhysicalSnapshot.ClassicM5",
+        "NativePhysicalSnapshot.BranchM5"
+      ],
+      "aggregate_memory_bytes": 8589934592,
+      "native_memory_bytes": 6442450944,
+      "native_maximum_wall_seconds": 1800,
+      "original_failure": "win14-physical-snapshot-r6-closed-acceptance-20261202/native18-stderr.log; unsupported empty DATA inputs in schema3; zero Native calls",
+      "new_Train": false,
+      "audit_record": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-closed-acceptance-20261202-audit\\audit.json",
+        "size": 3029,
+        "sha256": "13a59449434af622c63106c708ec611fe16a33881ace5c409f5f91dd90c8ef8d"
+      },
+      "worker_sha256": "4dc24c97af45b0d7bfb599b4439c00e100fab0a149acfc4c56bb07f5edbe918b",
+      "reader_sha256": "5fd76b149c9fa52225500a5dc11db049280253c453ca2fb1e98957eb25174f3e",
+      "previous_attempt": "win14-physical-snapshot-r6-native18-20261202-r2: ImportError in bootstrap before any Native; full log retained; corrected import validated on exact source."
+    },
+    "Windows8": {
+      "kind": "timelearner_declared_finite_native_gate",
+      "schema_version": 1,
+      "job_id": "win8-finite-lifecycle-transfer15-20261202-r2",
+      "worker_root": "D:/Projects/TimeLearnerWorker",
+      "task_name": "TimeLearner-Win8-finite-transfer15-20261202-r2",
+      "python_executable": "C:/Python313/python.exe",
+      "actor": "D:/Projects/TimeLearnerWorker/source-report-cache-timing-4188fa7749db-20261201",
+      "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+      "source_root": "D:\\Projects\\TimeLearnerWorker\\source-native-declared-envelope-fr1564",
+      "source_closure": {
+        "Bin": {
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+          "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "status": ""
+        }
+      },
+      "runtime_mode": "existing_console",
+      "console_runtime": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\native-runtime.json",
+        "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42",
+        "size": 22120
+      },
+      "test_executable": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\Test_PulseLib_StorageComponents.exe",
+        "size": 28011008,
+        "sha256": "22e5ac778d70fe5a081dbda7c62bdf9bb85e99cb708e191590fef8a3967da9c0"
+      },
+      "output_root": "D:/Projects/TimeLearnerWorker/jobs/win8-finite-lifecycle-transfer15-20261202-r2",
+      "expected_test_ids": [
+        "NativeModelEditor.ClassicN0_2000",
+        "NativeModelEditor.ClassicN0_20000",
+        "NativeModelEditor.ClassicN1_2000",
+        "NativeModelEditor.ClassicN1_20000",
+        "NativeModelEditor.BranchN0_2000",
+        "NativeModelEditor.BranchN0_20000",
+        "NativeModelEditor.BranchN1_2000",
+        "NativeModelEditor.BranchN1_20000",
+        "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+        "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+        "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+        "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+        "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+        "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+        "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback"
+      ],
+      "aggregate_memory_bytes": 8589934592,
+      "native_memory_bytes": 4294967296,
+      "native_maximum_wall_seconds": 1800,
+      "requirement_ids": [
+        "L4",
+        "L5",
+        "L6",
+        "L7"
+      ],
+      "scope": "Exact growth, lost-graph, clipping and retarget assertions; existing positive transfer/continuation evidence is retained.",
+      "new_Train": false,
+      "worker_sha256": "4dc24c97af45b0d7bfb599b4439c00e100fab0a149acfc4c56bb07f5edbe918b",
+      "previous_attempt": "win8-finite-lifecycle-transfer15-20261202: no Task created, launcher absent from compiled SDK; exact actor helper exists and is used. Control files and transport failure retained."
+    },
+    "new_requirements_added": false,
+    "mathematical_conditions_unchanged": true,
+    "corrected_imports_verified_in_actual_python": true
+  },
+  "actual_repaired_dispatches": {
+    "14": {
+      "request": {
+        "kind": "timelearner_declared_finite_native_gate",
+        "schema_version": 1,
+        "job_id": "win14-physical-snapshot-r6-native18-20261202-r3",
+        "worker_root": "C:/Projects/TimeLearnerWorker",
+        "task_name": "TimeLearner-Win14-physical-r6-native18-20261202-r3",
+        "python_executable": "C:/Users/User/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+        "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+        "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+        "source_root": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+        "source_closure": {
+          "Bin": {
+            "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "status": ""
+          },
+          "root": {
+            "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+            "status": ""
+          }
+        },
+        "runtime_mode": "closed_build",
+        "audit_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-closed-acceptance-20261202-audit",
+        "runtime_root": "C:\\Projects\\TimeLearnerWorker\\runtime-ps-r6-20261202-r2",
+        "cmake_cache": "C:\\Projects\\TimeLearnerWorker\\build-ps-r6-20261202-r2/CMakeCache.txt",
+        "output_root": "C:/Projects/TimeLearnerWorker/jobs/win14-physical-snapshot-r6-native18-20261202-r3",
+        "expected_test_ids": [
+          "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+          "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+          "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+          "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+          "NativePhysicalSnapshot.ClassicN0At2000",
+          "NativePhysicalSnapshot.ClassicN1At2000",
+          "NativePhysicalSnapshot.BranchN0At2000",
+          "NativePhysicalSnapshot.BranchN1At2000",
+          "NativePhysicalSnapshot.ClassicN0At20000",
+          "NativePhysicalSnapshot.ClassicN1At20000",
+          "NativePhysicalSnapshot.BranchN0At20000",
+          "NativePhysicalSnapshot.BranchN1At20000",
+          "NativePhysicalSnapshot.ClassicM1",
+          "NativePhysicalSnapshot.BranchM1",
+          "NativePhysicalSnapshot.ClassicM4",
+          "NativePhysicalSnapshot.BranchM4",
+          "NativePhysicalSnapshot.ClassicM5",
+          "NativePhysicalSnapshot.BranchM5"
+        ],
+        "aggregate_memory_bytes": 8589934592,
+        "native_memory_bytes": 6442450944,
+        "native_maximum_wall_seconds": 1800,
+        "original_failure": "win14-physical-snapshot-r6-closed-acceptance-20261202/native18-stderr.log; unsupported empty DATA inputs in schema3; zero Native calls",
+        "new_Train": false,
+        "audit_record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-closed-acceptance-20261202-audit\\audit.json",
+          "size": 3029,
+          "sha256": "13a59449434af622c63106c708ec611fe16a33881ace5c409f5f91dd90c8ef8d"
+        },
+        "worker_sha256": "4dc24c97af45b0d7bfb599b4439c00e100fab0a149acfc4c56bb07f5edbe918b",
+        "reader_sha256": "5fd76b149c9fa52225500a5dc11db049280253c453ca2fb1e98957eb25174f3e",
+        "previous_attempt": "win14-physical-snapshot-r6-native18-20261202-r2: ImportError in bootstrap before any Native; full log retained; corrected import validated on exact source."
+      },
+      "launch": {
+        "control_commit": "270fb37f673c12eccf77208abd7eae8ed0048860",
+        "request_sha256": "f45d08e99e556d5d67837dfa51c5d6025f282f83d193eceddde26a0b72779927",
+        "task": {
+          "task_name": "TimeLearner-Win14-physical-r6-native18-20261202-r3",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-native18-20261202-r3\\worker.py\"",
+          "instance_guid": "{4436DA14-AD44-4A62-8993-1789FD2AD569}",
+          "controller_console_expected": false,
+          "scientific_verdict": null
+        }
+      }
+    },
+    "8": {
+      "request": {
+        "kind": "timelearner_declared_finite_native_gate",
+        "schema_version": 1,
+        "job_id": "win8-finite-lifecycle-transfer15-20261202-r2",
+        "worker_root": "D:/Projects/TimeLearnerWorker",
+        "task_name": "TimeLearner-Win8-finite-transfer15-20261202-r2",
+        "python_executable": "C:/Python313/python.exe",
+        "actor": "D:/Projects/TimeLearnerWorker/source-report-cache-timing-4188fa7749db-20261201",
+        "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+        "source_root": "D:\\Projects\\TimeLearnerWorker\\source-native-declared-envelope-fr1564",
+        "source_closure": {
+          "Bin": {
+            "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+            "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "status": ""
+          },
+          "root": {
+            "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+            "status": ""
+          }
+        },
+        "runtime_mode": "existing_console",
+        "console_runtime": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\native-runtime.json",
+          "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42",
+          "size": 22120
+        },
+        "test_executable": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\Test_PulseLib_StorageComponents.exe",
+          "size": 28011008,
+          "sha256": "22e5ac778d70fe5a081dbda7c62bdf9bb85e99cb708e191590fef8a3967da9c0"
+        },
+        "output_root": "D:/Projects/TimeLearnerWorker/jobs/win8-finite-lifecycle-transfer15-20261202-r2",
+        "expected_test_ids": [
+          "NativeModelEditor.ClassicN0_2000",
+          "NativeModelEditor.ClassicN0_20000",
+          "NativeModelEditor.ClassicN1_2000",
+          "NativeModelEditor.ClassicN1_20000",
+          "NativeModelEditor.BranchN0_2000",
+          "NativeModelEditor.BranchN0_20000",
+          "NativeModelEditor.BranchN1_2000",
+          "NativeModelEditor.BranchN1_20000",
+          "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+          "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+          "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+          "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+          "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+          "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+          "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback"
+        ],
+        "aggregate_memory_bytes": 8589934592,
+        "native_memory_bytes": 4294967296,
+        "native_maximum_wall_seconds": 1800,
+        "requirement_ids": [
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ],
+        "scope": "Exact growth, lost-graph, clipping and retarget assertions; existing positive transfer/continuation evidence is retained.",
+        "new_Train": false,
+        "worker_sha256": "4dc24c97af45b0d7bfb599b4439c00e100fab0a149acfc4c56bb07f5edbe918b",
+        "previous_attempt": "win8-finite-lifecycle-transfer15-20261202: no Task created, launcher absent from compiled SDK; exact actor helper exists and is used. Control files and transport failure retained."
+      },
+      "launch": {
+        "control_commit": "0ee75f3a628588b5f923948899557eea6493d177",
+        "request_sha256": "8c19723e52790a56c82510e8b3fe87148c5b740d591948547cf1c371088b5c68",
+        "task": {
+          "task_name": "TimeLearner-Win8-finite-transfer15-20261202-r2",
+          "executable": "C:\\Python313\\pythonw.exe",
+          "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-finite-lifecycle-transfer15-20261202-r2\\worker.py\"",
+          "instance_guid": "{96284373-6F89-4F6F-B755-44DCA9B06CEC}",
+          "controller_console_expected": false,
+          "scientific_verdict": null
+        }
+      }
+    }
+  },
+  "original_failed_build_outcome_unchanged": true,
+  "closed_build_audit_passed": true,
+  "new_native_results_accepted": true,
+  "no_new_algorithm_requirements": true,
+  "closed_native_acceptance": {
+    "8": {
+      "UTC": "2026-12-02T19:16:44.590003+00:00",
+      "job": "win8-finite-lifecycle-transfer15-20261202-r2",
+      "request": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-finite-lifecycle-transfer15-20261202-r2\\request.json",
+        "size": 4333,
+        "sha256": "8c19723e52790a56c82510e8b3fe87148c5b740d591948547cf1c371088b5c68"
+      },
+      "terminal": {
+        "record": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\terminal.json",
+          "size": 2404,
+          "sha256": "57248d28b14097e24113cf0fc71cf7e481589ec5714137e6eec746c0444f65f9"
+        },
+        "value": {
+          "actual_native_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\native-gate\\result.json",
+            "sha256": "93a06a2ae745caab24be124a3064143a64e3d058ec766de485ff0bee883dd7b8",
+            "size": 440
+          },
+          "all_processes_closed": true,
+          "execution": "completed",
+          "junit": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\native-gate\\native.xml",
+            "sha256": "e17b3f53d75db8d0e1ebac666bd5c444db2ae8b444da8cceca8d76a04eb64918",
+            "size": 6062
+          },
+          "native_tests": 15,
+          "new_Train": false,
+          "original_failures_preserved": true,
+          "python_corpus_tests": null,
+          "runtime": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\runtime.json",
+            "sha256": "d242262e6ff767cad2f47598acacd070a08d2bf6a3b1a377e5cdc43b4b4747d8",
+            "size": 22128
+          },
+          "scientific_verdict": null,
+          "scientific_worker_admitted": false,
+          "source_closure": {
+            "Bin": {
+              "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "status": ""
+            },
+            "Libraries/Nmsdk-MotionControlLib": {
+              "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "status": ""
+            },
+            "Libraries/Nmsdk-PulseLib": {
+              "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+              "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+              "status": ""
+            },
+            "Libraries/Rdk-BasicLib": {
+              "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "status": ""
+            },
+            "Libraries/Rdk-CvBasicLib": {
+              "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "status": ""
+            },
+            "Libraries/Rdk-HardwareLib": {
+              "head": "de40b008e990105856726e01230dde19f42a90a9",
+              "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+              "status": ""
+            },
+            "Rdk": {
+              "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "status": ""
+            },
+            "root": {
+              "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+              "status": ""
+            }
+          },
+          "validity": "valid"
+        }
+      },
+      "junit": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\native-gate\\native.xml",
+        "size": 6062,
+        "sha256": "e17b3f53d75db8d0e1ebac666bd5c444db2ae8b444da8cceca8d76a04eb64918"
+      },
+      "cases": [
+        {
+          "ID": "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+          "seconds": 4.663,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+          "seconds": 3.68,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.ClassicN0_2000",
+          "seconds": 24.957,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.BranchN0_2000",
+          "seconds": 18.262,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.ClassicN1_2000",
+          "seconds": 24.206,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.BranchN1_2000",
+          "seconds": 18.217,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.ClassicN0_20000",
+          "seconds": 237.467,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.BranchN0_20000",
+          "seconds": 174.438,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.ClassicN1_20000",
+          "seconds": 235.372,
+          "value_param": null
+        },
+        {
+          "ID": "NativeModelEditor.BranchN1_20000",
+          "seconds": 168.79,
+          "value_param": null
+        },
+        {
+          "ID": "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback",
+          "seconds": 0.142,
+          "value_param": null
+        },
+        {
+          "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+          "seconds": 0.128,
+          "value_param": "(2000, false)"
+        },
+        {
+          "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+          "seconds": 0.132,
+          "value_param": "(20000, false)"
+        },
+        {
+          "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+          "seconds": 0.142,
+          "value_param": "(2000, true)"
+        },
+        {
+          "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+          "seconds": 0.126,
+          "value_param": "(20000, true)"
+        }
+      ],
+      "process": {
+        "record": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-finite-lifecycle-transfer15-20261202-r2\\native-gate\\process\\result.json",
+          "size": 674,
+          "sha256": "d2967afc357b9c24eaa6ef492364ee987ec719c0a8497fcefeae5014f13da990"
+        },
+        "value": {
+          "kind": "timelearner_windows_process_result",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "reason": "exit_zero",
+          "returncode": 0,
+          "scientific_verdict": null,
+          "thread_limit_enforced": false,
+          "memory_limit_semantics": "job_committed_virtual_memory",
+          "wall_budget_scope": "whole_attempt_including_preparation",
+          "descendants_at_main_exit": [],
+          "all_processes_closed": true,
+          "cooperative_capture": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "observed_module_files": 48,
+          "wall_seconds": 915.7201386000961,
+          "child_resumed": true,
+          "job_name": "Local\\TimeLearner-aca06e8d-f532-449c-b1d2-cb426b44f74c"
+        }
+      },
+      "skipped": 0,
+      "failed": 0,
+      "observed": 15,
+      "new_Train": false
+    },
+    "14": {
+      "UTC": "2026-12-02T19:16:33.081905+00:00",
+      "job": "win14-physical-snapshot-r6-native18-20261202-r3",
+      "request": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-native18-20261202-r3\\request.json",
+        "size": 4365,
+        "sha256": "f45d08e99e556d5d67837dfa51c5d6025f282f83d193eceddde26a0b72779927"
+      },
+      "terminal": {
+        "record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\terminal.json",
+          "size": 2523,
+          "sha256": "9face4ccb6e2358f6c23efa233b6e1fced4322de89a6bf8b162deb6205317a54"
+        },
+        "value": {
+          "actual_native_result": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\result.json",
+            "sha256": "5005ab63b740417bf085b95a1efa295e6c77836f1efcc40d5d97e6917560cc5e",
+            "size": 440
+          },
+          "all_processes_closed": true,
+          "execution": "completed",
+          "junit": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\native.xml",
+            "sha256": "05ed094910f3fefc7fd47e00d1c96d99899fd197c36cb3e18f4327cfb40842ac",
+            "size": 5773
+          },
+          "native_tests": 18,
+          "new_Train": false,
+          "original_failures_preserved": true,
+          "python_corpus_tests": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "testsRun": 5,
+            "uses_real_native_corpus": true
+          },
+          "runtime": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\runtime.json",
+            "sha256": "3070db1cb7d8e997df361946bcc5c6d6e311443f0189dfe672fd8dda39bea64f",
+            "size": 21089
+          },
+          "scientific_verdict": null,
+          "scientific_worker_admitted": false,
+          "source_closure": {
+            "Bin": {
+              "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+              "status": ""
+            },
+            "Libraries/Nmsdk-MotionControlLib": {
+              "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+              "status": ""
+            },
+            "Libraries/Nmsdk-PulseLib": {
+              "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+              "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+              "status": ""
+            },
+            "Libraries/Rdk-BasicLib": {
+              "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+              "status": ""
+            },
+            "Libraries/Rdk-CvBasicLib": {
+              "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+              "status": ""
+            },
+            "Libraries/Rdk-HardwareLib": {
+              "head": "de40b008e990105856726e01230dde19f42a90a9",
+              "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+              "status": ""
+            },
+            "Rdk": {
+              "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+              "status": ""
+            },
+            "root": {
+              "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+              "status": ""
+            }
+          },
+          "validity": "valid"
+        }
+      },
+      "junit": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\native.xml",
+        "size": 5773,
+        "sha256": "05ed094910f3fefc7fd47e00d1c96d99899fd197c36cb3e18f4327cfb40842ac"
+      },
+      "cases": [
+        {
+          "ID": "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+          "seconds": 20.479,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+          "seconds": 12.978,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+          "seconds": 29.802,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+          "seconds": 18.726,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicN0At2000",
+          "seconds": 4.998,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicN1At2000",
+          "seconds": 3.958,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchN0At2000",
+          "seconds": 3.564,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchN1At2000",
+          "seconds": 3.836,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicN0At20000",
+          "seconds": 4.023,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicN1At20000",
+          "seconds": 4.339,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchN0At20000",
+          "seconds": 3.714,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchN1At20000",
+          "seconds": 3.657,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicM1",
+          "seconds": 3.4,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchM1",
+          "seconds": 3.383,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicM4",
+          "seconds": 5.518,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchM4",
+          "seconds": 3.999,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.ClassicM5",
+          "seconds": 6.393,
+          "value_param": null
+        },
+        {
+          "ID": "NativePhysicalSnapshot.BranchM5",
+          "seconds": 4.081,
+          "value_param": null
+        }
+      ],
+      "process": {
+        "record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\process\\result.json",
+          "size": 675,
+          "sha256": "beb3165ff32dfeeb077152a21dbdbe3331e248bbc443572279602dd42439f557"
+        },
+        "value": {
+          "kind": "timelearner_windows_process_result",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "reason": "exit_zero",
+          "returncode": 0,
+          "scientific_verdict": null,
+          "thread_limit_enforced": false,
+          "memory_limit_semantics": "job_committed_virtual_memory",
+          "wall_budget_scope": "whole_attempt_including_preparation",
+          "descendants_at_main_exit": [],
+          "all_processes_closed": true,
+          "cooperative_capture": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "observed_module_files": 49,
+          "wall_seconds": 144.68736530002207,
+          "child_resumed": true,
+          "job_name": "Local\\TimeLearner-8db1466d-0cb7-457b-b525-5bbe5ce5afb4"
+        }
+      },
+      "skipped": 0,
+      "failed": 0,
+      "observed": 18,
+      "new_Train": false,
+      "python_reader": {
+        "record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\python-reader.json",
+          "size": 108,
+          "sha256": "6fbbaba0a8283d959c8600f33033616d09bf4efe7ab0fa11432eaff7af67e155"
+        },
+        "value": {
+          "testsRun": 5,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "uses_real_native_corpus": true
+        }
+      }
+    }
+  },
+  "artifact_archive_publication_complete": false
+}
