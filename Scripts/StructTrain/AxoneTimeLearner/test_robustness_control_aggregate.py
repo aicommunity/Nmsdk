@@ -118,16 +118,16 @@ class AggregateComponents(unittest.TestCase):
     def test_real_multi_frame_bytes_are_independently_rehashed(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);raw=bytes(range(256))*600;stored=framed.encoded_fixture(raw)
-            artifact=framed.record('unit.csv.qcf1',raw,stored);(folder/artifact['path']).write_bytes(stored)
+            artifact=framed.record('unit.csv.qcf',raw,stored);(folder/artifact['path']).write_bytes(stored)
             write(folder/'study.json',{'artifacts':[artifact]})
             actual=p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
             self.assertEqual(actual,[{'path':artifact['path'],'raw_bytes':len(raw),'raw_sha256':hashlib.sha256(raw).hexdigest()}])
 
     def test_changed_frame_bytes_are_rejected(self):
         with tempfile.TemporaryDirectory() as d:
-            folder=Path(d);raw=b'x'*80000;stored=framed.encoded_fixture(raw);artifact=framed.record('unit.csv.qcf1',raw,stored)
+            folder=Path(d);raw=b'x'*80000;stored=framed.encoded_fixture(raw);artifact=framed.record('unit.csv.qcf',raw,stored)
             (folder/artifact['path']).write_bytes(stored[:-1]);write(folder/'study.json',{'artifacts':[artifact]})
-            with self.assertRaises((ValueError,RuntimeError)):p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
+            with self.assertRaisesRegex(ValueError,'framed_artifact_stored_size'):p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
 
     def test_non_framed_payload_bytes_are_also_verified(self):
         with tempfile.TemporaryDirectory() as d:
