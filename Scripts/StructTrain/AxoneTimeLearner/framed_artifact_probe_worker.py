@@ -48,11 +48,16 @@ def main():
             batch = artifacts/'compile.cmd'
             batch.write_text('@echo off\n'+command+'\nexit /b %errorlevel%\n', encoding='utf-8', newline='\r\n')
             with (artifacts/'compile.stdout.log').open('xb') as stdout, (artifacts/'compile.stderr.log').open('xb') as stderr:
+                # VsDevCmd otherwise starts an asynchronous telemetry process.
+                # Keep this service Job self-contained without changing global settings.
+                compiler_environment = dict(os.environ, VSCMD_SKIP_SENDTELEMETRY='1')
                 process = subprocess.run(['cmd.exe', '/d', '/c', str(batch)], cwd=artifacts, stdout=stdout,
-                                         stderr=stderr, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW)
+                                         stderr=stderr, env=compiler_environment, timeout=150,
+                                         creationflags=subprocess.CREATE_NO_WINDOW)
             need(process.returncode == 0, 'framed_probe_compilation_failed')
             compiler = Path((artifacts/'compiler-path.txt').read_text(encoding='utf-8-sig').splitlines()[0])
-            dependency = [VCVARS, compiler, QT/'include/QtCore/qbytearray.h', QT/'include/QtCore/qfile.h',
+            dependency = [VCVARS, VCVARS.parents[3]/'Common7/Tools/VsDevCmd.bat',
+                          compiler, QT/'include/QtCore/qbytearray.h', QT/'include/QtCore/qfile.h',
                           QT/'lib/Qt5Core.lib', QT/'bin/Qt5Core.dll', artifacts/'framed_probe.exe']
             result['dependencies'] = [record(p) for p in dependency]
             compiler_result = {'kind': 'axone_framed_artifact_compiler_dependencies', 'schema_version': 1,

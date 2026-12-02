@@ -60,6 +60,7 @@ def main():
               'analysis_complete': False, 'root_commit': args.root_commit, 'models_executed': False,
               'native_sdk_built': False, 'scientific_P7_windows_executed': 0,
               'standalone_cpp_compiled': False, 'producer_sha256': sha(Path(__file__).read_bytes())}
+    jobs = []
     try:
         git('fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
         git('merge-base', '--is-ancestor', args.root_commit, 'origin/'+BRANCH)
@@ -95,7 +96,7 @@ def main():
         spec.loader.exec_module(owned)
         artifacts = DATA/'Reviews'/out.name
         need(not artifacts.exists(), 'framed_probe_fresh_artifacts')
-        jobs, phases = [], []
+        phases = []
         for action in ('compile', 'run', 'tests'):
             with owned.OwnedWorker(python=sys.executable, entry=source/SCRIPTS/'framed_artifact_probe_worker.py',
                 arguments=['--action', action, '--source-root', str(source), '--artifact-root', str(artifacts)],
@@ -116,7 +117,26 @@ def main():
                           'bytes': (out/'source-files.json').stat().st_size, 'sha256': sha((out/'source-files.json').read_bytes())},
                       source_files=len(records), artifacts_directory=str(artifacts),
                       production_numerical_lock_touched=False)
+        contract = {'kind': 'axone_framed_artifact_format_contract', 'schema_version': 1,
+                    'protocol_id': 'P7-framed-artifact-v1', 'runtime_execution_allowed': False,
+                    'format': 'qt-qcompress-frames-v1', 'magic_ascii': 'AXQCF001',
+                    'maximum_raw_frame_bytes': 65536, 'maximum_stored_frame_bytes': 66560,
+                    'maximum_raw_artifact_bytes': 536870912, 'maximum_csv_line_bytes': 4096,
+                    'required_complete_raw_and_stored_sha256': True,
+                    'cpp_probe_checks': phases[1]['cpp_probe']['checks'], 'reader_tests': 17,
+                    'fixture_rows': 12000, 'neuron_models_executed': False,
+                    'scientific_P7_admission': False,
+                    'source_records': [{'workspace_path': r['workspace_path'],
+                        'canonical_lf_bytes': len(payload), 'canonical_lf_sha256': sha(payload)}
+                        for r in records if r['workspace_path'] in OWN
+                        for payload in [(source/r['workspace_path']).read_bytes().replace(b'\r\n', b'\n')]]}
+        path = out/'generated/Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-framed-artifact-v1.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = (json.dumps(contract, indent=2)+'\n').encode()
+        path.write_bytes(payload)
+        result['generated_protocol'] = {'path': path.relative_to(out).as_posix(), 'bytes': len(payload), 'sha256': sha(payload)}
     except Exception:
+        result['service_jobs'] = jobs
         result['error'] = traceback.format_exc()
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n', encoding='utf-8')
     print(json.dumps({k: result.get(k) for k in ('analysis_complete', 'cpp_checks_passed', 'reader_tests_passed', 'error')}))
