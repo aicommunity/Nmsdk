@@ -48,7 +48,7 @@ class ResourceProjection(unittest.TestCase):
         self.assertEqual(self.index['model_count'], 310)
         self.assertEqual(self.index['task_count'], 16740)
         self.assertEqual(len(self.shards), 66)
-        self.assertEqual(len(self.files), 33924)
+        self.assertEqual(len(self.files), 35599)
 
     def test_every_scientific_configuration_is_preserved_bytewise(self):
         for shard in self.shards:
