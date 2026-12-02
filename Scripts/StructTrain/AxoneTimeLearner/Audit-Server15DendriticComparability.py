@@ -65,10 +65,10 @@ def main():
         corpora={s:json.loads(blob(ROOT/'Bin',modules['axone']['Bin'],(BASE+f'P6/main-inputs-v1/span{s}_f20000.json')[4:],'axone_Bin'))
             for s in (25,50,100,200,480)}
         shared=[]
-        for d,ax in zip(sorted(actual['patterns'],key=lambda x:int(x['source_trial_id'])),corpora[480]['historical_matrix']):
-            need(bits(d['pattern_isi'])==bits(ax['isi_s']) and (d['label']=='target')==(ax['role']=='target'),
+        for d,pattern in zip(sorted(actual['patterns'],key=lambda x:int(x['source_trial_id'])),corpora[480]['historical_matrix']):
+            need(bits(d['pattern_isi'])==bits(pattern['isi_s']) and (d['label']=='target')==(pattern['role']=='target'),
                 'phasea_current_dendritic_vs_axone_pattern_or_label_mismatch')
-            shared.append(dict(dendritic_id=d['sample_id'],axone_id=ax['id'],binary64_isi_s=bits(ax['isi_s']),labels_equal=True))
+            shared.append(dict(dendritic_id=d['sample_id'],axone_id=pattern['id'],binary64_isi_s=bits(pattern['isi_s']),labels_equal=True))
         need(len(shared)==8,'phasea_complete_eight')
         prior=json.loads(blob(ROOT,ax,'Docs/StructTrain/AxoneTimeLearner/SharedPatternInputsAudit-20261130.json','axone_root'))
         unchanged=[]
