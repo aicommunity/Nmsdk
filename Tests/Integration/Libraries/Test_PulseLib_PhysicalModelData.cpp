@@ -48,7 +48,8 @@ struct Fixture {
             sourceNeuron=0;sourceDataset=0;environment->DestroyModel();
         }
     }
-    template<class Owner> void Create(unsigned frequency=2000,Normalization normalization=Normalization::SynapseCount)
+    template<class Owner> void Create(unsigned frequency=2000,Normalization normalization=Normalization::SynapseCount,
+        bool exportHistory=true)
     {
         const bool branch=std::is_same_v<Owner,NNeuronTimeLearnerBranch>;
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;environment=core.environment;
@@ -93,8 +94,10 @@ struct Fixture {
         ASSERT_EQ(owner->NativeTrainingController().State(),NativeTrainingState::Finished);
         ASSERT_EQ(owner->NativeTrainingController().Outcome(),TrainingStatus::ExternalStop);
         ASSERT_TRUE(owner->NativeTrainingController().ObservedPackets().empty());
-        source=owner->ExportNativeLearnedState(Implementation);
-        ASSERT_EQ(source["kind"],QJsonValue("timelearner_stopped_state"));ASSERT_TRUE(source["certificate"].isNull());
+        if(exportHistory) {
+            source=owner->ExportNativeLearnedState(Implementation);
+            ASSERT_EQ(source["kind"],QJsonValue("timelearner_stopped_state"));ASSERT_TRUE(source["certificate"].isNull());
+        }
     }
     QJsonObject CurrentIdentity() const
     {
@@ -103,22 +106,27 @@ struct Fixture {
     }
 };
 
-template<class Owner> void Roundtrip()
+template<class Owner> void Roundtrip(bool directSnapshot=false)
 {
-    Fixture fixture;fixture.Create<Owner>();ASSERT_FALSE(::testing::Test::HasFatalFailure());
-    const auto model=ExportNativePhysicalModelData(fixture.source,fixture.storage,fixture.environment,Implementation);
-    EXPECT_EQ(model["source_boundary"].toObject()["sha256"],fixture.source["sha256"]);
+    Fixture fixture;fixture.Create<Owner>(2000,Normalization::SynapseCount,!directSnapshot);ASSERT_FALSE(::testing::Test::HasFatalFailure());
+    auto closedOwner=dynamic_pointer_cast<Owner>(fixture.sourceNeuron->GetOwner());ASSERT_TRUE(closedOwner);
+    const auto model=directSnapshot?CaptureNativePhysicalModelDataAtBoundary(*closedOwner,
+        ParseConfiguredNativeTraining(closedOwner->ControllerConfiguration.GetData()),closedOwner->NativeTrainingController(),
+        closedOwner->ReadNativeParameters(),2,1,1,Implementation):
+        ExportNativePhysicalModelData(fixture.source,fixture.storage,fixture.environment,Implementation);
+    EXPECT_EQ(model["source_boundary"].toObject()["sha256"],
+        directSnapshot?model["capture_record"].toObject()["sha256"]:fixture.source["sha256"]);
     EXPECT_TRUE(model["data_only"].toBool());EXPECT_TRUE(model["certificate"].isNull());
     EXPECT_FALSE(model.contains("observed_packets"));EXPECT_FALSE(model.contains("measurement_archive"));
     EXPECT_FALSE(model.contains("source_solo"));EXPECT_FALSE(model.contains("search_history"));
     const auto restored=PrepareNativePhysicalModelData(model,fixture.storage,fixture.environment,Implementation);
-    const auto sourceParameters=fixture.source["trained_inputs"].toArray();ASSERT_EQ(sourceParameters.size(),2);
+    ASSERT_EQ(closedOwner->ReadNativeParameters().size(),2u);
     ASSERT_EQ(restored->parameters.size(),2u);
     EXPECT_EQ(restored->parameters[0],(InputParameters{2,2,86e6}));
     EXPECT_EQ(restored->parameters[1],(InputParameters{1,1,91e6}));
     auto generator=restored->dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(generator);
     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,"burst"}}),fixture.initialIdentity);
-    EXPECT_EQ(NmsdkTools::IdentifyModel(restored->dataset),fixture.source["dataset"].toObject()["identity"].toObject());
+    EXPECT_EQ(NmsdkTools::IdentifyModel(restored->dataset),NmsdkTools::IdentifyModel(fixture.sourceDataset));
     EXPECT_FALSE(restored->neuron->GetOwner());EXPECT_FALSE(restored->dataset->GetOwner());
     EXPECT_EQ(fixture.CurrentIdentity(),fixture.initialIdentity);
     EXPECT_THROW(PrepareNativeLearnedState(model,fixture.storage,fixture.environment,Implementation),std::invalid_argument);
@@ -242,6 +250,79 @@ template<class Owner> void Roundtrip()
 
 TEST(NativePhysicalModelData,ClassicCompleteGraphAndAsymmetricInputsRoundtripWithoutProofAuthority)
 {Roundtrip<NNeuronTimeLearner>();}
+TEST(NativePhysicalSnapshot,ClassicNativeBurstRoundtripWithoutHistoryExport)
+{Roundtrip<NNeuronTimeLearner>(true);}
+TEST(NativePhysicalSnapshot,BranchNativeBurstRoundtripWithoutHistoryExport)
+{Roundtrip<NNeuronTimeLearnerBranch>(true);}
+
+template<class Owner> void ClosedSnapshot(unsigned frequency,Normalization normalization)
+{
+    Fixture fixture;fixture.Create<Owner>(frequency,normalization,false);ASSERT_FALSE(::testing::Test::HasFatalFailure());
+    auto owner=dynamic_pointer_cast<Owner>(fixture.sourceNeuron->GetOwner());ASSERT_TRUE(owner);
+    QJsonObject captured;std::size_t delivered=0;bool fullStateDelivered=false;
+    ConfiguredNativeEvidenceSinks sinks;
+    sinks.onPhysicalModelSnapshot=[&](const QJsonObject& value) {
+        captured=value;++delivered;
+        // Simulate a persistence failure at the first export boundary. The
+        // callback must precede all full-package delivery; the snapshot remains
+        // physical DATA and cannot be promoted to a completed Train result.
+        throw std::runtime_error("intentional_physical_snapshot_sink_failure");
+    };
+    owner->SetConfiguredNativeEvidenceSinks(sinks);
+    try {
+        owner->ExportNativeLearnedBoundary(Implementation,[&](const QJsonObject&){fullStateDelivered=true;});
+        FAIL()<<"Snapshot sink failure must abort full export";
+    } catch(const std::runtime_error& error) {
+        EXPECT_STREQ(error.what(),"intentional_physical_snapshot_sink_failure");
+    }
+    owner->SetConfiguredNativeEvidenceSinks({});
+    ASSERT_EQ(delivered,1u);ASSERT_FALSE(captured.isEmpty());EXPECT_FALSE(fullStateDelivered);
+    EXPECT_EQ(captured["schema_version"],QJsonValue(4));EXPECT_TRUE(captured["certificate"].isNull());
+    EXPECT_EQ(captured["source_boundary"].toObject()["kind"],QJsonValue("timelearner_closed_physical_snapshot"));
+    EXPECT_EQ(captured["capture_record"].toObject()["training_outcome"],QJsonValue("external_stop"));
+    EXPECT_EQ(captured["model_revision"],fixture.initialIdentity["sha256"]);
+    const auto prepared=PrepareNativePhysicalModelData(captured,fixture.storage,fixture.environment,Implementation);
+    EXPECT_EQ(prepared->parameters,owner->ReadNativeParameters());EXPECT_TRUE(prepared->capacitanceState.isEmpty());
+    EXPECT_THROW(PrepareNativeLearnedState(captured,fixture.storage,fixture.environment,Implementation),std::invalid_argument);
+    EXPECT_THROW(PrepareNativeFrozenPhysicalModelData(captured,fixture.storage,fixture.environment,Implementation),std::invalid_argument);
+    const auto recognition=ConvertNativeSoloPhysicalModelDataToRecognition(captured,{}, {},fixture.storage,fixture.environment,Implementation);
+    EXPECT_EQ(recognition["source_model_data"],QJsonValue(captured));
+    EXPECT_FALSE(recognition.contains("capture_record"));EXPECT_FALSE(recognition.contains("capacitance_state"));
+    EXPECT_EQ(recognition["neuron"].toObject()["metadata"].toObject()["state_kind"],QJsonValue("diagnostic_recognition"));
+    EXPECT_NO_THROW(PrepareNativeFrozenPhysicalModelData(recognition,fixture.storage,fixture.environment,Implementation));
+    const auto candidate=CreateNativePhysicalThresholdCandidate(recognition,1e-5,fixture.storage,fixture.environment,Implementation);
+    EXPECT_NO_THROW(PrepareNativeFrozenPhysicalModelData(candidate,fixture.storage,fixture.environment,Implementation));
+    for(int fault=0;fault<4;++fault) {
+        auto bad=captured;
+        if(fault==0)bad["certificate"]=QJsonObject{};
+        if(fault==1 || fault==2) {
+            auto r=bad["capture_record"].toObject();
+            if(fault==1)r["model_epoch"]=true;else r["dataset_sha256"]=QString(64,'0');
+            bad["capture_record"]=Signed(r);auto b=bad["source_boundary"].toObject();
+            b["sha256"]=bad["capture_record"].toObject()["sha256"];bad["source_boundary"]=b;
+        }
+        if(fault==3){auto b=bad["source_boundary"].toObject();b["kind"]="timelearner_stopped_state";bad["source_boundary"]=b;}
+        bad=Signed(bad);EXPECT_THROW(PrepareNativePhysicalModelData(bad,fixture.storage,fixture.environment,Implementation),std::invalid_argument);
+    }
+    EXPECT_EQ(fixture.CurrentIdentity(),fixture.initialIdentity);
+    if(const char* directory=std::getenv("TIMELEARNER_EXECUTION_OUTPUT")) {
+        const QString stem=QString("physical-snapshot-%1-%2-%3").arg(std::is_same_v<Owner,NNeuronTimeLearnerBranch>?"Branch":"Classic")
+            .arg(frequency).arg(normalization==Normalization::SynapseCount?"N0":"N1");
+        for(const auto& item:std::vector<std::pair<QString,QJsonObject>>{{"-solo.json",captured},{"-recognition.json",recognition},{"-candidate.json",candidate}}) {
+            QFile file(QDir(QString::fromLocal8Bit(directory)).filePath(stem+item.first));
+            ASSERT_TRUE(file.open(QIODevice::WriteOnly|QIODevice::NewOnly));
+            const auto bytes=QJsonDocument(item.second).toJson(QJsonDocument::Compact);ASSERT_EQ(file.write(bytes),bytes.size());
+        }
+    }
+}
+TEST(NativePhysicalSnapshot,ClassicN0At2000){ClosedSnapshot<NNeuronTimeLearner>(2000,Normalization::SynapseCount);}
+TEST(NativePhysicalSnapshot,ClassicN1At2000){ClosedSnapshot<NNeuronTimeLearner>(2000,Normalization::TipResistance);}
+TEST(NativePhysicalSnapshot,BranchN0At2000){ClosedSnapshot<NNeuronTimeLearnerBranch>(2000,Normalization::SynapseCount);}
+TEST(NativePhysicalSnapshot,BranchN1At2000){ClosedSnapshot<NNeuronTimeLearnerBranch>(2000,Normalization::TipResistance);}
+TEST(NativePhysicalSnapshot,ClassicN0At20000){ClosedSnapshot<NNeuronTimeLearner>(20000,Normalization::SynapseCount);}
+TEST(NativePhysicalSnapshot,ClassicN1At20000){ClosedSnapshot<NNeuronTimeLearner>(20000,Normalization::TipResistance);}
+TEST(NativePhysicalSnapshot,BranchN0At20000){ClosedSnapshot<NNeuronTimeLearnerBranch>(20000,Normalization::SynapseCount);}
+TEST(NativePhysicalSnapshot,BranchN1At20000){ClosedSnapshot<NNeuronTimeLearnerBranch>(20000,Normalization::TipResistance);}
 TEST(NativePhysicalModelData,BranchCompleteGraphAndAsymmetricInputsRoundtripWithoutProofAuthority)
 {Roundtrip<NNeuronTimeLearnerBranch>();}
 

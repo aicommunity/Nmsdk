@@ -101,8 +101,9 @@ def _prepare_physical_edit(plan_path,*,threshold_candidate):
                 ('timelearner_recognition_state','timelearner_diagnostic_recognition_state'),
                 'physical_threshold_requires_base_recognition_data')
     else:
-        require(source['schema_version']==1 and source['source_boundary']['kind'] in
-                ('timelearner_completed_state','timelearner_stopped_state'), 'physical_conversion_requires_original_solo_DATA1')
+        require(source['schema_version'] in (1,4) and source['source_boundary']['kind'] in
+                ('timelearner_completed_state','timelearner_stopped_state','timelearner_closed_physical_snapshot'),
+                'physical_conversion_requires_original_solo_DATA1_or4')
     if version==2:
         from Scripts.StructTrain.TimeLearner.prepared_physical_evaluation import worker_root
         base=worker_root(plan,explicit_schema=2,legacy_schemas=(1,));allowed=(base,)
