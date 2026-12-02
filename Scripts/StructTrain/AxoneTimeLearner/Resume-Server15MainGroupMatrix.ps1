@@ -9,18 +9,18 @@ param(
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
+if($RootCommit -ne '5c1638dd29560b806a1d551e2d5d38e741169d99'){throw 'Qualified memory-fixed P4 scientific source required'}
 $control='C:\Projects\nmsdk-axone-control';$data='E:\Nmsdk-AxoneTimeLearner-Data'
-$output="$control\main-group-matrix-control-04";$branch='work/axone_timelearner/77-main-group-controller'
+$output="$control\main-group-matrix-control-07";$branch='work/axone_timelearner/77-main-group-controller'
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $archive='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-$seal="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py"
-$helper="$control\main_group_matrix_publication-main-recovery-v2.py";$initializer="$control\Initialize-Server15-managed-v3.ps1"
+$seal="$control\Seal-Server15Attempt-main-memory-recovery-v3.py"
+$helper="$control\main_group_matrix_publication-main-memory-recovery-v3.py";$initializer=Join-Path $PSScriptRoot 'Initialize-Server15-reference-v4.ps1'
 $qualifiedSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $qualifiedSource) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
    $preparation.p4_scientific_root -ne $RootCommit -or $preparation.main_p4_recovery_scripts_checked -ne $true -or
-   $preparation.memory_admission_checked -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
+   $preparation.memory_admission_checked -ne $true -or $preparation.fixed_coordinator_qualified -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
 $capsuleHelper=Join-Path $PSScriptRoot 'runtime_execution_capsule.py'
 $capsulePolicy=Join-Path $qualifiedSource 'Bin\Configs\SpikeSamples\StructTrain\AxoneTimeLearner\execution\runtime-capsule-v1.json'
 $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_0='0'
@@ -34,7 +34,23 @@ function Assert-Producers {
     }
     if((Get-FileHash -LiteralPath $seal).Hash -ne $SealSha256){throw 'Main matrix archive adapter changed'}
     if((Get-FileHash -LiteralPath $helper).Hash -ne $PublicationHelperSha256){throw 'Main matrix publication helper changed'}
-    if((Get-FileHash -LiteralPath $initializer).Hash -ne 'D2F3065BEA185B28DC1A42BF6BBC4B46DD28E18E414DC5A691719CD8069DBD26'){throw 'Initializer changed'}
+    if((Get-FileHash -LiteralPath $initializer).Hash -ne '5E63A0F9A1E5D90FBFFC2099ACE2306ACACEA778D614A826C9BA797C5A1B7B14'){throw 'Initializer changed'}
+}
+function Assert-CompletedP6Inventory($Value,[string]$ExpectedRoot) {
+    if($Value.kind -ne 'axone_local_evaluation_group_matrix_dispatch' -or $Value.root_commit -ne $ExpectedRoot -or
+       $Value.analysis_complete -ne $true -or $Value.evaluation_matrix_complete -ne $true -or
+       $Value.cases.Count -ne 50 -or $Value.native_groups.Count -ne 5){throw 'P6 complete fifty-case matrix required'}
+    $expected=@(foreach($span in @(25,50,100,200,480)){
+        foreach($initial in @('uniform','hetero')){
+            foreach($method in @('managed','teacher_plastic','teacher_frozen','activity_plastic','activity_frozen')){
+                "span${span}_${initial}_${method}"
+            }
+        }
+    })
+    $actual=@($Value.cases|ForEach-Object {$_.case_id})
+    $spans=@($Value.native_groups|ForEach-Object {$_.span_ms})
+    if(@(Compare-Object $expected $actual).Count -ne 0 -or
+       @(Compare-Object @(25,50,100,200,480) $spans).Count -ne 0){throw 'P6 exact five spans and fifty unique cases required'}
 }
 function Set-ControlPhase([string]$Phase) {
     @{phase=$Phase;control_root_commit=$RootCommit;observed_utc=[DateTime]::UtcNow.ToString('o')}|
@@ -82,17 +98,20 @@ Assert-Producers
 $deadline=[DateTime]::UtcNow.AddDays(7)
 Set-ControlPhase 'waiting_for_actual_local_p6_completion'
 while($true){
-    $previous="$control\json-evaluation-v3-matrix-control-01"
+    $previous="$control\lineage-evaluation-v5-matrix-control-01"
     if((Get-FileHash -LiteralPath "$previous\launch.json").Hash -ne $P6LaunchSha256){throw 'P6 launch record changed'}
     $prior=Get-Content -LiteralPath "$previous\state.json" -Raw|ConvertFrom-Json
     $owner=Get-Content -LiteralPath "$previous\launch.json" -Raw|ConvertFrom-Json
     if($owner.root_commit -ne $P6ExecutionRootCommit -or $prior.root_commit -ne $owner.root_commit -or
-       $prior.kind -ne 'axone_json_evaluation_recovery_matrix' -or
+       $prior.kind -ne 'axone_lineage_evaluation_recovery_matrix' -or
        $prior.process_id -ne $owner.process_id -or $prior.new_training -ne $false){throw 'P6 predecessor replaced'}
     $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
     if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -ne $owner.process_creation_utc){$process=$null}
     if($prior.finished -eq $true -and !$process){
-        if($prior.complete -ne $true -or $prior.evaluation_matrix_complete -ne $true){throw 'P6 predecessor not complete; no P4 work started'}
+        if($prior.complete -ne $true -or $prior.evaluation_matrix_complete -ne $true -or
+           $prior.build_complete -ne $true -or $prior.control_root_commit -ne '5a7068e2e8954cc627474e32cb85e2cb02e809a8'){
+            throw 'P6 predecessor not complete; no P4 work started'
+        }
         $p6Id="local-p6-group-matrix-$($P6ExecutionRootCommit.Substring(0,8))-execution-01"
         & $python -I -S -B $seal --data-root $data --archive-id $archive --verify-pointer "$data\Seals\$p6Id\pointer.archive.json"
         if($LASTEXITCODE){throw 'P6 completed matrix archive is missing or changed'}
@@ -100,9 +119,7 @@ while($true){
         if($p6Pointer.attempt_relative -ne "Experiments/$p6Id" -or $p6Pointer.status.role -ne 'analysis' -or
            $p6Pointer.status.analysis_complete -ne $true){throw 'P6 predecessor matrix pointer scope changed'}
         $p6=Get-Content -LiteralPath "$data\Experiments\$p6Id\result.json" -Raw|ConvertFrom-Json
-        if($p6.kind -ne 'axone_local_evaluation_group_matrix_dispatch' -or $p6.root_commit -ne $P6ExecutionRootCommit -or
-           $p6.analysis_complete -ne $true -or $p6.evaluation_matrix_complete -ne $true -or
-           $p6.cases.Count -ne 50 -or $p6.native_groups.Count -ne 5){throw 'P6 complete fifty-case matrix required'}
+        Assert-CompletedP6Inventory $p6 $P6ExecutionRootCommit
         break
     }
     if(!$process -and $prior.finished -ne $true){throw 'P6 predecessor disappeared without terminal state'}
@@ -150,7 +167,7 @@ try {
     Set-ControlPhase 'initializing_authoring_clone'
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $authoring -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch $branch -ModuleWorkBranch $branch
+            -RootBranch $branch -ModuleWorkBranch $branch -ReferenceRoot 'C:\Projects\nmsdk-axone-sdks\5c1638dd'
         if($LASTEXITCODE){throw 'Main matrix authoring clone initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
     } finally {Seal-IfTerminal $setup "prepare-main-group-authoring-$short-01" 'setup' 'initialization.json'}
@@ -194,7 +211,7 @@ try {
     Set-ControlPhase 'initializing_execution_sdk'
     try {
         & $initializer -RootCommit $executionRoot -CloneRoot $sdk -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch $branch -ModuleWorkBranch $branch
+            -RootBranch $branch -ModuleWorkBranch $branch -ReferenceRoot $authoring
         if($LASTEXITCODE){throw 'Main matrix execution SDK initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
         Copy-Item -LiteralPath "$output\verified-publication.json" -Destination "$setup\verified-publication.json"

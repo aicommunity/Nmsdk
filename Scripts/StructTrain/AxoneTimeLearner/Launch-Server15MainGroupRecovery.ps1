@@ -10,14 +10,22 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
-if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-04"
+if($RootCommit -ne '5c1638dd29560b806a1d551e2d5d38e741169d99'){throw 'Qualified memory-fixed P4 scientific source required'}
+$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-07"
+$p6LaunchPath="$control\lineage-evaluation-v5-matrix-control-01\launch.json"
+if((Get-FileHash -LiteralPath $p6LaunchPath).Hash -ne $P6LaunchSha256){throw 'Published P6 v5 launch changed'}
+$p6Launch=Get-Content -LiteralPath $p6LaunchPath -Raw|ConvertFrom-Json
+if($p6Launch.kind -ne 'axone_lineage_evaluation_matrix_launch' -or
+   $p6Launch.root_commit -ne $P6ExecutionRootCommit -or
+   $p6Launch.control_root_commit -ne '5a7068e2e8954cc627474e32cb85e2cb02e809a8'){
+    throw 'Published source-bound P6 v5 launch required'
+}
 $producer=Join-Path $PSScriptRoot 'Resume-Server15MainGroupMatrix.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
 if($preparation.analysis_complete -ne $true -or $preparation.root_commit -ne $ControllerSourceCommit -or
    $preparation.p4_scientific_root -ne $RootCommit -or $preparation.main_p4_recovery_scripts_checked -ne $true -or
-   $preparation.memory_admission_checked -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
+   $preparation.memory_admission_checked -ne $true -or $preparation.fixed_coordinator_qualified -ne $true){throw 'Qualified auxiliary P4 recovery source required'}
 foreach($record in $preparation.source_records){
     $path=Join-Path $source $record.workspace_path
     if((Get-Item -LiteralPath $path).Length -ne $record.bytes -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $record.sha256){throw 'Qualified P4 recovery source changed'}
@@ -27,10 +35,36 @@ if($old.finished -ne $true -or $old.complete -ne $false -or $old.training_matrix
    $old.root_commit -ne 'dc62491351152e4562af6eca54f111a27b114461' -or $old.process_id -ne 6236){throw 'Prior grouped P4 controller not terminal'}
 $oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=6236'
 if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:46:42.1022780Z'){throw 'Prior grouped P4 controller still live'}
+foreach($number in @('03','04','05')){
+    $prior="$control\main-group-matrix-control-$number"
+    $owner=Get-Content -LiteralPath "$prior\launch.json" -Raw|ConvertFrom-Json
+    $terminal=Get-Content -LiteralPath "$prior\state.json" -Raw|ConvertFrom-Json
+    if($owner.root_commit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d' -or $terminal.root_commit -ne $owner.root_commit -or
+       $owner.process_id -ne $terminal.process_id -or $terminal.finished -ne $true -or
+       $terminal.complete -ne $false -or $terminal.training_matrix_complete -ne $false -or
+       $terminal.error -ne 'P6 predecessor not complete; no P4 work started'){
+        throw 'Retain the closed negative P4 predecessors'
+    }
+    $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -eq $owner.process_creation_utc){throw 'Prior P4 predecessor still live'}
+}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
+$cancelled="$control\main-group-matrix-control-06"
+$cancel=Get-Content -LiteralPath "$cancelled\cancellation-01.json" -Raw|ConvertFrom-Json
+if($cancel.kind -ne 'axone_idle_P4_wait_cancellation' -or $cancel.process_id -ne 10580 -or
+   $cancel.process_creation_utc -ne '2026-12-02T11:54:56.9284240Z' -or
+   $cancel.retained_kernel_handles_used -ne $true -or $cancel.all_owned_processes_closed -ne $true -or
+   $cancel.builds_started -ne $false -or $cancel.models_executed -ne $false){throw 'Retain exact idle P4-06 cancellation'}
+foreach($record in $cancel.original_state_and_launch_preserved.PSObject.Properties){
+    if((Get-FileHash -LiteralPath (Join-Path $cancelled $record.Name)).Hash.ToLowerInvariant() -ne $record.Value){
+        throw 'Original P4-06 state changed after cancellation'
+    }
+}
+$oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=10580'
+if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq $cancel.process_creation_utc){throw 'Cancelled waiter still live'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
-    @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py";sha=$SealSha256},
-    @{path="$control\main_group_matrix_publication-main-recovery-v2.py";sha=$PublicationHelperSha256})) {
+    @{path="$control\Seal-Server15Attempt-main-memory-recovery-v3.py";sha=$SealSha256},
+    @{path="$control\main_group_matrix_publication-main-memory-recovery-v3.py";sha=$PublicationHelperSha256})) {
     if((Get-FileHash -LiteralPath $item.path).Hash -ne $item.sha){throw 'Main matrix staged producer changed'}
 }
 $tokens=$null;$errors=$null

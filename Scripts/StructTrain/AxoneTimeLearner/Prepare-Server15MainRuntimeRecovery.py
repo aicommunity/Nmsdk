@@ -13,14 +13,17 @@ import traceback
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/90-main-matrix-runtime-recovery'
-SCIENTIFIC='696fc1a72bd6e5be97ed305c82c7c4689e32df1d'
+BRANCH='work/axone_timelearner/118-main-memory-queue'
+BIN_BRANCH=BRANCH
+SCIENTIFIC='5c1638dd29560b806a1d551e2d5d38e741169d99'
+SCIENTIFIC_BASE='696fc1a72bd6e5be97ed305c82c7c4689e32df1d'
 PREVIOUS='0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 POLICY='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json'
 FILES=[SCRIPTS+n for n in ('runtime_execution_capsule.py','test_runtime_execution_capsule.py',
-    'Prepare-Server15MainRuntimeRecovery.py','Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1')]
-FILES += [POLICY,'Docs/StructTrain/AxoneTimeLearner/MainMatrixRuntimeRecoveryProtocol.ru.md']
+    'Prepare-Server15MainRuntimeRecovery.py','Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1',
+    'Initialize-Server15-reference-v4.ps1','test_main_queue_inventory.py')]
+FILES += [POLICY,'Docs/StructTrain/AxoneTimeLearner/MainMemoryQueueProtocol-20261202.ru.md']
 
 
 def need(value,reason):
@@ -48,7 +51,7 @@ def main():
         git(ROOT,'merge-base','--is-ancestor',SCIENTIFIC,'origin/work/axone_timelearner/77-main-group-controller')
         for name in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
             git(ROOT/name,'fetch','--quiet','--no-recurse-submodules','origin','work/axone_timelearner/77-main-group-controller')
-        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BIN_BRANCH)
         bin_head=pin(a.root_commit,'Bin');source=out/'source';source.mkdir();records=[]
         for name in FILES:
             repo,head,member=(ROOT/'Bin',bin_head,name[4:])if name.startswith('Bin/')else(ROOT,a.root_commit,name)
@@ -66,16 +69,34 @@ def main():
             need((source/name).read_bytes()==git(repo,'show',head+':'+member),'p4_recovery_tested_capsule_changed')
         delta=git(ROOT,'diff','--name-only',PREVIOUS,SCIENTIFIC).decode().splitlines()
         expected_python={SCRIPTS+'run_main_native_group.py',SCRIPTS+'test_main_native_group.py'}
+        expected_python.update(SCRIPTS+n for n in ('windows_group_coordinator.py','coordinator_memory_probe.py',
+            'Prepare-Server15CoordinatorMemory.py','Seal-Server15Attempt.py'))
         need(all(n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')or n in expected_python or n.startswith('Docs/StructTrain/AxoneTimeLearner/')for n in delta),
             'p4_recovery_scientific_code_changed')
         memory_check=CONTROL/'main-memory-wait-source-01/result.json';memory=json.loads(memory_check.read_bytes())
-        need(memory['analysis_complete'] is True and memory['root_commit']==SCIENTIFIC and memory['tests_executed']==30 and
+        need(memory['analysis_complete'] is True and memory['root_commit']==SCIENTIFIC_BASE and memory['tests_executed']==30 and
             memory['models_executed'] is False,'p4_recovery_memory_admission_not_qualified')
         for record in memory['source_records']:
             raw=git(ROOT,'show',SCIENTIFIC+':'+record['workspace_path'])
             need(len(raw)==record['bytes']and sha(raw)==record['sha256'],'p4_recovery_memory_admission_source_changed')
         v.update(memory_admission_checked=True,reused_memory_admission_tests=30,
             memory_admission_qualification_sha256=sha(memory_check.read_bytes()))
+        recovery_path=CONTROL/'p4-memory-source-01/result.json';recovery=json.loads(recovery_path.read_bytes())
+        need(recovery['root_commit']==SCIENTIFIC and recovery['analysis_complete'] is True and
+            recovery['cpp_and_cmake_bytewise_unchanged'] is True and recovery['production_library_gitlinks_unchanged'] is True and
+            recovery['all_260_conditions_and_corpora_bytewise_unchanged'] is True and
+            recovery['observations']['fixed']['pointer_cache_growth']==0 and
+            recovery['observations']['group']['pointer_cache_growth']==0 and
+            recovery['observations']['group']['ten_workers_overlapped'] is True and
+            recovery['observations']['group']['all_owned_worker_jobs_closed'] is True and
+            recovery['observations']['tests']['tests_run']==22, 'P4_fixed_coordinator_not_qualified')
+        admission_path=CONTROL/'p4-memory-sdk-admission-02/result.json';admitted=json.loads(admission_path.read_bytes())
+        need(admitted['analysis_complete'] is True and admitted['root_commit']==SCIENTIFIC and
+            admitted['existing_real_controls_reverified'] is True and admitted['models_executed'] is False and
+            admitted['native_admission_cases']==9 and admitted['ten_worker_admission']['workers']==10 and
+            admitted['ten_worker_admission']['windows']==99, 'P4_exact_sdk_real_controls_not_reverified')
+        v.update(fixed_coordinator_qualified=True,fixed_coordinator_qualification_sha256=sha(recovery_path.read_bytes()),
+            exact_sdk_admission_sha256=sha(admission_path.read_bytes()))
         trees={}
         for name in ('Libraries/Nmsdk-PulseLib','Rdk'):
             before,after=(git(ROOT/name,'rev-parse',pin(root,name)+'^{tree}').decode().strip()for root in (PREVIOUS,SCIENTIFIC))
@@ -88,26 +109,32 @@ def main():
         need(control['analysis_complete'] is True and len(rows)==1 and rows[0]['root_commit']==PREVIOUS and
             rows[0]['tests']==32 and rows[0]['actual_control_verified'] is True,'p4_recovery_control_lookup_not_qualified')
         staged=[]
-        for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-main-group-matrix-control-v2.py'),
-                          ('main_group_matrix_publication.py',CONTROL/'main_group_matrix_publication-main-recovery-v2.py')]:
+        for name,path in [('Seal-Server15Attempt.py',CONTROL/'Seal-Server15Attempt-main-memory-recovery-v3.py'),
+                          ('main_group_matrix_publication.py',CONTROL/'main_group_matrix_publication-main-memory-recovery-v3.py')]:
             raw=git(ROOT,'show',SCIENTIFIC+':'+SCRIPTS+name)
             if not path.exists():
                 with path.open('xb')as stream:stream.write(raw)
             need(path.read_bytes()==raw,'p4_recovery_original_helper_changed')
             staged.append(dict(path=str(path),sha256=sha(raw)))
         parsed=[]
-        for name in ('Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1'):
+        for name in ('Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1','Initialize-Server15-reference-v4.ps1'):
             path=source/SCRIPTS/name
             command="$t=$null;$e=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(path)+"',[ref]$t,[ref]$e)|Out-Null;if($e.Count){$e|Out-String;exit 1}"
             q=subprocess.run(['powershell.exe','-NoProfile','-Command',command],capture_output=True,timeout=30)
             need(q.returncode==0,'p4_recovery_powershell_syntax:'+q.stderr.decode(errors='replace')[-2000:]);parsed.append(name)
+        tests=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_main_queue_inventory.py'),'-v'],
+            capture_output=True,timeout=120)
+        (out/'queue-tests.stdout.log').write_bytes(tests.stdout);(out/'queue-tests.stderr.log').write_bytes(tests.stderr)
+        need(tests.returncode==0 and b'Ran 4 tests' in tests.stderr and b'OK' in tests.stderr and b'skipped='not in tests.stderr,
+            'p4_recovery_actual_powershell_inventory_checks_failed')
         need(all((source/r['workspace_path']).stat().st_size==r['bytes']and sha((source/r['workspace_path']).read_bytes())==r['sha256']for r in records),
             'p4_recovery_qualification_source_changed')
         v.update(analysis_complete=True,main_p4_recovery_scripts_checked=True,p4_scientific_modules={n:pin(SCIENTIFIC,n)for n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')},
             production_library_trees=trees,scientific_delta_paths=delta,original_p4_conditions_unchanged=True,
             reused_capsule_tests=17,prior_capsule_qualification_sha256=sha((prior/'result.json').read_bytes()),
             reused_control_lookup_tests=32,prior_control_qualification_sha256=sha(prior_control.read_bytes()),
-            original_p4_staged_helpers=staged,powershell_parsed=parsed,parsed_python=3,source_records=records)
+            original_p4_staged_helpers=staged,powershell_parsed=parsed,parsed_python=4,source_records=records,
+            unit_tests_executed_now=4,queue_inventory_guard_checked=True,source_branch=BRANCH,bin_source_branch=BIN_BRANCH)
     except Exception:v['error']=traceback.format_exc()
     (out/'result.json').write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:v.get(k)for k in ('analysis_complete','reused_capsule_tests','reused_control_lookup_tests','error')}))
