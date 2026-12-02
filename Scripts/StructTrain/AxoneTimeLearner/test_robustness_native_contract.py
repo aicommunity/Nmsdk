@@ -25,13 +25,21 @@ def fixture(name):
             'classifier_accepted_before_test': False}
 
 
+def loader(files):
+    # Bound declarations live only in memory. Original scientific inputs are
+    # read from the exact published source projection, without inventing copies.
+    def load(name):
+        return files[name] if name in files else (SOURCE/name).read_bytes()
+    return load
+
+
 class NativeRecipes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = binding.declaration_files([fixture(name) for name in sorted(binding.expected_parents())], binding.source_inputs(SOURCE))
         cls.shared = [p.canonical_record(name, (SOURCE/name).read_bytes()) for name in p.OWN]
         cls.selection = p.selectors(cls.files.__getitem__)
-        cls.recipes = [p.recipe(cls.files.__getitem__, cls.shared, index, cls.selection) for index in range(66)]
+        cls.recipes = [p.recipe(loader(cls.files), cls.shared, index, cls.selection) for index in range(66)]
         cls.first = cls.recipes[0]
         name = cls.first['bound_condition_ids'][0]
         cls.condition = dict(json.loads(cls.files[p.OUTPUT+'conditions/'+name+'.json']), archive_id=p.h.ARCHIVE)
@@ -98,7 +106,7 @@ class NativeRecipes(unittest.TestCase):
 
     def test_engineering_scope_needs_only_one_real_parent_but_not_fake_admission(self):
         files = binding.declaration_files([fixture(sorted(binding.expected_parents())[0])], binding.source_inputs(SOURCE), binding.ENGINEERING)
-        recipe = p.recipe(files.__getitem__, self.shared, 0)
+        recipe = p.recipe(loader(files), self.shared, 0)
         self.assertEqual(len(p.declared_tests(recipe)), 54)
         p.execution_scope(recipe, None)
         with self.assertRaisesRegex(ValueError, 'parallel_group_not_yet_admitted'):p.execution_scope(recipe, object())
@@ -134,11 +142,11 @@ class NativeRecipes(unittest.TestCase):
 
     def test_mutated_condition_refused(self):
         files = dict(self.files);name = p.OUTPUT+'conditions/'+self.condition['id']+'.json';files[name] += b' '
-        with self.assertRaisesRegex(ValueError, 'source_member_bytes'):p.recipe(files.__getitem__, self.shared, 0)
+        with self.assertRaisesRegex(ValueError, 'source_member_bytes'):p.recipe(loader(files), self.shared, 0)
 
     def test_missing_dependency_inventory_refused_by_generator(self):
         with self.assertRaisesRegex(ValueError, 'exact_code_dependency_inventory'):
-            p.recipe(self.files.__getitem__, self.shared[:-1], 0)
+            p.recipe(loader(self.files), self.shared[:-1], 0)
 
     def test_external_inputs_collapse_identical_paths_only(self):
         a = {'name': 'marker', 'path': r'E:\data\archive.root.json', 'bytes': 3, 'sha256': '0'*64}
