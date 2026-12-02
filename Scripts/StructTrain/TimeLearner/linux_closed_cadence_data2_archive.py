@@ -148,7 +148,9 @@ def run(request):
     require(q['memory_bytes']<=2*1024**3 and q['maximum_local_output_bytes']<=64*1024**2 and
         q['maximum_data_bytes']>=3*q['maximum_archive_bytes'] and q['maximum_source_bytes']<=32*1024**3,
         'cadence_data2_archive_bounded_request')
-    O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]))
+    O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],
+        boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit'],
+        executable=str(Path(sys.executable).resolve(strict=True))))
     log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
     before=_source_snapshot(A,q['actor_commit']);lease=data_lease=main_lease=None;done=threading.Event();errors=[];thread=None
     main=Reservations.open_existing(B/'resource-reservations.sqlite3')
