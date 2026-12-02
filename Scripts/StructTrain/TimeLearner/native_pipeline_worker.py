@@ -143,6 +143,8 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
         require(job["owner_class"] == "NNeuronTimeLearner"+("Branch" if config["model"]["branch"] else "") and
                 1 <= count(job["maximum_model_ticks"]) <= 1000000000, "pipeline_owner_or_tick_budget_invalid")
     if mode in ("evaluate", "diagnostic-evaluate", "physical-model-evaluate"):
+        from .recognition_metrics import validate_response_criterion
+        validate_response_criterion(job['criterion'])
         # Coverage and physical reset are independent declarations. Continuous
         # coverage is verified from every recorded boundary by the scorer;
         # preservation never implies that an unobserved gap may be ignored.

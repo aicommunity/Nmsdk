@@ -88,6 +88,41 @@ class PhysicalSnapshotNativeTest(unittest.TestCase):
                 model = load(root / f'physical-snapshot-{topology}-2000-N0-M{size}-solo.json')
                 self.assertEqual(audit_physical_model_data(model)['pattern_size'], size)
 
+    def test_native_evaluation_criterion_is_rejected_before_launch(self):
+        from ..native_pipeline_worker import validate_job
+        for topology, _, _, models in self.cases:
+            model = models['recognition']
+            pattern = model['configuration']['model']['initial_isi']
+            trials = []
+            for index in range(2):
+                stimulus = list(pattern)
+                if index:
+                    stimulus[-1] *= 2
+                trials.append(dict(run_id='criterion-admission', trial_id=str(index), sample_id=str(index),
+                    label='foil' if index else 'target', pattern_hash=digest(stimulus), pattern_isi=stimulus,
+                    duration=sum(stimulus)+.2, maximum_samples=100000,
+                    reset_policy='reset_per_trial', record_threshold_potential=True))
+            job = signed(dict(kind='timelearner_native_physical_model_evaluation_job', schema_version=1,
+                source_model_data=model, implementation_id=model['implementation_id'],
+                owner_class='NNeuronTimeLearner'+('Branch' if topology == 'Branch' else ''),
+                maximum_model_ticks=1000000, run_id='criterion-admission', coverage_policy='per_trial_windows',
+                criterion=dict(id='post_anchor_target_whole_window_foil_v1', anchor='last_stimulus',
+                    begin_offset=0., end_offset=None, reject_target_outside_window=True), trials=trials))
+            validate_job('physical-model-evaluate', job, (model,))
+            for mutation in ('missing_id', 'unknown_id', 'extra_field', 'negative_begin'):
+                with self.subTest(topology=topology, mutation=mutation):
+                    bad = copy.deepcopy(job)
+                    if mutation == 'missing_id':
+                        bad['criterion'].pop('id')
+                    elif mutation == 'unknown_id':
+                        bad['criterion']['id'] = 'unregistered'
+                    elif mutation == 'extra_field':
+                        bad['criterion']['extra'] = 1
+                    else:
+                        bad['criterion']['begin_offset'] = -1.
+                    with self.assertRaisesRegex(EvidenceError, 'unknown_response_criterion|invalid_response_window'):
+                        validate_job('physical-model-evaluate', signed(bad), (model,))
+
 
 if __name__ == '__main__':
     unittest.main()
