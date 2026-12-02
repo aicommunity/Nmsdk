@@ -22,6 +22,7 @@ OWN = [h.SCRIPTS+name for name in (
     'run_robustness_engineering_pipeline.py', 'robustness_compute_guard.py', 'robustness_primary_claim.py',
     'robustness_group_plan.py',
     'robustness_window_control.py', 'Analyze-Server15RobustnessWindowControl.py',
+    'run_robustness_control_slot.py', 'run_robustness_control_controller.py',
     'robustness_window_reader.py', 'robustness_execution_plan.py', 'robustness_batches.py',
     'Analyze-Server15RobustnessBatch.py', 'Analyze-Server15CanonicalStudy.py',
     'Analyze-Server15LongStreamReadout.py', 'Run-Server15NativeGate.py',

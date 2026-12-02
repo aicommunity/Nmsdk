@@ -154,6 +154,7 @@ def terminal(attempt, role):
                                         "axone_robustness_engineering_pipeline",
                                         "axone_robustness_batch_analysis",
                                         "axone_robustness_window_control_case_analysis",
+                                        "axone_robustness_control_execution",
                                         "axone_framed_artifact_interop_qualification",
                                         "axone_robustness_execution_source_preparation",
                                         "axone_arbor_attachment_source_preparation",

@@ -93,7 +93,8 @@ class WindowControl(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'all_eleven_cases'):c.declared_tests(dict(self.recipe, expected_test_ids=ids))
 
     def test_undeclared_reader_cannot_be_used(self):
-        recipe = deepcopy(self.recipe);recipe['source_records'] = [row for row in recipe['source_records'] if row['workspace_path'] != c.CODE[-1]]
+        recipe = deepcopy(self.recipe);recipe['source_records'] = [row for row in recipe['source_records']
+            if row['workspace_path'] != c.b.h.SCRIPTS+'Analyze-Server15RobustnessWindowControl.py']
         with self.assertRaisesRegex(ValueError, 'code_and_plan_dependencies'):c.declared_tests(recipe)
 
     def test_foreign_physical_condition_is_rejected(self):
