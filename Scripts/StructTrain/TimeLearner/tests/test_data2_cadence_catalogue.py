@@ -96,7 +96,7 @@ class RestorationPolicyTest(unittest.TestCase):
             self.assertFalse((root/'restored/reused-original/reset-1/run/run-manifest.json').exists())
 
     def test_unknown_implicit_and_boolean_policies_are_rejected(self):
-        for version in (None,True,0,4):
+        for version in (None,True,0,5):
             with self.subTest(version=version),self.assertRaisesRegex(ValueError,'request_schema'):
                 restoration_policy(dict(schema_version=version,restoration_compatibility=RETAIN_ALIASES))
         for policy in (None,True,'unknown',''):
@@ -106,6 +106,13 @@ class RestorationPolicyTest(unittest.TestCase):
     def test_new_policy_cannot_relabel_an_old_restoration(self):
         with self.assertRaisesRegex(ValueError,'requires_fresh_restore'):
             restoration_policy(dict(schema_version=3,restoration_compatibility=RETAIN_ALIASES,reused_restoration={'cache':'old'}))
+
+    def test_local_volume_request_requires_an_explicit_fresh_restoration(self):
+        self.assertEqual(restoration_policy(dict(schema_version=4,restoration_compatibility=RETAIN_ALIASES)),RETAIN_ALIASES)
+        with self.assertRaisesRegex(ValueError,'explicit_restoration_policy'):
+            restoration_policy(dict(schema_version=4))
+        with self.assertRaisesRegex(ValueError,'requires_fresh_restore'):
+            restoration_policy(dict(schema_version=4,restoration_compatibility=RETAIN_ALIASES,reused_restoration={}))
 
 
 if __name__=='__main__':

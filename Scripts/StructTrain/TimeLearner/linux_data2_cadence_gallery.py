@@ -73,7 +73,7 @@ def restoration_policy(request):
     """Keep legacy pruning explicit; recovered archives can retain every byte."""
     from .portable_primary import ALIAS_ADAPTER,RETAIN_ALIASES
     version=request.get('schema_version')
-    require(type(version)is int and version in (1,2,3),'data2_gallery_request_schema')
+    require(type(version)is int and version in (1,2,3,4),'data2_gallery_request_schema')
     if version in (1,2):
         require('restoration_compatibility'not in request,'data2_gallery_legacy_restoration_override')
         return ALIAS_ADAPTER
@@ -88,7 +88,7 @@ def run(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B==Path('/media/user/Data/TimeLearnerRefactor') and C==B/'requests'/q['job_id'] and
         A.is_relative_to(B) and not O.exists() and q['kind']in ('timelearner_Data2_closed32_independent_gallery',
-            'timelearner_Data2_closed_orders_independent_gallery') and q['schema_version']in(1,2,3),
+            'timelearner_Data2_closed_orders_independent_gallery') and q['schema_version']in(1,2,3,4),
         'data2_gallery_owned_scope')
     restoration_mode=restoration_policy(q)
     sys.path.insert(0,str(A))
@@ -101,41 +101,60 @@ def run(request):
     from Scripts.StructTrain.TimeLearner.recognition_metrics import load_physical_model_data_evaluation
     from Scripts.StructTrain.TimeLearner.trial_response_timing import summarize_trial_timing
     require(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'data2_gallery_worker_changed')
-    data=_data_root(q['data_root']);nas=Path(q['archive_root']);cache=data/'cache'/q['job_id']
+    data=_data_root(q['data_root']);nas=Path(q['archive_root']);local_cache=q['schema_version']==4
+    output_budget=None
+    if local_cache:
+        from Scripts.StructTrain.TimeLearner.parallel_output_budget import ParallelOutputBudget
+        output_budget=ParallelOutputBudget(q,B);cache=output_budget.output
+        require(q['maximum_output_bytes']==q['maximum_cache_bytes'] and
+            q['controller_disk_bytes']==q['maximum_local_bytes'] and
+            q['minimum_controller_free_bytes']>=8*1024**3 and
+            q['minimum_output_free_bytes']>=32*1024**3,'data2_gallery_local_volume_limits')
+    else:cache=data/'cache'/q['job_id']
     require(not cache.exists() and q['memory_bytes']==4*1024**3 and q['maximum_local_bytes']==32*1024**2 and
         q['maximum_cache_bytes']==16*1024**3 and q['maximum_gallery_bytes']==4*1024**3,'data2_gallery_finite_limits')
     O.mkdir();log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
     write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]))
     before=_source_snapshot(A,q['actor_commit']);lease=data_lease=None;done=threading.Event();errors=[];thread=None
     main=Reservations.open_existing(B/'resource-reservations.sqlite3')
-    pool=Reservations(B/'Data2-gallery-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_bytes']))
-    volume=Reservations(B/'Data2-gallery-volume-20261201.sqlite3',capacity=dict(disk_bytes=q['maximum_cache_bytes']),disk_root=data)
+    pool=main if local_cache else Reservations(B/'Data2-gallery-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_bytes']))
+    volume=None if local_cache else Reservations(B/'Data2-gallery-volume-20261201.sqlite3',capacity=dict(disk_bytes=q['maximum_cache_bytes']),disk_root=data)
     previous=os.environ.get('NMSDK_STRUCTTRAIN_DATA_ROOT');os.environ['NMSDK_STRUCTTRAIN_DATA_ROOT']=str(data)
     def guard():
         require(not errors and not(C/'cancel.request').exists(),'data2_gallery_cancel_or_guard_failure')
-        state=main.inspect();require(state['reserved']['memory_bytes']+q['memory_bytes']<=state['capacity']['memory_bytes'] and
-            state['reserved']['disk_bytes']+q['maximum_local_bytes']<=state['capacity']['disk_bytes'],'data2_gallery_combined_budget')
+        if local_cache:output_budget.guard()
+        else:
+            state=main.inspect();require(state['reserved']['memory_bytes']+q['memory_bytes']<=state['capacity']['memory_bytes'] and
+                state['reserved']['disk_bytes']+q['maximum_local_bytes']<=state['capacity']['disk_bytes'],'data2_gallery_combined_budget')
         require(shutil.disk_usage(B).free>=8*1024**3 and shutil.disk_usage(data).free>=64*1024**3 and
             _allocated_output_bytes(O)<=q['maximum_local_bytes'] and
             (not cache.exists()or _allocated_output_bytes(cache)<=q['maximum_cache_bytes']), 'data2_gallery_disk_bounds')
     try:
-        guard();require(shutil.disk_usage(B).free>=8*1024**3+q['maximum_local_bytes'] and
+        guard()
+        if local_cache:output_budget.admit()
+        else:require(shutil.disk_usage(B).free>=8*1024**3+q['maximum_local_bytes'] and
             shutil.disk_usage(data).free>=64*1024**3+q['maximum_cache_bytes'],'data2_gallery_disk_admission')
         lease=pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(A,'read'),(C,'read'),(O,'write')]],
             ttl_seconds=1200,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_bytes']))
         reused=q.get('reused_restoration')
-        require((q['schema_version']in(1,3) and reused is None)or(q['schema_version']==2 and type(reused)is dict),
+        require((q['schema_version']in(1,3,4) and reused is None)or(q['schema_version']==2 and type(reused)is dict),
             'data2_gallery_reuse_schema')
         volume_resources=[dict(path=str(cache),access='write')]
         if reused is not None:
             old=Path(reused['cache']);require(old.parent==data/'cache' and old!=cache and old.resolve(strict=True)==old,
                 'data2_gallery_reuse_owned_cache');volume_resources.append(dict(path=str(old),access='read'))
-        data_lease=volume.reserve(q['job_id'],volume_resources,ttl_seconds=1200,
+        if local_cache:output_budget.reserve_volume()
+        else:data_lease=volume.reserve(q['job_id'],volume_resources,ttl_seconds=1200,
             demands=dict(disk_bytes=q['maximum_cache_bytes']))
-        write(O/'reservations.json',dict(local=lease,data=data_lease))
+        write(O/'reservations.json',dict(local=lease,data=data_lease,
+            local_output=output_budget.lease if local_cache else None))
         def watch():
             while not done.wait(5):
-                try:pool.heartbeat(lease['token'],ttl_seconds=1200);volume.heartbeat(data_lease['token'],ttl_seconds=1200);guard()
+                try:
+                    pool.heartbeat(lease['token'],ttl_seconds=1200)
+                    if local_cache:output_budget.heartbeat()
+                    else:volume.heartbeat(data_lease['token'],ttl_seconds=1200)
+                    guard()
                 except BaseException as e:errors.append(str(e));_thread.interrupt_main();return
         thread=threading.Thread(target=watch,daemon=True);thread.start();cache.mkdir()
         catalogue_path=resolve(q['catalogue'],nas);catalogue=load(catalogue_path)
@@ -221,6 +240,7 @@ def run(request):
         if previous is None:os.environ.pop('NMSDK_STRUCTTRAIN_DATA_ROOT',None)
         else:os.environ['NMSDK_STRUCTTRAIN_DATA_ROOT']=previous
         if data_lease is not None:volume.release(data_lease['token'],note='Only derived reader/gallery cache retained; source objects unchanged.')
+        if output_budget is not None:output_budget.release()
         if lease is not None:pool.release(lease['token'],note='Independent reader and renderer closed; no Native launched.')
 
 
