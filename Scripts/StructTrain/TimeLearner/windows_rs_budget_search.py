@@ -2,7 +2,9 @@
 
 Version1 changes operational budgets only. Version2 additionally declares the
 clock in physical time; the complete native initial graph must match the source
-after removing only clock fields. Existing requests and runtimes stay frozen.
+after removing only clock fields. Version3 explicitly extends a measurement
+group's wall allowance; it does not change physics or measurement evidence.
+Existing requests and runtimes stay frozen.
 """
 from pathlib import Path
 import ctypes
@@ -31,12 +33,16 @@ def write(p,v):
 def run(C):
     C=Path(C).resolve(strict=True);q=load(C/'request.json');B=Path(q['base']);A=Path(q['actor']);O=B/'jobs'/q['job_id']
     version=q.get('schema_version')
-    require(type(version)is int and version in (1,2) and
+    require(type(version)is int and version in (1,2,3) and
         ((version==1 and 'frequency_hz'not in q)or
-         (version==2 and type(q.get('frequency_hz'))is int and q['frequency_hz']==20000)),
+         (version in (2,3) and type(q.get('frequency_hz'))is int and q['frequency_hz']==20000)),
         'Rs_budget_versioned_frequency_declaration')
+    require((version<3 and 'measurement_group_wall_seconds'not in q)or
+        (version==3 and type(q.get('measurement_group_wall_seconds'))is int and
+            q['measurement_group_wall_seconds']==18000 and type(q.get('expected_initial_model_revision'))is str),
+        'Rs_budget_versioned_group_wall_declaration')
     require(os.name=='nt' and B in (Path('C:/Projects/TimeLearnerWorker'),Path('D:/Projects/TimeLearnerWorker'))
-        and (version==2 or B==Path('C:/Projects/TimeLearnerWorker')) and C==B/'controls'/q['job_id']
+        and (version>=2 or B==Path('C:/Projects/TimeLearnerWorker')) and C==B/'controls'/q['job_id']
         and A.is_relative_to(B) and not O.exists(),'Rs_budget_owned_fresh_scope')
     require(q['kind']=='timelearner_windows_cold_Rs_budget_search'
         and q['memory_bytes']==14*1024**3 and q['native_memory_bytes']==8*1024**3
@@ -89,16 +95,23 @@ def run(C):
             require(name not in sys.modules,'Rs_budget_module_already_loaded')
             spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
         helper=module('Scripts.StructTrain.TimeLearner.rs_search_budget',C/'rs_search_budget.py')
-        frequency=module('Scripts.StructTrain.TimeLearner.frequency_comparison',C/'frequency_comparison.py') if version==2 else None
+        frequency=module('Scripts.StructTrain.TimeLearner.frequency_comparison',C/'frequency_comparison.py') if version>=2 else None
         os.environ['TIMELEARNER_RS_COLD_JOB']=str(C/'source-job.json')
         tests=module('Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget',C/'test_rs_search_budget.py')
-        suite=unittest.defaultTestLoader.loadTestsFromModule(tests) if version==2 else unittest.defaultTestLoader.loadTestsFromTestCase(tests.ResistanceBudgetDeclaration)
+        classes=[tests.ResistanceBudgetDeclaration]
+        if version>=2:classes.append(tests.ResistanceFrequencyDeclaration)
+        if version==3:classes.append(tests.ResistanceGroupWallBudgetDeclaration)
+        suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(c)for c in classes)
         stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
         write(O/'declaration-tests.json',dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),log=stream.getvalue(),Native_calls=0))
-        require(result.testsRun==(4 if version==1 else 7) and result.wasSuccessful()and not result.skipped,'Rs_budget_declaration_tests_failed')
-        job=helper.declare_job(original,q['job_id'],load(C/'factor.json'))
+        require(result.testsRun=={1:4,2:7,3:10}[version] and result.wasSuccessful()and not result.skipped,'Rs_budget_declaration_tests_failed')
+        factor=load(C/'factor.json')
+        require(factor['schema_version']==(2 if version==3 else 1) and
+            (version<3 or factor['maximum_group_wall_seconds']==q['measurement_group_wall_seconds']),
+            'Rs_budget_group_factor_mismatch')
+        job=helper.declare_job(original,q['job_id'],factor)
         clock=None
-        if version==2:
+        if version>=2:
             job,clock=frequency.retime_declared_cold_job(job,q['frequency_hz'],q['job_id'])
         require(job==load(C/'train-job.json'),'Rs_budget_undeclared_job_edit')
         write(O/'admission.json',dict(whole_job_limits=api.limits(whole),available_RAM_bytes=memory.available_physical,
@@ -121,6 +134,9 @@ def run(C):
         write(P/'full-audit.json',audit_execution('preflight',P/'native',job));initial=load(P/'native/initial-state.json')
         require(initial['training_started']is False and initial['dynamics_checkpoint']is False
             and initial['parameters']==old_initial['parameters'],'Rs_budget_effective_cold_graph_changed')
+        if version==3:
+            require(initial['identity']['sha256']==q['expected_initial_model_revision'],
+                'Rs_budget_same_clock_initial_graph_changed')
         if version==1:
             require(initial['identity']['sha256']==old_initial['identity']['sha256'],'Rs_budget_effective_cold_graph_changed')
         else:

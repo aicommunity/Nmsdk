@@ -1,0 +1,795 @@
+{
+  "UTC": "2026-12-02T00:53:26.589438+00:00",
+  "actual_terminal_state_is_initial": true,
+  "archive_published": false,
+  "closure_and_candidates": {
+    "actual_parameters": [
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      }
+    ],
+    "candidates": [
+      {
+        "amplitude_residual": 0,
+        "input_index": 0,
+        "measurement_purpose": "exploration",
+        "model_epoch": 0,
+        "model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+        "parameters": {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        "timing_high": -0.480000000000004,
+        "timing_low": -0.480000000000004,
+        "within_amplitude": true,
+        "within_timing": false
+      },
+      {
+        "amplitude_residual": 0.4065812392083612,
+        "input_index": 0,
+        "measurement_purpose": "exploration",
+        "model_epoch": 1,
+        "model_revision": "79e59b9e9c3da8d87df130033c002c677ee837097a93b81a3bde0561b52444e3",
+        "parameters": {
+          "length": 1,
+          "resistance": 1647156.6962990765,
+          "synapses": 1
+        },
+        "timing_high": -0.48064999999999714,
+        "timing_low": -0.48064999999999714,
+        "within_amplitude": false,
+        "within_timing": false
+      },
+      {
+        "amplitude_residual": -0.0036403349572254884,
+        "input_index": 0,
+        "measurement_purpose": "exploration",
+        "model_epoch": 2,
+        "model_revision": "b6e88b2310aedbd42d7360e3918487de3c2e4ab9ff2555f68c57758bbb3ddc0e",
+        "parameters": {
+          "length": 2,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        "timing_high": -0.4776499999999828,
+        "timing_low": -0.4776499999999828,
+        "within_amplitude": false,
+        "within_timing": false
+      },
+      {
+        "amplitude_residual": -0.005594774188272367,
+        "input_index": 0,
+        "measurement_purpose": "exploration",
+        "model_epoch": 3,
+        "model_revision": "3edbb40eb9a2ad5c3429d1e1f20a4bfbf0e13285806dc7712655dce3a327d395",
+        "parameters": {
+          "length": 3,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        "timing_high": -0.4752500000000026,
+        "timing_low": -0.4752500000000026,
+        "within_amplitude": false,
+        "within_timing": false
+      }
+    ],
+    "historical_parameters": [
+      {
+        "length": 201,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      }
+    ],
+    "history_reason": "native_composite_group_time_budget_exhausted",
+    "initial": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\preflight\\native\\initial-state.json",
+      "sha256": "927c2a531f4e8e553fbe1af83b8557cf9c3a279f0d1a0facd7747dfa05aadc35",
+      "size": 224742
+    },
+    "owner": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\owner.json",
+      "sha256": "e17ba18e97e1cc9d18d0822d65b9c18ed7a47e606ad37ab266189a4ba990ec79",
+      "size": 110
+    },
+    "owner_handle_live": false,
+    "process_files": [
+      "boundary-loaded-files.json",
+      "capture-ack.json",
+      "capture-ready.json",
+      "limits-after.json",
+      "limits-before-exec.json",
+      "loaded-files.json",
+      "module-observation-errors.json",
+      "owned-process.json",
+      "partial-loaded-files.json",
+      "request.json",
+      "resource-preflight.json",
+      "result.json",
+      "stderr.log",
+      "stdout.log"
+    ],
+    "process_result": {
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "cooperative_capture": "completed",
+      "descendants_at_main_exit": [],
+      "execution": "completed",
+      "job_name": "Local\\TimeLearner-25f3e651-839b-4e82-96ea-2924349d5c4d",
+      "kind": "timelearner_windows_process_result",
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "observed_module_files": 48,
+      "reason": "exit_zero",
+      "returncode": 0,
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "validity": "valid",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "wall_seconds": 4660.85737260012
+    },
+    "reason": "native_composite_group_time_budget_exhausted",
+    "summary": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\train\\native\\train_stopped_summary.json",
+      "sha256": "9c7d16a350b4580be981a3ddc9a602c2cc172425ab3d75c4765b2f9d1f24155b",
+      "size": 19629961
+    },
+    "task": {
+      "instances": 0,
+      "last_result": 0,
+      "state": 3
+    },
+    "terminal": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\terminal.json",
+      "sha256": "4cd4bd475776f971600b6daee19f532ed2d4e26dda80de8842a693af84a5f456",
+      "size": 889
+    }
+  },
+  "execution": {
+    "model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+    "model_ticks": 2686277,
+    "model_time_end": 134.31385,
+    "native_execution_counts": {
+      "native_trials": 75,
+      "sampled_frames": 2686255
+    },
+    "terminal_boundary": {
+      "actual_model_epoch": 5,
+      "actual_model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+      "historical_model_epoch": 4,
+      "historical_model_revision": "1b37d3e80ec890afe09389836a3f92191efff6823d36248d5e8f1a6c53ec6d70",
+      "historical_package_sha256": "cb7505d5117419b3a19886793924119ca4d72ccc306402117c4a65f90f68dcd2",
+      "package_sha256": "a1cbfcdb2dae226a1b227129ee0deb128a3c9d8db51f80d3f6deb4edb33131a4",
+      "terminal_event_sha256": "be093781aaa4d42e49050e376fedfe4fcf56c5807943797d315a5fa3e5efdfd5",
+      "terminal_journal_sha256": "d0fa513b8bb40fd7e01642acf2cc8bff89765dcb155d8b2c21ccb25146c9c668"
+    },
+    "terminal_selection": {
+      "maximum_wall_seconds": 30,
+      "schema_version": 1
+    }
+  },
+  "full_primary_audit": {
+    "completed_boundary": false,
+    "evaluation_verdict": null,
+    "native_execution_verified": false,
+    "training_audit": {
+      "auditor_version": 1,
+      "capacitance_state": null,
+      "certificate_consistent": false,
+      "evaluation_verdict": null,
+      "exact": null,
+      "live_authority_restored": false,
+      "model_epoch": 5,
+      "model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+      "native_execution_verified": false,
+      "native_import_verified": false,
+      "package_digest_verified": true,
+      "package_schema_version": 8,
+      "source_audit": {
+        "auditor_version": 2,
+        "capacitance_state": null,
+        "certificate_consistent": false,
+        "completed_classification_requires_original_execution_binding": true,
+        "composite_measurements": {
+          "archive_counters_recomputed": true,
+          "artifact_document_sha256": "8d3116dbda024c3367fdc8e5b27c06f77b90c8b31ca55a1816a0645d0720237a",
+          "attempt_membership_recomputed": true,
+          "current_runtime_budget_binding_checked": true,
+          "current_runtime_plan": {
+            "current_search_derived_from_cold_configuration": false,
+            "live_authority_restored": false,
+            "n0_candidate_repeats": 1,
+            "native_execution_verified": false,
+            "normalization": "N1",
+            "protocol_binding": "8ffcaf0a90459a017ecb05ede37f695109e012b02317b1ef630ee9c18d0253d4",
+            "run_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+            "runtime_plan_schema_version": 3,
+            "runtime_plan_validated": true,
+            "scientific_verdict": null,
+            "training_certificate_verified": false
+          },
+          "groups": [
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/capture/1/1/composite/1",
+              "input_index": 0,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23669005,
+              "primary_traces_checked": 6,
+              "purpose": "reference",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/capture/1/2/composite/2",
+              "input_index": 1,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23176464,
+              "primary_traces_checked": 6,
+              "purpose": "reference",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/capture/1/3/composite/3",
+              "input_index": 2,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23497576,
+              "primary_traces_checked": 6,
+              "purpose": "reference",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/capture/1/4/composite/4",
+              "input_index": 3,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23806708,
+              "primary_traces_checked": 6,
+              "purpose": "reference",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/1/composite/5",
+              "input_index": 3,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23806711,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/2/composite/6",
+              "input_index": 0,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23818625,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/5/composite/7",
+              "input_index": 3,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23955049,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/6/composite/8",
+              "input_index": 0,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23955020,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/9/composite/9",
+              "input_index": 3,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23966734,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/10/composite/10",
+              "input_index": 0,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 23008695,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/13/composite/11",
+              "input_index": 3,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 22673465,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": true,
+              "geometry_recomputed": true,
+              "geometry_validity": "valid",
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/14/composite/12",
+              "input_index": 0,
+              "measured": true,
+              "native_closure_recomputed": true,
+              "native_execution_verified": false,
+              "native_probes": 6,
+              "primary_bytes": 22781400,
+              "primary_traces_checked": 6,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": true,
+              "retained_frames": 216006,
+              "sampled_frames": 216006,
+              "scientific_verdict": null,
+              "selection_checked": true,
+              "training_certificate_verified": false
+            },
+            {
+              "attempt_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+              "capacitance": null,
+              "consumed": false,
+              "geometry_recomputed": false,
+              "group_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1/search/17/composite/13",
+              "input_index": 3,
+              "measured": false,
+              "native_closure_recomputed": false,
+              "native_execution_verified": false,
+              "native_probes": 3,
+              "partial_syntax_checked": true,
+              "primary_bytes": 9826148,
+              "proposal_recomputed": true,
+              "purpose": "search",
+              "rejection_reason_recomputed": false,
+              "retained_frames": 94183,
+              "sampled_frames": 94183,
+              "scientific_verdict": null,
+              "training_certificate_verified": false,
+              "validity": "insufficient_evidence"
+            }
+          ],
+          "live_authority_restored": false,
+          "method_id": "declared-window-basin-necessity-v1",
+          "native_execution_verified": false,
+          "primary_bytes": 291941600,
+          "primary_files_checked": 75,
+          "reader_version": 2,
+          "reference_set_recomputed": true,
+          "retained_prefix_budgets_recomputed": true,
+          "scientific_verdict": null,
+          "source": {
+            "C0_present": false,
+            "initial_epoch": 0,
+            "initial_model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+            "native_import_verified": false,
+            "source_origin": "a176d69533411539d026d6ede470c2f7c102e76e7d95ad3f1c84c531d38927a5",
+            "storage_images": 31
+          },
+          "training_certificate_verified": false
+        },
+        "evaluation_verdict": null,
+        "exact": null,
+        "live_authority_restored": false,
+        "logical_groups": 13,
+        "mathematical_exact": null,
+        "model_revision": "1b37d3e80ec890afe09389836a3f92191efff6823d36248d5e8f1a6c53ec6d70",
+        "native_execution_verified": false,
+        "native_import_verified": false,
+        "native_probes": 75,
+        "owner_family_binding": "51be1572fe2f2080c7971be99a0932a379a5e2fd9efc21f7f975ca5f942bf4d3",
+        "package_digest_verified": true,
+        "package_schema_version": 7,
+        "primary_bytes": 291941600,
+        "recovery_ledger": {
+          "all_edits_independently_recounted": false,
+          "all_invalid_observations_independently_recounted": false,
+          "attempts": {},
+          "attempts_checked": 0,
+          "deliveries_checked": 0,
+          "event_bindings_verified": true,
+          "ledger_digest_verified": true,
+          "live_authority_restored": false,
+          "native_execution_verified": false,
+          "primary_files_checked": 75,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "service_ledger_completeness_verified": false,
+          "training_certificate_verified": false
+        },
+        "runtime_plan": {
+          "current_search_derived_from_cold_configuration": false,
+          "live_authority_restored": false,
+          "n0_candidate_repeats": 1,
+          "native_execution_verified": false,
+          "normalization": "N1",
+          "protocol_binding": "8ffcaf0a90459a017ecb05ede37f695109e012b02317b1ef630ee9c18d0253d4",
+          "run_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202/session/1",
+          "runtime_plan_schema_version": 3,
+          "runtime_plan_validated": true,
+          "scientific_verdict": null,
+          "training_certificate_verified": false
+        },
+        "sampled_frames": 2686255,
+        "search_history_retained": true,
+        "source_origin": "a176d69533411539d026d6ede470c2f7c102e76e7d95ad3f1c84c531d38927a5",
+        "stopped_math_is_not_completion": false,
+        "summary": {
+          "candidate_measurement_purpose_inventory": {
+            "controller_decisions_replayed": false,
+            "distinct_exploration_candidates_recomputed": false,
+            "measurement_records": 4,
+            "records_by_purpose": {
+              "exploration": 4,
+              "proposal_recheck": 0,
+              "selected_state_restore": 0
+            }
+          },
+          "candidates_recomputed": 4,
+          "capacitance_candidates": 0,
+          "controller_checkpoint_restored": false,
+          "evaluation_verdict": null,
+          "native_execution_verified": false,
+          "parameter_change_cost_recomputed": false,
+          "rejection_reasons_recomputed": false,
+          "resistance_domains": [
+            {
+              "auditor_version": 1,
+              "controlled_channels": 1,
+              "evaluation_verdict": null,
+              "maximum_resistance": 10000000000.0,
+              "minimum_resistance": 1647156.6962990765,
+              "physics_verified": true,
+              "preview_model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+              "schema_version": 2
+            },
+            {
+              "auditor_version": 1,
+              "controlled_channels": 1,
+              "evaluation_verdict": null,
+              "maximum_resistance": 10000000000.0,
+              "minimum_resistance": 1647156.6962990765,
+              "physics_verified": true,
+              "preview_model_revision": "b6e88b2310aedbd42d7360e3918487de3c2e4ab9ff2555f68c57758bbb3ddc0e",
+              "schema_version": 2
+            },
+            {
+              "auditor_version": 1,
+              "controlled_channels": 1,
+              "evaluation_verdict": null,
+              "maximum_resistance": 10000000000.0,
+              "minimum_resistance": 1647156.6962990765,
+              "physics_verified": true,
+              "preview_model_revision": "3edbb40eb9a2ad5c3429d1e1f20a4bfbf0e13285806dc7712655dce3a327d395",
+              "schema_version": 2
+            },
+            {
+              "auditor_version": 1,
+              "controlled_channels": 1,
+              "evaluation_verdict": null,
+              "maximum_resistance": 10000000000.0,
+              "minimum_resistance": 1647156.6962990765,
+              "physics_verified": true,
+              "preview_model_revision": "1b37d3e80ec890afe09389836a3f92191efff6823d36248d5e8f1a6c53ec6d70",
+              "schema_version": 2
+            }
+          ],
+          "search_decisions_replayed": false,
+          "search_history_retained": true,
+          "summary_consistent": true,
+          "summary_schema_version": 8,
+          "terminal_provenance_verified": false
+        },
+        "summary_checked": true,
+        "terminal_provenance_verified": false,
+        "training_outcome": "budget_exhausted"
+      },
+      "terminal_events": 1,
+      "training_outcome": "budget_exhausted",
+      "transcript_model_epoch": 4
+    },
+    "training_outcome": "budget_exhausted"
+  },
+  "full_same_matrix_recognition_performed": false,
+  "job_id": "classic-rs-quarter-budget32-20k-cold-win8-20261202",
+  "kind": "timelearner_closed_ClassicRs_20k_operational_limit",
+  "last_group_elapsed": {
+    "model_seconds": 4.709149999999994,
+    "wall_seconds": 1801.359490700066
+  },
+  "new_18000_group_wall_control_prepared": true,
+  "not_a_trained_classifier_result": true,
+  "package_and_group_clock": {
+    "bounded_clock_object_decode": true,
+    "clock_observations": [
+      {
+        "end_model_time": 10.8003,
+        "end_wall_time": 1757603.300425,
+        "start_model_time": 0,
+        "start_wall_time": 1757473.8434601,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 21.60065,
+        "end_wall_time": 1757733.7005849,
+        "start_model_time": 10.80035,
+        "start_wall_time": 1757604.8423994,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 32.401,
+        "end_wall_time": 1757866.0983145,
+        "start_model_time": 21.6007,
+        "start_wall_time": 1757736.7357677,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 43.20135,
+        "end_wall_time": 1757999.7826809,
+        "start_model_time": 32.40105,
+        "start_wall_time": 1757870.4106166,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 54.0017,
+        "end_wall_time": 1758138.5811542,
+        "start_model_time": 43.2014,
+        "start_wall_time": 1758007.8382206,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 64.80205,
+        "end_wall_time": 1758276.7832396,
+        "start_model_time": 54.00175,
+        "start_wall_time": 1758145.8888267,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 75.6025,
+        "end_wall_time": 1758416.2540888,
+        "start_model_time": 64.8022,
+        "start_wall_time": 1758285.5586728,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 86.40285,
+        "end_wall_time": 1758556.8411549,
+        "start_model_time": 75.60255,
+        "start_wall_time": 1758426.7440105,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 97.2033,
+        "end_wall_time": 1758706.3139308,
+        "start_model_time": 86.403,
+        "start_wall_time": 1758567.7387752,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 108.00365,
+        "end_wall_time": 1758856.83339,
+        "start_model_time": 97.20335,
+        "start_wall_time": 1758717.8236397,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 118.8041,
+        "end_wall_time": 1759020.5316189,
+        "start_model_time": 108.0038,
+        "start_wall_time": 1758872.9170666,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 129.60445,
+        "end_wall_time": 1759183.0582434,
+        "start_model_time": 118.80415,
+        "start_wall_time": 1759034.9202904,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      {
+        "end_model_time": 134.31375,
+        "end_wall_time": 1761005.7290161,
+        "start_model_time": 129.6046,
+        "start_wall_time": 1759204.3695254,
+        "wall_enforcement": "not_completed"
+      }
+    ],
+    "package_file": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\train\\native\\train_stopped_state.json",
+      "sha256": "15edd1946138ea9748db8d2f2395b6b18efa7112a55ea8ef235771fcb5ae2d88",
+      "size": 429559891
+    },
+    "source_stat_unchanged": true,
+    "unescaped_clock_objects": 13
+  },
+  "schema_version": 1,
+  "scientific_verdict": null
+}

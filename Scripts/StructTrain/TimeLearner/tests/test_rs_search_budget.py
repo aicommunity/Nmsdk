@@ -119,3 +119,34 @@ class ResistanceFrequencyDeclaration(unittest.TestCase):
         damaged['sha256'] = digest({k:v for k,v in damaged.items() if k != 'sha256'})
         with self.assertRaises((AssertionError, EvidenceError)):
             retime_declared_cold_job(damaged, 20000, source['configuration']['run_id'])
+
+
+class ResistanceGroupWallBudgetDeclaration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ResistanceBudgetDeclaration.setUpClass()
+        cls.original = ResistanceBudgetDeclaration.original
+
+    def test_only_the_explicit_group_wall_allowance_changes_at_the_same_clock(self):
+        from ..frequency_comparison import retime_declared_cold_job
+        f = dict(factor(), schema_version=2, maximum_group_wall_seconds=18000)
+        old = declare_job(self.original, 'Rs-quarter-20k/group-wall', factor())
+        new = declare_job(self.original, 'Rs-quarter-20k/group-wall', f)
+        old, _ = retime_declared_cold_job(old, 20000, old['configuration']['run_id'])
+        new, _ = retime_declared_cold_job(new, 20000, new['configuration']['run_id'])
+        self.assertEqual(old['configuration']['composite_measurement']['maximum_group_wall_seconds'], 1800)
+        expected = deepcopy(old)
+        expected['configuration']['composite_measurement']['maximum_group_wall_seconds'] = 18000
+        expected['sha256'] = digest({k:v for k,v in expected.items() if k != 'sha256'})
+        self.assertEqual(new, expected)
+
+    def test_noop_shorter_unbounded_or_global_budget_exceeding_group_is_rejected(self):
+        for value in (True, 0, 1800, 1799, 61201, float('inf'), float('nan')):
+            with self.subTest(value=value), self.assertRaises(EvidenceError):
+                declare_job(self.original, 'Rs-quarter-20k/group-invalid',
+                    dict(factor(), schema_version=2, maximum_group_wall_seconds=value))
+
+    def test_legacy_schema_cannot_silently_change_group_time(self):
+        with self.assertRaises(EvidenceError):
+            declare_job(self.original, 'Rs-quarter-20k/legacy-invalid',
+                dict(factor(), maximum_group_wall_seconds=18000))
