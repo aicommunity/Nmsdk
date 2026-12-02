@@ -13,7 +13,8 @@ param(
     [string]$PythonExecutable = '',
     [string[]]$Targets = @('NeuroModelerConsole','Test_PulseLib_StorageComponents'),
     [string[]]$PreflightTargets = @(),
-    [int]$Jobs = 6
+    [int]$Jobs = 6,
+    [switch]$UseExistingDependencies
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -103,7 +104,8 @@ try {
         vc_tools_version=$env:VCToolsVersion; windows_sdk_version=$env:WindowsSDKVersion
         cmake=$CMakeExecutable; ninja=$NinjaExecutable; qt_root=$QtRoot
         build_root=$BuildRoot; runtime_root=$RuntimeRoot; dependency_root=$DependencyRoot
-        targets=$Targets; preflight_targets=$PreflightTargets; jobs=$Jobs; scientific_execution=$false; tests_executed=$false
+        targets=$Targets; preflight_targets=$PreflightTargets; jobs=$Jobs; use_existing_dependencies=[bool]$UseExistingDependencies
+        scientific_execution=$false; tests_executed=$false
     }
     $planPath = Join-Path $EvidenceRoot 'build-attempt.json'
     if(Test-Path -LiteralPath $planPath) { throw 'Use a fresh evidence directory for each build attempt.' }
@@ -117,6 +119,7 @@ try {
                     "-DCMAKE_MAKE_PROGRAM=$NinjaExecutable","-DCMAKE_PREFIX_PATH=$QtRoot",
                     "-DQt5_DIR=$QtRoot/lib/cmake/Qt5","-DVCPKG_INSTALLED_DIR=$DependencyRoot",
                     "-DNMSDK_DEPLOY_ROOT=$RuntimeRoot")
+                if($UseExistingDependencies) { $configure += '-DVCPKG_MANIFEST_INSTALL=OFF' }
                 if($PythonExecutable) {
                     $configure += @("-DNMSDK_PYTHON=$PythonExecutable","-DPython3_EXECUTABLE=$PythonExecutable")
                 }
