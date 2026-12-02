@@ -38,12 +38,14 @@ def checked(row):
     return path
 
 
-def control_summary(value, root):
+def control_summary(value, root, *, require_live_quantities=True):
     """Only a shape check; verify_control must read actual execution archives."""
     need(value.get('kind') == aggregate.KIND and type(value.get('schema_version')) is int and value['schema_version'] == 1 and
          value.get('analysis_complete') is True and value.get('group_execution_accepted_for_P7_control') is True and
          value.get('independent_group_audit_complete') is True and value.get('independent_raw_artifact_readback') is True and
          value.get('models_executed') is False and value.get('scientific_group_execution_accepted') is False and
+         (value.get('live_quantity_registry_rechecked') is True or
+          (require_live_quantities is False and value.get('live_quantity_registry_rechecked') is False)) and
          value.get('source_commit') == root and value.get('source_scope') == native.FULL and
          type(value.get('source_model_count')) is int and value['source_model_count'] == 310 and
          type(value.get('source_task_count')) is int and value['source_task_count'] == 16740 and
@@ -52,7 +54,8 @@ def control_summary(value, root):
          'full_own_control_required')
 
 
-def verify_control(data, source, root, seal, analysis_path, execution_path):
+def verify_control(data, source, root, seal, analysis_path, execution_path, *, archive_only=False):
+    need(type(archive_only) is bool, 'explicit_archive_mode')
     data = private(data).resolve(strict=True);source = private(source).resolve(strict=True)
     analysis_path = private(analysis_path).resolve(strict=True);execution_path = private(execution_path).resolve(strict=True)
     need(analysis_path.is_relative_to(data/'Seals') and execution_path.is_relative_to(data/'Seals') and
@@ -71,21 +74,24 @@ def verify_control(data, source, root, seal, analysis_path, execution_path):
     need(saved.get('owned_reader_result') == job and request['arguments'] == expected_args and
          all(saved.get(key) == value for key, value in component.items()), 'owned_aggregate_entry')
     # This full independent read is deliberate: green summary flags are not a cache grant.
-    actual = aggregate.readback(data, execution_path, seal)
-    need({k:v for k,v in component.items() if k != 'reader_dependencies'} ==
-         {k:v for k,v in actual.items() if k != 'reader_dependencies'}, 'actual_control_differs_from_saved_analysis')
-    control_summary(actual, root)
+    actual = aggregate.readback(data, execution_path, seal, archive_only=archive_only)
+    omitted = {'reader_dependencies', 'live_quantity_registry_rechecked'}
+    need({k:v for k,v in component.items() if k not in omitted} ==
+         {k:v for k,v in actual.items() if k not in omitted}, 'actual_control_differs_from_saved_analysis')
+    control_summary(actual, root, require_live_quantities=not archive_only)
     for row in component['reader_dependencies']:
         raw = h.member(source, row['workspace_path']).read_bytes().replace(b'\r\n', b'\n')
         need(h.sha(raw) == row['canonical_lf_sha256'], 'control_reader_changed')
     need(actual['compiled_source_root'] == str(source) and source_closure(source) == actual['source_closure'],
          'actual_compiled_source_changed')
-    config = h.read(h.member(source, h.read(source/aggregate.c.PLAN)['condition_record']['workspace_path']))
-    pool = DiskCapacity(config['capacity_policy']['registry_directory'])
-    ticket = data/'Reservations/MainDisk'/(folder.name+'.json')
-    aggregate.accounted(pool, ticket, analysis, root, config['id']+'_control_aggregate', job)
+    if not archive_only:
+        config = h.read(h.member(source, h.read(source/aggregate.c.PLAN)['condition_record']['workspace_path']))
+        pool = DiskCapacity(config['capacity_policy']['registry_directory'])
+        ticket = data/'Reservations/MainDisk'/(folder.name+'.json')
+        aggregate.accounted(pool, ticket, analysis, root, config['id']+'_control_aggregate', job)
     need(h.verified_pointer(data, analysis_path, seal, False) == analysis, 'control_analysis_changed')
     return dict(kind='axone_robustness_group_control_admission', schema_version=1, source_commit=root,
+        runtime_execution_authorized=not archive_only, live_quantity_registry_rechecked=not archive_only,
         control_analysis_pointer=record(analysis_path), control_execution_pointer=record(execution_path),
         control_manifest_sha256=analysis['manifest']['sha256'], runtime_inventory=actual['runtime_inventory'],
         runtime_content_sha256=actual['runtime_content_sha256'], source_closure=actual['source_closure'],
@@ -154,6 +160,8 @@ def binding_valid(path, spec, seal, expected_condition=None, manifest=None):
                minimum_bytes=condition['execution_limits']['maximum_primary_bytes']+GIB, purpose='native')
     admission = verify_control(data, source, spec['source_root_commit'], seal,
                                checked(binding['control_analysis_pointer']), checked(binding['control_execution_pointer']))
+    need(admission['runtime_execution_authorized'] is True and admission['live_quantity_registry_rechecked'] is True,
+         'archival_control_cannot_admit_new_native')
     need(common.inventory(spec['runtime']) == admission['runtime_inventory'] and
          condition['samples'] <= admission['samples_per_case'], 'controlled_runtime_or_batch_size')
     return binding, admission

@@ -16,6 +16,7 @@ class ScientificGroup(unittest.TestCase):
     def setUp(self):
         self.root = 'a'*40
         self.proof = dict(p.aggregate.initial_result(), analysis_complete=True,
+            live_quantity_registry_rechecked=True,
             group_execution_accepted_for_P7_control=True, independent_group_audit_complete=True,
             independent_raw_artifact_readback=True, source_commit=self.root, source_scope=p.native.FULL,
             source_model_count=310, source_task_count=16740, actual_native_cases=11, maximum_verified_workers=10)

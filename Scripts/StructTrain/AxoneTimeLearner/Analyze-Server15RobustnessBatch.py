@@ -150,7 +150,7 @@ def parent(data, binding, corpus, seal, codec):
                              'trained': trained, 'calibration_confirmed': calibration['confirmed']}
 
 
-def analyze(data, path, seal, output):
+def analyze(data, path, seal, output, group_pointer=None):
     need(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_only')
     data, _, _ = seal.root_identity(data, h.ARCHIVE)
     output = output.resolve()
@@ -190,6 +190,14 @@ def analyze(data, path, seal, output):
         claim = archived_claim(native['gate'], condition, binding,
             h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], native['gate'].name)
         process = audit_process(native['gate'])
+        group_evidence = None
+        if native['protocol'].get('scope') == 'all-310-parents-v1':
+            from robustness_archived_group import readback as archived_group
+            group_evidence = archived_group(data, native, source, condition,
+                h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], seal, group_pointer)
+        else:
+            need(native['protocol'].get('scope') == 'engineering-single-parent-v1' and group_pointer is None and
+                 not (native['gate']/'native-group-admission-before.json').exists(), 'engineering_is_not_scientific_group')
         folder = native['gate']/'native-gate/native/AxoneRobustnessWindowBatch'/native['case_id']
         study = h.read(folder/'study.json')
         waveform = audit_batch(folder, study, condition, binding, plan, partition, corpus,
@@ -205,7 +213,8 @@ def analyze(data, path, seal, output):
             native_manifest_sha256=native['pointer']['manifest']['sha256'],
             P6_native_manifest_sha256=parents['native']['manifest']['sha256'],
             P6_analysis_manifest_sha256=parents['analysis']['manifest']['sha256'],
-            process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim)
+            process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim,
+            archived_group_evidence=group_evidence)
     except Exception as error:
         result.update(error=str(error), traceback=traceback.format_exc())
     (output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')
@@ -218,11 +227,12 @@ def main():
     for name in ('data-root', 'gate-pointer', 'archive-adapter', 'output'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--archive-adapter-sha256', required=True)
+    p.add_argument('--native-group-pointer', type=Path)
     a = p.parse_args()
     sys.dont_write_bytecode = True
     need(h.sha(a.archive_adapter.read_bytes()) == a.archive_adapter_sha256, 'archive_adapter_bytes')
     seal = h.load('P7_batch_archive', a.archive_adapter)
-    return analyze(a.data_root, a.gate_pointer, seal, a.output)
+    return analyze(a.data_root, a.gate_pointer, seal, a.output, a.native_group_pointer)
 
 
 if __name__ == '__main__':

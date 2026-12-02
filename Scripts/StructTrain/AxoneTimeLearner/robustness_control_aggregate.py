@@ -161,12 +161,22 @@ def initial_result():
     return {'kind': KIND, 'schema_version': 1, 'analysis_complete': False, 'models_executed': False,
         'training_performed': False, 'calibration_performed': False, 'primary_scientific_replicates': 0,
         'group_execution_accepted_for_P7_control': False, 'scientific_group_execution_accepted': False,
+        'live_quantity_registry_rechecked': False, 'runtime_execution_authorized': False,
         'producer_sha256': c.b.h.sha(Path(__file__).read_bytes())}
 
 
-def readback(data, execution_pointer, seal):
+def quantity_pool(condition, archive_only):
+    c.need(type(archive_only) is bool, 'aggregate_explicit_archive_mode')
+    if archive_only:return None
+    pool = DiskCapacity(condition['capacity_policy']['registry_directory'])
+    c.need(record(pool.directory/'capability.json') == condition['capacity_policy']['capability_record'], 'aggregate_capacity_policy')
+    return pool
+
+
+def readback(data, execution_pointer, seal, *, archive_only=False):
     """Strict complete read, with no report output or exception suppression."""
     h = c.b.h
+    c.need(type(archive_only) is bool, 'aggregate_explicit_archive_mode')
     c.need(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'aggregate_server15_only')
     data, _, _ = seal.root_identity(data, h.ARCHIVE)
     result = initial_result()
@@ -187,11 +197,11 @@ def readback(data, execution_pointer, seal):
     plan = batch.source_document(source, declared, first['protocol']['control_plan_record'])
     condition = batch.source_document(source, declared, plan['condition_record']);ids = names(report['root_commit'], condition['id'])
     c.need(execution == data/'Experiments'/ids['execution'], 'aggregate_execution_attempt')
-    pool = DiskCapacity(condition['capacity_policy']['registry_directory'])
-    c.need(record(pool.directory/'capability.json') == condition['capacity_policy']['capability_record'], 'aggregate_capacity_policy')
+    pool = quantity_pool(condition, archive_only)
     request = h.read(execution/'worker-request.json')
-    accounted(pool, Path(request['tickets'][ids['execution']]), pointer, report['root_commit'],
-        condition['id']+'_control_execution', report['owned_controller_result'])
+    if pool is not None:
+        accounted(pool, Path(request['tickets'][ids['execution']]), pointer, report['root_commit'],
+            condition['id']+'_control_execution', report['owned_controller_result'])
     manifest, directory, mapping = group_capture(execution, report, source)
     serial_job, _, _ = owned(execution/'serial-process', source/c.b.h.SCRIPTS/'run_robustness_control_slot.py', 2*1024**3, 16, 86700)
     c.need(report['serial_owner'] == serial_job and report['serial_stop_reason'] is None, 'aggregate_serial_closure')
@@ -230,8 +240,9 @@ def readback(data, execution_pointer, seal):
         c.need(study.get('engineering_control') is True and study.get('control_case_id') == case and
             study.get('control_plan_record') == native['protocol']['control_plan_record'], 'aggregate_control_study')
         c.need(actual_fingerprints(folder, study, codec) == proof['raw_artifact_fingerprints'], 'aggregate_independent_raw_bytes')
-        accounted(pool, Path(request['tickets'][ids['cases'][case]]), native['pointer'], report['root_commit'], condition['id'])
-        accounted(pool, Path(request['tickets'][ids['readers'][case]]), analysis, report['root_commit'], condition['id']+'_control_reader', reader_job)
+        if pool is not None:
+            accounted(pool, Path(request['tickets'][ids['cases'][case]]), native['pointer'], report['root_commit'], condition['id'])
+            accounted(pool, Path(request['tickets'][ids['readers'][case]]), analysis, report['root_commit'], condition['id']+'_control_reader', reader_job)
         if case != 'serial_0':group_boundary(native['gate'], case, manifest, directory, mapping)
         else:c.need(not (native['gate']/'native-group-admission-before.json').exists(), 'aggregate_serial_not_parallel')
         summaries[case] = proof;pointers += [(path,native['pointer'],True),(analysis_path,analysis,False)]
@@ -241,6 +252,7 @@ def readback(data, execution_pointer, seal):
         c.need(h.verified_pointer(data, path, seal, is_native) == before, 'aggregate_archive_changed')
     producer_modules(source, seal)
     result.update(analysis_complete=True, group_execution_accepted_for_P7_control=True,
+        live_quantity_registry_rechecked=not archive_only,
         independent_group_audit_complete=True, source_commit=report['root_commit'], actual_native_cases=11,
         maximum_verified_workers=10, controlled_condition_id=condition['id'], samples_per_case=plan['samples_per_case'],
         source_scope=plan['source_scope'], source_model_count=plan['source_model_count'], source_task_count=plan['source_task_count'],
