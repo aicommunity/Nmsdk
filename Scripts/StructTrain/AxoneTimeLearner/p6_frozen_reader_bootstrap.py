@@ -19,6 +19,7 @@ SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 GIT = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 ENTRIES = {'pipeline': 'run_all_span_local_evaluation_pipeline.py',
            'audit': 'Analyze-Server15AllSpanLocalEvaluation.py',
+           'summary': 'Analyze-Server15AllSpanLocalEvaluationSummary.py',
            'probe': 'run_all_span_local_evaluation_pipeline.py'}
 
 

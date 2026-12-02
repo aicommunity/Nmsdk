@@ -121,6 +121,15 @@ def run(producer, check_only):
                         '--producer-commit',producer,'--entry','pipeline','--',*command[5:]]
                 return original(command, stem, *rest)
             module.run_child = child
+            original_summary_worker = module.serial.OwnedWorker
+            def summary_worker(**options):
+                boot.need(Path(options['entry']).resolve(strict=True) ==
+                    boot.FROZEN_ROOT/boot.SCRIPTS/boot.ENTRIES['summary'] and
+                    options['python'] == sys.executable, 'unexpected_summary_entry')
+                options = dict(options, entry=Path(boot.__file__).resolve(strict=True), arguments=[
+                    '--producer-commit',producer,'--entry','summary','--',*options['arguments']])
+                return original_summary_worker(**options)
+            module.serial.OwnedWorker = summary_worker
             code = module.run(args, context, OUT)
         result = module.h.read(OUT/'result.json')
         state.update(finished=True, complete=code == 0 and result['evaluation_matrix_complete'] is True,
