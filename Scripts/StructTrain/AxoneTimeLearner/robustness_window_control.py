@@ -25,6 +25,10 @@ def need(value, reason):
         raise ValueError('P7_control_'+reason)
 
 
+def quantity_commit_valid(value):
+    need(value.get('exceeded_reservation') is False and value.get('over_capacity') is False, 'quantity_commit_overrun')
+
+
 def declaration_files(load, selected=None):
     index, shards, _ = selected or native.selectors(load)
     if index['scope'] == b.FULL:

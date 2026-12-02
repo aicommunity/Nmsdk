@@ -58,7 +58,9 @@ def main():
         path, pointer = seal_attempt(seal, data, output, 'native')
         state.update(native_pointer={'path': str(path), **record(path)},
             native_checks_passed=pointer['status']['native_checks_passed'],
-            native_quantity_commit=pool.commit_closed(capacity['token'], pointer['total_bytes'], pointer), complete=True)
+            native_quantity_commit=pool.commit_closed(capacity['token'], pointer['total_bytes'], pointer))
+        c.quantity_commit_valid(state['native_quantity_commit'])
+        state['complete'] = True
     except Exception:
         state['error'] = traceback.format_exc()
     Path('slot-result.json').write_bytes(c.b.encode(state))

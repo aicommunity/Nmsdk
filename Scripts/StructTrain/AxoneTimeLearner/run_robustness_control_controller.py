@@ -71,9 +71,11 @@ def stop_reason(output, data, handoff):
     return compute.handoff_changed(handoff)
 
 
-def monitor(job, output, data, handoff, group=False):
+def monitor(job, output, data, handoff, group=False, reader_output=None):
     while True:
         reason = stop_reason(output, data, handoff)
+        if reason is None and reader_output is not None and tree_bytes([reader_output]) >= META-4*1024**2:
+            reason = 'control_reader_metadata_stop_threshold'
         result = job.cancel() if reason else job.poll()
         if result is not None:return result, reason
         time.sleep(.25 if group else 1.)
@@ -185,13 +187,14 @@ def worker(a):
                     '--archive-adapter-sha256', record(x.source/c.b.h.SCRIPTS/'Seal-Server15Attempt.py')['sha256'], '--output', str(analysis)]
                 with OwnedWorker(python=sys.executable, entry=reader, arguments=arguments, output=out/('reader-owner-'+case),
                         memory_bytes=2*GIB, maximum_processes=8, maximum_wall_seconds=3600) as job:
-                    closed, reason = monitor(job, out, x.data, handoff)
+                    closed, reason = monitor(job, out, x.data, handoff, reader_output=analysis)
                 row['reader_owner'] = closed;row['reader_stop_reason'] = reason;verify_closed(closed);save()
                 c.need((analysis/'result.json').is_file(), 'controller_reader_terminal_missing')
                 path, pointer = seal_attempt(x.seal, x.data, analysis, 'analysis')
                 ticket = c.b.h.read(request['tickets'][ids['readers'][case]])
                 row['reader_quantity_commit'] = x.pool.commit_analysis_closed(ticket['token'], pointer, closed)
                 row['analysis_pointer'] = {'path': str(path), **record(path)}
+                c.quantity_commit_valid(row['reader_quantity_commit'])
                 c.need(reason is None and closed['returncode'] == 0, 'controller_reader_failed_without_native_replay')
                 summaries[case] = c.b.h.read(analysis/'result.json')
             except Exception:row['error'] = traceback.format_exc()
@@ -242,6 +245,7 @@ def run(a):
     pointer_path, pointer = seal_attempt(x.seal, x.data, output, 'analysis')
     ticket = c.b.h.read(tickets[ids['execution']])
     settlement = x.pool.commit_analysis_closed(ticket['token'], pointer, closed)
+    c.quantity_commit_valid(settlement)
     return {'execution_pointer': str(pointer_path), 'execution_quantity_commit': settlement,
             'analysis_complete': result['analysis_complete'], 'independent_group_audit_complete': False}
 

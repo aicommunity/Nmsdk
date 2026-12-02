@@ -46,6 +46,10 @@ class Controller(unittest.TestCase):
         for name in self.names['readers'].values():
             self.assertEqual(rows[name]['amount'], p.META)
             self.assertEqual(rows[name]['purpose'], 'analysis')
+        p.c.quantity_commit_valid({'exceeded_reservation':False, 'over_capacity':False})
+        for value in ({'exceeded_reservation':True, 'over_capacity':False},
+                      {'exceeded_reservation':False, 'over_capacity':True}, {}):
+            with self.assertRaisesRegex(ValueError, 'quantity_commit_overrun'):p.c.quantity_commit_valid(value)
 
     def test_runtime_copies_and_original_registry_are_separately_reserved(self):
         rows = {row['attempt_id']:row for row in p.allocation_requests(self.names, CASE, ROOT, 123)}
@@ -120,6 +124,13 @@ class Controller(unittest.TestCase):
     def test_metadata_limit_is_independent_of_physical_free_space(self):
         with patch.object(p,'tree_bytes',return_value=2*p.META), patch.object(p.shutil,'disk_usage',return_value=SimpleNamespace(free=100*p.GIB)):
             self.assertEqual(p.stop_reason(None, None, {}), 'control_metadata_stop_threshold')
+        calls = []
+        job = SimpleNamespace(cancel=lambda:calls.append('cancel-reader') or {'all_processes_closed':True}, poll=lambda:None)
+        with patch.object(p,'stop_reason',return_value=None), patch.object(p,'tree_bytes',return_value=p.META):
+            result, reason = p.monitor(job, None, None, {}, reader_output=Path('unit-reader-only'))
+        self.assertEqual(calls, ['cancel-reader'])
+        self.assertEqual(reason, 'control_reader_metadata_stop_threshold')
+        self.assertTrue(result['all_processes_closed'])
 
     def test_free_disk_reserve_is_checked_before_continuing(self):
         with patch.object(p,'tree_bytes',return_value=0), patch.object(p.shutil,'disk_usage',return_value=SimpleNamespace(free=1)):
