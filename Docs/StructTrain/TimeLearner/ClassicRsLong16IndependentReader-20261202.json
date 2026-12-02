@@ -408,5 +408,78 @@
   "figures_rendered": false,
   "new_Native_calls": 0,
   "all_permutations_checked": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "gallery_completion_20261202": {
+    "render": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-local-SomaLT-gallery-20261202/terminal.json",
+        "size": 844,
+        "sha256": "c5add425892545c05fb38d290c67e4c463f26d3f9362cfa7f744830956cf476c"
+      },
+      "value": {
+        "LT_figures": 128,
+        "all_declared_counts_match": true,
+        "cache": "/home/user/TimeLearnerCadenceOutputs/M40-ClassicRs-long16-local-SomaLT-gallery-20261202",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 177377,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/20/20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+          "schema_version": 1,
+          "sha256": "20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f"
+        },
+        "execution": "completed",
+        "independent_primary_readback": true,
+        "new_Native_calls": 0,
+        "observations": 128,
+        "original_training_outcome": "budget_exhausted",
+        "restoration_compatibility": "retain-regular-glog-aliases-v1",
+        "scientific_verdict": null,
+        "soma_figures": 128,
+        "visually_reviewed": false
+      }
+    },
+    "publication": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-SomaLT-report-cache-20261202/terminal.json",
+        "size": 1307,
+        "sha256": "0133efb44ad62f96a92270dd4713fbcd78353fc383a0362de6c95eaf0e2f5c56"
+      },
+      "value": {
+        "execution": "completed",
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-local-SomaLT-gallery-20261202/terminal.json",
+          "sha256": "c5add425892545c05fb38d290c67e4c463f26d3f9362cfa7f744830956cf476c",
+          "size": 844
+        },
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-long16-SomaLT-20261202/cache.json",
+          "sha256": "98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "size": 493126
+        },
+        "cache_manifest_object": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/98/98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "sha256": "98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "bytes": 493126,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_figure_count": {
+          "soma": 128,
+          "LT": 128
+        },
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-long16-SomaLT-20261202",
+        "visually_reviewed": false,
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "visually_reviewed": false,
+    "new_Native_calls": 0
+  }
 }

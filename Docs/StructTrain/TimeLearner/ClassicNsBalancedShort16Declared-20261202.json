@@ -228,5 +228,67 @@
   "reason_not_two": "At full existing4+2 GiB child limits,2 cases with4 GiB controller need16 GiB plus3 GiB host spare; available RAM was about15 GiB.",
   "scientific_result_pending": true,
   "whole_mode_matrix_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "passed_source_gate_20261202": {
+    "job": "Worker4-ClassicNs-balanced-source-gate36-20261202",
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+    "terminal.json": {
+      "file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-balanced-source-gate36-20261202/terminal.json",
+        "size": 691,
+        "sha256": "73aeee31a92de039e5801981dcf7d4d32b16c044dcd741b61c2bd84422804078"
+      },
+      "value": {
+        "execution": "completed",
+        "testsRun": 36,
+        "skipped": 0,
+        "tests": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-balanced-source-gate36-20261202/tests.json",
+          "sha256": "20375af0d8fd683a9406923b0b74945bec8dbb626921a210f285ec87ef3e14a9",
+          "size": 117
+        },
+        "process_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-balanced-source-gate36-20261202/process/result.json",
+          "sha256": "d22b63ec0cbd01c1c676b04f5c1fc184a8a08360929ad08f7351653595532e2b",
+          "size": 6017
+        },
+        "source_unchanged": true,
+        "source_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "tests.json": {
+      "file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-balanced-source-gate36-20261202/tests.json",
+        "size": 117,
+        "sha256": "20375af0d8fd683a9406923b0b74945bec8dbb626921a210f285ec87ef3e14a9"
+      },
+      "value": {
+        "testsRun": 36,
+        "expected_tests": 36,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "new_Native_calls": 0
+      }
+    }
+  },
+  "latest_scientific_job_readback": {
+    "job": "classic-ns-balanced-short16-worker4-20261202-r2",
+    "unit": "MainPID=412957\nActiveState=active\nInvocationID=7ba14ba028d545dda7172737cac9184b\n",
+    "progress.json": {
+      "file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-balanced-short16-worker4-20261202-r2/progress.json",
+        "size": 224,
+        "sha256": "396de5da8f035265ab2579c0f8e4d49a5984d87b7c3c76f71b3aa28e4388b6cc"
+      },
+      "value": {
+        "UTC": "2026-12-02T17:29:04.161072+00:00",
+        "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-ns-balanced-short16-worker4-20261202-r2",
+        "phase": "admitted-real-batch-lease",
+        "completed_cases": 0
+      }
+    }
+  }
 }
