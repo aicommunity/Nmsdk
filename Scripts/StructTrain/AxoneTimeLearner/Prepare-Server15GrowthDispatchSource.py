@@ -68,7 +68,10 @@ def main():
             os.environ['AXONE_GROWTH_DISPATCH_TEST_ROOT']=str(case_root)
             os.environ['AXONE_ARBOR_DISPATCH_TEST_ROOT']=str(case_root)
             os.environ['AXONE_READER_SOURCE_ROOT']=str(source)
-            with owned.OwnedWorker(python=sys.executable,entry=source/SCRIPTS/name,arguments=['-v'],
+            bootstrap=out/('run-'+Path(name).stem+'.py')
+            bootstrap.write_text('import sys,runpy\nsys.dont_write_bytecode=True\nsys.path[:0]='+
+                repr([str(source),str(source/SCRIPTS)])+'\nrunpy.run_path('+repr(str(source/SCRIPTS/name))+',run_name="__main__")\n',encoding='utf-8')
+            with owned.OwnedWorker(python=sys.executable,entry=bootstrap,arguments=['-v'],
                     output=out/(Path(name).stem+'-owner'),memory_bytes=1024**3,maximum_processes=16,maximum_wall_seconds=600) as job:
                 closed=job.wait()
             log=(out/(Path(name).stem+'-owner/stderr.log')).read_bytes().replace(b'\r\n',b'\n')
