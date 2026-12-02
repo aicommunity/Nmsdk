@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import robustness_window_control as c
 from main_capacity import DiskCapacity, record
 from framed_artifacts import FramedArtifactReader
+from robustness_batch_reader import records as artifact_records
 
 KIND = 'axone_robustness_window_control_analysis'
 
@@ -116,8 +117,8 @@ def group_boundary(gate, case, manifest, directory, mapping):
             record(mapping[row['path']]) == {k: row[k] for k in ('bytes','sha256')}, 'aggregate_group_boundary_bytes')
 
 
-def actual_fingerprints(folder, study, codec, batch):
-    rows = batch.records(folder, study)
+def actual_fingerprints(folder, study, codec):
+    rows = artifact_records(folder, study)
     for row in rows.values():
         if row.get('encoding') == 'qt-qcompress-frames-v1':
             reader = FramedArtifactReader(folder/row['path'], row)
@@ -223,7 +224,7 @@ def analyze(data, execution_pointer, seal, output):
             study = h.read(folder/'study.json')
             c.need(study.get('engineering_control') is True and study.get('control_case_id') == case and
                 study.get('control_plan_record') == native['protocol']['control_plan_record'], 'aggregate_control_study')
-            c.need(actual_fingerprints(folder, study, codec, batch) == proof['raw_artifact_fingerprints'], 'aggregate_independent_raw_bytes')
+            c.need(actual_fingerprints(folder, study, codec) == proof['raw_artifact_fingerprints'], 'aggregate_independent_raw_bytes')
             accounted(pool, Path(request['tickets'][ids['cases'][case]]), native['pointer'], report['root_commit'], condition['id'])
             accounted(pool, Path(request['tickets'][ids['readers'][case]]), analysis, report['root_commit'], condition['id']+'_control_reader', reader_job)
             if case != 'serial_0':group_boundary(native['gate'], case, manifest, directory, mapping)

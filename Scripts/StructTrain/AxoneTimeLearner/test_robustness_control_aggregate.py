@@ -120,16 +120,14 @@ class AggregateComponents(unittest.TestCase):
             folder=Path(d);raw=bytes(range(256))*600;stored=framed.encoded_fixture(raw)
             artifact=framed.record('unit.csv.qcf1',raw,stored);(folder/artifact['path']).write_bytes(stored)
             write(folder/'study.json',{'artifacts':[artifact]})
-            batch=p.c.b.h.load('aggregate_unit_batch',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
-            actual=p.actual_fingerprints(folder,{'artifacts':[artifact]},None,batch)
+            actual=p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
             self.assertEqual(actual,[{'path':artifact['path'],'raw_bytes':len(raw),'raw_sha256':hashlib.sha256(raw).hexdigest()}])
 
     def test_changed_frame_bytes_are_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);raw=b'x'*80000;stored=framed.encoded_fixture(raw);artifact=framed.record('unit.csv.qcf1',raw,stored)
             (folder/artifact['path']).write_bytes(stored[:-1]);write(folder/'study.json',{'artifacts':[artifact]})
-            batch=p.c.b.h.load('aggregate_unit_bad_frame',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
-            with self.assertRaises((ValueError,RuntimeError)):p.actual_fingerprints(folder,{'artifacts':[artifact]},None,batch)
+            with self.assertRaises((ValueError,RuntimeError)):p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
 
     def test_non_framed_payload_bytes_are_also_verified(self):
         with tempfile.TemporaryDirectory() as d:
@@ -138,23 +136,20 @@ class AggregateComponents(unittest.TestCase):
                 'stored_bytes':len(raw),'stored_sha256':hashlib.sha256(raw).hexdigest()}
             write(folder/'study.json',{'artifacts':[artifact]})
             codec=p.c.b.h.load('aggregate_unit_codec',Path(__file__).with_name('Analyze-Server15CanonicalStudy.py'))
-            batch=p.c.b.h.load('aggregate_unit_plain',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
-            self.assertEqual(p.actual_fingerprints(folder,{'artifacts':[artifact]},codec,batch)[0]['raw_sha256'],artifact['raw_sha256'])
+            self.assertEqual(p.actual_fingerprints(folder,{'artifacts':[artifact]},codec)[0]['raw_sha256'],artifact['raw_sha256'])
 
     def test_missing_artifact_is_rejected_before_hashing(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);write(folder/'study.json',{})
-            batch=p.c.b.h.load('aggregate_unit_missing',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
             with self.assertRaises((ValueError,RuntimeError,OSError)):
-                p.actual_fingerprints(folder,{'artifacts':[{'path':'missing','raw_bytes':1,'raw_sha256':'0'*64,'stored_bytes':1,'stored_sha256':'0'*64}]},None,batch)
+                p.actual_fingerprints(folder,{'artifacts':[{'path':'missing','raw_bytes':1,'raw_sha256':'0'*64,'stored_bytes':1,'stored_sha256':'0'*64}]},None)
 
     def test_metadata_size_limit_is_not_bypassed_by_a_small_stored_file(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);(folder/'unit.json').write_bytes(b'x')
             artifact={'path':'unit.json','encoding':'identity','raw_bytes':65*1024**2,'raw_sha256':'0'*64,
                 'stored_bytes':1,'stored_sha256':hashlib.sha256(b'x').hexdigest()};write(folder/'study.json',{})
-            batch=p.c.b.h.load('aggregate_unit_oversize',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
-            with self.assertRaisesRegex(ValueError,'metadata_budget'):p.actual_fingerprints(folder,{'artifacts':[artifact]},None,batch)
+            with self.assertRaisesRegex(ValueError,'metadata_budget'):p.actual_fingerprints(folder,{'artifacts':[artifact]},None)
 
     def test_new_reader_number_changes_only_analysis_namespace(self):
         name='p7wc-aaaaaaaa-unit-execution-01'
