@@ -12,6 +12,7 @@ SOURCE = Path(os.environ['AXONE_READER_SOURCE_ROOT'])
 sys.path.insert(0, str(SOURCE))
 import bind_robustness_batches as binding
 import robustness_native_contract as p
+import robustness_runtime_projection as runtime
 from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import guarded_selection
 
 spec = importlib.util.spec_from_file_location('P7_gate_under_test', Path(__file__).with_name('Run-Server15NativeGate.py'))
@@ -42,7 +43,11 @@ class NativeRecipes(unittest.TestCase):
         cls.recipes = [p.recipe(loader(cls.files), cls.shared, index, cls.selection) for index in range(66)]
         cls.first = cls.recipes[0]
         name = cls.first['bound_condition_ids'][0]
-        cls.condition = dict(json.loads(cls.files[p.OUTPUT+'conditions/'+name+'.json']), archive_id=p.h.ARCHIVE)
+        policy = {'registry_directory': r'C:\Projects\nmsdk-axone-control\unit-P7-capacity',
+                  'capability_record': {'bytes': 3, 'sha256': '0'*64}}
+        rows = [{'name': 'archive_marker', 'path': binding.DATA+r'\archive.root.json', 'bytes': 3, 'sha256': '1'*64},
+                {'name': 'P7_capacity_policy', 'path': policy['registry_directory']+r'\capability.json', 'bytes': 3, 'sha256': '0'*64}]
+        cls.condition = runtime.compose(json.loads(cls.files[p.OUTPUT+'conditions/'+name+'.json']), '0'*40, '1'*40, policy, rows)
 
     def test_all_16740_tasks_once_across_66_contracts(self):
         ids = [case for recipe in self.recipes for case in p.declared_tests(recipe)]

@@ -179,6 +179,10 @@ def analyze(data, path, seal, output):
         need(len(selected) == 1, 'unique_selected_task')
         condition = source_document(source, declared, selected[0])
         need(condition['id'] == native['case_id'], 'selected_condition')
+        from robustness_runtime_projection import source_condition, source_provenance
+        source_document(source, declared, condition['source_condition_record'])
+        source_condition(source, condition)
+        source_provenance(source, condition)
         binding, plan, partition, corpus = [source_document(source, declared, condition[k]) for k in
             ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
         locked, archive, parents = parent(data, binding, corpus, seal, codec)

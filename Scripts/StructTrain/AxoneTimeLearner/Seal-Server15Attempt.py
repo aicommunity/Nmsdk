@@ -149,6 +149,7 @@ def terminal(attempt, role):
                                         "axone_robustness_batch_reader_source_qualification",
                                         "axone_robustness_parent_binding_source_qualification",
                                         "axone_robustness_native_contract_source_qualification",
+                                        "axone_robustness_resource_projection_source_qualification",
                                         "axone_robustness_batch_analysis",
                                         "axone_framed_artifact_interop_qualification",
                                         "axone_robustness_execution_source_preparation",

@@ -18,6 +18,7 @@ PROTOCOL = 'P7-robustness-window-batches-v1'
 PREFIX = 'P7Windows/AxoneRobustnessWindowBatch.ExecutesEveryWholeDeclaredConditionOnItsFrozenParent/'
 OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
+    'robustness_runtime_projection.py',
     'robustness_window_reader.py', 'robustness_execution_plan.py', 'robustness_batches.py',
     'Analyze-Server15RobustnessBatch.py', 'Analyze-Server15CanonicalStudy.py',
     'Analyze-Server15LongStreamReadout.py', 'Run-Server15NativeGate.py',
@@ -118,6 +119,8 @@ def recipe(load, shared_records, shard_index, selected=None):
              condition.get('runtime_execution_allowed') is True and condition.get('id') == task['id'], 'bound_task')
         for key in ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record'):
             declared(condition[key])
+        if 'source_condition_record' in condition:
+            declared(condition['source_condition_record'])
         ids.append(task['id'])
     return {'kind': KIND, 'schema_version': 1, 'protocol_id': PROTOCOL,
             'runtime_execution_allowed': True, 'scope': index['scope'],
@@ -157,6 +160,8 @@ def condition_valid(value, condition, selected):
          condition.get('runtime_execution_allowed') is True and condition.get('id') in value['bound_condition_ids'] and
          selected == PREFIX+condition['id'] and condition.get('archive_id') == h.ARCHIVE and
          condition.get('data_root') == DATA, 'guarded_condition_selection')
+    from robustness_runtime_projection import configuration_valid
+    configuration_valid(condition)
 
 
 def execution_scope(value, group_ticket):
@@ -184,6 +189,9 @@ def merge_external_inputs(existing, added):
 def recheck(source, data, value, condition, selected, seal):
     """Resolve actual sealed P6 data before/after Native, without simulations."""
     condition_valid(value, condition, selected)
+    from robustness_runtime_projection import source_condition, source_provenance
+    source_condition(source, condition)
+    origin = source_provenance(source, condition)
 
     def load(name):
         return h.member(source, name).read_bytes()
@@ -213,4 +221,5 @@ def recheck(source, data, value, condition, selected, seal):
             'P6_analysis_manifest_sha256': parents['analysis']['manifest']['sha256'],
             'classifier_accepted_before_test': locked['classifier_accepted_before_test'],
             'diagnostic_evaluation': locked['diagnostic_evaluation'], 'external_data_inputs': external,
+            'binding_source_git_provenance': origin,
             'models_executed': False, 'parallel_group_admitted': False}
