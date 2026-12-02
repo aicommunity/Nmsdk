@@ -150,71 +150,84 @@ def parent(data, binding, corpus, seal, codec):
                              'trained': trained, 'calibration_confirmed': calibration['confirmed']}
 
 
+def initial_result():
+    return {'kind': 'axone_robustness_batch_analysis', 'schema_version': 1, 'analysis_complete': False,
+              'models_executed': False, 'training_performed': False, 'calibration_performed': False,
+              'native_execution_verified': False, 'producer_sha256': h.sha(Path(__file__).read_bytes())}
+
+
+def readback(data, path, seal, group_pointer=None):
+    """Strict complete readback; does not create an output or catch failures."""
+    need(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_only')
+    data, _, _ = seal.root_identity(data, h.ARCHIVE)
+    result = initial_result()
+    native = native_case(data, path, seal)
+    source, declared = h.checked_source(native)
+    from Scripts.StructTrain.AxoneTimeLearner.arbor_transfer_audit import producer_modules
+    producer_modules(source, seal)
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
+    codec = h.load('P7_batch_codec', source/(h.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
+    events = h.load('P7_batch_events', source/(h.SCRIPTS+'Analyze-Server15LongStreamReadout.py')).EventAccumulator
+    index_name = BASE+'window-batches-v1/index.json'
+    need(index_name in declared, 'registered_index')
+    index = h.read(source/index_name)
+    need(index['kind'] == 'axone_robustness_runtime_index' and index['runtime_execution_allowed'] is True, 'bound_index')
+    selected = []
+    for record in index['shards']:
+        shard = source_document(source, declared, record)
+        need(shard['kind'] == 'axone_robustness_runtime_task_shard' and 0 < len(shard['tasks']) <= 256, 'shard')
+        selected.extend(r['record'] for r in shard['tasks'] if r['id'] == native['case_id'])
+    need(len(selected) == 1, 'unique_selected_task')
+    condition = source_document(source, declared, selected[0])
+    need(condition['id'] == native['case_id'], 'selected_condition')
+    from robustness_runtime_projection import source_condition, source_provenance
+    source_document(source, declared, condition['source_condition_record'])
+    source_condition(source, condition)
+    source_provenance(source, condition)
+    binding, plan, partition, corpus = [source_document(source, declared, condition[k]) for k in
+        ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
+    locked, archive, parents = parent(data, binding, corpus, seal, codec)
+    from robustness_primary_claim import archived as archived_claim
+    claim = archived_claim(native['gate'], condition, binding,
+        h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], native['gate'].name)
+    process = audit_process(native['gate'])
+    group_evidence = None
+    if native['protocol'].get('scope') == 'all-310-parents-v1':
+        from robustness_archived_group import readback as archived_group
+        group_evidence = archived_group(data, native, source, condition,
+            h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], seal, group_pointer)
+    else:
+        need(native['protocol'].get('scope') == 'engineering-single-parent-v1' and group_pointer is None and
+             not (native['gate']/'native-group-admission-before.json').exists(), 'engineering_is_not_scientific_group')
+    folder = native['gate']/'native-gate/native/AxoneRobustnessWindowBatch'/native['case_id']
+    study = h.read(folder/'study.json')
+    waveform = audit_batch(folder, study, condition, binding, plan, partition, corpus,
+                           locked, archive, codec, canonical, events)
+    for p, original, is_native in [(native['pointer_path'], native['pointer'], True),
+          (parents['native_pointer'], parents['native'], True),
+          (parents['analysis_pointer'], parents['analysis'], False)]:
+        need(h.verified_pointer(data, p, seal, is_native) == original, 'parent_changed_during_analysis')
+    need(h.checked_source(native)[0] == source, 'source_changed_during_analysis')
+    dependencies = producer_modules(source, seal)
+    result.update(analysis_complete=True, native_execution_verified=True, case_id=native['case_id'],
+        source_commit=h.read(native['gate']/'runtime.json')['source_closure']['root']['head'],
+        native_manifest_sha256=native['pointer']['manifest']['sha256'],
+        P6_native_manifest_sha256=parents['native']['manifest']['sha256'],
+        P6_analysis_manifest_sha256=parents['analysis']['manifest']['sha256'],
+        process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim,
+        archived_group_evidence=group_evidence)
+    return result
+
+
 def analyze(data, path, seal, output, group_pointer=None):
     need(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'server15_only')
     data, _, _ = seal.root_identity(data, h.ARCHIVE)
     output = output.resolve()
     need(output.is_relative_to(data/'Experiments') and not output.exists(), 'fresh_analysis')
     output.mkdir()
-    result = {'kind': 'axone_robustness_batch_analysis', 'schema_version': 1, 'analysis_complete': False,
-              'models_executed': False, 'training_performed': False, 'calibration_performed': False,
-              'native_execution_verified': False, 'producer_sha256': h.sha(Path(__file__).read_bytes())}
+    result = initial_result()
     try:
-        native = native_case(data, path, seal)
-        source, declared = h.checked_source(native)
-        from Scripts.StructTrain.AxoneTimeLearner.arbor_transfer_audit import producer_modules
-        producer_modules(source, seal)
-        from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
-        codec = h.load('P7_batch_codec', source/(h.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
-        events = h.load('P7_batch_events', source/(h.SCRIPTS+'Analyze-Server15LongStreamReadout.py')).EventAccumulator
-        index_name = BASE+'window-batches-v1/index.json'
-        need(index_name in declared, 'registered_index')
-        index = h.read(source/index_name)
-        need(index['kind'] == 'axone_robustness_runtime_index' and index['runtime_execution_allowed'] is True, 'bound_index')
-        selected = []
-        for record in index['shards']:
-            shard = source_document(source, declared, record)
-            need(shard['kind'] == 'axone_robustness_runtime_task_shard' and 0 < len(shard['tasks']) <= 256, 'shard')
-            selected.extend(r['record'] for r in shard['tasks'] if r['id'] == native['case_id'])
-        need(len(selected) == 1, 'unique_selected_task')
-        condition = source_document(source, declared, selected[0])
-        need(condition['id'] == native['case_id'], 'selected_condition')
-        from robustness_runtime_projection import source_condition, source_provenance
-        source_document(source, declared, condition['source_condition_record'])
-        source_condition(source, condition)
-        source_provenance(source, condition)
-        binding, plan, partition, corpus = [source_document(source, declared, condition[k]) for k in
-            ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
-        locked, archive, parents = parent(data, binding, corpus, seal, codec)
-        from robustness_primary_claim import archived as archived_claim
-        claim = archived_claim(native['gate'], condition, binding,
-            h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], native['gate'].name)
-        process = audit_process(native['gate'])
-        group_evidence = None
-        if native['protocol'].get('scope') == 'all-310-parents-v1':
-            from robustness_archived_group import readback as archived_group
-            group_evidence = archived_group(data, native, source, condition,
-                h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], seal, group_pointer)
-        else:
-            need(native['protocol'].get('scope') == 'engineering-single-parent-v1' and group_pointer is None and
-                 not (native['gate']/'native-group-admission-before.json').exists(), 'engineering_is_not_scientific_group')
-        folder = native['gate']/'native-gate/native/AxoneRobustnessWindowBatch'/native['case_id']
-        study = h.read(folder/'study.json')
-        waveform = audit_batch(folder, study, condition, binding, plan, partition, corpus,
-                               locked, archive, codec, canonical, events)
-        for p, original, is_native in [(native['pointer_path'], native['pointer'], True),
-              (parents['native_pointer'], parents['native'], True),
-              (parents['analysis_pointer'], parents['analysis'], False)]:
-            need(h.verified_pointer(data, p, seal, is_native) == original, 'parent_changed_during_analysis')
-        need(h.checked_source(native)[0] == source, 'source_changed_during_analysis')
-        dependencies = producer_modules(source, seal)
-        result.update(analysis_complete=True, native_execution_verified=True, case_id=native['case_id'],
-            source_commit=h.read(native['gate']/'runtime.json')['source_closure']['root']['head'],
-            native_manifest_sha256=native['pointer']['manifest']['sha256'],
-            P6_native_manifest_sha256=parents['native']['manifest']['sha256'],
-            P6_analysis_manifest_sha256=parents['analysis']['manifest']['sha256'],
-            process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim,
-            archived_group_evidence=group_evidence)
+        result = readback(data, path, seal, group_pointer)
     except Exception as error:
         result.update(error=str(error), traceback=traceback.format_exc())
     (output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')

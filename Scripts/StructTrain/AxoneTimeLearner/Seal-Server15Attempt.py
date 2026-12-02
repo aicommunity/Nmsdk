@@ -157,6 +157,8 @@ def terminal(attempt, role):
                                         "axone_robustness_control_execution",
                                         "axone_robustness_native_group_execution",
                                         "axone_robustness_native_group_pipeline",
+                                        "axone_robustness_group_reader_recovery",
+                                        "axone_robustness_group_matrix_slice",
                                         "axone_robustness_window_control_analysis",
                                         "axone_framed_artifact_interop_qualification",
                                         "axone_robustness_execution_source_preparation",
