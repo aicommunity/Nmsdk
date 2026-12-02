@@ -1,0 +1,327 @@
+{
+  "kind": "timelearner_Classic_Ns_length_comparison_external_timeout",
+  "schema_version": 1,
+  "original_job_id": "Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+  "source_request": {
+    "kind": "timelearner_Classic_Ns_length_comparison_worker",
+    "schema_version": 1,
+    "job_id": "Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+    "unit": "timelearner-Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+    "base": "/home/user/timelearner-refactor",
+    "actor": "/home/user/timelearner-refactor/operators/generated-json-197819aee79e-20261201",
+    "actor_commit": "197819aee79ee153cdc8bc8c30cd8ce62ef6c8d5",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
+    "runtime": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
+      "size": 13815,
+      "sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f"
+    },
+    "control_sources": {
+      "worker.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/worker.py",
+        "size": 17828,
+        "sha256": "a5de2d1f47b10299945b6ae0eb35dd4f5262bd3cdf2cf1d82938db8fab3f70e1"
+      },
+      "ns_length_comparison.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/ns_length_comparison.py",
+        "size": 4106,
+        "sha256": "68e2e65f6b543e5710aad727f83d12f59028423e4c2c7afd5708be1bb2752590"
+      },
+      "test_ns_length_comparison.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/test_ns_length_comparison.py",
+        "size": 3361,
+        "sha256": "e5df0b154dd41612b1e55103df8ad574335d8bab141b18f78f277fea3b562306"
+      },
+      "source-job.json": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/source-job.json",
+        "size": 942388,
+        "sha256": "b8358d71af76fcf3b342507d27ff8b0717f71b5ca97b853861021e2e68362994"
+      }
+    },
+    "after_job": "Elder-ClassicRs-candidate-predecessor-balanced-short-pair-20261201-r8",
+    "after_unit": "timelearner-Elder-ClassicRs-candidate-predecessor-balanced-short-pair-20261201-r8.service",
+    "after_invocation": "f98431394a6d47469ed2729542b4caea",
+    "maximum_wait_seconds": 21600,
+    "minimum_root_free_bytes": 2147483648,
+    "minimum_data_free_bytes": 34359738368,
+    "maximum_metadata_bytes": 16777216,
+    "maximum_output_bytes": 12884901888,
+    "maximum_case_bytes": 6442450944,
+    "maximum_campaign_seconds": 70000,
+    "native_wall_seconds": 33000,
+    "worker_sha256": "a5de2d1f47b10299945b6ae0eb35dd4f5262bd3cdf2cf1d82938db8fab3f70e1"
+  },
+  "controller_kernel": {
+    "MainPID": 0,
+    "ActiveState": "failed",
+    "InvocationID": "00e016714ace433ebedf8d968c4d595d",
+    "ExecMainStatus": 1
+  },
+  "process_result": {
+    "all_processes_closed": true,
+    "execution": "timeout",
+    "kind": "timelearner_process_result",
+    "mapping_error": "cooperative_capture_not_ready",
+    "model_time": null,
+    "operational_diagnostics": {
+      "contained_streams_match": true,
+      "error_records": 0,
+      "examples": [
+        {
+          "chunk": 1,
+          "excerpt": "*** Aborted at 1796174432 (unix time) try \"date -d @1796174432\" if you are using GNU date ***",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 2,
+          "excerpt": "PC: @                0x0 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 3,
+          "excerpt": "*** SIGTERM (@0x3e800299e1f) received by PID 342762 (TID 0x720b225b1fc0) from PID 2727455; stack trace: ***",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 4,
+          "excerpt": "    @     0x720b233a6046 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 5,
+          "excerpt": "    @     0x720b22642520 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 6,
+          "excerpt": "    @     0x720b226549df (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 7,
+          "excerpt": "    @     0x720b2265a558 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 8,
+          "excerpt": "    @     0x720b2265b65c (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 9,
+          "excerpt": "    @     0x720b226768ed (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 10,
+          "excerpt": "    @     0x720b2268845a (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 11,
+          "excerpt": "    @     0x720b22afb4b0 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 12,
+          "excerpt": "    @     0x720b22b2dce3 std::num_put<>::_M_insert_float<>()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 13,
+          "excerpt": "    @     0x720b22b3dd2e std::ostream::_M_insert<>()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 14,
+          "excerpt": "    @     0x5c24d9f2e118 NMSDK::TimeLearner::EncodeCompositeRawPrimary()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 15,
+          "excerpt": "    @     0x5c24d9f2ea5b NMSDK::TimeLearner::CompositeRecordPrimaryBytes()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 16,
+          "excerpt": "    @     0x5c24d9f18457 NMSDK::TimeLearner::(anonymous namespace)::CheckCandidateWindowPrimaryHistory()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        }
+      ],
+      "kind": "timelearner_operational_diagnostics",
+      "policy": "owned-streams-v1",
+      "reasons": [
+        "stream_changed_during_review:stderr.log"
+      ],
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": "needs_review",
+      "streams": [
+        {
+          "bytes": 0,
+          "path": "stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 2246,
+          "path": "stderr.log",
+          "sha256": "0104a9f114d38baf1915a0587d5c9bc5778c00d7b77cca4e387c8c13108b99b2"
+        }
+      ],
+      "unclassified_stderr_chunks": 33,
+      "warning_records": 0
+    },
+    "ownership_scope": "bound_cgroup",
+    "reason": "wall_budget_exhausted",
+    "returncode": null,
+    "runtime_fingerprint": "5a49d57ffe1a9c789c7e5390d39dc33636b5a50bcd164c8304d99fef7d0f7a56",
+    "runtime_provenance": "incomplete_loaded_files",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "wall_seconds": 33000.89828214515
+  },
+  "closed_groups": [
+    {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2/Ns2-control/process/contained",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "aa554fc8f252a93b3d6bde3b045ade36cd368fe7be574390a0ff7b157350c6a6",
+        "unit": "timelearner-249bfe99-626a-42a7-aac2-fbe1041593e7.service",
+        "invocation_id": "fdc7dd5671b747e6b5409091527d0e7c",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-249bfe99-626a-42a7-aac2-fbe1041593e7.service",
+        "initial_main_pid": 342658,
+        "initial_start_ticks": "571119948",
+        "sha256": "0e0acb10d6849a4f9073cc7b494b5d7822dda3a11e70477e966b2abd6a4c0cc7"
+      }
+    },
+    {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2/baseline-preflight/process/contained",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "912773bfd4c4ba09e9bc2c68105cbff20afe7d08e953b3a7e152fe3aeb8c8087",
+        "unit": "timelearner-1221aa0d-fca0-41f1-81b9-e195a99f79f6.service",
+        "invocation_id": "31454d743c0342ec9a1ef479ee2e66d1",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1221aa0d-fca0-41f1-81b9-e195a99f79f6.service",
+        "initial_main_pid": 342403,
+        "initial_start_ticks": "571119121",
+        "sha256": "9b91767279b8fcef46132f75da4cc955836a2f0a36cfa0e123797d5d757d7763"
+      }
+    },
+    {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2/baseline-train/process/contained",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "63829170197fd0f5b9bd4f9a9ead80877ebbc97fbbdc7fd059ae97fea38a2837",
+        "unit": "timelearner-814ea91a-c8be-48d8-9dcd-dea4e274fdb9.service",
+        "invocation_id": "7d86c32bec8246309b1f61c48bad5f2c",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-814ea91a-c8be-48d8-9dcd-dea4e274fdb9.service",
+        "initial_main_pid": 342762,
+        "initial_start_ticks": "571120306",
+        "sha256": "ecbeecf860c18a8c210500da42d4fc5b235a6641ebbbcfc8eebe6041b9f972c6"
+      }
+    },
+    {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2/geometry8-preflight/process/contained",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "e52f23a4caa4218bb736ce1e4182df104b87a06cb0b9d37df733cd99b2f369b7",
+        "unit": "timelearner-62071f72-4775-45f3-a4af-4948147f5259.service",
+        "invocation_id": "dbb7057b19e34ee0969fcf2e5ca9fc23",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-62071f72-4775-45f3-a4af-4948147f5259.service",
+        "initial_main_pid": 342528,
+        "initial_start_ticks": "571119526",
+        "sha256": "b7fe587c885d0cc759aa8d28c7488d1920ce4a29c70e330fac8217bbd303fef8"
+      }
+    }
+  ],
+  "bound_inputs": {
+    "failure.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/failure.json",
+      "sha256": "7d8be097ded67f941683b61f62dd84b87587dd519641e08986562620fffcf79b",
+      "size": 677
+    },
+    "baseline-process-result.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/baseline-process-result.json",
+      "sha256": "31cabd671c99740899dcd09326e8beda9760e42736f7f8af2d3d416a5c618b91",
+      "size": 4172
+    },
+    "preflight-accepted.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/preflight-accepted.json",
+      "sha256": "059e59ebf34254d7131cb5429bd0d159ebd02d94d6f23103df72135b259f7e63",
+      "size": 161199
+    },
+    "geometry8-job.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/geometry8-job.json",
+      "sha256": "133e6615605cf145e4787bc05106034d340d099a4fd04965e0754f40aa1be67e",
+      "size": 675491
+    },
+    "baseline-job.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/baseline-job.json",
+      "sha256": "53397d19fae3612320c93efff0fbc0361d975310a433d156003419b7f413de53",
+      "size": 675450
+    },
+    "source-job.json": {
+      "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/source-job.json",
+      "sha256": "b8358d71af76fcf3b342507d27ff8b0717f71b5ca97b853861021e2e68362994",
+      "size": 942388
+    },
+    "ns_length_comparison.py": {
+      "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/ns_length_comparison.py",
+      "sha256": "68e2e65f6b543e5710aad727f83d12f59028423e4c2c7afd5708be1bb2752590",
+      "size": 4106
+    },
+    "test_ns_length_comparison.py": {
+      "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-length8-pair-20261201-r2/test_ns_length_comparison.py",
+      "sha256": "e5df0b154dd41612b1e55103df8ad574335d8bab141b18f78f277fea3b562306",
+      "size": 3361
+    }
+  },
+  "primary_file_stat_inventory": {
+    "files": 1836,
+    "CSV_files": 917,
+    "logical_bytes": 362548143,
+    "missing_final_files": [
+      "execution.json",
+      "train_stopped_state.json",
+      "train_stopped_summary.json",
+      "train_learned_state.json"
+    ],
+    "full_primary_hashes_and_semantic_audit_complete": false
+  },
+  "predecessor_reservations_released": true,
+  "training_outcome": "unknown_after_external_native_timeout",
+  "new_scientific_recognition_result": false,
+  "paired_comparison_completed": false,
+  "stack_scope": "operation_at_SIGTERM_only_not_a_complete_export_timing_profile",
+  "next_role": "geometry8",
+  "next_role_was_not_started": true
+}

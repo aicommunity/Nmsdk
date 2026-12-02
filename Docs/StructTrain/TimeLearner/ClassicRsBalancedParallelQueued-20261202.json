@@ -1,0 +1,190 @@
+{
+  "UTC": "2026-12-01T23:57:09.804042+00:00",
+  "aggregate_memory_bytes": 30064771072,
+  "case_memory_bytes": {
+    "Native": 2147483648,
+    "Python": 4294967296
+  },
+  "declared_cases": 16,
+  "declared_observations": 128,
+  "existing_job_unchanged": true,
+  "first_wave_concurrency": 2,
+  "following_wave_concurrency": 4,
+  "fresh_state": {
+    "jobs": {
+      "M40-ClassicRs-balanced-parallel4-source-gate30-20261202": {
+        "files": {
+          "progress.json": {
+            "new_Native_calls": 0,
+            "phase": "waiting-for-existing-Main-lease"
+          }
+        },
+        "state": "MainPID=2715049\nActiveState=active\nInvocationID=7a56da6cff504066abcd943dd455ee02\n",
+        "terminal_present": false
+      },
+      "classic-rs-balanced-short16-parallel4-m40-20261202": {
+        "files": {},
+        "state": "MainPID=2715522\nActiveState=active\nInvocationID=f4f22a3f2cd3423587e45f35cc3dacb6\n",
+        "terminal_present": false
+      },
+      "classic-rs-tau-cquarter-cadence32-m40-20261201": {
+        "files": {
+          "progress.json": {
+            "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201",
+            "completed_cases": 22,
+            "phase": "short-r3-reset"
+          }
+        },
+        "state": "MainPID=571409\nActiveState=active\nInvocationID=d558def3ec0d4680af158b55c3bb7c22\n",
+        "terminal_present": false
+      }
+    },
+    "pool_reserved": {
+      "disk_bytes": 67108864,
+      "memory_bytes": 10737418240,
+      "slots": 1
+    }
+  },
+  "fresh_state_UTC": "2026-12-01T23:57:30+00:00",
+  "kind": "timelearner_queued_ClassicRs_balanced_order_study",
+  "new_Native_started": false,
+  "new_Train": false,
+  "new_threshold_selection": false,
+  "original_training_outcome": "budget_exhausted",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "stages": {
+    "metadata_gate": {
+      "launch": {
+        "control_commit": "83a4a6bff5eefc0f854a448ec3e9d73a1a651363",
+        "request_sha256": "4d88c85ead0d04336312eb8da2bbbc0260aed31514189fb8b35a63e2c4444b03",
+        "state": "MainPID=2715049\nActiveState=active\nSubState=running\nInvocationID=7a56da6cff504066abcd943dd455ee02\n",
+        "unit": "timelearner-M40-ClassicRs-balanced-parallel4-source-gate30-20261202"
+      },
+      "request": {
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202",
+        "actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "bootstrap_actor": "/media/user/Data/TimeLearnerRefactor/operators/report-cache-timing-4188fa7749db-20261201",
+        "job_id": "M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+        "kind": "timelearner_parallel_orders_metadata_preflight",
+        "maximum_output_bytes": 268435456,
+        "maximum_wait_seconds": 86400,
+        "predecessor_owner": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201/owner.json",
+          "sha256": "02ac4b5467b81a90a0600b6d1293d9403ec5acc9c4d2d594961690e3a2507d54",
+          "size": 214
+        },
+        "runtime": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+          "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+          "size": 12633
+        },
+        "schema_version": 1,
+        "source_job": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/job.json",
+          "sha256": "867290b9f5d6a5f282deebaf1f8a1805cdb4eeca9331d007e1b0223b6a9bc2e5",
+          "size": 86330283
+        },
+        "source_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/run-manifest.json",
+          "sha256": "a57b4d3bd46c2c9b89a1ffb4519ee5207f5aa68a7e2c0d43144e600ec10d633b",
+          "size": 60521
+        },
+        "source_root_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+        "unit": "timelearner-M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+        "worker_sha256": "c823f7d27bdaca8e0b08a7938607d2d3a3d46b0a68edeb891879be663271a136"
+      },
+      "request_record": {
+        "path": "/media/user/Data/TimeLearnerRefactor/requests/M40-ClassicRs-balanced-parallel4-source-gate30-20261202/request.json",
+        "sha256": "4d88c85ead0d04336312eb8da2bbbc0260aed31514189fb8b35a63e2c4444b03",
+        "size": 1858
+      },
+      "state": "queued_after_existing_cadence_32_not_new_Native_yet"
+    },
+    "scientific_study": {
+      "launch": {
+        "control_commit": "4bbf61fe928035eabaa249b2ea6c760e44e98d82",
+        "request_sha256": "016a2247fb436e4ac035e406cc697968695320a5e6e439ae808e1d898c65facc",
+        "state": "MainPID=2715522\nActiveState=active\nSubState=running\nInvocationID=f4f22a3f2cd3423587e45f35cc3dacb6\n",
+        "unit": "timelearner-classic-rs-balanced-short16-parallel4-m40-20261202"
+      },
+      "request": {
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202",
+        "actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "cadence": "short",
+        "completed_case_reuse": {},
+        "concurrency": 4,
+        "controller_disk_bytes": 67108864,
+        "controller_memory_bytes": 4294967296,
+        "design_gate_request": {
+          "path": "/media/user/Data/TimeLearnerRefactor/requests/M40-ClassicRs-balanced-parallel4-source-gate30-20261202/request.json",
+          "sha256": "4d88c85ead0d04336312eb8da2bbbc0260aed31514189fb8b35a63e2c4444b03",
+          "size": 1858
+        },
+        "job_id": "classic-rs-balanced-short16-parallel4-m40-20261202",
+        "kind": "timelearner_linux_parallel_frozen_orders",
+        "maximum_campaign_seconds": 86400,
+        "maximum_case_output_bytes": 1073741824,
+        "maximum_output_bytes": 17179869184,
+        "maximum_wait_seconds": 86400,
+        "minimum_controller_free_bytes": 8589934592,
+        "minimum_output_free_bytes": 34359738368,
+        "model": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+          "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3",
+          "size": 82046400
+        },
+        "model_branch": false,
+        "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+        "native_memory_bytes": 2147483648,
+        "native_wall_seconds": 7200,
+        "original_training_outcome": "budget_exhausted",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "predecessor_invocation_id": "d558def3ec0d4680af158b55c3bb7c22",
+        "predecessor_owner": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201/owner.json",
+          "sha256": "02ac4b5467b81a90a0600b6d1293d9403ec5acc9c4d2d594961690e3a2507d54",
+          "size": 214
+        },
+        "predecessor_request": {
+          "path": "/media/user/Data/TimeLearnerRefactor/requests/classic-rs-tau-cquarter-cadence32-m40-20261201/campaign.json",
+          "sha256": "276a8945572e3ce73a8e45a0701311592a6b710a8387ffa85c0245a8005417ca",
+          "size": 3867
+        },
+        "predecessor_unit": "timelearner-classic-rs-tau-cquarter-cadence32-m40-20261201",
+        "runtime": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+          "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+          "size": 12633
+        },
+        "schema_version": 4,
+        "sdk_source": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "source_catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
+          "sha256": "4e0dff95515a2ae1b37f31886bb1d2b6acc2c0b39b3f2674eba2eb0acc61aa30",
+          "size": 4080
+        },
+        "source_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/run-manifest.json",
+          "sha256": "a57b4d3bd46c2c9b89a1ffb4519ee5207f5aa68a7e2c0d43144e600ec10d633b",
+          "size": 60521
+        },
+        "source_root_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+        "threshold": 0.018309197125642718,
+        "unit": "timelearner-classic-rs-balanced-short16-parallel4-m40-20261202",
+        "worker_memory_bytes": 4294967296,
+        "worker_sha256": "530c536e4239b2fe31399ee61cf7f1f3d57bde9bfaab3c722d4010da51c1917a"
+      },
+      "request_record": {
+        "path": "/media/user/Data/TimeLearnerRefactor/requests/classic-rs-balanced-short16-parallel4-m40-20261202/request.json",
+        "sha256": "016a2247fb436e4ac035e406cc697968695320a5e6e439ae808e1d898c65facc",
+        "size": 3528
+      },
+      "state": "queued_after_existing_cadence_32_not_new_Native_yet"
+    }
+  },
+  "whole_retained_output_limit_bytes": 17179869184
+}

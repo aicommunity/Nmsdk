@@ -57,9 +57,10 @@ class ParallelOrderAdmissionTest(unittest.TestCase):
         for version in (1,2):
             self.assertEqual(declared_cadence(dict(schema_version=version)),'short')
             with self.assertRaises(ValueError):declared_cadence(dict(schema_version=version,cadence='long'))
-        for cadence in ('short','long'):
-            self.assertEqual(declared_cadence(dict(schema_version=3,cadence=cadence)),cadence)
-        for request in [dict(schema_version=3),dict(schema_version=True),dict(schema_version=4),
+        for version in (3,4):
+            for cadence in ('short','long'):
+                self.assertEqual(declared_cadence(dict(schema_version=version,cadence=cadence)),cadence)
+        for request in [dict(schema_version=3),dict(schema_version=True),dict(schema_version=5),
                         dict(schema_version=3,cadence=''),dict(schema_version=3,cadence=True)]:
             with self.assertRaises(ValueError):declared_cadence(request)
 

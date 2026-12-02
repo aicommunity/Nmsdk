@@ -76,3 +76,77 @@ class ResistanceBudgetDeclaration(unittest.TestCase):
             source['sha256'] = digest({k:v for k,v in source.items() if k != 'sha256'})
             with self.subTest(field=field), self.assertRaises(EvidenceError):
                 declare_job(source, 'Rs-quarter-budget32/wrong-family', factor())
+
+
+class ResistanceFrequencyDeclaration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ResistanceBudgetDeclaration.setUpClass()
+        cls.original = ResistanceBudgetDeclaration.original
+
+    def test_clock_change_preserves_physics_goals_and_search_budgets(self):
+        from ..frequency_comparison import retime_declared_cold_job
+        source = declare_job(self.original, 'Rs-quarter-20k/check', factor())
+        changed, report = retime_declared_cold_job(source, 20000, 'Rs-quarter-20k/check')
+        before, after = deepcopy(source['configuration']['model']), deepcopy(changed['configuration']['model'])
+        self.assertEqual(before.pop('frequency_hz'), 2000)
+        self.assertEqual(after.pop('frequency_hz'), 20000)
+        self.assertEqual(before, after)
+        for key in ('search', 'windows', 'minimum_amplitude', 'peak_selection', 'duration'):
+            self.assertEqual(source['configuration'][key], changed['configuration'][key])
+        self.assertEqual(source['profile_archives'], changed['profile_archives'])
+        self.assertEqual(source['optional_modes'], changed['optional_modes'])
+        self.assertTrue(report['graph_feature_term_budget_unchanged'])
+        self.assertTrue(report['native_effective_frequency_readback_still_required'])
+
+    def test_roundtrip_restores_the_entire_actual_job(self):
+        from ..frequency_comparison import retime_declared_cold_job
+        source = declare_job(self.original, 'Rs-quarter-20k/roundtrip', factor())
+        high, _ = retime_declared_cold_job(source, 20000, source['configuration']['run_id'])
+        restored, _ = retime_declared_cold_job(high, 2000, source['configuration']['run_id'])
+        self.assertEqual(restored, source)
+        self.assertEqual(high['configuration']['composite_measurement']['maximum_total_primary_bytes'],
+                         10*source['configuration']['composite_measurement']['maximum_total_primary_bytes'])
+
+    def test_unknown_clocks_and_inconsistent_sampling_contract_are_refused(self):
+        from ..frequency_comparison import retime_declared_cold_job
+        source = declare_job(self.original, 'Rs-quarter-20k/refused', factor())
+        for frequency in (True, 1999, 4000, 20000.0):
+            with self.subTest(frequency=frequency), self.assertRaises((AssertionError, EvidenceError)):
+                retime_declared_cold_job(source, frequency, source['configuration']['run_id'])
+        damaged = deepcopy(source)
+        damaged['configuration']['maximum_sample_gap'] *= 2
+        damaged['sha256'] = digest({k:v for k,v in damaged.items() if k != 'sha256'})
+        with self.assertRaises((AssertionError, EvidenceError)):
+            retime_declared_cold_job(damaged, 20000, source['configuration']['run_id'])
+
+
+class ResistanceGroupWallBudgetDeclaration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ResistanceBudgetDeclaration.setUpClass()
+        cls.original = ResistanceBudgetDeclaration.original
+
+    def test_only_the_explicit_group_wall_allowance_changes_at_the_same_clock(self):
+        from ..frequency_comparison import retime_declared_cold_job
+        f = dict(factor(), schema_version=2, maximum_group_wall_seconds=18000)
+        old = declare_job(self.original, 'Rs-quarter-20k/group-wall', factor())
+        new = declare_job(self.original, 'Rs-quarter-20k/group-wall', f)
+        old, _ = retime_declared_cold_job(old, 20000, old['configuration']['run_id'])
+        new, _ = retime_declared_cold_job(new, 20000, new['configuration']['run_id'])
+        self.assertEqual(old['configuration']['composite_measurement']['maximum_group_wall_seconds'], 1800)
+        expected = deepcopy(old)
+        expected['configuration']['composite_measurement']['maximum_group_wall_seconds'] = 18000
+        expected['sha256'] = digest({k:v for k,v in expected.items() if k != 'sha256'})
+        self.assertEqual(new, expected)
+
+    def test_noop_shorter_unbounded_or_global_budget_exceeding_group_is_rejected(self):
+        for value in (True, 0, 1800, 1799, 61201, float('inf'), float('nan')):
+            with self.subTest(value=value), self.assertRaises(EvidenceError):
+                declare_job(self.original, 'Rs-quarter-20k/group-invalid',
+                    dict(factor(), schema_version=2, maximum_group_wall_seconds=value))
+
+    def test_legacy_schema_cannot_silently_change_group_time(self):
+        with self.assertRaises(EvidenceError):
+            declare_job(self.original, 'Rs-quarter-20k/legacy-invalid',
+                dict(factor(), maximum_group_wall_seconds=18000))

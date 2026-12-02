@@ -6454,11 +6454,13 @@ template<class Learner> void NativeTerminalRestore(TerminalFixtureKind kind,int 
         false,2,true,2,1,false,className);
     if(withCapacitance) {NativeCapacitanceCorrection correction;ASSERT_NO_FATAL_FAILURE(PrepareCapacitanceTransfer(rig,correction));}
     // This fixture must observe an actual unmeasured edit before forcing the
-    // real deadline. Windows A1 exhausted10s before that precondition; C0 also
-    // serializes a native witness per trial. Use the existing30s C0 allowance
-    // for both engineering fixtures; preserve model-time/edit budgets and
-    // scientific tolerances.
-    auto plan=TrainingPlan(rig);plan.maximumWallSeconds=30.;plan.maximumModelSeconds=20.;
+    // real deadline. The owned-C0 cases also serialize a native witness per
+    // trial: on the immutable Linux SDK, both serial and four-way runs spent
+    // the30s allowance on references and the first measured candidate, before
+    // reaching that precondition. Bound their preparation separately; keep the
+    // actual-edit assertion, real deadline, finalization/model/edit budgets and
+    // scientific tolerances. This is a fixture limit, not a Train default.
+    auto plan=TrainingPlan(rig);plan.maximumWallSeconds=withCapacitance?120.:30.;plan.maximumModelSeconds=20.;
     plan.terminalSelection=NativeTerminalSelectionPolicy{30.};
     plan.recordCapacitanceHistory=withCapacitance;
     plan.protocol.peakSelection=plan.probe.specification.peakSelection=PeakSelectionPolicy::AssignedBurstWave;

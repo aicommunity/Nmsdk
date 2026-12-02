@@ -53,18 +53,34 @@ def catalogue_cases(catalogue):
     return result
 
 
+def restoration_policy(request):
+    """Keep legacy pruning explicit; recovered archives can retain every byte."""
+    from .portable_primary import ALIAS_ADAPTER,RETAIN_ALIASES
+    version=request.get('schema_version')
+    require(type(version)is int and version in (1,2,3),'data2_gallery_request_schema')
+    if version in (1,2):
+        require('restoration_compatibility'not in request,'data2_gallery_legacy_restoration_override')
+        return ALIAS_ADAPTER
+    policy=request.get('restoration_compatibility')
+    require(type(policy)is str and policy in (ALIAS_ADAPTER,RETAIN_ALIASES),
+        'data2_gallery_explicit_restoration_policy')
+    require(request.get('reused_restoration')is None,'data2_gallery_explicit_policy_requires_fresh_restore')
+    return policy
+
+
 def run(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     require(sys.platform=='linux' and B==Path('/media/user/Data/TimeLearnerRefactor') and C==B/'requests'/q['job_id'] and
         A.is_relative_to(B) and not O.exists() and q['kind']in ('timelearner_Data2_closed32_independent_gallery',
-            'timelearner_Data2_closed_orders_independent_gallery') and q['schema_version']in(1,2),
+            'timelearner_Data2_closed_orders_independent_gallery') and q['schema_version']in(1,2,3),
         'data2_gallery_owned_scope')
+    restoration_mode=restoration_policy(q)
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.external_archive import _data_root,resolve
     from Scripts.StructTrain.TimeLearner.runtime import file_record
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot,_allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
-    from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle,ALIAS_ADAPTER
+    from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle
     from Scripts.StructTrain.TimeLearner.closed_physical_gallery import prepare
     from Scripts.StructTrain.TimeLearner.recognition_metrics import load_physical_model_data_evaluation
     from Scripts.StructTrain.TimeLearner.trial_response_timing import summarize_trial_timing
@@ -92,7 +108,7 @@ def run(request):
         lease=pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in [(A,'read'),(C,'read'),(O,'write')]],
             ttl_seconds=1200,demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_bytes']))
         reused=q.get('reused_restoration')
-        require((q['schema_version']==1 and reused is None)or(q['schema_version']==2 and type(reused)is dict),
+        require((q['schema_version']in(1,3) and reused is None)or(q['schema_version']==2 and type(reused)is dict),
             'data2_gallery_reuse_schema')
         volume_resources=[dict(path=str(cache),access='write')]
         if reused is not None:
@@ -118,7 +134,7 @@ def run(request):
         require(bundle['expanded_bytes']+q['maximum_gallery_bytes']<=q['maximum_cache_bytes'], 'data2_gallery_restore_allowance')
         restored=cache/'restored'
         if reused is None:
-            restoration=restore_native_bundle(package/'bundle.json',restored,compatibility=ALIAS_ADAPTER)
+            restoration=restore_native_bundle(package/'bundle.json',restored,compatibility=restoration_mode)
         else:
             require(file_record(Path(reused['proof']['path']))==reused['proof'] and
                 file_record(Path(reused['request']['path']))==reused['request'],'data2_gallery_reuse_proof_changed')
@@ -126,7 +142,7 @@ def run(request):
             require(old_request['catalogue']==q['catalogue'] and old.name==old_request['job_id'] and
                 restoration['archive_sha256']==bundle['archive_sha256'] and
                 restoration['archive_members_verified']==len(bundle['members']) and
-                restoration['compatibility']==ALIAS_ADAPTER and restoration['source_archive_modified']is False,
+                restoration['compatibility']==restoration_mode and restoration['source_archive_modified']is False,
                 'data2_gallery_reuse_archive_identity')
             omitted={row['omitted_alias']:row for row in restoration['omitted_redundant_aliases']}
             require(len(omitted)==len(restoration['omitted_redundant_aliases']),'data2_gallery_reuse_duplicate_alias')
@@ -163,9 +179,10 @@ def run(request):
             N=restored/row['native_member_prefix'];spec,observations=load_physical_model_data_evaluation(N/'evaluation.json')
             timings.append(dict(phase=phase,counts=counts,timing=summarize_trial_timing(spec,observations,audit['metrics'])))
         require(preparation['observations']==8*len(rows) and len(timings)==len(rows),'data2_gallery_complete_reanalysis')
-        compatibility=dict(all32_counts_match=True)if len(rows)==32 else {}
+        legacy_counts=dict(all32_counts_match=True)if len(rows)==32 else {}
         write(O/'independent-reader.json',dict(execution='completed',all_logical_members_verified=catalogue['logical_members'],
-            **compatibility,all_declared_counts_match=True,observations=8*len(rows),cases=timings,source_native_ownership_reattested=False,
+            **legacy_counts,all_declared_counts_match=True,observations=8*len(rows),cases=timings,source_native_ownership_reattested=False,
+            restoration_compatibility=restoration['compatibility'],
             original_training_outcome=catalogue['source_training_outcome'],new_Native_calls=0,scientific_verdict=None))
         from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import render
         soma=render(cache/'prepared/sources.json',cache/'soma-figures',matplotlib_libs=Path(q['plotting_site']),channel_source='soma')
@@ -174,7 +191,8 @@ def run(request):
         guard();require(_source_snapshot(A,q['actor_commit'])==before,'data2_gallery_actor_changed')
         write(O/'terminal.json',dict(execution='completed',independent_primary_readback=True,observations=8*len(rows),
             soma_figures=len(soma['figures']),LT_figures=len(lt['figures']),cache=str(cache),catalogue=q['catalogue'],
-            original_training_outcome=catalogue['source_training_outcome'],**compatibility,all_declared_counts_match=True,
+            original_training_outcome=catalogue['source_training_outcome'],**legacy_counts,all_declared_counts_match=True,
+            restoration_compatibility=restoration['compatibility'],
             visually_reviewed=False,new_Native_calls=0,scientific_verdict=None))
     except BaseException as e:write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),monitor_errors=errors,new_Native_calls=0));raise
     finally:

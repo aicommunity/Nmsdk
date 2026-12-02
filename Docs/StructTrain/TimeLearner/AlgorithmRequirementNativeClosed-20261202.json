@@ -1,0 +1,708 @@
+{
+  "kind": "timelearner_closed_requirement_gate_and_serial_diagnostic",
+  "schema_version": 1,
+  "UTC": "2026-12-02T03:03:06.319484+00:00",
+  "production_junit_audit": {
+    "UTC": "2026-12-02T03:02:24.569297+00:00",
+    "kind": "timelearner_exact_closed_native_junit_audit",
+    "schema_version": 1,
+    "jobs": [
+      {
+        "job": "Jump12-algorithm-requirements836-parallel4-20261202",
+        "terminal": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/terminal.json",
+          "sha256": "4a961a3331cd73c362351244099e1018de0cc75b0ede756f9052ebeb8953e5f5",
+          "size": 11242
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/requests/Jump12-algorithm-requirements836-parallel4-20261202/request.json",
+          "sha256": "80897ecbdc2cea188c0a3b0e0f04dcfc95554276c2c03414b0fce9f9b9a028f8",
+          "size": 66546
+        },
+        "concurrency": 4,
+        "groups": [
+          {
+            "name": "capacitance_and_integration-0",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "ac748f4df1c5e2e3d3a939a5d400aadc7aa2db17123cd93277c2712a5786da9f"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-0/gate/native.xml",
+              "sha256": "ac748f4df1c5e2e3d3a939a5d400aadc7aa2db17123cd93277c2712a5786da9f",
+              "size": 22322
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-0/gate/result.json",
+              "sha256": "e230ed3242f61597aa2482b143478cacaf35fa0be24eab61efdb3d04564a61c3",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "capacitance_and_integration-1",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "2a1e476d2e6b43b8b32e973574b9e39060a0ee549dcc1e73a77a136f0a3ef444"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-1/gate/native.xml",
+              "sha256": "2a1e476d2e6b43b8b32e973574b9e39060a0ee549dcc1e73a77a136f0a3ef444",
+              "size": 21624
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-1/gate/result.json",
+              "sha256": "d6b5eb0487a5e76d3f0d979893a0cfbd7e254a451e27bd343291c78f92e20870",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "observations-0",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "29432960afde7d26e33070d14bec6924986d264ed924cd6723de5adda67a043e"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-0/gate/native.xml",
+              "sha256": "29432960afde7d26e33070d14bec6924986d264ed924cd6723de5adda67a043e",
+              "size": 23092
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-0/gate/result.json",
+              "sha256": "039e396d388f1b2ba9496d26e50d8ce29e8d30dea208423999642e59e3ce8242",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "observations-1",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "e910765da3fa4585b05e0d183c1898c7ae48c616d7f1cf004a3263a0196d58a9"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-1/gate/native.xml",
+              "sha256": "e910765da3fa4585b05e0d183c1898c7ae48c616d7f1cf004a3263a0196d58a9",
+              "size": 22578
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-1/gate/result.json",
+              "sha256": "628b9fa194f034a46e575383d6511e04b5503e3a7ec76866cf74fb9ec3462533",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "search-0",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "e861e2b0efd713b04917b0921e60c71b16e442ade3f25de80b8af640c28e680d"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-0/gate/native.xml",
+              "sha256": "e861e2b0efd713b04917b0921e60c71b16e442ade3f25de80b8af640c28e680d",
+              "size": 23663
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-0/gate/result.json",
+              "sha256": "d12c3a0ed505dfb57f4c2615fe734d0a428bf68f2a35f9bb092a441fc7c326dc",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "search-1",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "17c70cff2c77079a12c7fcaf8766a0c3f9177e689aaebe30fbbea31dbfa722f2"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-1/gate/native.xml",
+              "sha256": "17c70cff2c77079a12c7fcaf8766a0c3f9177e689aaebe30fbbea31dbfa722f2",
+              "size": 23606
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-1/gate/result.json",
+              "sha256": "67a9528a228add4cc320c49a116deb52bacb022c967ecc4cbca0c9eb55a20a6c",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "search-2",
+            "junit": {
+              "expected": 49,
+              "observed": 49,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "14a5c157ee4fee3bf2b7fcb48221460713a3077d8f2a6250436b08c13654e6b3"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-2/gate/native.xml",
+              "sha256": "14a5c157ee4fee3bf2b7fcb48221460713a3077d8f2a6250436b08c13654e6b3",
+              "size": 18451
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/search-2/gate/result.json",
+              "sha256": "eeffaa99a7c07a53387aa6ba1c52a02df8fba38105af735283c821e2c107633b",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "observations-3",
+            "junit": {
+              "expected": 42,
+              "observed": 42,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "d096298dc720f466d83ba617a6a249fc8330bff5097742fe5a976bfcd5e894a9"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-3/gate/native.xml",
+              "sha256": "d096298dc720f466d83ba617a6a249fc8330bff5097742fe5a976bfcd5e894a9",
+              "size": 14698
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-3/gate/result.json",
+              "sha256": "96e7ac1f8a8c8c04ce3dc607216eb25ffff41ce5aab943fedbf2d38172f8da7b",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "verification_and_service-0",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "68a7bcd60575c005aee83254e6cefeb88b0c4525c6b4eb1d9163431007c6c8ae"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-0/gate/native.xml",
+              "sha256": "68a7bcd60575c005aee83254e6cefeb88b0c4525c6b4eb1d9163431007c6c8ae",
+              "size": 21586
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-0/gate/result.json",
+              "sha256": "a8065368937b0ad1481ce52c453b14489bcfe014f0c4a229fd5d9f4013aff93f",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "observations-2",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "b8019443ee28e9e2c6c1424c63719a14df2fc49bf2917a76c1e9649f0d2372e9"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-2/gate/native.xml",
+              "sha256": "b8019443ee28e9e2c6c1424c63719a14df2fc49bf2917a76c1e9649f0d2372e9",
+              "size": 21352
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/observations-2/gate/result.json",
+              "sha256": "e84b9b71be32ac3bacfcf4b943917e9667be923a93816dad10ba624ceab7d1b9",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "verification_and_service-3",
+            "junit": {
+              "expected": 42,
+              "observed": 42,
+              "failed_test_ids": [
+                "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored",
+                "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored"
+              ],
+              "assertion_status": "failed",
+              "sha256": "03ba7b9c036ef12dd6d66b33a465ed5c2dc146469c9c4ffb31771235c3407f07"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-3/gate/native.xml",
+              "sha256": "03ba7b9c036ef12dd6d66b33a465ed5c2dc146469c9c4ffb31771235c3407f07",
+              "size": 16118
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-3/gate/result.json",
+              "sha256": "d673b7537bc686e3c05e06c7f7339f4f2a6776198668b28f5ff359cf7a3e4371",
+              "size": 605
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "process_error",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "verification_and_service-1",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "962fd8b88b67b979d652ea220bf4aeb0f0d430672e919c2c039a5ff137ea67a6"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-1/gate/native.xml",
+              "sha256": "962fd8b88b67b979d652ea220bf4aeb0f0d430672e919c2c039a5ff137ea67a6",
+              "size": 21505
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-1/gate/result.json",
+              "sha256": "732db85ae3f992c3d6f822c6deec7a502f78cca00463c201c9631f11e38e1fb7",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "verification_and_service-2",
+            "junit": {
+              "expected": 64,
+              "observed": 64,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "369d0a5011d960d08b767751933f64caee2686591e10f6715af5d9e2eac01eb0"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-2/gate/native.xml",
+              "sha256": "369d0a5011d960d08b767751933f64caee2686591e10f6715af5d9e2eac01eb0",
+              "size": 22056
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/verification_and_service-2/gate/result.json",
+              "sha256": "f1e3380199456bea55175adb391b0adaf39552756acc2af0f15d4f76d15eb255",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "capacitance_and_integration-2",
+            "junit": {
+              "expected": 63,
+              "observed": 63,
+              "failed_test_ids": [],
+              "assertion_status": "passed",
+              "sha256": "1caf280df713b1e3303783158bc7d53fb2fb4e9058f3023d29fab60177214b0d"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-2/gate/native.xml",
+              "sha256": "1caf280df713b1e3303783158bc7d53fb2fb4e9058f3023d29fab60177214b0d",
+              "size": 21485
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-2/gate/result.json",
+              "sha256": "020796ab79b7ad04f1d9e292a1790d0a17a00a5c325223d3a9bee8589c1b7f8b",
+              "size": 440
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "completed",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          }
+        ],
+        "expected_total": 836,
+        "observed_total": 836,
+        "failed_ids": [
+          "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored",
+          "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored"
+        ],
+        "scientific_Train": false
+      },
+      {
+        "job": "Jump12-terminal-C-restore-serial-two-20261202",
+        "terminal": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/terminal.json",
+          "sha256": "3be6dd7eb3f9b99c3f6a23c89c32088d960e8432874fda63338253fda38b8fec",
+          "size": 1857
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/requests/Jump12-terminal-C-restore-serial-two-20261202/request.json",
+          "sha256": "fa5902e36587ebbf4f328979ee765b866389e2b56e52afccbea6a25517c50771",
+          "size": 2602
+        },
+        "concurrency": 1,
+        "groups": [
+          {
+            "name": "classic-capacitance",
+            "junit": {
+              "expected": 1,
+              "observed": 1,
+              "failed_test_ids": [
+                "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored"
+              ],
+              "assertion_status": "failed",
+              "sha256": "52466307477c702b79260fa9372b2fb59e31f509a5bacb45fa48081f7122fdc6"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/classic-capacitance/gate/native.xml",
+              "sha256": "52466307477c702b79260fa9372b2fb59e31f509a5bacb45fa48081f7122fdc6",
+              "size": 1226
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/classic-capacitance/gate/result.json",
+              "sha256": "ec78bd4340bf3e58656ac5ee3ec6c9d40c46611e56958295adf7d2c504e8815c",
+              "size": 525
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "process_error",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          },
+          {
+            "name": "branch-capacitance",
+            "junit": {
+              "expected": 1,
+              "observed": 1,
+              "failed_test_ids": [
+                "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored"
+              ],
+              "assertion_status": "failed",
+              "sha256": "d1f0d2dacd91bf317cd0b6e125d5a71bdb8b0841e7138f95f1c7dc9d902ae66d"
+            },
+            "junit_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/branch-capacitance/gate/native.xml",
+              "sha256": "d1f0d2dacd91bf317cd0b6e125d5a71bdb8b0841e7138f95f1c7dc9d902ae66d",
+              "size": 1225
+            },
+            "result_record": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/branch-capacitance/gate/result.json",
+              "sha256": "9e7867ca6a57ac7bf26bd7ae6c43521d598c8fcf562de8b0ef9da480f9f03372",
+              "size": 524
+            },
+            "runtime_capture": "loaded_files_captured",
+            "process_execution": "process_error",
+            "assertion_failure_is_not_incomplete_observation": true,
+            "closure": {
+              "controller/contained": true,
+              "gate/process/contained": true
+            }
+          }
+        ],
+        "expected_total": 2,
+        "observed_total": 2,
+        "failed_ids": [
+          "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored",
+          "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored"
+        ],
+        "scientific_Train": false
+      }
+    ],
+    "new_Native_calls": 0
+  },
+  "serial_diagnostic_declaration": {
+    "request": {
+      "actor": "/home/user/Nmsdk-experiments/operators/algorithm-requirements-7f6a752b1c2d-20261202",
+      "actor_commit": "7f6a752b1c2d8aba0f3915ca2565371db77cc169",
+      "base": "/home/user/Nmsdk-experiments",
+      "bootstrap_actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+      "cmake_cache": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/baseline/build/CMakeCache.txt",
+      "cmake_cache_record": {
+        "path": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/baseline/build/CMakeCache.txt",
+        "sha256": "028f2893bd5509c2e2e00ca4c9a82796f5db0f81631a7cc00cfde95d0fdf5fbd",
+        "size": 78188
+      },
+      "concurrency": 1,
+      "controller_memory_bytes": 2147483648,
+      "full_plan_matrix_accepted": false,
+      "groups": {
+        "classic-capacitance": {
+          "role": "closed_parallel_failure_isolation",
+          "expected_test_ids": [
+            "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored"
+          ]
+        },
+        "branch-capacitance": {
+          "role": "closed_parallel_failure_isolation",
+          "expected_test_ids": [
+            "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored"
+          ]
+        }
+      },
+      "job_id": "Jump12-terminal-C-restore-serial-two-20261202",
+      "kind": "timelearner_prebuilt_native_gate_cohort",
+      "maximum_campaign_seconds": 1800,
+      "maximum_output_bytes": 1073741824,
+      "minimum_free_bytes": 34359738368,
+      "native_memory_bytes": 2684354560,
+      "native_wall_seconds": 600,
+      "new_scientific_Train": false,
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/test-runtime.json",
+        "sha256": "857889c980bd6f486d968e45c142bad3acdb1516a9d219342368cb8d12c4341d",
+        "size": 12722
+      },
+      "schema_version": 1,
+      "selected_test_count": 2,
+      "source_root": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202",
+      "total_registered_tests": 2409,
+      "unit": "timelearner-Jump12-terminal-C-restore-serial-two-20261202",
+      "worker_memory_bytes": 536870912,
+      "worker_sha256": "648456f77367e89bda59c90c65e488d1d70a78993c48e2c4a9be7fb1997da701",
+      "original_parallel_result": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/terminal.json",
+        "size": 11242,
+        "sha256": "4a961a3331cd73c362351244099e1018de0cc75b0ede756f9052ebeb8953e5f5"
+      },
+      "diagnostic_scope": "Two failed preconditions from the closed four-way cohort; identical SDK and test body. Serial admission only, no scientific Train.",
+      "original_cohort_not_relabelled": true
+    },
+    "launch": {
+      "control_commit": "41fe00abcfb0e3ce5009e8b8546e3bf785957859",
+      "request_sha256": "fa5902e36587ebbf4f328979ee765b866389e2b56e52afccbea6a25517c50771",
+      "unit": "timelearner-Jump12-terminal-C-restore-serial-two-20261202",
+      "state": "MainPID=3191213\nActiveState=active\nSubState=running\nInvocationID=3f69207fd50d4524acae4b4733ca579b\n"
+    }
+  },
+  "serial_diagnostic_result": {
+    "UTC": "2026-12-02T03:01:13.631003+00:00",
+    "state": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+    "files": {
+      "progress.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/progress.json",
+          "size": 99,
+          "sha256": "42d6e20f0b77006462a61b0cffb6f166874cd399dc2399c9c96439229613bf05"
+        },
+        "value": {
+          "completed_groups": 2,
+          "declared_groups": 2,
+          "completed_tests": 2,
+          "parallel_limit": 1
+        }
+      },
+      "terminal.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/terminal.json",
+          "size": 1857,
+          "sha256": "3be6dd7eb3f9b99c3f6a23c89c32088d960e8432874fda63338253fda38b8fec"
+        },
+        "value": {
+          "execution": "completed",
+          "validity": "valid",
+          "groups": [
+            {
+              "group": "classic-capacitance",
+              "execution": "completed",
+              "assertion_status": "failed",
+              "tests": 1,
+              "result": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/classic-capacitance/gate/result.json",
+                "sha256": "ec78bd4340bf3e58656ac5ee3ec6c9d40c46611e56958295adf7d2c504e8815c",
+                "size": 525
+              },
+              "junit": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/classic-capacitance/gate/native.xml",
+                "sha256": "52466307477c702b79260fa9372b2fb59e31f509a5bacb45fa48081f7122fdc6",
+                "size": 1226
+              },
+              "private_runtime_unchanged": true,
+              "all_native_groups_closed": true
+            },
+            {
+              "group": "branch-capacitance",
+              "execution": "completed",
+              "assertion_status": "failed",
+              "tests": 1,
+              "result": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/branch-capacitance/gate/result.json",
+                "sha256": "9e7867ca6a57ac7bf26bd7ae6c43521d598c8fcf562de8b0ef9da480f9f03372",
+                "size": 524
+              },
+              "junit": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/branch-capacitance/gate/native.xml",
+                "sha256": "d1f0d2dacd91bf317cd0b6e125d5a71bdb8b0841e7138f95f1c7dc9d902ae66d",
+                "size": 1225
+              },
+              "private_runtime_unchanged": true,
+              "all_native_groups_closed": true
+            }
+          ],
+          "tests": 2,
+          "assertion_status": "failed",
+          "original_runtime_and_sources_unchanged": true,
+          "aggregate_memory_bytes": 5368709120,
+          "all_python_and_native_groups_closed": true,
+          "scientific_training_result": false,
+          "full_plan_matrix_accepted": false
+        }
+      }
+    },
+    "groups": [
+      {
+        "name": "classic-capacitance",
+        "tests": 1,
+        "failures": [
+          {
+            "id": "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored",
+            "message": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202/Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp:6514\nValue of: sawUnmeasuredEdit\n  Actual: false\nExpected: true\nnative_training_time_budget_exhausted"
+          }
+        ],
+        "skipped": 0,
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/classic-capacitance/gate/native.xml",
+          "size": 1226,
+          "sha256": "52466307477c702b79260fa9372b2fb59e31f509a5bacb45fa48081f7122fdc6"
+        },
+        "closed": {
+          "controller/contained": true,
+          "gate/process/contained": true
+        }
+      },
+      {
+        "name": "branch-capacitance",
+        "tests": 1,
+        "failures": [
+          {
+            "id": "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored",
+            "message": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202/Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp:6514\nValue of: sawUnmeasuredEdit\n  Actual: false\nExpected: true\nnative_training_time_budget_exhausted"
+          }
+        ],
+        "skipped": 0,
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-terminal-C-restore-serial-two-20261202/branch-capacitance/gate/native.xml",
+          "size": 1225,
+          "sha256": "d1f0d2dacd91bf317cd0b6e125d5a71bdb8b0841e7138f95f1c7dc9d902ae66d"
+        },
+        "closed": {
+          "controller/contained": true,
+          "gate/process/contained": true
+        }
+      }
+    ],
+    "reserved": {
+      "disk_bytes": 0,
+      "memory_bytes": 0,
+      "slots": 0
+    },
+    "new_scientific_Train": false
+  },
+  "original_failures": [
+    {
+      "id": "NativeTerminalSelection.ClassicCapacitanceStateAndWaveformAreRestored",
+      "message": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202/Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp:6514\nValue of: sawUnmeasuredEdit\n  Actual: false\nExpected: true\nnative_training_time_budget_exhausted"
+    },
+    {
+      "id": "NativeTerminalSelection.BranchCapacitanceStateAndWaveformAreRestored",
+      "message": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202/Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp:6514\nValue of: sawUnmeasuredEdit\n  Actual: false\nExpected: true\nnative_training_time_budget_exhausted"
+    }
+  ],
+  "expected": 836,
+  "observed": 836,
+  "passed": 834,
+  "failed": 2,
+  "skipped": 0,
+  "all_groups_closed": true,
+  "original_assertion_status": "failed",
+  "serial_assertion_status": "failed",
+  "causal_parallelism_effect_proven": false,
+  "new_scientific_Train": false,
+  "whole_plan_matrix_accepted": false,
+  "whole_phase7_accepted": false,
+  "scientific_verdict": null
+}

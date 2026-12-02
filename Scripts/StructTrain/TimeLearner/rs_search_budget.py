@@ -19,9 +19,11 @@ def declare_job(original, run_id, factor):
     from .native_pipeline_worker import validate_job
 
     validate_job('train', original)
-    require(type(factor) is dict and set(factor) == FIELDS and
+    require(type(factor) is dict and
+            ((factor.get('schema_version') == 1 and set(factor) == FIELDS) or
+             (factor.get('schema_version') == 2 and set(factor) == FIELDS | {'maximum_group_wall_seconds'})) and
             factor['kind'] == 'timelearner_resistance_search_budget' and
-            type(factor['schema_version']) is int and factor['schema_version'] == 1,
+            type(factor['schema_version']) is int and factor['schema_version'] in (1, 2),
             'rs_budget_factor_schema')
     require(type(run_id) is str and re.fullmatch('[A-Za-z][A-Za-z0-9_/-]{1,119}', run_id),
             'rs_budget_run_identity')
@@ -48,12 +50,18 @@ def declare_job(original, run_id, factor):
     require(config['maximum_wall_seconds'] <= values['maximum_wall_seconds'] <= 72000 and
             measurement['maximum_total_primary_bytes'] <= values['maximum_total_primary_bytes'] <= 1024**3,
             'rs_budget_wall_or_primary_allowance')
+    if factor['schema_version'] == 2:
+        require(type(factor['maximum_group_wall_seconds']) is int and
+                measurement['maximum_group_wall_seconds'] < factor['maximum_group_wall_seconds'] <= values['maximum_wall_seconds'],
+                'rs_budget_group_wall_allowance')
     result = deepcopy(original); declared = result['configuration']
     declared['run_id'] = run_id
     declared['search']['maximum_candidates_per_input'] = candidates
     declared['search']['maximum_probes'] = probes
     declared['maximum_wall_seconds'] = values['maximum_wall_seconds']
     declared['composite_measurement']['maximum_total_primary_bytes'] = values['maximum_total_primary_bytes']
+    if factor['schema_version'] == 2:
+        declared['composite_measurement']['maximum_group_wall_seconds'] = factor['maximum_group_wall_seconds']
     result['sha256'] = digest({k: v for k, v in result.items() if k != 'sha256'})
     validate_job('train', result)
     return result
