@@ -404,7 +404,28 @@
       "complete_primary_catalogue_pending": true,
       "recognition_evidence": "../../ScientificParallelCheckpoint-20261201-late.json",
       "recognition_evidence_key": "BranchNs_recognition.cases.tau_h0_cquarter",
-      "cadence32_execution": "running; results not inferred from source matrix"
+      "cadence32_execution": "running; results not inferred from source matrix",
+      "cadence32": {
+        "source": "../../BranchNsQuarterCadence32Complete-20261202.json",
+        "recorded_cases": 32,
+        "observations": 256,
+        "long_reset_and_long_preserve_and_short_reset_counts": {
+          "TP": 1,
+          "FP": 2,
+          "FN": 0,
+          "TN": 5
+        },
+        "short_preserve_FP_histogram": {
+          "3": 2,
+          "4": 6
+        },
+        "short_preserve_early_target_conditions": 7,
+        "target_early_latency_from_last_input_seconds": -0.24,
+        "target_late_latency_from_last_input_seconds": 0.0025,
+        "archive_published": false,
+        "independent_primary_reader_complete": false,
+        "figures_built": false
+      }
     }
   ],
   "figure_requirements_per_case": {
