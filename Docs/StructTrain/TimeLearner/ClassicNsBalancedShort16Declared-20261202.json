@@ -290,5 +290,53 @@
         "completed_cases": 0
       }
     }
+  },
+  "actual_committed_declaration_readback": {
+    "UTC": "2026-12-02T18:27:45.084049+00:00",
+    "job": "classic-ns-balanced-short16-worker4-20261202-r2",
+    "declared_cases": {
+      "path": "/home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202-r2/declared-cases.json",
+      "size": 356387,
+      "sha256": "6fb5b5b2baa56fe15c87ff068e84f9f85ff3fd09766c81efd16605f1f3d24488"
+    },
+    "request": {
+      "path": "/home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202-r2/request.json",
+      "size": 3489,
+      "sha256": "ae85832482026c8d92f7eaea585ad2e9c8f322b52c3207acab32357b2e0bb56f"
+    },
+    "control_HEAD": "5464ad0e2dfe23b5a38234c7e51a621d423b7954",
+    "case_conditions": {
+      "reset-0": "208ee4573fa92250629e048260bf3ffcb48b18788481c42a51b154b84d184b5b",
+      "reset-1": "2b8c93e8ea42256bf47c602e8f1e14a21aef48d432b03c3c7c63e1ece17c60a1",
+      "reset-2": "bc81f45a545271fb0084f7fd80755775f6fe6f92d95cdbe5846e68bd31d2f713",
+      "reset-3": "5771578ff33b56616f6c6663b93f674a9ac1958fa0713ccdccebc79f9a7b4119",
+      "reset-4": "9a7ae3f97ad7aaab39c25284e5d2fa32be3551706b15541bbb140a01144a827e",
+      "reset-5": "75c9c7d18d42fb71df9e5ffa37b0dc5c6d2848c4471198d83bd0a36ca7c8e72a",
+      "reset-6": "c827e48aa66c9de01573ba038a977364a2e6deac95d0bce054934acc557b5bb9",
+      "reset-7": "2eb15bd593cb6779974b85045ab3d956a873dcecaa4fa51ac75589766580a269",
+      "preserve-0": "6ec5fabb143d73eaf825a3009c7f167776d27826402aa6cc8b035465cc2c6d5f",
+      "preserve-1": "e429dffb15c1c38dff099963931969aa85ae312ac21e3b7fdf31e114ac074e53",
+      "preserve-2": "2e1a82330b347bbe3030b2c1b0673028c235660f91f05986dc0b76a633cf2ebf",
+      "preserve-3": "722d0334bc72f214637e8671d4740195451dc91f44fca8858c5845c2901f31f3",
+      "preserve-4": "0735eea78d176fecab4d1f0b319579b008b24edaa80e344a5c13fb8328c19c49",
+      "preserve-5": "59490560b14057a046e1ea04549f21e6d81ba88ee1a313127507bf7e51c358e8",
+      "preserve-6": "916e25da552adca3f2e99c57c0848975b44a4de16530cfd743edebec8fd6ec19",
+      "preserve-7": "8011fd67e75ef032856d88215f3d1da1416bc32a16204e5a150099af7a147ecb"
+    },
+    "source_model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+    "threshold": 0.013793543688814955,
+    "concurrency": 1,
+    "aggregate_memory_bytes": 10737418240,
+    "unit": "MainPID=412957\nActiveState=active\nInvocationID=7ba14ba028d545dda7172737cac9184b\n",
+    "progress": {
+      "UTC": "2026-12-02T18:06:47.902506+00:00",
+      "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-ns-balanced-short16-worker4-20261202-r2",
+      "phase": "starting-declared-parallel-wave",
+      "completed_cases": 1,
+      "parallel_limit": 1
+    },
+    "result_files": [
+      "reset-0-result.json"
+    ]
   }
 }
