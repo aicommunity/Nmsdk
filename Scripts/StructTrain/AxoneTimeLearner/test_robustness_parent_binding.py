@@ -3,9 +3,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bind_robustness_batches as p
 from robustness_batch_reader import declaration
 
