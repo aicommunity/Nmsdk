@@ -1,0 +1,141 @@
+{
+  "kind": "timelearner_script_migration_corpus_362_server_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-02T04:40:50.940062+00:00",
+  "source_root": "3fa677c5f63f710c19d5c19abfcf536954e1561d",
+  "source_record_set_sha256": "2b3bec25a21a1986f586f24f993d12ce08ca16bab7c8164122c9656514b15251",
+  "manifest_blob": "7aa8d027a491a3704d76485c993a966d716c59b0",
+  "control": {
+    "request": {
+      "actor": "/home/user/Nmsdk-experiments/operators/migration362-cli-3fa677c5f63f-20261202-complete402",
+      "actor_commit": "3fa677c5f63f710c19d5c19abfcf536954e1561d",
+      "base": "/home/user/Nmsdk-experiments",
+      "bootstrap_actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+      "expected_source_records": 362,
+      "job_id": "Jump12-migration362-Bin402-metadata-complete-20261202",
+      "kind": "timelearner_Git_only_production_migration_CLI_acceptance",
+      "maximum_output_bytes": 268435456,
+      "maximum_wait_seconds": 86400,
+      "schema_version": 1,
+      "unit": "timelearner-Jump12-migration362-Bin402-metadata-complete-20261202",
+      "whole_migration_attested": false,
+      "worker_sha256": "133059f4ac1596a311e6c4602ea03ce245d2e5c77019cb2a6fe7b08887bb2bf3",
+      "diagnostic_scope": "Original362 production CLI corpus with the missing Bin402 commit/tree metadata and its one recorded script blob. Original failed fixtures retained. No old scripts or Native executed.",
+      "controller_memory_bytes": 536870912,
+      "child_memory_bytes": 536870912,
+      "host_aggregate_memory_bytes": 1073741824
+    },
+    "launch": {
+      "control_commit": "526458a46dbe31eeb7acd4c62c389eefe95d13ec",
+      "request_sha256": "108f9cc410b7ac67ba4e8e098bdb2155b1a5b4e88315bbe9d5ab45ee142d89bd",
+      "unit": "timelearner-Jump12-migration362-Bin402-metadata-complete-20261202",
+      "state": "MainPID=3373034\nActiveState=active\nSubState=running\nInvocationID=371d620b80c44b02b8a408e082c32cad\n"
+    },
+    "added_packet": {
+      "path": "Bin-402-complete-tree-metadata.pack",
+      "bytes": 505570,
+      "sha256": "43000ad5afdf0daaf524f738cbfd7f80ef8733b4caaffef8cd4477a52cf99dc8"
+    },
+    "added_source": {
+      "commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "trees": 2999,
+      "objects": 3002,
+      "included_script_blobs": [
+        "be634953c9c194aa8ff013b6c23b0780a60d068c"
+      ],
+      "heavy_result_or_binary_blobs_included": false,
+      "history_reachability_walk": false
+    }
+  },
+  "server_reaudit": {
+    "job_id": "Jump12-migration362-Bin402-metadata-complete-20261202",
+    "tests.json": {
+      "file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/tests.json",
+        "sha256": "e298401e166bff2ccbe827200984e3a332480a0fdadb60cd545bb38dabdff2f7",
+        "size": 189
+      },
+      "value": {
+        "testsRun": 1,
+        "expected_tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "source_records_expected": 362,
+        "historical_scripts_executed": false,
+        "new_Native_calls": 0
+      }
+    },
+    "terminal.json": {
+      "file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/terminal.json",
+        "sha256": "5ab632cce3284a988740900be3aab078346ab2841cbbf872cc8c295f04acf9d8",
+        "size": 1749
+      },
+      "value": {
+        "execution": "completed",
+        "source_records_verified": 362,
+        "retired_records": 358,
+        "moved_records": 4,
+        "tests": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/tests.json",
+          "sha256": "e298401e166bff2ccbe827200984e3a332480a0fdadb60cd545bb38dabdff2f7",
+          "size": 189
+        },
+        "positive": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/cli/migration-cli-362/positive.json",
+          "sha256": "78018ac396b51c55e5b81becb2a48bb2dfea60c926f485c5d1d2a202311d6f4d",
+          "size": 203708
+        },
+        "negative": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/cli/migration-cli-362/restored-path-negative.json",
+          "sha256": "796ac4c00e387e6222cf60263dcff5ee75c31cbde91401aca3af1af2dca326ef",
+          "size": 247
+        },
+        "proof": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/cli/migration-cli-362/result.json",
+          "sha256": "a672afeaa86ffe05d3acb2540c72962b743b18bfb475c6488aaaadf16a0424cb",
+          "size": 433
+        },
+        "process_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-migration362-Bin402-metadata-complete-20261202/process/result.json",
+          "sha256": "402c09c01d9637ea8e7ac60740695a91100fecfd35f04813d3045bf08aa1eabb",
+          "size": 1967
+        },
+        "source_root": "3fa677c5f63f710c19d5c19abfcf536954e1561d",
+        "git_metadata_unchanged": true,
+        "archived_scripts_materialized_or_executed": false,
+        "source_record_set_sha256": "2b3bec25a21a1986f586f24f993d12ce08ca16bab7c8164122c9656514b15251",
+        "whole_migration_attested": false,
+        "new_model_execution": false,
+        "scientific_verdict": null
+      }
+    },
+    "terminal_bound_files_verified": {
+      "tests": true,
+      "positive": true,
+      "negative": true,
+      "proof": true,
+      "process_result": true
+    },
+    "child_kernel_limits_verified": true,
+    "child_closed": true,
+    "child_binding": {
+      "kind": "timelearner_contained_binding",
+      "schema_version": 1,
+      "request_sha256": "cfb0148b1833e899520cb22d4c3d1afa691093be2e62e09902a7bcc1270f897a",
+      "unit": "timelearner-e5e0fd2d-b40f-42c8-bf2e-c81db9ece21b.service",
+      "invocation_id": "787e6aafad6b4a76b42082416283ed6b",
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e5e0fd2d-b40f-42c8-bf2e-c81db9ece21b.service",
+      "initial_main_pid": 3373336,
+      "initial_start_ticks": "682056923",
+      "sha256": "190d744bdc0dc9d7b3af70c0fce656d81c33ed34a8f144e1b069d91fb840233e"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "previous_failed_attempts_retained": true,
+  "retired_records": 358,
+  "moved_records": 4,
+  "whole_migration_attested": false,
+  "active_AsymRm_tool_review_pending": true
+}
