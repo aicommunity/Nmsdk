@@ -1,4 +1,4 @@
-"""Measure two actually audited Branch/Ns states, with bounded parallel Test.
+"""Measure one or two actually audited states, with bounded parallel Test.
 
 Native DATA import/threshold edits use the production prepared exporter.
 Baseline, real threshold confirmation and the separate frozen Test each run
@@ -9,6 +9,7 @@ import ctypes
 import gc
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,23 @@ import traceback
 
 
 ROLES=('asymrm_c1nf','tau_h0_cquarter')
+
+def case_roles(q):
+    """Keep the original schema1 pair; schema2 declares one or two cases.
+
+    Names never select a model or topology. Aggregate and child memory limits
+    stay within the accepted two-case worker's resource envelope.
+    """
+    require(type(q.get('schema_version')) is int and type(q.get('cases')) is dict,
+        'audited_pair_recognition_cases')
+    if q.get('schema_version')==1:
+        require(set(q['cases'])==set(ROLES),'audited_pair_recognition_legacy_pair')
+        return ROLES
+    require(type(q.get('schema_version')) is int and q['schema_version']==2
+        and 1<=len(q['cases'])<=2 and all(type(r) is str and
+        re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,31}',r) for r in q['cases']),
+        'audited_pair_recognition_declared_cases')
+    return tuple(q['cases'])
 def load(p):return json.loads(Path(p).read_bytes())
 def require(value,reason):
     if not value:raise ValueError(reason)
@@ -29,8 +47,9 @@ def context(C):
     C=Path(C).resolve(strict=True);q=load(C/'request.json');B=Path(q['base']);A=Path(q['actor']);O=B/'jobs'/q['job_id']
     require(os.name=='nt' and B==Path('D:/Projects/TimeLearnerWorker') and C==B/'controls'/q['job_id']
         and A.is_relative_to(B),'audited_pair_recognition_worker_scope')
-    require(q['kind']=='timelearner_windows_audited_pair_recognition' and q['schema_version']==1
-        and set(q['cases'])==set(ROLES) and q['memory_bytes']==16*1024**3
+    case_roles(q)
+    require(q['kind']=='timelearner_windows_audited_pair_recognition' and q['schema_version'] in (1,2)
+        and q['memory_bytes']==16*1024**3
         and q['child_memory_bytes']==7*1024**3 and q['native_memory_bytes']==4*1024**3
         and q['maximum_output_bytes']==16*1024**3 and q['minimum_free_bytes']==32*1024**3
         and q['maximum_wall_seconds']==43200 and q['native_wall_seconds']==7200,
@@ -55,7 +74,7 @@ def own_job(api,k,name,memory,processes):
 
 
 def evaluation_case(C,role,phase):
-    q,B,A,C,O,kernel_api,record=context(C);require(role in ROLES and phase in ('baseline','confirmation','Test'),
+    q,B,A,C,O,kernel_api,record=context(C);require(role in case_roles(q) and phase in ('baseline','confirmation','Test'),
         'audited_pair_recognition_case_scope')
     api,k=kernel_api();h=own_job(api,k,'Local\\TimeLearnerRecognition-'+q['job_id']+'-'+role+'-'+phase,q['child_memory_bytes'],32)
     P=O/(role+'-'+phase);require(P.is_dir(),'audited_pair_recognition_missing_case_output')
@@ -143,9 +162,14 @@ def run(C):
         try:
             for role,S in sources.items():
                 P=O/(role+'-'+phase);P.mkdir();model=load(S);audit_physical_model_data(model,frozen=True)
+                require(model['configuration']['model']['frequency_hz']==2000 and
+                    next(r['pattern_isi'] for r in patterns if r['label']=='target')==
+                    model['configuration']['model']['initial_isi'],
+                    'audited_pair_recognition_declared_clock_or_target_changed')
                 name=q['job_id']+'/'+role+'/'+phase
                 job=dict(kind='timelearner_native_physical_model_evaluation_job',schema_version=1,
-                    owner_class='NNeuronTimeLearnerBranch',implementation_id=model['implementation_id'],
+                    owner_class=('NNeuronTimeLearnerBranch' if model['configuration']['model']['branch']
+                        else 'NNeuronTimeLearner'),implementation_id=model['implementation_id'],
                     maximum_model_ticks=32032,run_id=name,coverage_policy='per_trial_windows',criterion=CRITERION,
                     trials=[dict(row,run_id=name,trial_id=name+'/'+str(i),duration=2.,maximum_samples=4005,
                         reset_policy='reset_per_trial',record_threshold_potential=True)for i,row in enumerate(patterns)],
@@ -177,17 +201,31 @@ def run(C):
             'audited_pair_recognition_runtime_changed')
         O.mkdir();write(C/'owner.json',dict(pid=os.getpid(),**api.identity(k.GetCurrentProcess())))
         patterns=load(C/'patterns.json');require(len(patterns)==8 and
-            sum(r['label']=='target'for r in patterns)==1 and len({r['sample_id']for r in patterns})==8
+            sum(r['label']=='target'for r in patterns)==1 and sum(r['label']=='foil'for r in patterns)==7
+            and len({r['sample_id']for r in patterns})==8
             and all(r['pattern_hash']==digest(r['pattern_isi'])for r in patterns),'audited_pair_recognition_patterns')
-        write(O/'admission.json',dict(whole_job_limits=api.limits(h),new_Train=False,parallel_evaluation=2,
+        write(O/'admission.json',dict(whole_job_limits=api.limits(h),new_Train=False,parallel_evaluation=len(case_roles(q)),
             native_imports_serialized_by_production_host_lock=True,source_root_commit=q['source_root_commit']))
         sources={}
-        for role in ROLES:
+        for role in case_roles(q):
             src=q['cases'][role]
             for key in ['package','execution','full_audit','audit_terminal']:
                 require(record(src[key]['path'])==src[key],'audited_pair_recognition_bound_source_changed:'+role+':'+key)
             audited=load(src['full_audit']['path']);ex=load(src['execution']['path'])
+            if q['schema_version']==2:
+                from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import live
+                for key in ('process','owner'):
+                    require(record(src[key]['path'])==src[key],'audited_pair_recognition_source_owner_changed')
+                process=load(src['process']['path']);owner=load(src['owner']['path'])
+                completed_audit=load(src['audit_terminal']['path'])
+                require(process['execution']=='completed' and process['all_processes_closed'] and
+                    process['runtime_provenance']=='loaded_files_captured' and not live(api,k,owner) and
+                    completed_audit['execution']=='completed' and completed_audit['validity']=='valid' and
+                    completed_audit['full_primary_audit']==src['full_audit'] and
+                    completed_audit['original_model_revision']==src['model_revision'],
+                    'audited_pair_recognition_source_not_closed_and_audited')
             require(audited['training_audit']['package_digest_verified'] and
+                audited['training_audit']['model_revision']==ex['model_revision']==src['model_revision'] and
                 audited['training_outcome']==ex['training_outcome']==src['training_outcome'] and
                 audited['completed_boundary']==ex['completed_boundary']==src['completed_boundary'],
                 'audited_pair_recognition_training_status_changed')
@@ -203,11 +241,14 @@ def run(C):
             proposals[role]=proposal;del job,model;gc.collect()
             if proposal['status']=='candidate':candidates[role]=exports(role,'threshold',S,proposal['threshold'])
         confirmations=cohort('confirmation',candidates)if candidates else{}
-        tests=cohort('Test',candidates)if candidates else{}
+        # A negative calibration keeps the original threshold and still
+        # receives a frozen Test; it must not disappear from the matrix.
+        tests=cohort('Test',{role:candidates.get(role,S)for role,S in sources.items()})
         require(_source_snapshot(A,q['actor_commit'])==before and source_closure(sdk)==rt['source_closure']
             and record(q['runtime']['path'])==q['runtime'],'audited_pair_recognition_context_changed')
         require(all(record(src[key]['path'])==src[key]for src in q['cases'].values()
-            for key in ['package','execution','full_audit','audit_terminal']),
+            for key in ['package','execution','full_audit','audit_terminal']+
+                (['process','owner'] if q['schema_version']==2 else [])),
             'audited_pair_recognition_original_source_changed_after')
         guard();write(O/'terminal.json',dict(execution='completed',baselines=baselines,proposals=proposals,
             confirmations=confirmations,tests=tests,all_native_groups_closed=True,new_Train=False,

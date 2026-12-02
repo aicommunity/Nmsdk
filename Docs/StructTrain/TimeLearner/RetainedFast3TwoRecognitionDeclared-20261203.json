@@ -1,0 +1,118 @@
+{
+  "kind": "timelearner_retained_two_Fast3_recognition_predeclaration",
+  "schema_version": 1,
+  "job_id": "win8-fast3-retained2-recognition-20261203",
+  "requirement": "Finish actual Test of retained states without repeating Train or completed Classic20k evaluation",
+  "worker_path": "Scripts/StructTrain/TimeLearner/windows_audited_pair_recognition.py",
+  "worker_sha256": "e6b069bcd47d5ede8f3c203994cd7adc54307f94a54adf87e848c4ecbad80722",
+  "cases": {
+    "Classic-Rs-2000Hz": {
+      "package": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native\\train_stopped_state.json",
+        "sha256": "1d86472d4be36a5e92f3cac8a9e3a5761602d57f97f837b01a3225a4add7e8ae",
+        "size": 818588774
+      },
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native\\execution.json",
+        "sha256": "b948436016cbc33ff21f2e777a48c576be8cb7a6f00904e69b1fe5c9016f11e5",
+        "size": 194313
+      },
+      "full_audit": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-2000Hz\\full-primary-audit.json",
+        "sha256": "e040e69825232679f3013859463158951e1cd369e51991084f57603960a106b2",
+        "size": 63301
+      },
+      "audit_terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-2000Hz\\result.json",
+        "sha256": "73a1053fd9b966378e559a7b00d4b5ea83654b598e161595031ba7f3d60fc760",
+        "size": 649
+      },
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\process\\result.json",
+        "sha256": "6f8dd4c163a14f6ae64966d17cfcc17836cf5a564ddb879be4a7834b0691596e",
+        "size": 674
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a",
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\process\\owned-process.json",
+        "sha256": "1f462fe9b0a5070efd972c6168d9950f8ad0f8ba4f858d961b21946f34e97649",
+        "size": 389
+      }
+    },
+    "Branch-Rs-2000Hz": {
+      "package": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native\\train_stopped_state.json",
+        "sha256": "30126424458ff773d29566f023176ba21bb5094c414ac21834bb0d7e93a1dc60",
+        "size": 113035413
+      },
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native\\execution.json",
+        "sha256": "dcd5c20d8d5bd5a790ca93b507ce6529b95d4eb90806b1efede92ab542cdfe67",
+        "size": 235392
+      },
+      "full_audit": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Branch-Rs-2000Hz\\full-primary-audit.json",
+        "sha256": "f0a683f54998e8deb3645b3f39f318ce6e4df0e015fb3f1c17a8d1b9f87aeee9",
+        "size": 75853
+      },
+      "audit_terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Branch-Rs-2000Hz\\result.json",
+        "sha256": "3983e9b2c66804e2d6c0c482982e4559965be95e03040ed7b943f9e047d38f42",
+        "size": 648
+      },
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\process\\result.json",
+        "sha256": "4b4ff3f532242a1e4ae21ddba2d261406b690f1d1ddd32a6b3f72063c59d46b5",
+        "size": 674
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\process\\owned-process.json",
+        "sha256": "60fb8e3e6eadb1bc62ecad6675969ef677e8f124eb15c5ba4abab2911d502cb1",
+        "size": 389
+      }
+    }
+  },
+  "runtime": {
+    "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-20261203\\native-runtime.json",
+    "size": 22120,
+    "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42"
+  },
+  "prior_runtime": {
+    "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\runtime.json",
+    "sha256": "5cfa629d84f79bbc80f723cce762efb6307659a5152b55799996e71657796db0",
+    "size": 22110
+  },
+  "patterns_sha256": "dbec5ed9168ed3777f522129393539000fb6cad8fe5df1c954da5229a5724b18",
+  "new_Train": false,
+  "protocol": "Historical Same-Matrix; reset per trial; eight complete two-second windows; fixed Test threshold",
+  "limits": {
+    "memory_bytes": 17179869184,
+    "child_memory_bytes": 7516192768,
+    "native_memory_bytes": 4294967296,
+    "maximum_output_bytes": 17179869184,
+    "minimum_free_bytes": 34359738368,
+    "maximum_wall_seconds": 43200,
+    "native_wall_seconds": 7200
+  },
+  "acceptance": [
+    "same original outcome and source package bytes",
+    "native DATA import and identity conversion roundtrip",
+    "eight complete high-threshold baseline observations",
+    "declared Same-Matrix threshold proposal",
+    "real confirmation if a threshold candidate exists",
+    "separate frozen Test, also when calibration is negative",
+    "unchanged frozen model/threshold and all owned processes closed",
+    "external primary archive, independent reader and readable Soma/LT figures"
+  ],
+  "deferred_completed_case": {
+    "case": "Classic-Rs-20000Hz",
+    "reason": "actual confirmation and frozen Test already accepted; 1TP/6FP/1TN",
+    "report": "LargeObservationCalibration-20261130.ru.md"
+  },
+  "state": "prepared_not_launched"
+}

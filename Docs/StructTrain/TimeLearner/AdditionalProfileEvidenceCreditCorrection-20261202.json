@@ -261,5 +261,46 @@
     "does_not_create_new_scientific_result": true
   },
   "repeat_existing_tests_for_this_gap_again": false,
-  "full_scientific_matrix_complete": false
+  "full_scientific_matrix_complete": false,
+  "supplementary_archive": {
+    "catalogue": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-02\\Win14-supplementary-profile-native14-primary-20261202.json",
+      "sha256": "c52ccb5904c9bda94acc644c4a5045e0ab61c562dacb8483aa37ff6c73b4a2ff",
+      "size": 1336
+    },
+    "catalogue_object": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1336,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c5/c52ccb5904c9bda94acc644c4a5045e0ab61c562dacb8483aa37ff6c73b4a2ff",
+      "schema_version": 1,
+      "sha256": "c52ccb5904c9bda94acc644c4a5045e0ab61c562dacb8483aa37ff6c73b4a2ff"
+    },
+    "compressed_bytes": 1268180,
+    "execution": "completed",
+    "expanded_bytes": 19287317,
+    "members": 157,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 29683,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/7e/7e29443f75ed6230dca912400ffd9da153f4cc7e36f2902b67126db6484e67ca",
+        "schema_version": 1,
+        "sha256": "7e29443f75ed6230dca912400ffd9da153f4cc7e36f2902b67126db6484e67ca"
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 1268180,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/77/7700f0320784f1fd02b526498c70a963bc6a0d167569a2034b5134645431ec60",
+        "schema_version": 1,
+        "sha256": "7700f0320784f1fd02b526498c70a963bc6a0d167569a2034b5134645431ec60"
+      }
+    },
+    "scientific_verdict": null,
+    "sources_deleted": false,
+    "validity": "valid"
+  }
 }
