@@ -6,6 +6,7 @@ It never changes or deletes sources and never acquires the native host lock.
 """
 from pathlib import Path
 import ctypes
+import importlib.util
 import json
 import os
 import re
@@ -28,7 +29,7 @@ def validate_request(q):
               'catalogue_relative_path', 'memory_bytes', 'maximum_output_bytes',
               'maximum_archive_bytes', 'maximum_source_bytes',
               'minimum_free_bytes', 'minimum_archive_free_bytes',
-              'minimum_data2_free_bytes', 'maximum_wall_seconds'}
+              'minimum_data2_free_bytes', 'maximum_wall_seconds', 'archive_policy'}
     require(type(q) is dict and set(q) == fields and
             q['kind'] == 'timelearner_windows_closed_primary_archive' and
             type(q['schema_version']) is int and q['schema_version'] == 1,
@@ -76,7 +77,6 @@ def run(request):
     sys.stdout = sys.stderr = log
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(actor))
-    from .external_archive import resolve, store, store_data2
     from .generated_metadata import write_json_record
     from .owned_python_job import _source_snapshot
     from .portable_primary import create_native_bundle, _name
@@ -118,6 +118,15 @@ def run(request):
     try:
         require(file_record(Path(__file__))['sha256'] == q['worker_sha256'],
                 'closed_windows_archive_worker_changed')
+        policy = request.parent/'external_archive_selected.py'
+        require(file_record(policy) == q['archive_policy'],
+                'closed_windows_archive_policy_changed')
+        spec = importlib.util.spec_from_file_location(
+            'Scripts.StructTrain.TimeLearner.closed_primary_archive_policy', policy)
+        archive_policy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(archive_policy)
+        resolve, store, store_data2 = (archive_policy.resolve, archive_policy.store,
+                                      archive_policy.store_data2)
         api, kernel = _kernel()
         whole = api.create_job(None, 'Local\\TimeLearner-PrimaryArchive-'+q['job_id'])
         api.check(whole)
@@ -195,6 +204,7 @@ def run(request):
         sources['collection/source-inventory.json'] = Path(q['inventory']['path'])
         sources['collection/request.json'] = request
         sources['collection/worker.py'] = Path(__file__)
+        sources['collection/external_archive.py'] = policy
         bundle = create_native_bundle(sources, output/'primary',
                                       dictionary_bytes=8*1024**2, deduplicate_content=True)
         require(bundle['archive_bytes'] <= q['maximum_archive_bytes'],

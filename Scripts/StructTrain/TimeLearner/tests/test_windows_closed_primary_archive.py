@@ -24,7 +24,8 @@ def declaration():
         memory_bytes=2*GIB, maximum_output_bytes=2*GIB,
         maximum_archive_bytes=GIB, maximum_source_bytes=24*GIB,
         minimum_free_bytes=32*GIB, minimum_archive_free_bytes=8*GIB,
-        minimum_data2_free_bytes=32*GIB, maximum_wall_seconds=7200)
+        minimum_data2_free_bytes=32*GIB, maximum_wall_seconds=7200,
+        archive_policy={})
 
 
 class ClosedWindowsPrimaryDeclaration(unittest.TestCase):
