@@ -1,0 +1,103 @@
+"""One bounded service phase for the Qt artifact codec; no neuron libraries."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import traceback
+
+QT = Path(r'C:\Qt\5.15.2\msvc2019_64')
+VCVARS = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat')
+
+
+def need(value, reason):
+    if not value:
+        raise RuntimeError(reason)
+
+
+def record(path):
+    return {'path': str(path), 'bytes': path.stat().st_size,
+            'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--action', choices=('compile', 'run', 'tests'), required=True)
+    parser.add_argument('--source-root', type=Path, required=True)
+    parser.add_argument('--artifact-root', type=Path, required=True)
+    args = parser.parse_args()
+    need(socket.gethostname().upper() == 'AQUA3060', 'framed_probe_server15_required')
+    source, artifacts = args.source_root.resolve(strict=True), args.artifact_root.resolve()
+    need(source.is_relative_to(Path(r'C:\Projects\nmsdk-axone-control')) and
+         artifacts.is_relative_to(Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Reviews')), 'framed_probe_path_scope')
+    result = {'kind': 'axone_framed_artifact_service_phase', 'schema_version': 1,
+              'action': args.action, 'complete': False, 'models_executed': False}
+    try:
+        if args.action == 'compile':
+            need(not artifacts.exists(), 'framed_probe_fresh_compiler_outputs')
+            artifacts.mkdir(parents=True, exist_ok=False)
+            probe = source/'Tests/Integration/Support/AxoneFramedArtifactProbe.cpp'
+            command = 'call "'+str(VCVARS)+'" > "'+str(artifacts/'compiler-environment.log')+'" 2>&1 && '
+            command += 'where cl.exe > "'+str(artifacts/'compiler-path.txt')+'" && cl.exe /nologo /std:c++20 /EHsc /O2 /MD /DNDEBUG /DQT_CORE_LIB /DQT_NO_DEBUG '
+            command += '/I"'+str(QT/'include')+'" /I"'+str(QT/'include/QtCore')+'" "'+str(probe)+'" '
+            command += '/Fo"'+str(artifacts/'framed_probe.obj')+'" /Fe"'+str(artifacts/'framed_probe.exe')+'" '
+            command += '/link /LIBPATH:"'+str(QT/'lib')+'" Qt5Core.lib kernel32.lib'
+            batch = artifacts/'compile.cmd'
+            batch.write_text('@echo off\n'+command+'\nexit /b %errorlevel%\n', encoding='utf-8', newline='\r\n')
+            with (artifacts/'compile.stdout.log').open('xb') as stdout, (artifacts/'compile.stderr.log').open('xb') as stderr:
+                process = subprocess.run(['cmd.exe', '/d', '/c', str(batch)], cwd=artifacts, stdout=stdout,
+                                         stderr=stderr, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW)
+            need(process.returncode == 0, 'framed_probe_compilation_failed')
+            compiler = Path((artifacts/'compiler-path.txt').read_text(encoding='utf-8-sig').splitlines()[0])
+            dependency = [VCVARS, compiler, QT/'include/QtCore/qbytearray.h', QT/'include/QtCore/qfile.h',
+                          QT/'lib/Qt5Core.lib', QT/'bin/Qt5Core.dll', artifacts/'framed_probe.exe']
+            result['dependencies'] = [record(p) for p in dependency]
+            compiler_result = {'kind': 'axone_framed_artifact_compiler_dependencies', 'schema_version': 1,
+                               'complete': True, 'dependencies': result['dependencies']}
+            (artifacts/'compiler-result.json').write_text(json.dumps(compiler_result, indent=2)+'\n', encoding='utf-8')
+        else:
+            compiler_result = json.loads((artifacts/'compiler-result.json').read_bytes())
+            need(all(record(Path(r['path'])) == r for r in compiler_result['dependencies']), 'framed_probe_dependency_changed')
+            environment = dict(os.environ, PATH=str(QT/'bin')+';'+os.environ.get('PATH', ''))
+            if args.action == 'run':
+                output = artifacts/'probe-output'
+                output.mkdir(exist_ok=False)
+                environment['TIMELEARNER_EXECUTION_OUTPUT'] = str(output)
+                process = subprocess.run([str(artifacts/'framed_probe.exe')], cwd=artifacts, env=environment,
+                                         capture_output=True, timeout=30, creationflags=subprocess.CREATE_NO_WINDOW)
+                (artifacts/'probe.stdout.log').write_bytes(process.stdout)
+                (artifacts/'probe.stderr.log').write_bytes(process.stderr)
+                need(process.returncode == 0, 'framed_probe_runtime_failed')
+                probe = json.loads(process.stdout)
+                need(probe['checks_passed'] == len(set(probe['checks'])) == 14 and probe['models_executed'] is False and
+                     Path(probe['loaded_qt_core']).resolve(strict=True) == (QT/'bin/Qt5Core.dll').resolve(strict=True),
+                     'framed_probe_inventory_or_loaded_qt_changed')
+                result['cpp_probe'] = probe
+            else:
+                tests = artifacts/'reader-tests'
+                tests.mkdir(exist_ok=False)
+                environment.update(AXONE_FRAMED_TEST_ROOT=str(tests), AXONE_FRAMED_CPP_OUTPUT=str(artifacts/'probe-output'))
+                process = subprocess.run([sys.executable, '-I', '-S', '-B',
+                    str(source/'Scripts/StructTrain/AxoneTimeLearner/test_framed_artifacts.py')], env=environment,
+                    capture_output=True, timeout=120, creationflags=subprocess.CREATE_NO_WINDOW)
+                (artifacts/'tests.stdout.log').write_bytes(process.stdout)
+                (artifacts/'tests.stderr.log').write_bytes(process.stderr)
+                need(process.returncode == 0 and b'Ran 17 tests' in process.stderr and b'skipped' not in process.stderr,
+                     'framed_probe_reader_tests_failed')
+                result['reader_tests_passed'] = 17
+            need(all(record(Path(r['path'])) == r for r in compiler_result['dependencies']), 'framed_probe_dependency_changed_after_run')
+        result['complete'] = True
+    except Exception:
+        result['error'] = traceback.format_exc()
+    with (Path.cwd()/'phase-result.json').open('x', encoding='utf-8', newline='\n') as stream:
+        json.dump(result, stream, indent=2)
+        stream.write('\n')
+    print(json.dumps({k: result.get(k) for k in ('action', 'complete', 'error')}))
+    return 0 if result['complete'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
