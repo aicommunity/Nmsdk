@@ -53,6 +53,18 @@ def catalogue_cases(catalogue):
     return result
 
 
+def model_presentation(model):
+    """Use the declared actual model; never infer a family from a job name."""
+    profile=model['configuration']['model']
+    require(type(profile['branch'])is bool and profile['normalization']in ('N0','N1'),
+        'data2_gallery_model_presentation_profile')
+    revision=model['model_revision']
+    require(type(revision)is str and len(revision)==64 and all(c in '0123456789abcdef'for c in revision),
+        'data2_gallery_model_presentation_revision')
+    return ('model-'+revision[:16], 'Branch'if profile['branch']else 'Classic',
+        'Ns'if profile['normalization']=='N0'else 'Rs')
+
+
 def restoration_policy(request):
     """Keep legacy pruning explicit; recovered archives can retain every byte."""
     from .portable_primary import ALIAS_ADAPTER,RETAIN_ALIASES
@@ -160,14 +172,18 @@ def run(request):
             write(O/'restoration-reuse.json',dict(original_proof=reused['proof'],all_retained_members_rehashed=True,
                 source_archive_reextracted=False,original_failure_retained=True,new_Native_calls=0))
         require(restoration['archive_members_verified']==catalogue['logical_members'],'data2_gallery_member_count')
-        write(O/'restoration.json',restoration);guard();cases=[]
+        write(O/'restoration.json',restoration);guard();cases=[];presentations=set()
         for row in rows:
             phase=row['phase'];require(phase.replace('-','').isalnum() and len(phase)<60,'data2_gallery_phase_scope')
-            cases.append(dict(id=phase,scale_group='branch-rs-quarter',title_mode='pattern',
+            native=restored/row['native_member_prefix']
+            scale_group,topology,normalization=model_presentation(load(native/'job.json')['source_model_data'])
+            presentations.add((scale_group,topology,normalization))
+            cases.append(dict(id=phase,scale_group=scale_group,title_mode='pattern',
                 native_directory=str(restored/row['native_member_prefix']),bundle=file_record(resolve(catalogue['objects']['bundle.json'],data_root=data)),
                 primary=catalogue['objects']['primary.tar.xz'],primary_member_prefix=row['native_member_prefix'],
                 source_catalog=dict(relative_path=q['catalogue_relative_path'],bytes=q['catalogue']['bytes'],sha256=q['catalogue']['sha256']),
-                context_title='Branch · Rs · '+phase))
+                context_title=topology+' · '+normalization+' · '+phase))
+        require(len(presentations)==1,'data2_gallery_mixed_model_presentations')
         write(cache/'gallery-plan.json',dict(kind='timelearner_closed_physical_gallery_plan',schema_version=1,cases=cases))
         preparation=prepare(cache/'gallery-plan.json',cache/'prepared');timings=[]
         for row in rows:
@@ -187,7 +203,7 @@ def run(request):
         from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import render
         soma=render(cache/'prepared/sources.json',cache/'soma-figures',matplotlib_libs=Path(q['plotting_site']),channel_source='soma')
         guard();lt=render(cache/'prepared/sources.json',cache/'LT-figures',matplotlib_libs=Path(q['plotting_site']),
-            channel_source='lt_potential',decision_thresholds={'branch-rs-quarter':rows[0]['threshold']})
+            channel_source='lt_potential',decision_thresholds={scale_group:rows[0]['threshold']})
         guard();require(_source_snapshot(A,q['actor_commit'])==before,'data2_gallery_actor_changed')
         write(O/'terminal.json',dict(execution='completed',independent_primary_readback=True,observations=8*len(rows),
             soma_figures=len(soma['figures']),LT_figures=len(lt['figures']),cache=str(cache),catalogue=q['catalogue'],
