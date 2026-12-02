@@ -141,12 +141,16 @@ def main():
         guard = load('P7_engineering_real_compute_guard', source/SCRIPTS/'robustness_compute_guard.py')
         inventory = guard.process_inventory()
         active = guard.blockers(inventory)
-        need(active, 'P7_source_negative_probe_requires_actual_active_compute')
-        try:
+        if active:
+            try:
+                guard.require_idle(inventory)
+                raise RuntimeError('P7_active_model_was_incorrectly_admitted')
+            except ValueError as error:
+                need(str(error) == 'P7_compute_active_model_or_build', 'P7_actual_compute_refusal')
+        else:
+            # Absence of Native processes does not complete the P6 matrix.
+            # Test that separate handoff below without artificial work.
             guard.require_idle(inventory)
-            raise RuntimeError('P7_active_model_was_incorrectly_admitted')
-        except ValueError as error:
-            need(str(error) == 'P7_compute_active_model_or_build', 'P7_actual_compute_refusal')
         handoff = json.loads((source/('Bin/'+BIN+'P7/engineering-pipeline-source-v1/compute-predecessor.json')).read_bytes())
         try:
             guard.ready(DATA, handoff, seal)
@@ -154,7 +158,8 @@ def main():
         except ValueError as error:
             need(str(error) == 'P7_compute_P6_full_matrix_not_complete', 'P7_actual_predecessor_refusal')
         compute_check = {'observed_process_count': len(inventory), 'blocking_processes': active,
-                         'active_models_refused': True, 'incomplete_P6_handoff_refused': True,
+                         'active_models_refused': bool(active), 'actual_model_free_interval': not active,
+                         'incomplete_P6_handoff_refused': True,
                          'models_executed': False, 'P7_or_P6_parent_admitted': False}
         aggregate = load('P7_aggregate_actual_source', source/SCRIPTS/'robustness_control_aggregate.py')
         old_execution_path = DATA/protocol['real_archived_M4_execution']
