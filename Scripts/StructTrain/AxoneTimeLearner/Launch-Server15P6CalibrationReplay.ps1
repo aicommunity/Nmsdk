@@ -24,8 +24,7 @@ $null=New-Item -ItemType Directory -Path $output
 $python='C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe'
 $worker=Join-Path $PSScriptRoot 'Run-Server15P6CalibrationReplayWhenSealed.py'
 $command="`"$python`" -I -S -B `"$worker`" --producer-commit $ProducerCommit"
-$startup=New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly
-$startup.ShowWindow=0
+$startup=New-CimInstance -CimClass (Get-CimClass Win32_ProcessStartup) -ClientOnly -Property @{ShowWindow=[uint16]0}
 $created=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
     CommandLine=$command;CurrentDirectory=$output;ProcessStartupInformation=$startup}
 if($created.ReturnValue -ne 0){throw "Replay owner creation failed: $($created.ReturnValue)"}
