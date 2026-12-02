@@ -236,10 +236,10 @@ def run(request):
                 converted = Path(retained_conversion['model']['path'])
                 conversion_terminal = retained_conversion['terminal']
                 completed = load(conversion_terminal['path'])
-                process = load(retained_conversion['process']['path'])
+                converted_process = load(retained_conversion['process']['path'])
                 require(completed['physical_roundtrip_verified'] and completed['native_process_completed']
-                        and process['execution'] == 'completed' and process['all_processes_closed']
-                        and process['runtime_provenance'] == 'loaded_files_captured',
+                        and converted_process['execution'] == 'completed' and converted_process['all_processes_closed']
+                        and converted_process['runtime_provenance'] == 'loaded_files_captured',
                         'retained_conversion_incomplete')
                 write(label+'-retained-conversion.json', retained_conversion)
             frozen = load(converted)
