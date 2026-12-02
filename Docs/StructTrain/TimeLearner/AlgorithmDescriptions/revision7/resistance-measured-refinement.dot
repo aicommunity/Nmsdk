@@ -1,0 +1,19 @@
+digraph measured_resistance {
+  graph [rankdir=TB, bgcolor="white", ranksep=0.24, nodesep=0.28, pad=0.08];
+  node [shape=box, fontname="Times New Roman", fontsize=16, color="black", margin="0.12,0.07"];
+  edge [fontname="Times New Roman", fontsize=14, color="black"];
+  measured [label="Не менее трёх различных измеренных Rs\nпри одной геометрии и допустимых границах\nамплитудные ошибки ещё вне допуска"];
+  eligible [shape=diamond, label="Повторы согласованы,\nвремя в допуске,\nошибки монотонны?"];
+  bracket [label="Соседние точки Rₐ < Rᵦ\nс противоположными знаками eₐ и eᵦ"];
+  weight [label="s = max(|eₐ|, |eᵦ|); uₐ = |eₐ|/s; uᵦ = |eᵦ|/s\nα = min(0,75; max(0,25; uₐ/(uₐ + uᵦ)))"];
+  proposal [label="Rнов = exp(ln Rₐ + α(ln Rᵦ − ln Rₐ))\nпроверить Rₐ < Rнов < Rᵦ"];
+  probe [label="Применить разрешённый кандидат\nснова измерить время и амплитуду\nпринимать только реально измеренный результат"];
+  fallback [label="Нет интерполяционного предложения\nрешение по измеренным точкам\nи конечной политике поиска"];
+  measured -> eligible;
+  eligible -> bracket [label="да"];
+  eligible -> fallback [label="нет"];
+  bracket -> weight [label="пара найдена"];
+  bracket -> fallback [label="пары нет"];
+  weight -> proposal -> probe;
+  {rank=same; bracket; fallback;}
+}
