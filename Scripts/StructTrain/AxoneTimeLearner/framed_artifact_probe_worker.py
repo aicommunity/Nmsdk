@@ -8,6 +8,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+import time
 import traceback
 
 QT = Path(r'C:\Qt\5.15.2\msvc2019_64')
@@ -24,7 +25,7 @@ def record(path):
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
-def close_owned_compiler_helpers(source):
+def close_owned_compiler_helpers(source, allow_msvc=True):
     """Stop only private persistent MSVC helpers after the compiler returned.
 
     The unchanged outer Job must still finish without any live descendants.
@@ -42,7 +43,7 @@ def close_owned_compiler_helpers(source):
     own = os.getpid()
     members = api.pids(None)
     need(own in members, 'framed_probe_compiler_not_in_owned_job')
-    observed = []
+    observed, consoles = [], []
     try:
         for pid in members:
             if pid == own:
@@ -58,17 +59,33 @@ def close_owned_compiler_helpers(source):
                 path = Path(identity['executable'])
                 item = {'pid': pid, **identity, 'file': record(path), 'closed': False}
                 observed.append(item)
+                console = Path(os.environ['SystemRoot'])/'System32/conhost.exe'
+                if path == console.resolve(strict=True):
+                    # The console host can outlive a just-closed tool briefly.
+                    # Retain this exact handle and wait; never terminate it.
+                    consoles.append((handle, item))
+                    item['action'] = 'wait_for_owned_console_host'
+                    handle = None
+                    continue
                 need(pid in api.pids(None) and path.is_relative_to(VCVARS.parents[3]) and
-                     path.name.lower() in ('vctip.exe', 'mspdbsrv.exe'), 'framed_probe_unknown_compiler_descendant')
+                     allow_msvc and path.name.lower() in ('vctip.exe', 'mspdbsrv.exe'),
+                     'framed_probe_unknown_compiler_descendant')
                 need(api.identity(handle) == identity, 'framed_probe_compiler_helper_identity_changed')
                 api.check(api.terminate_process(handle, 0))
                 need(api.wait(handle, 10000) == 0, 'framed_probe_compiler_helper_not_closed')
                 item['closed'] = True
+                item['action'] = 'close_private_msvc_helper'
             finally:
-                api.close(handle)
+                if handle:
+                    api.close(handle)
+        for handle, item in consoles:
+            need(api.wait(handle, 10000) == 0, 'framed_probe_owned_console_host_not_closed')
+            item['closed'] = True
         need(api.pids(None) == [own], 'framed_probe_compiler_descendants_still_live')
     finally:
-        with (Path.cwd()/'compiler-helpers.json').open('x', encoding='utf-8', newline='\n') as stream:
+        for handle, _ in consoles:
+            api.close(handle)
+        with (Path.cwd()/'service-helpers.json').open('x', encoding='utf-8', newline='\n') as stream:
             json.dump({'scope': 'current_bounded_compiler_job_only', 'helpers': observed}, stream, indent=2)
             stream.write('\n')
     return observed
@@ -146,6 +163,7 @@ def main():
                      'framed_probe_reader_tests_failed')
                 result['reader_tests_passed'] = 17
             need(all(record(Path(r['path'])) == r for r in compiler_result['dependencies']), 'framed_probe_dependency_changed_after_run')
+            result['owned_service_cleanup'] = close_owned_compiler_helpers(source, allow_msvc=False)
         result['complete'] = True
     except Exception:
         result['error'] = traceback.format_exc()
