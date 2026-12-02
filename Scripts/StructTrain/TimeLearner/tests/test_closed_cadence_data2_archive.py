@@ -25,6 +25,11 @@ class CompletedOrderSourceTest(unittest.TestCase):
         self.assertEqual(t,before)
         self.assertTrue(all(r['counts']['FP']==2 for r in t['cases']))
 
+    def test_split_output_version_keeps_the_same_complete_negative_observations(self):
+        q,t=self.fixture();q['schema_version']=3;before=deepcopy(t)
+        self.assertIs(completed_rows(q,t),t['cases'])
+        self.assertEqual(t,before)
+
     def test_legacy32_selection_remains_separate_from_balanced16(self):
         rows=[{}for _ in range(32)]
         self.assertIs(completed_rows(dict(schema_version=1),dict(execution='completed',validity='valid',

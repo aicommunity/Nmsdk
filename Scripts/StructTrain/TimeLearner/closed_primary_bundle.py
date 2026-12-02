@@ -22,12 +22,17 @@ def validate_manifest(value):
     require(type(value) is dict and
         ((value.get('schema_version') == 1 and set(value) == fields) or
          (value.get('schema_version') == 2 and set(value) == fields | {'controller_join'}) or
-         (value.get('schema_version') == 3 and set(value) == fields | {'source_envelopes'})) and
+         (value.get('schema_version') == 3 and set(value) == fields | {'source_envelopes'}) or
+         (value.get('schema_version') == 4 and set(value) == fields | {'split_output'})) and
         value['kind'] == 'timelearner_closed_primary_bundle' and
         type(value['schema_version']) is int and
         value['scientific_verdict'] is None, 'primary_bundle_manifest_schema')
     base = _canonical(Path(value['base']))
     require(base in BASES and os.name == 'posix', 'primary_bundle_worker_base')
+    split = None
+    if value['schema_version'] == 4:
+        from .closed_split_output import validate
+        split = validate(base, value['split_output'])
     bounds = value['bounds']
     require(type(bounds) is dict and set(bounds) == {'maximum_file_bytes', 'maximum_total_bytes',
         'maximum_archive_bytes'} and all(type(v) is int and 0 < v < 2**63 for v in bounds.values()) and
@@ -40,7 +45,8 @@ def validate_manifest(value):
                 'primary_bundle_root_schema')
         directory = _canonical(Path(root['directory']))
         require(directory.is_dir() and directory != base/'readbacks' and
-                directory.is_relative_to(base/'readbacks'), 'primary_bundle_source_outside_readbacks')
+                (directory.is_relative_to(base/'readbacks') or
+                 split is not None and directory == split[1]), 'primary_bundle_source_outside_readbacks')
         portable_primary._name(root['prefix'])
         require(type(root['files']) is dict and root['files'] and type(root['links']) is dict,
                 'primary_bundle_finite_inventory_required')
@@ -65,6 +71,8 @@ def validate_manifest(value):
             total += root['files'][(alias.parent/target).as_posix()]['bytes']
         directories.append(directory);prefixes.append(PurePosixPath(root['prefix']))
     require(total <= bounds['maximum_total_bytes'], 'primary_bundle_total_bytes_exceeded')
+    require(split is None or all(p in directories for p in split),
+            'primary_bundle_split_roots_missing')
     for paths in (directories, prefixes):
         require(len(set(paths)) == len(paths) and all(not a.is_relative_to(b)
             for a in paths for b in paths if a != b), 'primary_bundle_overlapping_roots_or_prefixes')
@@ -117,6 +125,9 @@ def resources(manifest, job, manifest_path, source):
 
 def verify_sources(manifest):
     directories = validate_manifest(manifest)
+    if manifest['schema_version'] == 4:
+        from .closed_split_output import verify_closed
+        verify_closed(manifest['base'], manifest['split_output'])
     for root in manifest['roots']:
         declarations = [dict(root=root['directory'], relative_path=n,
             expected_bytes=r['bytes'], expected_sha256=r['sha256']) for n, r in root['files'].items()]
