@@ -35,7 +35,7 @@ def close_owned_compiler_helpers(source, allow_msvc=True, *, memory_bytes=512*10
     from Scripts.StructTrain.TimeLearner.windows_process import _Windows
     api = _Windows()
     limits = api.limits(None)
-    need((memory_bytes, maximum_processes) in ((512*1024**2, 8), (2*1024**3, 32), (2*1024**3, 64)) and
+    need((memory_bytes, maximum_processes) in ((512*1024**2, 8), (2*1024**3, 32), (2*1024**3, 64), (4*1024**3, 64)) and
          limits['memory_bytes'] == memory_bytes and limits['maximum_processes'] == maximum_processes,
          'framed_probe_compiler_job_limits_changed')
     open_process = C.WinDLL('kernel32', use_last_error=True).OpenProcess
