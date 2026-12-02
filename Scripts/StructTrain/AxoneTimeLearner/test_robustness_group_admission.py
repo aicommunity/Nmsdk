@@ -130,7 +130,7 @@ class ScientificGroup(unittest.TestCase):
 
     def test_25_pure_readback_propagates_missing_real_archive_without_outputs(self):
         seal=type('Seal',(),{'root_identity':staticmethod(lambda data,archive:(data,None,None))})()
-        with patch.object(p.aggregate.h,'verified_pointer',side_effect=FileNotFoundError('missing real control')):
+        with patch.object(p.h,'verified_pointer',side_effect=FileNotFoundError('missing real control')):
             with self.assertRaises(FileNotFoundError):p.aggregate.readback(Path('absent'), Path('absent'), seal)
 
     def test_26_missing_binding_does_not_acquire_or_release_primary_claims(self):
