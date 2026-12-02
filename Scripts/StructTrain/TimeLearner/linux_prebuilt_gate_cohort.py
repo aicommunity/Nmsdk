@@ -97,7 +97,8 @@ def case(request, name):
 def run(request):
     q, B, C, O, memory = context(request); require(not O.exists(), 'prebuilt_gate_fresh_output')
     A = Path(q['actor']); S = Path(q['source_root']); original = load(q['runtime']['path'])
-    require(file_record(Path(q['runtime']['path'])) == q['runtime'] and source_closure(S) == original['source_closure'],
+    require(file_record(Path(q['runtime']['path'])) == q['runtime'] and
+        file_record(Path(q['cmake_cache'])) == q['cmake_cache_record'] and source_closure(S) == original['source_closure'],
         'prebuilt_gate_input_changed')
     group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
     require((group/'memory.max').read_text().strip() == str(q['controller_memory_bytes']) and
@@ -175,7 +176,8 @@ def run(request):
                         completed_tests=sum(r['tests'] for r in results), parallel_limit=width))
                     os.replace(O/'progress.pending.json', O/'progress.json')
         require(runtime_files(original_root) == original_before and source_closure(S) == original['source_closure'] and
-            _source_snapshot(A, q['actor_commit']) == source_before and file_record(Path(q['runtime']['path'])) == q['runtime'],
+            _source_snapshot(A, q['actor_commit']) == source_before and file_record(Path(q['runtime']['path'])) == q['runtime'] and
+            file_record(Path(q['cmake_cache'])) == q['cmake_cache_record'],
             'prebuilt_gate_original_inputs_changed')
         write(O/'terminal.json', dict(execution='completed', validity='valid', groups=results,
             tests=sum(r['tests'] for r in results), assertion_status='passed' if all(r['assertion_status']=='passed' for r in results) else 'failed',
