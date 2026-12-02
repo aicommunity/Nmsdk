@@ -141,6 +141,7 @@ def terminal(attempt, role):
                                         "axone_native_group_control_execution",
                                         "axone_native_group_control_analysis",
                                         "axone_native_group_control_source_qualification",
+                                        "axone_arbor_attachment_source_preparation",
                                         "axone_trained_arbor_transfer_source_preparation",
                                         "axone_trained_arbor_transfer_analysis",
                                         "axone_trained_arbor_runtime_source_preparation",
