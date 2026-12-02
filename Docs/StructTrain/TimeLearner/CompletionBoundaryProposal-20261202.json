@@ -2,7 +2,6 @@
   "kind": "timelearner_completion_boundary_proposal_evidence",
   "schema_version": 1,
   "UTC": "2026-12-02T17:12:53.372366+00:00",
-  "proposal_not_approved_plan_change": true,
   "scope": "Algorithm checks and lifecycle/transfer: points2/3 of the latest user-facing status.",
   "source_review": {
     "old_PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
@@ -159,5 +158,20 @@
   "remaining_test_IDs_not_yet_frozen": true,
   "original_scope_not_reduced": true,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "user_accepted_completion_order": {
+    "UTC": "2026-12-02T17:44:19.881474+00:00",
+    "user_statement": "принимаем порядок который ты предложил",
+    "accepted_order": [
+      "credit_existing_evidence",
+      "freeze_specific_gaps",
+      "targeted_fixes_and_checks",
+      "final_scientific_matrix",
+      "reports",
+      "integration"
+    ],
+    "original_goal_and_all_stages_0_to_12_retained": true,
+    "mathematical_targets_and_tolerances_unchanged": true
+  },
+  "scope_changed": false
 }

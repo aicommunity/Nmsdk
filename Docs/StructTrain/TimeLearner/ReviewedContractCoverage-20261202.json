@@ -1,8 +1,7 @@
 {
   "kind": "timelearner_reviewed_algorithm_lifecycle_contract_coverage",
   "schema_version": 1,
-  "UTC": "2026-12-02T17:32:36.949605+00:00",
-  "proposal_is_not_yet_an_approved_scope_change": true,
+  "UTC": "2026-12-02T17:44:19.881474+00:00",
   "approved_original_scope_retained": true,
   "contracts": [
     {
@@ -218,12 +217,92 @@
     },
     {
       "ID": "A5",
-      "status": "review_existing_evidence",
-      "reviewed_evidence": [],
-      "remaining": [
-        "Сверить Native interference helper и реальные invalidation/owner-reset assertions; отдельные wrapper-имена и core FinalVerification уже найдены."
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Фактические изменения модели/физической истории инвалидируют измерения; позднее повреждение общей ветви не наследует локальный успех.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicPhysicalResetWithUnchangedModelHash",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1234,
+          "assertion_review": "Реальный neuron Reset при неизменном readRevision даёт Rejected, invalid observation и requiresFreshVerification.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.BranchPhysicalResetWithUnchangedModelHash",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1236,
+          "assertion_review": "Тот же реальный physical Reset на общей ветви не сохраняет старую валидность.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicOneUlpPhysicalCapacitanceChange",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1294,
+          "assertion_review": "Изменена реальная Capacity на nextafter при готовом компоненте; revision меняется, проба отвергается.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicNoopBuildDoesNotInvalidateProbe",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1258,
+          "assertion_review": "Настоящий no-op Build сохраняет Completed; проверка отделяет смену состояния от одного имени вызова.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "FinalVerification.ModelChangeInvalidatesAllInputsEvenWhenSameHashIsRestored",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 294,
+          "assertion_review": "Invalidate сбрасывает принятые входы, увеличивает epoch и отвергает прежнюю пробу даже при прежнем hash.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "BoundedTraining.LaterSharedPhysicsDamageCannotInheritLocalSuccess",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 786,
+          "assertion_review": "Все локальные пробы успешны, повреждение ранее готового входа выявлено итоговым проходом; Exact не наследуется.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        }
       ],
-      "new_defect_asserted": false
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Поддержка отдельных экспериментальных профилей и все режимы исполнения учитываются в A8/L2/L4; общий механизм этим не открывается повторно."
+      ]
     },
     {
       "ID": "A6",
@@ -446,8 +525,8 @@
       "new_defect_asserted": false
     }
   ],
-  "proven_mechanism_contracts": 5,
-  "existing_evidence_reviews_remaining": 10,
+  "proven_mechanism_contracts": 6,
+  "existing_evidence_reviews_remaining": 9,
   "known_missing_acceptance_contracts": 1,
   "accepted_algorithm_closure": {
     "request": {
@@ -507,11 +586,25 @@
   "algorithm_selection": "AlgorithmRequirementNativeSelection-20261202.json",
   "actual_algorithm_result": "AlgorithmRequirementNativeClosed-20261202.json",
   "lifecycle_result": "NativeLifecycleStorageRoundtrip49-20261202.json",
-  "current_root": "bbf66040e49a40b4ab014f47aa8b52f988896c69",
+  "current_root": "b339eb3503426263c0515ca3f3c46768f3d17e29",
   "source_equivalence": "CompletionBoundaryProposal-20261202.json",
   "new_tests_run_for_this_mapping": 0,
   "new_Train_for_this_mapping": false,
   "whole_stage7_complete": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "completion_order_accepted": {
+    "UTC": "2026-12-02T17:44:19.881474+00:00",
+    "user_statement": "принимаем порядок который ты предложил",
+    "accepted_order": [
+      "credit_existing_evidence",
+      "freeze_specific_gaps",
+      "targeted_fixes_and_checks",
+      "final_scientific_matrix",
+      "reports",
+      "integration"
+    ],
+    "original_goal_and_all_stages_0_to_12_retained": true,
+    "mathematical_targets_and_tolerances_unchanged": true
+  }
 }
