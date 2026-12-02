@@ -1,0 +1,247 @@
+{
+  "kind": "timelearner_physical_snapshot_native_gate_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-12-02T13:15:17Z",
+  "source_root_commit": "b53d618765a65cb4b047dc789fc7e3dc9a73712a",
+  "declaration": {
+    "request": {
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+      "actor_commit": "91d2b4f25720f25c21a8e919597b017febb35465",
+      "bound_inputs": [
+        {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561/source-declaration.json",
+          "sha256": "e20c599101c07e321b99983f57626dd03e58e2b5cee20e0541e1499df98f23b8",
+          "size": 2052848
+        },
+        {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/data.root.json",
+          "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b",
+          "size": 446
+        },
+        {
+          "path": "/home/user/Nmsdk-build-tools/cmake-3.28.4/cmake/data/bin/cmake",
+          "size": 17933944,
+          "sha256": "0fe8acae3467692e6b43e9fff396c9be4016a980efcb4f3c967cd9f4a6049301"
+        },
+        {
+          "path": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "size": 932680,
+          "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+        },
+        {
+          "path": "/usr/bin/make",
+          "size": 255696,
+          "sha256": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db"
+        },
+        {
+          "path": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/cmake/nmsdk-make.sh",
+          "size": 137,
+          "sha256": "e3eb250e1171b50b93e74525b681469a4ae95dd28c6af70259756cfd6343e92c"
+        }
+      ],
+      "old_packet_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561",
+      "old_declaration": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561/source-declaration.json",
+        "sha256": "e20c599101c07e321b99983f57626dd03e58e2b5cee20e0541e1499df98f23b8",
+        "size": 2052848
+      },
+      "gtest_source": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src",
+      "cmake": "/home/user/Nmsdk-build-tools/cmake-3.28.4/cmake/data/bin/cmake",
+      "configure_options": {
+        "BUILD_GMOCK": "ON",
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+        "CMAKE_MAKE_PROGRAM": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/cmake/nmsdk-make.sh",
+        "NMSDK_BUILD_PARALLEL_JOBS": "2",
+        "NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS": "ON",
+        "NMSDK_DEPLOY_ROOT": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+        "NMSDK_ENABLE_INTERACTIVE_GUI_TESTS": "OFF",
+        "NMSDK_FORCE_QT_FROM_VCPKG": "OFF",
+        "NMSDK_MOTIONCONTROLLIB_BUILD_CORE_ONLY": "OFF",
+        "NMSDK_PULSELIB_BUILD_CORE_ONLY": "OFF",
+        "NMSDK_REAL_MAKE_PROGRAM": "/usr/bin/gmake",
+        "NMSDK_RESOURCE_ROOT": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Bin",
+        "NMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN": "OFF",
+        "NO_MOTION_CONTROL": "ON",
+        "Qt6_DIR": "/usr/lib/x86_64-linux-gnu/cmake/Qt6",
+        "RDK_BUILD_LEGACY_ENGINE_UNIT_TESTS": "OFF",
+        "RDK_LLM_BUILD_EMBEDDED": "OFF",
+        "RDK_UNICODE_RUN": "OFF",
+        "RDK_USE_CUDA": "OFF",
+        "RDK_USE_DARKNET": "OFF",
+        "RDK_USE_LLM": "OFF",
+        "RDK_USE_MATLAB": "OFF",
+        "RDK_USE_ODESOLVER": "OFF",
+        "RDK_USE_OPENCV": "OFF",
+        "RDK_USE_PYTHON": "OFF",
+        "RDK_USE_SQL": "OFF",
+        "RDK_USE_TENSORFLOW": "OFF",
+        "QT_MAJOR": "6",
+        "FETCHCONTENT_SOURCE_DIR_GOOGLETEST": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src",
+        "FETCHCONTENT_FULLY_DISCONNECTED": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "make_wrapper_sha256": "e3eb250e1171b50b93e74525b681469a4ae95dd28c6af70259756cfd6343e92c",
+      "loader_environment": {},
+      "old_runtime_directory": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+      "minimum_free_bytes": 34359738368,
+      "kind": "timelearner_owned_physical_snapshot_sdk",
+      "job_id": "Jump12-physical-before-history-native10-20261202-r4",
+      "unit": "timelearner-Jump12-physical-before-history-native10-20261202-r4",
+      "predecessor_output": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native10-20261202-r3",
+      "predecessor_unit": "timelearner-Jump12-physical-before-history-native10-20261202-r3.service",
+      "predecessor_invocation_id": "79b59520ea7444e7bcab1ee8076e7bb6",
+      "controller_memory_bytes": 8589934592,
+      "native_memory_bytes": 6442450944,
+      "maximum_wait_seconds": 180000,
+      "maximum_active_seconds": 28800,
+      "maximum_output_bytes": 12884901888,
+      "controller_CPU_quota_percent": 200,
+      "new_Train": false,
+      "variants": {
+        "snapshot": {
+          "source": "/home/user/Nmsdk-operators/physical-before-history-r4-20261202",
+          "build": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native10-20261202-r4/snapshot/build",
+          "runtime": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native10-20261202-r4/snapshot/runtime",
+          "root_commit": "f9921a9fe38fc58aabe2465c4e8d9c2a8032109e",
+          "pulse_commit": "b3f6ca5a4babf0a5db917712e94dadace2bc037f",
+          "root_projection": "root-projection.json",
+          "pulse_projection": "pulse-projection.json"
+        }
+      },
+      "assets": {
+        ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+        "git_source_restore.py": "8d8cbe40a4476dff2391435bfe3c1917c47ebd8695772db8e95322c78334c5bf",
+        "pulse-projection.json": "88fd2c1170ad6a50e2f6cd4249946f3a41f26c21dd9e06554e3e936b600d73eb",
+        "pulse.pack": "542ac45fdea106440d8bcb7c86627b94746f73bd747da792aa11724dc48b0384",
+        "reader.py": "c6d2533caf26c35aca708dabdf788fcfc7fcdb2592143e0fcce2f18f0673e3b6",
+        "root-projection.json": "9386035120e405497417c1bb770fd1b5f57fd2219ea30f4072b129db5a6b3429",
+        "root.pack": "77427c2f020d540969c77697714f7821893aff4daf7bed1d8de75e096ffd3264",
+        "source-plan.json": "a9812abd403c1bca4a9ab5014eb91c41df9e7fb8c8fb9d831373a4c539af2d7f"
+      },
+      "expected_test_ids": [
+        "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.ClassicN0At2000",
+        "NativePhysicalSnapshot.ClassicN1At2000",
+        "NativePhysicalSnapshot.BranchN0At2000",
+        "NativePhysicalSnapshot.BranchN1At2000",
+        "NativePhysicalSnapshot.ClassicN0At20000",
+        "NativePhysicalSnapshot.ClassicN1At20000",
+        "NativePhysicalSnapshot.BranchN0At20000",
+        "NativePhysicalSnapshot.BranchN1At20000"
+      ],
+      "worker_sha256": "8c67c31064afb8df04da299aafb3bd0083cab4257639cfbfc6c8822a6b4ae7bb",
+      "syntax_units": [
+        "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+        "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+        "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp"
+      ]
+    },
+    "launch": {
+      "control_commit": "7ea19c2f07d944382c809cac44cf45c4e10830ac",
+      "request_sha256": "41d5a21dbb56cb4e68afa2266b9c3dd788705990f68139b259f8910288452da2",
+      "unit": "timelearner-Jump12-physical-before-history-native10-20261202-r4",
+      "state": "MainPID=450030\nActiveState=active\nSubState=running\nInvocationID=852db68a27914625a0ec82db7ec5f68b\n"
+    }
+  },
+  "observed": {
+    "reservation.json": {
+      "token": "61bcb5cc-f314-4d73-99e7-5e7797b28272",
+      "job_id": "Jump12-physical-before-history-native10-20261202-r4",
+      "owner": {
+        "pid": 450030,
+        "start_ticks": "685286142",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.10"
+      },
+      "state": "held",
+      "demands": {
+        "slots": 1,
+        "memory_bytes": 15032385536,
+        "disk_bytes": 12884901888
+      },
+      "scientific_verdict": null
+    },
+    "snapshot/configure-result.json": {
+      "returncode": 0,
+      "wall_seconds": 3.5646798703819513
+    },
+    "snapshot/syntax-readback.json": {
+      "translation_units": [
+        "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+        "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+        "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp"
+      ],
+      "checks": [
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp",
+          "variant": 0,
+          "returncode": 0
+        }
+      ],
+      "full_build_or_native_tests_confirmed": false
+    },
+    "unit": "MainPID=450030\nActiveState=active\nInvocationID=852db68a27914625a0ec82db7ec5f68b\n",
+    "snapshot/compile.log": "[  0%] Built target rdk.static.qt_autogen_timestamp_deps\n[  2%] Automatic MOC and UIC for target rdk.static.qt\n[  2%] Built target rdk.static.qt_autogen\n[  2%] Building CXX object Rdk/CMakeFiles/rdk.static.qt.dir/rdk.static.qt_autogen/mocs_compilation.cpp.o\n[  4%] Building CXX object Rdk/CMakeFiles/rdk.static.qt.dir/Core/Application/Qt/UServerTransportTcpQt.cpp.o\n"
+  },
+  "original_capacity_refusal": {
+    "job_id": "Jump12-physical-before-history-native10-20261202",
+    "owned_unit_stopped": true,
+    "stopped_before_source_materialization": true,
+    "new_Native_calls": 0,
+    "reason": "Declared 20 GiB output exceeds actual 16 GiB Main disk capacity; no runtime or experiment changed.",
+    "before": {
+      "MainPID": "407914",
+      "InvocationID": "cf527a29098042e693e3cafce46ae181"
+    },
+    "after": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "r2_source_review_cancel": {
+    "job_id": "Jump12-physical-before-history-native10-20261202-r2",
+    "cancel_requested": true,
+    "source_not_modified": true,
+    "scientific_experiment_stopped": false,
+    "reason": "Source review found a mixed auto declaration involving QJsonValueRef; cancel compilation before Native tests. Preserve this SDK; a corrected source gets a fresh attempt."
+  },
+  "r3_real_syntax_diagnostic": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native10-20261202-r3/snapshot/syntax-4-0.log",
+    "tail": "/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In function ‘void {anonymous}::Roundtrip(bool)’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:127:75: error: expected primary-expression before ‘>’ token\n  127 |     auto generator=restored->dataset->GetComponentL<NPulseGeneratorTransit>(\"Generator1\",true);ASSERT_TRUE(generator);\n      |                                                                           ^\nIn file included from /home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src/googletest/include/gtest/gtest.h:67,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:1:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In instantiation of ‘void {anonymous}::Roundtrip(bool) [with Owner = NMSDK::NNeuronTimeLearner]’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:252:31:   required from here\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:128:40: error: invalid initialization of reference of type ‘const ModelBoundarySources&’ {aka ‘const std::map<const RDK::UIProperty*, QString>&’} from expression of type ‘<brace-enclosed initializer list>’\n  128 |     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,\"burst\"}}),fixture.initialIdentity);\n      |               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCompositeTrainingAttempt.h:4,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeTrainingService.h:3,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.h:29,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:2:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h:18:54: note: in passing argument 2 of ‘QJsonObject NmsdkTools::IdentifyModel(RDK::UEPtr<RDK::UContainer>, const ModelBoundarySources&)’\n   18 |                          const ModelBoundarySources& boundarySources = {});\n      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src/googletest/include/gtest/gtest.h:67,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:1:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In instantiation of ‘void {anonymous}::Roundtrip(bool) [with Owner = NMSDK::NNeuronTimeLearnerBranch]’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:256:37:   required from here\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:128:40: error: invalid initialization of reference of type ‘const ModelBoundarySources&’ {aka ‘const std::map<const RDK::UIProperty*, QString>&’} from expression of type ‘<brace-enclosed initializer list>’\n  128 |     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,\"burst\"}}),fixture.initialIdentity);\n      |               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCompositeTrainingAttempt.h:4,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeTrainingService.h:3,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.h:29,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:2:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h:18:54: note: in passing argument 2 of ‘QJsonObject NmsdkTools::IdentifyModel(RDK::UEPtr<RDK::UContainer>, const ModelBoundarySources&)’\n   18 |                          const ModelBoundarySources& boundarySources = {});\n      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "all_five_translation_units_syntax_passed": true,
+  "complete_build_passed": false,
+  "native_tests_passed": false,
+  "python_corpus_tests_passed": false,
+  "large_train_memory_failure_reproduced": false,
+  "phase5_complete": false,
+  "whole_plan_complete": false,
+  "new_scientific_Train": false
+}
