@@ -1,0 +1,47 @@
+{
+  "kind": "axone_p6_calibration_replay_wait_source_qualification",
+  "schema_version": 1,
+  "source_commit": "07577eadec77aaabbd44e04a3a69f0231f58e59e",
+  "analysis_complete": true,
+  "models_executed": false,
+  "new_waiter_tests": 4,
+  "reused_reader_tests": 5,
+  "reader_source_qualification_sha256": "12164ac50f9c1e40349ada77678327db3b2fb5e10819914bed983db09983d862",
+  "actual_replay_comparison_complete": false,
+  "parsed_python": 5,
+  "powershell_schema": "parsed_and_hidden_startup_schema_verified",
+  "source_records": [
+    {
+      "name": "Compare-Server15P6CalibrationReplay.py",
+      "bytes": 8833,
+      "sha256": "56e0cbb67432e20188b43fb54bfb36ceeed8f1ba187e54beae57d7352deb5fab"
+    },
+    {
+      "name": "Seal-Server15Attempt.py",
+      "bytes": 18965,
+      "sha256": "338c2cdef701c0445cc0d7c6f22429615c1feba76021492f0096db13eed09cf6"
+    },
+    {
+      "name": "test_p6_calibration_replay.py",
+      "bytes": 3570,
+      "sha256": "ee261f305877f4dfb33f6738764e7002fb2e547f688b925bbd4bc3f3f6e63139"
+    },
+    {
+      "name": "Run-Server15P6CalibrationReplayWhenSealed.py",
+      "bytes": 7624,
+      "sha256": "7b24c99b05061de4660c7d559f27b5daa6cf568d4fac8748c676d7908da2a17e"
+    },
+    {
+      "name": "test_p6_calibration_replay_wait.py",
+      "bytes": 2947,
+      "sha256": "96396347e2e14714343e4ff807a91f0fe249436a114ff28f4d31af9c5616fd31"
+    },
+    {
+      "name": "Launch-Server15P6CalibrationReplay.ps1",
+      "bytes": 2724,
+      "sha256": "c7313542263b187ada7aa1e6368ace86b0a76c190aa127f14f66006f7c5a9ce7"
+    }
+  ],
+  "bundle_sha256": "b3a9e61357950dbd49c75e96a87073bfd67265678154e892be31298130adcf28",
+  "previous_preparation_failure_sha256": "6b367e5a1554bb791144f107d6173792bf32cfbd54551fbdf0f893d27a134b38"
+}
