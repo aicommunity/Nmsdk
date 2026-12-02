@@ -886,3 +886,4 @@ INSTANTIATE_TEST_SUITE_P(P4Main,AxoneMainStudy,::testing::ValuesIn(MainAxoneIds(
 
 #include "../Support/AxoneMainEvaluation.inc"
 #include "../Support/AxoneTrainedArborTransfer.inc"
+#include "../Support/AxoneRobustnessWindow.inc"
