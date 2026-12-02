@@ -114,5 +114,80 @@
     "reason": "actual confirmation and frozen Test already accepted; 1TP/6FP/1TN",
     "report": "LargeObservationCalibration-20261130.ru.md"
   },
-  "state": "prepared_not_launched"
+  "state": "running",
+  "worker_origin_commit": "57dfe5b1cf3907627cdc27bf124f29c08f020d46",
+  "dispatch": {
+    "control_commit": "956f5b3da3d4f03959db26ed69094b5cfbf86bf6",
+    "request_sha256": "e0586a4c635b72162ed7b62b0880acb0d901876fd553ed27dc92436b650311b8",
+    "task": {
+      "task_name": "TimeLearner-win8-fast3-retained2-recognition-20261203",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-20261203\\worker.py\"",
+      "instance_guid": "{8AEFA39A-7C01-43AD-B49A-DCFBDC6747B1}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "admission": {
+    "whole_job_limits": {
+      "flags": 8744,
+      "memory_bytes": 17179869184,
+      "maximum_processes": 128,
+      "peak_job_memory_bytes": 169140224
+    },
+    "new_Train": false,
+    "parallel_evaluation": 2,
+    "native_imports_serialized_by_production_host_lock": true,
+    "source_root_commit": "57dfe5b1cf3907627cdc27bf124f29c08f020d46"
+  },
+  "declaration_tests": {
+    "testsRun": 7,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "wall_seconds": 0.13407210004515946,
+    "worker_sha256": "e6b069bcd47d5ede8f3c203994cd7adc54307f94a54adf87e848c4ecbad80722",
+    "new_Native_calls": 0
+  },
+  "owner": {
+    "pid": 14600,
+    "executable": "C:\\Python313\\pythonw.exe",
+    "creation_filetime": "134407236722087974"
+  },
+  "last_progress": {
+    "wall_seconds": 108.77247829991393,
+    "role": "Branch-Rs-2000Hz",
+    "phase": "conversion"
+  },
+  "last_readback": {
+    "UTC": "2026-12-02T22:33:30.642808+00:00",
+    "progress.json": {
+      "wall_seconds": 127.66766089992598,
+      "phase": "baseline",
+      "parallel_Native": 2
+    },
+    "owner.json": {
+      "pid": 14600,
+      "executable": "C:\\Python313\\pythonw.exe",
+      "creation_filetime": "134407236722087974"
+    },
+    "trials_written": {
+      "Branch-Rs-2000Hz-baseline": 8,
+      "Classic-Rs-2000Hz-baseline": 1
+    },
+    "owners": [
+      {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\process\\owned-process.json",
+        "pid": 12668,
+        "live": true
+      },
+      {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-baseline\\process\\owned-process.json",
+        "pid": 12416,
+        "live": false
+      }
+    ]
+  },
+  "current_scientific_verdict": null,
+  "recognition_not_yet_complete": true
 }
