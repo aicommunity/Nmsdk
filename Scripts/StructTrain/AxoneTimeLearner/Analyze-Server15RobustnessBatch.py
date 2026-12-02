@@ -186,6 +186,9 @@ def analyze(data, path, seal, output):
         binding, plan, partition, corpus = [source_document(source, declared, condition[k]) for k in
             ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
         locked, archive, parents = parent(data, binding, corpus, seal, codec)
+        from robustness_primary_claim import archived as archived_claim
+        claim = archived_claim(native['gate'], condition, binding,
+            h.read(native['gate']/'runtime.json')['source_closure']['root']['head'], native['gate'].name)
         process = audit_process(native['gate'])
         folder = native['gate']/'native-gate/native/AxoneRobustnessWindowBatch'/native['case_id']
         study = h.read(folder/'study.json')
@@ -202,7 +205,7 @@ def analyze(data, path, seal, output):
             native_manifest_sha256=native['pointer']['manifest']['sha256'],
             P6_native_manifest_sha256=parents['native']['manifest']['sha256'],
             P6_analysis_manifest_sha256=parents['analysis']['manifest']['sha256'],
-            process=process, waveform=waveform, reader_dependencies=dependencies)
+            process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim)
     except Exception as error:
         result.update(error=str(error), traceback=traceback.format_exc())
     (output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')

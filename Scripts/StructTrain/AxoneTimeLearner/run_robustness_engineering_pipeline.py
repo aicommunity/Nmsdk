@@ -20,6 +20,7 @@ import main_evaluation_lineage as h
 import robustness_native_contract as native
 import robustness_runtime_projection as runtime
 import robustness_compute_guard as compute
+import robustness_primary_claim as claims
 from main_capacity import DiskCapacity, record
 from run_all_span_local_evaluation_pipeline import exclusive_dispatch, tree_bytes
 from windows_owned_worker import OwnedWorker
@@ -168,13 +169,17 @@ def worker(args):
         if not a.analysis_only:
             handoff = compute.ready(c.data, h.read(a.handoff_contract), c.seal)
             result['handoff_before_native'] = handoff;save()
+            claims.REGISTRY.mkdir(exist_ok=True)
+            claim = claims.acquire(claims.REGISTRY, c.condition, claims.from_source(c.source, c.condition),
+                                   a.root_commit, names['native'])
+            result['primary_claim'] = {'path': str(claim), **record(claim)};save()
             argv = ['--source-root', str(c.source), '--runtime', str(a.runtime.resolve(strict=True)), '--cache', str(a.cache.resolve(strict=True)),
                     '--protocol', str(c.protocol), '--data-root', str(c.data), '--output', str(native_out), '--archive-id', h.ARCHIVE,
                     '--expected-root-commit', a.root_commit, '--partition', 'all', '--case-id', native.PREFIX+a.condition_id,
                     '--wall-seconds', str(c.condition['execution_limits']['maximum_wall_seconds']),
                     '--memory-bytes', str(c.condition['execution_limits']['maximum_memory_bytes']),
                     '--main-condition', str(c.source/(runtime.b.OUTPUT+'conditions/'+a.condition_id+'.json')),
-                    '--capacity-reservation', request['tickets'][names['native']]]
+                    '--capacity-reservation', request['tickets'][names['native']], '--p7-primary-claim', str(claim)]
             result['native_started'] = True;save()
             with OwnedWorker(python=sys.executable, entry=c.source/(h.SCRIPTS+'Run-Server15NativeGate.py'), arguments=argv,
                     output=output/'native-owner', memory_bytes=2*runtime.GIB, maximum_processes=16,

@@ -223,6 +223,8 @@ def run(args) -> dict:
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
+        require(getattr(args, 'p7_primary_claim', None) is None or recipe.get('kind') == P7_KIND,
+                'P7_claim_requires_P7_recipe')
         if recipe.get("kind") in OBSERVATION_COUNTS or recipe.get('kind') == P7_KIND:
             for record in recipe["source_records"]:
                 declared = (source / record["workspace_path"]).resolve(strict=True)
@@ -309,6 +311,13 @@ def run(args) -> dict:
                 p7_seal = p7_contract.h.load('P7_gate_parent_archive', source/
                     'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
                 p7_parent_admission = p7_contract.recheck(source, data, recipe, main_condition, args.case_id, p7_seal)
+                from Scripts.StructTrain.AxoneTimeLearner import robustness_primary_claim as p7_claim
+                claimed = getattr(args, 'p7_primary_claim', None)
+                require(claimed is not None, 'P7_permanent_primary_claim_required')
+                expected_claim = p7_claim.existing(p7_claim.REGISTRY, main_condition,
+                    p7_claim.from_source(source, main_condition), args.expected_root_commit, output.name)
+                require(claimed.resolve(strict=True) == expected_claim, 'P7_wrong_primary_claim_path')
+                external_inputs.append(dict(name='P7_primary_claim', path=str(expected_claim), **capacity_record(expected_claim)))
                 external_inputs = p7_contract.merge_external_inputs(external_inputs, p7_parent_admission['external_data_inputs'])
                 write_new(output/'P7-parent-admission-before.json', p7_parent_admission)
             write_new(output/'main-condition.json', main_condition)
@@ -487,6 +496,7 @@ def main() -> int:
     parser.add_argument("--wall-seconds", type=int, default=1800)
     parser.add_argument("--memory-bytes", type=int, default=2 * 1024**3)
     parser.add_argument("--main-condition", type=Path, help="Exact declared runnable main condition with external inputs and output guard.")
+    parser.add_argument('--p7-primary-claim', type=Path, help='Permanent claim for this exact frozen-parent P7 batch and Native attempt.')
     parser.add_argument('--main-canonical-phase',type=Path,help='Sealed sixty-case canonical phase required for heterogeneous main AX training.')
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
