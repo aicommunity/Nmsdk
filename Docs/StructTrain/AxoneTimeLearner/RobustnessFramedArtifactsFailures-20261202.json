@@ -1,0 +1,65 @@
+{
+  "kind": "axone_framed_artifact_setup_failures",
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": "robustness-framed-probe-01",
+      "root_commit": "ae8148f473d1099d71dedf7dc0e064020decea94",
+      "analysis_complete": false,
+      "models_executed": false,
+      "service_jobs": [
+        {
+          "execution": "descendants_remaining",
+          "validity": "valid",
+          "returncode": 0,
+          "all_processes_closed": true,
+          "descendants_at_main_exit": [
+            7232
+          ],
+          "descendants_terminated": true
+        }
+      ],
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe.py\", line 105, in main\n    need(closed['all_processes_closed'] is True and closed['validity'] == 'valid' and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         closed['execution'] == 'completed' and closed['returncode'] == 0, 'framed_probe_service_phase_failed:'+action)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe.py\", line 29, in need\n    raise RuntimeError(reason)\nRuntimeError: framed_probe_service_phase_failed:compile\n"
+    },
+    {
+      "attempt": "robustness-framed-probe-02",
+      "root_commit": "e8ef925de9e57939b94cea638637e7f54b6ca209",
+      "analysis_complete": false,
+      "models_executed": false,
+      "service_jobs": [
+        {
+          "execution": "descendants_remaining",
+          "validity": "valid",
+          "returncode": 0,
+          "all_processes_closed": true,
+          "descendants_at_main_exit": [
+            7000,
+            15844
+          ],
+          "descendants_terminated": true
+        }
+      ],
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe-02.py\", line 106, in main\n    need(closed['all_processes_closed'] is True and closed['validity'] == 'valid' and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         closed['execution'] == 'completed' and closed['returncode'] == 0, 'framed_probe_service_phase_failed:'+action)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe-02.py\", line 29, in need\n    raise RuntimeError(reason)\nRuntimeError: framed_probe_service_phase_failed:compile\n"
+    },
+    {
+      "attempt": "robustness-framed-probe-03",
+      "root_commit": "1398be4244fdda98e879f9a51a901ecc6f020532",
+      "analysis_complete": false,
+      "models_executed": false,
+      "service_jobs": [
+        {
+          "execution": "descendants_remaining",
+          "validity": "valid",
+          "returncode": 1,
+          "all_processes_closed": true,
+          "descendants_at_main_exit": [
+            11852
+          ],
+          "descendants_terminated": true
+        }
+      ],
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe-03.py\", line 106, in main\n    need(closed['all_processes_closed'] is True and closed['validity'] == 'valid' and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         closed['execution'] == 'completed' and closed['returncode'] == 0, 'framed_probe_service_phase_failed:'+action)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15FramedArtifactProbe-03.py\", line 29, in need\n    raise RuntimeError(reason)\nRuntimeError: framed_probe_service_phase_failed:compile\n"
+    }
+  ],
+  "negative_scientific_outcomes_attested": false
+}
