@@ -1,0 +1,232 @@
+{
+  "kind": "timelearner_Classic_Ns_balanced_short16_declaration",
+  "schema_version": 1,
+  "UTC": "2026-12-02T17:12:53.372366+00:00",
+  "declaration": {
+    "request": {
+      "kind": "timelearner_linux_parallel_frozen_orders",
+      "schema_version": 4,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "classic-ns-balanced-short16-worker4-20261202-r2",
+      "unit": "timelearner-classic-ns-balanced-short16-worker4-20261202-r2",
+      "actor": "/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202",
+      "actor_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+      "source_root_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+      "cadence": "short",
+      "model_branch": false,
+      "concurrency": 1,
+      "controller_memory_bytes": 4294967296,
+      "worker_memory_bytes": 4294967296,
+      "native_memory_bytes": 2147483648,
+      "maximum_wait_seconds": 18000,
+      "maximum_campaign_seconds": 86400,
+      "native_wall_seconds": 7200,
+      "maximum_output_bytes": 17179869184,
+      "maximum_case_output_bytes": 1073741824,
+      "output_root": "/home/user/TimeLearnerCadenceOutputs",
+      "output_registry": null,
+      "controller_disk_bytes": 8388608,
+      "minimum_controller_free_bytes": 34359738368,
+      "minimum_output_free_bytes": 34359738368,
+      "sdk_source": "/home/user/Nmsdk-operators/source-ported-Jump12-Pulse0d-20261201",
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-portable-Pulse0d-SDK-prepare-20261201/Console-runtime.json",
+        "sha256": "a289192c1b1f67496ecf1f7d40609b54b4f917561420c9b0c6f60a2317028bb7",
+        "size": 13734
+      },
+      "source_manifest": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/run-manifest.json",
+        "sha256": "ddc48d188abaa85426a741ac2f660346c586c22ec342841507b27098365ca0e1",
+        "size": 60864
+      },
+      "model": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+        "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+        "size": 65708157
+      },
+      "source_catalogue": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-quarter-frozen-cadence-preflight-20261201/source-catalogue.json",
+        "sha256": "fc2323fb08a84fa76ac4e893846f8aa26c3e23fa7dde3cf32e613ea64a6ec682",
+        "size": 1655
+      },
+      "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "threshold": 0.013793543688814955,
+      "original_training_outcome": "budget_exhausted",
+      "predecessor_request": {
+        "path": "/home/user/Nmsdk-experiments/requests/classic-ns-tau-cquarter-cadence32-worker4-20261201/campaign.json",
+        "size": 3695,
+        "sha256": "a4a956889f66a5096ca21839a546da57d2c46a0cdab7672d376a79986f14d948"
+      },
+      "predecessor_owner": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201/owner.json",
+        "size": 221,
+        "sha256": "5c1cd7c12340125d827336d3c2c1ff75703e02baa5976c29e0984672e4623a60"
+      },
+      "predecessor_unit": "timelearner-classic-ns-tau-cquarter-cadence32-worker4-20261201",
+      "predecessor_invocation_id": "f281a2ea828746a6b30d64010bd2762f",
+      "design_gate_request": {
+        "path": "/home/user/Nmsdk-experiments/requests/Worker4-ClassicNs-balanced-source-gate36-20261202/request.json",
+        "size": 1959,
+        "sha256": "62f202ac8e7c8028325a75041bf8405081a770835812cf27c329e6217d73c0aa"
+      },
+      "completed_case_reuse": {},
+      "worker_sha256": "87c47aae469e0b2408075c7c73c6495100a7902963342e2e103c4ca951c6df32"
+    },
+    "launch": {
+      "control_commit": "cf1e9959dabc83b68504cf8a6e02416bd3fac237",
+      "request_sha256": "ae85832482026c8d92f7eaea585ad2e9c8f322b52c3207acab32357b2e0bb56f",
+      "unit": "timelearner-classic-ns-balanced-short16-worker4-20261202-r2",
+      "state": "MainPID=412957\nActiveState=active\nSubState=running\nInvocationID=7ba14ba028d545dda7172737cac9184b\n"
+    },
+    "output_parent_preparation": {
+      "path": "/home/user/TimeLearnerCadenceOutputs",
+      "created": true,
+      "device": 2066,
+      "free_bytes": 119582687232,
+      "new_Native_calls": 0
+    },
+    "original_refusal": {
+      "request": {
+        "kind": "timelearner_linux_parallel_frozen_orders",
+        "schema_version": 4,
+        "base": "/home/user/Nmsdk-experiments",
+        "job_id": "classic-ns-balanced-short16-worker4-20261202-r2",
+        "unit": "timelearner-classic-ns-balanced-short16-worker4-20261202-r2",
+        "actor": "/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202",
+        "actor_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+        "source_root_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+        "cadence": "short",
+        "model_branch": false,
+        "concurrency": 1,
+        "controller_memory_bytes": 4294967296,
+        "worker_memory_bytes": 4294967296,
+        "native_memory_bytes": 2147483648,
+        "maximum_wait_seconds": 18000,
+        "maximum_campaign_seconds": 86400,
+        "native_wall_seconds": 7200,
+        "maximum_output_bytes": 17179869184,
+        "maximum_case_output_bytes": 1073741824,
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": null,
+        "controller_disk_bytes": 8388608,
+        "minimum_controller_free_bytes": 34359738368,
+        "minimum_output_free_bytes": 34359738368,
+        "sdk_source": "/home/user/Nmsdk-operators/source-ported-Jump12-Pulse0d-20261201",
+        "runtime": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-portable-Pulse0d-SDK-prepare-20261201/Console-runtime.json",
+          "sha256": "a289192c1b1f67496ecf1f7d40609b54b4f917561420c9b0c6f60a2317028bb7",
+          "size": 13734
+        },
+        "source_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/run-manifest.json",
+          "sha256": "ddc48d188abaa85426a741ac2f660346c586c22ec342841507b27098365ca0e1",
+          "size": 60864
+        },
+        "model": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+          "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+          "size": 65708157
+        },
+        "source_catalogue": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-quarter-frozen-cadence-preflight-20261201/source-catalogue.json",
+          "sha256": "fc2323fb08a84fa76ac4e893846f8aa26c3e23fa7dde3cf32e613ea64a6ec682",
+          "size": 1655
+        },
+        "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+        "threshold": 0.013793543688814955,
+        "original_training_outcome": "budget_exhausted",
+        "predecessor_request": {
+          "path": "/home/user/Nmsdk-experiments/requests/classic-ns-tau-cquarter-cadence32-worker4-20261201/campaign.json",
+          "size": 3695,
+          "sha256": "a4a956889f66a5096ca21839a546da57d2c46a0cdab7672d376a79986f14d948"
+        },
+        "predecessor_owner": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201/owner.json",
+          "size": 221,
+          "sha256": "5c1cd7c12340125d827336d3c2c1ff75703e02baa5976c29e0984672e4623a60"
+        },
+        "predecessor_unit": "timelearner-classic-ns-tau-cquarter-cadence32-worker4-20261201",
+        "predecessor_invocation_id": "f281a2ea828746a6b30d64010bd2762f",
+        "design_gate_request": {
+          "path": "/home/user/Nmsdk-experiments/requests/Worker4-ClassicNs-balanced-source-gate36-20261202/request.json",
+          "size": 1959,
+          "sha256": "62f202ac8e7c8028325a75041bf8405081a770835812cf27c329e6217d73c0aa"
+        },
+        "completed_case_reuse": {},
+        "worker_sha256": "87c47aae469e0b2408075c7c73c6495100a7902963342e2e103c4ca951c6df32"
+      },
+      "launch": {
+        "control_commit": "ba3d0a6c1896dd6eeff56b885714f22a1c8953b1",
+        "request_sha256": "f1b68db9176e07fbec59606143b2b2bf1f0e78909ff6fb7ff2c4aa015b0318ad",
+        "unit": "timelearner-classic-ns-balanced-short16-worker4-20261202",
+        "state": "MainPID=0\nActiveState=failed\nSubState=failed\nInvocationID=f26c26af2c264c9ab0589c0e951635e8\n"
+      }
+    },
+    "original_refusal_diagnostic": {
+      "output_parent_exists": false,
+      "metadata_exists": false,
+      "journal": "дек 02 20:03:50 GTX1660-Poly systemd[4344]: Starting /usr/bin/python3 -B /home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202/worker.py /home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202/request.json...\nдек 02 20:03:50 GTX1660-Poly systemd[4344]: Started /usr/bin/python3 -B /home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202/worker.py /home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202/request.json.\nдек 02 20:03:50 GTX1660-Poly python3[410477]: Traceback (most recent call last):\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202/worker.py\", line 6, in <module>\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     main(sys.argv[1:])\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202/Scripts/StructTrain/TimeLearner/linux_parallel_frozen_orders.py\", line 460, in main\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     return case(args.request,args.case)if args.case is not None else run(args.request)\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202/Scripts/StructTrain/TimeLearner/linux_parallel_frozen_orders.py\", line 209, in run\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     q,B,A,C,O=context(request);require(not O.exists(),'parallel_orders_fresh_output')\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202/Scripts/StructTrain/TimeLearner/linux_parallel_frozen_orders.py\", line 160, in context\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     O=ParallelOutputBudget(q,B).output\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202/Scripts/StructTrain/TimeLearner/parallel_output_budget.py\", line 42, in __init__\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     require(self.parent.is_dir() and self.parent.resolve(strict=True) == self.parent and\nдек 02 20:03:50 GTX1660-Poly python3[410477]:   File \"/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202/Scripts/StructTrain/TimeLearner/parallel_output_budget.py\", line 17, in require\nдек 02 20:03:50 GTX1660-Poly python3[410477]:     raise ValueError(reason)\nдек 02 20:03:50 GTX1660-Poly python3[410477]: ValueError: parallel_outputs_root_alias\nдек 02 20:03:50 GTX1660-Poly systemd[4344]: timelearner-classic-ns-balanced-short16-worker4-20261202.service: Main process exited, code=exited, status=1/FAILURE\nдек 02 20:03:50 GTX1660-Poly systemd[4344]: timelearner-classic-ns-balanced-short16-worker4-20261202.service: Failed with result 'exit-code'.\n"
+    }
+  },
+  "gate_declaration": {
+    "request": {
+      "kind": "timelearner_parallel_orders_metadata_preflight",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Worker4-ClassicNs-balanced-source-gate36-20261202",
+      "unit": "timelearner-Worker4-ClassicNs-balanced-source-gate36-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/cadence32-archive-7817e37324aa-20261202",
+      "actor_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+      "source_root_commit": "7817e37324aafa8dedd6ea898a4f7f6b1f67fcc2",
+      "source_job": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/native/job.json",
+        "size": 69141254,
+        "sha256": "6fd5ab1d4bd12bb587abc1ffd66623b20947ca74fb66190438237dea7001ad83"
+      },
+      "source_manifest": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/tau_h0_cquarter/frozen-test/run-manifest.json",
+        "sha256": "ddc48d188abaa85426a741ac2f660346c586c22ec342841507b27098365ca0e1",
+        "size": 60864
+      },
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-portable-Pulse0d-SDK-prepare-20261201/Console-runtime.json",
+        "sha256": "a289192c1b1f67496ecf1f7d40609b54b4f917561420c9b0c6f60a2317028bb7",
+        "size": 13734
+      },
+      "sdk_source": "/home/user/Nmsdk-operators/source-ported-Jump12-Pulse0d-20261201",
+      "predecessor_owner": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201/owner.json",
+        "size": 221,
+        "sha256": "5c1cd7c12340125d827336d3c2c1ff75703e02baa5976c29e0984672e4623a60"
+      },
+      "maximum_output_bytes": 268435456,
+      "maximum_wait_seconds": 18000,
+      "expected_tests": 36,
+      "worker_sha256": "18b035d0b608a6d8dfa5397dcc02de4a750ca3aac6edd4c8532cd35766e47b53",
+      "test_runner_sha256": "51750245d3f716fb82afa517e45032e1895fcd9d0ecc94b08db1c1dd53c65d48"
+    },
+    "launch": {
+      "control_commit": "7e7d8e72f4d8a7f00fe34fc8d7a82fe8955dc143",
+      "request_sha256": "62f202ac8e7c8028325a75041bf8405081a770835812cf27c329e6217d73c0aa",
+      "unit": "timelearner-Worker4-ClassicNs-balanced-source-gate36-20261202",
+      "state": "MainPID=406852\nActiveState=active\nSubState=running\nInvocationID=a756aabf9e4f4faca37e5b48301b6355\n"
+    }
+  },
+  "gate_latest": {
+    "unit": "MainPID=406852\nActiveState=active\nInvocationID=a756aabf9e4f4faca37e5b48301b6355\n"
+  },
+  "all_conditions_must_be_committed_before_Native": true,
+  "expected_conditions": 16,
+  "expected_observations": 128,
+  "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+  "threshold": 0.013793543688814955,
+  "new_Train": false,
+  "new_threshold_selection": false,
+  "output_budget_GiB": 16,
+  "aggregate_memory_GiB": 10,
+  "concurrency": 1,
+  "reason_not_two": "At full existing4+2 GiB child limits,2 cases with4 GiB controller need16 GiB plus3 GiB host spare; available RAM was about15 GiB.",
+  "scientific_result_pending": true,
+  "whole_mode_matrix_complete": false,
+  "scientific_verdict": null
+}

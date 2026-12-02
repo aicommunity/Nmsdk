@@ -1,0 +1,163 @@
+{
+  "kind": "timelearner_completion_boundary_proposal_evidence",
+  "schema_version": 1,
+  "UTC": "2026-12-02T17:12:53.372366+00:00",
+  "proposal_not_approved_plan_change": true,
+  "scope": "Algorithm checks and lifecycle/transfer: points2/3 of the latest user-facing status.",
+  "source_review": {
+    "old_PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "current_PulseLib": "aff4a110f98ed760cedb5aa772f797137981eb60",
+    "changed_Core_paths": [
+      "Core/NNeuronTimeLearner.cpp",
+      "Core/NNeuronTimeLearnerBranch.cpp",
+      "Core/TimeLearner/ConfiguredNativeTraining.h",
+      "Core/TimeLearner/ModelArchive.cpp",
+      "Core/TimeLearner/NativePhysicalModelData.cpp",
+      "Core/TimeLearner/NativePhysicalModelData.h",
+      "Core/TimeLearner/NativeRecognitionState.cpp"
+    ],
+    "selected_unchanged_files": [
+      {
+        "path": "Core/NPulseNeuron.cpp",
+        "old_blob": "485d3cfd62d89818ce234a3f0fd2bb0d110f83bc",
+        "current_blob": "485d3cfd62d89818ce234a3f0fd2bb0d110f83bc"
+      },
+      {
+        "path": "Core/NPulseNeuron.h",
+        "old_blob": "58d8797a38ae7290a4a3da40a004901ab2354f95",
+        "current_blob": "58d8797a38ae7290a4a3da40a004901ab2354f95"
+      },
+      {
+        "path": "Core/NPulseSynapse.cpp",
+        "old_blob": "028b8d4fbc92c3716a6393c631f789543b5e04d6",
+        "current_blob": "028b8d4fbc92c3716a6393c631f789543b5e04d6"
+      },
+      {
+        "path": "Core/NPulseSynapse.h",
+        "old_blob": "3f70a6fd9c46aec402fd5e18678bb69b998a17c6",
+        "current_blob": "3f70a6fd9c46aec402fd5e18678bb69b998a17c6"
+      },
+      {
+        "path": "Core/TimeLearner/BoundedTraining.cpp",
+        "old_blob": "25c7ad1a9b238253511d4492581924b63d645134",
+        "current_blob": "25c7ad1a9b238253511d4492581924b63d645134"
+      },
+      {
+        "path": "Core/TimeLearner/BoundedTraining.h",
+        "old_blob": "6b8ccdb20fff556c348a28fadef124900d602cb8",
+        "current_blob": "6b8ccdb20fff556c348a28fadef124900d602cb8"
+      },
+      {
+        "path": "Core/TimeLearner/BoundedTrainingValidation.h",
+        "old_blob": "68a43cf3371a71eb918de38929bd2c64eb34d026",
+        "current_blob": "68a43cf3371a71eb918de38929bd2c64eb34d026"
+      },
+      {
+        "path": "Core/TimeLearner/FinalVerification.cpp",
+        "old_blob": "9949a4b1c2920a647fae66498a4d2dee5e3798d6",
+        "current_blob": "9949a4b1c2920a647fae66498a4d2dee5e3798d6"
+      },
+      {
+        "path": "Core/TimeLearner/FinalVerification.h",
+        "old_blob": "3b6a9391fee8cb13859c059bf18f02bab8042453",
+        "current_blob": "3b6a9391fee8cb13859c059bf18f02bab8042453"
+      },
+      {
+        "path": "Core/TimeLearner/MeasuredResistanceSearch.cpp",
+        "old_blob": "1877efa5d6987259fa327cd9d9e36855f4159d32",
+        "current_blob": "1877efa5d6987259fa327cd9d9e36855f4159d32"
+      },
+      {
+        "path": "Core/TimeLearner/MeasuredResistanceSearch.h",
+        "old_blob": "7bc902f889632068d5ab00880b3c37bc6a57d879",
+        "current_blob": "7bc902f889632068d5ab00880b3c37bc6a57d879"
+      },
+      {
+        "path": "Core/TimeLearner/MeasuredSynapseCountSearch.cpp",
+        "old_blob": "b66f8c01fb17a82451319d15d6788d0c75a54a60",
+        "current_blob": "b66f8c01fb17a82451319d15d6788d0c75a54a60"
+      },
+      {
+        "path": "Core/TimeLearner/MeasuredSynapseCountSearch.h",
+        "old_blob": "0a239699617941cf2cc2064f7896d88fb2ba0e3b",
+        "current_blob": "0a239699617941cf2cc2064f7896d88fb2ba0e3b"
+      },
+      {
+        "path": "Core/TimeLearner/NativeModelEditor.cpp",
+        "old_blob": "94f5b5c92181c8466c112df4cac7381d4ab059c1",
+        "current_blob": "94f5b5c92181c8466c112df4cac7381d4ab059c1"
+      },
+      {
+        "path": "Core/TimeLearner/NativeModelEditor.h",
+        "old_blob": "a62067ec9fc20b685043da561e0bed4d5b8c95cd",
+        "current_blob": "a62067ec9fc20b685043da561e0bed4d5b8c95cd"
+      },
+      {
+        "path": "Core/TimeLearner/NativeTrainingService.cpp",
+        "old_blob": "d5d915884db520e6419ce59a50431510179e7d92",
+        "current_blob": "d5d915884db520e6419ce59a50431510179e7d92"
+      },
+      {
+        "path": "Core/TimeLearner/NativeTrainingService.h",
+        "old_blob": "74c4a4f58b33dc47b7d464b310fe826eaf62d373",
+        "current_blob": "74c4a4f58b33dc47b7d464b310fe826eaf62d373"
+      },
+      {
+        "path": "Core/TimeLearner/NativeTrainingServiceComposite.cpp",
+        "old_blob": "dfba3b9b02e467b4dee8f8338ddfe8217b937366",
+        "current_blob": "dfba3b9b02e467b4dee8f8338ddfe8217b937366"
+      },
+      {
+        "path": "Core/TimeLearner/NativeTrainingServiceTerminal.cpp",
+        "old_blob": "28388f2815b31a3204e959c88eb20fc97528f2ed",
+        "current_blob": "28388f2815b31a3204e959c88eb20fc97528f2ed"
+      }
+    ],
+    "learner_diff_manually_reviewed": "Only includes and physical snapshot sink in ExportNativeLearnedStateWithCapacitance; Build/Reset/Calculate unchanged by this diff.",
+    "unchanged_files_do_not_prove_all_changed_call_paths": true
+  },
+  "existing_requirement_gate": {
+    "selected_unique_IDs": 836,
+    "roles": {
+      "capacitance_and_integration": 191,
+      "observations": 234,
+      "search": 177,
+      "verification_and_service": 234
+    },
+    "passed": 834,
+    "failed": 2,
+    "skipped": 0,
+    "original_assertion_status": "failed",
+    "C0_followup": "NativeTerminalC0FixtureAcceptance-20261202.json",
+    "not_relabelled_as_new_836_pass": true
+  },
+  "source_reports": [
+    "NativeLifecycleStorageRoundtrip49-20261202.json",
+    "NativeCompatibilityClock16-20261202.json",
+    "PhysicalSnapshotNativeGate-20261202.json",
+    "ParameterizedNativeGates-20261126.ru.md"
+  ],
+  "contract_IDs": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8"
+  ],
+  "per_contract_assertion_and_artifact_mapping_complete": false,
+  "remaining_test_IDs_not_yet_frozen": true,
+  "original_scope_not_reduced": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
