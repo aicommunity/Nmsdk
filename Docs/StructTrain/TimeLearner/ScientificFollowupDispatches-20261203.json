@@ -1,0 +1,29 @@
+{
+  "kind": "timelearner_real_saved_results_followup",
+  "schema_version": 1,
+  "previous_goal_turn_classification": "progress",
+  "goal_status": "active",
+  "whole_plan_complete": false,
+  "BranchNs32_independent_reader": {
+    "job": "win14-branch-ns32-independent-reader-20261203",
+    "control_commit": "58d2cf69c87803feb3b02906192f6ef7d2c314e4",
+    "request_sha256": "de6479309776a4e96993cf557f9ad0cdf0134b0c8c49f26d72e688d6ece52aed",
+    "source_archive": "BranchNs32FullPrimaryPublication-20261203.json",
+    "prepared_observation_target": 256,
+    "new_Native_calls": 0
+  },
+  "Fast3_source_audits": "RetainedFast3FrequencyFullAudit-20261203.json",
+  "Fast3_primary_archive": {
+    "job": "win8-fast3-four-frequency-primary-20261203",
+    "control_commit": "64d6e97c71277d964e8b498fa76f405c13fe77b9",
+    "request_sha256": "bbe116a001b4a5f21cd91d22108de1df52a112386713c9dc1d77bffc242cc993"
+  },
+  "still_running_scientific_jobs": [
+    "classic-rs-cold32-snapshot-r6-jump12-20261202",
+    "classic-ns-balanced-short16-worker4-20261202-r2"
+  ],
+  "additional_profile_prior_evidence_credit": "AdditionalProfileEvidenceCreditCorrection-20261202.json",
+  "new_scientific_Train_started_this_cycle": 0,
+  "maintained_DOCX_updated": false,
+  "finite_final_scientific_case_list_complete": false
+}
