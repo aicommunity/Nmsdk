@@ -1,0 +1,141 @@
+{
+  "kind": "axone_robustness_window_source_qualification_receipt",
+  "schema_version": 1,
+  "root_commit": "ffebabf3d7a25f21a3332dfc860e89d1c43eaf21",
+  "module_commits": {
+    "Bin": "98c93c5c29f2f6752cfbd4820b57d2d6f3ff1335",
+    "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "analysis_complete": true,
+  "python_tests_passed": 12,
+  "qt_metadata_tests_passed": 20,
+  "actual_source_batches_checked": 270,
+  "native_object_compiled": true,
+  "native_object": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\robustness-window-source-03\\window_native_compile_only.obj",
+    "bytes": 13698009,
+    "sha256": "98c2ff80a2a63dea8f9dbe9d89db5a93349b9c2924f18bc0a16d8652c70d76af"
+  },
+  "native_sdk_linked": false,
+  "full_native_SDK_accepted": false,
+  "neuron_models_created": 0,
+  "scientific_windows_executed": 0,
+  "actual_parent_bindings_created": 0,
+  "source_setup_warnings": [
+    "error: invalid object 100644 6f13959db2ea9d34e779c45febd527c5ef250bb0 for 'ArduinoFirmware/firmata/standard_firmata_uno.hex'",
+    "error: invalid object 100644 6f13959db2ea9d34e779c45febd527c5ef250bb0 for 'ArduinoFirmware/firmata/standard_firmata_uno.hex'",
+    "error: invalid object 100644 6f13959db2ea9d34e779c45febd527c5ef250bb0 for 'ArduinoFirmware/firmata/standard_firmata_uno.hex'",
+    "error: invalid object 100644 6f13959db2ea9d34e779c45febd527c5ef250bb0 for 'ArduinoFirmware/firmata/standard_firmata_uno.hex'"
+  ],
+  "Bin_object_scope": {
+    "kind": "axone_prepared_Bin_object_scope_audit",
+    "schema_version": 1,
+    "bin_commit": "98c93c5c29f2f6752cfbd4820b57d2d6f3ff1335",
+    "materialized_tracked_files": 3999,
+    "materialized_tracked_files_missing_in_worktree": 0,
+    "required_blob_objects_missing": 0,
+    "full_Bin_unique_blob_objects": 10391,
+    "objects_missing_outside_materialized_sparse_scope": 6527,
+    "full_Bin_repository_object_closure_claimed": false,
+    "compiled_CPP_source_qualification_does_not_accept_full_native_SDK": true,
+    "observed_utc": "2026-12-02T03:37:00.945266+00:00"
+  },
+  "initializer": {
+    "source_root_commit": "ffebabf3d7a25f21a3332dfc860e89d1c43eaf21",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Initialize-Server15-reference-v3.ps1",
+    "sha256": "0ab6f59f152b5920d36c3072345396a84bd53c84c4ffa12276e5e91b254e6c95"
+  },
+  "source_configs": 6,
+  "batch_manifest": {
+    "kind": "axone_robustness_batch_source_manifest",
+    "maximum_batch_samples": 600000,
+    "parent_models_bound": false,
+    "plans": [
+      {
+        "batch_count": 54,
+        "bytes": 14547,
+        "sha256": "078359fd3c6715efa893355dec96735e44e2e2c99dfaf6668161233a9bd09b4e",
+        "span_ms": 25,
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span25_f20000.json"
+      },
+      {
+        "batch_count": 54,
+        "bytes": 14547,
+        "sha256": "9fc8990ba3b41753cda8275c84ecc75ae940fb13be1c7afd3849c1b593bc7ef4",
+        "span_ms": 50,
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span50_f20000.json"
+      },
+      {
+        "batch_count": 54,
+        "bytes": 14615,
+        "sha256": "0198a8ce15c6a084f0fd093301d25b0171d7529861deecca7eea5a5d17541dec",
+        "span_ms": 100,
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span100_f20000.json"
+      },
+      {
+        "batch_count": 54,
+        "bytes": 14615,
+        "sha256": "230324a86328ff755c6b859622e59b1e0c82d07437dd7d7f3ae67bd46fefc7d0",
+        "span_ms": 200,
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span200_f20000.json"
+      },
+      {
+        "batch_count": 54,
+        "bytes": 14623,
+        "sha256": "f55c231a06f0ed25e5ba325ec37c95895662aada8c9f71d419e4de4414d994d1",
+        "span_ms": 480,
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span480_f20000.json"
+      }
+    ],
+    "runtime_execution_allowed": false,
+    "schema_version": 1
+  },
+  "service_jobs": [
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 194.62880939996103
+    },
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 7.255290700006299
+    },
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 46.85031629999867
+    },
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 78.32747319998452
+    }
+  ],
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-window-ffebabf3-source-03\\pointer.archive.json",
+  "pointer_sha256": "c2f7b1116c0cef839b3493070e43e339b8966060326d8ed7740d65a1d711fcc7",
+  "manifest_sha256": "452b5fbf3e6d205138843e9ed22eddfe0b44e63fffda5844e8c2d60459186b44",
+  "file_count": 927,
+  "total_bytes": 29351592,
+  "status": {
+    "role": "analysis",
+    "analysis_complete": true,
+    "process_closure": "not_captured_for_auxiliary_analysis_process",
+    "scientific_verdict": null
+  },
+  "readback_verified": true,
+  "observed_utc": "2026-12-02T03:37:33.009170+00:00"
+}
