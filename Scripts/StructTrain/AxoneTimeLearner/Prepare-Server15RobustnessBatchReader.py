@@ -99,7 +99,7 @@ def main():
         protocol = json.loads((source/PROTOCOL).read_bytes())
         profile = protocol['service_profile']
         need(protocol['kind'] == 'axone_robustness_batch_reader_source_protocol' and
-             protocol['expected_unit_tests'] == 53 and protocol['model_execution_allowed'] is False and
+             protocol['expected_unit_tests'] == 59 and protocol['model_execution_allowed'] is False and
              profile == {'memory_bytes': 1024**3, 'maximum_processes': 16, 'maximum_wall_seconds': 600}, 'P7_batch_source_profile')
         before = {p.relative_to(source).as_posix(): sha(p.read_bytes()) for p in source.rglob('*') if p.is_file()}
         sys.path.insert(0, str(source))
@@ -116,11 +116,20 @@ def main():
                  ('Ran '+str(count)+' tests').encode() in log and b'\nOK\n' in log.replace(b'\r\n', b'\n') and
                  b'skipped' not in log.lower(), 'P7_batch_actual_tests_failed:'+name)
             tests.append({'module': name, 'tests': count, 'service_job': closed, 'stderr_sha256': sha(log)})
+        cli = load('P7_batch_reader_real_process_component', source/SCRIPTS/'Analyze-Server15RobustnessBatch.py')
+        seal = load('P7_batch_reader_archive', source/SCRIPTS/'Seal-Server15Attempt.py')
+        pointer_path = DATA/protocol['real_archived_process_control']
+        pointer = cli.h.verified_pointer(DATA, pointer_path, seal, True)
+        process_check = cli.audit_process(cli.h.member(DATA, pointer['attempt_relative']))
+        need(cli.h.verified_pointer(DATA, pointer_path, seal, True) == pointer, 'P7_batch_process_control_changed')
+        process_check.update(native_manifest_sha256=pointer['manifest']['sha256'],
+            engineering_process_readback_only=True, P7_or_P6_parent_admitted=False, model_executed=False)
         need(before == {p.relative_to(source).as_posix(): sha(p.read_bytes()) for p in source.rglob('*') if p.is_file()},
              'P7_batch_reader_source_mutated')
         result.update(analysis_complete=True, bin_commit=bin_head, tests=tests,
             unit_tests_passed=sum(r['tests'] for r in tests), source_records=records,
-            source_files=len(records), parsed_python=len(root_names)-1, artifacts_directory=str(artifacts))
+            source_files=len(records), parsed_python=len(root_names)-1, artifacts_directory=str(artifacts),
+            actual_archived_process_component_check=process_check)
     except Exception:
         result['error'] = traceback.format_exc()
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n', encoding='utf-8')

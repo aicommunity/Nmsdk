@@ -212,5 +212,47 @@ class BatchReader(unittest.TestCase):
             path.unlink()
 
 
+class SourceRecordReader(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.source = Path(self.temporary.name)
+        self.name = BASE+'fixture.json'
+        self.path = self.source/self.name
+        self.path.parent.mkdir(parents=True)
+        self.raw = b'{"value":7}\n'
+        self.path.write_bytes(self.raw)
+        self.record = record(self.name, self.raw)
+        self.declared = {self.name: {'workspace_path': self.name, 'canonical_lf_bytes': len(self.raw),
+                                    'canonical_lf_sha256': hashlib.sha256(self.raw).hexdigest()}}
+        self.cli = fixture.load('P7_batch_source_record_cli',
+            Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
+
+    def audit(self):
+        return self.cli.source_document(self.source, self.declared, self.record)
+
+    def refused(self):
+        with self.assertRaises((ValueError, KeyError, RuntimeError)):
+            self.audit()
+
+    def test_raw_and_canonical_record_schemas_are_joined(self):
+        self.assertEqual(self.audit(), {'value': 7})
+
+    def test_wrong_digest(self):
+        self.record['sha256'] = '0'*64; self.refused()
+
+    def test_unregistered_source(self):
+        self.declared.clear(); self.refused()
+
+    def test_line_endings_cannot_change_exact_cpp_bytes(self):
+        self.path.write_bytes(self.raw.replace(b'\n', b'\r\n')); self.refused()
+
+    def test_wrong_scope(self):
+        self.record['workspace_path'] = 'Bin/outside.json'; self.refused()
+
+    def test_wrong_length(self):
+        self.record['bytes'] += 1; self.refused()
+
+
 if __name__ == '__main__':
     unittest.main()

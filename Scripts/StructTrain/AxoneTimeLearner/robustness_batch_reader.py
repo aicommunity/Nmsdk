@@ -57,7 +57,7 @@ def records(folder, study):
     result = {}
     for record in study['artifacts']:
         name = record['path']
-        need(type(name) is str and re.fullmatch('[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+', name)
+        need(type(name) is str and re.fullmatch(r'[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+', name)
              and name != 'study.json' and name not in result, 'artifact_name_or_duplicate')
         path = folder/name
         need(path.is_file() and not path.is_symlink() and not path.is_junction(), 'artifact_file_or_alias')
