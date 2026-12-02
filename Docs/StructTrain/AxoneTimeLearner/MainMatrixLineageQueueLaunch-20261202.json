@@ -1,0 +1,15 @@
+﻿{
+    "process_creation_utc":  "2026-12-02T00:16:13.6684530Z",
+    "controller_source_commit":  "b89afe6f9950d27c19e8232457f0f11935f7b54a",
+    "p6_launch_sha256":  "7bd8843e1f3a64efb079b6911aca044ca01a9a7a7ca3844d653e69f91a374800",
+    "schema_version":  1,
+    "p6_execution_root_commit":  "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+    "publication_helper_sha256":  "542388714370aeb6394069e8347dd3a3241dd0ad0fe62617bdb025269d0b2778",
+    "process_id":  3780,
+    "launch_producer_sha256":  "aef52195fa80416f0b8659b84fc14b94d23749b0267f9056c78225640c19d7aa",
+    "kind":  "axone_main_group_matrix_controller_launch",
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\main-group-matrix-control-05\u0027\n$rootCommit=\u0027696fc1a72bd6e5be97ed305c82c7c4689e32df1d\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\main-runtime-lineage-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Resume-Server15MainGroupMatrix.ps1\u0027\n$sealSha=\u0027f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c\u0027\n$helperSha=\u0027542388714370aeb6394069e8347dd3a3241dd0ad0fe62617bdb025269d0b2778\u0027\n$controllerCommit=\u0027b89afe6f9950d27c19e8232457f0f11935f7b54a\u0027\n$p6Root=\u0027e61b9117958195a44f1b07d0f298c6d9ad79cb84\u0027\n$p6LaunchSha=\u00277bd8843e1f3a64efb079b6911aca044ca01a9a7a7ca3844d653e69f91a374800\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$state=@{kind=\u0027axone_main_group_matrix_controller_sequence\u0027;schema_version=1;root_commit=$rootCommit;\n    controller_source_commit=$controllerCommit;\n    p6_execution_root_commit=$p6Root;p6_launch_sha256=$p6LaunchSha;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;\n    training_matrix_complete=$false;classification_evaluated=$false;scientific_matrix_complete=$false;native_parallelism=10;reader_parallelism=1}\nfunction Save-State {\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.tmp\" -Encoding UTF8\n    Move-Item -LiteralPath \"$output\\state.tmp\" -Destination \"$output\\state.json\" -Force\n}\nSave-State\ntry {\n    \u0026 $producer -RootCommit $rootCommit -SealSha256 $sealSha -PublicationHelperSha256 $helperSha -ControllerSourceCommit $controllerCommit `\n        -P6ExecutionRootCommit $p6Root -P6LaunchSha256 $p6LaunchSha *\u003e \"$output\\controller.log\"\n    $state.complete=$true;$state.training_matrix_complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);Save-State}",
+    "root_commit":  "696fc1a72bd6e5be97ed305c82c7c4689e32df1d",
+    "seal_sha256":  "f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c",
+    "controller_sha256":  "d9acb3737c5975be494dff1cb5ee3cfe90a81cb1182102c96599197cdfc7b173"
+}
