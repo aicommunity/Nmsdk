@@ -9,7 +9,7 @@ import struct
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 SOURCE=BASE+'P8/trained-arbor-transfer-source-v1/'
-PREVIOUS=BASE+'protocols/P8-arbor-foundations-v6.json'
+PREVIOUS=BASE+'protocols/P8-arbor-foundations-v7.json'
 SPANS=(25,50,100,200,480)
 METHODS=('uniform_managed','uniform_teacher_plastic','uniform_teacher_frozen','uniform_activity_plastic','uniform_activity_frozen',
          'hetero_managed','hetero_teacher_plastic','hetero_teacher_frozen','hetero_activity_plastic','hetero_activity_frozen')

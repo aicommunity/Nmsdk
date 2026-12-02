@@ -30,7 +30,7 @@ def git(repo,*args,payload=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
-        'work/axone_timelearner/63-local-feedback-mechanism'),default=BRANCH)
+        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/96-arbor-source-refresh'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
     p.add_argument('--mechanism-checks',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
@@ -40,7 +40,7 @@ def main():
     need(socket.gethostname().upper()=='AQUA3060','transfer_runtime_server15')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'transfer_runtime_fresh_source_output');out.mkdir()
     result={'kind':'axone_trained_arbor_runtime_source_preparation','schema_version':1,'analysis_complete':False,'root_commit':a.root_commit,
-        'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'models_executed':False,'native_build_started':False,
+        'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'branch':a.branch,'models_executed':False,'native_build_started':False,
         'runtime_conditions_bound':0,'actual_P8_transfer_cases_executed':0,'checks':[]}
     if a.dispatch_checks:result['kind']='axone_trained_arbor_dispatch_source_preparation'
     try:
@@ -58,7 +58,7 @@ def main():
             repo,head,relative=location(name);path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(git(repo,'show',head+':'+relative))
         for name in ('arbor_transfer_runtime.py','trained_arbor_transfer.py','all_span_local_evaluation.py','main_evaluation_lineage.py','main_capacity.py','main_execution_budget.py'):
             bootstrap(SCRIPTS+name)
-        for name in (BASE+'protocols/P8-arbor-foundations-v6.json',BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
+        for name in (BASE+'protocols/P8-arbor-foundations-v7.json',BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
         runtime=load(source/SCRIPTS/'arbor_transfer_runtime.py','arbor_transfer_runtime_preparation')
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
