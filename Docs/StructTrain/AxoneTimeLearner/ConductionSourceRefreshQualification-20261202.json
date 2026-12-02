@@ -1,0 +1,97 @@
+{
+  "kind": "axone_conduction_matrix_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "mode": "qualify",
+  "root_commit": "083cb97e97bfb1aa4a57249aea9a52d4669702f8",
+  "source_branch": "work/axone_timelearner/95-conduction-source-refresh",
+  "producer_sha256": "901f8d15ae19952cded1edb11c55e48787f8935a29509ad661130c07ee47e75a",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "actual_metadata_admission_executed": false,
+  "actual_ten_worker_control_executed": false,
+  "conduction_matrix_executed": false,
+  "new_raw_CSV_analyses": 0,
+  "unit_tests": 113,
+  "source_files": 1159,
+  "parsed_python": 1126,
+  "module_commits": {
+    "Bin": "ceb111c8c0c14fb8c786156ef4e86fd6b12aff10",
+    "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "generated_files": 472,
+  "unchanged_scientific_conditions": 468,
+  "exact_replay": true,
+  "checks": [
+    {
+      "file": "test_conduction_operating_envelope.py",
+      "tests": 16,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_runtime.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "file": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_native_groups.py",
+      "tests": 21,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_matrix.py",
+      "tests": 27,
+      "passed": true
+    }
+  ],
+  "previous_90_trace_regression_reused_after_unchanged_reader_hash_check": true,
+  "previous_legacy_archive_manifest_sha256": "b3c9d28a394398bb6c78e79a76fbd533f95560658a34aa06df964a7391423286",
+  "unchanged_independent_reader_sources": [
+    {
+      "path": "Scripts/StructTrain/AxoneTimeLearner/conduction_envelope_audit.py",
+      "sha256": "e872888b767456c1ac6c6ed149464e96e14c9668a1a8add953e2d229d63be465"
+    },
+    {
+      "path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15ConductionEnvelope.py",
+      "sha256": "c6a08d9bd042ee166c1457bc026435f5d09b58e6bc7a085210f8f0476f7c8655"
+    },
+    {
+      "path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15Conduction.py",
+      "sha256": "a5b2dbe46dbec245ef2c96923a769deca6d34e9d3dc243868b9567a233ab4bc8"
+    },
+    {
+      "path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15Factory.py",
+      "sha256": "21afe6e3cfc1c65b1dfc890bdae70837d04f97f2753f9de795e464d0052c962e"
+    },
+    {
+      "path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15RecoveryFollowup.py",
+      "sha256": "74d0465e01786379589c0af9cfab181f523902538804cededa7b98a3fe71875f"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/model_identity.py",
+      "sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "sha256": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e"
+    },
+    {
+      "path": "Tests/Integration/Libraries/Test_PulseLib_AxoneBurstDiagnostic.cpp",
+      "sha256": "60ebf8689e983b9e5f9742e04d74cd13ca2267f752b36af062392ed8f6427e62"
+    },
+    {
+      "path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-alternative-profile-v1.json",
+      "sha256": "92eccb1bdbfd6289519c6180ac191ce106027ac0b077e7f418e6d2ad908c67c8"
+    }
+  ],
+  "source_declaration": {
+    "bytes": 419992,
+    "sha256": "6d75553ad72c7cd4491bf115f919ecf30d84709167043411a59d143a38bff1dd"
+  }
+}
