@@ -1,0 +1,47 @@
+{
+  "kind": "axone_robustness_window_source_negative_receipt",
+  "schema_version": 1,
+  "root_commit": "ef484884ea6ce8211d88c6789aad7138c41f1a73",
+  "analysis_complete": false,
+  "source_sdk_service_phase_accepted": true,
+  "python_tests_passed": 12,
+  "qt_metadata_tests_passed": 20,
+  "actual_source_batches_checked": 270,
+  "native_object_compiled": false,
+  "native_sdk_linked": false,
+  "neuron_models_created": 0,
+  "scientific_windows_executed": 0,
+  "compiler_error_locations": [
+    57,
+    95,
+    169
+  ],
+  "compiler_error_code": "C7692",
+  "reason": "Qt 5 JSON proxy equality needs explicit QString/QJsonObject conversion in the actual native executor.",
+  "object_job": {
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 1,
+    "all_processes_closed": true,
+    "descendants_terminated": true
+  },
+  "source_setup_warnings": [
+    "error: invalid object 100644 b6162ddb432bfb4ca20b006d1eeafe1872dca915 for 'ArduinoFirmware/firmata/standard_firmata_mega2560.hex'",
+    "error: invalid object 100644 b6162ddb432bfb4ca20b006d1eeafe1872dca915 for 'ArduinoFirmware/firmata/standard_firmata_mega2560.hex'",
+    "error: invalid object 100644 b6162ddb432bfb4ca20b006d1eeafe1872dca915 for 'ArduinoFirmware/firmata/standard_firmata_mega2560.hex'",
+    "error: invalid object 100644 b6162ddb432bfb4ca20b006d1eeafe1872dca915 for 'ArduinoFirmware/firmata/standard_firmata_mega2560.hex'"
+  ],
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-window-ef484884-source-02\\pointer.archive.json",
+  "pointer_sha256": "ad2d319893867f3653313109d3aeae29631530443fa810b450c2ec5c6e0e7278",
+  "manifest_sha256": "d4734266d1177b0e585fa625497bf9d52f5d7ac4797960b7439268411410db62",
+  "file_count": 923,
+  "total_bytes": 15998451,
+  "status": {
+    "role": "analysis",
+    "analysis_complete": false,
+    "process_closure": "not_captured_for_auxiliary_analysis_process",
+    "scientific_verdict": null
+  },
+  "readback_verified": true,
+  "observed_utc": "2026-12-02T03:26:07.594295+00:00"
+}
