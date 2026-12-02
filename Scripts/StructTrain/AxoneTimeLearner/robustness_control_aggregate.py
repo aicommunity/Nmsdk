@@ -157,96 +157,114 @@ def accounted(pool, ticket_path, pointer, root, expected_case, job=None):
                closure['owned_worker_result'] == job, 'aggregate_analysis_quantity_closure')
 
 
-def analyze(data, execution_pointer, seal, output):
+def initial_result():
+    return {'kind': KIND, 'schema_version': 1, 'analysis_complete': False, 'models_executed': False,
+        'training_performed': False, 'calibration_performed': False, 'primary_scientific_replicates': 0,
+        'group_execution_accepted_for_P7_control': False, 'scientific_group_execution_accepted': False,
+        'producer_sha256': c.b.h.sha(Path(__file__).read_bytes())}
+
+
+def readback(data, execution_pointer, seal):
+    """Strict complete read, with no report output or exception suppression."""
     h = c.b.h
     c.need(os.name == 'nt' and socket.gethostname().upper() == 'AQUA3060', 'aggregate_server15_only')
+    data, _, _ = seal.root_identity(data, h.ARCHIVE)
+    result = initial_result()
+    from run_robustness_control_controller import KIND as execution_kind, names
+    from Scripts.StructTrain.AxoneTimeLearner.arbor_transfer_audit import producer_modules
+    from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure, runtime_content_identity, digest_json
+    case_reader = h.load('P7_aggregate_case_reader', Path(__file__).with_name('Analyze-Server15RobustnessWindowControl.py'))
+    batch = case_reader.load_batch_reader()
+    pointer = h.verified_pointer(data, execution_pointer, seal, False)
+    execution = h.member(data, pointer['attempt_relative']);report = h.read(execution/'result.json')
+    execution_report(report)
+    serial_path = checked_reference(data, report['cases']['serial_0']['native_pointer'])
+    first = case_reader.native_case(data, serial_path, seal);source, declared = h.checked_source(first)
+    control_runtime = h.read(first['gate']/'runtime.json')
+    c.need((source/c.b.h.SCRIPTS/'robustness_control_aggregate.py').read_bytes() == Path(__file__).read_bytes(), 'aggregate_registered_producer')
+    producer_modules(source, seal)
+    plan = batch.source_document(source, declared, first['protocol']['control_plan_record'])
+    condition = batch.source_document(source, declared, plan['condition_record']);ids = names(report['root_commit'], condition['id'])
+    c.need(execution == data/'Experiments'/ids['execution'], 'aggregate_execution_attempt')
+    pool = DiskCapacity(condition['capacity_policy']['registry_directory'])
+    c.need(record(pool.directory/'capability.json') == condition['capacity_policy']['capability_record'], 'aggregate_capacity_policy')
+    request = h.read(execution/'worker-request.json')
+    accounted(pool, Path(request['tickets'][ids['execution']]), pointer, report['root_commit'],
+        condition['id']+'_control_execution', report['owned_controller_result'])
+    manifest, directory, mapping = group_capture(execution, report, source)
+    serial_job, _, _ = owned(execution/'serial-process', source/c.b.h.SCRIPTS/'run_robustness_control_slot.py', 2*1024**3, 16, 86700)
+    c.need(report['serial_owner'] == serial_job and report['serial_stop_reason'] is None, 'aggregate_serial_closure')
+    runtimes = h.read(execution/'runtime-copies.json');private_dirs = set();native_jobs = set();summaries = {};pointers = []
+    codec = h.load('P7_aggregate_codec', source/c.b.h.SCRIPTS/'Analyze-Server15CanonicalStudy.py')
+    for case in c.CASES:
+        row = report['cases'][case]
+        c.need(not row.get('error') and row.get('reader_stop_reason') is None, 'aggregate_member_terminal')
+        path = checked_reference(data, row['native_pointer']);native = case_reader.native_case(data, path, seal)
+        rt = h.read(native['gate']/'runtime.json');current, _ = h.checked_source(native)
+        c.need(native['case_id'] == case and current == source and rt['source_closure'] == control_runtime['source_closure'] and
+            rt['source_closure']['root']['head'] == report['root_commit'], 'aggregate_one_compiled_source')
+        process = batch.audit_process(native['gate']);native_process = h.read(native['gate']/'native-gate/process/result.json')
+        c.need(native_process['job_name'] not in native_jobs, 'aggregate_reused_native_job');native_jobs.add(native_process['job_name'])
+        directory_runtime = Path(runtimes[case]['directory']).resolve(strict=True)
+        c.need(directory_runtime == data/'Runtime'/ids['cases'][case] and directory_runtime not in private_dirs and
+            Path(rt['executable']['path']).parent == directory_runtime and inventory(directory_runtime) ==
+            runtimes[case]['inventory'] == runtimes['serial_0']['inventory'], 'aggregate_private_runtime')
+        private_dirs.add(directory_runtime)
+        reader_job, _, _ = owned(execution/('reader-owner-'+case), source/c.b.h.SCRIPTS/'Analyze-Server15RobustnessWindowControl.py', 2*1024**3, 8, 3600)
+        c.need(row['reader_owner'] == reader_job, 'aggregate_individual_reader_closure')
+        analysis_path = checked_reference(data, row['analysis_pointer']);analysis = h.verified_pointer(data, analysis_path, seal, False)
+        proof = h.read(h.member(data, analysis['attempt_relative'])/'result.json')
+        c.need(proof.get('kind') == case_reader.KIND and proof.get('analysis_complete') is True and
+            proof.get('case_id') == case and proof.get('native_execution_verified') is True and
+            proof.get('source_commit') == report['root_commit'] and proof.get('native_manifest_sha256') == native['pointer']['manifest']['sha256'] and
+            proof.get('producer_sha256') == h.sha((source/c.b.h.SCRIPTS/'Analyze-Server15RobustnessWindowControl.py').read_bytes()) and
+            proof.get('process') == process and proof.get('runtime_content_sha256') == digest_json(runtime_content_identity(rt)), 'aggregate_individual_reader_identity')
+        actual_parent = c.recheck(source, data, native['protocol'], condition, c.PREFIX+case, seal)
+        c.need(proof['controlled_condition_id'] == condition['id'] and proof['actual_samples'] == plan['samples_per_case'] and
+            proof['actual_windows'] == plan['windows_per_case'] and
+            proof['P6_native_manifest_sha256'] == actual_parent['P6_native_manifest_sha256'] and
+            proof['P6_analysis_manifest_sha256'] == actual_parent['P6_analysis_manifest_sha256'], 'aggregate_real_frozen_parent')
+        folder = native['gate']/'native-gate/native/AxoneRobustnessWindowControl'/case
+        study = h.read(folder/'study.json')
+        c.need(study.get('engineering_control') is True and study.get('control_case_id') == case and
+            study.get('control_plan_record') == native['protocol']['control_plan_record'], 'aggregate_control_study')
+        c.need(actual_fingerprints(folder, study, codec) == proof['raw_artifact_fingerprints'], 'aggregate_independent_raw_bytes')
+        accounted(pool, Path(request['tickets'][ids['cases'][case]]), native['pointer'], report['root_commit'], condition['id'])
+        accounted(pool, Path(request['tickets'][ids['readers'][case]]), analysis, report['root_commit'], condition['id']+'_control_reader', reader_job)
+        if case != 'serial_0':group_boundary(native['gate'], case, manifest, directory, mapping)
+        else:c.need(not (native['gate']/'native-group-admission-before.json').exists(), 'aggregate_serial_not_parallel')
+        summaries[case] = proof;pointers += [(path,native['pointer'],True),(analysis_path,analysis,False)]
+    parity = case_reader.parity(summaries)
+    c.need(parity == report['parity_metadata'] and source_closure(source)['root']['head'] == report['root_commit'], 'aggregate_parity_and_source')
+    for path, before, is_native in [(execution_pointer,pointer,False), *pointers]:
+        c.need(h.verified_pointer(data, path, seal, is_native) == before, 'aggregate_archive_changed')
+    producer_modules(source, seal)
+    result.update(analysis_complete=True, group_execution_accepted_for_P7_control=True,
+        independent_group_audit_complete=True, source_commit=report['root_commit'], actual_native_cases=11,
+        maximum_verified_workers=10, controlled_condition_id=condition['id'], samples_per_case=plan['samples_per_case'],
+        source_scope=plan['source_scope'], source_model_count=plan['source_model_count'], source_task_count=plan['source_task_count'],
+        compiled_source_root=str(source), source_closure=control_runtime['source_closure'],
+        runtime_inventory=runtimes['serial_0']['inventory'], runtime_content_sha256=summaries['serial_0']['runtime_content_sha256'],
+        prospective_runtime_sha256=digest_json(runtime_content_identity(dict(control_runtime, loaded_process_files=None))),
+        windows_per_case=plan['windows_per_case'], independent_raw_artifact_readback=True,
+        execution_manifest_sha256=pointer['manifest']['sha256'], parity=parity,
+        captured_registry_files=len(mapping), native_job_names=sorted(native_jobs), reader_dependencies=producer_modules(source, seal),
+        runtime_and_registry_reservations_remain_held=True)
+    return result
+
+
+def analyze(data, execution_pointer, seal, output):
+    h = c.b.h
     data, _, _ = seal.root_identity(data, h.ARCHIVE);output = output.resolve()
     c.need(output.is_relative_to(data/'Experiments') and not output.exists(), 'aggregate_fresh_output')
     output.mkdir()
-    result = {'kind': KIND, 'schema_version': 1, 'analysis_complete': False, 'models_executed': False,
-        'training_performed': False, 'calibration_performed': False, 'primary_scientific_replicates': 0,
-        'group_execution_accepted_for_P7_control': False, 'scientific_group_execution_accepted': False,
-        'producer_sha256': h.sha(Path(__file__).read_bytes())}
-    try:
-        from run_robustness_control_controller import KIND as execution_kind, names
-        from Scripts.StructTrain.AxoneTimeLearner.arbor_transfer_audit import producer_modules
-        from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
-        from Scripts.StructTrain.TimeLearner.runtime import source_closure, runtime_content_identity, digest_json
-        case_reader = h.load('P7_aggregate_case_reader', Path(__file__).with_name('Analyze-Server15RobustnessWindowControl.py'))
-        batch = case_reader.load_batch_reader()
-        pointer = h.verified_pointer(data, execution_pointer, seal, False)
-        execution = h.member(data, pointer['attempt_relative']);report = h.read(execution/'result.json')
-        execution_report(report)
-        serial_path = checked_reference(data, report['cases']['serial_0']['native_pointer'])
-        first = case_reader.native_case(data, serial_path, seal);source, declared = h.checked_source(first)
-        c.need((source/c.b.h.SCRIPTS/'robustness_control_aggregate.py').read_bytes() == Path(__file__).read_bytes(), 'aggregate_registered_producer')
-        producer_modules(source, seal)
-        plan = batch.source_document(source, declared, first['protocol']['control_plan_record'])
-        condition = batch.source_document(source, declared, plan['condition_record']);ids = names(report['root_commit'], condition['id'])
-        c.need(execution == data/'Experiments'/ids['execution'], 'aggregate_execution_attempt')
-        pool = DiskCapacity(condition['capacity_policy']['registry_directory'])
-        c.need(record(pool.directory/'capability.json') == condition['capacity_policy']['capability_record'], 'aggregate_capacity_policy')
-        request = h.read(execution/'worker-request.json')
-        accounted(pool, Path(request['tickets'][ids['execution']]), pointer, report['root_commit'],
-            condition['id']+'_control_execution', report['owned_controller_result'])
-        manifest, directory, mapping = group_capture(execution, report, source)
-        serial_job, _, _ = owned(execution/'serial-process', source/c.b.h.SCRIPTS/'run_robustness_control_slot.py', 2*1024**3, 16, 86700)
-        c.need(report['serial_owner'] == serial_job and report['serial_stop_reason'] is None, 'aggregate_serial_closure')
-        runtimes = h.read(execution/'runtime-copies.json');private_dirs = set();native_jobs = set();summaries = {};pointers = []
-        codec = h.load('P7_aggregate_codec', source/c.b.h.SCRIPTS/'Analyze-Server15CanonicalStudy.py')
-        for case in c.CASES:
-            row = report['cases'][case]
-            c.need(not row.get('error') and row.get('reader_stop_reason') is None, 'aggregate_member_terminal')
-            path = checked_reference(data, row['native_pointer']);native = case_reader.native_case(data, path, seal)
-            rt = h.read(native['gate']/'runtime.json');current, _ = h.checked_source(native)
-            c.need(native['case_id'] == case and current == source and rt['source_closure']['root']['head'] == report['root_commit'], 'aggregate_one_compiled_source')
-            process = batch.audit_process(native['gate']);native_process = h.read(native['gate']/'native-gate/process/result.json')
-            c.need(native_process['job_name'] not in native_jobs, 'aggregate_reused_native_job');native_jobs.add(native_process['job_name'])
-            directory_runtime = Path(runtimes[case]['directory']).resolve(strict=True)
-            c.need(directory_runtime == data/'Runtime'/ids['cases'][case] and directory_runtime not in private_dirs and
-                Path(rt['executable']['path']).parent == directory_runtime and inventory(directory_runtime) == runtimes[case]['inventory'], 'aggregate_private_runtime')
-            private_dirs.add(directory_runtime)
-            reader_job, _, _ = owned(execution/('reader-owner-'+case), source/c.b.h.SCRIPTS/'Analyze-Server15RobustnessWindowControl.py', 2*1024**3, 8, 3600)
-            c.need(row['reader_owner'] == reader_job, 'aggregate_individual_reader_closure')
-            analysis_path = checked_reference(data, row['analysis_pointer']);analysis = h.verified_pointer(data, analysis_path, seal, False)
-            proof = h.read(h.member(data, analysis['attempt_relative'])/'result.json')
-            c.need(proof.get('kind') == case_reader.KIND and proof.get('analysis_complete') is True and
-                proof.get('case_id') == case and proof.get('native_execution_verified') is True and
-                proof.get('source_commit') == report['root_commit'] and proof.get('native_manifest_sha256') == native['pointer']['manifest']['sha256'] and
-                proof.get('producer_sha256') == h.sha((source/c.b.h.SCRIPTS/'Analyze-Server15RobustnessWindowControl.py').read_bytes()) and
-                proof.get('process') == process and proof.get('runtime_content_sha256') == digest_json(runtime_content_identity(rt)), 'aggregate_individual_reader_identity')
-            actual_parent = c.recheck(source, data, native['protocol'], condition, c.PREFIX+case, seal)
-            c.need(proof['controlled_condition_id'] == condition['id'] and proof['actual_samples'] == plan['samples_per_case'] and
-                proof['actual_windows'] == plan['windows_per_case'] and
-                proof['P6_native_manifest_sha256'] == actual_parent['P6_native_manifest_sha256'] and
-                proof['P6_analysis_manifest_sha256'] == actual_parent['P6_analysis_manifest_sha256'], 'aggregate_real_frozen_parent')
-            folder = native['gate']/'native-gate/native/AxoneRobustnessWindowControl'/case
-            study = h.read(folder/'study.json')
-            c.need(study.get('engineering_control') is True and study.get('control_case_id') == case and
-                study.get('control_plan_record') == native['protocol']['control_plan_record'], 'aggregate_control_study')
-            c.need(actual_fingerprints(folder, study, codec) == proof['raw_artifact_fingerprints'], 'aggregate_independent_raw_bytes')
-            accounted(pool, Path(request['tickets'][ids['cases'][case]]), native['pointer'], report['root_commit'], condition['id'])
-            accounted(pool, Path(request['tickets'][ids['readers'][case]]), analysis, report['root_commit'], condition['id']+'_control_reader', reader_job)
-            if case != 'serial_0':group_boundary(native['gate'], case, manifest, directory, mapping)
-            else:c.need(not (native['gate']/'native-group-admission-before.json').exists(), 'aggregate_serial_not_parallel')
-            summaries[case] = proof;pointers += [(path,native['pointer'],True),(analysis_path,analysis,False)]
-        parity = case_reader.parity(summaries)
-        c.need(parity == report['parity_metadata'] and source_closure(source)['root']['head'] == report['root_commit'], 'aggregate_parity_and_source')
-        for path, before, is_native in [(execution_pointer,pointer,False), *pointers]:
-            c.need(h.verified_pointer(data, path, seal, is_native) == before, 'aggregate_archive_changed')
-        producer_modules(source, seal)
-        result.update(analysis_complete=True, group_execution_accepted_for_P7_control=True,
-            independent_group_audit_complete=True, source_commit=report['root_commit'], actual_native_cases=11,
-            maximum_verified_workers=10, controlled_condition_id=condition['id'], samples_per_case=plan['samples_per_case'],
-            windows_per_case=plan['windows_per_case'], independent_raw_artifact_readback=True,
-            execution_manifest_sha256=pointer['manifest']['sha256'], parity=parity,
-            captured_registry_files=len(mapping), native_job_names=sorted(native_jobs), reader_dependencies=producer_modules(source, seal),
-            runtime_and_registry_reservations_remain_held=True)
+    result = initial_result()
+    try:result = readback(data, execution_pointer, seal)
     except Exception:result['error'] = traceback.format_exc()
     (output/'result.json').write_bytes(c.b.encode(result))
     print(json.dumps({key:result.get(key) for key in ('analysis_complete','actual_native_cases','error')}))
     return 0 if result['analysis_complete'] else 1
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

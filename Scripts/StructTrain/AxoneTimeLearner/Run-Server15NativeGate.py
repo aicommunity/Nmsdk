@@ -445,6 +445,11 @@ def run(args) -> dict:
                 group_arguments.update(main_condition=condition_path)
             elif main_condition is not None and recipe.get('kind') == P7_CONTROL_KIND:
                 from Scripts.StructTrain.AxoneTimeLearner.robustness_window_control import admit_group
+            elif main_condition is not None and recipe.get('kind') == P7_KIND:
+                from Scripts.StructTrain.AxoneTimeLearner.robustness_group_admission import admit as admit_group
+                require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/robustness_group_admission.py'
+                            for r in recipe['source_records']), 'P7_group_verifier_not_declared')
+                group_arguments.update(main_condition=condition_path)
             else:
                 require(main_condition is None and recipe.get('protocol_id')=='P5-local-m4-observer-control-v3',
                         'native_group_protocol_not_admitted')

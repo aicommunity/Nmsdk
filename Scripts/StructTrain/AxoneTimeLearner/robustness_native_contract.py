@@ -23,6 +23,8 @@ OWN = [h.SCRIPTS+name for name in (
     'p4_completed_handoff.py', 'main_group_matrix_publication.py', 'run_main_matrix_batch.py',
     'main_native_group_state.py', 'main_canonical_phase.py', 'run_main_matrix_case.py', 'main_group_admission.py',
     'robustness_group_plan.py',
+    'robustness_group_admission.py', 'native_group_admission.py', 'windows_group_reservation.py',
+    'windows_group_coordinator.py', 'windows_owned_worker.py',
     'robustness_window_control.py', 'Analyze-Server15RobustnessWindowControl.py',
     'run_robustness_control_slot.py', 'run_robustness_control_controller.py',
     'robustness_control_aggregate.py', 'Analyze-Server15RobustnessControlAggregate.py', 'run_robustness_control_aggregate.py',
@@ -174,9 +176,15 @@ def condition_valid(value, condition, selected):
 
 
 def execution_scope(value, group_ticket):
-    # Replace this refusal only alongside the actual P7 1+10 admission.
     need(value.get('scope') == ENGINEERING or group_ticket is not None, 'full_matrix_requires_owned_native_group')
-    need(group_ticket is None, 'parallel_group_not_yet_admitted')
+    if group_ticket is not None:
+        # This only selects the verifier. NativeGate still checks real control,
+        # source, capacity, claim, registration and caller kernel Job membership.
+        need(value.get('scope') == FULL and isinstance(group_ticket, (str, Path)), 'parallel_group_not_yet_admitted')
+        ticket = h.read(Path(group_ticket))
+        need(ticket.get('kind') == 'axone_native_group_slot_ticket' and type(ticket.get('schema_version')) is int and
+             ticket['schema_version'] == 2 and ticket.get('execution_scope') == 'P7_whole_window_batches_ten_workers_v1' and
+             type(ticket.get('scientific_binding')) is dict, 'scientific_group_verifier_route')
 
 
 def merge_external_inputs(existing, added):
