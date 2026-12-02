@@ -11,7 +11,8 @@ param(
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-04"
+if($P6ExecutionRootCommit -ne 'e61b9117958195a44f1b07d0f298c6d9ad79cb84'){throw 'Published P6 v4 scientific source required'}
+$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-05"
 $producer=Join-Path $PSScriptRoot 'Resume-Server15MainGroupMatrix.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
@@ -27,6 +28,19 @@ if($old.finished -ne $true -or $old.complete -ne $false -or $old.training_matrix
    $old.root_commit -ne 'dc62491351152e4562af6eca54f111a27b114461' -or $old.process_id -ne 6236){throw 'Prior grouped P4 controller not terminal'}
 $oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=6236'
 if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:46:42.1022780Z'){throw 'Prior grouped P4 controller still live'}
+foreach($number in @('03','04')){
+    $prior="$control\main-group-matrix-control-$number"
+    $owner=Get-Content -LiteralPath "$prior\launch.json" -Raw|ConvertFrom-Json
+    $terminal=Get-Content -LiteralPath "$prior\state.json" -Raw|ConvertFrom-Json
+    if($owner.root_commit -ne $RootCommit -or $terminal.root_commit -ne $RootCommit -or
+       $owner.process_id -ne $terminal.process_id -or $terminal.finished -ne $true -or
+       $terminal.complete -ne $false -or $terminal.training_matrix_complete -ne $false -or
+       $terminal.error -ne 'P6 predecessor not complete; no P4 work started'){
+        throw 'Retain the closed negative P4 predecessors'
+    }
+    $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -eq $owner.process_creation_utc){throw 'Prior P4 predecessor still live'}
+}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
     @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py";sha=$SealSha256},

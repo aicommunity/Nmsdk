@@ -13,13 +13,15 @@ import traceback
 ROOT=Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-BRANCH='work/axone_timelearner/90-main-matrix-runtime-recovery'
+BRANCH='work/axone_timelearner/94-local-evaluation-lineage-controller'
+BIN_BRANCH='work/axone_timelearner/93-local-evaluation-lineage-recovery'
 SCIENTIFIC='696fc1a72bd6e5be97ed305c82c7c4689e32df1d'
 PREVIOUS='0548ac3d8f9b0fe69f2a8c1074c4141d9baa88e2'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 POLICY='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json'
 FILES=[SCRIPTS+n for n in ('runtime_execution_capsule.py','test_runtime_execution_capsule.py',
-    'Prepare-Server15MainRuntimeRecovery.py','Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1')]
+    'Prepare-Server15MainRuntimeRecovery.py','Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1',
+    'Initialize-Server15-reference-v2.ps1','test_main_queue_inventory.py')]
 FILES += [POLICY,'Docs/StructTrain/AxoneTimeLearner/MainMatrixRuntimeRecoveryProtocol.ru.md']
 
 
@@ -48,7 +50,7 @@ def main():
         git(ROOT,'merge-base','--is-ancestor',SCIENTIFIC,'origin/work/axone_timelearner/77-main-group-controller')
         for name in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
             git(ROOT/name,'fetch','--quiet','--no-recurse-submodules','origin','work/axone_timelearner/77-main-group-controller')
-        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        git(ROOT/'Bin','fetch','--quiet','--no-recurse-submodules','origin',BIN_BRANCH)
         bin_head=pin(a.root_commit,'Bin');source=out/'source';source.mkdir();records=[]
         for name in FILES:
             repo,head,member=(ROOT/'Bin',bin_head,name[4:])if name.startswith('Bin/')else(ROOT,a.root_commit,name)
@@ -96,18 +98,24 @@ def main():
             need(path.read_bytes()==raw,'p4_recovery_original_helper_changed')
             staged.append(dict(path=str(path),sha256=sha(raw)))
         parsed=[]
-        for name in ('Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1'):
+        for name in ('Resume-Server15MainGroupMatrix.ps1','Launch-Server15MainGroupRecovery.ps1','Initialize-Server15-reference-v2.ps1'):
             path=source/SCRIPTS/name
             command="$t=$null;$e=$null;[Management.Automation.Language.Parser]::ParseFile('"+str(path)+"',[ref]$t,[ref]$e)|Out-Null;if($e.Count){$e|Out-String;exit 1}"
             q=subprocess.run(['powershell.exe','-NoProfile','-Command',command],capture_output=True,timeout=30)
             need(q.returncode==0,'p4_recovery_powershell_syntax:'+q.stderr.decode(errors='replace')[-2000:]);parsed.append(name)
+        tests=subprocess.run([sys.executable,'-I','-S','-B',str(source/SCRIPTS/'test_main_queue_inventory.py'),'-v'],
+            capture_output=True,timeout=120)
+        (out/'queue-tests.stdout.log').write_bytes(tests.stdout);(out/'queue-tests.stderr.log').write_bytes(tests.stderr)
+        need(tests.returncode==0 and b'Ran 4 tests' in tests.stderr and b'OK' in tests.stderr and b'skipped='not in tests.stderr,
+            'p4_recovery_actual_powershell_inventory_checks_failed')
         need(all((source/r['workspace_path']).stat().st_size==r['bytes']and sha((source/r['workspace_path']).read_bytes())==r['sha256']for r in records),
             'p4_recovery_qualification_source_changed')
         v.update(analysis_complete=True,main_p4_recovery_scripts_checked=True,p4_scientific_modules={n:pin(SCIENTIFIC,n)for n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')},
             production_library_trees=trees,scientific_delta_paths=delta,original_p4_conditions_unchanged=True,
             reused_capsule_tests=17,prior_capsule_qualification_sha256=sha((prior/'result.json').read_bytes()),
             reused_control_lookup_tests=32,prior_control_qualification_sha256=sha(prior_control.read_bytes()),
-            original_p4_staged_helpers=staged,powershell_parsed=parsed,parsed_python=3,source_records=records)
+            original_p4_staged_helpers=staged,powershell_parsed=parsed,parsed_python=4,source_records=records,
+            unit_tests_executed_now=4,queue_inventory_guard_checked=True,source_branch=BRANCH,bin_source_branch=BIN_BRANCH)
     except Exception:v['error']=traceback.format_exc()
     (out/'result.json').write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({k:v.get(k)for k in ('analysis_complete','reused_capsule_tests','reused_control_lookup_tests','error')}))
