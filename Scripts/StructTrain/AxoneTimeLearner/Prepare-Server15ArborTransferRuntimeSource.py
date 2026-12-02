@@ -58,7 +58,8 @@ def main():
             repo,head,relative=location(name);path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(git(repo,'show',head+':'+relative))
         for name in ('arbor_transfer_runtime.py','trained_arbor_transfer.py','all_span_local_evaluation.py','main_evaluation_lineage.py','main_capacity.py','main_execution_budget.py'):
             bootstrap(SCRIPTS+name)
-        for name in (BASE+'protocols/P8-arbor-foundations-v7.json',BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
+        design=load(source/SCRIPTS/'trained_arbor_transfer.py','arbor_transfer_bootstrap_design')
+        for name in (design.PREVIOUS,BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
         runtime=load(source/SCRIPTS/'arbor_transfer_runtime.py','arbor_transfer_runtime_preparation')
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
