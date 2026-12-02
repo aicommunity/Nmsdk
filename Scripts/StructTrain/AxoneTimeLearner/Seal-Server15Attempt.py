@@ -138,6 +138,7 @@ def terminal(attempt, role):
                                         "axone_windows_owned_worker_qualification",
                                         "axone_windows_group_coordinator_qualification",
                                         "axone_coordinator_memory_qualification",
+                                        "axone_interrupted_p6_prefix_preservation",
                                         "axone_native_group_admission_qualification",
                                         "axone_native_group_control_execution",
                                         "axone_native_group_control_analysis",
