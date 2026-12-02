@@ -467,5 +467,74 @@
     "Jump12": 7,
     "Worker4": 2
   },
-  "targets_are_not_live_process_counts": true
+  "targets_are_not_live_process_counts": true,
+  "M40_platform_control_completed": {
+    "UTC": "2026-12-02T04:48:05.247346+00:00",
+    "terminal": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/terminal.json",
+      "sha256": "2f15fe12ff1c5047529da768d8525c9dfb2d51d145285225b95bbcfdeb3bc29d",
+      "size": 1409
+    },
+    "terminal_value": {
+      "execution": "completed",
+      "validity": "valid",
+      "original_runtime_unchanged": true,
+      "runtime": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/runtime.json",
+        "sha256": "ba1b8c90908f462b572a6ae0f0a686c05bcfb0f7fe358276b63702e0a72c31f7",
+        "size": 12633
+      },
+      "platform_change": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/platform-change.json",
+        "sha256": "6df1b3f0ed7c7595040cd8ac803ea5e97a122ea58ab3ef6715eec299ae8ad967",
+        "size": 6040
+      },
+      "tests": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/tests.json",
+        "sha256": "8317a45d4200e9d497b406d2b85ffe898c1e4cc5870054f129cd92829ad05e26",
+        "size": 134
+      },
+      "exact_eight_pattern_comparison": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/baseline-comparison.json",
+        "sha256": "cff568b875e038a71684367b7746ff3cb9074a6940992c4f553f0d801f2dac5b",
+        "size": 6354
+      },
+      "all_native_groups_closed": true,
+      "all8_baseline_observations_identical": true,
+      "new_Native_calls": 0,
+      "original_failed_controller_not_relabelled": true,
+      "new_scientific_Train": false,
+      "whole_plan_matrix_accepted": false,
+      "scientific_verdict": null
+    },
+    "tests": {
+      "testsRun": 30,
+      "expected_tests": 30,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "new_Native_calls_in_design_tests": 0
+    },
+    "comparison_file": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/baseline-comparison.json",
+      "sha256": "cff568b875e038a71684367b7746ff3cb9074a6940992c4f553f0d801f2dac5b",
+      "size": 6354
+    },
+    "eight_complete_JSON_observations_rehashed": true,
+    "baseline_manifest_reaudited": true,
+    "current_runtime_reverified": true,
+    "baseline_native_closed": true,
+    "Native_kernel_2GiB_limits_verified": true,
+    "old_files_unchanged": true,
+    "source_actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+    "source_snapshot_verified": true,
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+    "Main_reserved": {
+      "disk_bytes": 0,
+      "memory_bytes": 0,
+      "slots": 0
+    },
+    "new_Native_calls_in_recovery": 0,
+    "universal_platform_equivalence": false
+  }
 }
