@@ -23,24 +23,33 @@ def need(v,r):
     if not v:raise RuntimeError(r)
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def git(repo,*args,payload=None):
-    q=subprocess.run([GIT,'-C',str(repo),*args],capture_output=True,input=payload)
+    q=subprocess.run([GIT,'-C',str(repo),*args],capture_output=True,input=payload,timeout=120)
     need(q.returncode==0,q.stderr.decode(errors='replace')[-2500:]);return q.stdout
 def bits(v):return [struct.pack('!d',float(x)).hex() for x in v]
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--axone-root',default=AX);p.add_argument('--dendritic-root',default=DEN)
+    p.add_argument('--cached-only',action='store_true',help='Use verified Git objects without any network fetch.')
+    p.add_argument('--additional-dendritic-source',action='append',default=[])
+    a=p.parse_args();ax=a.axone_root;den=a.dendritic_root
     need(socket.gethostname().upper()=='AQUA3060','server15_only');sys.dont_write_bytecode=True
     os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',
         GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_comparability_audit');out.mkdir()
     result=dict(kind='axone_dendritic_source_comparability_audit',schema_version=1,analysis_complete=False,
-        producer_sha256=sha(Path(__file__).read_bytes()),axone_root=AX,dendritic_root=DEN,models_executed=False,
+        producer_sha256=sha(Path(__file__).read_bytes()),axone_root=ax,dendritic_root=den,models_executed=False,
         actual_modern_dendritic_primary_archives_reaudited=False,matched_benchmark_completed=False)
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        if not a.cached_only:git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        for commit in (ax,den):
+            need(len(commit)==40 and all(c in '0123456789abcdef' for c in commit),'exact_full_root_commit_required')
+            need(git(ROOT,'rev-parse',commit+'^{commit}').decode().strip()==commit,'root_commit_identity')
         modules={label:{m:git(ROOT,'ls-tree',commit,m).decode().split()[2] for m in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
-            for label,commit in (('axone',AX),('dendritic',DEN))}
-        for module,head in modules['dendritic'].items():git(ROOT/module,'fetch','--quiet','origin',head)
+            for label,commit in (('axone',ax),('dendritic',den))}
+        for module,head in modules['dendritic'].items():
+            if not a.cached_only:git(ROOT/module,'fetch','--quiet','origin',head)
+            need(git(ROOT/module,'rev-parse',head+'^{commit}').decode().strip()==head,'module_commit_identity')
         records=[]
         def blob(repo,commit,name,label):
             raw=git(repo,'show',commit+':'+name)
@@ -48,7 +57,7 @@ def main():
             return raw
         source=out/'dendritic-parser';source.mkdir()
         for name in ('phasea_matrix.py','model_identity.py','native_evidence.py'):
-            raw=blob(ROOT,DEN,PY+name,'dendritic_root');path=source/(PY+name);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+            raw=blob(ROOT,den,PY+name,'dendritic_root');path=source/(PY+name);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
         sys.path.insert(0,str(source));matrix=importlib.import_module('Scripts.StructTrain.TimeLearner.phasea_matrix')
         xml=blob(ROOT/'Bin',modules['dendritic']['Bin'],matrix.PARAMETERS,'dendritic_Bin')
         csv=blob(ROOT/'Bin',modules['dendritic']['Bin'],matrix.OBSERVATIONS,'dendritic_Bin')
@@ -61,14 +70,14 @@ def main():
                 'phasea_current_dendritic_vs_axone_pattern_or_label_mismatch')
             shared.append(dict(dendritic_id=d['sample_id'],axone_id=ax['id'],binary64_isi_s=bits(ax['isi_s']),labels_equal=True))
         need(len(shared)==8,'phasea_complete_eight')
-        prior=json.loads(blob(ROOT,AX,'Docs/StructTrain/AxoneTimeLearner/SharedPatternInputsAudit-20261130.json','axone_root'))
+        prior=json.loads(blob(ROOT,ax,'Docs/StructTrain/AxoneTimeLearner/SharedPatternInputsAudit-20261130.json','axone_root'))
         unchanged=[]
         for row in prior['rows']:
             for side,files in row['historical_sources'].items():
                 for ref in files:
                     raw=blob(ROOT/'Bin',modules['dendritic']['Bin'],ref['path'],'dendritic_Bin')
                     unchanged.append(dict(path=ref['path'],unchanged_from_original_shared_audit=len(raw)==ref['bytes'] and sha(raw)==ref['sha256']))
-        need(len(unchanged)==20,'historical_twenty_inputs_inventory')
+        need(len(unchanged)==20 and all(x['unchanged_from_original_shared_audit'] for x in unchanged),'historical_twenty_inputs_inventory_and_hashes')
         common=[]
         for name in ('NDatasetBase','NDatasetMatrix','NPulseGenerator','NPulseLTZone','NPulseMembrane','NPulseChannel'):
             for suffix in ('.cpp','.h'):
@@ -77,9 +86,13 @@ def main():
                 common.append(dict(path=path,identical=pair['axone']==pair['dendritic'],sha256=sha(pair['axone'])))
         for name in ('PhaseAPatternMatrix.ru.md','PatternDurationCoverage-20261127.ru.md','PostPlanResearchBacklog.ru.md',
                      'CurrentStatus-20261201.ru.md','ColdModeMatrix-20261129.ru.md','ClassicNsGenFrozenCadence-20261130.ru.md'):
-            blob(ROOT,DEN,'Docs/StructTrain/TimeLearner/'+name,'dendritic_root')
+            blob(ROOT,den,'Docs/StructTrain/TimeLearner/'+name,'dendritic_root')
         for name in ('prepare_stopped_baseline.py','prepared_threshold.py','recognition_metrics.py','composite_source_evidence.py','stock_cold_characterization.py'):
-            blob(ROOT,DEN,PY+name,'dendritic_root')
+            blob(ROOT,den,PY+name,'dendritic_root')
+        for name in a.additional_dendritic_source:
+            need(name.startswith(('Docs/StructTrain/TimeLearner/','Scripts/StructTrain/TimeLearner/','App/NeuroModelerConsole/'))
+                 and '..' not in name.split('/') and '\\' not in name,'additional_source_workspace_path')
+            blob(ROOT,den,name,'dendritic_root')
         result.update(analysis_complete=True,module_commits=modules,shared_480_historical_rows=shared,
             historical_twenty_input_files=unchanged,shared_component_sources=common,source_records=records,
             axone_corpora={str(s):dict(target_binary64=bits(v['target']['isi_s']),calibration_foils=len(v['calibration_foils']),
