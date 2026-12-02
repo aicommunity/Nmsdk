@@ -8,7 +8,8 @@ import trained_arbor_transfer as transfer
 BASE=transfer.BASE;SCRIPTS=transfer.SCRIPTS
 SOURCE=BASE+'P8/trained-arbor-growth-source-v1/'
 RUNTIME=BASE+'P8/trained-arbor-growth-v1/'
-ADMISSION='P8-trained-arbor-growth-admission-v3'
+ADMISSION='P8-trained-arbor-growth-admission-v4'
+FOUNDATIONS='P8-trained-arbor-growth-foundations-v2'
 PLAN_TESTS=('AllFiftyHostsRetainAllTenOutcomeKinds','SourceCannotExecute','RuntimeFlagCannotSupplyActualParents',
     'DifferentDurationCannotBecomeADonor','CannotSkipTheIntermediateRetentionWindows','CannotReplaceAnInputByOneUlp')
 OWN=[SCRIPTS+'trained_arbor_growth.py','Tests/Integration/Support/AxoneArborGrowthPlan.h',
@@ -78,8 +79,8 @@ def generate(root,output):
         'expected_test_ids':['AxoneArborGrowthPlan.'+n for n in PLAN_TESTS],'source_records':records,
         'model_calculate_called_by_tests':False,'scientific_matrix_complete':False,'trained_M4_growth_executed':False})
     tests=read_foundation_tests(root)
-    write(BASE+'protocols/P8-trained-arbor-growth-foundations-v1.json',{'kind':'axone_trained_arbor_growth_foundations_contract',
-        'schema_version':1,'protocol_id':'P8-trained-arbor-growth-foundations-v1','test_target':'Test_PulseLib_StorageComponents',
+    write(BASE+'protocols/'+FOUNDATIONS+'.json',{'kind':'axone_trained_arbor_growth_foundations_contract',
+        'schema_version':1,'protocol_id':FOUNDATIONS,'test_target':'Test_PulseLib_StorageComponents',
         'runtime_execution_allowed':True,'expected_test_ids':tests,'source_records':records,
         'model_calculate_called_by_tests':True,'scientific_matrix_complete':False,'trained_M4_growth_executed':False})
     return files

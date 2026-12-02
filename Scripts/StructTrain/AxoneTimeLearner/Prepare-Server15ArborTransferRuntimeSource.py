@@ -27,7 +27,7 @@ def need(value,reason):
 def load(path,name):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 def git(repo,*args,payload=None):
-    p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True)
+    p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True,timeout=120)
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
@@ -40,6 +40,7 @@ def main():
     p.add_argument('--growth-checks',action='store_true')
     p.add_argument('--growth-audit-checks',action='store_true')
     p.add_argument('--growth-lineage-checks',action='store_true')
+    p.add_argument('--cached-only',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
     a.growth_audit_checks=a.growth_audit_checks or a.growth_lineage_checks
@@ -53,10 +54,11 @@ def main():
         'runtime_conditions_bound':0,'actual_P8_transfer_cases_executed':0,'checks':[]}
     if a.dispatch_checks:result['kind']='axone_trained_arbor_dispatch_source_preparation'
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
+        if not a.cached_only:git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
+        git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
+            if not a.cached_only:git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         source=out/'source';source.mkdir();result['module_commits']=modules
         def location(name):
@@ -103,6 +105,10 @@ def main():
         if a.growth_checks:
             first=growth.generate(source,out/'growth-generated');second=growth.generate(source,out/'growth-repeat')
             need(first==second,'arbor_growth_generation_not_repeatable')
+            designs={name:raw for name,raw in first.items() if name.startswith(growth.SOURCE)}
+            need(len(designs)==51 and all((source/name).read_bytes()==raw for name,raw in designs.items()),
+                 'arbor_growth_published_fifty_designs_changed')
+            result['checks'].append({'id':'published_fifty_growth_designs_and_index_unchanged','passed':True,'files':51})
             cases=[json.loads(raw) for name,raw in first.items() if name.startswith(growth.SOURCE) and not name.endswith('/manifest.json')]
             need(len(cases)==50 and {c['id'] for c in cases}==set(runtime.design.ids()),'arbor_growth_full_fifty_inventory')
             for c in cases:growth.validate(c,growth.transfer.read(source/(runtime.design.SOURCE+c['id']+'.json')))

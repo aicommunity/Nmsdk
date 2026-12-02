@@ -20,7 +20,7 @@ from main_execution_budget import GIB,validate_limits
 h=t.h;e=t.e;BASE=design.BASE;SCRIPTS=design.SCRIPTS
 KIND='axone_trained_arbor_growth_condition';PROTOCOL='P8-trained-arbor-growth-v1'
 TEST_PREFIX='P8TrainedGrowth/AxoneTrainedArborGrowth.RetainsEveryOldTraceAcrossActualPreparedAttachmentsAndRollback/'
-FOUNDATIONS='P8-trained-arbor-growth-foundations-v1'
+FOUNDATIONS=design.FOUNDATIONS
 CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 CLAIMS=CONTROL/'trained-arbor-growth-claims-v1'
 CAPACITY_BYTES=512*GIB
