@@ -1,0 +1,417 @@
+{
+  "kind": "timelearner_geometry8_closed_native_evaluation_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-12-02T12:57:21.466115+00:00",
+  "source_root_commit": "cd4737d61218c93ac8835fdd63b6bc8e204b289c",
+  "source_evidence": "ElderGeometry8AuditedSource-20261202.json",
+  "result": {
+    "cases": [
+      {
+        "diagnostic_evaluation": true,
+        "independent_holdout": false,
+        "new_Train": false,
+        "original_training_outcome": "budget_exhausted",
+        "phases": [
+          {
+            "controls_commit": "0d63b50f974e7afefd5c59ac0a945be9058a76b1",
+            "native_terminal": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202-geometry8-conversion/terminal.json",
+              "sha256": "c3f06f1f2e9dd3c6d05d71e82e4294f0dda63477898c77d28523e40c10dd2f22",
+              "size": 1598
+            },
+            "phase": "conversion",
+            "physical_DATA": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202-geometry8-conversion/native/model.json",
+              "sha256": "3bde79fc1107f380c95185820263915675442d6c5c64d99444f45e270c04580e",
+              "size": 24124238
+            }
+          },
+          {
+            "complete_windows": 8,
+            "condition_fingerprint": "517c1f9ca67e4573f2379284d18bc49f22557e022ab9b68a9dc3cdb6d9de4bd2",
+            "counts": {
+              "FN": 1,
+              "FP": 0,
+              "TN": 7,
+              "TP": 0,
+              "accuracy": 0.875,
+              "foil_response_rate": 0.0,
+              "foils": 7,
+              "target_hit_rate": 0.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "frozen_model_verified": true,
+            "model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+            "native_execution": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/baseline/native/execution.json",
+              "sha256": "60047808bdd982824d47d4e1cb6d88bc7d59e87a22d31e59d3e5bf27261a10a3",
+              "size": 3362
+            },
+            "phase": "baseline",
+            "proposal": {
+              "actual_native_confirmation_required": true,
+              "all_baseline_primary_bytes_verified": true,
+              "calibrated": false,
+              "classification_assessed": false,
+              "frozen_model_verified": true,
+              "full_matrix_peak_margin": -0.0036509437454644578,
+              "kind": "physical_DATA_same_matrix_threshold_proposal",
+              "lower_peak": 0.018003110500696612,
+              "maximum_observation_bytes": 67108864,
+              "native_execution_attested": false,
+              "nonspiking_proxy": {
+                "FN": 0,
+                "FP": 2,
+                "TN": 5,
+                "TP": 1
+              },
+              "protocol": "historical_same_matrix",
+              "reason": "",
+              "rows": [
+                {
+                  "first_maximum_frame": 985,
+                  "label": "target",
+                  "lt_maximum": 0.01837700816216617,
+                  "maximum_time": 0.4925,
+                  "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+                  "sample_id": "phasea-row-0",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-0"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.017983110501087585,
+                  "maximum_time": 2.493,
+                  "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+                  "sample_id": "phasea-row-1",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-1"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.017983134388427635,
+                  "maximum_time": 4.4935,
+                  "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+                  "sample_id": "phasea-row-2",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-2"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.01798313438842758,
+                  "maximum_time": 6.494,
+                  "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+                  "sample_id": "phasea-row-3",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-3"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.022027951907630627,
+                  "maximum_time": 8.4945,
+                  "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+                  "sample_id": "phasea-row-4",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-4"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.018003110500696612,
+                  "maximum_time": 10.495,
+                  "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+                  "sample_id": "phasea-row-5",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-5"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.02113502599072431,
+                  "maximum_time": 12.4955,
+                  "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+                  "sample_id": "phasea-row-6",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-6"
+                },
+                {
+                  "first_maximum_frame": 985,
+                  "label": "foil",
+                  "lt_maximum": 0.017983115613981665,
+                  "maximum_time": 14.496,
+                  "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+                  "sample_id": "phasea-row-7",
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "TLAdditionalTauH0C25e11F2000_LTZone",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  },
+                  "trial_id": "classic-ns-geometry8-native-eval-jump12-20261202-geometry8-baseline-7"
+                }
+              ],
+              "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+                "schema_version": 8,
+                "sha256": "b3c34ea33b85146940552354d46eb336a776f05495c4ccb7bb459cb385f01909",
+                "state_kind": "diagnostic"
+              },
+              "source_execution": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/baseline/native/execution.json",
+                "sha256": "60047808bdd982824d47d4e1cb6d88bc7d59e87a22d31e59d3e5bf27261a10a3",
+                "size": 3362
+              },
+              "source_model_data_sha256": "f1966d3a96b3907e8c64cf2181e7a6553a3a3250b668af1cf84be2d4218e208b",
+              "source_model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+              "source_training_evidence_checked": false,
+              "status": "candidate",
+              "threshold": 0.01819005933143139,
+              "training_certificate_transferred": false,
+              "upper_peak": 0.01837700816216617
+            },
+            "run_manifest": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/baseline/run-manifest.json",
+              "sha256": "4a8f3815e8811aa31a3d24aa35ddd5f1f49cea68147105c1ae7e7ee002aacaad",
+              "size": 62703
+            },
+            "threshold": 100.0
+          },
+          {
+            "controls_commit": "cc55b9cd0e1cca7764c8de6a54c3e8920fdb1d9b",
+            "native_terminal": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202-geometry8-threshold/terminal.json",
+              "sha256": "04d6c5a231542756410148c0dd668d709e01744ff59bc994a518cb9916ad0624",
+              "size": 1709
+            },
+            "phase": "threshold",
+            "physical_DATA": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202-geometry8-threshold/native/model.json",
+              "sha256": "ed10148f52ed7f82894adc23fce11af2e7261bc6898f1ad95baced43cf910214",
+              "size": 37159370
+            }
+          },
+          {
+            "complete_windows": 8,
+            "condition_fingerprint": "f709732319b140465aa3a784a89fb214b80ea9cbe7d0cc2f62c15810cfcde816",
+            "counts": {
+              "FN": 0,
+              "FP": 2,
+              "TN": 5,
+              "TP": 1,
+              "accuracy": 0.75,
+              "foil_response_rate": 0.2857142857142857,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "frozen_model_verified": true,
+            "model_revision": "9b6342f351891132ec0d1f6a23a4e7f06b0db735c0f6cb29ffc17132e1f65605",
+            "native_execution": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/confirmation/native/execution.json",
+              "sha256": "e08a02d4adfac49565b949ba73eb94cf2dba6791fdecc66f957ef886258e168b",
+              "size": 3366
+            },
+            "phase": "confirmation",
+            "run_manifest": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/confirmation/run-manifest.json",
+              "sha256": "aab235a42dbd93c7c1d1485a9b939b40c3c3b81ebc5756372618d27fa1c6ce47",
+              "size": 63478
+            },
+            "threshold": 0.01819005933143139
+          },
+          {
+            "complete_windows": 8,
+            "condition_fingerprint": "f709732319b140465aa3a784a89fb214b80ea9cbe7d0cc2f62c15810cfcde816",
+            "counts": {
+              "FN": 0,
+              "FP": 2,
+              "TN": 5,
+              "TP": 1,
+              "accuracy": 0.75,
+              "foil_response_rate": 0.2857142857142857,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "frozen_model_verified": true,
+            "model_revision": "9b6342f351891132ec0d1f6a23a4e7f06b0db735c0f6cb29ffc17132e1f65605",
+            "native_execution": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/frozen-test/native/execution.json",
+              "sha256": "f0d1d0a1dacadc46d7a604a1d0369f22b1787488fd46d1832cf0ff523a07f749",
+              "size": 3365
+            },
+            "phase": "frozen-test",
+            "run_manifest": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/geometry8/frozen-test/run-manifest.json",
+              "sha256": "3a7ca8207875de77abe371853a75f419b2c888cd2613286cdd0993c3ff87426c",
+              "size": 63469
+            },
+            "threshold": 0.01819005933143139
+          }
+        ],
+        "profile_id": "geometry8",
+        "same_matrix": true,
+        "scientific_verdict": null,
+        "source_solo": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/archive/objects/sha256/a3/a312473cd24287e0c82fa4d1b37327366b5cc1a0499d82ef4fb52b40d89167c5",
+          "sha256": "a312473cd24287e0c82fa4d1b37327366b5cc1a0499d82ef4fb52b40d89167c5",
+          "size": 8873354
+        },
+        "training_certificate_transferred": false,
+        "training_completed": false
+      }
+    ],
+    "independent_holdout": false,
+    "new_Train": false,
+    "original_training_status_retained": true,
+    "protocol": "historical_same_matrix",
+    "scientific_verdict": null,
+    "training_certificate_transferred": false
+  },
+  "file_bindings_and_closure": {
+    "UTC": "2026-12-02T12:57:21.466115+00:00",
+    "result": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/result.json",
+      "sha256": "2ba0ee4ee149a4e3296b4ef36ebc00763353f55ea27f471951d0b2962e04a6d3",
+      "size": 14646
+    },
+    "terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/terminal.json",
+      "sha256": "81b4f22f59314e30f1b2c9631af7ef32ea1ca46cc6deae8c30f456750dbd4841",
+      "size": 349
+    },
+    "owner": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/classic-ns-geometry8-native-eval-jump12-20261202/owner.json",
+      "sha256": "e2e9717fd4dd990a0eceb5b03bb7ad491445644f6caa78e2998fd36d3c80c256",
+      "size": 177
+    },
+    "rows": [
+      {
+        "phase": "baseline",
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "threshold": 100.0,
+        "model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+        "complete_windows": 8,
+        "all_processes_closed": true,
+        "closure_reason": "bound_unit_and_group_absent"
+      },
+      {
+        "phase": "confirmation",
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "threshold": 0.01819005933143139,
+        "model_revision": "9b6342f351891132ec0d1f6a23a4e7f06b0db735c0f6cb29ffc17132e1f65605",
+        "complete_windows": 8,
+        "all_processes_closed": true,
+        "closure_reason": "bound_unit_and_group_absent"
+      },
+      {
+        "phase": "frozen-test",
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "threshold": 0.01819005933143139,
+        "model_revision": "9b6342f351891132ec0d1f6a23a4e7f06b0db735c0f6cb29ffc17132e1f65605",
+        "complete_windows": 8,
+        "all_processes_closed": true,
+        "closure_reason": "bound_unit_and_group_absent"
+      }
+    ],
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+    "all_referenced_file_bytes_checked": true,
+    "full_independent_primary_reader": false,
+    "build": {}
+  },
+  "new_Train": false,
+  "original_training_outcome": "budget_exhausted",
+  "same_matrix": true,
+  "independent_holdout": false,
+  "full_primary_archive_published": false,
+  "independent_primary_reader_complete": false,
+  "all_pattern_time_figures_complete": false,
+  "whole_plan_complete": false
+}
