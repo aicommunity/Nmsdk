@@ -43,7 +43,11 @@ def catalogue_cases(catalogue):
         prefix=row.get('native_member_prefix','cadence/'+phase+'/run/native')
         require(row['model_revision']==revision and type(row['threshold'])in (int,float) and
             row['threshold']==threshold,'data2_gallery_frozen_model_or_threshold_changed')
-        require(prefix in ('cadence/'+phase+'/run/native','reused-original/'+phase+'/run/native') and
+        allowed_prefixes=('cadence/'+phase+'/run/native','reused-original/'+phase+'/run/native')
+        # Schema-3 archive production puts the declared separate calculation
+        # directory under native-output. Cyclic32 retains its earlier layout.
+        if expected==16:allowed_prefixes+=('native-output/'+phase+'/run/native',)
+        require(prefix in allowed_prefixes and
             (expected==32 or 'native_member_prefix'in row),'data2_gallery_native_member_binding')
         result.append(dict(row,phase=phase,native_member_prefix=prefix))
     require(len({r['phase']for r in result})==expected,'data2_gallery_duplicate_case')
