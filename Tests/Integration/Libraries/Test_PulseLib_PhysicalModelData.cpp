@@ -124,7 +124,7 @@ template<class Owner> void Roundtrip(bool directSnapshot=false)
     ASSERT_EQ(restored->parameters.size(),2u);
     EXPECT_EQ(restored->parameters[0],(InputParameters{2,2,86e6}));
     EXPECT_EQ(restored->parameters[1],(InputParameters{1,1,91e6}));
-    auto generator=restored->dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(generator);
+    auto generator=restored->dataset->template GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(generator);
     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,"burst"}}),fixture.initialIdentity);
     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->dataset),NmsdkTools::IdentifyModel(fixture.sourceDataset));
     EXPECT_FALSE(restored->neuron->GetOwner());EXPECT_FALSE(restored->dataset->GetOwner());
