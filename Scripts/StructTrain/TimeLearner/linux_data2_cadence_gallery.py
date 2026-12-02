@@ -122,7 +122,9 @@ def run(request):
     previous=os.environ.get('NMSDK_STRUCTTRAIN_DATA_ROOT');os.environ['NMSDK_STRUCTTRAIN_DATA_ROOT']=str(data)
     def guard():
         require(not errors and not(C/'cancel.request').exists(),'data2_gallery_cancel_or_guard_failure')
-        if local_cache:output_budget.guard()
+        if local_cache:
+            if cache.exists():output_budget.guard()
+            else:output_budget.admit()
         else:
             state=main.inspect();require(state['reserved']['memory_bytes']+q['memory_bytes']<=state['capacity']['memory_bytes'] and
                 state['reserved']['disk_bytes']+q['maximum_local_bytes']<=state['capacity']['disk_bytes'],'data2_gallery_combined_budget')
