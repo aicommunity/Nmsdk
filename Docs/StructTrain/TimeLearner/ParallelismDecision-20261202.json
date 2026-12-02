@@ -2545,6 +2545,51 @@
         }
       ],
       "new_Native_calls": 0
+    },
+    "later_M40_admission": {
+      "UTC": "2026-12-02T03:06:17.598086+00:00",
+      "capacity": {
+        "disk_bytes": 34359738368,
+        "memory_bytes": 34359738368,
+        "slots": 1
+      },
+      "reserved": {
+        "disk_bytes": 268435456,
+        "memory_bytes": 8589934592,
+        "slots": 1
+      },
+      "held": [
+        {
+          "job_id": "M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+          "demands": {
+            "disk_bytes": 268435456,
+            "memory_bytes": 8589934592,
+            "slots": 1
+          },
+          "owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "executable": "/usr/bin/python3.12",
+            "pid": 2715049,
+            "start_ticks": "524450751",
+            "uid": 1000
+          },
+          "expires_at": null,
+          "state": "held"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+          "progress.json": {
+            "phase": "waiting-for-existing-Main-lease",
+            "new_Native_calls": 0
+          },
+          "logtail": ""
+        },
+        {
+          "job": "classic-rs-balanced-short16-parallel4-m40-20261202"
+        }
+      ]
     }
   },
   "scope": {
@@ -2565,7 +2610,9 @@
     "directory_terminal_presence_does_not_add_scientific_acceptance": true,
     "disk_capacity_not_disk_throughput": true,
     "Windows_Native_is_already_inside_child_tree_limit": true,
-    "serial_failure_reproduced": true
+    "serial_failure_reproduced": true,
+    "M40_existing_registry_memory_bytes": 34359738368,
+    "M40_five_cases_need_34_GiB_and_do_not_fit_current_32_GiB_registry": true
   },
   "scientific_verdict": null
 }
