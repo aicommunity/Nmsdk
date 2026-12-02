@@ -307,5 +307,1088 @@
     "render all128 Soma and128 LT figures with actual inputs and spike events",
     "review selected scientific images and publish complete reproducible report cache"
   ],
-  "state": "prepared_not_launched"
+  "state": "independent_reader_and_gallery_published_selected_QA_passed",
+  "original_bootstrap_failure": {
+    "unit": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nLoadState=loaded\nActiveState=failed\nInvocationID=d07e66f3d42e4818b3bee970c3b62e53\n",
+    "journal": "Dec 03 01:48:37 M40 systemd[3389]: Starting timelearner-m40-classicrs-short16-reader-gallery-20261203.service - /usr/bin/python3 -B /media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/worker.py /media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/request.json...\nDec 03 01:48:37 M40 systemd[3389]: Started timelearner-m40-classicrs-short16-reader-gallery-20261203.service - /usr/bin/python3 -B /media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/worker.py /media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/request.json.\nDec 03 01:48:37 M40 python3[655227]: Traceback (most recent call last):\nDec 03 01:48:37 M40 python3[655227]:   File \"/media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/worker.py\", line 17, in <module>\nDec 03 01:48:37 M40 python3[655227]:     runpy.run_path(str(C/'controller-module.py'),init_globals={'__package__':'Scripts.StructTrain.TimeLearner'},run_name='__main__')\nDec 03 01:48:37 M40 python3[655227]:   File \"<frozen runpy>\", line 286, in run_path\nDec 03 01:48:37 M40 python3[655227]:   File \"<frozen runpy>\", line 98, in _run_module_code\nDec 03 01:48:37 M40 python3[655227]:   File \"<frozen runpy>\", line 88, in _run_code\nDec 03 01:48:37 M40 python3[655227]:   File \"/media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/controller-module.py\", line 283, in <module>\nDec 03 01:48:37 M40 python3[655227]:     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('request',type=Path);run(parser.parse_args().request)\nDec 03 01:48:37 M40 python3[655227]:                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nDec 03 01:48:37 M40 python3[655227]:   File \"/media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/controller-module.py\", line 111, in run\nDec 03 01:48:37 M40 python3[655227]:     restoration_mode=restoration_policy(q)\nDec 03 01:48:37 M40 python3[655227]:                      ^^^^^^^^^^^^^^^^^^^^^\nDec 03 01:48:37 M40 python3[655227]:   File \"/media/user/Data/TimeLearnerRefactor/requests/m40-classicrs-short16-reader-gallery-20261203/controller-module.py\", line 92, in restoration_policy\nDec 03 01:48:37 M40 python3[655227]:     from .portable_primary import ALIAS_ADAPTER,RETAIN_ALIASES\nDec 03 01:48:37 M40 python3[655227]: ImportError: attempted relative import with no known parent package\nDec 03 01:48:37 M40 systemd[3389]: timelearner-m40-classicrs-short16-reader-gallery-20261203.service: Main process exited, code=exited, status=1/FAILURE\nDec 03 01:48:37 M40 systemd[3389]: timelearner-m40-classicrs-short16-reader-gallery-20261203.service: Failed with result 'exit-code'.\n",
+    "controls": {
+      "exists": true,
+      "admission-tests.json": {
+        "testsRun": 7,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "new_Native_calls": 0
+      }
+    },
+    "outputs": {
+      "exists": false
+    }
+  },
+  "original_dispatch": {
+    "control_commit": "9ce86e58721783ac7de246dad7e150ffdc1c60cb",
+    "request_sha256": "76edfc2b393a1bbcb781e5c14cdbc067962a9f2418d5a075fd58f6d8665d4470",
+    "unit": "timelearner-m40-classicrs-short16-reader-gallery-20261203",
+    "state": "MainPID=0\nActiveState=failed\nSubState=failed\nInvocationID=d07e66f3d42e4818b3bee970c3b62e53\n"
+  },
+  "r2_dispatch": {
+    "control_commit": "ae060065d10f174508b1c49564c40ac876f8eeb4",
+    "request_sha256": "1cdd0453a6bfd65eb4af1a66e5f33d53e8962ec29fd0ece04052d9497da4140e",
+    "unit": "timelearner-m40-classicrs-short16-reader-gallery-20261203-r2",
+    "state": "MainPID=656137\nActiveState=active\nSubState=running\nInvocationID=a9e81c7c30c54f02a1ee3867af07c35f\n"
+  },
+  "actual_admission_tests": {
+    "testsRun": 7,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "new_Native_calls": 0
+  },
+  "actual_owner": {
+    "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+    "executable": "/usr/bin/python3.12",
+    "pid": 656137,
+    "start_ticks": "532698010",
+    "unit": "timelearner-m40-classicrs-short16-reader-gallery-20261203-r2"
+  },
+  "actual_reservations": {
+    "main_pool": {
+      "capacity": {
+        "disk_bytes": 34359738368,
+        "memory_bytes": 34359738368,
+        "slots": 1
+      },
+      "reserved": {
+        "disk_bytes": 8388608,
+        "memory_bytes": 4294967296,
+        "slots": 1
+      }
+    },
+    "home_pool": {
+      "capacity": {
+        "disk_bytes": 34359738368
+      },
+      "reserved": {
+        "disk_bytes": 12884901888
+      }
+    }
+  },
+  "actual_closed_renderer": {
+    "LT_figures": 128,
+    "all_declared_counts_match": true,
+    "cache": "/home/user/TimeLearnerCadenceOutputs/m40-classicrs-short16-reader-gallery-20261203-r2",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 178631,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/b4/b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "schema_version": 1,
+      "sha256": "b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b"
+    },
+    "execution": "completed",
+    "independent_primary_readback": true,
+    "new_Native_calls": 0,
+    "observations": 128,
+    "original_training_outcome": "budget_exhausted",
+    "restoration_compatibility": "retain-regular-glog-aliases-v1",
+    "scientific_verdict": null,
+    "soma_figures": 128,
+    "visually_reviewed": false
+  },
+  "renderer_terminal": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicrs-short16-reader-gallery-20261203-r2/terminal.json",
+    "sha256": "859e1cd5c670bc438f01aceff103f80391e5243e86c4b01ca44c44f31b522ac4",
+    "size": 842
+  },
+  "reader": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicrs-short16-reader-gallery-20261203-r2/independent-reader.json",
+    "sha256": "8167b890b73657b8726214d3de720a19ed2a73e05639c2aeadf74e855f0ece3e",
+    "size": 126491
+  },
+  "publication": {
+    "execution": "completed",
+    "source_terminal": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicrs-short16-reader-gallery-20261203-r2/terminal.json",
+      "sha256": "859e1cd5c670bc438f01aceff103f80391e5243e86c4b01ca44c44f31b522ac4",
+      "size": 842
+    },
+    "cache_manifest": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-balanced-short16-SomaLT-20261203/cache.json",
+      "sha256": "7262abc52a85617ff74507af10c42bc653a8cd17055fdc6b6ece3a992bb58fa8",
+      "size": 493129
+    },
+    "cache_manifest_object": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/72/7262abc52a85617ff74507af10c42bc653a8cd17055fdc6b6ece3a992bb58fa8",
+      "sha256": "7262abc52a85617ff74507af10c42bc653a8cd17055fdc6b6ece3a992bb58fa8",
+      "bytes": 493129,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "source_figure_count": {
+      "soma": 128,
+      "lt_potential": 128
+    },
+    "independent_reader_object": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/81/8167b890b73657b8726214d3de720a19ed2a73e05639c2aeadf74e855f0ece3e",
+      "sha256": "8167b890b73657b8726214d3de720a19ed2a73e05639c2aeadf74e855f0ece3e",
+      "bytes": 126491,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "renderer_terminal_object": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/85/859e1cd5c670bc438f01aceff103f80391e5243e86c4b01ca44c44f31b522ac4",
+      "sha256": "859e1cd5c670bc438f01aceff103f80391e5243e86c4b01ca44c44f31b522ac4",
+      "bytes": 842,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-balanced-short16-SomaLT-20261203",
+    "visually_reviewed": false,
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "publication_terminal": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicrs-short16-cache-publication-20261203/terminal.json",
+    "sha256": "7ca430f89b9909a981c8d170e6ec1dc621ae245ef987c4bbd3df96cf29f2b289",
+    "size": 2387
+  },
+  "cache_summary": {
+    "expanded_bytes": 218310284,
+    "indexes": [
+      "LT-figures/index.html",
+      "soma-figures/index.html"
+    ],
+    "full_destination_read_passes": 2,
+    "all_local_file_links_resolve": true,
+    "visual_QA_complete": false,
+    "files": 1430
+  },
+  "selected_visual_QA": [
+    {
+      "file": "soma-figures-reset-0-0-positive-full.png",
+      "ref": {
+        "name": "reset-0-0-positive-full.png",
+        "bytes": 162630,
+        "sha256": "441f8d9b080394e463fdfc3a74caa46a6235a2c51a089b049121ee8fd741c798"
+      },
+      "phase": "reset-0",
+      "sample_id": "phasea-row-0",
+      "classification": "TP",
+      "relative_spike_times": [
+        0.4825
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\soma-figures-reset-0-0-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "soma-figures-preserve-7-1-positive-full.png",
+      "ref": {
+        "name": "preserve-7-1-positive-full.png",
+        "bytes": 184006,
+        "sha256": "ea96a3d5a7a48d6e848f321bc4f4ee0f488eaa7dbaace94243db450450132324"
+      },
+      "phase": "preserve-7",
+      "sample_id": "phasea-row-0",
+      "classification": "TP",
+      "relative_spike_times": [
+        0.24149999999999994,
+        0.48250000000000004
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\soma-figures-preserve-7-1-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "soma-figures-preserve-0-7-positive-full.png",
+      "ref": {
+        "name": "preserve-0-7-positive-full.png",
+        "bytes": 173276,
+        "sha256": "fbee73b0ef999d981b0f3d6a5bfcf61e9b9274e308a2f082d07d24fb4f7347ec"
+      },
+      "phase": "preserve-0",
+      "sample_id": "phasea-row-4",
+      "classification": "FP",
+      "relative_spike_times": [
+        0.02200000000000024,
+        0.24049999999999994
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\soma-figures-preserve-0-7-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "soma-figures-reset-0-1-positive-full.png",
+      "ref": {
+        "name": "reset-0-1-positive-full.png",
+        "bytes": 166885,
+        "sha256": "884e64d26d28743c4f4d6d52cd3ec226685aa012ebf5bf0c035832c4af35d178"
+      },
+      "phase": "reset-0",
+      "sample_id": "phasea-row-1",
+      "classification": "TN",
+      "relative_spike_times": [],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\soma-figures-reset-0-1-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "LT-figures-reset-0-0-positive-full.png",
+      "ref": {
+        "name": "reset-0-0-positive-full.png",
+        "bytes": 93349,
+        "sha256": "058b0408c30672b3e7bf098c9e3cb6eeb71cb5e0eeff8694966aa199bcdb02e7"
+      },
+      "phase": "reset-0",
+      "sample_id": "phasea-row-0",
+      "classification": "TP",
+      "relative_spike_times": [
+        0.4825
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\LT-figures-reset-0-0-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "LT-figures-preserve-7-1-positive-full.png",
+      "ref": {
+        "name": "preserve-7-1-positive-full.png",
+        "bytes": 100599,
+        "sha256": "ec226967d2729331b1b69a0515570fc467d9950c589dd6b8aedaaf4c7f03eadd"
+      },
+      "phase": "preserve-7",
+      "sample_id": "phasea-row-0",
+      "classification": "TP",
+      "relative_spike_times": [
+        0.24149999999999994,
+        0.48250000000000004
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\LT-figures-preserve-7-1-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "LT-figures-preserve-0-7-positive-full.png",
+      "ref": {
+        "name": "preserve-0-7-positive-full.png",
+        "bytes": 96724,
+        "sha256": "7bff3c9d12a7087df6e038beae4db89f79f7a49941889b46d9e2b865e7b63ce8"
+      },
+      "phase": "preserve-0",
+      "sample_id": "phasea-row-4",
+      "classification": "FP",
+      "relative_spike_times": [
+        0.02200000000000024,
+        0.24049999999999994
+      ],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\LT-figures-preserve-0-7-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "file": "LT-figures-reset-0-1-positive-full.png",
+      "ref": {
+        "name": "reset-0-1-positive-full.png",
+        "bytes": 96350,
+        "sha256": "24861c2576a455049c9c5a39b058ea93861864fe7eb99a083d8b3b335a90e4ec"
+      },
+      "phase": "reset-0",
+      "sample_id": "phasea-row-1",
+      "classification": "TN",
+      "relative_spike_times": [],
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-ClassicRs-short16-selected-qa-a1\\LT-figures-reset-0-1-positive-full.png",
+      "visually_reviewed": true
+    }
+  ],
+  "all_images_manually_viewed": false,
+  "no_figures_generated_as_new_experiments": true,
+  "actual_scientific_rows": [
+    {
+      "phase": "preserve-0",
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-0/balanced-order-0/position-0"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 0.01,
+          "label": "target",
+          "last_actual_input": 0.49,
+          "native_spike_times": [
+            0.4925
+          ],
+          "presentation_index": 0,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "spikes_at_or_after_last_input": [
+            0.4925
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-0/balanced-order-0/position-0"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-1",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-1/balanced-order-1/position-2"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 1.391,
+          "label": "target",
+          "last_actual_input": 1.871,
+          "native_spike_times": [
+            1.8735
+          ],
+          "presentation_index": 2,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            1.8735
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-1/balanced-order-1/position-2"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-2",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-2/balanced-order-2/position-4"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 2.772,
+          "label": "target",
+          "last_actual_input": 3.252,
+          "native_spike_times": [
+            3.2545
+          ],
+          "presentation_index": 4,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "spikes_at_or_after_last_input": [
+            3.2545
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-2/balanced-order-2/position-4"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-3/balanced-order-3/position-6"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 4.153,
+          "label": "target",
+          "last_actual_input": 4.633,
+          "native_spike_times": [
+            4.6355
+          ],
+          "presentation_index": 6,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "spikes_at_or_after_last_input": [
+            4.6355
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-3/balanced-order-3/position-6"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-4",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-4/balanced-order-4/position-7"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 4.8435,
+          "label": "target",
+          "last_actual_input": 5.3235,
+          "native_spike_times": [
+            5.326
+          ],
+          "presentation_index": 7,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "spikes_at_or_after_last_input": [
+            5.326
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-4/balanced-order-4/position-7"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-5/balanced-order-5/position-5"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 3.4625,
+          "label": "target",
+          "last_actual_input": 3.9425,
+          "native_spike_times": [
+            3.945
+          ],
+          "presentation_index": 5,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            3.945
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-5/balanced-order-5/position-5"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-6",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-6/balanced-order-6/position-3"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 2.0815,
+          "label": "target",
+          "last_actual_input": 2.5615,
+          "native_spike_times": [
+            2.564
+          ],
+          "presentation_index": 3,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            2.564
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-6/balanced-order-6/position-3"
+        }
+      ]
+    },
+    {
+      "phase": "preserve-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-7/balanced-order-7/position-1"
+      ],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-7/balanced-order-7/position-1"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 1,
+          "declared_classification": "TP",
+          "first_actual_input": 0.7005,
+          "label": "target",
+          "last_actual_input": 1.1805,
+          "native_spike_times": [
+            0.942,
+            1.183
+          ],
+          "presentation_index": 1,
+          "reset_policy": "preserve_neuron_dynamics",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            -0.23850000000000016,
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            1.183
+          ],
+          "spikes_before_last_input": [
+            0.942
+          ],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/preserve-7/balanced-order-7/position-1"
+        }
+      ]
+    },
+    {
+      "phase": "reset-0",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-0/balanced-order-0/position-0"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 0.01,
+          "label": "target",
+          "last_actual_input": 0.49,
+          "native_spike_times": [
+            0.4925
+          ],
+          "presentation_index": 0,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "spikes_at_or_after_last_input": [
+            0.4925
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-0/balanced-order-0/position-0"
+        }
+      ]
+    },
+    {
+      "phase": "reset-1",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-1/balanced-order-1/position-2"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 1.391,
+          "label": "target",
+          "last_actual_input": 1.871,
+          "native_spike_times": [
+            1.8735
+          ],
+          "presentation_index": 2,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            1.8735
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-1/balanced-order-1/position-2"
+        }
+      ]
+    },
+    {
+      "phase": "reset-2",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-2/balanced-order-2/position-4"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 2.772,
+          "label": "target",
+          "last_actual_input": 3.252,
+          "native_spike_times": [
+            3.2545
+          ],
+          "presentation_index": 4,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "spikes_at_or_after_last_input": [
+            3.2545
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-2/balanced-order-2/position-4"
+        }
+      ]
+    },
+    {
+      "phase": "reset-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-3/balanced-order-3/position-6"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 4.153,
+          "label": "target",
+          "last_actual_input": 4.633,
+          "native_spike_times": [
+            4.6355
+          ],
+          "presentation_index": 6,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "spikes_at_or_after_last_input": [
+            4.6355
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-3/balanced-order-3/position-6"
+        }
+      ]
+    },
+    {
+      "phase": "reset-4",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-4/balanced-order-4/position-7"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 4.8435,
+          "label": "target",
+          "last_actual_input": 5.3235,
+          "native_spike_times": [
+            5.326
+          ],
+          "presentation_index": 7,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "spikes_at_or_after_last_input": [
+            5.326
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-4/balanced-order-4/position-7"
+        }
+      ]
+    },
+    {
+      "phase": "reset-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-5/balanced-order-5/position-5"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 3.4625,
+          "label": "target",
+          "last_actual_input": 3.9425,
+          "native_spike_times": [
+            3.945
+          ],
+          "presentation_index": 5,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            3.945
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-5/balanced-order-5/position-5"
+        }
+      ]
+    },
+    {
+      "phase": "reset-6",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-6/balanced-order-6/position-3"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 2.0815,
+          "label": "target",
+          "last_actual_input": 2.5615,
+          "native_spike_times": [
+            2.564
+          ],
+          "presentation_index": 3,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            2.564
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-6/balanced-order-6/position-3"
+        }
+      ]
+    },
+    {
+      "phase": "reset-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_at_or_after_last": [
+        "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-7/balanced-order-7/position-1"
+      ],
+      "target_timing": [
+        {
+          "at_or_after_last_input_count": 1,
+          "before_last_input_count": 0,
+          "declared_classification": "TP",
+          "first_actual_input": 0.7005,
+          "label": "target",
+          "last_actual_input": 1.1805,
+          "native_spike_times": [
+            1.183
+          ],
+          "presentation_index": 1,
+          "reset_policy": "reset_per_trial",
+          "sample_id": "phasea-row-0",
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "spikes_at_or_after_last_input": [
+            1.183
+          ],
+          "spikes_before_last_input": [],
+          "timing_verdict": null,
+          "trial_id": "classic-rs-balanced-short16-parallel4-refresh-m40-20261202/reset-7/balanced-order-7/position-1"
+        }
+      ]
+    }
+  ],
+  "data_provenance_note": "Original Native ownership retained from archive; reader/publisher did not re-attest old kernels.",
+  "controls_and_readback_archive": {
+    "kind": "timelearner_closed_reader_gallery_metadata_primary",
+    "schema_version": 1,
+    "source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 178631,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/b4/b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "schema_version": 1,
+      "sha256": "b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b"
+    },
+    "objects": {
+      "bundle.json": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/24/242ccdd20e3d33da450900e7d11ef3ec64eb1d432a1f10af233b8ee194988f65",
+        "sha256": "242ccdd20e3d33da450900e7d11ef3ec64eb1d432a1f10af233b8ee194988f65",
+        "bytes": 5620,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/ed/edbe88beb5c0b5e64f83104c5128068c873391fd861f8431675870e29177409a",
+        "sha256": "edbe88beb5c0b5e64f83104c5128068c873391fd861f8431675870e29177409a",
+        "bytes": 47620,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "members": 32,
+    "expanded_bytes": 303809,
+    "source_controls_and_control_git_retained": true,
+    "initial_failed_bootstrap_retained": true,
+    "original_raw_primary_not_duplicated": true,
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "controls_archive_catalogue": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 2,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "archive/objects/sha256/49/49853db5829904afe4825d7a972cf61d9e7df7846ff44bfa00d7422c1e583ba8",
+    "sha256": "49853db5829904afe4825d7a972cf61d9e7df7846ff44bfa00d7422c1e583ba8",
+    "bytes": 1799,
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "controls_archive_terminal": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicrs-short16-closeout-metadata-20261203/terminal.json",
+    "sha256": "67ccad363ce547c472ddc1a8bbc774e498533430bffe2205cdb269173c3f1e12",
+    "size": 690
+  },
+  "closeout_metadata_source": {
+    "control_commit": "849d01db6e312480b45f70ea752b4d31d764425b",
+    "request_sha256": "fdea3ff5c4bc32f98e3b71b749b09ccaa21f1893a0ff5bdf4399a5b938fa17f6",
+    "unit": "timelearner-m40-classicrs-short16-closeout-metadata-20261203",
+    "state": "MainPID=681326\nActiveState=active\nSubState=running\nInvocationID=314b831ffca04ee0972c642c613a0dae\n"
+  }
 }

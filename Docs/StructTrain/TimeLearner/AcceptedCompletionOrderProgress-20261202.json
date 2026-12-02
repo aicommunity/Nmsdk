@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-02T22:24:32.734063+00:00",
+  "UTC": "2026-12-02T23:37:02.578692+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -24,21 +24,25 @@
     "criterion admission defect fixed and6/6 real-corpus Python regressions",
     "Branch Ns32 independently read:256 complete observations;512 figure sets published;6 selected images reviewed",
     "all four original Fast3 frequency Train attempts archived externally;3 full data audits passed",
-    "credit existing actual Classic Fast3 20k confirmation and frozen Test:1TP/6FP/1TN; no rerun"
+    "credit existing actual Classic Fast3 20k confirmation and frozen Test:1TP/6FP/1TN; no rerun",
+    "Classic Rs short16:1037 archived files restored,128 observations independently rescored,256 figure sets published,8 selected images reviewed",
+    "five historical primary archives reachable and SHA-verified; saved replay/cold Train/protocol16 credited",
+    "12 core Gen PSI conditions:24 actual phase bindings/current input files rechecked; no repeated Train/Test"
   ],
   "scientific_jobs": {
     "Jump12": {
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
-      "last_observation": "2026-12-02T22:21Z",
-      "raw_trials": 361,
+      "last_observation": "2026-12-02T23:36:21.458296+00:00",
+      "raw_trials": 423,
       "execution": "running",
       "model_revision_pending": true
     },
     "Worker4": {
       "job": "classic-ns-balanced-short16-worker4-20261202-r2",
-      "completed_cases": 10,
+      "completed_cases": 13,
       "total_cases": 16,
-      "execution": "running"
+      "execution": "running",
+      "last_observation": "2026-12-02T23:36:23.408896+00:00"
     },
     "Win8": {
       "job": "win8-fast3-retained2-recognition-20261203",
@@ -49,7 +53,71 @@
         "Branch-Rs-2000Hz"
       ],
       "parallel_Native_limit": 2,
-      "declaration_tests_passed": 7
+      "declaration_tests_passed": 7,
+      "last_observation": "2026-12-02T23:36:21.643506+00:00",
+      "completed_phases": {
+        "Classic-Rs-2000Hz/baseline": {
+          "counts": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 1,
+            "TN": 7,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 0.0,
+            "foil_response_rate": 0.0
+          },
+          "effective_threshold": 100.0,
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\terminal.json",
+            "sha256": "4dfbbcf797a7c598bf791b57a84663811dd01e3d28dd826bca7ef79c7077ad1b",
+            "size": 1118
+          }
+        },
+        "Branch-Rs-2000Hz/baseline": {
+          "counts": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 1,
+            "TN": 7,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 0.0,
+            "foil_response_rate": 0.0
+          },
+          "effective_threshold": 100.0,
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-baseline\\terminal.json",
+            "sha256": "ea38fc7b0d16ce63046df213960ce6a6b8778461fbed14bdce121bc345d47fca",
+            "size": 1115
+          }
+        },
+        "Branch-Rs-2000Hz/confirmation": {
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "effective_threshold": 0.02677621381340528,
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-confirmation\\terminal.json",
+            "sha256": "9b97444d2b3eb58f2ef5e2f43a1dff2cec0ef5ab15a65d459f92d45b4611a7ed",
+            "size": 1146
+          }
+        }
+      },
+      "separate_Test_complete": false
     }
   },
   "references": [
@@ -60,7 +128,9 @@
     "BranchNs32ScientificGallery-20261203.json",
     "RetainedFast3FrequencyFullAudit-20261203.json",
     "RetainedFast3TwoRecognitionDeclared-20261203.json",
-    "AdditionalProfileEvidenceCreditCorrection-20261202.json"
+    "AdditionalProfileEvidenceCreditCorrection-20261202.json",
+    "ClassicRsShort16ReaderGallery-20261203.json",
+    "ScientificEvidenceCredit-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
