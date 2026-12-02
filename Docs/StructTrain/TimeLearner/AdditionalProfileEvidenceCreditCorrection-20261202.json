@@ -1,0 +1,265 @@
+{
+  "kind": "timelearner_additional_profile_evidence_credit_correction",
+  "schema_version": 1,
+  "UTC": "2026-12-02T20:43:36.111841+00:00",
+  "prior_requirements_already_proven": [
+    "3 private storage-profile export fixtures",
+    "3 separate fresh-import/growth fixtures",
+    "8 actual Classic/Branch Console preflights",
+    "8 waveform fixtures with48 legacy/private CSV and independent reader"
+  ],
+  "authoritative_prior_documents": [
+    "AdditionalStorageNativeAcceptance-20261130.ru.md",
+    "ProfileWaveformsAndColdPairs-20261201.ru.md",
+    "GoalProgress-20261130-AdditionalProfiles-RsCOn.json",
+    "GoalProgress-20261201-ProfileWaveforms-ColdPairs.json"
+  ],
+  "old_evidence_reachability": {
+    "catalogues": [
+      {
+        "catalogue": "experiments/2026-11-30/M40-additional-storage-profile-three-native-fixtures-20261130.json",
+        "sha256": "57a50a2eff9a317c648b1bf8f782a64b778a4db24969aa2d36ed31ded8c6f5d3",
+        "kind": "timelearner_additional_storage_profile_native_fixture_result",
+        "object_references": [
+          {
+            "sha256": "513b1c81554a0126ce171ef0edec480e34acf1e8646aa572737df84293449990",
+            "bytes": 21369,
+            "object": "objects/sha256/51/513b1c81554a0126ce171ef0edec480e34acf1e8646aa572737df84293449990"
+          },
+          {
+            "sha256": "eb7b957fbb94bcb187cafc79feb440652e34ba3b3416242b0d8d9b67ac366efe",
+            "bytes": 33321692,
+            "object": "objects/sha256/eb/eb7b957fbb94bcb187cafc79feb440652e34ba3b3416242b0d8d9b67ac366efe"
+          }
+        ]
+      },
+      {
+        "catalogue": "experiments/2026-11-30/M40-additional-storage-three-fresh-import-20261130-r2.json",
+        "sha256": "290e87040dde6f33eb0ca0cd902d0b22206201870c2ffec520edcb48e949e43a",
+        "kind": "timelearner_additional_storage_profile_native_fixture_result",
+        "object_references": [
+          {
+            "sha256": "bb861e55e770db5a77ff23d6daba78658d7af6c2f1bf2f4b28f8566b0d6c2172",
+            "bytes": 30136,
+            "object": "objects/sha256/bb/bb861e55e770db5a77ff23d6daba78658d7af6c2f1bf2f4b28f8566b0d6c2172"
+          },
+          {
+            "sha256": "b5fe56790a5387cc7c74e70ca92ae0b80ed0f7db236ec54773172c9b83415e6c",
+            "bytes": 33264348,
+            "object": "objects/sha256/b5/b5fe56790a5387cc7c74e70ca92ae0b80ed0f7db236ec54773172c9b83415e6c"
+          }
+        ]
+      },
+      {
+        "catalogue": "experiments/2026-11-30/Elder-additional-storage-eight-native-preflights-primary-20261130.json",
+        "sha256": "de3379cc9a706e962c3188efc2a05e846e6628f69be02f600248aaf2765f8e05",
+        "kind": "timelearner_eight_additional_storage_fresh_native_preflight_primary",
+        "object_references": [
+          {
+            "sha256": "dbdc07c6a9119bdd58ff6ac82af57b09e04c175e10e9903a7f41e2ba9e01e856",
+            "bytes": 56692,
+            "object": "objects/sha256/db/dbdc07c6a9119bdd58ff6ac82af57b09e04c175e10e9903a7f41e2ba9e01e856"
+          },
+          {
+            "sha256": "e24db27da28da25fa0ac2d73ce8b986e3669d0455895e8e320f9a2fc780cde06",
+            "bytes": 107716,
+            "object": "objects/sha256/e2/e24db27da28da25fa0ac2d73ce8b986e3669d0455895e8e320f9a2fc780cde06"
+          }
+        ]
+      },
+      {
+        "catalogue": "experiments/2026-11-30/M40-four-profile-legacy-private-native-waveforms-20261201-r3.json",
+        "sha256": "c925fb2947b4729d9881a6788c0d8742ed2ff98296944dd766be0ba1e8790ac3",
+        "kind": "timelearner_legacy_private_profile_waveform_control",
+        "object_references": [
+          {
+            "sha256": "ad8175109e1c60cf8f9c404f8f7cadb11dad656877e3dbeda2f7963e88144656",
+            "bytes": 38394,
+            "object": "objects/sha256/ad/ad8175109e1c60cf8f9c404f8f7cadb11dad656877e3dbeda2f7963e88144656"
+          },
+          {
+            "sha256": "5e031fe285c36c3e732273f6d9375d7d02668ab57d36ae5350812f039d73f5de",
+            "bytes": 34615336,
+            "object": "objects/sha256/5e/5e031fe285c36c3e732273f6d9375d7d02668ab57d36ae5350812f039d73f5de"
+          }
+        ]
+      },
+      {
+        "catalogue": "experiments/2026-12-01/AdditionalProfileWaveforms-independent-reader4-20261201.json",
+        "sha256": "46fce582fa1b369e8745af7b800d3c41dc5b5f5ffaed0db477c14f318a7109a2",
+        "kind": "timelearner_legacy_private_profile_waveforms_independent_reader",
+        "object_references": [
+          {
+            "sha256": "b862aea52190bf49d43e12c03f1bf0a8cca05c8960725bc2cc771c7d3406ba94",
+            "bytes": 1166,
+            "object": "objects/sha256/b8/b862aea52190bf49d43e12c03f1bf0a8cca05c8960725bc2cc771c7d3406ba94"
+          },
+          {
+            "sha256": "ddc8ebe1ac55a5c2ebbadde3bd9c7e11f19e3f48fc7506ddce4dc89d346ea034",
+            "bytes": 7072,
+            "object": "objects/sha256/dd/ddc8ebe1ac55a5c2ebbadde3bd9c7e11f19e3f48fc7506ddce4dc89d346ea034"
+          }
+        ]
+      }
+    ],
+    "native_calls": 0
+  },
+  "unnecessary_repeat": {
+    "reason": "Read historical November29 readiness without first finding later acceptance",
+    "job": "win14-additional-profile-native14-20261202",
+    "control_commit": "3a90251d242c9494ccea98da6185af96f35ea20f",
+    "request_sha256": "b387e913627a0b64c702a7378b69fffd7923d064df0ed9397a1436c7e46ad57c",
+    "result": {
+      "actual_native_result": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\native-gate\\result.json",
+        "sha256": "fa9ce56c15fd44308fb90e96c4a3b943c483e068141cc7e56f5f12e1a771416c",
+        "size": 438
+      },
+      "all_processes_closed": true,
+      "execution": "completed",
+      "import_results": [
+        {
+          "id": "NativeAdditionalStorageProfileFreshImport.AsymRmD001C1e9F2000",
+          "inventory": {
+            "assertion_status": "passed",
+            "expected": 1,
+            "failed_test_ids": [],
+            "observed": 1,
+            "sha256": "7f34c3f666092e7e7f3bfffa4642453f75b8d04ed99b449ee4182ecb2cc0926f"
+          },
+          "junit": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-0\\native.xml",
+            "sha256": "7f34c3f666092e7e7f3bfffa4642453f75b8d04ed99b449ee4182ecb2cc0926f",
+            "size": 694
+          },
+          "process": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-0-process.json",
+            "sha256": "9b13194724f580f53c38589bda365e1e650eb97991694c983bf2091d2872a497",
+            "size": 674
+          }
+        },
+        {
+          "id": "NativeAdditionalStorageProfileFreshImport.TauH0C25e11F2000",
+          "inventory": {
+            "assertion_status": "passed",
+            "expected": 1,
+            "failed_test_ids": [],
+            "observed": 1,
+            "sha256": "92a3ffde69a88dac2323c3591c048ef5d703dc7b15d19b51ac44422cb23d680c"
+          },
+          "junit": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-1\\native.xml",
+            "sha256": "92a3ffde69a88dac2323c3591c048ef5d703dc7b15d19b51ac44422cb23d680c",
+            "size": 691
+          },
+          "process": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-1-process.json",
+            "sha256": "ee55eee0f08b6996e02bd861f19ceaed20c912b04ea821968cb6547b0b2ce4b2",
+            "size": 674
+          }
+        },
+        {
+          "id": "NativeAdditionalStorageProfileFreshImport.SymInhC1e9F2000",
+          "inventory": {
+            "assertion_status": "passed",
+            "expected": 1,
+            "failed_test_ids": [],
+            "observed": 1,
+            "sha256": "e94195dc5082eef95c1434fe635fe9458e0a21c8d97c10dec73974b6249c9102"
+          },
+          "junit": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-2\\native.xml",
+            "sha256": "e94195dc5082eef95c1434fe635fe9458e0a21c8d97c10dec73974b6249c9102",
+            "size": 690
+          },
+          "process": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\fresh-import-2-process.json",
+            "sha256": "afb8c3f7b612a4a2035bbe48c2d49d668dbe4765ef40ad56c056daa079f0aa59",
+            "size": 674
+          }
+        }
+      ],
+      "junit": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\native-gate\\native.xml",
+        "sha256": "e61369e5afb1eaf88eb95722c1ba2401dc5ec43ff76953d641709ab56fd3d293",
+        "size": 1297
+      },
+      "native_tests": 14,
+      "new_Train": false,
+      "original_failures_preserved": true,
+      "profile_archives": {
+        "TLAdditionalAsymRmD001C1e9F2000.json": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\native-gate\\test-artifacts\\profiles\\TLAdditionalAsymRmD001C1e9F2000.json",
+          "sha256": "4765f7306dc52e4734b864aa3be1745ce69e12527448e957dfe062d6a46d8c36",
+          "size": 854836
+        },
+        "TLAdditionalSymInhC1e9F2000.json": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\native-gate\\test-artifacts\\profiles\\TLAdditionalSymInhC1e9F2000.json",
+          "sha256": "4875f915cdac479f180e05604d4840d6502c1f13a479d0fb4b6402904170e242",
+          "size": 854360
+        },
+        "TLAdditionalTauH0C25e11F2000.json": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\native-gate\\test-artifacts\\profiles\\TLAdditionalTauH0C25e11F2000.json",
+          "sha256": "2d0421b6618092bb8b614915316b85c77a9fc9a90b93c0b2b30b0cfaa1df4f75",
+          "size": 854524
+        }
+      },
+      "python_corpus_tests": null,
+      "runtime": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-additional-profile-native14-20261202\\runtime.json",
+        "sha256": "3070db1cb7d8e997df361946bcc5c6d6e311443f0189dfe672fd8dda39bea64f",
+        "size": 21089
+      },
+      "scientific_verdict": null,
+      "scientific_worker_admitted": false,
+      "source_closure": {
+        "Bin": {
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+          "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+          "status": ""
+        }
+      },
+      "validity": "valid",
+      "waveform_csv_files": 48,
+      "waveform_tests": 8
+    },
+    "does_not_close_new_original_requirement": true,
+    "does_not_create_new_scientific_result": true
+  },
+  "repeat_existing_tests_for_this_gap_again": false,
+  "full_scientific_matrix_complete": false
+}
