@@ -129,6 +129,35 @@ template<class Owner> void Roundtrip(bool directSnapshot=false,bool withCapacita
         fixture.sourceNeuron->GetComponentsList(names);std::vector<std::string> membranes;
         for(const auto& name:names)if(name.rfind("Dendrite",0)==0)membranes.push_back(name);
         ASSERT_GE(membranes.size(),2u);std::sort(membranes.begin(),membranes.end());
+        // An external training stop does not consume a physical probe. The
+        // native editor must reject this early edit, then accept the same
+        // correction at a real closed/consumed probe boundary.
+        const auto early=closedOwner->ApplyNativeCapacitanceScale(baseline,{{membranes.front(),1.07},{membranes.back(),.93}},.1);
+        EXPECT_EQ(early.status,NativeEditStatus::Rejected);
+        EXPECT_EQ(early.reason,"capacitance_edit_requires_consumed_probe_boundary");
+        NativeProbeRequest boundary;boundary.routing=std::is_same_v<Owner,NNeuronTimeLearnerBranch>?
+            ProbeRouting::BranchSoloBurst:ProbeRouting::ClassicBurst;
+        boundary.activeInput=0;boundary.inputId="input0";boundary.protocolRevision="physical-data-capacitance-boundary-v1";
+        boundary.baseModelRevision=fixture.initialIdentity["sha256"].toString().toStdString();boundary.expectedInputIsi={.01,.08};
+        auto source=fixture.sourceDataset->template GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+        boundary.readModelRevision=[&fixture,source] {
+            return NmsdkTools::IdentifyModel(UEPtr<UContainer>(fixture.sourceNeuron.Get()),{{&source->Output,"burst"}})
+                ["sha256"].toString().toStdString();
+        };
+        auto& spec=boundary.specification;spec.runId="physical-data-capacitance-boundary";
+        spec.trialId=spec.runId+"/trial0";spec.sampleId="target";
+        spec.patternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{.01,.08}).toStdString();
+        spec.end=.3;spec.maximumSampleGap=.0005;spec.maximumSamples=1002;
+        spec.stimulusProfile=ParseConfiguredNativeTraining(closedOwner->ControllerConfiguration.GetData()).stimulusProfile;
+        spec.expectedStimulusIds={"pulse0","pulse1"};spec.windows={{"input0",0,.009,.07,"pulse0"}};
+        closedOwner->QueueNativeProbe(std::move(boundary));std::optional<NativeProbeResult> consumed;
+        for(int tick=0;tick<1002 && !consumed;++tick) {
+            fixture.environment->GetModel()->Calculate();fixture.environment->IncreaseModelTimeByStep();
+            consumed=closedOwner->TakeNativeProbeResult();
+        }
+        ASSERT_TRUE(consumed);ASSERT_EQ(consumed->status,NativeProbeStatus::Completed);
+        ASSERT_TRUE(consumed->observation);ASSERT_TRUE(consumed->observation->complete);
+        EXPECT_EQ(fixture.CurrentIdentity(),fixture.initialIdentity);
         const auto edit=closedOwner->ApplyNativeCapacitanceScale(baseline,{{membranes.front(),1.07},{membranes.back(),.93}},.1);
         ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
         std::string revision;capacitance=ParseNativeCapacitanceState(
