@@ -162,6 +162,8 @@ def terminal(attempt, role):
                                         "axone_conduction_matrix_source_preparation",
                                         "axone_conduction_independent_reader_dispatch",
                                         "axone_conduction_matrix_dispatch",
+                                        "axone_trained_arbor_growth_binding",
+                                        "axone_trained_arbor_growth_analysis",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
