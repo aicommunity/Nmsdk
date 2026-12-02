@@ -23,8 +23,8 @@
   },
   "figures": {
     "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/figures-Classic.json",
-    "bytes": 25849,
-    "sha256": "18cf64289bca20a82b2092103885d8629bd860c40ecd9316e6c84b39e142ee1d"
+    "bytes": 33421,
+    "sha256": "4d8ad4bf54514f4ed6f49096f78e8cba380fea36e68dd69b60f054fe4330c7ef"
   },
   "chapters": [
     {
@@ -85,8 +85,8 @@
       "title": "Измеренные результаты",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicResults.ru.md",
-        "bytes": 12555,
-        "sha256": "a46549db96e32fd24f7200163d81525d068146644a990a1694b84f7d4d6cc909"
+        "bytes": 15229,
+        "sha256": "5f49988c9ad08039feffdd035b60ef106c53b9c901bfeee87af5e960fff44a47"
       },
       "structural": false
     },
@@ -121,9 +121,9 @@
   "bibliography": [
     "Реализация структурного обучения PulseLib, commit 0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8: Core/TimeLearner, NNeuronTimeLearner и NNeuronTimeLearnerBranch. Математические объяснения составлены по фактической реализации; схемы поясняют её действия.",
     "Rdk, commit 33e9b664306b49ad93d2fd7886c249f1026407fa: UContainer, UModule, storage и штатный порядок Build, Init, Reset, Calculate.",
-    "Classic/Rs, профиль Tau Cquarter, материалы01.12.2026: каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и дополнительной матрицы отрицательных паттернов во внешнем Nmsdk-StructTrainExpArchive. Сводка32 условий от02.12.2026 — ClassicRsQuarterCadence32Complete-20261202.json; независимое чтение первичных трасс этого блока ещё не завершено.",
+    "Classic/Rs, профиль Tau Cquarter, материалы01.12.2026: каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и дополнительной матрицы отрицательных паттернов во внешнем Nmsdk-StructTrainExpArchive. Сводка32 условий от02.12.2026 — ClassicRsQuarterCadence32Complete-20261202.json; независимое чтение первичных трасс этого блока ещё не завершено. Завершённые шестнадцать коротких сбалансированных условий Classic/Rs: ClassicRsBalancedRuntime5-20261202.ru.md; использован отдельный проверенный runtime; независимое чтение первичных трасс серии ещё не завершено.",
     "Branch/Rs, профиль Cquarter: каталоги Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary и сбалансированных короткой/длинной16-серий во внешнем Nmsdk-StructTrainExpArchive; BranchRsBalancedCadenceComparison-20261202.ru.md.",
-    "Classic/Ns: ClassicNsEffectiveParameters-20261201.json и каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json во внешнем Nmsdk-StructTrainExpArchive. Полное независимое чтение и рисунки48 реакций остаются в работе.",
+    "Classic/Ns: ClassicNsEffectiveParameters-20261201.json, каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json и независимая сверка ClassicNs48IndependentReader-20261202.ru.md. Все48 наблюдений повторно проверены; полные рисунки двух итоговых Test размещены в кэше ClassicNsPair48-ScientificFigures-20261202-r2 на disk2tb. Полная визуальная приёмка рисунков ещё не завершена.",
     "Branch/Ns: BranchNsCapacityPairRecognition-20261201.json и BranchNsQuarterCadence32Complete-20261202.json. Сведения о завершении, параметрах и классификации; полный архив/независимое чтение и рисунки соответствующих серий ещё не приняты.",
     "Реестр работающих семейств AlgorithmDescriptionEvidenceReview-20261122.json и материалы шестой редакции описаний алгоритмов. Двухимпульсные контроли и исторические примеры сохраняют собственные условия и версию измерителя.",
     "Исторический Phase A: августовские наблюдения4/8–6/8 и сохранённый replay6/8 в исходных условиях. Отчёт SelectivityPhaseA/REPORT.md и реестр истории TimeLearner; перестановки и увеличение интервала тогда не проверялись."

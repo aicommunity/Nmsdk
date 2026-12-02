@@ -289,6 +289,98 @@
       "after": "Этот отвлекающий паттерн выбран для иллюстрации близости к фиксированному порогу; модель и порог при выборе рисунка не менялись. Выходного события нет. Отсчёты не прорежены; соединяющие их линии не являются дополнительной оценкой времени события.",
       "source": 3,
       "maximum_height_mm": 110
+    },
+    "ns-c1-soma": {
+      "file": {
+        "path": "assets/ns-c1-soma.png",
+        "bytes": 166543,
+        "sha256": "72b0e4c74fc26788dfb7c93d3a54a436ca55125f5cef8d9774cb1168ceff586f"
+      },
+      "before": "На рисунке {figure:ns-c1-soma} показаны полные положительные области потенциалов четырёх участков сомы при предъявлении целевой пачки. Оранжевые отметки соответствуют четырём входам; красная линия указывает выход до последнего из них.",
+      "caption": "Соматические отклики целевой пачки при C=1 нФ",
+      "after": "Короткие реакции участков 1, 2 и 4 сходны, тогда как на третьем участке виден более широкий отклик. Выход возникает после третьего импульса; четвёртый ещё не предъявлен. Более поздние колебания потенциала не дают дополнительного зарегистрированного выхода.",
+      "source": 5,
+      "maximum_height_mm": 175,
+      "provenance": {
+        "source_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "source_primary_sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "canonical_cache": "ClassicNsPair48-ScientificFigures-20261202-r2",
+        "source_figure": {
+          "name": "classic-ns-asymrm-c1nf-0-positive-full.png",
+          "bytes": 166543,
+          "sha256": "72b0e4c74fc26788dfb7c93d3a54a436ca55125f5cef8d9774cb1168ceff586f"
+        },
+        "selected_visual_QA": true
+      }
+    },
+    "ns-quarter-soma": {
+      "file": {
+        "path": "assets/ns-quarter-soma.png",
+        "bytes": 165626,
+        "sha256": "5733e67e52fc8f34e58399d2be872fb0a8b8c3d5ec98e67ac8114d768871135b"
+      },
+      "before": "На рисунке {figure:ns-quarter-soma} приведены реакции всех четырёх участков сомы на целевую пачку профиля C=0,25 нФ. Красная отметка расположена после четвёртого входа; положительные колебания после выхода показаны во всём окне.",
+      "caption": "Соматические отклики целевой пачки при C=0,25 нФ",
+      "after": "На первом участке видны также более поздние положительные максимумы. Они не сопровождаются новыми выходными событиями в этом наблюдении. Максимум отдельного участка сомы поэтому нельзя подставлять вместо фактического сигнала решения нейрона.",
+      "source": 5,
+      "maximum_height_mm": 175,
+      "provenance": {
+        "source_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "source_primary_sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "canonical_cache": "ClassicNsPair48-ScientificFigures-20261202-r2",
+        "source_figure": {
+          "name": "classic-ns-tau-h0-cquarter-0-positive-full.png",
+          "bytes": 165626,
+          "sha256": "5733e67e52fc8f34e58399d2be872fb0a8b8c3d5ec98e67ac8114d768871135b"
+        },
+        "selected_visual_QA": true
+      }
+    },
+    "ns-c1-lt-event": {
+      "file": {
+        "path": "assets/ns-c1-lt-event.png",
+        "bytes": 110199,
+        "sha256": "e35b26513816ab8bd1d072c08bd9ea9e215527d4ac50cf072a961e14fd41fb0d"
+      },
+      "before": "На рисунке {figure:ns-c1-lt-event} увеличен участок фактического сигнала решения около раннего выходного события. Точки показывают записанные отсчёты, зелёная линия — установленный порог; слева сохранён полный отрицательный возврат после события.",
+      "caption": "Преждевременный выход LT при C=1 нФ",
+      "after": "Выход отмечен приблизительно в 0,248 с от первого импульса, за 232 мс до последнего входа. На этом коротком увеличении входных отметок нет: предыдущий вход был раньше показанного интервала. Положительная область справа позволяет рассмотреть рост к порогу, не скрывая величину последующего возврата слева.",
+      "source": 5,
+      "maximum_height_mm": 115,
+      "provenance": {
+        "source_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "source_primary_sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "canonical_cache": "ClassicNsPair48-ScientificFigures-20261202-r2",
+        "source_figure": {
+          "name": "classic-ns-asymrm-c1nf-0-native-detail.png",
+          "bytes": 110199,
+          "sha256": "e35b26513816ab8bd1d072c08bd9ea9e215527d4ac50cf072a961e14fd41fb0d"
+        },
+        "selected_visual_QA": true
+      }
+    },
+    "ns-quarter-lt-event": {
+      "file": {
+        "path": "assets/ns-quarter-lt-event.png",
+        "bytes": 108798,
+        "sha256": "de265dc93dfb287ab14bfa6dc24b96f79709b85c9c4a4a9ae3d22a8906bcb5e5"
+      },
+      "before": "На рисунке {figure:ns-quarter-lt-event} одновременно видны последний входной импульс и следующий за ним выход LT. Увеличение положительной области сохраняет исходные точки по обе стороны порога; левый график показывает полный диапазон потенциала.",
+      "caption": "Выход LT после окончания пачки при C=0,25 нФ",
+      "after": "Последний вход начинается в 0,480 с от первого импульса, выход зарегистрирован в 0,4825 с. Разность 2,5 мс подтверждает поздний целевой ответ этой модели. Она сама по себе не доказывает разделимость остальных паттернов: в том же Test два из семи отвлекающих примеров дают FP.",
+      "source": 5,
+      "maximum_height_mm": 115,
+      "provenance": {
+        "source_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "source_primary_sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "canonical_cache": "ClassicNsPair48-ScientificFigures-20261202-r2",
+        "source_figure": {
+          "name": "classic-ns-tau-h0-cquarter-0-native-detail.png",
+          "bytes": 108798,
+          "sha256": "de265dc93dfb287ab14bfa6dc24b96f79709b85c9c4a4a9ae3d22a8906bcb5e5"
+        },
+        "selected_visual_QA": true
+      }
     }
   },
   "new_measurements": false,
