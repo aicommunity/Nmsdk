@@ -139,6 +139,7 @@ def terminal(attempt, role):
                                         "axone_windows_group_coordinator_qualification",
                                         "axone_coordinator_memory_qualification",
                                         "axone_interrupted_p6_prefix_preservation",
+                                        "axone_lineage_evaluation_recovery_source_preparation",
                                         "axone_native_group_admission_qualification",
                                         "axone_native_group_control_execution",
                                         "axone_native_group_control_analysis",
