@@ -28,11 +28,12 @@ def git(repo,*args,payload=None):
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/90-main-matrix-runtime-recovery'),default=BRANCH);a=p.parse_args()
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/90-main-matrix-runtime-recovery',
+        'work/axone_timelearner/96-arbor-source-refresh'),default=BRANCH);a=p.parse_args()
     sys.dont_write_bytecode=True;need(socket.gethostname().upper()=='AQUA3060','transfer_server15_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'transfer_fresh_control_namespace');out.mkdir()
     result={'kind':'axone_trained_arbor_transfer_source_preparation','schema_version':1,'analysis_complete':False,
-        'models_executed':False,'native_checks_executed':False,'root_commit':a.root_commit,'checks':[],
+        'models_executed':False,'native_checks_executed':False,'root_commit':a.root_commit,'branch':a.branch,'checks':[],
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
         git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
@@ -47,8 +48,9 @@ def main():
             return ROOT,a.root_commit,name
         def bootstrap(name):
             repo,head,relative=location(name);path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(git(repo,'show',head+':'+relative))
-        for name in (SCRIPTS+'trained_arbor_transfer.py',BASE+'protocols/P8-arbor-foundations-v6.json'):bootstrap(name)
+        bootstrap(SCRIPTS+'trained_arbor_transfer.py')
         gen=load(source/SCRIPTS/'trained_arbor_transfer.py','trained_arbor_transfer_source');groups={}
+        bootstrap(gen.PREVIOUS)
         names=set(gen.source_names(source))
         if a.branch!=BRANCH:
             names|={gen.SOURCE+case+'.json' for case in gen.ids()}|{gen.SOURCE+'manifest.json'}
@@ -102,10 +104,11 @@ def main():
         for protocol,count in (('P8-single-receiver-arbor-binding-v1',8),('P8-trained-arbor-transfer-admission-v1',5)):
             recipe=json.loads(first[BASE+'protocols/'+protocol+'.json']);need(len(gate.declared_tests(recipe,'','all'))==count,'transfer_native_inventory')
             fixture='Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'
-            if b'AxoneJsonIdentitySnapshot.h' in (source/fixture).read_bytes():
-                header='Tests/Integration/Support/AxoneJsonIdentitySnapshot.h'
-                need(gen.source_record(source,header) in recipe['source_records'],'transfer_current_json_header_not_declared')
-        result['checks'].append({'id':'declare_current_fixture_json_ownership_header','passed':True})
+            for name in ('AxoneJsonIdentitySnapshot.h','AxoneEvaluationLineage.h'):
+                if name.encode() in (source/fixture).read_bytes():
+                    header='Tests/Integration/Support/'+name
+                    need(gen.source_record(source,header) in recipe['source_records'],'transfer_current_fixture_header_not_declared:'+name)
+        result['checks'].append({'id':'declare_current_fixture_json_ownership_and_lineage_headers','passed':True})
         try:gate.require_executable_recipe(json.loads(first[gen.SOURCE+'manifest.json']))
         except RuntimeError:pass
         else:raise RuntimeError('transfer_source_manifest_allowed_execution')

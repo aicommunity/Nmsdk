@@ -20,6 +20,10 @@ CODE=_previous.CODE+['Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttach
     'Rdk/Core/Engine/UComponent.h','Rdk/Core/Engine/UComponent.cpp',
     'Rdk/Core/Engine/UItem.h','Rdk/Core/Engine/UItem.cpp','Rdk/Core/Engine/UEPtr.h',
     'Scripts/StructTrain/AxoneTimeLearner/generate_shared_delay_transaction_contract.py']
+CODE += ['Tests/Integration/Support/AxoneJsonIdentitySnapshot.h',
+    'Tests/Integration/Support/AxoneEvaluationLineage.h',
+    'Tests/Integration/Support/AxoneStudyArtifacts.h',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArchiveLineage.h']
 
 
 def need(value,reason):

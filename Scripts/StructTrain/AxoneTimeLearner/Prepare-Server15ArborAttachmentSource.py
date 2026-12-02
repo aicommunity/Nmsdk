@@ -34,16 +34,17 @@ def load(path,name):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/96-arbor-source-refresh'),default=BRANCH)
     a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'arbor_attachment_server15_exact_root_required')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'arbor_attachment_fresh_source_namespace_required');out.mkdir()
     result={'kind':'axone_arbor_attachment_source_preparation','schema_version':1,'analysis_complete':False,
         'models_executed':False,'cpp_compiled':False,'native_tests_executed':False,'actual_native_cases_completed':0,
-        'root_commit':a.root_commit,'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'checks':[]}
+        'root_commit':a.root_commit,'branch':a.branch,'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'checks':[]}
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={name:git(ROOT,'ls-tree',a.root_commit,name).decode().split()[2] for name in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
-        for prefix in ('Libraries/Nmsdk-PulseLib','Rdk'):git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
         source=out/'source';source.mkdir();records=[]
         def copy(name):
             repo,head,relative=ROOT,a.root_commit,name
