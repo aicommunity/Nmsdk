@@ -1,0 +1,169 @@
+{
+  "kind": "axone_all_spans_local_m4_evaluation_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "native_execution_verified": true,
+  "classification_evaluated": true,
+  "scientific_verdict": null,
+  "producer_sha256": "e02b95895c62e8000053ba8cb4cb53f9ab5984f9a1794b393b3ffb392a68d938",
+  "case_id": "span25_hetero_activity_frozen",
+  "span_ms": 25,
+  "method": "receiver_activity",
+  "role": "rule_comparison",
+  "plasticity_enabled": false,
+  "training_state": "OutsideTolerance",
+  "training_complete": false,
+  "classifier_accepted_before_test": false,
+  "diagnostic_evaluation": true,
+  "native_manifest_sha256": "8ad8acfcc569c028d450af3a78d245e7468cdca8f16f259d1447e959a24e99fa",
+  "parent_native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+  "parent_analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70",
+  "source_corpus_sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21",
+  "actual_evaluation_windows": 283,
+  "actual_samples": 8490283,
+  "calibration": {
+    "confirmed": false,
+    "state": "NoMeasuredGap",
+    "threshold": 1,
+    "lower_bound": 0.04555830245186604,
+    "upper_bound": 0.017484265436048113,
+    "target_minimum_inside": 0.017484265436048113,
+    "target_maximum_outside": 0.03171163941492039,
+    "foil_maximum_full": 0.04555830245186604
+  },
+  "independent_counts": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 256,
+    "target_trials_with_outside_spikes": 0
+  },
+  "historical_counts": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 7,
+    "target_trials_with_outside_spikes": 0
+  },
+  "terminal_packet_extra_test_windows": 106,
+  "terminal_packet_loss_test_windows": 0,
+  "cold_target_replay_all_samples_equal": true,
+  "label_corrections": [],
+  "archive_checks": [
+    {
+      "sha256": "cf2f2543a91bf9123677b7a7e49e5dc7459855aa67568ef5ca62a8e03604aece",
+      "typed_graph_sha256": "254d4861a52a6e49b3c9741c4cfcc3ac7b6b1333596ffa6b4341716ca8bc51d3",
+      "nodes": 178,
+      "class_images": 39,
+      "matches_final_training_nodes": true,
+      "training_attested": false,
+      "dynamic_checkpoint": false,
+      "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+    },
+    {
+      "sha256": "fc4ef0b3878d4c6c6e05e20be8fbd70415b98aefe06e48e563a962aa358db4d8",
+      "typed_graph_sha256": "254d4861a52a6e49b3c9741c4cfcc3ac7b6b1333596ffa6b4341716ca8bc51d3",
+      "nodes": 178,
+      "class_images": 39,
+      "matches_final_training_nodes": true,
+      "training_attested": false,
+      "dynamic_checkpoint": false,
+      "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+    }
+  ],
+  "native_pointer_relative": "Seals/alme-41f4f1c4-020-01/pointer.archive.json",
+  "source_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+  "training_source_configuration_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_activity_frozen.json",
+    "canonical_lf_bytes": 3864,
+    "canonical_lf_sha256": "7e1a99d9adcb2043a36b4ef8015af9c2f9244e98eb38af1a276900fad2b59d5f"
+  },
+  "declaration_admission_manifest_sha256": "f13315e16bdca10b7a219ef0fcebdba2044882c5f51c6fcaf399004839480316",
+  "reader_dependencies": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/__init__.py",
+      "canonical_lf_sha256": "f1de4c2fd13ac011728e6198f0f8f8e7429fb2e2337d947b8315298291906d1a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/all_span_local_evaluation.py",
+      "canonical_lf_sha256": "6f9fd1c0933cc1f9387357850309158c912fc44d38ce872dea3573f04e7f30a2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15AllSpanLocalEvaluation.py",
+      "canonical_lf_sha256": "e02b95895c62e8000053ba8cb4cb53f9ab5984f9a1794b393b3ffb392a68d938"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bind_main_axone_training.py",
+      "canonical_lf_sha256": "69aa9e455c3e52e4f02fed770616ec0d0220d3cbfc28ae8bddfd3e55b46ff041"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_capacity.py",
+      "canonical_lf_sha256": "ca50c24c6460913ab3db790a26ae341c191894bede0c2749d0be91a6a38d96fc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py",
+      "canonical_lf_sha256": "21d7c2adb1f08cf4e79a171192ee0fcd137f6f5b76978d6d3e1cc14fcbe2c871"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_execution_budget.py",
+      "canonical_lf_sha256": "f4adb412e06c5d8b1d3e0ae59531c08acd07e4468267fbee4bf68a0727d167b6"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py",
+      "canonical_lf_sha256": "ebf21ab5088fdd96f7e491c9634c42c31f0a15a7eb4ed607ccf9f045de2739ee"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p5_reader_registration.py",
+      "canonical_lf_sha256": "14273ba06ecd6a9e65cbc751bbbd644d36f8ab456fe38fde41ca1e5cabf8bcb5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/__init__.py",
+      "canonical_lf_sha256": "3ae9d4d5d19fd781ecba11907d899b2383714019aa048fb10c945ad1d7415221"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/capacitance_evidence.py",
+      "canonical_lf_sha256": "85a984c8441b56953e7af8407b0826d6ff72e711b8521998b4b75e01cba9eb2c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/collector_provenance.py",
+      "canonical_lf_sha256": "a927dd0a9b227e4b67a22f7c7e03ea871e5533e49d69ac6ed04d0749cc05fcc4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/composite_configuration.py",
+      "canonical_lf_sha256": "d4dee40f4ac46ca82701720beaa4c2e6fc1f6011055375956987855a8a8f62a9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/composite_measurement_contract.py",
+      "canonical_lf_sha256": "04ef7287e347775dd93e280e593aa599b9aa51f06dbbcf46050a0a5e0719768e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/composite_source_evidence.py",
+      "canonical_lf_sha256": "04cb1e41c10e16d506b530957cf610d8be791920064fab5efd075573dd369fbc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/model_identity.py",
+      "canonical_lf_sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "canonical_lf_sha256": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_gate_inputs.py",
+      "canonical_lf_sha256": "c608059327eac94b0e834739fb34123f0bc5c7b4ec2f75d558450e0adcafd0b1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/response_domain_evidence.py",
+      "canonical_lf_sha256": "98ffcd251b0cb3c22bd7fcae3d0d8ca1c802944567082b8fa0233b70c9721266"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/runtime.py",
+      "canonical_lf_sha256": "3f08542d3a6384bf3878f15b98ed2d120597d992aca34fea7eac19644e9a95b5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/training_capacitance_witness.py",
+      "canonical_lf_sha256": "8e7383f3cb700f1b8c594b10e1456553936dadd8dd685e0e363dac640c83ca1a"
+    }
+  ]
+}

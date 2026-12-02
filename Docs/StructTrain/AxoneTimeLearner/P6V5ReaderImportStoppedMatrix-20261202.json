@@ -1,0 +1,52 @@
+{
+  "kind": "axone_local_evaluation_group_matrix_dispatch",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+  "new_training": false,
+  "evaluation_matrix_complete": false,
+  "scientific_matrix_complete": false,
+  "cases": [],
+  "native_groups": [
+    {
+      "kind": "axone_local_evaluation_preexecuted_group_admission",
+      "schema_version": 1,
+      "group_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\local-p6-native-41f4f1c4-span25-01\\pointer.archive.json",
+        "bytes": 810,
+        "sha256": "08e91be482d843b3e43a26bd5818163dbc110e145ca79b3985449c540ea739eb"
+      },
+      "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+      "group_id": "3060faaf-e521-4a0a-a922-59d8f26c52b7",
+      "span_ms": 25,
+      "native_cases": 10,
+      "all_owned_jobs_closed": true,
+      "new_model_executed": false,
+      "independent_evaluation_audit_attested": false
+    }
+  ],
+  "finished": true,
+  "native_groups_started_this_invocation": 1,
+  "reader_parallelism": 1,
+  "target_native_parallelism": 10,
+  "metadata_reservation_automatically_released": false,
+  "summary_number": 1,
+  "metadata_ticket": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\local-p6-group-matrix-41f4f1c4-metadata.json",
+    "bytes": 736,
+    "sha256": "4ef9a988f282ff81915740e9360d00c309fff1b623825ff329d5b3838690f376"
+  },
+  "span_ms": 25,
+  "current_supervisor": {
+    "pid": 11268,
+    "identity": {
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "creation_filetime": "134407105284245852"
+    },
+    "stage": "reader-000",
+    "scope": "retained Python handle; native closure requires owned Job evidence",
+    "returncode": 1
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\41f4f1c4\\Scripts\\StructTrain\\AxoneTimeLearner\\run_local_evaluation_group_batch.py\", line 111, in run\n    run_child(command,'reader-'+f'{len(state[\"cases\"]):03d}',c,output,state,save)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\41f4f1c4\\Scripts\\StructTrain\\AxoneTimeLearner\\run_local_evaluation_group_batch.py\", line 44, in run_child\n    h.need(code==0,'local_group_batch_child_failed_without_retry:'+stem)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\41f4f1c4\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 21, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: local_group_batch_child_failed_without_retry:reader-000\n",
+  "finished_utc": "2026-12-02T18:42:15.766094+00:00"
+}
