@@ -23,6 +23,24 @@ def write(p,v):
     p=Path(p);write_json_record(p,v,output_root=p.parent)
 
 
+def validate_gallery_budget(request):
+    """Keep old fixed limits; split-volume jobs may declare smaller ceilings.
+
+    Actual expanded archive bytes plus the gallery allowance are checked
+    before restoration. Smaller ceilings never lower either disk floor.
+    """
+    values=[request.get(k)for k in ('memory_bytes','maximum_local_bytes',
+        'maximum_cache_bytes','maximum_gallery_bytes')]
+    require(all(type(v)is int for v in values),'data2_gallery_integer_limits')
+    memory,metadata,cache,gallery=values
+    require(memory==4*1024**3 and gallery==4*1024**3,'data2_gallery_finite_limits')
+    if request['schema_version']==4:
+        require(8*1024**2<=metadata<=32*1024**2 and
+            gallery<cache<=16*1024**3,'data2_gallery_split_volume_limits')
+    else:
+        require(metadata==32*1024**2 and cache==16*1024**3,'data2_gallery_finite_limits')
+
+
 def catalogue_cases(catalogue):
     kind=catalogue['kind']
     require(kind in ('timelearner_closed_frozen_cadence_primary','timelearner_closed_frozen_orders_primary') and
@@ -111,8 +129,8 @@ def run(request):
             q['minimum_controller_free_bytes']>=8*1024**3 and
             q['minimum_output_free_bytes']>=32*1024**3,'data2_gallery_local_volume_limits')
     else:cache=data/'cache'/q['job_id']
-    require(not cache.exists() and q['memory_bytes']==4*1024**3 and q['maximum_local_bytes']==32*1024**2 and
-        q['maximum_cache_bytes']==16*1024**3 and q['maximum_gallery_bytes']==4*1024**3,'data2_gallery_finite_limits')
+    validate_gallery_budget(q)
+    require(not cache.exists(),'data2_gallery_fresh_cache_required')
     O.mkdir();log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
     write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],
         boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit'],
@@ -227,7 +245,19 @@ def run(request):
             **legacy_counts,all_declared_counts_match=True,observations=8*len(rows),cases=timings,source_native_ownership_reattested=False,
             restoration_compatibility=restoration['compatibility'],
             original_training_outcome=catalogue['source_training_outcome'],new_Native_calls=0,scientific_verdict=None))
-        from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import render
+        if 'renderer_source' in q:
+            import importlib.util
+            renderer_path=C/'renderer.py'
+            require(local_cache and renderer_path.resolve(strict=True)==renderer_path and
+                not renderer_path.is_symlink() and file_record(renderer_path)==q['renderer_source'],
+                'data2_gallery_renderer_source_changed')
+            module_spec=importlib.util.spec_from_file_location(
+                'Scripts.StructTrain.TimeLearner.publications.declared_gallery_renderer',renderer_path)
+            renderer=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(renderer)
+            render=renderer.render
+            write(O/'renderer-source.json',q['renderer_source'])
+        else:
+            from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import render
         soma=render(cache/'prepared/sources.json',cache/'soma-figures',matplotlib_libs=Path(q['plotting_site']),channel_source='soma')
         guard();lt=render(cache/'prepared/sources.json',cache/'LT-figures',matplotlib_libs=Path(q['plotting_site']),
             channel_source='lt_potential',decision_thresholds={scale_group:rows[0]['threshold']})

@@ -1,0 +1,311 @@
+{
+  "kind": "timelearner_Classic_Rs_short16_independent_reader_gallery_declaration",
+  "schema_version": 1,
+  "job_id": "m40-classicrs-short16-reader-gallery-20261203",
+  "source_archive": {
+    "execution": "completed",
+    "validity": "bytes_and_closure_verified",
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/b4/b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "sha256": "b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "bytes": 178631
+    },
+    "catalogue_relative_path": "experiments/2026-12-02/M40-ClassicRs-balanced-short16-split-Data2-archive-20261202-r2.json",
+    "objects_on_Data2": true,
+    "archive_bytes": 15301260,
+    "logical_members": 1037,
+    "original_files_not_deleted": true,
+    "source_outcome_unchanged": true,
+    "independent_reader_and_figures_pending": true,
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "expected_conditions": 16,
+  "expected_complete_observations": 128,
+  "expected_rows": [
+    {
+      "case_id": "preserve-0",
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-0/run/native"
+    },
+    {
+      "case_id": "preserve-1",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-1/run/native"
+    },
+    {
+      "case_id": "preserve-2",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-2/run/native"
+    },
+    {
+      "case_id": "preserve-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-3/run/native"
+    },
+    {
+      "case_id": "preserve-4",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-4/run/native"
+    },
+    {
+      "case_id": "preserve-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-5/run/native"
+    },
+    {
+      "case_id": "preserve-6",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-6/run/native"
+    },
+    {
+      "case_id": "preserve-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/preserve-7/run/native"
+    },
+    {
+      "case_id": "reset-0",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-0/run/native"
+    },
+    {
+      "case_id": "reset-1",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-1/run/native"
+    },
+    {
+      "case_id": "reset-2",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-2/run/native"
+    },
+    {
+      "case_id": "reset-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-3/run/native"
+    },
+    {
+      "case_id": "reset-4",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-4/run/native"
+    },
+    {
+      "case_id": "reset-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-5/run/native"
+    },
+    {
+      "case_id": "reset-6",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-6/run/native"
+    },
+    {
+      "case_id": "reset-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "native_member_prefix": "native-output/reset-7/run/native"
+    }
+  ],
+  "expanded_primary_bytes": 7449502949,
+  "logical_members": 1037,
+  "source_model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+  "original_training_outcome": "budget_exhausted",
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "source_controller_module": "Scripts/StructTrain/TimeLearner/linux_data2_cadence_gallery.py",
+  "controller_sha256": "276d6cd8c0b77a8c5cc70c49fa193584d518977c2ee8da026900f6847a016073",
+  "limits": {
+    "memory_bytes": 4294967296,
+    "controller_disk_bytes": 8388608,
+    "minimum_controller_free_bytes": 8589934592,
+    "maximum_output_bytes": 12884901888,
+    "minimum_output_free_bytes": 34359738368,
+    "maximum_gallery_bytes": 4294967296,
+    "maximum_wall_seconds": 21600
+  },
+  "acceptance": [
+    "restore all1037 logical primary files; no omitted historic regular glog aliases",
+    "rescore exactly16 declared conditions/128 observations and actual event timing",
+    "verify identical frozen model and threshold, not only pooled counts",
+    "render all128 Soma and128 LT figures with actual inputs and spike events",
+    "review selected scientific images and publish complete reproducible report cache"
+  ],
+  "state": "prepared_not_launched"
+}
