@@ -19,6 +19,7 @@ def primary_identity(case_id,binding,protocol_id='P6-main-axone-evaluation-v3'):
                         'P6-all-spans-local-m4-evaluation-v2',
                         'P6-all-spans-local-m4-evaluation-v3',
                         'P6-all-spans-local-m4-evaluation-v4',
+                        'P6-all-spans-local-m4-evaluation-v5',
                         'P8-trained-arbor-transfer-v1'),'main_eval_claim_protocol')
     identity={'protocol_id':protocol_id,'condition_id':case_id,
               'training_native_manifest_sha256':manifest,'training_archive_raw_sha256':archive}

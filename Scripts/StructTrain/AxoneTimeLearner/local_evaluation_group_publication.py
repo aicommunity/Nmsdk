@@ -15,9 +15,9 @@ MODE='ten-native-one-reader-v1'
 PROFILE='local-evaluation-ten-native-1GiB-v1'
 CONTROL_POINTER=r'E:\Nmsdk-AxoneTimeLearner-Data\Seals\native-group-control-039cc70e-analysis-01\pointer.archive.json'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v4/'
+RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v5/'
 INDEX=RUNTIME+'conditions.json'
-PROTOCOL=BASE+'protocols/P6-all-spans-local-m4-evaluation-v4.json'
+PROTOCOL=BASE+'protocols/P6-all-spans-local-m4-evaluation-v5.json'
 MODULES=('Bin','Libraries/Nmsdk-PulseLib','Rdk')
 
 
@@ -60,7 +60,7 @@ def head(repo,root,name):return git(repo,'ls-tree',root,'--',name).decode().spli
 
 def expected_names(index):
     need(index.get('kind')=='axone_all_spans_local_m4_evaluation_index' and
-        index.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v4' and
+        index.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v5' and
         index.get('runtime_execution_allowed') is True,'publication_bound_index')
     configs=index['configurations']
     ids={f'span{span}_{state}_{method}' for span in (25,50,100,200,480) for state in ('uniform','hetero')
@@ -149,7 +149,7 @@ def prepare(source,root,generated,output):
     recipe=read(generated/PROTOCOL)
     prefix='P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/'
     need(recipe.get('kind')=='axone_all_spans_local_m4_evaluation_contract' and
-        recipe.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v4' and
+        recipe.get('protocol_id')=='P6-all-spans-local-m4-evaluation-v5' and
         recipe.get('runtime_execution_allowed') is True and len(recipe['expected_test_ids'])==50 and
         set(recipe['expected_test_ids'])=={prefix+key for key in index['configurations']},'publication_protocol_scope')
     for item in recipe['source_records']:

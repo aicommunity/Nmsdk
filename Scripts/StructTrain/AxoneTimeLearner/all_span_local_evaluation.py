@@ -20,17 +20,19 @@ from main_execution_budget import evaluation_resource_limits
 
 BASE=h.BASE;SCRIPTS=h.SCRIPTS;SPANS=(25,50,100,200,480)
 TRAIN=BASE+'P5/all-spans-local-m4-source-v1/'
-SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v4/'
-RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v4/'
-PROTOCOL='P6-all-spans-local-m4-evaluation-v4'
-RECOVERY={'implementation_revision':'strict-lineage-and-external-calibration-journal-v4',
-    'previous_protocol_id':'P6-all-spans-local-m4-evaluation-v3',
-    'previous_group_seal':'local-p6-native-d72d40bf-span25-01',
-    'previous_group_manifest_sha256':'a43dfa3dfe445660199a1652a2fc5e54df2dd752f2f1196128816736606594e0',
-    'failed_native_cases':10,'post_calibration_lineage_failures':8,'allocation_failures':2,
-    'complete_predecessor_calibrations':8,'partial_predecessor_calibrations':2,
-    'predecessor_calibration_analysis_manifest_sha256':'f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061',
-    'previous_test_started':False,'previous_claims_retained':True,
+SOURCE=BASE+'P6/all-spans-local-m4-evaluation-source-v5/'
+RUNTIME=BASE+'P6/all-spans-local-m4-evaluation-v5/'
+PROTOCOL='P6-all-spans-local-m4-evaluation-v5'
+RECOVERY={'implementation_revision':'bounded-coordinator-memory-v5',
+    'previous_protocol_id':'P6-all-spans-local-m4-evaluation-v4',
+    'previous_group_seal':'local-p6-group-matrix-e61b9117-execution-01',
+    'previous_group_manifest_sha256':'c578ad1d516cf778f6787e6c20c1a2221662a6878ac4998a0658dc5d44b5e29d',
+    'preserved_prefix_seal':'p6-prefix-e61b9117-preserve-01',
+    'preserved_prefix_manifest_sha256':'1ea7c888c291e68e05e4ed5120fdba794c7a260e76024a65052ec585eb010c1f',
+    'interruption_reason':'coordinator_private_commit_threshold','cancelled_worker_cases':10,
+    'previous_native_result_complete':False,'previous_independent_evaluation_audit_complete':False,
+    'historical_calibration_analysis_manifest_sha256':'f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061',
+    'previous_test_started':True,'previous_claims_retained':True,
     'fresh_calibration_required':True,'previous_calibration_counted_as_new_execution':False,
     'repeat_training':False,'scientific_design_changed':False}
 SOURCE_KIND='axone_all_spans_local_m4_evaluation_source_configuration'
@@ -70,6 +72,8 @@ OWN += [SCRIPTS+n for n in ('local_evaluation_group_publication.py','test_local_
 OWN += ['Docs/StructTrain/AxoneTimeLearner/LocalEvaluationGroupControllerProtocol.ru.md']
 OWN += [SCRIPTS+'test_local_evaluation_json_recovery.py',
         'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationJsonRecoveryProtocol.ru.md']
+OWN += [SCRIPTS+'Prepare-Server15P6MemoryRecovery.py',
+        'Docs/StructTrain/AxoneTimeLearner/P6MemoryRecoveryProtocol-20261202.ru.md']
 OWN += [SCRIPTS+'Prepare-Server15LineageEvaluationRecovery.py',
         'Docs/StructTrain/AxoneTimeLearner/LocalEvaluationLineageRecoveryProtocol.ru.md']
 
@@ -185,12 +189,12 @@ def generate(root,output):
     for name in sorted(set(names)):declared.append(source_record(output if name in files else root,name))
     common={'schema_version':1,'test_target':'Test_PulseLib_StorageComponents','source_records':declared,
             'condition_count':50,'spans_ms':list(SPANS),'models_executed':False,'scientific_result':None}
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v4.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v4',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-source-v5.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_source_declaration',protocol_id='P6-all-spans-local-m4-evaluation-source-v5',
         runtime_execution_allowed=False,expected_test_ids=[TEST_PREFIX+c['id'] for c in cases],
         maximum_evaluation_windows_per_condition=317,maximum_evaluation_windows=15850,full_matrix_execution_allowed=False))
-    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v4.json',dict(common,
-        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v4',
+    write(files,output,BASE+'protocols/P6-all-spans-local-m4-evaluation-admission-v5.json',dict(common,
+        kind='axone_all_spans_local_m4_evaluation_admission_contract',protocol_id='P6-all-spans-local-m4-evaluation-admission-v5',
         runtime_execution_allowed=True,model_calculate_called_by_tests=False,scope='declaration_decoder_only_no_model_calculation',
         expected_test_ids=['AxoneAllSpanEvaluationPlan.'+name for name in PLAN_TESTS],maximum_wall_seconds=600,
         maximum_memory_bytes=4*1024**3,maximum_expected_primary_bytes=128*1024**2))
@@ -256,7 +260,7 @@ def admission(source,objects,commit,data,path,seal):
     pointer=h.verified_pointer(data,path,seal,True);folder=h.member(data,pointer['attempt_relative'])
     protocol=h.read(folder/'source-protocol.json');verdict=h.read(folder/'result.json');expected={'AxoneAllSpanEvaluationPlan.'+n for n in PLAN_TESTS}
     h.need(protocol['kind']=='axone_all_spans_local_m4_evaluation_admission_contract' and
-        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v4' and protocol['model_calculate_called_by_tests'] is False and
+        protocol['protocol_id']=='P6-all-spans-local-m4-evaluation-admission-v5' and protocol['model_calculate_called_by_tests'] is False and
         verdict['expected_cases']==5 and verdict['selected_test_id'] is None and set(protocol['expected_test_ids'])==expected,
         'local_eval_full_five_case_declaration_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))
