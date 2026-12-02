@@ -237,7 +237,8 @@ try {
     Set-ControlPhase 'initializing_authoring_clone'
     try {
         & $initializer -RootCommit $RootCommit -CloneRoot $authoring -EvidenceRoot $setup -ExpectedVolumeSerial 'CC129017' `
-            -RootBranch $branch -ModuleWorkBranch $branch -ReferenceRoot 'C:\Projects\nmsdk-axone-sdks\5c1638dd'
+            -RootBranch $branch -ModuleWorkBranch $branch -ReferenceRoot 'C:\Projects\nmsdk-axone-sdks\5c1638dd' `
+            -SupplementalReferenceRoot 'C:\Projects\nmsdk-axone-timelearner'
         if($LASTEXITCODE){throw 'Main matrix authoring clone initialization failed'}
         Copy-Item -LiteralPath $PSCommandPath -Destination "$setup\controller-producer.ps1"
     } finally {Seal-IfTerminal $setup "prepare-main-group-authoring-$short-01" 'setup' 'initialization.json'}

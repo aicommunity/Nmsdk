@@ -49,7 +49,7 @@ def main():
     try:
         # Source bundles have already synchronized these exact local refs.
         git(ROOT,'merge-base','--is-ancestor',a.root_commit,'refs/heads/'+BRANCH)
-        git(ROOT,'merge-base','--is-ancestor',SCIENTIFIC,'refs/heads/work/axone_timelearner/77-main-group-controller')
+        git(ROOT,'merge-base','--is-ancestor',SCIENTIFIC,'refs/remotes/origin/work/axone_timelearner/77-main-group-controller')
         bin_head=pin(a.root_commit,'Bin');source=out/'source';source.mkdir();records=[]
         for name in FILES:
             repo,head,member=(ROOT/'Bin',bin_head,name[4:])if name.startswith('Bin/')else(ROOT,a.root_commit,name)
