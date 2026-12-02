@@ -1,0 +1,78 @@
+{
+  "kind": "axone_P7_source_sdk_verification",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "verified_utc": "2026-12-02T16:06:40.833083+00:00",
+  "root_commit": "d85617e44f8f343ed4266306393785b5d61bf0f5",
+  "source_sdk": "C:\\Projects\\nmsdk-axone-sdks\\d85617e4-source-02",
+  "source_closure": {
+    "root": {
+      "head": "d85617e44f8f343ed4266306393785b5d61bf0f5",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "0899f771c4faf9a25d8264f1dc0ebf9dc3fc5c1e",
+      "head": "0899f771c4faf9a25d8264f1dc0ebf9dc3fc5c1e",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "579d82af09294db793fcef2242e5ba49b6d41546",
+      "head": "579d82af09294db793fcef2242e5ba49b6d41546",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "daaf283632517911c08d8544b871b82e5a751945",
+      "head": "daaf283632517911c08d8544b871b82e5a751945",
+      "status": ""
+    }
+  },
+  "qualified_source_records_verified": 1192,
+  "qualification_sha256": "3bb1932f34e8c711c2a9433a0b19089133f309fb830607292514b1d9e8c551c5",
+  "wrapper_sha256": "4dd54c231ca8af0a903a697ff2a0da70341ab84575bb27bcfb3ff84f0eda1c1e",
+  "producer_sha256": "e0ef4665f33e147f729f7bb5082da06c6907cc5f10cdfd0fb4f1b3f165d37c0a",
+  "cli_help_checks": [
+    {
+      "script": "bind_robustness_batches.py",
+      "returncode": 0,
+      "stdout_bytes": 834,
+      "stdout_sha256": "1663bac16f1cf3f5a97873be9cc00f413185d1b6f68e5fa4125c290d7f703080"
+    },
+    {
+      "script": "robustness_runtime_projection.py",
+      "returncode": 0,
+      "stdout_bytes": 1023,
+      "stdout_sha256": "0c8d47f6c26f8ee7e554cfc2ddd9c765902b828f8d3e85627e38a735159d6659"
+    },
+    {
+      "script": "run_robustness_engineering_pipeline.py",
+      "returncode": 0,
+      "stdout_bytes": 1465,
+      "stdout_sha256": "d848bdc4818118191ab9303f72408158d9ef9c4d7e430925b2e14873d63a7e3d"
+    }
+  ],
+  "runtime_index_absent": true,
+  "models_executed": false,
+  "build_started": false,
+  "real_P6_parent_admitted": false,
+  "scientific_matrix_complete": false
+}
