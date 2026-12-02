@@ -1,5 +1,6 @@
 """One bounded service phase for the Qt artifact codec; no neuron libraries."""
 import argparse
+import ctypes as C
 import hashlib
 import json
 import os
@@ -21,6 +22,56 @@ def need(value, reason):
 def record(path):
     return {'path': str(path), 'bytes': path.stat().st_size,
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def close_owned_compiler_helpers(source):
+    """Stop only private persistent MSVC helpers after the compiler returned.
+
+    The unchanged outer Job must still finish without any live descendants.
+    Other jobs and unknown executables are never selected for this cleanup.
+    """
+    sys.path.insert(0, str(source))
+    from Scripts.StructTrain.TimeLearner.windows_process import _Windows
+    api = _Windows()
+    limits = api.limits(None)
+    need(limits['memory_bytes'] == 512*1024**2 and limits['maximum_processes'] == 8,
+         'framed_probe_compiler_job_limits_changed')
+    open_process = C.WinDLL('kernel32', use_last_error=True).OpenProcess
+    open_process.argtypes = [api.W.DWORD, api.W.BOOL, api.W.DWORD]
+    open_process.restype = api.W.HANDLE
+    own = os.getpid()
+    members = api.pids(None)
+    need(own in members, 'framed_probe_compiler_not_in_owned_job')
+    observed = []
+    try:
+        for pid in members:
+            if pid == own:
+                continue
+            handle = open_process(0x100000|0x1000|0x1, False, pid)
+            if not handle:
+                need(pid not in api.pids(None), 'framed_probe_compiler_child_unobservable')
+                continue
+            try:
+                if not api.running(handle):
+                    continue
+                identity = api.identity(handle)
+                path = Path(identity['executable'])
+                item = {'pid': pid, **identity, 'file': record(path), 'closed': False}
+                observed.append(item)
+                need(pid in api.pids(None) and path.is_relative_to(VCVARS.parents[3]) and
+                     path.name.lower() in ('vctip.exe', 'mspdbsrv.exe'), 'framed_probe_unknown_compiler_descendant')
+                need(api.identity(handle) == identity, 'framed_probe_compiler_helper_identity_changed')
+                api.check(api.terminate_process(handle, 0))
+                need(api.wait(handle, 10000) == 0, 'framed_probe_compiler_helper_not_closed')
+                item['closed'] = True
+            finally:
+                api.close(handle)
+        need(api.pids(None) == [own], 'framed_probe_compiler_descendants_still_live')
+    finally:
+        with (Path.cwd()/'compiler-helpers.json').open('x', encoding='utf-8', newline='\n') as stream:
+            json.dump({'scope': 'current_bounded_compiler_job_only', 'helpers': observed}, stream, indent=2)
+            stream.write('\n')
+    return observed
 
 
 def main():
@@ -55,6 +106,7 @@ def main():
                                          stderr=stderr, env=compiler_environment, timeout=150,
                                          creationflags=subprocess.CREATE_NO_WINDOW)
             need(process.returncode == 0, 'framed_probe_compilation_failed')
+            result['owned_compiler_helper_cleanup'] = close_owned_compiler_helpers(source)
             compiler = Path((artifacts/'compiler-path.txt').read_text(encoding='utf-8-sig').splitlines()[0])
             dependency = [VCVARS, VCVARS.parents[3]/'Common7/Tools/VsDevCmd.bat',
                           compiler, QT/'include/QtCore/qbytearray.h', QT/'include/QtCore/qfile.h',
