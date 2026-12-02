@@ -8,6 +8,7 @@
 #include <QtEndian>
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <stdexcept>
 #include <string>
 
@@ -23,10 +24,10 @@ public:
 private:
     QString directory,name;
     QFile file;
-    QByteArray pending;
+    QByteArray pending=QByteArray(int(FrameRawLimit),'\0');
     QCryptographicHash rawHash{QCryptographicHash::Sha256},storedHash{QCryptographicHash::Sha256};
     std::uint64_t maximumRawBytes=0,rawBytes=0,storedBytes=0;
-    unsigned frames=0,peakPendingBytes=0;
+    unsigned frames=0,pendingSize=0,peakPendingBytes=0;
     bool finished=false,failed=false;
     void Check(bool value,const char* reason){if(!value){failed=true;throw std::runtime_error(reason);}}
     void Store(const QByteArray& bytes){
@@ -34,11 +35,11 @@ private:
         storedHash.addData(bytes);storedBytes+=std::uint64_t(bytes.size());
     }
     void Frame(){
-        Check(!pending.isEmpty() && pending.size()<=int(FrameRawLimit),"axone_framed_artifact_invalid_frame");
-        const auto compressed=qCompress(pending,6);
+        Check(pendingSize>0 && pendingSize<=FrameRawLimit,"axone_framed_artifact_invalid_frame");
+        const auto compressed=qCompress(QByteArray::fromRawData(pending.constData(),int(pendingSize)),6);
         Check(compressed.size()>4 && compressed.size()<=int(FrameRawLimit+1024),"axone_framed_artifact_compression_failed");
         QByteArray size(4,'\0');qToBigEndian<quint32>(quint32(compressed.size()),reinterpret_cast<uchar*>(size.data()));
-        Store(size);Store(compressed);++frames;pending.clear();
+        Store(size);Store(compressed);++frames;pendingSize=0;
     }
 public:
     AxoneFramedArtifact(const QDir& root,const std::string& baseName,std::uint64_t maximum):
@@ -48,7 +49,7 @@ public:
         Check(maximum>0 && maximum<=HardMaximumRawBytes,"axone_framed_artifact_budget_invalid");
         file.setFileName(root.filePath(name));
         Check(file.open(QIODevice::WriteOnly|QIODevice::NewOnly),"axone_framed_artifact_fresh_file_required");
-        pending.reserve(FrameRawLimit);Store(QByteArray("AXQCF001",8));
+        Store(QByteArray("AXQCF001",8));
     }
     AxoneFramedArtifact(const AxoneFramedArtifact&)=delete;
     AxoneFramedArtifact& operator=(const AxoneFramedArtifact&)=delete;
@@ -61,15 +62,16 @@ public:
         rawHash.addData(bytes);rawBytes+=std::uint64_t(bytes.size());
         int offset=0;
         while(offset<bytes.size()){
-            const int count=std::min(bytes.size()-offset,int(FrameRawLimit)-pending.size());
-            pending.append(bytes.constData()+offset,count);offset+=count;
-            peakPendingBytes=std::max(peakPendingBytes,unsigned(pending.size()));
-            if(pending.size()==int(FrameRawLimit))Frame();
+            const int count=std::min(bytes.size()-offset,int(FrameRawLimit-pendingSize));
+            std::memcpy(pending.data()+pendingSize,bytes.constData()+offset,std::size_t(count));
+            pendingSize+=unsigned(count);offset+=count;
+            peakPendingBytes=std::max(peakPendingBytes,pendingSize);
+            if(pendingSize==FrameRawLimit)Frame();
         }
     }
     QJsonObject Finish(){
         Check(!failed && !finished && rawBytes>0,"axone_framed_artifact_not_complete");
-        if(!pending.isEmpty())Frame();
+        if(pendingSize)Frame();
         Check(frames==(rawBytes+FrameRawLimit-1)/FrameRawLimit && file.flush(),"axone_framed_artifact_close_failed");
         file.close();finished=true;
         return QJsonObject{{"path",name},{"encoding","qt-qcompress-frames-v1"},
