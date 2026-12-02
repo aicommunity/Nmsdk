@@ -48,6 +48,7 @@ def git(repo, *args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root-commit', required=True)
+    p.add_argument('--branch', choices=(BRANCH, 'work/axone_timelearner/97-robustness-source-refresh'), default=BRANCH)
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     sys.dont_write_bytecode = True
@@ -58,14 +59,15 @@ def main():
     result = {'kind': 'axone_all_spans_robustness_source_preparation', 'schema_version': 1,
         'analysis_complete': False, 'models_executed': False, 'native_controller_started': False,
         'runtime_binding_created': False, 'cpp_compiled_or_native_tests_executed': False,
-        'root_commit': a.root_commit, 'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'checks': []}
+        'root_commit': a.root_commit, 'branch': a.branch,
+        'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'checks': []}
     try:
-        git(ROOT, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
-        git(ROOT, 'merge-base', '--is-ancestor', a.root_commit, 'origin/'+BRANCH)
+        git(ROOT, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', a.branch)
+        git(ROOT, 'merge-base', '--is-ancestor', a.root_commit, 'origin/'+a.branch)
         modules = {name: git(ROOT, 'ls-tree', a.root_commit, name).decode().split()[2]
             for name in ('Bin', 'Libraries/Nmsdk-PulseLib', 'Rdk')}
-        git(ROOT/'Bin', 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
-        git(ROOT/'Libraries/Nmsdk-PulseLib', 'fetch', '--quiet', '--no-recurse-submodules', 'origin', BRANCH)
+        for module in modules:
+            git(ROOT/module, 'fetch', '--quiet', '--no-recurse-submodules', 'origin', a.branch)
         source = out/'source'
         source.mkdir()
         names = [SCRIPTS+name for name in ('Prepare-Server15RobustnessSource.py',
@@ -80,6 +82,9 @@ def main():
             'Scripts/StructTrain/TimeLearner/model_identity.py', 'Scripts/StructTrain/TimeLearner/native_evidence.py',
             'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h',
             'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp',
+            'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArchiveLineage.h',
             'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp']
         records = []
         python_count = 0
@@ -112,6 +117,15 @@ def main():
         second = gen.generate(source, out/'replay')
         need(first == second and len(first) == 7, 'P7_nonreproducible_source_configs')
         result['checks'].append({'id': 'reproduce_five_corpora_manifest_and_native_contract_exact_bytes', 'passed': True})
+        for name, raw in first.items():
+            published = git(ROOT/'Bin', 'show', modules['Bin']+':'+name[len('Bin/'):])
+            if name == gen.ENGINEERING_PATH:
+                previous, current = json.loads(published), json.loads(raw)
+                previous.pop('source_records'); current.pop('source_records')
+                need(previous == current, 'P7_engineering_conditions_changed')
+            else:
+                need(published == raw, 'P7_published_corpus_or_manifest_changed')
+        result['checks'].append({'id': 'six_published_input_files_bytewise_unchanged_and_ten_engineering_conditions_unchanged', 'passed': True})
         for span in gen.SPANS:
             corpus = json.loads(first[gen.OUTPUT+f'/span{span}_f20000.json'])
             original = json.loads((source/(gen.BASE+f'/P6/main-inputs-v1/span{span}_f20000.json')).read_bytes())

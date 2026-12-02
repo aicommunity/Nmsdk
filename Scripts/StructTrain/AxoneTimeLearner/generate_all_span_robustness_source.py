@@ -37,6 +37,9 @@ CODE = ['CMakeLists.txt', 'Tests/Integration/Libraries/Test_PulseLib_AxoneNative
     'Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp',
+    'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArchiveLineage.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp']
 
 
