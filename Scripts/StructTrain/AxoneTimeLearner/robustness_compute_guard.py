@@ -2,12 +2,95 @@
 import json
 from pathlib import Path
 import subprocess
+import re
+from datetime import datetime, timedelta, timezone
 
 import main_evaluation_lineage as h
 
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 BUILD_NAMES = {'ninja.exe', 'cmake.exe', 'cl.exe', 'link.exe', 'msbuild.exe'}
 MODEL_NAMES = {'neuromodelerconsole.exe', 'neuromodeler.exe', 'test_pulselib_storagecomponents.exe'}
+RECOVERY_PRODUCER = '510ccec28cb7fbec7bc2ae39b91b5077d85a4923'
+RECOVERY_SOURCE = CONTROL/'p6-frozen-matrix-recovery-producers-03'
+RECOVERY_FILES = {'p6_frozen_reader_bootstrap.py','Resume-Server15P6FrozenMatrix.py',
+                  'Own-Server15P6FrozenMatrix.py','Launch-Server15P6FrozenMatrix.ps1'}
+
+
+def contract(value):
+    """Check the published request shape only; this never admits execution."""
+    need(value.get('kind') == 'axone_robustness_engineering_handoff_contract' and
+        type(value.get('schema_version')) is int and value['schema_version'] == 2 and
+        value.get('runtime_execution_allowed') is False and
+        value.get('shared_preparation_lock_required') is True and
+        value.get('P4_publication_while_engineering_is_active_allowed') is False and
+        value.get('absence_of_model_processes_alone_is_sufficient') is False, 'handoff_contract')
+    p6, p4 = value['P6'], value['P4']
+    need(p6['control_name'] == 'lineage-evaluation-v5-matrix-control-02' and
+        p6['root_commit'] == '41f4f1c4632c520791c84e19d747b8e751b0d879' and
+        p6['matrix_pointer_relative'] == 'Seals/local-p6-group-matrix-41f4f1c4-execution-02/pointer.archive.json' and
+        p6['owner_directory_relative'] == 'Reviews/p6-frozen-matrix-recovery-owner-01' and
+        p6['recovery_producer_commit'] == RECOVERY_PRODUCER and
+        p4['control_name'] == 'main-group-matrix-control-08' and
+        p4['root_commit'] == '5c1638dd29560b806a1d551e2d5d38e741169d99', 'recovered_predecessors_only')
+    need(all(type(v) is str and re.fullmatch('[0-9a-f]{64}',v) for v in
+        (p6['launch_sha256'],p4['launch_sha256'],p4['launch_producer_sha256'])), 'launch_digest')
+    records = p6['recovery_source_records']
+    need(type(records) is list and len(records) == 4 and
+        {r['path'] for r in records} == {str(RECOVERY_SOURCE/name) for name in RECOVERY_FILES} and
+        all(type(r['bytes']) is int and 0 < r['bytes'] <= 1024**2 and
+            type(r['sha256']) is str and re.fullmatch('[0-9a-f]{64}',r['sha256']) for r in records),
+        'recovery_source_inventory')
+
+
+def closed_recovery_records(launch, job, owned, request, entry):
+    """Validate captured metadata; caller must also read real files and seals."""
+    need(job.get('kind') == 'axone_windows_owned_worker_result' and type(job.get('schema_version')) is int and
+        job['schema_version'] == 1 and job.get('ownership_scope') == 'bound_windows_worker_job' and
+        job.get('all_processes_closed') is True and job.get('execution') == 'completed' and
+        job.get('validity') == 'valid' and type(job.get('returncode')) is int and job['returncode'] == 0 and
+        job.get('child_resumed') is True and job.get('descendants_terminated') is False and
+        job.get('loaded_native_files_captured_by_this_wrapper') is False, 'P6_closed_recovery_job')
+    need(type(owned.get('pid')) is int and owned['pid'] == launch['process_id'] and
+        owned.get('suspended_until_limits_applied') is True and
+        job['job_name'] == owned['job_name'] == request['job_name'] and
+        re.fullmatch(r'Local\\AxoneWorker-[0-9a-f-]{36}',job['job_name']) and
+        job['process_times']['creation_filetime'] == owned['creation_filetime'] and
+        int(job['process_times']['exit_filetime']) > int(owned['creation_filetime']), 'P6_recovery_identity')
+    ticks = int(owned['creation_filetime'])
+    observed = datetime(1601,1,1,tzinfo=timezone.utc)+timedelta(microseconds=ticks//10)
+    stamp = observed.strftime('%Y-%m-%dT%H:%M:%S.')+f'{observed.microsecond:06d}0Z'
+    need(stamp == launch['process_creation_utc'], 'P6_recovery_CIM_creation')
+    need(entry['path'] == str(RECOVERY_SOURCE/'Resume-Server15P6FrozenMatrix.py') and
+        request['entry'] == {'path':entry['path'],'size':entry['bytes'],'sha256':entry['sha256']} and
+        request['python']['path'] == owned['executable'] ==
+            r'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' and
+        request['arguments'] == ['--producer-commit',RECOVERY_PRODUCER] and
+        request['working_directory'] == r'E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p6-frozen-matrix-recovery-owner-01' and
+        request['memory_bytes'] == 22*1024**3 and type(request['memory_bytes']) is int and
+        request['maximum_processes'] == 64 and type(request['maximum_processes']) is int and
+        request['maximum_wall_seconds'] == 604800 and type(request['maximum_wall_seconds']) is int,
+        'P6_recovery_entry_or_limits')
+
+
+def recovery_owner(data, specification, launch):
+    from main_capacity import record
+    records = specification['recovery_source_records']
+    cache = Path(r'C:\Projects\nmsdk-axone-timelearner')
+    # Read exact bytes rather than using the text helper for Git blobs.
+    git = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    for row in records:
+        path = Path(row['path']).resolve(strict=True)
+        need(record(path) == {k:row[k] for k in ('bytes','sha256')}, 'P6_recovery_source_changed')
+        p = subprocess.run([git,'-c','gc.auto=0','-C',str(cache),'show',
+            RECOVERY_PRODUCER+':'+h.SCRIPTS+path.name],capture_output=True,timeout=120)
+        need(p.returncode == 0 and p.stdout == path.read_bytes(), 'P6_recovery_unpublished_source')
+    folder = h.member(data,specification['owner_directory_relative'])
+    need(folder == data/'Reviews/p6-frozen-matrix-recovery-owner-01', 'P6_recovery_owner_scope')
+    job, owned, request = [h.read(folder/name) for name in ('result.json','owned-process.json','request.json')]
+    entry = next(row for row in records if Path(row['path']).name == 'Resume-Server15P6FrozenMatrix.py')
+    closed_recovery_records(launch,job,owned,request,entry)
+    return {'owner_result_record':record(folder/'result.json'),'kernel_creation_filetime':owned['creation_filetime'],
+            'job_name':job['job_name'],'all_processes_closed':True,'startup_source_verified':True}
 
 
 def need(value, reason):
@@ -82,14 +165,19 @@ def read_control(name, expected_root, launch_sha):
 
 
 def ready(data, specification, seal):
-    need(specification.get('kind') == 'axone_robustness_engineering_handoff_contract' and
-         type(specification.get('schema_version')) is int and specification['schema_version'] == 1, 'handoff_contract')
+    contract(specification)
     p6, p4 = specification['P6'], specification['P4']
     folder, launch, state = read_control(p6['control_name'], p6['root_commit'], p6['launch_sha256'])
+    need(launch.get('kind') == 'axone_P6_frozen_matrix_recovery_launch' and
+        launch.get('controller_source_commit') == state.get('controller_source_commit') == RECOVERY_PRODUCER and
+        launch.get('control_root_commit') == '5a7068e2e8954cc627474e32cb85e2cb02e809a8' and
+        launch.get('output') == str(data/'Experiments/local-p6-group-matrix-41f4f1c4-execution-02'),
+        'P6_recovery_control_binding')
     need(state.get('finished') is True and state.get('complete') is True and state.get('evaluation_matrix_complete') is True,
          'P6_full_matrix_not_complete')
     rows = process_inventory();require_idle(rows)
     need(not owned_instance(rows, launch), 'P6_owner_still_alive')
+    closure = recovery_owner(data,p6,launch)
     need(not (data/'Locks/native-worker.lock.group-active.json').exists(), 'unresolved_native_group')
     pointer_path = h.member(data, p6['matrix_pointer_relative'])
     pointer = h.verified_pointer(data, pointer_path, seal, False)
@@ -102,6 +190,7 @@ def ready(data, specification, seal):
                       (p4folder/'binding-publication-request.json').exists())
     return {'kind': 'axone_robustness_engineering_handoff_observation', 'schema_version': 1,
             'P6_manifest_sha256': pointer['manifest']['sha256'], 'P6_owner_instance_closed': True,
+            'P6_recovery_owner':closure,
             'P4_barrier_mode': mode, 'P4_control_directory': str(p4folder),
             'P4_progress_record': {'bytes': (p4folder/'progress.json').stat().st_size,
                                    'sha256': h.sha((p4folder/'progress.json').read_bytes())},
