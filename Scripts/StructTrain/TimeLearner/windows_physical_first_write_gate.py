@@ -223,10 +223,25 @@ def run(request):
                 controls=str(base/'controls'/convert_id), inputs=str(base/'jobs'/(convert_id+'-inputs')),
                 output=str(base/'jobs'/convert_id), conversion_spec=dict(schema_version=1, mode='identity', resistance_bounds=[]),
                 reference_amplitudes=[])
-            write(label+'-conversion-plan.json', plan)
-            conversion.prepare_conversion(output/(label+'-conversion-plan.json'))
-            conversion.run(Path(plan['controls']))
-            converted = Path(plan['output'])/'native/model.json'
+            retained_conversion = q.get('retained_conversion', {}).get(label)
+            if retained_conversion is None:
+                write(label+'-conversion-plan.json', plan)
+                conversion.prepare_conversion(output/(label+'-conversion-plan.json'))
+                conversion.run(Path(plan['controls']))
+                converted = Path(plan['output'])/'native/model.json'
+                conversion_terminal = file_record(Path(plan['output'])/'terminal.json')
+            else:
+                for record in retained_conversion.values():
+                    require(file_record(Path(record['path'])) == record, 'retained_conversion_changed')
+                converted = Path(retained_conversion['model']['path'])
+                conversion_terminal = retained_conversion['terminal']
+                completed = load(conversion_terminal['path'])
+                process = load(retained_conversion['process']['path'])
+                require(completed['physical_roundtrip_verified'] and completed['native_process_completed']
+                        and process['execution'] == 'completed' and process['all_processes_closed']
+                        and process['runtime_provenance'] == 'loaded_files_captured',
+                        'retained_conversion_incomplete')
+                write(label+'-retained-conversion.json', retained_conversion)
             frozen = load(converted)
             frozen_audit = audit_physical_model_data(frozen, frozen=True)
             require(frozen_audit['model_revision'] == audited['model_revision'], 'identity_conversion_changed_model')
@@ -248,7 +263,8 @@ def run(request):
                 owner_class=job['owner_class'], implementation_id=data['implementation_id'],
                 maximum_model_ticks=sum(math.ceil(t['duration']*frequency)+2 for t in trials)+100,
                 run_id=trials[0]['run_id'], coverage_policy='per_trial_windows',
-                criterion=dict(anchor='last_stimulus', begin_offset=0., end_offset=None, reject_target_outside_window=True),
+                criterion=dict(id='post_anchor_target_whole_window_foil_v1', anchor='last_stimulus',
+                               begin_offset=0., end_offset=None, reject_target_outside_window=True),
                 trials=trials)
             eval_plan = dict(kind='timelearner_prepared_physical_evaluation_plan', schema_version=3,
                 worker_root=str(base), job_id=eval_id, source_data=file_record(converted), runtime_manifest=runtime_record,
@@ -264,7 +280,7 @@ def run(request):
             require(file_record(snapshot) == source_record, 'retained_snapshot_changed')
             row = dict(id=label, live=case['live'], expected_write_refusal=case['refuse_full_package_write'],
                 source_execution=process['execution'], source_returncode=process['returncode'], snapshot=source_record,
-                model_revision=audited['model_revision'], conversion_terminal=file_record(Path(plan['output'])/'terminal.json'),
+                model_revision=audited['model_revision'], conversion_terminal=conversion_terminal,
                 evaluation_terminal=file_record(base/'jobs'/eval_id/'terminal.json'), counts=evaluated['counts'],
                 complete_frozen_observations=8, source_execution_reclassified=False, training_certificate_transferred=False,
                 scientific_verdict=None)
