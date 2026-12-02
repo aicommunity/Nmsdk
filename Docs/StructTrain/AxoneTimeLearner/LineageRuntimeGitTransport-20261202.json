@@ -1,0 +1,60 @@
+{
+  "kind": "axone_published_git_object_transport",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "scientific_models_executed": false,
+  "source_closure_unchanged": true,
+  "control_root_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+  "published_root_commit": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+  "bundles": [
+    {
+      "repository": "C:\\Projects\\nmsdk-axone-timelearner",
+      "bundle": "lineage-v4-runtime-root.bundle",
+      "bundle_sha256": "ccbd3a1689fd749946c9caced0da40b21a4bb0fcf6b9d7bcc2cabf238bf64456",
+      "previous_tracking_head": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+      "published_head": "e61b9117958195a44f1b07d0f298c6d9ad79cb84"
+    },
+    {
+      "repository": "C:\\Projects\\nmsdk-axone-timelearner\\Bin",
+      "bundle": "lineage-v4-runtime-bin.bundle",
+      "bundle_sha256": "cc374e8c48ceeb7d455c91f1ab714ec4badfb16370dcf6d4447ea4b6b669789a",
+      "previous_tracking_head": "f0f492b508dda1a5188a0c897d775357b1d8adc0",
+      "published_head": "39aedc12f77b338ceef4f861887283990e788ac8"
+    }
+  ],
+  "local_fetch_routes": [
+    {
+      "repository": ".",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/lineage-runtime-transport-01/root.git",
+      "mirror_head": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+      "object_store": "C:\\Projects\\nmsdk-axone-timelearner\\.git\\objects",
+      "origin_config_unchanged": true
+    },
+    {
+      "repository": "Bin",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk-Bin.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/lineage-runtime-transport-01/bin.git",
+      "mirror_head": "39aedc12f77b338ceef4f861887283990e788ac8",
+      "object_store": "C:\\Projects\\nmsdk-axone-timelearner\\.git\\modules\\Bin\\objects",
+      "origin_config_unchanged": true
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/lineage-runtime-transport-01/pulse.git",
+      "mirror_head": "579d82af09294db793fcef2242e5ba49b6d41546",
+      "object_store": "C:\\Projects\\nmsdk-axone-timelearner\\.git\\modules\\Libraries\\Nmsdk-PulseLib\\objects",
+      "origin_config_unchanged": true
+    },
+    {
+      "repository": "Rdk",
+      "logical_origin": "https://github.com/aicommunity/Rdk.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/lineage-runtime-transport-01/rdk.git",
+      "mirror_head": "daaf283632517911c08d8544b871b82e5a751945",
+      "object_store": "C:\\Projects\\nmsdk-axone-timelearner\\.git\\modules\\Rdk\\objects",
+      "origin_config_unchanged": true
+    }
+  ],
+  "reason": "GitHub fetch on server failed with RPC curl 28. Transfer the exact already published Git objects via SSH and use content-addressed local fetch mirrors without changing any verifier."
+}
