@@ -144,6 +144,8 @@ def terminal(attempt, role):
                                         "axone_native_group_control_execution",
                                         "axone_native_group_control_analysis",
                                         "axone_native_group_control_source_qualification",
+                                        "axone_robustness_window_source_qualification",
+                                        "axone_robustness_window_reader_source_qualification",
                                         "axone_framed_artifact_interop_qualification",
                                         "axone_robustness_execution_source_preparation",
                                         "axone_arbor_attachment_source_preparation",

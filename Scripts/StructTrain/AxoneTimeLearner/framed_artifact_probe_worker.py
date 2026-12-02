@@ -8,6 +8,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+import time
 import traceback
 
 QT = Path(r'C:\Qt\5.15.2\msvc2019_64')
@@ -24,7 +25,7 @@ def record(path):
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
-def close_owned_compiler_helpers(source, allow_msvc=True):
+def close_owned_compiler_helpers(source, allow_msvc=True, *, memory_bytes=512*1024**2, maximum_processes=8):
     """Stop only private persistent MSVC helpers after the compiler returned.
 
     The unchanged outer Job must still finish without any live descendants.
@@ -34,7 +35,8 @@ def close_owned_compiler_helpers(source, allow_msvc=True):
     from Scripts.StructTrain.TimeLearner.windows_process import _Windows
     api = _Windows()
     limits = api.limits(None)
-    need(limits['memory_bytes'] == 512*1024**2 and limits['maximum_processes'] == 8,
+    need((memory_bytes, maximum_processes) in ((512*1024**2, 8), (2*1024**3, 32), (2*1024**3, 64)) and
+         limits['memory_bytes'] == memory_bytes and limits['maximum_processes'] == maximum_processes,
          'framed_probe_compiler_job_limits_changed')
     open_process = C.WinDLL('kernel32', use_last_error=True).OpenProcess
     open_process.argtypes = [api.W.DWORD, api.W.BOOL, api.W.DWORD]
@@ -42,7 +44,7 @@ def close_owned_compiler_helpers(source, allow_msvc=True):
     own = os.getpid()
     members = api.pids(None)
     need(own in members, 'framed_probe_compiler_not_in_owned_job')
-    observed, consoles = [], []
+    observed, consoles, membership = [], [], [{'phase': 'before_cleanup', 'pids': members}]
     try:
         for pid in members:
             if pid == own:
@@ -88,12 +90,27 @@ def close_owned_compiler_helpers(source, allow_msvc=True):
         for handle, item in consoles:
             need(api.wait(handle, 10000) == 0, 'framed_probe_owned_console_host_not_closed')
             item['closed'] = True
-        need(api.pids(None) == [own], 'framed_probe_compiler_descendants_still_live')
+        # A signalled retained handle can briefly remain in Job accounting.
+        # Wait only for those exact, already closed helpers. Unknown or still
+        # live descendants are refused; they are never killed by this wait.
+        deadline = time.monotonic()+2.
+        while True:
+            remaining = api.pids(None)
+            membership.append({'phase': 'after_helper_closure', 'pids': remaining})
+            if remaining == [own]:
+                break
+            closed = {item['pid'] for item in observed if item['closed']}
+            need(own in remaining and set(remaining)-{own} <= closed,
+                 'framed_probe_unobserved_or_live_descendant_after_cleanup')
+            need(time.monotonic() < deadline, 'framed_probe_compiler_descendants_still_live')
+            time.sleep(.02)
     finally:
         for handle, _ in consoles:
             api.close(handle)
         with (Path.cwd()/'service-helpers.json').open('x', encoding='utf-8', newline='\n') as stream:
             json.dump({'scope': 'current_bounded_compiler_job_only', 'helpers': observed,
+                       'expected_memory_bytes': memory_bytes, 'expected_maximum_processes': maximum_processes,
+                       'job_membership': membership,
                        'calling_worker_free_console_succeeded': locals().get('console_detached'),
                        'calling_worker_free_console_error': locals().get('console_error')}, stream, indent=2)
             stream.write('\n')
