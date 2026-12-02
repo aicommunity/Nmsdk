@@ -267,5 +267,6 @@ def run(request):
 if __name__ == '__main__':
     sys.dont_write_bytecode = True
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('request', type=Path)
+    parser.add_argument('request', type=Path, nargs='?',
+                        default=Path(__file__).with_name('request.json'))
     run(parser.parse_args().request)
