@@ -1,0 +1,209 @@
+{
+  "kind": "timelearner_geometry8_actual_stopped_source_audited",
+  "schema_version": 1,
+  "source_proof": {
+    "terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/terminal.json",
+      "sha256": "c0690ea548bf1d5c874f9188372ba2b72369a51695698329ad0803ed1931c26a",
+      "size": 1856
+    },
+    "audit": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/full-primary-audit.json",
+      "sha256": "807ce5ee09f4efc085676b31401b5d981fee43ee7c3b54c87ca5ef16fdd4486a",
+      "size": 72166
+    },
+    "native_source_closure_observed_on": "Elder",
+    "native_source_closure": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "66f4cbb9d2fd867249299cf1c0e3a34536ece23bd78d6ae169b3cf91f4e7334d",
+        "unit": "timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service",
+        "invocation_id": "65f8b0777fd347d381ba3e1932d94af1",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service",
+        "initial_main_pid": 1818536,
+        "initial_start_ticks": "574515714",
+        "sha256": "3d8651211873f65d24b20d65ed81a9a1bd92561fbf4faade5be3d2e5b3965614"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "38260",
+        "KillMode": "control-group",
+        "Description": "timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "audit_owner": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/owner.json",
+      "sha256": "b160f74015fcc5ab48de856c43c036212f58a26c3abbc05de6a2388d60d87b0c",
+      "size": 183
+    },
+    "audit_controller_closed": true
+  },
+  "terminal": {
+    "execution": "completed",
+    "validity": "full_primary_audited_and_physical_DATA_projected",
+    "full_primary_audit": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/full-primary-audit.json",
+      "sha256": "807ce5ee09f4efc085676b31401b5d981fee43ee7c3b54c87ca5ef16fdd4486a",
+      "size": 72166
+    },
+    "projection_receipt": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/projection-receipt.json",
+      "sha256": "00244bea5b397759f8663665d28ed860a87f16326a32c69cec85665ec536bcaa",
+      "size": 1385
+    },
+    "model_DATA": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/a3/a312473cd24287e0c82fa4d1b37327366b5cc1a0499d82ef4fb52b40d89167c5",
+      "sha256": "a312473cd24287e0c82fa4d1b37327366b5cc1a0499d82ef4fb52b40d89167c5",
+      "bytes": 8873354,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "actual_model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+    "actual_parameters": [
+      {
+        "length": 237,
+        "resistance": 86000000,
+        "synapses": 12
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      }
+    ],
+    "source_training_outcome": "budget_exhausted",
+    "source_original_bytes_retained": true,
+    "new_Train": false,
+    "native_import_pending": true,
+    "recognition_and_calibration_pending": true,
+    "primary_archival_pending": true,
+    "scientific_verdict": null
+  },
+  "audit_attempt": {
+    "request": {
+      "kind": "timelearner_closed_geometry_primary_audit_and_DATA_projection",
+      "schema_version": 1,
+      "base": "/home/user/timelearner-refactor",
+      "job_id": "Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3",
+      "unit": "timelearner-Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3",
+      "actor": "/home/user/timelearner-refactor/operators/geometry-audit-production-55405cc0632a-20261202",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train",
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train/native/execution.json",
+        "size": 254940,
+        "sha256": "d8080bc9fab0d5e3aedc0f88285c7da9c6933c5d88a00f3799c084f5d52b40f9"
+      },
+      "package": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train/native/train_stopped_state.json",
+        "size": 764775527,
+        "sha256": "6baa9f589288767b7c97c876f29b63e2501de4b12f396f3079be8595ff21ec83"
+      },
+      "model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+      "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+      "memory_bytes": 17179869184,
+      "maximum_local_output_bytes": 1048576,
+      "maximum_data_bytes": 268435456,
+      "maximum_wall_seconds": 10800,
+      "worker_sha256": "18a8d8b01e1c61be66605624c06833071d03786252ff3baf8c3eabb026e0066a",
+      "new_Train": false,
+      "bootstrap_actor": "/home/user/timelearner-refactor/operators/generated-json-197819aee79e-20261201",
+      "previous_preparation_failed_before_audit": "Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r2",
+      "original_Train_not_repeated": true,
+      "reuses_verified_production_actor_without_new_checkout": true,
+      "local_budget_basis": "Small audit/receipt metadata only; model DATA and publication stay on disk2tb; the previous real299 full audit was 65016 bytes; full403 source audit remains unchanged."
+    },
+    "launch": {
+      "control_commit": "dbfb84b2a838ed784c524ce54b34e706769033d9",
+      "request_sha256": "e91787a44086c4c4dd3e9dc6cfd051df3c9d990cef37f530d39376837ddb5239",
+      "unit": "timelearner-Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3",
+      "state": "MainPID=3303660\nActiveState=active\nSubState=running\nInvocationID=4b2534c7caf54bf7b4e67d11517c0318\n"
+    }
+  },
+  "recognition_attempt": {
+    "request": {
+      "kind": "timelearner_single_actual_stopped_geometry_DATA_recognition",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "classic-ns-geometry8-native-eval-jump12-20261202",
+      "unit": "timelearner-classic-ns-geometry8-native-eval-jump12-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/split-output-archive-55405cc0632a-20261202",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "worker_sha256": "dd58a8152454c5b2e61e3e685fa020b86c5b88b2c9a7020a72302483bc7b1be0",
+      "recognition_worker_sha256": "dd58a8152454c5b2e61e3e685fa020b86c5b88b2c9a7020a72302483bc7b1be0",
+      "patterns_sha256": "54f7f28f0fb2862a553ee8f237721028b8083dcc1db1b3c0e7d7629f1f7500b7",
+      "source_audit_records": {
+        "terminal": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/terminal.json",
+          "sha256": "c0690ea548bf1d5c874f9188372ba2b72369a51695698329ad0803ed1931c26a",
+          "size": 1856
+        },
+        "audit": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-geometry8-full-audit-DATA-20261202-r3/full-primary-audit.json",
+          "sha256": "807ce5ee09f4efc085676b31401b5d981fee43ee7c3b54c87ca5ef16fdd4486a",
+          "size": 72166
+        }
+      },
+      "source_closure_sha256": "e9977c0dbbf4f37960193c7df5e7c543d06f26a3c4827976934d77eed580fbdb",
+      "actual_model_revision": "0d7764b0839eadda777f0747f007a30ecf81ab02a3403d545b079f935068bb5b",
+      "runtime": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/runtime.json",
+      "runtime_sha256": "d567eee66f1e459eda2be4ad8ced6f5b772d6df6bf3c9e700e223a1321d567ec",
+      "sdk": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+      "algorithm_family": "Classic/Ns",
+      "minimum_free_bytes": 34359738368,
+      "maximum_new_bytes": 4294967296,
+      "whole_wall_seconds": 39600,
+      "native_evaluation_wall_seconds": 9000,
+      "native_edit_wall_seconds": 900,
+      "protocol": "historical_same_matrix",
+      "independent_holdout": false,
+      "new_Train": false,
+      "source_executor": "Elder",
+      "evaluation_executor": "Jump12",
+      "source_closed_on_source_host": true
+    },
+    "launch": {
+      "control_commit": "88a6e34357167d6a3dbdbc8b8adc38550c57f0ee",
+      "request_sha256": "8be26f1ef8bd1700ccc657eeef0a8e876b7a7a3413d9e255d6eaf8c71e70eee3",
+      "unit": "timelearner-classic-ns-geometry8-native-eval-jump12-20261202",
+      "state": "MainPID=205714\nActiveState=active\nSubState=running\nInvocationID=1f85cb8236c84131a782406307ce64ef\n"
+    }
+  },
+  "source_outcome": "budget_exhausted",
+  "new_Train": false,
+  "recognition_results_pending": true,
+  "source_primary_archive_pending": true,
+  "scientific_verdict": null
+}

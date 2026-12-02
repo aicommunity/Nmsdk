@@ -2,7 +2,7 @@
   "kind": "timelearner_algorithm_reports_edition_inputs",
   "schema_version": 1,
   "edition": 7,
-  "status": "authoring",
+  "status": "drafts_built_rendered_not_released",
   "both_topologies_required": true,
   "full_algorithm_descriptions_required": true,
   "families": [
@@ -11,12 +11,12 @@
     "optional_capacitance_adjustment"
   ],
   "complete_historical_family_inventory": false,
-  "mathematical_method_source": "RecognitionProtocol.ru.md",
+  "mathematical_method_source": "ModelAndProblem.ru.md",
   "format_profile": "../gost-next-edition-profile.json",
   "previous_dated_recipe_preserved": "../revision6/recipe.json",
   "method_diagrams_and_UML_required": true,
   "all_pages_must_be_rendered_and_reviewed": true,
-  "DOCX_built": false,
+  "DOCX_built": true,
   "released": false,
   "new_cases": [
     {
@@ -426,6 +426,46 @@
         "independent_primary_reader_complete": false,
         "figures_built": false
       }
+    },
+    {
+      "id": "classic-ns-c1nf-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 1e-09,
+      "additional_LT_membrane": false,
+      "lengths": [
+        1,
+        1,
+        26,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000.0,
+        86000000.0,
+        86000000.0,
+        86000000.0
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "threshold": 0.004670512112939243,
+      "model_revision": "45002146a477958c080e27704a4a60c6baf4449dfb2d7243b8a7b15d17d5bc9d",
+      "source_training_outcome": "budget_exhausted",
+      "training_reason": "maximum_sweeps_exhausted",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_response_timing": "early_only",
+      "target_event_from_last_input_ms": -232,
+      "full_primary_independent_reader_and_figures_pending": true
     }
   ],
   "figure_requirements_per_case": {
@@ -460,13 +500,13 @@
   "still_required": [
     "Review current algorithm source and all inherited v6 mathematical claims",
     "Complete the inventory of qualifying historical Ns and Rs families",
-    "Integrate both full manuscripts with formulas flowcharts and UML",
     "Generate all required original and additional response pages",
     "Render and inspect every page of both DOCX files",
-    "Complete scientific and GOST editorial acceptance"
+    "Complete scientific and GOST editorial acceptance",
+    "Complete source/illustration review of the generated full drafts; do not release from build success alone."
   ],
-  "training_method_source": "TrainingFamilies.ru.md",
-  "sequence_results_source": "SequenceResults.ru.md",
+  "training_method_source": "BoundedLearning.ru.md",
+  "sequence_results_source": "BranchResults.ru.md",
   "training_method_source_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
   "training_method_source_review_scope": [
     "BoundedTraining config candidate ranking and cyclic traversal",
@@ -474,5 +514,12 @@
     "Measured Ns count proposals repeats and quantization",
     "Measured Rs proposals and per-input bounds",
     "Optional C baseline and topology restrictions"
+  ],
+  "authoring_status": "authoring-status-20261202.json",
+  "recognition_method_source": "RecognitionAndExperimentDesign.ru.md",
+  "earlier_authoring_notes": [
+    "TrainingFamilies.ru.md",
+    "RecognitionProtocol.ru.md",
+    "SequenceResults.ru.md"
   ]
 }

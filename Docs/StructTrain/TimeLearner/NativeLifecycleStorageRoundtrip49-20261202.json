@@ -1,0 +1,287 @@
+{
+  "kind": "timelearner_native_lifecycle_storage_roundtrip49_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-02T06:36:30.982786+00:00",
+  "declaration": {
+    "request": {
+      "kind": "timelearner_prebuilt_native_gate_cohort",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Jump12-native-lifecycle-storage-roundtrip49-20261202",
+      "unit": "timelearner-Jump12-native-lifecycle-storage-roundtrip49-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202",
+      "actor_commit": "adadefa6c12528aa49e271435c392a5db3d4ede6",
+      "source_root": "/home/user/Nmsdk-operators/terminal-C0-fixture120-Pulse0d-20261202",
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/test-runtime.json",
+        "sha256": "e6827c8d6ba024eac72f3a2dd34fe30b4b9b7ce97eb07d6be3e74da962048b09",
+        "size": 12759
+      },
+      "cmake_cache": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+      "cmake_cache_record": {
+        "path": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+        "sha256": "65bb7f7b26475e3c257ac6c3f421af37467b1ba01da40d13dd7fc8491d31fe88",
+        "size": 78421
+      },
+      "concurrency": 4,
+      "controller_memory_bytes": 2147483648,
+      "worker_memory_bytes": 536870912,
+      "native_memory_bytes": 2684354560,
+      "maximum_output_bytes": 8589934592,
+      "minimum_free_bytes": 34359738368,
+      "native_wall_seconds": 3600,
+      "maximum_campaign_seconds": 7200,
+      "worker_sha256": "f56ba72e7227c19b3628925b9dae1333fc3baf3e0ea8f1d4baa44da67e8dc94d",
+      "groups": {
+        "class_images": {
+          "expected_test_ids": [
+            "RdkIntegralXml.FullWidthValuesSurviveSaveLoad",
+            "RdkIntegralXml.LegacyDecimalPrefixesRemainReadable",
+            "RdkIntegralXml.NativeNeuronCopyAndClassImagePreserveUnsignedMasks",
+            "RdkIntegralXml.NamedIndexedAndPositionalUnsignedReadsPreserveFullWidth",
+            "RdkXmlStorage.DirectMutationsAreVisibleAfterCachedReads",
+            "RdkXmlStorage.CreateLoadAndDestroyDiscardPreviousCursorValues",
+            "RdkXmlStorage.SameNamedNodesKeepIndependentCursorValues",
+            "RdkXmlStorage.LoadingFieldsPreservesSourceCursorAndCopiesActualValues",
+            "TimeLearnerClassImages.OwnsSeparateImageAndAllowsEquivalentAliasRegistration",
+            "TimeLearnerClassImages.CollisionCannotChangeAlreadyCreatedInstances",
+            "TimeLearnerClassImages.EnvironmentAssignmentRemovesPreviousTimeStepVisibility",
+            "TimeLearnerClassImages.EquivalentPhysicsRemainsIdempotentAcrossTimeStepVisibilityModes",
+            "TimeLearnerClassImages.NonfiniteParameterAndExternalBindingAreRejected",
+            "TimeLearnerClassImages.NativeCopyKeepsExplicitHeterogeneousGraph",
+            "TimeLearnerClassImages.ContradictingParentDefaultsCannotSilentlyErasePhysics",
+            "TimeLearnerClassImages.DeleteUnusedImageAndReuseItsName",
+            "TimeLearnerClassImages.DeleteReturnedImageRefusesOutstandingLease",
+            "NativeFastStorageProfiles.Stock2000",
+            "NativeFastStorageProfiles.Stock20000",
+            "NativeFastStorageProfiles.HalfC2000",
+            "NativeFastStorageProfiles.HalfC20000",
+            "NativeFastStorageProfiles.QuarterC2000",
+            "NativeFastStorageProfiles.QuarterC20000",
+            "NativeFastStorageProfiles.QuarterCFast2000",
+            "NativeFastStorageProfiles.QuarterCFast20000"
+          ]
+        },
+        "native_lifecycle": {
+          "expected_test_ids": [
+            "RdkLifecycleBoolean.UninitializedContainerSkipsWithoutBooleanError",
+            "TimeLearnerNativeLifecycle.ConstantSourceResetPublishesRestValueBeforeFirstTick",
+            "TimeLearnerNativeLifecycle.SynapseResetClearsConductanceBeforeFirstTick",
+            "TimeLearnerNativeLifecycle.SpikeHistoryIsEmptyBeforeFirstTick",
+            "TimeLearnerNativeLifecycle.SpikeHistoryResetRemovesEventsWithoutDiscardingZeroTimeSpike",
+            "TimeLearnerNativeLifecycle.ResetRefreshesSynapseStepCoefficients",
+            "TimeLearnerNativeLifecycle.BuildResetAndCalculateHaveObservableNativeOrder",
+            "TimeLearnerNativeLifecycle.StorageImageSurvivesFreshTakeAndReuse",
+            "TimeLearnerNativeLifecycle.PooledRebuildRequiresEnvironmentThroughChannelShutdown",
+            "TimeLearnerNativeLifecycle.ClassicAuditFlagDefaultAndReuse",
+            "TimeLearnerNativeLifecycle.BranchAuditFlagDefaultAndReuse",
+            "TimeLearnerNativeLifecycle.FreshJobsResetEnvironmentClockAtEmptyBoundary"
+          ]
+        },
+        "native_roundtrip": {
+          "expected_test_ids": [
+            "TimeLearnerNativeRoundtrip.CopyPreservesFullGraphParametersCachesAndImpulse",
+            "TimeLearnerNativeRoundtrip.XmlPreservesFullGraphParametersCachesAndImpulse",
+            "TimeLearnerNativeRoundtrip.ModeZeroRebuildPreservesExplicitSiblingOrder",
+            "TimeLearnerNativeRoundtrip.ResetMakesWarmAndUncalculatedGraphsRespondEqually",
+            "TimeLearnerNativeRoundtrip.CopyIntoInitializedTargetRequiresFreshNativeInitialization"
+          ]
+        },
+        "legacy_policy": {
+          "expected_test_ids": [
+            "LegacyControllerPolicy.DelayFallbackRemainsPredictionRatherThanMeasurement",
+            "LegacyControllerPolicy.OvershootAndUndershootAffectResistanceProposal",
+            "LegacyControllerPolicy.UnmeasurableAmplitudeProducesNoAdjustment",
+            "LegacyControllerPolicy.ProposalLeavesPerInputPhysicalBoundsToAdapter",
+            "LegacyControllerPolicy.PeakVectorsSupportMoreThanFourInputsAndMissingPeak",
+            "LegacyControllerPolicy.CounterJumpAndLegacyResetFallbackRemainUnchanged"
+          ]
+        },
+        "environment_frequency": {
+          "expected_test_ids": [
+            "NativeEnvironmentFrequency.CreationOverloadsAndModeSwitchPreserveDeclaredPolicy"
+          ]
+        }
+      },
+      "selected_test_count": 49,
+      "overlap_with_algorithm836": 0,
+      "selection_source_files": {
+        "Tests/Integration/Libraries/Test_PulseLib_ClassImages.cpp": {
+          "bytes": 25003,
+          "sha256": "09eb4dd81874fe21d5526629aa6c1c289b495382ecab549b11cac64fbc9f25b2",
+          "literal_tests": 25
+        },
+        "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp": {
+          "bytes": 16156,
+          "sha256": "f7e9cb696c3a66d5ecce1857fb52681620a8ef4613a9067d6960f1164c5a74d9",
+          "literal_tests": 12
+        },
+        "Tests/Integration/Libraries/Test_PulseLib_ModelRoundtrip.cpp": {
+          "bytes": 11947,
+          "sha256": "9e5851b1bf3ed8fccdd77414a2142176824642d8f7dbff5f3dfa22307ee76c43",
+          "literal_tests": 5
+        },
+        "Tests/Integration/Libraries/Test_PulseLib_LegacyController.cpp": {
+          "bytes": 2898,
+          "sha256": "6c1051f0467a9d1cda992a24bd2366bd02ebf60928e947e9214df72e94367145",
+          "literal_tests": 6
+        },
+        "Tests/Integration/Libraries/Test_PulseLib_ControllerCompatibility.cpp": {
+          "bytes": 17903,
+          "sha256": "9042ec5c436cb2b76d3d02177aaf35056db0d2321103e4dcba90b54a207830da",
+          "literal_tests": 1
+        }
+      },
+      "excluded_corpus_dependent_PostTune": true,
+      "full_plan_matrix_accepted": false,
+      "new_scientific_Train": false
+    },
+    "launch": {
+      "control_commit": "65d51ed08f072dba117dd928dd6a1e2979fd40ac",
+      "request_sha256": "a6331b7e92fc93461c839be57223ca175ebab36bc3aad83a6be94a7f3594729f",
+      "unit": "timelearner-Jump12-native-lifecycle-storage-roundtrip49-20261202",
+      "state": "MainPID=3628208\nActiveState=active\nSubState=running\nInvocationID=4ad8426073c14a3cb4b884e5d5d681da\n"
+    }
+  },
+  "acceptance": {
+    "UTC": "2026-12-02T06:29:41.332292+00:00",
+    "kind": "timelearner_native_lifecycle49_closed_acceptance",
+    "request": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-native-lifecycle-storage-roundtrip49-20261202/request.json",
+      "sha256": "a6331b7e92fc93461c839be57223ca175ebab36bc3aad83a6be94a7f3594729f",
+      "size": 6951
+    },
+    "terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/terminal.json",
+      "sha256": "619b1ebca0c30019951a3c18c8863fbe4be67d7211aa2bb80c6d227bc0b01075",
+      "size": 4174
+    },
+    "tests": 49,
+    "groups": [
+      {
+        "group": "native_lifecycle",
+        "junit": {
+          "expected": 12,
+          "observed": 12,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "80f4e1012cc8ea2f8e2e4d24a7903da8f78448a6f9deb89b97c05c13fb927095"
+        },
+        "junit_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/native_lifecycle/gate/native.xml",
+          "sha256": "80f4e1012cc8ea2f8e2e4d24a7903da8f78448a6f9deb89b97c05c13fb927095",
+          "size": 4530
+        },
+        "gate_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/native_lifecycle/gate/result.json",
+          "sha256": "8bb45e00e72acc8cad6aba59fd22b107641e2a9675a383ae887c85cbb1597932",
+          "size": 440
+        },
+        "Python_and_Native_closed": true,
+        "actual_bound_limits_verified": true,
+        "loaded_files_captured": true
+      },
+      {
+        "group": "class_images",
+        "junit": {
+          "expected": 25,
+          "observed": 25,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "77ce910515974af8561c4e8405d03127ec54fdf8463c7bdfa5afeafc1bea6787"
+        },
+        "junit_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/class_images/gate/native.xml",
+          "sha256": "77ce910515974af8561c4e8405d03127ec54fdf8463c7bdfa5afeafc1bea6787",
+          "size": 8704
+        },
+        "gate_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/class_images/gate/result.json",
+          "sha256": "21580acbb5b4e616d1df78e31daa59df3b2158b24860be461ece241d9c653c1b",
+          "size": 440
+        },
+        "Python_and_Native_closed": true,
+        "actual_bound_limits_verified": true,
+        "loaded_files_captured": true
+      },
+      {
+        "group": "legacy_policy",
+        "junit": {
+          "expected": 6,
+          "observed": 6,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "c5075df694c38852fd9b828310e366945095e30c8ddb801c7cc2036b73a8dd23"
+        },
+        "junit_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/legacy_policy/gate/native.xml",
+          "sha256": "c5075df694c38852fd9b828310e366945095e30c8ddb801c7cc2036b73a8dd23",
+          "size": 2321
+        },
+        "gate_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/legacy_policy/gate/result.json",
+          "sha256": "ff7960562c88fd9a5b413d963dfa4e211db9915f9dd17dfe5b930de3c104bee2",
+          "size": 438
+        },
+        "Python_and_Native_closed": true,
+        "actual_bound_limits_verified": true,
+        "loaded_files_captured": true
+      },
+      {
+        "group": "environment_frequency",
+        "junit": {
+          "expected": 1,
+          "observed": 1,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "3cad902a482916bab7077805816581353029461dd6e09baf18a6ea607da7a1eb"
+        },
+        "junit_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/environment_frequency/gate/native.xml",
+          "sha256": "3cad902a482916bab7077805816581353029461dd6e09baf18a6ea607da7a1eb",
+          "size": 698
+        },
+        "gate_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/environment_frequency/gate/result.json",
+          "sha256": "4dfb369806a6325505476deb522e50dd34fab5eee683c2f6ad03c0d53b4f9db4",
+          "size": 438
+        },
+        "Python_and_Native_closed": true,
+        "actual_bound_limits_verified": true,
+        "loaded_files_captured": true
+      },
+      {
+        "group": "native_roundtrip",
+        "junit": {
+          "expected": 5,
+          "observed": 5,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "18fb0277a625a813f6e2b6700bbcc208d85e865236ee254a3388a388a0ded549"
+        },
+        "junit_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/native_roundtrip/gate/native.xml",
+          "sha256": "18fb0277a625a813f6e2b6700bbcc208d85e865236ee254a3388a388a0ded549",
+          "size": 2050
+        },
+        "gate_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-lifecycle-storage-roundtrip49-20261202/native_roundtrip/gate/result.json",
+          "sha256": "90d10886c2aea2c8ef914364493b254f92fe36be7413ff87d9990c7f8cbe498a",
+          "size": 438
+        },
+        "Python_and_Native_closed": true,
+        "actual_bound_limits_verified": true,
+        "loaded_files_captured": true
+      }
+    ],
+    "source_root_commit": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+    "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "original_source_and_runtime_unchanged": true,
+    "whole_plan_phase_accepted": false,
+    "scientific_Train": false,
+    "unit": "MainPID=0\nActiveState=inactive\n"
+  },
+  "overlap_with_algorithm836": 0,
+  "all_PostTune_modes_attested": false,
+  "whole_phase4_or5_or6_accepted": false
+}

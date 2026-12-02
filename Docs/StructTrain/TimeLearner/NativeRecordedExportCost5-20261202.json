@@ -1,0 +1,590 @@
+{
+  "kind": "timelearner_recorded_export_cost5_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-02T11:48:05.687172+00:00",
+  "declaration": {
+    "request": {
+      "kind": "timelearner_recorded_export_phase_cost",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Jump12-recorded-export-cost5-native12GiB-20261202",
+      "unit": "timelearner-Jump12-recorded-export-cost5-native12GiB-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/split-output-archive-55405cc0632a-20261202",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "source_root": "/home/user/Nmsdk-operators/terminal-C0-fixture120-Pulse0d-20261202",
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/test-runtime.json",
+        "sha256": "e6827c8d6ba024eac72f3a2dd34fe30b4b9b7ce97eb07d6be3e74da962048b09",
+        "size": 12759
+      },
+      "cmake_cache": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+      "cmake_cache_record": {
+        "path": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+        "sha256": "65bb7f7b26475e3c257ac6c3f421af37467b1ba01da40d13dd7fc8491d31fe88",
+        "size": 78421
+      },
+      "data_inputs": [
+        {
+          "name": "elder-recorded-model.qz",
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/4e/4e833b1ac673c30f826851390b40958162e14ec0532e60ffd07567d95db05def",
+          "bytes": 28503436,
+          "sha256": "4e833b1ac673c30f826851390b40958162e14ec0532e60ffd07567d95db05def"
+        },
+        {
+          "name": "elder-source-binding.json",
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/d0/d0886996452ee6290f2cde60185d101afa141a8a10f0862124b86a02a09f026c",
+          "bytes": 2341,
+          "sha256": "d0886996452ee6290f2cde60185d101afa141a8a10f0862124b86a02a09f026c"
+        }
+      ],
+      "phases": [
+        "Parse",
+        "PrepareImport",
+        "History",
+        "ActualGraph",
+        "Serialize"
+      ],
+      "native_memory_bytes": 12884901888,
+      "aggregate_memory_bytes": 15032385536,
+      "maximum_output_bytes": 8589934592,
+      "native_wall_seconds": 7200,
+      "maximum_campaign_seconds": 40000,
+      "source_raw_sha256": "b96519ac700f9ecaf224400c47f1d410dffe48a17c5d1221c659bf055389cf77",
+      "worker_sha256": "d26010ea65c12df62a2960d858fcaa8b60fac1fdbfa1fe0236b41e8d04ac6b27",
+      "new_Train": false
+    },
+    "launch": {
+      "control_commit": "09fe902487667d76c8f510acc9b42c330b7ae426",
+      "request_sha256": "9d1008a1d6f84eb14c5f2dfa2d95d3b4c9251820c5f077a10a908689b3140990",
+      "unit": "timelearner-Jump12-recorded-export-cost5-native12GiB-20261202",
+      "state": "MainPID=82985\nActiveState=active\nSubState=running\nInvocationID=dfad0b7eb5fa4bd7b100c85b267c2c02\n"
+    }
+  },
+  "acceptance": {
+    "terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/terminal.json",
+      "sha256": "1052db5e5648abb345051af157de1bcc6426b17ff8cdf720c7d00147496cd6c1",
+      "size": 1924
+    },
+    "phases": [
+      {
+        "phase": "Parse",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Parse/gate/result.json",
+          "sha256": "0f609a74c40faf913b8ebaadb4c96b905d00eff44abb16c93a9c26db046502ef",
+          "size": 1973
+        },
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Parse/gate/native.xml",
+          "sha256": "29dc99843dc2d069ffc265dc32ad919a308d5ccfd52a49618f020ad6990a6f41",
+          "size": 670
+        },
+        "observed_ids": [
+          "NativeRecordedRecoveryArchive/ElderExportCostParse"
+        ],
+        "failed": [],
+        "skipped": [],
+        "log": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Parse/gate/native/elder-export-cost-Parse.jsonl",
+          "sha256": "828ab2a9cf2f1edb7a12489c12713fe1a259bcc08d8c1a860e5f1cf3376c0391",
+          "size": 12518
+        },
+        "closed": true,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "4d1956b2e901477b25e9091f880d6da914c6a1f2d4ce11e4b13ed158007d4d93",
+          "unit": "timelearner-83b19d26-45a0-4860-be92-cfb6a1310298.service",
+          "invocation_id": "74f4108f2e134b8387848e9a7b5c5ca5",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-83b19d26-45a0-4860-be92-cfb6a1310298.service",
+          "initial_main_pid": 83510,
+          "initial_start_ticks": "684589912",
+          "sha256": "10a7b28172c472f153d5c43da2838034c31ea4b0c519d96c3b833cc7b5ed01db"
+        },
+        "bound_kernel_limits": {
+          "unit": "timelearner-83b19d26-45a0-4860-be92-cfb6a1310298.service",
+          "invocation_id": "74f4108f2e134b8387848e9a7b5c5ca5",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-83b19d26-45a0-4860-be92-cfb6a1310298.service",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "64",
+          "cgroup.events": "populated 1\nfrozen 0\n",
+          "initial_members": [
+            83510
+          ],
+          "systemd": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "83510",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-83b19d26-45a0-4860-be92-cfb6a1310298.service",
+            "MemoryMax": "12884901888",
+            "TasksMax": "64",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 83b19d26-45a0-4860-be92-cfb6a1310298",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "74f4108f2e134b8387848e9a7b5c5ca5"
+          }
+        },
+        "elapsed_seconds": 25.334933200851083,
+        "max_observed_cgroup_peak_bytes": 1973133312,
+        "operation_times": [
+          {
+            "phase": "read-compressed",
+            "details": {
+              "wall_seconds": 0.2993631362915039
+            }
+          },
+          {
+            "phase": "qUncompress",
+            "details": {
+              "wall_seconds": 8.348984248004854
+            }
+          },
+          {
+            "phase": "strict-parse",
+            "details": {
+              "wall_seconds": 9.79938657861203
+            }
+          }
+        ],
+        "data_inputs_after": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Parse/gate/data-inputs-after.json",
+          "sha256": "a8c2a63884288267e314ac39255a06a2adbf201e401b682d2e3ef8a219892faa",
+          "size": 1453
+        }
+      },
+      {
+        "phase": "PrepareImport",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/PrepareImport/gate/result.json",
+          "sha256": "88a667d585ac8016cbacac1d575921f95ff673be8df96202c9a9ce55110ca88f",
+          "size": 1973
+        },
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/PrepareImport/gate/native.xml",
+          "sha256": "49b98a6555e067f51ee83bcd1391082bbfde64e831c7ef8dac9cb99c6dafe5f9",
+          "size": 684
+        },
+        "observed_ids": [
+          "NativeRecordedRecoveryArchive/ElderExportCostPrepareImport"
+        ],
+        "failed": [],
+        "skipped": [],
+        "log": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/PrepareImport/gate/native/elder-export-cost-PrepareImport.jsonl",
+          "sha256": "9cdd80153bf716e31527df7c11d51fc23a8ebdd3acca9a36a9a8aa026cf3e49a",
+          "size": 22925
+        },
+        "closed": true,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "e3441784eed5a20b55c3ce15ea5516eb620f9ab47ea0118bc421aca7c27e6993",
+          "unit": "timelearner-eeffb668-7866-4c78-88dc-e082e3b3ef32.service",
+          "invocation_id": "25680bdf2c514248b8ce24cbf59eb724",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-eeffb668-7866-4c78-88dc-e082e3b3ef32.service",
+          "initial_main_pid": 85584,
+          "initial_start_ticks": "684593211",
+          "sha256": "d37cb6ebaef8c1833a4f9e32df63ee70849acf3a1612431b6e65ef80fb18b8ac"
+        },
+        "bound_kernel_limits": {
+          "unit": "timelearner-eeffb668-7866-4c78-88dc-e082e3b3ef32.service",
+          "invocation_id": "25680bdf2c514248b8ce24cbf59eb724",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-eeffb668-7866-4c78-88dc-e082e3b3ef32.service",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "64",
+          "cgroup.events": "populated 1\nfrozen 0\n",
+          "initial_members": [
+            85584
+          ],
+          "systemd": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "85584",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-eeffb668-7866-4c78-88dc-e082e3b3ef32.service",
+            "MemoryMax": "12884901888",
+            "TasksMax": "64",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt eeffb668-7866-4c78-88dc-e082e3b3ef32",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "25680bdf2c514248b8ce24cbf59eb724"
+          }
+        },
+        "elapsed_seconds": 269.590654399246,
+        "max_observed_cgroup_peak_bytes": 2701869056,
+        "operation_times": [
+          {
+            "phase": "read-compressed",
+            "details": {
+              "wall_seconds": 0.2743919678032398
+            }
+          },
+          {
+            "phase": "qUncompress",
+            "details": {
+              "wall_seconds": 8.661700615659356
+            }
+          },
+          {
+            "phase": "strict-parse",
+            "details": {
+              "wall_seconds": 9.950949034653604
+            }
+          },
+          {
+            "phase": "PrepareNativeLearnedState",
+            "details": {
+              "wall_seconds": 239.1721103824675
+            }
+          }
+        ],
+        "data_inputs_after": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/PrepareImport/gate/data-inputs-after.json",
+          "sha256": "a8c2a63884288267e314ac39255a06a2adbf201e401b682d2e3ef8a219892faa",
+          "size": 1453
+        }
+      },
+      {
+        "phase": "History",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/History/gate/result.json",
+          "sha256": "2e5f1ec98b9fb14e374d35b98002534b562a4e9dbbdf2f018c1709577b10a34b",
+          "size": 1973
+        },
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/History/gate/native.xml",
+          "sha256": "b521e0de59d87e1c5757a91bb7ed31c6ef585cefeffc818c4d2a6878482d51cb",
+          "size": 678
+        },
+        "observed_ids": [
+          "NativeRecordedRecoveryArchive/ElderExportCostHistory"
+        ],
+        "failed": [],
+        "skipped": [],
+        "log": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/History/gate/native/elder-export-cost-History.jsonl",
+          "sha256": "0db421c99453eba99c8eba4936ad9408605402c2c5be9c64b37eb8fda4b1a381",
+          "size": 29505
+        },
+        "closed": true,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "065d80c56da335cffbdc42580fd2ce66bcd60ee11fa3d5da6b5da92222c6b566",
+          "unit": "timelearner-5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5.service",
+          "invocation_id": "5bd809634e02498ea7b499933e0d4268",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5.service",
+          "initial_main_pid": 103820,
+          "initial_start_ticks": "684620998",
+          "sha256": "f1ba607c402ccd8e748374cacaa5cd2d6b2eedfc672fa079a2134d402befea65"
+        },
+        "bound_kernel_limits": {
+          "unit": "timelearner-5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5.service",
+          "invocation_id": "5bd809634e02498ea7b499933e0d4268",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5.service",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "64",
+          "cgroup.events": "populated 1\nfrozen 0\n",
+          "initial_members": [
+            103820
+          ],
+          "systemd": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "103820",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5.service",
+            "MemoryMax": "12884901888",
+            "TasksMax": "64",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 5f8107a6-1802-40b4-a0fb-4bfa2b5a1dd5",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "5bd809634e02498ea7b499933e0d4268"
+          }
+        },
+        "elapsed_seconds": 593.5051773451269,
+        "max_observed_cgroup_peak_bytes": 4255920128,
+        "operation_times": [
+          {
+            "phase": "read-compressed",
+            "details": {
+              "wall_seconds": 0.35210134368389845
+            }
+          },
+          {
+            "phase": "qUncompress",
+            "details": {
+              "wall_seconds": 8.483203837648034
+            }
+          },
+          {
+            "phase": "strict-parse",
+            "details": {
+              "wall_seconds": 10.320665317587554
+            }
+          },
+          {
+            "phase": "PrepareNativeLearnedState",
+            "details": {
+              "wall_seconds": 242.29859827179462
+            }
+          },
+          {
+            "phase": "EncodeAndValidateNativeCandidateWindowServiceArchive",
+            "details": {
+              "wall_seconds": 316.47631172835827
+            }
+          },
+          {
+            "phase": "CandidateWindowPortableTrainingProof-Replay-history20",
+            "details": {
+              "mathematical_certificate_present": false,
+              "training_certificate_promoted": false,
+              "wall_seconds": 3.187860306352377
+            }
+          }
+        ],
+        "data_inputs_after": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/History/gate/data-inputs-after.json",
+          "sha256": "a8c2a63884288267e314ac39255a06a2adbf201e401b682d2e3ef8a219892faa",
+          "size": 1453
+        }
+      },
+      {
+        "phase": "ActualGraph",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/ActualGraph/gate/result.json",
+          "sha256": "54f1338f8015c810c5c7c8a0f82c41a4de963256f4eb632d9a634e6a50b20635",
+          "size": 1973
+        },
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/ActualGraph/gate/native.xml",
+          "sha256": "a5da345e93cdf68d56a2612fafbebe3124c3f9b89ab4fe34f45657e3417e14db",
+          "size": 682
+        },
+        "observed_ids": [
+          "NativeRecordedRecoveryArchive/ElderExportCostActualGraph"
+        ],
+        "failed": [],
+        "skipped": [],
+        "log": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/ActualGraph/gate/native/elder-export-cost-ActualGraph.jsonl",
+          "sha256": "e47c37b15da993bc24ffd0aa9a85d7a16e5cdd4d87bb276f88909e6896229fc2",
+          "size": 25599
+        },
+        "closed": true,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "1a4fedae84f7ab0971c7f3617be144d5d546994a3c51ac02321c2742295e5b04",
+          "unit": "timelearner-24c8a6d1-869b-4263-b32e-02ad89446e6d.service",
+          "invocation_id": "3072026cd7004e4f952a2488224c8d1b",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-24c8a6d1-869b-4263-b32e-02ad89446e6d.service",
+          "initial_main_pid": 143112,
+          "initial_start_ticks": "684681196",
+          "sha256": "93476d5e08787c1b554947a0cfcbf77e8efb6f1200169f4357ffb5563d18e86f"
+        },
+        "bound_kernel_limits": {
+          "unit": "timelearner-24c8a6d1-869b-4263-b32e-02ad89446e6d.service",
+          "invocation_id": "3072026cd7004e4f952a2488224c8d1b",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-24c8a6d1-869b-4263-b32e-02ad89446e6d.service",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "64",
+          "cgroup.events": "populated 1\nfrozen 0\n",
+          "initial_members": [
+            143112
+          ],
+          "systemd": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "143112",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-24c8a6d1-869b-4263-b32e-02ad89446e6d.service",
+            "MemoryMax": "12884901888",
+            "TasksMax": "64",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 24c8a6d1-869b-4263-b32e-02ad89446e6d",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "3072026cd7004e4f952a2488224c8d1b"
+          }
+        },
+        "elapsed_seconds": 285.79042295832187,
+        "max_observed_cgroup_peak_bytes": 2741694464,
+        "operation_times": [
+          {
+            "phase": "read-compressed",
+            "details": {
+              "wall_seconds": 0.3503431901335716
+            }
+          },
+          {
+            "phase": "qUncompress",
+            "details": {
+              "wall_seconds": 8.486433696001768
+            }
+          },
+          {
+            "phase": "strict-parse",
+            "details": {
+              "wall_seconds": 9.927967559546232
+            }
+          },
+          {
+            "phase": "PrepareNativeLearnedState",
+            "details": {
+              "wall_seconds": 239.31636899523437
+            }
+          },
+          {
+            "phase": "ExportModelArchive-actual21",
+            "details": {
+              "archive_sha256": "b23c50d408497200e4aa650284e884739743f45352f660edd2141a35621141a4",
+              "wall_seconds": 13.573628289625049
+            }
+          }
+        ],
+        "data_inputs_after": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/ActualGraph/gate/data-inputs-after.json",
+          "sha256": "a8c2a63884288267e314ac39255a06a2adbf201e401b682d2e3ef8a219892faa",
+          "size": 1453
+        }
+      },
+      {
+        "phase": "Serialize",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Serialize/gate/result.json",
+          "sha256": "9068a063aa513e994f0ef0eca1f5820342fad2d533335561ed5d459ae78d5c2b",
+          "size": 1973
+        },
+        "junit": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Serialize/gate/native.xml",
+          "sha256": "ad0c5f4ecb902db80767666a0e0da76af365cad1ba4090a99848dbafc56b96b4",
+          "size": 677
+        },
+        "observed_ids": [
+          "NativeRecordedRecoveryArchive/ElderExportCostSerialize"
+        ],
+        "failed": [],
+        "skipped": [],
+        "log": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Serialize/gate/native/elder-export-cost-Serialize.jsonl",
+          "sha256": "c8759ac6ca37d9b25bba4032b580b82f96451c7d19240b97107ae54d29f59c42",
+          "size": 15282
+        },
+        "closed": true,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "3c86daa132189a4fa456f56f96def1e63f4f2d2cc330bd0273a9d35966d0fb75",
+          "unit": "timelearner-2ab9cc1d-523e-4894-8ed1-12b5762a28b3.service",
+          "invocation_id": "7f334c6163f24e2396e5fc61ff8a4ea7",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-2ab9cc1d-523e-4894-8ed1-12b5762a28b3.service",
+          "initial_main_pid": 162394,
+          "initial_start_ticks": "684710583",
+          "sha256": "bc94d4aefbb75253348555660a400526a14127dafe9938cfd4bf82d962c15c4f"
+        },
+        "bound_kernel_limits": {
+          "unit": "timelearner-2ab9cc1d-523e-4894-8ed1-12b5762a28b3.service",
+          "invocation_id": "7f334c6163f24e2396e5fc61ff8a4ea7",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-2ab9cc1d-523e-4894-8ed1-12b5762a28b3.service",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "64",
+          "cgroup.events": "populated 1\nfrozen 0\n",
+          "initial_members": [
+            162394
+          ],
+          "systemd": {
+            "Type": "exec",
+            "Restart": "no",
+            "RemainAfterExit": "yes",
+            "MainPID": "162394",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-2ab9cc1d-523e-4894-8ed1-12b5762a28b3.service",
+            "MemoryMax": "12884901888",
+            "TasksMax": "64",
+            "KillMode": "control-group",
+            "Description": "TimeLearner contained attempt 2ab9cc1d-523e-4894-8ed1-12b5762a28b3",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "7f334c6163f24e2396e5fc61ff8a4ea7"
+          }
+        },
+        "elapsed_seconds": 43.693697477690876,
+        "max_observed_cgroup_peak_bytes": 1999425536,
+        "operation_times": [
+          {
+            "phase": "read-compressed",
+            "details": {
+              "wall_seconds": 0.35436814837157726
+            }
+          },
+          {
+            "phase": "qUncompress",
+            "details": {
+              "wall_seconds": 8.333514247089624
+            }
+          },
+          {
+            "phase": "strict-parse",
+            "details": {
+              "wall_seconds": 10.20593249052763
+            }
+          },
+          {
+            "phase": "QJsonDocument-toJson-full",
+            "details": {
+              "serialized_bytes": 780191128,
+              "serialized_sha256": "4fb9c71447fdffc8ac75e5c9432f4df7948308aa1f3353d191b8824cd70ead98",
+              "wall_seconds": 4.06891087628901
+            }
+          }
+        ],
+        "data_inputs_after": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-recorded-export-cost5-native12GiB-20261202/Serialize/gate/data-inputs-after.json",
+          "sha256": "a8c2a63884288267e314ac39255a06a2adbf201e401b682d2e3ef8a219892faa",
+          "size": 1453
+        }
+      }
+    ],
+    "Main_reserved": {
+      "disk_bytes": 0,
+      "memory_bytes": 0,
+      "slots": 0
+    },
+    "new_Train": false,
+    "cold_export_peak_measured": false
+  },
+  "new_training": false,
+  "original_Win14_failure_allocation_reproduced": false,
+  "original_cold_export_peak_measured": false,
+  "full_history_memory_refactor_complete": false
+}

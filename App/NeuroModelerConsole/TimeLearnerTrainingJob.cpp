@@ -61,7 +61,8 @@ QJsonArray Parameters(const std::vector<InputParameters>& values)
 // The captured Solo boundary is read before any recognition import replaces
 // the graph/controller; cached Train pointers are never used after conversion.
 template<class Owner,class Model,class Environment> int ExecuteLive(const Job& job,const QString& output,
-    Owner owner,Model model,Environment environment,std::shared_ptr<EvidenceWriter> evidence,QJsonArray artifacts)
+    Owner owner,Model model,Environment environment,std::shared_ptr<EvidenceWriter> evidence,QJsonArray artifacts,
+    std::shared_ptr<QJsonArray> physicalArtifacts)
 {
     const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;
     std::string execution="completed";QJsonObject solo,summary;
@@ -95,6 +96,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
     const bool completed=!solo.isEmpty() && solo["kind"]==QJsonValue("timelearner_completed_state");
     if(!solo.isEmpty())Require(live["boundary"].toObject()["source_solo"].toObject()==solo,"training_live_source_changed");
     for(const auto& record:evidence->Finalize(!completed))artifacts.append(record);
+    for(const auto& record:*physicalArtifacts)artifacts.append(record);
     owner->SetConfiguredNativeEvidenceSinks({});
     QJsonValue packagePath(QJsonValue::Null),packageSha(QJsonValue::Null),revision(QJsonValue::Null),outcome(QJsonValue::Null);
     QJsonValue compositeArchive(QJsonValue::Null);
@@ -218,9 +220,22 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             return 0;
         }
         auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size());
-        owner->SetConfiguredNativeEvidenceSinks({[evidence](const auto& p,const auto& s){evidence->Prepared(p,s);},
-            [evidence](const auto& sample){evidence->Sample(sample);},[evidence](const auto& result){evidence->Observation(result);}});
-        if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts);
+        auto physicalArtifacts=std::make_shared<QJsonArray>();
+        auto physicalHashes=std::make_shared<std::set<QString>>();
+        ConfiguredNativeEvidenceSinks sinks;
+        sinks.onPrepared=[evidence](const auto& p,const auto& s){evidence->Prepared(p,s);};
+        sinks.onSample=[evidence](const auto& sample){evidence->Sample(sample);};
+        sinks.onObservation=[evidence](const auto& result){evidence->Observation(result);};
+        sinks.onPhysicalModelSnapshot=[physicalArtifacts,physicalHashes,output](const QJsonObject& snapshot) {
+            const auto sha=snapshot["sha256"].toString();
+            Require(!sha.isEmpty(),"training_physical_snapshot_missing_identity");
+            if(physicalHashes->count(sha))return;
+            const QString name=physicalArtifacts->isEmpty()?"train_physical_model_data.json":
+                "train_physical_model_data-"+QString::number(physicalArtifacts->size())+".json";
+            physicalArtifacts->append(WriteStaged(output,name,snapshot));physicalHashes->insert(sha);
+        };
+        owner->SetConfiguredNativeEvidenceSinks(sinks);
+        if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts);
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;std::string execution="completed";
         owner->IsNeedToTrain=true;
         while(owner->NativeTrainingController().State()!=NativeTrainingState::Finished)
@@ -235,7 +250,10 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         Require(service.State()==NativeTrainingState::Finished ||
             (job.configuration.composite && service.CompositeSourceBinding().isEmpty()),"training_job_not_at_export_boundary");
         for(const auto& record:evidence->Finalize(stopped))artifacts.append(record);
-        owner->SetConfiguredNativeEvidenceSinks({});
+        // Stop measurement delivery, retaining the closed physical saver until
+        // the owner reaches its export hook. It runs before history allocation.
+        ConfiguredNativeEvidenceSinks closedSinks;closedSinks.onPhysicalModelSnapshot=sinks.onPhysicalModelSnapshot;
+        owner->SetConfiguredNativeEvidenceSinks(std::move(closedSinks));
         // Editors may replace child instances. Capture the ACTUAL final roots.
         auto actualNeuron=owner->template GetComponentL<NPulseNeuron>("Neuron",true);
         auto actualSource=owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);
@@ -270,6 +288,8 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             artifacts.append(WriteStaged(output,packageName,ready));savedPackage=ready;
         });
         const auto& package=exported.learnedState;
+        for(const auto& record:*physicalArtifacts)artifacts.append(record);
+        owner->SetConfiguredNativeEvidenceSinks({});
         Require(!savedPackage.isEmpty() && savedPackage==package,"training_job_saved_state_boundary_changed");
         const auto publication=PublishCheckedNativeCompositeArchive(output,package,artifacts);
         const auto compositeArchive=publication.Descriptor();
