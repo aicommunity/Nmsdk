@@ -32,6 +32,20 @@ def completed_rows(q,terminal):
         rows=terminal['rows']
         require(terminal['completed_cases']==len(rows)==32,'cadence_data2_archive_complete32_required')
         return rows
+    if q['schema_version']==4:
+        from .linux_frozen_physical_followups import CADENCE_PHASES
+        rows=terminal['rows'];expected=q['expected_case_ids']
+        require(q['source_protocol']=='cyclic_cadence_32' and type(expected)is list and
+            len(expected)==len(set(expected))==32 and set(expected)==set(CADENCE_PHASES) and
+            terminal['completed_cases']==terminal['declared_conditions']==len(rows)==32 and
+            terminal['unexecuted_phases']==[] and terminal['new_Train']is False and
+            terminal['new_threshold_selection']is False and terminal['model_revision']==q['model_revision'] and
+            terminal['threshold']==q['threshold'] and {r['phase']for r in rows}==set(expected) and
+            all(r['execution']=='completed' and r['validity']=='valid' and r['new_Train']is False and
+                r['new_threshold_selection']is False and r['model_revision']==q['model_revision'] and
+                r['threshold']==q['threshold'] and r['original_training_outcome']==terminal['original_training_outcome']
+                for r in rows),'cadence_data2_archive_cyclic32_source_changed_or_incomplete')
+        return rows
     require(q['schema_version']in (2,3) and q['source_protocol']=='balanced_orders' and
         type(q['expected_case_ids'])is list and len(q['expected_case_ids'])==len(set(q['expected_case_ids']))==16,
         'cadence_data2_archive_balanced_case_declaration')
@@ -46,13 +60,29 @@ def completed_rows(q,terminal):
     return rows
 
 
+def verify_cadence32_declaration(q,terminal,declaration):
+    """Use the original committed condition fingerprints, never a new recipe."""
+    rows=completed_rows(q,terminal)
+    require(terminal['control_git']['declared_conditions']==q['source_declared_conditions'] and
+        terminal['control_git']['before_first_native_call']is True and
+        declaration['declared_conditions']==32 and declaration['execution_phases']==q['expected_case_ids'] and
+        declaration['not_selected_phases']==[] and declaration['new_Train']is False and
+        declaration['new_threshold_selection']is False and
+        declaration['original_training_outcome']==terminal['original_training_outcome'] and
+        set(declaration['all_conditions'])==set(q['expected_case_ids']) and
+        all(declaration['all_conditions'][r['phase']]['binding']['condition_fingerprint']==r['condition_fingerprint']
+            for r in rows),'cadence_data2_archive_cyclic32_committed_conditions_changed')
+
+
 def run(request):
     request=Path(request).resolve(strict=True);C=request.parent;q=load(request);B=Path(q['base']);A=Path(q['actor']);O=B/'readbacks'/q['job_id']
     split_version=q.get('schema_version')==3
+    cyclic_version=q.get('schema_version')==4
+    main_version=split_version or cyclic_version
     allowed_base=B==Path('/home/user/Nmsdk-experiments') or split_version and B==Path('/media/user/Data/TimeLearnerRefactor')
     require(sys.platform=='linux' and allowed_base and B.resolve(strict=True)==B and C==B/'requests'/q['job_id'] and
         A.is_relative_to(B) and not O.exists() and q['kind']=='timelearner_closed_cadence_Data2_archive' and
-        type(q['schema_version'])is int and q['schema_version']in (1,2,3),
+        type(q['schema_version'])is int and q['schema_version']in (1,2,3,4),
         'cadence_data2_archive_owned_scope')
     sys.path.insert(0,str(A))
     from Scripts.StructTrain.TimeLearner.runtime import file_record
@@ -67,6 +97,13 @@ def run(request):
     S=Path(q['source']);require(S.parent==B/'readbacks' and S!=O and file_record(S/'terminal.json')==q['source_terminal'],
         'cadence_data2_archive_exact_source')
     terminal=load(S/'terminal.json');rows=completed_rows(q,terminal)
+    if cyclic_version:
+        declared=Path(q['source_declared_conditions']['path'])
+        require(declared.parent.parent==B/'requests' and declared.name=='declared-conditions.json' and
+            file_record(declared)==q['source_declared_conditions'],'cadence_data2_archive_cyclic32_declaration_file_changed')
+        require(any(Path(entry['path'])==declared.parent and entry['commit']==terminal['control_git']['commit']
+            for entry in q['control_repositories']),'cadence_data2_archive_cyclic32_control_pack_missing')
+        verify_cadence32_declaration(q,terminal,load(declared))
     directories=[S];frozen_inputs=B/'readbacks'/('captured-inputs-'+q['job_id'])
     if split_version:
         from Scripts.StructTrain.TimeLearner.closed_split_output import verify_closed
@@ -77,7 +114,7 @@ def run(request):
             Path(q['split_output']['terminal']['path']).parent==metadata,
             'cadence_data2_archive_split_binding_changed')
         directories.append(output)
-    if q['schema_version']in (2,3):
+    if q['schema_version']in (2,3,4):
         for row in rows:
             parent=Path(row['native_manifest']['path']).parent.parent.parent
             require(parent==output if split_version else parent.parent==B/'readbacks',
@@ -89,7 +126,7 @@ def run(request):
             1<=len(q['control_repositories'])<=4 and type(q['auxiliary_records'])is list,
             'cadence_data2_archive_frozen_input_declaration')
     local_floor=32*1024**3
-    if split_version:
+    if main_version:
         local_floor=q['minimum_local_free_bytes']
         require(type(local_floor)is int and local_floor>=(8 if B==Path('/media/user/Data/TimeLearnerRefactor')else 32)*1024**3 and
             type(q['maximum_control_pack_bytes'])is int and 4*1024**2<=q['maximum_control_pack_bytes']<=16*1024**2,
@@ -115,12 +152,16 @@ def run(request):
     log=(O/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
     before=_source_snapshot(A,q['actor_commit']);lease=data_lease=main_lease=None;done=threading.Event();errors=[];thread=None
     main=Reservations.open_existing(B/'resource-reservations.sqlite3')
+    if main_version:
+        capacity=main.inspect()['capacity']
+        require(capacity['slots']>=1 and q['memory_bytes']<=capacity['memory_bytes'] and
+            q['maximum_local_output_bytes']<=capacity['disk_bytes'],'cadence_data2_archive_unrepresentable_Main_demand')
     io_pool=Reservations(B/'closed-cadence-data2-io-20261201.sqlite3',capacity=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_local_output_bytes']))
     data_pool=Reservations(B/'closed-cadence-data2-volume-20261201.sqlite3',capacity=dict(disk_bytes=q['maximum_data_bytes']),disk_root=data)
     def guard():
         require(not errors and not(C/'cancel.request').exists(),'cadence_data2_archive_cancelled_or_guard_failed')
-        budget=main.inspect();extra_memory=0 if split_version and main_lease is not None else q['memory_bytes']
-        extra_disk=0 if split_version and main_lease is not None else q['maximum_local_output_bytes']
+        budget=main.inspect();extra_memory=0 if main_version and main_lease is not None else q['memory_bytes']
+        extra_disk=0 if main_version and main_lease is not None else q['maximum_local_output_bytes']
         require(budget['reserved']['memory_bytes']+extra_memory<=budget['capacity']['memory_bytes'] and
             budget['reserved']['disk_bytes']+extra_disk<=budget['capacity']['disk_bytes'],
             'cadence_data2_archive_combined_host_budget')
@@ -130,7 +171,7 @@ def run(request):
             (not cache.exists()or _allocated_output_bytes(cache)<=q['maximum_archive_bytes']+64*1024**2),
             'cadence_data2_archive_output_limit')
     try:
-        if q['schema_version']in (2,3):
+        if q['schema_version']in (2,3,4):
             from Scripts.StructTrain.TimeLearner.resource_reservations import ReservationError,coalesce_resource_requests
             require(type(q['maximum_wait_seconds'])is int and 0<q['maximum_wait_seconds']<=172800,
                 'cadence_data2_archive_wait_bound')
@@ -138,7 +179,7 @@ def run(request):
             while True:
                 require(not(C/'cancel.request').exists() and time.monotonic()-waiting<q['maximum_wait_seconds'],
                     'cadence_data2_archive_wait_budget_or_cancel')
-                if split_version:guard()
+                if main_version:guard()
                 try:
                     main_lease=main.reserve(q['job_id'],coalesce_resource_requests([
                         *[dict(path=str(p),access='read')for p in directories+[A,C]],dict(path=str(O),access='write'),
@@ -163,7 +204,7 @@ def run(request):
                     guard()
                 except BaseException as e:errors.append(str(e));_thread.interrupt_main();return
         thread=threading.Thread(target=watch,daemon=True);thread.start()
-        if q['schema_version']in (2,3):
+        if q['schema_version']in (2,3,4):
             frozen_inputs.mkdir();captured=[]
             for index,entry in enumerate(q['control_repositories']):
                 repository=Path(entry['path'])
@@ -172,7 +213,7 @@ def run(request):
                 require(actual==entry['commit'],'cadence_data2_archive_control_HEAD_changed')
                 subprocess.run(['git','-C',str(repository),'diff','--quiet','HEAD','--'],check=True,capture_output=True)
                 packed=subprocess.check_output(['git','-C',str(repository),'pack-objects','--revs','--stdout'],input=(actual+'\n').encode())
-                require(len(packed)<=(q['maximum_control_pack_bytes']if split_version else 4*1024**2),
+                require(len(packed)<=(q['maximum_control_pack_bytes']if main_version else 4*1024**2),
                     'cadence_data2_archive_control_pack_bound')
                 path=frozen_inputs/('control-'+str(index)+'.pack');path.write_bytes(packed)
                 captured.append(dict(role='exact_control_Git_pack',source=entry,file=file_record(path)))
@@ -202,6 +243,9 @@ def run(request):
             observed=inspect(p.parent);require(observed['all_processes_closed'],'cadence_data2_archive_live_child')
             units.append(dict(directory=str(p.parent),binding=observed['binding']))
         require(len(units)==32,'cadence_data2_archive_expected_bound_groups')
+        if cyclic_version:
+            require({Path(row['native_manifest']['path']).parent/'process/contained'for row in rows}==
+                {Path(unit['directory'])for unit in units},'cadence_data2_archive_cyclic32_unit_coverage')
         roots=[]
         for index,directory in enumerate(directories):
             inventory=snapshot(directory.parent,[directory.name])
@@ -224,14 +268,14 @@ def run(request):
             root=next(r for r in roots if native.is_relative_to(Path(r['directory'])))
             copy['native_member_prefix']=root['prefix']+'/'+native.relative_to(Path(root['directory'])).as_posix()
             catalogue_rows.append(copy)
-        catalogue=dict(kind='timelearner_closed_frozen_cadence_primary'if q['schema_version']==1 else'timelearner_closed_frozen_orders_primary',
+        catalogue=dict(kind='timelearner_closed_frozen_cadence_primary'if q['schema_version']in (1,4) else'timelearner_closed_frozen_orders_primary',
             schema_version=2,storage='explicit_Data2_schema2_objects',
             complete_conditions=len(rows),complete_observations=8*len(rows),logical_members=len(bundle['members']),objects=references,
             source_terminal=q['source_terminal'],source_training_outcome=terminal['original_training_outcome'],
-            model_revision=terminal['model_revision']if q['schema_version']==1 else q['model_revision'],rows=catalogue_rows,new_Train=False,new_Native_calls=0,
+            model_revision=terminal['model_revision']if q['schema_version']in (1,4) else q['model_revision'],rows=catalogue_rows,new_Train=False,new_Native_calls=0,
             independent_primary_reader_complete=False,temporal_figures_complete=False,scientific_verdict=None)
         write_json_record(O/'catalogue.json',catalogue,output_root=O);catalogue_reference=store(O/'catalogue.json',nas)
-        publication_root=nas/('experiments/2026-12-02'if split_version else'experiments/2026-12-01')
+        publication_root=nas/('experiments/2026-12-02'if main_version else'experiments/2026-12-01')
         publication_root.mkdir(parents=True,exist_ok=True)
         target=publication_root/(q['job_id']+'.json')
         published=write_json_record(target,catalogue,output_root=publication_root)['file']
