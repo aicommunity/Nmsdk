@@ -1,0 +1,31 @@
+{
+  "kind": "axone_idle_P4_wait_cancellation",
+  "schema_version": 1,
+  "cancelled_utc": "2026-12-02T12:30:41.251512+00:00",
+  "reason": "old_P4_source_retains_the_exact_known_leaking_coordinator_blob_0ae7a9e8",
+  "process_id": 10580,
+  "process_creation_utc": "2026-12-02T11:54:56.9284240Z",
+  "retained_kernel_handles_used": true,
+  "all_owned_processes_closed": true,
+  "original_state_and_launch_preserved": {
+    "launch.json": "7eedbd15393f036fd359ea410af85c3b7ed3a2888b1ff466f8a3d11720a37a6d",
+    "state.json": "1ec59eb6ca4d2d06b2d981fd5ad3631e5c725e450ed2c5d05bb16897b6fe449e",
+    "progress.json": "d90b7316aca62e5bf4c1153d208d02fa6004a6a76d5984ffe0c2fe34a3fafa5a"
+  },
+  "builds_started": false,
+  "models_executed": false,
+  "scientific_conditions_changed": false,
+  "P6_process_not_terminated": 10712,
+  "console_hosts": [
+    {
+      "ProcessId": 4452,
+      "ParentProcessId": 10580,
+      "ExecutablePath": "C:\\Windows\\system32\\conhost.exe",
+      "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0x4",
+      "creation_utc": "2026-12-02T11:54:56.9649880Z",
+      "creation_filetime": "134406860969649880"
+    }
+  ],
+  "explicit_console_cleanup": false,
+  "producer_sha256": "4e2437928b25b5cebbfa4a83e35763061ad63760997741afe2c78489319f7107"
+}
