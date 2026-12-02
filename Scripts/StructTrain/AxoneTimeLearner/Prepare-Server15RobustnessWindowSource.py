@@ -20,8 +20,6 @@ BRANCH='work/axone_timelearner/100-robustness-window-runner'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-INITIALIZER_COMMIT='07577eadec77aaabbd44e04a3a69f0231f58e59e'
-INITIALIZER_SHA='44ee67300bff97729cf711d96a0bfa191471117f0fdf18027ef753420d8b99fb'
 
 
 def need(value,reason):
@@ -58,7 +56,8 @@ def main():
         modules={m:git(ROOT,'ls-tree',a.root_commit,m).decode().split()[2] for m in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
         source=out/'source';names={SCRIPTS+n for n in ('robustness_batches.py','test_robustness_batches.py',
             'robustness_window_probe_worker.py','Prepare-Server15RobustnessWindowSource.py',
-            'framed_artifact_probe_worker.py','windows_owned_worker.py','Seal-Server15Attempt.py')}
+            'framed_artifact_probe_worker.py','windows_owned_worker.py','Seal-Server15Attempt.py',
+            'Initialize-Server15-reference-v3.ps1')}
         names.update(n for n in git(ROOT,'ls-tree','-r','--name-only',a.root_commit,'Scripts/StructTrain/TimeLearner').decode().splitlines() if n.endswith('.py'))
         names.add(BASE+'P7/all-spans-robustness-execution-source-v1/manifest.json')
         for span in (25,50,100,200,480):
@@ -78,12 +77,7 @@ def main():
                 records.append({'workspace_path':name,'repository_commit':head,'bytes':size,'sha256':sha(payload)})
             need(offset==len(raw),'P7_source_blob_trailing')
         need((source/SCRIPTS/'Prepare-Server15RobustnessWindowSource.py').read_bytes()==Path(__file__).read_bytes(),'P7_unpublished_source_preparer')
-        initializer=git(ROOT,'show',INITIALIZER_COMMIT+':'+SCRIPTS+'Initialize-Server15-reference-v2.ps1')
-        need(sha(initializer)==INITIALIZER_SHA,'P7_external_initializer_changed')
-        path=source/'ExternalControllers/Initialize-Server15-reference-v2.ps1';path.parent.mkdir();path.write_bytes(initializer)
-        helper=(source/SCRIPTS/'framed_artifact_probe_worker.py').read_bytes()
-        need(helper==git(ROOT,'show','724bbdd74b1a864dbddaf28a3d046d448c48d6f3:'+SCRIPTS+'framed_artifact_probe_worker.py'),
-             'P7_reused_service_cleanup_changed')
+        initializer=(source/SCRIPTS/'Initialize-Server15-reference-v3.ps1').read_bytes()
         batch=load('P7_batch_generator',source/SCRIPTS/'robustness_batches.py')
         first=batch.generate(source,out/'generated');second=batch.generate(source,out/'replay')
         need(first==second and len(first)==6,'P7_batch_source_not_reproducible')
@@ -99,7 +93,9 @@ def main():
             with owned.OwnedWorker(python=sys.executable,entry=source/SCRIPTS/'robustness_window_probe_worker.py',
                 arguments=['--action',action,'--source-root',str(source),'--artifact-root',str(artifacts),
                            '--sdk-root',str(sdk),'--root-commit',a.root_commit],output=out/(action+'-job'),
-                memory_bytes=512*1024**2,maximum_processes=8,maximum_wall_seconds=900 if action=='setup' else 180) as job:
+                memory_bytes=2*1024**3 if action in ('setup','object') else 512*1024**2,
+                maximum_processes=64 if action=='setup' else 32 if action=='object' else 8,
+                maximum_wall_seconds=900 if action=='setup' else 600 if action=='object' else 180) as job:
                 closed=job.wait()
             jobs.append(closed)
             need(closed['all_processes_closed'] is True and closed['execution']=='completed' and closed['validity']=='valid' and
@@ -114,7 +110,7 @@ def main():
         result.update(analysis_complete=True,source_sdk_prepared=True,source_sdk=str(sdk),native_object_compiled=True,
             native_sdk_linked=False,python_tests_passed=12,metadata_checks_passed=20,
             actual_source_batches_checked=phases[2]['metadata_probe']['actual_source_batches_checked'],
-            initializer={'source_root_commit':INITIALIZER_COMMIT,'sha256':INITIALIZER_SHA},
+            initializer={'source_root_commit':a.root_commit,'workspace_path':SCRIPTS+'Initialize-Server15-reference-v3.ps1','sha256':sha(initializer)},
             source_configs=6,module_commits=modules,service_phases=phases,
             batch_manifest=json.loads(first[BASE+'P7/window-batch-source-v1/manifest.json']),
             production_numerical_lock_touched=False,artifacts_directory=str(artifacts))

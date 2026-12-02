@@ -26,6 +26,18 @@ def file_record(path):
     return {'path':str(path),'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+def available_memory():
+    class Status(C.Structure):
+        _fields_=[('length',C.c_uint32),('load',C.c_uint32)]+[(name,C.c_uint64) for name in
+            ('total_physical','available_physical','total_pagefile','available_pagefile',
+             'total_virtual','available_virtual','available_extended_virtual')]
+    status=Status();status.length=C.sizeof(Status)
+    query=C.WinDLL('kernel32',use_last_error=True).GlobalMemoryStatusEx
+    query.argtypes=[C.POINTER(Status)];query.restype=C.c_int
+    need(bool(query(C.byref(status))),'P7_service_memory_query_failed')
+    return status.available_physical
+
+
 def argv(command):
     shell=C.WinDLL('shell32',use_last_error=True);count=C.c_int()
     parse=shell.CommandLineToArgvW;parse.argtypes=[C.c_wchar_p,C.POINTER(C.c_int)];parse.restype=C.POINTER(C.c_wchar_p)
@@ -46,11 +58,13 @@ def main():
     result={'kind':'axone_robustness_window_service_phase','schema_version':1,'action':a.action,'complete':False,
             'neuron_models_created':0,'scientific_windows_executed':0}
     try:
+        result['available_physical_memory_before_phase']=available_memory()
+        need(result['available_physical_memory_before_phase']>=4*1024**3,'P7_service_memory_reserve')
         environment=dict(os.environ,VSCMD_SKIP_SENDTELEMETRY='1',VSLANG='1033',PATH=str(QT/'bin')+';'+os.environ.get('PATH',''))
         if a.action=='setup':
             need(not artifacts.exists() and not sdk.exists(),'P7_source_setup_requires_fresh_paths');artifacts.mkdir(parents=True)
-            initializer=source/'ExternalControllers/Initialize-Server15-reference-v2.ps1'
-            need(hashlib.sha256(initializer.read_bytes()).hexdigest()=='44ee67300bff97729cf711d96a0bfa191471117f0fdf18027ef753420d8b99fb','P7_initializer_changed')
+            initializer=source/'Scripts/StructTrain/AxoneTimeLearner/Initialize-Server15-reference-v3.ps1'
+            result['initializer']=file_record(initializer)
             command=['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(initializer),
                 '-RootCommit',a.root_commit,'-RootBranch','work/axone_timelearner/100-robustness-window-runner',
                 '-ModuleWorkBranch','work/axone_timelearner/100-robustness-window-runner',
@@ -86,7 +100,7 @@ def main():
             command=['cmd.exe','/d','/c',str(batch)]
         with (artifacts/(a.action+'.stdout.log')).open('xb') as stdout,(artifacts/(a.action+'.stderr.log')).open('xb') as stderr:
             completed=subprocess.run(command,cwd=artifacts,env=environment,stdout=stdout,stderr=stderr,
-                timeout=750 if a.action=='setup' else 150,creationflags=subprocess.CREATE_NO_WINDOW)
+                timeout=750 if a.action=='setup' else 540 if a.action=='object' else 150,creationflags=subprocess.CREATE_NO_WINDOW)
         need(completed.returncode==0,'P7_'+a.action+'_phase_failed')
         if a.action=='setup':
             initialized=json.loads((artifacts/'sdk-source-evidence/initialization.json').read_bytes())
@@ -107,7 +121,9 @@ def main():
             result['native_object']=file_record(obj);result['native_sdk_linked']=False
         spec=importlib.util.spec_from_file_location('P7_service_cleanup',source/'Scripts/StructTrain/AxoneTimeLearner/framed_artifact_probe_worker.py')
         cleanup=importlib.util.module_from_spec(spec);spec.loader.exec_module(cleanup)
-        result['owned_service_cleanup']=cleanup.close_owned_compiler_helpers(source,allow_msvc=a.action in ('metadata','object'))
+        memory,processes=(2*1024**3,64) if a.action=='setup' else (2*1024**3,32) if a.action=='object' else (512*1024**2,8)
+        result['owned_service_cleanup']=cleanup.close_owned_compiler_helpers(source,allow_msvc=a.action in ('metadata','object'),
+            memory_bytes=memory,maximum_processes=processes)
         result['complete']=True
     except Exception:result['error']=traceback.format_exc()
     with (Path.cwd()/'phase-result.json').open('x',encoding='utf-8',newline='\n') as stream:json.dump(result,stream,indent=2);stream.write('\n')
