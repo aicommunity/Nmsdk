@@ -1,0 +1,276 @@
+{
+  "kind": "axone_P6_first_span_completed_observation",
+  "observed_utc": "2026-12-02T19:51:27.768958+00:00",
+  "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+  "accepted_span_ms": 25,
+  "accepted_cases": [
+    {
+      "case_id": "span25_uniform_managed",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-027-01\\pointer.archive.json",
+        "bytes": 1040,
+        "sha256": "e75a74e2b31f0e1b758c877413f9ad19de04445d4a88689afeea4cd6c0105526"
+      },
+      "native_manifest_sha256": "ba50895815510e1fbb2bb130724b2b01ec7416b6956a32f5b04eadec65bcd6d3",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-027-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "ddfb61722a9257b135330a60c4af81ba74f6b26418e10e8ed403fff527feaa3d"
+      },
+      "training_complete": true,
+      "classifier_accepted_before_test": true,
+      "diagnostic_evaluation": false,
+      "actual_evaluation_windows": 317,
+      "actual_samples": 9510317
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-029-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "99d59289debb32a86e2808b9293ccaf946b0b5efaf68051dbe6e7a5ed5f1ea8d"
+      },
+      "native_manifest_sha256": "be9b9748f862321e9b8da48c9027cf1fe7d5d8877750fdfbcd58adb62374a862",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-029-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "61c7207825b5a90848c9aaa04a6fb60ee0164e40b49f9c9a0b4636632b13d78c"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-028-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "1013660dc8c248efc707c2eabd0de7c25bb4ed75dab559515f64993bec84b0eb"
+      },
+      "native_manifest_sha256": "f49e8a9c1dab18602515f27b960abf338a7aea652c4e32648042cc1a668240cc",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-028-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "065140715e2c9bc96b0ea8e70282cac7a67601397db2ed1edd36f9633b3151a2"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-026-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "44abe7b5cf04989d58ff3ed68162793e248a7e83434a952782c6761de4eec6aa"
+      },
+      "native_manifest_sha256": "2a5eaa1ea0ba6d44424519192624f7141f9e09e85e94fe35e82a91f643921296",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-026-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "d9bf79220a5672b04aaa6f3c88f5caedde92054685f37bf24aa39d9e70d10453"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-025-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "46dcc7167e49b357982dedf71585d103426c0885e85566b071bf2cbdca2f43a8"
+      },
+      "native_manifest_sha256": "1bcc6406d5a7f7b6b340241767e6e3e3cf69045b598f7ee0c0c97f878bc789f6",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-025-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "577d0d656e3faeee85f2e367b27b38e8d184ab200cdff9d1ec8337d324692bff"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_hetero_managed",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-022-01\\pointer.archive.json",
+        "bytes": 1040,
+        "sha256": "8589f01499e612b1948fc1d44dae3b7c47474aa4f2e1d9ede4a4e178766cde41"
+      },
+      "native_manifest_sha256": "9bd7090b7d8fd9f275b3224d5192881b26655280e45602fce9d760fce949e463",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-022-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "fcaa81bd7646a484b1d84fec9bc1711cda34fc312016cfd90770c315f3a1f884"
+      },
+      "training_complete": true,
+      "classifier_accepted_before_test": true,
+      "diagnostic_evaluation": false,
+      "actual_evaluation_windows": 317,
+      "actual_samples": 9510317
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-024-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "d8a24c845b468878fe3e591815290d4d9c3c6ea480e72381c1e7ed3e2ebba370"
+      },
+      "native_manifest_sha256": "0171f0a039627d1b543d58fc0f6fa9d7479a42aba6e0a13d8a1a2715d87c6fb3",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-024-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "f62cf4a18f8587c9dbca8e1b9bd8691f1bc6cfa9704cccea3afb8dc9423dff98"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-023-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "ad01264478d178bc8f788b36d45fca2590eae56f704dfa65088694a4f01cb38c"
+      },
+      "native_manifest_sha256": "81317851d952905e25034300316d093ec3d9eaddc883a5c57cb3bf23bde47caf",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-023-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "c8cf7d266bb86255bc452d2ce4c04b64f55b9e7c42263b9bbbea6367d8adb03d"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-021-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "d2051e626ffd719c2d99b037398733832d407fdff190a9c83dcb16d03ed9614e"
+      },
+      "native_manifest_sha256": "5f167fa2c57aa989815a39dc06f1c794db1bb52086a016f483ae1aa0b2376aca",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-021-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "c9c3b5b926618c0cb5959c5990d8ce7e7504689412a439d0dcb0f888b202bd37"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    },
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "span_ms": 25,
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-020-01\\pointer.archive.json",
+        "bytes": 1039,
+        "sha256": "4c8c8e548855e1675324d98804df8ff98963f82cf575bd961f6898d0b19043b4"
+      },
+      "native_manifest_sha256": "8ad8acfcc569c028d450af3a78d245e7468cdca8f16f259d1447e959a24e99fa",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-020-01-analysis-01\\pointer.archive.json",
+        "bytes": 804,
+        "sha256": "19ffe39d44a670f39cb3078e70c8172b1025619c0869213d9f14018f7e42fe98"
+      },
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283
+    }
+  ],
+  "actual_windows": 2898,
+  "actual_samples": 86942898,
+  "evaluation_matrix_complete": false,
+  "new_group_stage": "native-span50",
+  "current_native_processes": [
+    {
+      "ProcessId": 15496,
+      "ParentProcessId": 9120,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652314)/"
+    },
+    {
+      "ProcessId": 6332,
+      "ParentProcessId": 2320,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652321)/"
+    },
+    {
+      "ProcessId": 8360,
+      "ParentProcessId": 5408,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652341)/"
+    },
+    {
+      "ProcessId": 2520,
+      "ParentProcessId": 11548,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652420)/"
+    },
+    {
+      "ProcessId": 11020,
+      "ParentProcessId": 9560,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652425)/"
+    },
+    {
+      "ProcessId": 10948,
+      "ParentProcessId": 7544,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652451)/"
+    },
+    {
+      "ProcessId": 9892,
+      "ParentProcessId": 16976,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652513)/"
+    },
+    {
+      "ProcessId": 3312,
+      "ParentProcessId": 6640,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652515)/"
+    },
+    {
+      "ProcessId": 7484,
+      "ParentProcessId": 2380,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652529)/"
+    },
+    {
+      "ProcessId": 5508,
+      "ParentProcessId": 16788,
+      "Name": "Test_PulseLib_StorageComponents.exe",
+      "CreationDate": "/Date(1796240652537)/"
+    }
+  ],
+  "first_group_native_replayed": false,
+  "snapshot_is_not_final_all_fifty_acceptance": true
+}
