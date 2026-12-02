@@ -11,7 +11,15 @@ param(
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
 if($RootCommit -ne '696fc1a72bd6e5be97ed305c82c7c4689e32df1d'){throw 'Qualified P4 scientific source required'}
-$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-04"
+$control='C:\Projects\nmsdk-axone-control';$output="$control\main-group-matrix-control-06"
+$p6LaunchPath="$control\lineage-evaluation-v5-matrix-control-01\launch.json"
+if((Get-FileHash -LiteralPath $p6LaunchPath).Hash -ne $P6LaunchSha256){throw 'Published P6 v5 launch changed'}
+$p6Launch=Get-Content -LiteralPath $p6LaunchPath -Raw|ConvertFrom-Json
+if($p6Launch.kind -ne 'axone_lineage_evaluation_matrix_launch' -or
+   $p6Launch.root_commit -ne $P6ExecutionRootCommit -or
+   $p6Launch.control_root_commit -ne '5a7068e2e8954cc627474e32cb85e2cb02e809a8'){
+    throw 'Published source-bound P6 v5 launch required'
+}
 $producer=Join-Path $PSScriptRoot 'Resume-Server15MainGroupMatrix.ps1'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $preparation=Get-Content -LiteralPath (Join-Path (Split-Path $source) 'result.json') -Raw|ConvertFrom-Json
@@ -27,6 +35,19 @@ if($old.finished -ne $true -or $old.complete -ne $false -or $old.training_matrix
    $old.root_commit -ne 'dc62491351152e4562af6eca54f111a27b114461' -or $old.process_id -ne 6236){throw 'Prior grouped P4 controller not terminal'}
 $oldProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=6236'
 if($oldProcess -and $oldProcess.CreationDate.ToUniversalTime().ToString('o') -eq '2026-12-01T18:46:42.1022780Z'){throw 'Prior grouped P4 controller still live'}
+foreach($number in @('03','04','05')){
+    $prior="$control\main-group-matrix-control-$number"
+    $owner=Get-Content -LiteralPath "$prior\launch.json" -Raw|ConvertFrom-Json
+    $terminal=Get-Content -LiteralPath "$prior\state.json" -Raw|ConvertFrom-Json
+    if($owner.root_commit -ne $RootCommit -or $terminal.root_commit -ne $RootCommit -or
+       $owner.process_id -ne $terminal.process_id -or $terminal.finished -ne $true -or
+       $terminal.complete -ne $false -or $terminal.training_matrix_complete -ne $false -or
+       $terminal.error -ne 'P6 predecessor not complete; no P4 work started'){
+        throw 'Retain the closed negative P4 predecessors'
+    }
+    $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.process_id)"
+    if($process -and $process.CreationDate.ToUniversalTime().ToString('o') -eq $owner.process_creation_utc){throw 'Prior P4 predecessor still live'}
+}
 if(Test-Path -LiteralPath $output){throw 'Fresh main matrix controller namespace required'}
 foreach($item in @(@{path=$producer;sha=$ControllerSha256},
     @{path="$control\Seal-Server15Attempt-main-group-matrix-control-v2.py";sha=$SealSha256},
