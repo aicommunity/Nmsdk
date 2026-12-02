@@ -1,0 +1,28 @@
+{
+  "kind": "axone_P7_full_sdk_memory_refusal_receipt",
+  "schema_version": 1,
+  "root_commit": "950e60e72bb31e5cc81c29619782498393195a8d",
+  "analysis_complete": false,
+  "source_setup_accepted": true,
+  "configure_started": false,
+  "compile_started": false,
+  "models_executed": false,
+  "reason": "The accepted setup was retained, but the next phase did not meet the declared 14 GiB available-memory admission.",
+  "source_sdk": "C:\\Projects\\nmsdk-axone-sdks\\950e60e7",
+  "setup_pointer": "Seals/prepare-950e60e7-01/pointer.archive.json",
+  "setup_pointer_manifest_sha256": "41b0791c9cc3e125609ab59fdb670d9c305fbfc163c83b99844aecb34ee9fd7d",
+  "service_job": {
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "all_processes_closed": true,
+    "descendants_terminated": false
+  },
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7-full-sdk-950e60e7-memory-02\\pointer.archive.json",
+  "pointer_sha256": "83597ebb03eb17ba667e1429e32056eafa92e5cd365084b9613133594f5e5c4f",
+  "manifest_sha256": "6c1f653a06d37f1e0ea7a5043f6ce342c5490537edd2ce94db781fdf5f74c238",
+  "file_count": 850,
+  "total_bytes": 7065059,
+  "readback_verified": true,
+  "observed_utc": "2026-12-02T04:51:01.808741+00:00"
+}
