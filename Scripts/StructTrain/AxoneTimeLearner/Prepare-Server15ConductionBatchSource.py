@@ -35,20 +35,22 @@ def module(name,path):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--mode',choices=('generate','qualify'),required=True)
+    p.add_argument('--source-branch',default=BRANCH)
     a=p.parse_args();sys.dont_write_bytecode=True
     need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'server15_exact_source_required')
+    need(re.fullmatch(r'work/axone_timelearner/[0-9]+-[a-z0-9-]+',a.source_branch),'conduction_source_branch_scope')
     os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',
         GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     out=a.output.resolve();need(out.is_relative_to(CONTROL) and not out.exists(),'fresh_conduction_batch_source_output');out.mkdir()
     result=dict(kind='axone_conduction_matrix_source_preparation',schema_version=1,analysis_complete=False,
-        mode=a.mode,root_commit=a.root_commit,producer_sha256=sha(Path(__file__).read_bytes()),models_executed=False,
+        mode=a.mode,root_commit=a.root_commit,source_branch=a.source_branch,producer_sha256=sha(Path(__file__).read_bytes()),models_executed=False,
         cpp_compiled=False,actual_metadata_admission_executed=False,actual_ten_worker_control_executed=False,
         conduction_matrix_executed=False,new_raw_CSV_analyses=0,unit_tests=0)
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
-        git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+BRANCH)
+        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.source_branch)
+        git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.source_branch)
         modules={n:git(ROOT,'ls-tree',a.root_commit,n).decode().split()[2] for n in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
-        for n in modules:git(ROOT/n,'fetch','--quiet','--no-recurse-submodules','origin',BRANCH)
+        for n in modules:git(ROOT/n,'fetch','--quiet','--no-recurse-submodules','origin',a.source_branch)
         source=out/'source';source.mkdir()
         raw=git(ROOT,'show',a.root_commit+':'+SCRIPTS+'conduction_operating_envelope.py')
         path=source/SCRIPTS/'conduction_operating_envelope.py';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
