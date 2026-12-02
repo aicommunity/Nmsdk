@@ -93,16 +93,23 @@ def recipe(load, shared_records, shard_index, selected=None):
     need(type(shared_records) is list and len({r['workspace_path'] for r in shared_records}) == len(shared_records)
          and {r['workspace_path'] for r in shared_records} == set(OWN), 'exact_code_dependency_inventory')
     refs.update({r['workspace_path']: r for r in shared_records})
+    documents = {}
 
     def declared(ref):
         name = ref['workspace_path']
         need(type(name) is str and name.startswith(BASE) and '..' not in name.split('/') and '\\' not in name, 'source_member_path')
+        if name in documents:
+            previous, value = documents[name]
+            need(previous == ref, 'inconsistent_source_reference')
+            return value
         raw = load(name)
         need(b'\r' not in raw and record(name, raw) == ref, 'source_member_bytes')
         value = canonical_record(name, raw)
         need(name not in refs or refs[name] == value, 'inconsistent_source_record')
         refs[name] = value
-        return json.loads(raw)
+        value = json.loads(raw)
+        documents[name] = (dict(ref), value)
+        return value
 
     ids = []
     for task in shards[shard_index]['tasks']:

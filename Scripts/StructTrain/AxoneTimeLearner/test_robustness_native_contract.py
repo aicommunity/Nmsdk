@@ -61,6 +61,24 @@ class NativeRecipes(unittest.TestCase):
             conditions = {r['workspace_path'] for r in recipe['source_records'] if r['workspace_path'].startswith(p.OUTPUT+'conditions/')}
             self.assertEqual(conditions, {p.OUTPUT+'conditions/'+case+'.json' for case in recipe['bound_condition_ids']})
 
+    def test_shared_scientific_sources_are_read_once_per_recipe(self):
+        calls = {}
+        actual = loader(self.files)
+        def load(name):
+            calls[name] = calls.get(name, 0)+1
+            return actual(name)
+        p.recipe(load, self.shared, 0)
+        self.assertTrue(all(count == 1 for name, count in calls.items() if not name.startswith(p.OUTPUT+'shards/')))
+        self.assertEqual(calls[self.condition['corpus_record']['workspace_path']], 1)
+
+    def test_repeated_path_with_changed_reference_is_refused_even_when_cached(self):
+        selected = deepcopy(self.selection);files = dict(self.files)
+        task = selected[1][0]['tasks'][1];name = task['record']['workspace_path']
+        value = json.loads(files[name]);value['corpus_record']['sha256'] = '0'*64
+        files[name] = binding.encode(value);task['record'] = binding.record(name, files[name])
+        with self.assertRaisesRegex(ValueError, 'inconsistent_source_reference'):
+            p.recipe(loader(files), self.shared, 0, selected)
+
     def test_all_selector_shards_and_exact_code_are_declared(self):
         for recipe in self.recipes:
             refs = {r['workspace_path']: r for r in recipe['source_records']}

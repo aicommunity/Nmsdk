@@ -73,7 +73,7 @@ capacity_policy и external_data_inputs. Применяются прежние �
 
 Новый исходный протокол — Bin/Configs/SpikeSamples/StructTrain/
 AxoneTimeLearner/protocols/P7-native-contract-source-v1.json.
-Предусмотрены102 проверки:80 регрессий reader/привязки и22 новых.
+Предусмотрены104 проверки:80 регрессий reader/привязки и24 новых.
 Новые проверки создают все66 контрактов16740 задач в памяти теста,
 проверяют ограничения и dependencies, новый выбор Native, сохранение
 старых типов, отказы при подменах, внешний ввод и запрет обхода

@@ -103,7 +103,7 @@ def main():
         protocol = json.loads((source/PROTOCOL).read_bytes())
         profile = protocol['service_profile']
         need(protocol['kind'] == 'axone_robustness_native_contract_source_protocol' and
-             protocol['expected_unit_tests'] == 102 and protocol['model_execution_allowed'] is False and
+             protocol['expected_unit_tests'] == 104 and protocol['model_execution_allowed'] is False and
              profile == {'memory_bytes': 1024**3, 'maximum_processes': 16, 'maximum_wall_seconds': 600}, 'P7_batch_source_profile')
         before = {p.relative_to(source).as_posix(): sha(p.read_bytes()) for p in source.rglob('*') if p.is_file()}
         sys.path.insert(0, str(source))
