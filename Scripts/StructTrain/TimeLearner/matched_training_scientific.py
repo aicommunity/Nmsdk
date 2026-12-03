@@ -88,8 +88,11 @@ def run(request):
         expected = set('TimeLearnerMatchedTraining.'+topology+normalization+role
                        for topology in ('Classic', 'Branch') for normalization in ('Ns', 'Rs')
                        for role in ('Legacy', 'Native'))
+        regressions = {'TimeLearnerMatchedTraining.ClassicNsNativeClosedExport',
+                       'TimeLearnerMatchedTraining.BranchRsNativeClosedExport'}
         require(0 < len(q['test_ids']) <= 8 and len(q['test_ids']) == len(set(q['test_ids'])) and
-                set(q['test_ids']) <= expected, 'matched_training_declared_roles')
+                (set(q['test_ids']) <= expected or set(q['test_ids']) <= regressions),
+                'matched_training_declared_roles')
         require(shutil.disk_usage(W).free >= 32*1024**3+q['maximum_primary_bytes'],
                 'matched_training_initial_primary_capacity')
         pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
