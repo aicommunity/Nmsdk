@@ -37,6 +37,7 @@ def run(request):
     from Scripts.StructTrain.TimeLearner.native_test_environment import ARTIFACT_ENVIRONMENT
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
     from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    from Scripts.StructTrain.TimeLearner.candidate_window_archive_evidence import audit_candidate_window_recovery_archive
     from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
     pool = disk = lease = dl = thread = None
     stop = threading.Event()
@@ -154,7 +155,8 @@ def run(request):
             require(len(reports) == 1, 'matched_training_result_inventory')
             report_path = reports[0]
             result = load(report_path)
-            native_role = case.endswith('Native')
+            regression = case.endswith('NativeClosedExport')
+            native_role = case.endswith('Native') or regression
             require(result['role'] == ('native_service' if native_role else 'ordinary_legacy_dispatch') and
                     result['recognition_assessed'] is False and result['scientific_verdict'] is None,
                     'matched_training_role_or_verdict_changed')
@@ -162,8 +164,21 @@ def run(request):
                 result_file=file_record(report_path), result=result, all_processes_closed=True)
             if native_role:
                 row['physical_DATA_audit'] = audit_physical_model_data(load(report_path.parent/'native-physical-data.json'))
+                summary = load(report_path.parent/'native-summary.json')
+                archive = load(report_path.parent/'native-measurement-archive.json')
+                row['native_history_audit'] = audit_candidate_window_recovery_archive(archive,
+                    load(report_path.parent/'configuration.json'), runtime_plan=summary['runtime_plan'],
+                    external_resolver=lambda relative: (report_path.parent/relative).read_bytes())
+                require(summary['actual_model_revision'] == result['physical_model_revision'] and
+                        summary['outcome'] == result['training_status'], 'matched_training_summary_result_mismatch')
+                scope = load(report_path.parent/'native-export-scope.json')
+                require(scope['controller_version_property'] == result['controller_version_property'] == 1 and
+                        scope['configured_V2_execution'] is False and scope['portable_learned_state'] is False and
+                        scope['native_service_measurement_archive'] is True and scope['controller_checkpoint'] is False,
+                        'matched_training_export_scope_mismatch')
+            row['scientific_Train'] = not regression
             results.append(row)
-            write(case+'-accepted-Train-observations.json', row)
+            write(case+('-accepted-closed-export-regression.json' if regression else '-accepted-Train-observations.json'), row)
             guard()
         require(_source_snapshot(S, q['sdk_root_commit']) == before and
                 _source_snapshot(A, q['actor_commit']) == actor_before, 'matched_training_frozen_sources_changed')
