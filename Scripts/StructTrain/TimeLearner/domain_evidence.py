@@ -17,7 +17,7 @@ from typing import Any
 from .model_identity import canonical_model_sha256
 from .native_evidence import EvidenceError, count, load, number, require
 
-AUDITOR_VERSION = 1
+AUDITOR_VERSION = 2
 
 CAPACITANCE_FIELDS = {'requested_capacitance', 'effective_capacitance',
                       'capacitance_state', 'capacitance_storage_images'}
@@ -93,8 +93,8 @@ def _property(node: dict, name: str) -> Any:
 def _audit(record: dict, allow_legacy: bool) -> dict:
     require(record.get("kind") == "native_resistance_domain_evidence", "unknown_domain_kind")
     version = record.get("schema_version")
-    require(type(version) is int and version in (1, 2, 3), "unknown_domain_schema")
-    require(version == 3 or not CAPACITANCE_FIELDS.intersection(record), "unversioned_domain_capacitance")
+    require(type(version) is int and version in (1, 2, 3, 4), "unknown_domain_schema")
+    require(version in (3, 4) or not CAPACITANCE_FIELDS.intersection(record), "unversioned_domain_capacitance")
     status = record["status"]
     require(status in {"available", "unavailable", "unsupported", "failed"}, "unknown_domain_status")
     if version == 1:
@@ -102,12 +102,13 @@ def _audit(record: dict, allow_legacy: bool) -> dict:
         return {"auditor_version": AUDITOR_VERSION, "schema_version": 1,
                 "physics_verified": False, "reason": "legacy_domain_has_no_physical_preview",
                 "evaluation_verdict": None}
-    capacitance_verified = _capacitance_context(record) if version == 3 else None
+    has_capacitance = version == 3 or (version == 4 and bool(CAPACITANCE_FIELDS.intersection(record)))
+    capacitance_verified = _capacitance_context(record) if has_capacitance else None
     require(type(record["model_may_have_changed"]) is bool, "invalid_model_change_flag")
     if status != "available":
         return {"auditor_version": AUDITOR_VERSION, "schema_version": version,
                 "physics_verified": False, "reason": "domain_not_available:" + status,
-                **({'capacitance_verified': capacitance_verified} if version == 3 else {}),
+                **({'capacitance_verified': capacitance_verified} if has_capacitance else {}),
                 "evaluation_verdict": None}
     require(record["model_may_have_changed"] is False, "domain_changed_live_model")
     model = record["preview_model"]
@@ -139,17 +140,25 @@ def _audit(record: dict, allow_legacy: bool) -> dict:
         return bindings.get(path + ":" + name, [])
 
     controls: dict[str, set[int]] = {}
+    fixed_controls: set[str] = set()
     for control in record["controls"]:
+        require(type(control) is dict and set(control) == {'synapse_path', 'input_indices'} |
+                ({'fixed_resistance'} if version == 4 else set()), 'invalid_domain_control_fields')
         path = "$." + control["synapse_path"]
         owners = [count(value) for value in control["input_indices"]]
         require(path in nodes and path not in controls and bool(owners) and len(set(owners)) == len(owners)
                 and max(owners) < len(geometry), "invalid_domain_control")
         controls[path] = set(owners)
+        if version == 4:
+            require(type(control['fixed_resistance']) is bool, 'invalid_domain_fixed_constraint')
+            if control['fixed_resistance']:fixed_controls.add(path)
     for owner, item in enumerate(geometry):
         path = f"$.Dendrite{1 if record['branch'] else owner + 1}_{item['length']}.ExcSynapse1"
         require(owner in controls.get(path, set()) and
                 _property(nodes[path], "Resistance") == item["resistance"], "excitation_control_mismatch")
-    locked = any(index in owners and len(owners) > 1 for owners in controls.values())
+    require(version != 4 or bool(fixed_controls), 'missing_domain_fixed_constraint')
+    locked = any(index in owners and (len(owners) > 1 or path in fixed_controls)
+                 for path, owners in controls.items())
     require(record["locked_by_shared_bank"] is locked, "shared_bank_lock_mismatch")
 
     def conductance(path: str) -> float:
@@ -245,7 +254,7 @@ def _audit(record: dict, allow_legacy: bool) -> dict:
     require(_same(record["minimum_resistance"], lower) and _same(record["maximum_resistance"], upper),
             "domain_endpoint_mismatch")
     return {"auditor_version": AUDITOR_VERSION, "schema_version": version, "physics_verified": True,
-            **({'capacitance_verified': capacitance_verified} if version == 3 else {}),
+            **({'capacitance_verified': capacitance_verified} if has_capacitance else {}),
             "preview_model_revision": record["preview_model_revision"], "controlled_channels": len(expected),
             "minimum_resistance": lower, "maximum_resistance": upper, "evaluation_verdict": None}
 

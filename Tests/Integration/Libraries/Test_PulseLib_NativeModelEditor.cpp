@@ -22,6 +22,7 @@
 #include "TimeLearner/NativeRecognitionObservationValidation.h"
 #include "TimeLearner/NativeThresholdSupport.h"
 #include "TimeLearner/NativeTrainingBindings.h"
+#include "TimeLearner/NativeModelOwner.h"
 #include "TimeLearner/NativePostTuneBoundary.h"
 #include "TimeLearner/NativeFinalizationBoundary.h"
 #include "TimeLearner/NativeMeasuredTrainingBoundary.h"
@@ -7278,3 +7279,162 @@ TEST(NativeTrainingFrequencyContext,BranchN1At2000Capture){LiveTrainingFrequency
 TEST(NativeTrainingFrequencyContext,BranchN1At2000Search){LiveTrainingFrequencyContext<NNeuronTimeLearnerBranch>(2000,1,true);}
 TEST(NativeTrainingFrequencyContext,BranchN1At20000Capture){LiveTrainingFrequencyContext<NNeuronTimeLearnerBranch>(20000,1,false);}
 TEST(NativeTrainingFrequencyContext,BranchN1At20000Search){LiveTrainingFrequencyContext<NNeuronTimeLearnerBranch>(20000,1,true);}
+
+// A8-H1: ordinary factory defaults create the legacy graph before native
+// adoption. Do not patch inhibition flags after the first model tick.
+template<class Base,int NextOverride,int Delta> class MixedInhibitionDefaults : public Base {
+public:
+    MixedInhibitionDefaults* New(void) override {return new MixedInhibitionDefaults;}
+protected:
+    bool ADefault(void) override {
+        Base::ADefault();this->ControllerVersion=1;this->IsNeedToTrain=false;
+        this->EnableNextSegmentInhibition=true;this->EnableSegExcInh=true;
+        this->SegExcInhDelta=Delta;this->SegExcInhAlpha=2.;
+        if constexpr(std::is_base_of_v<NNeuronTimeLearnerBranch,Base>)this->NextSegInhResistance=double(NextOverride);
+        return true;
+    }
+};
+template<class Learner> void PrepareMixedInhibitionSource(EditingRig<Learner>& rig)
+{
+    auto dataset=rig.learner->template GetComponentL<NDatasetMatrix>("DatasetMatrix",true);ASSERT_TRUE(dataset);
+    dataset->NumSamples=1;dataset->NumFeatures=1;dataset->MaxSpikesPerFeature=int(rig.inputCount);
+    dataset->AdvanceSampleAfterBurst=false;dataset->Iteration=0;dataset->StateGeneration=0;
+    AssignNativeTarget(*dataset,rig.learner->InputPattern.GetData());
+    rig.source=dataset->template GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(rig.source);
+    rig.ports={{&rig.source->Output,"burst"}};
+}
+template<class Base,int NextOverride=20000000,int Delta=3> void MixedInhibitionOwnership(unsigned frequency,int normalization)
+{
+    using Owner=MixedInhibitionDefaults<Base,NextOverride,Delta>;
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();
+    const bool branch=std::is_base_of_v<NNeuronTimeLearnerBranch,Base>;
+    const std::string image=std::string("H1_")+(branch?"Branch":"Classic")+"_"+std::to_string(NextOverride)+"_"+std::to_string(Delta);
+    if(!core.storage->CheckClass(image))core.storage->AddClass(new UComponentFactoryMethod(core.storage,
+        +[]()->UComponent*{return new Owner;},image),image);
+    EditingRig<Owner> rig(frequency,normalization,"mixed_ownership_"+image,false,2,false,2,1,false,image);
+    ASSERT_NO_FATAL_FAILURE(PrepareMixedInhibitionSource(rig));
+    auto values=rig.learner->ReadNativeParameters();ASSERT_EQ(values.size(),2u);
+    const auto resistance=[&](int offset) {
+        auto synapse=rig.neuron->template GetComponentL<NPulseSynapseCommon>(
+            "Dendrite1_"+std::to_string(values[0].length+offset)+".InhSynapse1",true);
+        if(!synapse)throw std::runtime_error("H1_missing_physical_inhibition");return synapse->Resistance.GetData();
+    };
+    const double initialNext=resistance(1),initialSeg=resistance(Delta),initialRs=values[0].resistance;
+    ASSERT_DOUBLE_EQ(initialSeg,initialRs/2.);
+    if(branch && Delta!=1)ASSERT_DOUBLE_EQ(initialNext,NextOverride>0?double(NextOverride):rig.learner->SynapseResistanceBase.GetData());
+    auto probe=rig.Probe(0,nullptr,nullptr,PeakSelectionPolicy::AssignedBurstWave,true);
+    ASSERT_EQ(probe.status,NativeProbeStatus::Completed)<<QJsonDocument(EncodeNativeProbeEvidence(probe)).toJson().toStdString();
+    if(normalization==1) {
+        const auto domain=rig.learner->AssessNativeResistanceDomain(values,0);
+        ASSERT_EQ(domain.status,ResistanceDomainStatus::Available)<<domain.reason;
+        bool nextControlled=false,segmentControlled=false;
+        for(const auto& control:domain.controls)if(std::find(control.inputIndices.begin(),control.inputIndices.end(),0)!=control.inputIndices.end()) {
+            nextControlled|=control.synapsePath=="Dendrite1_3.InhSynapse1";
+            segmentControlled|=control.synapsePath=="Dendrite1_"+std::to_string(2+Delta)+".InhSynapse1";
+        }
+        EXPECT_EQ(nextControlled,!branch || Delta==1);EXPECT_TRUE(segmentControlled);
+        Artifact(rig.name+"_domain.json",QJsonDocument(EncodeResistanceDomainAssessment(domain)).toJson());
+    }
+    values[0].resistance=initialRs/2.;if(normalization==0)values[0].synapses=2;
+    const auto edit=rig.learner->ApplyNativeParameters(values);ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
+    rig.neuron=rig.learner->template GetComponentL<NPulseNeuron>("Neuron",true);
+    const double expectedNext=branch && Delta!=1?initialNext:initialNext/2.;
+    EXPECT_DOUBLE_EQ(resistance(1),expectedNext);EXPECT_DOUBLE_EQ(resistance(Delta),initialSeg/2.);
+    Artifact(rig.name+"_actual_resistances.json",QJsonDocument(QJsonObject{
+        {"tip_before",initialRs},{"tip_after",values[0].resistance},{"nextseg_before",initialNext},
+        {"nextseg_after",resistance(1)},{"segei_before",initialSeg},{"segei_after",resistance(Delta)}}).toJson());
+    probe=rig.Probe(0,nullptr,nullptr,PeakSelectionPolicy::AssignedBurstWave,true);ASSERT_EQ(probe.status,NativeProbeStatus::Completed)<<QJsonDocument(EncodeNativeProbeEvidence(probe)).toJson().toStdString();
+    // Both destinations move through native growth, with the same ownership.
+    values[0].length=4;
+    const auto growth=rig.learner->ApplyNativeParameters(values);ASSERT_EQ(growth.status,NativeEditStatus::Applied)<<growth.reason;
+    rig.neuron=rig.learner->template GetComponentL<NPulseNeuron>("Neuron",true);
+    EXPECT_DOUBLE_EQ(resistance(1),expectedNext);EXPECT_DOUBLE_EQ(resistance(Delta),initialSeg/2.);
+    probe=rig.Probe(0,nullptr,nullptr,PeakSelectionPolicy::AssignedBurstWave,true);ASSERT_EQ(probe.status,NativeProbeStatus::Completed)<<QJsonDocument(EncodeNativeProbeEvidence(probe)).toJson().toStdString();
+}
+TEST(NativeInhibitionOwnership,ClassicRsBoth2000){MixedInhibitionOwnership<NNeuronTimeLearner>(2000,1);}
+TEST(NativeInhibitionOwnership,BranchRsBothFixedOverride2000){MixedInhibitionOwnership<NNeuronTimeLearnerBranch>(2000,1);}
+TEST(NativeInhibitionOwnership,BranchRsBothDefault2000){MixedInhibitionOwnership<NNeuronTimeLearnerBranch,0>(2000,1);}
+TEST(NativeInhibitionOwnership,BranchNsBoth2000){MixedInhibitionOwnership<NNeuronTimeLearnerBranch>(2000,0);}
+TEST(NativeInhibitionOwnership,BranchRsBoth20000){MixedInhibitionOwnership<NNeuronTimeLearnerBranch>(20000,1);}
+TEST(NativeInhibitionOwnership,BranchRsDelta1Priority2000){MixedInhibitionOwnership<NNeuronTimeLearnerBranch,20000000,1>(2000,1);}
+
+TEST(NativeInhibitionOwnership,BranchSharedBankConflictingPolicy)
+{
+    EditingRig<NNeuronTimeLearnerBranch> rig(2000,1,"mixed_shared_bank",false,2,true);
+    NativeEditSpec policy;policy.normalization=Normalization::TipResistance;policy.maximumCableLength=8;
+    auto spec=DescribeNativeLearnerModel(*rig.learner,true,policy.normalization,rig.learner->DendriteLength.GetData(),policy);
+    spec.schemaVersion=3;spec.allocatedCableLengths.clear();const auto resistance=*spec.inputs[0].resistance/2.;
+    spec.editPolicy.inhibition={{1,2,resistance,NativeInhibitionResistancePolicy::Fixed,0.},
+        {0,1,resistance,NativeInhibitionResistancePolicy::FollowInputRatio,.5}};
+    const auto built=rig.learner->ConstructNativeModel(spec);ASSERT_EQ(built.status,NativeModelBuildStatus::Constructed)<<built.reason;
+    rig.model->Init();rig.model->Reset();rig.neuron=rig.learner->GetComponentL<NPulseNeuron>("Neuron",true);
+    rig.source=rig.learner->GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);rig.ports={{&rig.source->Output,"burst"}};
+    const auto probe=rig.Probe();ASSERT_EQ(probe.status,NativeProbeStatus::Completed)<<QJsonDocument(EncodeNativeProbeEvidence(probe)).toJson().toStdString();
+    auto values=rig.learner->ReadNativeParameters();const auto before=rig.Revision();
+    const auto domain=rig.learner->AssessNativeResistanceDomain(values,0);ASSERT_EQ(domain.status,ResistanceDomainStatus::Available)<<domain.reason;
+    EXPECT_TRUE(domain.lockedBySharedBank);EXPECT_DOUBLE_EQ(domain.minimumResistance,values[0].resistance);EXPECT_DOUBLE_EQ(domain.maximumResistance,values[0].resistance);
+    values[0].resistance/=2.;const auto rejected=rig.learner->ApplyNativeParameters(values);
+    EXPECT_EQ(rejected.status,NativeEditStatus::Rejected);EXPECT_FALSE(rejected.modelMayHaveChanged);EXPECT_EQ(rig.Revision(),before);
+    Artifact(rig.name+"_domain.json",QJsonDocument(EncodeResistanceDomainAssessment(domain)).toJson());
+}
+
+TEST(NativeInhibitionOwnership,MixedPolicyRoundtrip)
+{
+    EditingRig<NNeuronTimeLearnerBranch> rig(2000,1,"mixed_policy_roundtrip",false,2,true);
+    NativeEditSpec policy;policy.normalization=Normalization::TipResistance;policy.maximumCableLength=8;
+    auto spec=DescribeNativeLearnerModel(*rig.learner,true,policy.normalization,rig.learner->DendriteLength.GetData(),policy);
+    spec.schemaVersion=3;spec.allocatedCableLengths.clear();
+    spec.editPolicy.inhibition={{0,1,20.e6,NativeInhibitionResistancePolicy::Fixed,0.},
+        {0,3,*spec.inputs[0].resistance/2.,NativeInhibitionResistancePolicy::FollowInputRatio,.5}};
+    const auto wire=EncodeNativeModelSpec(spec);EXPECT_EQ(EncodeNativeModelSpec(DecodeNativeModelSpec(wire)),wire);
+    for(unsigned version:{1u,2u})for(bool scaled:{false,true}) {
+        auto legacy=spec;legacy.schemaVersion=version;legacy.scaleInhibitionWithInput=scaled;
+        legacy.initialThreshold=version==2?std::optional<double>(1.):std::nullopt;
+        for(auto& rule:legacy.editPolicy.inhibition){rule.resistancePolicy=NativeInhibitionResistancePolicy::LegacyGlobal;rule.inputResistanceRatio=0.;}
+        const auto oldWire=EncodeNativeModelSpec(legacy);EXPECT_EQ(EncodeNativeModelSpec(DecodeNativeModelSpec(oldWire)),oldWire);
+        for(const auto& entry:oldWire["inhibition"].toArray())EXPECT_EQ(entry.toObject().size(),3);
+        auto requested=rig.learner->ReadNativeParameters();requested[0].resistance/=2.;
+        const auto oldPolicy=NativeModelEditPolicy(DecodeNativeModelSpec(oldWire),requested);
+        EXPECT_DOUBLE_EQ(oldPolicy.inhibition[0].resistance,scaled?10.e6:20.e6);
+    }
+    for(int mutation=0;mutation<4;++mutation) {
+        auto bad=wire;auto rules=bad["inhibition"].toArray();auto rule=rules[0].toObject();
+        if(mutation==0)rule["resistance_policy"]="unknown";
+        if(mutation==1)rule.remove("resistance_policy");
+        if(mutation==2)rule["input_resistance_ratio"]=.5;
+        if(mutation==3)bad["schema_version"]=2;
+        rules[0]=rule;bad["inhibition"]=rules;EXPECT_THROW(DecodeNativeModelSpec(bad),std::invalid_argument);
+    }
+    const auto built=rig.learner->ConstructNativeModel(spec);ASSERT_EQ(built.status,NativeModelBuildStatus::Constructed)<<built.reason;
+    rig.model->Init();rig.model->Reset();rig.neuron=rig.learner->GetComponentL<NPulseNeuron>("Neuron",true);
+    rig.source=rig.learner->GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);rig.ports={{&rig.source->Output,"burst"}};
+    ASSERT_EQ(rig.Probe().status,NativeProbeStatus::Completed);auto values=rig.learner->ReadNativeParameters();values[0].resistance/=2.;
+    const auto edited=rig.learner->ApplyNativeParameters(values);ASSERT_EQ(edited.status,NativeEditStatus::Applied)<<edited.reason;
+    rig.neuron=rig.learner->GetComponentL<NPulseNeuron>("Neuron",true);ASSERT_EQ(rig.Probe().status,NativeProbeStatus::Completed);
+    const auto expected=NmsdkTools::IdentifyModel(rig.neuron,rig.ports);const auto& core=NmsdkTests::InitEngineForPulseLibTests();
+    QJsonObject metadata{{"implementation_id","h1-native-model-roundtrip-v1"},{"state_kind","model_spec"},
+        {"training",QJsonObject{{"status","not_trained"}}},
+        {"calibration",QJsonObject{{"status","fixed"},{"protocol","physical-regression-only"},{"threshold",1.},{"ltzone_path","$.LTZone"}}},
+        {"conversion",QJsonObject{{"mode","none"}}}};
+    const auto archive=NmsdkTools::ExportModelArchive(rig.neuron,metadata,rig.ports);
+    const auto originalDataset=rig.learner->GetComponentL<NDatasetMatrix>("DatasetMatrix",true);
+    const auto datasetSnapshot=NmsdkTools::ExportDatasetSnapshot(originalDataset);
+    auto restoredDataset=dynamic_pointer_cast<NDatasetMatrix>(NmsdkTools::ImportDatasetSnapshot(datasetSnapshot,core.storage,core.environment));ASSERT_TRUE(restoredDataset);
+    auto restoredSource=restoredDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(restoredSource);
+    NmsdkTools::ModelBoundarySources ports{{&restoredSource->Output,"burst"}};
+    auto restoredNeuron=dynamic_pointer_cast<NPulseNeuron>(NmsdkTools::ImportModelArchive(archive,core.storage,core.environment,"h1-native-model-roundtrip-v1",ports));ASSERT_TRUE(restoredNeuron);
+    EXPECT_EQ(NmsdkTools::IdentifyModel(restoredNeuron,ports),expected);
+    auto rebased=DecodeNativeModelSpec(wire);for(std::size_t i=0;i<values.size();++i)rebased.inputs[i]={values[i].length,values[i].synapses,values[i].resistance};
+    auto fresh=dynamic_pointer_cast<NNeuronTimeLearnerBranch>(core.storage->TakeObject("NNeuronTimeLearnerBranch"));ASSERT_TRUE(fresh);
+    fresh->Name="MixedImportedOwner";fresh->SetGlobalTimeStep(2000);UEPtr<UContainer> node=fresh;ASSERT_NE(rig.model->AddComponent(node),ForbiddenId);
+    const auto installed=fresh->InstallNativePreparedModel(rebased,restoredNeuron,restoredDataset,values);
+    ASSERT_EQ(installed.status,NativeModelBuildStatus::Adopted)<<installed.reason;
+    rig.learner=fresh;rig.neuron=restoredNeuron;rig.source=restoredSource;rig.ports=ports;
+    fresh->Build();fresh->Init();fresh->Reset();ASSERT_EQ(rig.Probe().status,NativeProbeStatus::Completed);
+    values[0].resistance/=2.;const auto second=fresh->ApplyNativeParameters(values);ASSERT_EQ(second.status,NativeEditStatus::Applied)<<second.reason;
+    rig.neuron=fresh->GetComponentL<NPulseNeuron>("Neuron",true);
+    EXPECT_DOUBLE_EQ(rig.neuron->GetComponentL<NPulseSynapseCommon>("Dendrite1_3.InhSynapse1",true)->Resistance.GetData(),20.e6);
+    EXPECT_DOUBLE_EQ(rig.neuron->GetComponentL<NPulseSynapseCommon>("Dendrite1_5.InhSynapse1",true)->Resistance.GetData(),values[0].resistance/2.);
+    EXPECT_EQ(rig.Probe().status,NativeProbeStatus::Completed);
+    Artifact(rig.name+"_model_spec3.json",QJsonDocument(EncodeNativeModelSpec(rebased)).toJson());
+}
