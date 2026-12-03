@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T02:11:04.433438+00:00",
+  "UTC": "2026-12-03T02:49:11.737126+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -35,21 +35,22 @@
   "scientific_jobs": {
     "Jump12": {
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
-      "last_observation": "2026-12-03T00:42:47Z",
-      "raw_trials": 471,
+      "last_observation": "2026-12-03T02:40:08.350342+00:00",
+      "raw_trials": 510,
       "execution": "running",
       "model_revision_pending": true
     },
     "Worker4": {
       "job": "classic-ns-balanced-short16-worker4-20261202-r2",
-      "completed_cases": 15,
+      "completed_cases": 16,
       "total_cases": 16,
-      "execution": "running",
-      "last_observation": "2026-12-03T00:38:27Z"
+      "execution": "completed",
+      "last_observation": "2026-12-03T02:40:10Z",
+      "current_source": "ClassicNsShort16ReaderGallery-20261203.json"
     },
     "Win8": {
       "job": "win8-fast3-retained2-recognition-20261203",
-      "execution": "running",
+      "execution": "completed",
       "new_Train": false,
       "cases": [
         "Classic-Rs-2000Hz",
@@ -57,111 +58,9 @@
       ],
       "parallel_Native_limit": 2,
       "declaration_tests_passed": 7,
-      "last_observation": "2026-12-03T00:42:47Z",
-      "completed_phases": {
-        "Classic-Rs-2000Hz/baseline": {
-          "counts": {
-            "TP": 0,
-            "FP": 0,
-            "FN": 1,
-            "TN": 7,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.875,
-            "target_hit_rate": 0.0,
-            "foil_response_rate": 0.0
-          },
-          "effective_threshold": 100.0,
-          "terminal": {
-            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\terminal.json",
-            "sha256": "4dfbbcf797a7c598bf791b57a84663811dd01e3d28dd826bca7ef79c7077ad1b",
-            "size": 1118
-          }
-        },
-        "Classic-Rs-2000Hz/confirmation": {
-          "counts": {
-            "TP": 1,
-            "FP": 1,
-            "FN": 0,
-            "TN": 6,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.875,
-            "target_hit_rate": 1.0,
-            "foil_response_rate": 0.14285714285714285
-          },
-          "effective_threshold": 0.019413808808118632,
-          "terminal": {
-            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-confirmation\\terminal.json",
-            "sha256": "42345fdc96cbc432ea767e9f44a069bded55a2e5b611df7655aa300b90b0043a",
-            "size": 1152
-          }
-        },
-        "Branch-Rs-2000Hz/baseline": {
-          "counts": {
-            "TP": 0,
-            "FP": 0,
-            "FN": 1,
-            "TN": 7,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.875,
-            "target_hit_rate": 0.0,
-            "foil_response_rate": 0.0
-          },
-          "effective_threshold": 100.0,
-          "terminal": {
-            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-baseline\\terminal.json",
-            "sha256": "ea38fc7b0d16ce63046df213960ce6a6b8778461fbed14bdce121bc345d47fca",
-            "size": 1115
-          }
-        },
-        "Branch-Rs-2000Hz/confirmation": {
-          "counts": {
-            "TP": 1,
-            "FP": 6,
-            "FN": 0,
-            "TN": 1,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.25,
-            "target_hit_rate": 1.0,
-            "foil_response_rate": 0.8571428571428571
-          },
-          "effective_threshold": 0.02677621381340528,
-          "terminal": {
-            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-confirmation\\terminal.json",
-            "sha256": "9b97444d2b3eb58f2ef5e2f43a1dff2cec0ef5ab15a65d459f92d45b4611a7ed",
-            "size": 1146
-          }
-        },
-        "Branch-Rs-2000Hz/Test": {
-          "counts": {
-            "TP": 1,
-            "FP": 6,
-            "FN": 0,
-            "TN": 1,
-            "targets": 1,
-            "foils": 7,
-            "target_trials_with_outside_spikes": 0,
-            "accuracy": 0.25,
-            "target_hit_rate": 1.0,
-            "foil_response_rate": 0.8571428571428571
-          },
-          "effective_threshold": 0.02677621381340528,
-          "terminal": {
-            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-Test\\terminal.json",
-            "sha256": "05ba29df71de1363e53b4bdfe09291b3ef77b1862a2edb788c8eb990c21b0a32",
-            "size": 1138
-          }
-        }
-      },
-      "separate_Test_complete": false,
-      "phase": "Test",
+      "last_observation": "2026-12-03T02:40:08.154116+00:00",
+      "separate_Test_complete": true,
+      "phase": "closed",
       "Classic_confirmation_counts": {
         "TP": 1,
         "FP": 1,
@@ -174,7 +73,9 @@
         "FP": 6,
         "FN": 0,
         "TN": 1
-      }
+      },
+      "current_source": "RetainedFast3TwoIndependentReader-20261203.json",
+      "all_six_phases_source": "RetainedFast3TwoRecognitionDeclared-20261203.json"
     }
   },
   "references": [
@@ -190,7 +91,11 @@
     "ScientificEvidenceCredit-20261203.json",
     "Core12RecognitionPrimary-20261203.json",
     "Core12IndependentReader-20261203.json",
-    "Core12GalleryDeclaration-20261203.json"
+    "Core12GalleryDeclaration-20261203.json",
+    "FrozenIndependentEvidenceCredit-20261203.json",
+    "ClassicNs27IndependentRestoration-20261203.json",
+    "RetainedFast3MetadataCloseout-20261203.json",
+    "AsymRm11SourceDependencyReview-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -214,7 +119,7 @@
       "logical_members": 1039,
       "archive_bytes": 8982824,
       "expanded_bytes": 5984559306,
-      "independent_reader_and_graphics": "running on M40",
+      "independent_reader_and_graphics": "completed and published",
       "record": "ClassicNsShort16Primary-20261203.json",
       "independent_complete_observations": 128,
       "all16_declared_counts_match": true,
@@ -288,6 +193,35 @@
       "distinct_model_state_packages": 4,
       "selected_PNGs_reviewed": 8,
       "record": "RetainedFast3TwoIndependentReader-20261203.json"
+    },
+    "Classic_Ns_newfoil27_restoration": {
+      "record": "ClassicNs27IndependentRestoration-20261203.json",
+      "archive_members_verified": 98,
+      "complete_observations": 27,
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 25
+      },
+      "new_Native_calls": 0
+    },
+    "Fast3_controls_and_gallery_metadata": {
+      "record": "RetainedFast3MetadataCloseout-20261203.json",
+      "files": 86,
+      "expanded_bytes": 395044,
+      "archive_bytes": 60848,
+      "source_groups": 6,
+      "objects_verified": true,
+      "new_Native_calls": 0
+    },
+    "AsymRm11_source_review": {
+      "record": "AsymRm11SourceDependencyReview-20261203.json",
+      "files_read": 11,
+      "direct_external_caller_files": 5,
+      "retired_now": 0,
+      "cpp_defect_claimed": false,
+      "new_Native_calls": 0
     }
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"

@@ -43,8 +43,21 @@
           "bytes": 16403
         }
       },
-      "independent_primary_byte_restoration": "not yet established by this source; retain as an explicit metadata gap",
-      "new_Train_required": false
+      "independent_primary_byte_restoration": true,
+      "new_Train_required": false,
+      "independent_restoration_record": "ClassicNs27IndependentRestoration-20261203.json",
+      "independent_restoration_proof": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2459,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/d1/d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+        "schema_version": 2,
+        "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
     },
     {
       "id": "Branch-Ns-new-foil27",
@@ -601,12 +614,20 @@
     "new_scientific_results": false
   },
   "credit": "Existing fixed-model/threshold negative generalization; not new runs and not transferred to new model revisions",
-  "remaining_specific_evidence_gap": {
-    "id": "Classic-Ns-new-foil27",
-    "requirement": "Independent cross-host restoration of its exact98-member primary is not established by the currently reviewed source",
-    "next_action": "Locate any later restoration proof; otherwise perform archive-only restoration and production observation checks",
-    "new_Train": false
-  },
   "latest_Fast3_independent_holdout_not_claimed": true,
-  "whole_scientific_matrix_complete": false
+  "whole_scientific_matrix_complete": false,
+  "closed_specific_evidence_gaps": [
+    {
+      "id": "Classic-Ns-new-foil27",
+      "requirement": "Independent cross-host restoration of its exact98-member primary is not established by the currently reviewed source",
+      "next_action": "Locate any later restoration proof; otherwise perform archive-only restoration and production observation checks",
+      "new_Train": false,
+      "state": "closed",
+      "closure_record": "ClassicNs27IndependentRestoration-20261203.json",
+      "complete_observations": 27,
+      "new_Native_calls": 0
+    }
+  ],
+  "remaining_specific_evidence_gap": null,
+  "latest_update_UTC": "2026-12-03T02:42:16.854649+00:00"
 }
