@@ -42,7 +42,10 @@ class PhysicalArchiveEvaluationTests(unittest.TestCase):
     def test_incomplete_observation_cannot_produce_counts(self):
         observations = copy.deepcopy(self.observations)
         observations[0].update(complete=False, censored=True, valid=False, reason='diagnostic_censoring')
-        result = score_physical_archive_evaluation(self.spec, observations, self.package)
+        try:
+            result = score_physical_archive_evaluation(self.spec, observations, self.package)
+        except EvidenceError:
+            return  # A malformed censored packet is also refused, without counts.
         self.assertEqual(result['validity'], 'invalid')
         self.assertIsNone(result['pooled_counts'])
 

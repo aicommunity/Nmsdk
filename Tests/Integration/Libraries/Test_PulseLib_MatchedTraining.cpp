@@ -132,7 +132,10 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     for(const auto& input:actual)RequireMatched(input.length==1 && input.synapses==1 && input.resistance==86e6,"matched_training_not_cold");
     RequireMatched(!neuron->GetComponent("LTMembrane",true),"matched_training_extra_LT_membrane");
     configuration.model=declaration;configuration.runId="matched-legacy-V2/"+name+"/"+(native?"native":"legacy");
-    configuration.maximumModelSeconds=modelBudget;configuration.maximumWallSeconds=WallBudget;
+    // Keep the valid production plan/group budgets. The short regression
+    // exercises an EXTERNAL stop; shrinking the plan below one composite group
+    // would reject configuration before reaching the export path under test.
+    configuration.maximumModelSeconds=ModelBudget;configuration.maximumWallSeconds=WallBudget;
     configuration.search.bounds.clear();
     for(std::size_t i=0;i<4;++i) {
         const double low=normalization && i<3?minima.at(i):86e6,high=normalization && i<3?maxima.at(i):86e6;
@@ -146,7 +149,8 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     WriteMatched(output,"initial-state.json",ControlState(*owner));
     WriteMatched(output,"declaration.json",QJsonObject{{"role",native?"native_service":"ordinary_legacy_dispatch"},
         {"controller_version_property",owner->ControllerVersion.GetData()},{"calculate_mode",owner->CalculateMode.GetData()},
-        {"adoption_performed",native},{"maximum_model_seconds",modelBudget},{"maximum_wall_seconds",WallBudget},
+        {"adoption_performed",native},{"maximum_model_seconds",ModelBudget},{"maximum_wall_seconds",WallBudget},
+        {"outer_model_stop_seconds",modelBudget},
         {"purpose",closedExportRegression?"closed_export_regression":"matched_scientific_Train"},
         {"native_training_started",false},{"stimulus_emitted_before_declaration",false},{"amplitude_goal","captured_per_input"},
         {"Rs_bounds_source","effective_per_input_legacy_component_before_adoption"},
