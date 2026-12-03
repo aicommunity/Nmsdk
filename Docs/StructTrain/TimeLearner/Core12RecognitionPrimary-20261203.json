@@ -1,0 +1,217 @@
+{
+  "kind": "timelearner_core12_recognition_primary_predeclaration",
+  "schema_version": 1,
+  "worker_origin_commit": "d2fbe0cbd9af035a1af918801369555306bdeb31",
+  "job_id": "win8-core12-recognition-primary-20261203-r2",
+  "source_cases": [
+    "Classic-Ns-Gen",
+    "Classic-Ns-PSI25",
+    "Classic-Ns-PSI10",
+    "Classic-Rs-Gen",
+    "Classic-Rs-PSI25",
+    "Classic-Rs-PSI10",
+    "Branch-Ns-Gen",
+    "Branch-Ns-PSI25",
+    "Branch-Ns-PSI10",
+    "Branch-Rs-Gen",
+    "Branch-Rs-PSI25",
+    "Branch-Rs-PSI10"
+  ],
+  "source_files": 3376,
+  "source_bytes": 2695598989,
+  "source_roots": 156,
+  "closed_Native_identities": 142,
+  "request": {
+    "kind": "timelearner_windows_closed_primary_archive",
+    "schema_version": 1,
+    "job_id": "win8-core12-recognition-primary-20261203-r2",
+    "worker_root": "D:\\Projects\\TimeLearnerWorker",
+    "actor": "D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "output_root": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203-r2",
+    "worker_sha256": "bb5eff219f65f4f9cafe94f75432bb0df485b9890c8e4d298ecf639fe946f05b",
+    "inventory": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203-r2\\source-inventory.json",
+      "size": 1163624,
+      "sha256": "9877c6f9fe7da290a7cb33feb85953924ab5738310b2117bfa06bbb623f9589e"
+    },
+    "archive_root": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive",
+    "archive_marker": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\archive.root.json",
+      "size": 339,
+      "sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189"
+    },
+    "data2_root": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData",
+    "data2_marker": {
+      "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\data.root.json",
+      "size": 446,
+      "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b"
+    },
+    "catalogue_relative_path": "experiments/2026-12-03/Win8-Core12-recognition-full-primary-20261203.json",
+    "memory_bytes": 2147483648,
+    "maximum_output_bytes": 2147483648,
+    "maximum_archive_bytes": 1073741824,
+    "maximum_source_bytes": 25769803776,
+    "minimum_free_bytes": 34359738368,
+    "minimum_archive_free_bytes": 8589934592,
+    "minimum_data2_free_bytes": 34359738368,
+    "maximum_wall_seconds": 7200,
+    "archive_policy": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203-r2\\external_archive_selected.py",
+      "size": 16475,
+      "sha256": "59a204f5dbff13a5b4670eeb438b1e4152c528bc0741d4f594ad7b39eba25c6c"
+    }
+  },
+  "control_commit": "6d34d8657bb6161584c7c95691e239d69326a879",
+  "request_sha256": "4555e6d955ecc9fa106b5d34a08dbeaed554f46a5b251a3bee0542deeddfface",
+  "state": "archive_published_and_M40_verified",
+  "new_Native_calls": 0,
+  "source_Train_outcomes_preserved": true,
+  "full_global_multirole_admission": false,
+  "whole_plan_complete": false,
+  "dispatch": {
+    "control_commit": "6d34d8657bb6161584c7c95691e239d69326a879",
+    "request_sha256": "4555e6d955ecc9fa106b5d34a08dbeaed554f46a5b251a3bee0542deeddfface",
+    "task": {
+      "task_name": "TimeLearner-win8-core12-recognition-primary-20261203-r2",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203-r2\\bootstrap.py\"",
+      "instance_guid": "{81ADC60B-A3D9-44BD-AA71-3A53F67D32A1}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "actual_readback": {
+    "UTC": "2026-12-03T00:00:07.021608+00:00",
+    "task": {
+      "last_result": 0,
+      "instances": 0,
+      "state": 3
+    },
+    "records": {
+      "declaration_tests": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203-r2\\declaration-tests.json",
+        "sha256": "40d47d73d6c8f5a7a94226769a7a4b5dfd66a245f11d259e5cc9f9baa35dcf31",
+        "size": 140
+      },
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203-r2\\owner.json",
+        "sha256": "650c6fafa6e6587a4bf8dd387bb779ca65a7ba397e7481bb5d8b19a4ee204fa3",
+        "size": 110
+      },
+      "limits": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203-r2\\limits-readback.json",
+        "sha256": "05dc22fdf4c51bbca5d687428131c8903f50376899f51a0ec56d97e94bf0e276",
+        "size": 114
+      },
+      "terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203-r2\\terminal.json",
+        "sha256": "dbc554ffd8c5011ed07e09c704c3247fb0c0a0131b964361a0394d276ec14df0",
+        "size": 1962
+      },
+      "progress": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203-r2\\progress.json",
+        "sha256": "abb4a23ca267517ec09ffd714282e14b37e06ced0aca59f021a2af8e37fc9e37",
+        "size": 65
+      }
+    },
+    "declaration_tests": {
+      "testsRun": 9,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "wall_seconds": 0.01634319988079369,
+      "new_Native_calls": 0
+    },
+    "owner": {
+      "creation_filetime": "134407294305181216",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "pid": 12312
+    },
+    "limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 2147483648,
+      "peak_job_memory_bytes": 20004864
+    },
+    "terminal": {
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win8-Core12-recognition-full-primary-20261203.json",
+        "sha256": "c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a",
+        "size": 88510
+      },
+      "catalogue_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 88510,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/c9/c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a",
+        "schema_version": 1,
+        "sha256": "c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a"
+      },
+      "compressed_bytes": 144185512,
+      "execution": "completed",
+      "expanded_bytes": 2696796081,
+      "members": 3380,
+      "new_Native_calls": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 720650,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/44/444f33c1a56ed451b9ee6e519cbd77ea55b94b75563904eb5d34da10b96e6091",
+          "schema_version": 2,
+          "sha256": "444f33c1a56ed451b9ee6e519cbd77ea55b94b75563904eb5d34da10b96e6091",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 144185512,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/24/24efe01335b80d2b658ecdb7ed8c5eceb8d0b39a7e3cb458b54ca5c9f8a22636",
+          "schema_version": 2,
+          "sha256": "24efe01335b80d2b658ecdb7ed8c5eceb8d0b39a7e3cb458b54ca5c9f8a22636",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "sources_deleted": false,
+      "validity": "valid"
+    },
+    "progress": {
+      "phase": "lossless-primary-bundle",
+      "source_files": 3376
+    },
+    "owner_identity_live": false,
+    "retained_recognition_main_live": true
+  },
+  "published_objects_rechecked_on_M40": {
+    "catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/c9/c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a",
+      "sha256": "c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a",
+      "size": 88510
+    },
+    "bundle.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/archive/objects/sha256/44/444f33c1a56ed451b9ee6e519cbd77ea55b94b75563904eb5d34da10b96e6091",
+      "sha256": "444f33c1a56ed451b9ee6e519cbd77ea55b94b75563904eb5d34da10b96e6091",
+      "size": 720650
+    },
+    "primary.tar.xz": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/archive/objects/sha256/24/24efe01335b80d2b658ecdb7ed8c5eceb8d0b39a7e3cb458b54ca5c9f8a22636",
+      "sha256": "24efe01335b80d2b658ecdb7ed8c5eceb8d0b39a7e3cb458b54ca5c9f8a22636",
+      "size": 144185512
+    }
+  },
+  "archive_members": 3380,
+  "expanded_bytes": 2696796081,
+  "named_catalogue_equal": true,
+  "previous_attempt": "Core12RecognitionPrimary-20261203-a1.json",
+  "independent_reader_complete": false,
+  "figures_complete": false,
+  "source_files_deleted": false
+}

@@ -1,0 +1,152 @@
+{
+  "kind": "timelearner_core12_recognition_primary_predeclaration",
+  "schema_version": 1,
+  "worker_origin_commit": "5f34ced40317d899f5f1a2eeb6ce7ae08f2253cc",
+  "job_id": "win8-core12-recognition-primary-20261203",
+  "source_cases": [
+    "Classic-Ns-Gen",
+    "Classic-Ns-PSI25",
+    "Classic-Ns-PSI10",
+    "Classic-Rs-Gen",
+    "Classic-Rs-PSI25",
+    "Classic-Rs-PSI10",
+    "Branch-Ns-Gen",
+    "Branch-Ns-PSI25",
+    "Branch-Ns-PSI10",
+    "Branch-Rs-Gen",
+    "Branch-Rs-PSI25",
+    "Branch-Rs-PSI10"
+  ],
+  "source_files": 3376,
+  "source_bytes": 2695598989,
+  "source_roots": 156,
+  "closed_Native_identities": 142,
+  "request": {
+    "kind": "timelearner_windows_closed_primary_archive",
+    "schema_version": 1,
+    "job_id": "win8-core12-recognition-primary-20261203",
+    "worker_root": "D:\\Projects\\TimeLearnerWorker",
+    "actor": "D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "output_root": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203",
+    "worker_sha256": "aa9f54ea703699910cae9f915a9dec4059efab2cd15679edbcc59927f2c756a8",
+    "inventory": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\source-inventory.json",
+      "size": 1163624,
+      "sha256": "9877c6f9fe7da290a7cb33feb85953924ab5738310b2117bfa06bbb623f9589e"
+    },
+    "archive_root": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive",
+    "archive_marker": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\archive.root.json",
+      "size": 339,
+      "sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189"
+    },
+    "data2_root": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData",
+    "data2_marker": {
+      "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\data.root.json",
+      "size": 446,
+      "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b"
+    },
+    "catalogue_relative_path": "experiments/2026-12-03/Win8-Core12-recognition-full-primary-20261203.json",
+    "memory_bytes": 2147483648,
+    "maximum_output_bytes": 2147483648,
+    "maximum_archive_bytes": 1073741824,
+    "maximum_source_bytes": 25769803776,
+    "minimum_free_bytes": 34359738368,
+    "minimum_archive_free_bytes": 8589934592,
+    "minimum_data2_free_bytes": 34359738368,
+    "maximum_wall_seconds": 7200,
+    "archive_policy": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\external_archive_selected.py",
+      "size": 16475,
+      "sha256": "59a204f5dbff13a5b4670eeb438b1e4152c528bc0741d4f594ad7b39eba25c6c"
+    }
+  },
+  "control_commit": "48219767499065a5664539ade865e534b6485609",
+  "request_sha256": "5d95a853de787bac5a791a637ee2ec14d182e96c69ad7b6faad0213903d148f0",
+  "state": "failed_before_pack",
+  "new_Native_calls": 0,
+  "source_Train_outcomes_preserved": true,
+  "full_global_multirole_admission": false,
+  "whole_plan_complete": false,
+  "dispatch": {
+    "control_commit": "48219767499065a5664539ade865e534b6485609",
+    "request_sha256": "5d95a853de787bac5a791a637ee2ec14d182e96c69ad7b6faad0213903d148f0",
+    "task": {
+      "task_name": "TimeLearner-win8-core12-recognition-primary-20261203",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\bootstrap.py\"",
+      "instance_guid": "{BC0F24F0-A246-4A26-A65F-CEA24D654DBD}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "actual_readback": {
+    "UTC": "2026-12-02T23:54:18.985195+00:00",
+    "task": {
+      "last_result": 1,
+      "instances": 0,
+      "state": 3
+    },
+    "records": {
+      "declaration_tests": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\declaration-tests.json",
+        "sha256": "f6239922ce5a792b27e24ab0de9ddd2d13ee78da8ee2236215b2ba18babc9ce3",
+        "size": 141
+      },
+      "bootstrap_failure": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\bootstrap-failure.json",
+        "sha256": "5ac55952b72c0b1023f9d0b4c6e503dcdfab8c6bc5e697904bc5113cfc5461e7",
+        "size": 1246
+      },
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203\\owner.json",
+        "sha256": "4c10bb61e6f912629d03e32719e96d15ea909967c65d3f2d8bb0a6fcb7a1af96",
+        "size": 110
+      },
+      "limits": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203\\limits-readback.json",
+        "sha256": "f582c018b3f3586e23a2c7023e2f283f1fdc9598ac567fe455d2ee8848d57a59",
+        "size": 114
+      },
+      "failure": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-core12-recognition-primary-20261203\\failure.json",
+        "sha256": "c4d96bcab903e6cb617c7b66214a8c763e33d34c832ad15657482b3e473bb71e",
+        "size": 1095
+      }
+    },
+    "declaration_tests": {
+      "testsRun": 7,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "wall_seconds": 0.015440900111570954,
+      "new_Native_calls": 0
+    },
+    "bootstrap_failure": {
+      "reason": "EvidenceError('windows_recognition_process_observation_failed')",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\bootstrap.py\", line 15, in <module>\n    module.run(C/'request.json')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\worker.py\", line 191, in run\n    live(api, kernel, row['identity']) is False,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201\\Scripts\\StructTrain\\TimeLearner\\windows_stopped_recognition_study.py\", line 146, in live\n    require(C.get_last_error() in (87,1168),'windows_recognition_process_observation_failed')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201\\Scripts\\StructTrain\\TimeLearner\\native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: windows_recognition_process_observation_failed\n"
+    },
+    "owner": {
+      "creation_filetime": "134407292388967568",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "pid": 15416
+    },
+    "limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 2147483648,
+      "peak_job_memory_bytes": 20275200
+    },
+    "failure": {
+      "new_Native_calls": 0,
+      "reason": "EvidenceError('windows_recognition_process_observation_failed')",
+      "sources_deleted": false,
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-core12-recognition-primary-20261203\\worker.py\", line 191, in run\n    live(api, kernel, row['identity']) is False,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201\\Scripts\\StructTrain\\TimeLearner\\windows_stopped_recognition_study.py\", line 146, in live\n    require(C.get_last_error() in (87,1168),'windows_recognition_process_observation_failed')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201\\Scripts\\StructTrain\\TimeLearner\\native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: windows_recognition_process_observation_failed\n"
+    },
+    "owner_identity_live": false,
+    "retained_recognition_main_live": true
+  },
+  "source_files_changed": false,
+  "failure_reason": "source_identity_not_observable_from_archive_task_token"
+}
