@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T19:26:25.765726+00:00",
+  "UTC": "2026-12-03T19:58:10.379484+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-off": {
@@ -120,6 +120,97 @@
       },
       "actual_result_receipt": "Retained-Classic-Ns-Gen-next_segment-ActualResult-20261203.json"
     },
+    "Classic-Ns-Gen-segment_ei": {
+      "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
+      "scientific_verdict": null,
+      "worker": "M40",
+      "execution_job_id": "M40-inhibition-Classic-Ns-Gen-segei-20261203-r1",
+      "controls_commit": "8af5068e0be86c514f13dc17b9cf68adc90e4d81",
+      "request_sha256": "9e9502460e185506600bb45010bf04906293fbb5bc95ba4f74a7ca3823985386",
+      "last_verified_progress": {
+        "elapsed_seconds": 6.551432923413813,
+        "phase": "train-Classic-Ns-Gen-segment_ei"
+      },
+      "last_verified_owner": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 1676478,
+        "start_ticks": "538164479",
+        "unit": "tl-M40-inhibition-Classic-Ns-Gen-segei-20261203-r1"
+      },
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "6ad538eaf7feadb14d9be02f473572c5f33ce8601a63925f93dc65c400c88ae0",
+      "observed_UTC": "2026-12-03T15:58:03.280227+00:00",
+      "full_primary_audit": "passed on Elder; original BudgetExhausted retained",
+      "full_history_audit_complete": true,
+      "full_audit_evidence": {
+        "completed_boundary": false,
+        "execution": "completed",
+        "external_primary_publication_complete": false,
+        "full_native_Train_audit_passed": true,
+        "full_primary_audit": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicNs-SegEI-retained-full-audit-20261203-r1/full-primary-audit.json",
+          "sha256": "8f9604c45ed231216755551424ed08d9fdfbe5391bd84ad56f6e51b0b4cbefe7",
+          "size": 67258
+        },
+        "new_Native_model_calls": 0,
+        "new_Train": false,
+        "original_group_not_reinspected_on_this_other_host": true,
+        "original_source_execution_not_reclassified": true,
+        "physical_snapshots": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicNs-SegEI-retained-full-audit-20261203-r1/physical-snapshots.json",
+          "sha256": "ac30be27fbfa47ad5e53421fcdb38fa8e619271c198cf88cae9ed0505b456700",
+          "size": 5951
+        },
+        "recognition_complete": false,
+        "scientific_verdict": null,
+        "source_group_reobserved_on_original_host": true,
+        "training_outcome": "budget_exhausted",
+        "validity": "valid_source_primary",
+        "wall_seconds": 355.19553679414093
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicNs-SegEI-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "220f8638ab8025eb4c17090f2356e7c9cfcc4f68",
+      "recognition_request_sha256": "472b373da165e89b9d3c70e9f91ccc80bc8b0fc8a8b133307854c28d1f893f24",
+      "last_verified_recognition_progress": {
+        "phase": "confirmation",
+        "wall_seconds": 263.99348538648337
+      },
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.015719548915220163,
+      "recognition_model_revision": "a89cf3b472c7da52dcf4efafd94b73d4ab576afa8d5bfe1281387ce4e93c6c6d",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.2525
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 1,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicNs-SegEI-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1854640,
+        "sha256": "d177bf6d2310b43446fb9e1e7784ee5e7729a3fa108b4f35ce050834d6d3c07d"
+      },
+      "actual_result_receipt": "Retained-Classic-Ns-Gen-segment_ei-ActualResult-20261203.json"
+    },
     "Classic-Ns-Gen-both": {
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
       "effective_graph_preflight": "passed",
@@ -161,6 +252,151 @@
         "schema_version": 1,
         "sha256": "75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e"
       }
+    },
+    "Classic-Ns-Preinh2_5-both": {
+      "job_sha256": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
+      "scientific_verdict": null,
+      "worker": "M40",
+      "execution_job_id": "M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1",
+      "controls_commit": "da72c1c533bc8129f510b8cb6c1210bf9c8bc7c3",
+      "request_sha256": "7bb5cf76ce9a4de6ff71ff048ba139c52c39e7894016a0db9fa8c1baeafc7cfd",
+      "last_verified_progress": {
+        "elapsed_seconds": 6.012196218594909,
+        "phase": "train-Classic-Ns-Preinh2_5-both"
+      },
+      "last_verified_owner": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 1899388,
+        "start_ticks": "538872322",
+        "unit": "tl-M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1"
+      },
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
+      "full_primary_audit": "running on Elder",
+      "source_closed_evidence": {
+        "binding": {
+          "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1",
+          "process": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1/train/process/result.json",
+            "sha256": "c7405d33e70471244eddffaef6441dfcde3471cafcdfa91e521ddfd9b8a8f9f7",
+            "size": 1176
+          },
+          "execution": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1/train/native/execution.json",
+            "sha256": "07d77759a2f8ff364a499b12e2548abeee630be3a58f756a752bc5443496e08c",
+            "size": 115867
+          },
+          "job": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1/train-job.json",
+            "sha256": "7e934e2c7eee68bf03bd9c24f7f2eff3bf5bd53d0bb9c74428165caedb35460c",
+            "size": 9272
+          },
+          "source_group": {
+            "execution": "unknown",
+            "all_processes_closed": true,
+            "reason": "bound_unit_and_group_absent",
+            "scientific_verdict": null,
+            "binding": {
+              "kind": "timelearner_contained_binding",
+              "schema_version": 1,
+              "request_sha256": "cce1515d6091d469e4473d8224d576f341975c3b073ab758fd4b439245442c48",
+              "unit": "timelearner-bc09ee6c-2450-4aaa-af00-a02230c7f3f9.service",
+              "invocation_id": "9eb7b58ca7c8442a9e6b1dc44dfe54e5",
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-bc09ee6c-2450-4aaa-af00-a02230c7f3f9.service",
+              "initial_main_pid": 1899695,
+              "initial_start_ticks": "538873172",
+              "sha256": "70b880a3f49f0615cc6f4fc8eb884d19632f94344ff735eae4bd76a970f7dc1c"
+            },
+            "state": {
+              "Type": "",
+              "Restart": "no",
+              "RemainAfterExit": "no",
+              "MainPID": "0",
+              "Result": "success",
+              "ExecMainCode": "0",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryMax": "infinity",
+              "TasksMax": "52862",
+              "KillMode": "control-group",
+              "Description": "timelearner-bc09ee6c-2450-4aaa-af00-a02230c7f3f9.service",
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead",
+              "InvocationID": ""
+            }
+          },
+          "snapshot_records": [
+            {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1/train/native/train_physical_model_data.json",
+              "sha256": "fa0aea3a512bef4aaf9dff491f104fbcb7905ad3e59575a7d5b3623db715b718",
+              "size": 2501506
+            }
+          ]
+        },
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
+        "source_terminal": {
+          "all_Native_groups_closed": true,
+          "execution": "completed",
+          "full_history_audit_complete": false,
+          "operation": "train",
+          "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1",
+          "primary_publication_complete": false,
+          "recognition_complete": false,
+          "result": {
+            "Native_execution": "completed",
+            "case_id": "Classic-Ns-Preinh2_5-both",
+            "native_calls": 2,
+            "physical_snapshot_audit": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1/physical-snapshots.json",
+              "sha256": "42cf98a2af6fcf4c0c0d2e74db1546884ce888ad7568f52026db45f421898ec5",
+              "size": 1272
+            },
+            "physical_snapshots": 1
+          },
+          "scientific_verdict": null,
+          "validity": "valid"
+        },
+        "source_closed_unit": "MainPID=0\nActiveState=inactive\n"
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicNs-Preinh-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "af0af475e29a3899a1bd64d14f7a9565e6f3de77",
+      "recognition_request_sha256": "3dce9d8fb6478ef3055041d66bd1a8ca8d8df20f182faa66367500089b3c2c5b",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 0,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicNs-Preinh-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1775991,
+        "sha256": "2d7e2c5f85eb81478cd44cb55a613df6cf98119b1acf21b776c1d5769b59d583"
+      },
+      "actual_result_receipt": "Retained-Classic-Ns-Preinh2_5-both-ActualResult-20261203.json"
     },
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
@@ -934,5 +1170,5 @@
   "remaining_publication_and_figures": true,
   "whole_plan_complete": false,
   "scientific_verdict": null,
-  "completed_models": 15
+  "completed_models": 17
 }

@@ -9,12 +9,16 @@
 ## Последний подтверждённый срез
 
 Все20 Native Train блока торможения завершены. Отдельный Test получен
-для15 моделей; остаются пять. Classic/Ns/Off даёт1 TP/3 FP/4 TN,
+для17 моделей; остаются три. Classic/Ns/Off даёт1 TP/3 FP/4 TN,
 но целевой выход253,5мс ранний. Classic/Ns/NextSeg даёт1 TP/1 FP/6 TN
-с ранним выходом249,5мс. На .12 выполняется Classic/Ns/SegEI.
+с ранним выходом249,5мс. Classic/Ns/SegEI даёт1 TP/2 FP/5 TN с ранним
+выходом252,5мс; Classic/Ns/PSI/Both —NonSeparable. На .12 выполняется Classic/Rs/Off.
 У Branch/Ns/Off готовый baseline8 сохранён после отказа применения порога
 по месту. После проверенного переноса старого кэша на disk2tb новая попытка
-продолжает confirmation; исходный Train и baseline не повторяются.
+завершила confirmation. После отказа лимита выходов256МиБ до запуска
+Test новая попытка с512МиБ выполняет только оставшийся Test: все готовые
+фазы сохранены. На Elder публикуются две полные первичные Train-цепочки
+Classic/Ns/NextSeg и SegEI; это не новые научные прогоны.
 Classic/Rs/Preinh/Both завершил Test с NonSeparable:0 TP/0 FP/1 FN/7 TN.
 Последние четыре Off-исхода —два BudgetExhausted и два InvalidObservation;
 они не переименовываются в Exact.

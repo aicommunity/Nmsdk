@@ -190,5 +190,122 @@
     "unit": "MainPID=2352890\nActiveState=active\nSubState=running\n"
   },
   "cache_relocation_receipt": "M40VerifiedCacheRelocation-20261203.json",
-  "recovery_did_not_repeat_Train_or_baseline": true
+  "recovery_did_not_repeat_Train_or_baseline": true,
+  "second_refusal": {
+    "failure.json": {
+      "new_Train": false,
+      "no_automatic_Native_retry": true,
+      "reason": "EvidenceError('malformed_native_calibration_worker:inhibition_recognition_disk_floor_or_output')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_calibration_worker.py\", line 39, in checked\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_pipeline_worker.py\", line 591, in run_job\n    monitor(None)\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 29, in guard\n    last[0]=time.monotonic();req(time.monotonic()-begun<q['maximum_wall_seconds']and not(C/'cancel.request').exists(),'inhibition_recognition_cancel_or_whole_wall');req(shutil.disk_usage(B).free>=8*1024**3 and sum(_allocated_output_bytes(x)for x in owned if x.exists())<=q['maximum_output_bytes'],'inhibition_recognition_disk_floor_or_output')\n                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 19, in req\n    if not v:raise ValueError(r)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: inhibition_recognition_disk_floor_or_output\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 58, in <module>\n    M=edit('threshold',M,proposal['threshold']);confirmation=evaluate('confirmation',M);Test=evaluate('frozen-test',M)\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 42, in evaluate\n    result=run_job('physical-model-evaluate',jp,M,Path(q['runtime']),P,q['native_wall_seconds'],process_policy=dict(kind='timelearner_native_process_policy',schema_version=1,backend='bound_cgroup',memory_bytes=8*1024**3,tasks=64,cooperative_capture=True),job_source_transport=TRANSPORT,monitor=guard)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_calibration_worker.py\", line 43, in checked\n    raise EvidenceError(\"malformed_native_calibration_worker:\"+str(error)) from error\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: malformed_native_calibration_worker:inhibition_recognition_disk_floor_or_output\n"
+    },
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 730.5957734435797
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2352890,
+      "start_ticks": "540118793",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2"
+    },
+    "unit": "MainPID=0\nActiveState=failed\nSubState=failed\n"
+  },
+  "measured_second_attempt": {
+    "old_output": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
+    "records": {
+      "confirmation": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation-result.json",
+        "sha256": "4f22ed6abd44a12b600d276311088e70f6cf50e2b9f7865c836f209b0d9bd3be",
+        "size": 878
+      },
+      "confirmation_job": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation-job.json",
+        "sha256": "21cc11c24b4f2742c06acbf1af9d0c60df5cdeb2e0b3c0fd858d490287143d3d",
+        "size": 14325974
+      },
+      "confirmation_execution": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation/native/execution.json",
+        "sha256": "8af889e1ff61a5faea4f53984b6c9c5d095507672c54197a66a26268457d3ea4",
+        "size": 3379
+      },
+      "confirmation_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation/run-manifest.json",
+        "sha256": "cb8265535d2b3c3b7bc2045196b5a46da96bc5a0b3aecb4e7eddc49561dc0501",
+        "size": 65127
+      },
+      "model": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2-threshold/native/model.json",
+        "sha256": "a410b054f86302a86b4a5b7e6aae1893e9f5ed3fb00e59552b00dccaf0f7e75c",
+        "size": 29525770
+      },
+      "original_failure": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/failure.json",
+        "sha256": "43a7d93f95691a84dbbe209ee625c5d9e43054c5c39a1daa1fa9342c44349dfd",
+        "size": 3526
+      }
+    },
+    "confirmation_group": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "009a7d40f225c732a7795e62bf1d61ccfaedee63751fde28255cac6cd983e037",
+        "unit": "timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "invocation_id": "a5c54705e68d4ad696906b9ec9374b11",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "initial_main_pid": 2354816,
+        "initial_start_ticks": "540123969",
+        "sha256": "7d3c506d7658280ca893154efbe5297dff6b31c3c9cd7e3f42747619a2ce9c1f"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "Test_model_not_started": true,
+    "metadata_free_bytes": 9976909824,
+    "prior_allocated_outputs": {
+      "controller": 234057728,
+      "threshold": 29683712,
+      "threshold_inputs": 19173376
+    }
+  },
+  "Test_only_recovery_dispatch": {
+    "control_commit": "3483d9db0d958877c53feafe8ff90b870f9733a3",
+    "request_sha256": "4f575a0b2f9e572f96d9fbc367d743c870bd0ba9550828bdbad5c7a84755894c",
+    "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3",
+    "state": "MainPID=2402415\nActiveState=active\nSubState=running\nInvocationID=b328aa018f3549e0a7e9135cffebce68\n"
+  },
+  "actual_Test_only_live_readback": {
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 11.11804383341223
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2402415,
+      "start_ticks": "540300148",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3"
+    },
+    "unit": "MainPID=2402415\nActiveState=active\nSubState=running\n"
+  },
+  "completed_baseline_and_confirmation_not_repeated": true,
+  "whole_chain_output_limit_new_attempt_MiB": 512
 }

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_structural_inhibition_scientific_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T19:29:55.934285+00:00",
+  "UTC": "2026-12-03T20:00:22.413748+00:00",
   "whole_plan_complete": false,
   "whole_scientific_matrix_complete": false,
   "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
@@ -728,7 +728,7 @@
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "actual native threshold confirmation running; separate frozenTest pending",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Classic-Ns-Gen-segei-20261203-r1",
@@ -784,7 +784,36 @@
       "last_verified_recognition_progress": {
         "phase": "confirmation",
         "wall_seconds": 263.99348538648337
-      }
+      },
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.015719548915220163,
+      "recognition_model_revision": "a89cf3b472c7da52dcf4efafd94b73d4ab576afa8d5bfe1281387ce4e93c6c6d",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.2525
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 1,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicNs-SegEI-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1854640,
+        "sha256": "d177bf6d2310b43446fb9e1e7784ee5e7729a3fa108b4f35ce050834d6d3c07d"
+      },
+      "actual_result_receipt": "Retained-Classic-Ns-Gen-segment_ei-ActualResult-20261203.json"
     },
     "Classic-Ns-Gen-both": {
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
@@ -832,7 +861,7 @@
       "job_sha256": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "not_started",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Classic-Ns-Preinh2_5-both-20261203-r1",
@@ -941,13 +970,43 @@
           "validity": "valid"
         },
         "source_closed_unit": "MainPID=0\nActiveState=inactive\n"
-      }
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicNs-Preinh-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "af0af475e29a3899a1bd64d14f7a9565e6f3de77",
+      "recognition_request_sha256": "3dce9d8fb6478ef3055041d66bd1a8ca8d8df20f182faa66367500089b3c2c5b",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 0,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicNs-Preinh-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1775991,
+        "sha256": "2d7e2c5f85eb81478cd44cb55a613df6cf98119b1acf21b776c1d5769b59d583"
+      },
+      "actual_result_receipt": "Retained-Classic-Ns-Preinh2_5-both-ActualResult-20261203.json"
     },
     "Classic-Rs-Gen-off": {
       "job_sha256": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "not_started",
+      "recognition": "actual retained model recognition running; no new Train",
       "scientific_verdict": null,
       "worker": "Jump12",
       "execution_job_id": "Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1",
@@ -969,7 +1028,14 @@
         "unit": "tl-Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1"
       },
       "observed_UTC": "2026-12-03T18:48:57.271713+00:00",
-      "full_primary_audit": "passed on Elder without new Native"
+      "full_primary_audit": "passed on Elder without new Native",
+      "recognition_job_id": "Jump12-inhibition-ClassicRs-Off-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "d5c05f315799ce5c2c73e7c96d294fd3317cfdae",
+      "recognition_request_sha256": "31bf27262cb295c531af6e7cedfd3a8d48ee6c232fd4df831dd85e6caa19b8a8",
+      "last_verified_recognition_progress": {
+        "phase": "baseline",
+        "wall_seconds": 14.982681280001998
+      }
     },
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
@@ -1282,7 +1348,7 @@
       "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "resumed at completed baseline boundary; actual threshold edit completed and confirmation running",
+      "recognition": "only missing frozen Test running; completed baseline and confirmation reused without repetition",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Branch-Ns-Gen-off-20261203-r1",
@@ -1305,12 +1371,12 @@
       "completed_boundary": false,
       "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
       "full_primary_audit": "passed on Elder without new Native",
-      "recognition_job_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
-      "recognition_controls_commit": "7085dbe7478b17f652873084d951890c180149ef",
-      "recognition_request_sha256": "e3a751c288690c4c1af9de44e916d3f16d6af511e79b8ad7d70f0c57e86656f5",
+      "recognition_job_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3",
+      "recognition_controls_commit": "3483d9db0d958877c53feafe8ff90b870f9733a3",
+      "recognition_request_sha256": "4f575a0b2f9e572f96d9fbc367d743c870bd0ba9550828bdbad5c7a84755894c",
       "last_verified_recognition_progress": {
-        "phase": "confirmation",
-        "wall_seconds": 42.921671740710735
+        "phase": "frozen-test",
+        "wall_seconds": 11.11804383341223
       },
       "recognition_failure": {
         "new_Train": false,
@@ -1321,7 +1387,8 @@
       "recognition_Test_complete": false,
       "source_Train_not_repeated": true,
       "completed_baseline_not_repeated": true,
-      "disk_recovery": "M40VerifiedCacheRelocation-20261203.json"
+      "disk_recovery": "M40VerifiedCacheRelocation-20261203.json",
+      "completed_confirmation_not_repeated": true
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -2061,7 +2128,9 @@
   "completed_current_model_recognition_cases": [
     "Classic-Ns-Gen-off",
     "Classic-Ns-Gen-next_segment",
+    "Classic-Ns-Gen-segment_ei",
     "Classic-Ns-Gen-both",
+    "Classic-Ns-Preinh2_5-both",
     "Classic-Rs-Gen-next_segment",
     "Classic-Rs-Gen-segment_ei",
     "Classic-Rs-Gen-both",
@@ -2076,7 +2145,7 @@
     "Branch-Rs-Preinh2_5-both"
   ],
   "Win14_next_case_deferred": false,
-  "current_verified_results_summary": "15 models have actual complete frozen Test; all20 Native Trains closed. Original non-convergence and early target events retained; full external primary/independent readers remain separate.",
+  "current_verified_results_summary": "17 models have actual complete frozen Test; all20 Native Trains closed. Original non-convergence and early target events retained; full external primary/independent readers remain separate.",
   "new_recognition_external_primaries": {
     "Win14": {
       "catalogue": {
@@ -2238,5 +2307,6 @@
   "Jump12_scientific_runtime_gate": "Jump12H1ScientificGateDeclaration-20261203.json",
   "latest_ClassicRs_SegEI_result": "ClassicRsSegEIActualResultAndPrimary-20261203.json",
   "ClassicNs_Both_complete_recognition_primary": "ClassicNsBothCompleteRecognitionPrimary-20261203.json",
-  "finite20_closed_Trains_receipt": "FiniteInhibitionTrainClosureAndReadbacks-20261203.json"
+  "finite20_closed_Trains_receipt": "FiniteInhibitionTrainClosureAndReadbacks-20261203.json",
+  "new_Train_primary_archive_batch": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json"
 }
