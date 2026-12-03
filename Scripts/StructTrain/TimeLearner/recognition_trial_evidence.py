@@ -44,7 +44,7 @@ def _prepare_trial_model(package, *, diagnostic=False, physical_data=False):
             from .physical_model_data_evidence import audit_physical_model_data
             model = audit_physical_model_data(package, frozen=True)
             return _TrialModel(model["model_revision"], model["pattern_size"], model["branch"],
-                model["frequency_hz"], model["threshold_path"], model["threshold_classes"])
+                model["frequency_hz"], model["threshold_path"], tuple(model["threshold_classes"]))
         diagnostic_candidate = diagnostic and package.get("kind") == "timelearner_diagnostic_threshold_candidate"
         if diagnostic:
             source = package.get("source_recognition", {}) if diagnostic_candidate else package

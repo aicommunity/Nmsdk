@@ -279,7 +279,7 @@ def audit_physical_model_data(package, *, frozen=False):
                     'physical_data_frozen_requires_recognition_and_all_inputs')
         return dict(kind='physical_model_data_audit', schema_version=1, data_only=True,
             model_revision=package['model_revision'], pattern_size=len(model['inputs']), branch=model['branch'],
-            frequency_hz=number(model['frequency_hz']), threshold_path=path, threshold_classes=(nodes[path]['class'],),
+            frequency_hz=number(model['frequency_hz']), threshold_path=path, threshold_classes=[nodes[path]['class']],
             effective_threshold=threshold, source_training_evidence_checked=False, native_import_verified=False,
             training_certificate_transferred=False, calibration_confirmed=False, evaluation_verdict=None,
             explicit_conversion_data=converted, native_conversion_verified=False,
