@@ -1,5 +1,5 @@
 {
-  "H1_accepted": false,
+  "H1_accepted": true,
   "L8_Train_unchanged": true,
   "LinuxM40": {
     "Qt_major": 6,
@@ -16,14 +16,15 @@
     "memory_bytes": 8589934592,
     "minimum_home_free_bytes": 34359738368,
     "registry_root": "/media/user/Data/TimeLearnerRefactor",
-    "state": "SDK built successfully; same12 native +4 actual-corpus checks running",
+    "state": "12/12 Native and4/4 actual corpus checks passed; published primary independently restored on Worker4",
     "worker_sha256": "6f843fd4f4d065b389aeb52cd093a41e32a941e1d6e2a901d24dba06a5fd133b",
     "native_launch": {
       "control_commit": "52a816d5fc14f50b9d349944d5e363573c2ebf87",
       "request_sha256": "c5001535170da9f5fd58b827416428f08bc0c6196e5786400ce80597e8d5ba05",
       "unit": "timelearner-m40-h1-inhibition-native12-20261203",
       "state": "MainPID=1070580\nActiveState=active\nSubState=running\nInvocationID=572bc0f9ecf1405c8f60c660bca77772\n"
-    }
+    },
+    "accepted_record": "MixedInhibitionLinuxAcceptance-20261203.json"
   },
   "UTC": "2026-12-03T07:12:52.899868+00:00",
   "Windows14": {
@@ -113,5 +114,6 @@
     "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9",
     "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
   },
-  "whole_A8_or_original_plan_reopened": false
+  "whole_A8_or_original_plan_reopened": false,
+  "current_acceptance": "MixedInhibitionAccepted-20261203.ru.md"
 }

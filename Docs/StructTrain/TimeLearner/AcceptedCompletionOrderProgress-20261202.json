@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T07:33:13.744613+00:00",
+  "UTC": "2026-12-03T07:45:13.330835+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -18,11 +18,12 @@
     "finite_remainder": "FiniteAlgorithmLifecycleRemainder-20261203.json",
     "specific_remaining_acceptance_list_frozen": true,
     "original16_contracts_scope_unchanged": true,
-    "new_mode_specific_open_findings": [
+    "new_mode_specific_open_findings": [],
+    "new_mode_specific_closed_findings": [
       {
         "id": "A8-H1",
-        "state": "runtime_defect_reproduced_code_available_acceptance_queued",
-        "record": "MixedInhibitionOwnershipGap-20261203.json"
+        "state": "accepted",
+        "record": "MixedInhibitionLinuxAcceptance-20261203.json"
       }
     ]
   },
@@ -107,7 +108,8 @@
     "LegacyMatrix333Inventory-20261203.json",
     "MixedInhibitionOwnershipGap-20261203.json",
     "MixedInhibitionCrossPlatformChecks-20261203.json",
-    "MixedInhibitionWindowsAcceptance-20261203.json"
+    "MixedInhibitionWindowsAcceptance-20261203.json",
+    "MixedInhibitionLinuxAcceptance-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -270,12 +272,12 @@
         }
       },
       "scientific_Train_added": false,
-      "implementation_fixed": "verified on Windows real graph; overall H1 awaits Linux finite gate",
-      "final_candidate_native_acceptance": "Windows12 native +4 reader PASS; Worker4 independently restored446 files and repeated4 corpus checks",
+      "implementation_fixed": true,
+      "final_candidate_native_acceptance": "accepted in declared bounded scope",
       "final_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
-      "current_state": "Linux SDK built; same12+4 finite gate running",
+      "current_state": "bounded H1 closed: Windows/Linux12+4 each, both external primary archives independently restored",
       "cross_platform_declaration": "MixedInhibitionCrossPlatformChecks-20261203.json",
-      "accepted_record": "MixedInhibitionWindowsAcceptance-20261203.json",
+      "accepted_record": "MixedInhibitionLinuxAcceptance-20261203.json",
       "primary_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
         "bytes": 1520,

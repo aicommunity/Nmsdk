@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_reviewed_algorithm_lifecycle_contract_coverage",
   "schema_version": 1,
-  "UTC": "2026-12-02T20:25:04.641312+00:00",
+  "UTC": "2026-12-03T07:45:13.330835+00:00",
   "approved_original_scope_retained": true,
   "contracts": [
     {
@@ -2786,10 +2786,11 @@
   "mode_specific_followup_findings": [
     {
       "ID": "A8-H1",
-      "state": "runtime defect reproduced; per-rule ownership fix and12 targeted checks pending",
+      "state": "closed in bounded declared scope",
       "record": "MixedInhibitionOwnershipGap-20261203.json",
       "original16_contracts_scope_unchanged": true,
-      "status": "runtime defect reproduced; per-rule ownership fix and12 targeted checks pending"
+      "status": "Windows and Linux native12+reader4 accepted; both published archives independently restored on Worker4",
+      "final_acceptance": "MixedInhibitionLinuxAcceptance-20261203.json"
     }
   ]
 }
