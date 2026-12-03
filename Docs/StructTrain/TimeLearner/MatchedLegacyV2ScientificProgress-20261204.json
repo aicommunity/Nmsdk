@@ -1,0 +1,157 @@
+{
+  "kind": "timelearner_matched_legacy_native_training_scientific_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-03T22:07:20.134289+00:00",
+  "declared_pairs": 4,
+  "declared_total_cold_Trains": 8,
+  "whole_comparison_complete": false,
+  "compiled_executor": {
+    "job_id": "M40-matched-Train-additional-executor-build-20261204-r2",
+    "control_commit": "2fd77f037250aa15ef16b5036408c1eb83545d51",
+    "request_sha256": "399a376dd5035eb096c140487e2d947c28dc2f5e942c0a1499111cad3810d120",
+    "result": {
+      "Native_gate_passed": false,
+      "additional_fixture_Git": {
+        "blob": "99d11255e73cb52baf29620b9e246556f9f24308",
+        "commit": "c5dcd1608f84e28821111bf3632bfd4938a6ff33",
+        "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedTraining.cpp",
+        "repository": "https://github.com/aicommunity/Nmsdk.git",
+        "sha256": "bb893f130a94fb1e516d07d5c0180a6a928f714c9b855c21a7094573595279ab"
+      },
+      "executable": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/runtime/Test_PulseLib_MatchedTraining",
+        "sha256": "3e3e129838db161c9cdea139c59ec8fd1d5f541c1cc470db387d1e5d1ec0fc0f",
+        "size": 53331296
+      },
+      "execution": "completed",
+      "fixture_compiled": true,
+      "new_Native_calls": 0,
+      "original_SDK_and_runtime_unchanged": true,
+      "runtime_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-Train-additional-executor-build-20261204-r2/test-runtime.json",
+        "sha256": "652e681c5299f84dda58d461bc4eb4115b6eb45619199db585fec943465c95d4",
+        "size": 13306
+      },
+      "scientific_verdict": null,
+      "sdk_source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+          "status": ""
+        }
+      },
+      "validity": "isolated_additional_fixture_built_against_frozen_SDK"
+    },
+    "compile": {
+      "log": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "returncode": 0
+    },
+    "link": {
+      "log": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/link.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "returncode": 0
+    },
+    "preserved_r1_failure": "matrix UProperty access; no Native started"
+  },
+  "first_pair": {
+    "job_id": "M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+    "dispatch": {
+      "control_commit": "55c8542ea2593f0d091349db4a49770e6999bb01",
+      "request_sha256": "5f5a2ca7488400784768710a096e2a77a4e819e5f47009d96b7f8716b25e823e",
+      "unit": "tl-M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+      "state": "MainPID=2533560\nActiveState=active\nSubState=running\nInvocationID=ea07c793d0ef4c56b4b2bbff947bdd97\n"
+    },
+    "test_ids": [
+      "TimeLearnerMatchedTraining.ClassicNsLegacy",
+      "TimeLearnerMatchedTraining.ClassicNsNative"
+    ],
+    "last_observed_legacy_kernel": {
+      "execution": "running",
+      "all_processes_closed": false,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "d2dfab47fdaf7d26ac06717a3e6dfa1d70973b580951ab3831a745630824f8de",
+        "unit": "timelearner-1b7728d0-2ef0-4a16-869d-ef185398ea88.service",
+        "invocation_id": "59f610e49fa94d869216a16c78d2982a",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1b7728d0-2ef0-4a16-869d-ef185398ea88.service",
+        "initial_main_pid": 2533910,
+        "initial_start_ticks": "541039329",
+        "sha256": "e069e1fb21b04d8a715600dba919aeeea2b3d0a09a1a9704d907eb57a14c582d"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "2533910",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1b7728d0-2ef0-4a16-869d-ef185398ea88.service",
+        "MemoryMax": "8589934592",
+        "TasksMax": "64",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt 1b7728d0-2ef0-4a16-869d-ef185398ea88",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "59f610e49fa94d869216a16c78d2982a"
+      },
+      "memory_max": 8589934592,
+      "tasks_max": 64,
+      "scientific_verdict": null
+    },
+    "native_service_started": false,
+    "execution_complete": false,
+    "readback": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+    "primary": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1"
+  },
+  "other_pairs": "not_started",
+  "recognition_assessed": false,
+  "bound_refinement_before_first_Train": "Ns fixed86Mohm; Rs shared effective legacy per-input envelope read before adoption. Reference input remains fixed; original tolerances/goal unchanged. Both CalculateMode0.",
+  "live_runtime_not_changed_for_pending_Branch_failure_phase_fix": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

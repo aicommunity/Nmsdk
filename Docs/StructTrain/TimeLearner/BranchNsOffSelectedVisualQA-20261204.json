@@ -1,0 +1,96 @@
+{
+  "kind": "timelearner_Branch_Ns_Off_last48_selected_visual_QA",
+  "schema_version": 1,
+  "UTC": "2026-12-03T22:07:20.134289+00:00",
+  "gallery_job_id": "Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1",
+  "gallery_control_commit": "d55a0b6c537fa1dc7f4b6905cef3ee299dd170cf",
+  "gallery_request_sha256": "1a19b329287178f0c703726397ff7fcc9cafd84a14e05f8bd108a7adecc0d3a0",
+  "gallery_readback": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1/terminal.json",
+  "figure_sets": 48,
+  "observations": 24,
+  "selected_image_count": 4,
+  "selected_images_reviewed_and_accepted": [
+    {
+      "case": "branch-ns-gen-off-frozen-test",
+      "channel": "soma",
+      "response": "TP",
+      "title": "Branch · Ns · Gen · без торможения · frozen-test · Same-Matrix; остановленное обучение\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [
+        0.2525
+      ],
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1/soma/branch-ns-gen-off-frozen-test-0-positive-full.png",
+      "size": 122269,
+      "sha256": "b599e96fab30a626216dfe76f16b99fd853f1807dd069b55689f1ba4b64ac9d8"
+    },
+    {
+      "case": "branch-ns-gen-off-frozen-test",
+      "channel": "lt_potential",
+      "response": "TP",
+      "title": "Branch · Ns · Gen · без торможения · frozen-test · Same-Matrix; остановленное обучение\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [
+        0.2525
+      ],
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1/lt_potential/branch-ns-gen-off-frozen-test-0-positive-full.png",
+      "size": 125507,
+      "sha256": "c2c2d11bae1f0955916e5e2d23d1a22f5ac09cae593275686c63d9e418f1c311"
+    },
+    {
+      "case": "branch-ns-gen-off-frozen-test",
+      "channel": "lt_potential",
+      "response": "FP",
+      "title": "Branch · Ns · Gen · без торможения · frozen-test · Same-Matrix; остановленное обучение\nОтвлекающий паттерн · сброс динамики · 160; 80; 240 мс",
+      "relative_stimulus_times": [
+        0.0,
+        0.16000000000000014,
+        0.2400000000000002,
+        0.47999999999999954
+      ],
+      "relative_spike_times": [
+        0.4889999999999999
+      ],
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1/lt_potential/branch-ns-gen-off-frozen-test-2-positive-full.png",
+      "size": 119835,
+      "sha256": "0cb620827a0c7ce7017ea63b2f6137962306c9586e001a78e1be52a5c2afb5f5"
+    },
+    {
+      "case": "branch-ns-gen-off-frozen-test",
+      "channel": "lt_potential",
+      "response": "TN",
+      "title": "Branch · Ns · Gen · без торможения · frozen-test · Same-Matrix; остановленное обучение\nОтвлекающий паттерн · сброс динамики · 240; 160; 80 мс",
+      "relative_stimulus_times": [
+        0.0,
+        0.2400000000000002,
+        0.3999999999999999,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchNs-Off-three-attempts-independent24-gallery48-20261204-r1/lt_potential/branch-ns-gen-off-frozen-test-1-positive-full.png",
+      "size": 118759,
+      "sha256": "b086e461dc04c453cbe8621224bf8a20ba664eaed3ed2cd2c1edda23d0eae3e5"
+    }
+  ],
+  "review": {
+    "labels_match_Branch_Ns_Gen_Off": true,
+    "soma_and_real_LT_potential_distinguished": true,
+    "actual_inputs_and_LT_events_visible": true,
+    "full_window_and_readable_scale": true,
+    "early_target_event_explicit": true,
+    "selected_FP_and_TN_consistent_with_events": true,
+    "clipped_text_observed": false
+  },
+  "all48_sets_manually_reviewed": false,
+  "new_Native_calls": 0,
+  "scientific_verdict": null
+}

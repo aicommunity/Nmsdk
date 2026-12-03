@@ -153,7 +153,8 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     while(true) {
         const auto& service=owner->NativeTrainingController();
         if(native && service.State()==NativeTrainingState::Finished)break;
-        if(!native && (!owner->IsNeedToTrain.GetData() || owner->TrainingPhase.GetData()==4))break;
+        // Classic Failed=4; Branch reserves4 for PostTune and Failed=5.
+        if(!native && (!owner->IsNeedToTrain.GetData() || owner->TrainingPhase.GetData()==(branch?5:4)))break;
         wallLimit=NativeTrainingWallTime()-wall>=WallBudget;
         modelLimit=core.environment->GetTime().GetDoubleTime()-begun>=ModelBudget+(native?1./Frequency:0.);
         if(wallLimit || modelLimit)break;
