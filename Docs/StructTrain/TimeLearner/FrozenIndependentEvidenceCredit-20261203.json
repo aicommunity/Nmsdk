@@ -1,0 +1,612 @@
+{
+  "kind": "timelearner_existing_independent_foil_evidence_credit",
+  "schema_version": 1,
+  "source_root_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+  "cases": [
+    {
+      "id": "Classic-Ns-new-foil27",
+      "source": {
+        "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "path": "Reports/StructTrain/TimeLearner/FrozenClassicCountNewFoils-20261122/result.json",
+        "sha256": "7e22cd0ea1397595ea9556b4c5d6c8c7f8a1cf8c0e3c3b7d0288ab1b3beb1911",
+        "blob": "7921ea092d79bedb9c32aedb1418dac2e10dde92"
+      },
+      "model_revision": "cbf49f5990229085ec8395a98b1c85418e2b6744b8e6bc1255ce8bf69de1bf7b",
+      "threshold": 0.020736298148054874,
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 25,
+        "targets": 1,
+        "foils": 26,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.9629629629629629,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.038461538461538464
+      },
+      "objects": {
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/af/afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461",
+          "sha256": "afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461",
+          "bytes": 1300404
+        },
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/64/6431215131b7b265cb5b6141fe5edb0b1a060b1763e89fd53316545c867c4f6f",
+          "sha256": "6431215131b7b265cb5b6141fe5edb0b1a060b1763e89fd53316545c867c4f6f",
+          "bytes": 16403
+        }
+      },
+      "independent_primary_byte_restoration": "not yet established by this source; retain as an explicit metadata gap",
+      "new_Train_required": false
+    },
+    {
+      "id": "Branch-Ns-new-foil27",
+      "source": {
+        "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "path": "Reports/StructTrain/TimeLearner/FrozenBranchCountNewFoils-20261122/primary-archive.json",
+        "sha256": "7cc8586a357208b0968d331035052f43eca858f99c139459b0f9a0fdbba651b8",
+        "blob": "2f765d932f651a1fbb7d9e6ff2dc1a2fc29d4200"
+      },
+      "model_revision": "364de8215f2f818c7ecebf2c31f3650afa719f7c53b20901374dea6c8d68a5d4",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 25,
+        "targets": 1,
+        "foils": 26,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.9629629629629629,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.038461538461538464
+      },
+      "objects": {
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/45/45582bf94b2d01b35e009bef0453d1943839848b24cea17c4851a3373f4ed7c5",
+          "sha256": "45582bf94b2d01b35e009bef0453d1943839848b24cea17c4851a3373f4ed7c5",
+          "bytes": 1076744
+        },
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/34/34c08de05c664e6882c48da6703b1cf2498dbe1a6e90ba1dcdddc47997056ff1",
+          "sha256": "34c08de05c664e6882c48da6703b1cf2498dbe1a6e90ba1dcdddc47997056ff1",
+          "bytes": 24412
+        },
+        "collection-metadata.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/4c/4cea58d8b2ce497beadf242334835b52de65a5b70b524ec1e69151ad611c9e4a",
+          "sha256": "4cea58d8b2ce497beadf242334835b52de65a5b70b524ec1e69151ad611c9e4a",
+          "bytes": 1954
+        }
+      },
+      "independent_primary_byte_restoration": true,
+      "new_Train_required": false
+    },
+    {
+      "id": "Branch-fixed-new-foils-and-third-pulse35",
+      "source": {
+        "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "path": "Reports/StructTrain/TimeLearner/Progress-20261127/Branch-followups35-primary-fr376.json",
+        "sha256": "8f9d11113966c8e25773063b960c0744d16ff4a1ba070085a85d984288e97a63",
+        "blob": "13480a4cbe04a37a6bc5bb591ea4eea1b8b2d119"
+      },
+      "independent_reader_source": {
+        "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "path": "Reports/StructTrain/TimeLearner/Progress-20261127/Branch-followups35-independent-gallery-fr384.json",
+        "sha256": "7778bcef55a5504d5fdd5903190a0ae8b85dd944e57d7dade3204cfab6733881",
+        "blob": "30e3bb3e594b93e84d40befc14abba6655267d45"
+      },
+      "phases": [
+        {
+          "phase": "new-foils",
+          "observations": 27,
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 25,
+            "targets": 1,
+            "foils": 26,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.9629629629629629,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.038461538461538464
+          },
+          "source_model_revision": "007f82de139e7c4e3bfdbc7a8351b306003dcd8eeb39854e66b3ec39ee8b6970",
+          "threshold": 0.0858575482028458,
+          "condition_fingerprint": "350f598dd315660e8ca3f99db75a39cd1ef0e28f6a7016d5879ee9c8e56607ab"
+        },
+        {
+          "phase": "third-pulse",
+          "observations": 8,
+          "counts": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 7,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 1.0,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.0
+          },
+          "source_model_revision": "007f82de139e7c4e3bfdbc7a8351b306003dcd8eeb39854e66b3ec39ee8b6970",
+          "threshold": 0.0858575482028458,
+          "condition_fingerprint": "bf980eeb4a6996d559fb99055fe7d98f1ce9794914f7e1e722ee8d5762c2a40b"
+        }
+      ],
+      "objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/a4/a4e49cdeda003dee296dfe5ba0161a7ad477f769bac5b53beea7e94c20538272",
+          "sha256": "a4e49cdeda003dee296dfe5ba0161a7ad477f769bac5b53beea7e94c20538272",
+          "bytes": 33585
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/f9/f9843aee8549bcd8a635c62b8d10b0de1421e47aff07880bdaef79d6733587f4",
+          "sha256": "f9843aee8549bcd8a635c62b8d10b0de1421e47aff07880bdaef79d6733587f4",
+          "bytes": 20355796
+        },
+        "producer-result.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e0/e0faa5571c3c29a7e154fd5f73e11da138f4e375b9b4bcc95ec409819d887555",
+          "sha256": "e0faa5571c3c29a7e154fd5f73e11da138f4e375b9b4bcc95ec409819d887555",
+          "bytes": 3559
+        },
+        "terminal.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/f2/f263dafbd888018ecc5644a7abf519c1a5166879764ed8f47b968006ddfc7271",
+          "sha256": "f263dafbd888018ecc5644a7abf519c1a5166879764ed8f47b968006ddfc7271",
+          "bytes": 108
+        },
+        "reader/bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/0a/0a3cd0640ba24e6914769999a19b9da5cb1e10951b4b3e0f87cbb4d5a77afeb6",
+          "sha256": "0a3cd0640ba24e6914769999a19b9da5cb1e10951b4b3e0f87cbb4d5a77afeb6",
+          "bytes": 142600
+        },
+        "reader/primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/be/bed9432a77855900acf08f0e0266f6c3869b96714a34171a5fb8198834e30ae4",
+          "sha256": "bed9432a77855900acf08f0e0266f6c3869b96714a34171a5fb8198834e30ae4",
+          "bytes": 27350164
+        }
+      },
+      "independent_primary_byte_restoration": "recorded independent reader and original restoration; referenced bytes to be verified",
+      "new_Train_required": false
+    },
+    {
+      "id": "Classic-Ns-matched480-negative-holdout8",
+      "source": {
+        "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "path": "Reports/StructTrain/TimeLearner/MatchedDurationHoldout-20261123/complete-independent-negative-primary-at24.json",
+        "sha256": "69c5f0aac50ca4ad221ab75e78b820744ce3c0b5adcbc7bee8148fef6a4db7df",
+        "blob": "145af81452471432a6d8af28cefb1b1e8a6a3377"
+      },
+      "model_revision": "cbf49f5990229085ec8395a98b1c85418e2b6744b8e6bc1255ce8bf69de1bf7b",
+      "threshold": 0.020736298148054874,
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.14285714285714285
+      },
+      "objects": {
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e2/e2bcd437d16c64e5aa3ee63fa65c4d03c08afd77eabe4ad09c3c92c951389813",
+          "sha256": "e2bcd437d16c64e5aa3ee63fa65c4d03c08afd77eabe4ad09c3c92c951389813",
+          "bytes": 715908
+        },
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/21/2117beae36a5f675f64f9b952d32feeb31d50486a6f27b3438486fc7e4aa7218",
+          "sha256": "2117beae36a5f675f64f9b952d32feeb31d50486a6f27b3438486fc7e4aa7218",
+          "bytes": 14596
+        }
+      },
+      "independent_primary_byte_restoration": {
+        "kind": "timelearner_native_bundle_restoration",
+        "schema_version": 1,
+        "archive_sha256": "e2bcd437d16c64e5aa3ee63fa65c4d03c08afd77eabe4ad09c3c92c951389813",
+        "archive_members_verified": 87,
+        "retained_regular_files": 87,
+        "compatibility": "retain-regular-glog-aliases-v1",
+        "omitted_redundant_aliases": [],
+        "source_archive_modified": false,
+        "native_execution_attested": false,
+        "scientific_verdict": null
+      },
+      "new_Train_required": false
+    }
+  ],
+  "named_catalogues": [
+    {
+      "id": "Classic-Rs-matched480-negative-holdout8",
+      "primary": {
+        "relative": "experiments/2026-11-28/Classic-Rs-new-negative-holdout-verbatim-primary-fr1207.json",
+        "bytes": 3848,
+        "sha256": "e3f5ac892fac2a2af67a772c8fa1bb91c421e663be34e987a37189cb0a62f0e6"
+      },
+      "reader": {
+        "relative": "experiments/2026-11-28/Elder-Classic-Rs-new-negative-reader-and-gallery-fr1215.json",
+        "bytes": 3200,
+        "sha256": "0838db6a3b0bdb004476aaeb3f76dbec706c623ff064afc2d99e3c7c33d50ec9"
+      }
+    }
+  ],
+  "new_Native_calls": 0,
+  "new_scientific_results": false,
+  "no_transfer_of_old_verdict_to_new_model": true,
+  "scope": "Existing fixed-model/threshold negative generalization and preserved positive control; no new positive class or stochastic replication",
+  "actual_byte_verification": {
+    "UTC": "2026-12-03T02:09:58.187251+00:00",
+    "cases": {
+      "Classic-Ns-new-foil27": {
+        "objects": {
+          "primary.tar.xz": {
+            "verified": true,
+            "bytes": 1300404,
+            "sha256": "afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461"
+          },
+          "bundle.json": {
+            "verified": true,
+            "bytes": 16403,
+            "sha256": "6431215131b7b265cb5b6141fe5edb0b1a060b1763e89fd53316545c867c4f6f"
+          }
+        },
+        "all_declared_objects_verified": true
+      },
+      "Branch-Ns-new-foil27": {
+        "objects": {
+          "primary.tar.xz": {
+            "verified": true,
+            "bytes": 1076744,
+            "sha256": "45582bf94b2d01b35e009bef0453d1943839848b24cea17c4851a3373f4ed7c5"
+          },
+          "bundle.json": {
+            "verified": true,
+            "bytes": 24412,
+            "sha256": "34c08de05c664e6882c48da6703b1cf2498dbe1a6e90ba1dcdddc47997056ff1"
+          },
+          "collection-metadata.json": {
+            "verified": true,
+            "bytes": 1954,
+            "sha256": "4cea58d8b2ce497beadf242334835b52de65a5b70b524ec1e69151ad611c9e4a"
+          }
+        },
+        "all_declared_objects_verified": true
+      },
+      "Branch-fixed-new-foils-and-third-pulse35": {
+        "objects": {
+          "bundle.json": {
+            "verified": true,
+            "bytes": 33585,
+            "sha256": "a4e49cdeda003dee296dfe5ba0161a7ad477f769bac5b53beea7e94c20538272"
+          },
+          "primary.tar.xz": {
+            "verified": true,
+            "bytes": 20355796,
+            "sha256": "f9843aee8549bcd8a635c62b8d10b0de1421e47aff07880bdaef79d6733587f4"
+          },
+          "producer-result.json": {
+            "verified": true,
+            "bytes": 3559,
+            "sha256": "e0faa5571c3c29a7e154fd5f73e11da138f4e375b9b4bcc95ec409819d887555"
+          },
+          "terminal.json": {
+            "verified": true,
+            "bytes": 108,
+            "sha256": "f263dafbd888018ecc5644a7abf519c1a5166879764ed8f47b968006ddfc7271"
+          },
+          "reader/bundle.json": {
+            "verified": true,
+            "bytes": 142600,
+            "sha256": "0a3cd0640ba24e6914769999a19b9da5cb1e10951b4b3e0f87cbb4d5a77afeb6"
+          },
+          "reader/primary.tar.xz": {
+            "verified": true,
+            "bytes": 27350164,
+            "sha256": "bed9432a77855900acf08f0e0266f6c3869b96714a34171a5fb8198834e30ae4"
+          }
+        },
+        "all_declared_objects_verified": true
+      },
+      "Classic-Ns-matched480-negative-holdout8": {
+        "objects": {
+          "primary": {
+            "verified": true,
+            "bytes": 715908,
+            "sha256": "e2bcd437d16c64e5aa3ee63fa65c4d03c08afd77eabe4ad09c3c92c951389813"
+          },
+          "bundle": {
+            "verified": true,
+            "bytes": 14596,
+            "sha256": "2117beae36a5f675f64f9b952d32feeb31d50486a6f27b3438486fc7e4aa7218"
+          }
+        },
+        "all_declared_objects_verified": true
+      },
+      "Classic-Rs-matched480-negative-holdout8": {
+        "catalogues": {
+          "primary": {
+            "verified": true,
+            "metadata": {
+              "kind": "Classic_Rs_new_matched_duration_negative_holdout_full_primary",
+              "schema_version": 1,
+              "objects": {
+                "bundle.json": {
+                  "kind": "nmsdk_structtrain_external_object",
+                  "schema_version": 1,
+                  "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                  "object": "objects/sha256/c5/c525c760ed1a6e875cd5016c7f81b5e658b49cae4f0dc3eda78f3294f408c5d8",
+                  "sha256": "c525c760ed1a6e875cd5016c7f81b5e658b49cae4f0dc3eda78f3294f408c5d8",
+                  "bytes": 31896
+                },
+                "primary.tar.xz": {
+                  "kind": "nmsdk_structtrain_external_object",
+                  "schema_version": 1,
+                  "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                  "object": "objects/sha256/d7/d723d4842d0ef353fc135637318fd11acf070112d31cffe02a5d811acd6ce25b",
+                  "sha256": "d723d4842d0ef353fc135637318fd11acf070112d31cffe02a5d811acd6ce25b",
+                  "bytes": 27225148
+                }
+              },
+              "members": 176,
+              "expanded_bytes": 335671535,
+              "source_actor_commit": "a36cecc4160d9779a70e67a74c710ab7011e61ff",
+              "counts": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 1.0,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.0
+              },
+              "model_revision": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+              "threshold": 0.008765648135529838,
+              "protocol_id": "frozen_M4_matched_duration_negative_holdout_v1",
+              "protocol_sha256": "ac365b0f59980c44ebf58653a83a87778100f70cdeec8ccc98fa191ce982d009",
+              "condition_fingerprint": "42d36eb657e821fc8e7c2e69d91a0c9e5c7ba147b0a481d79fea729aa57eb937",
+              "target_position": 5,
+              "new_negative_patterns": 7,
+              "repeated_original_positive": 1,
+              "independence_scope": "negative_patterns_only; original_positive_is_repeated_control",
+              "target_full_response_preserved": true,
+              "production_manifest_reaudit": {
+                "run_evidence_consistent": true,
+                "operation": "physical-model-evaluate",
+                "native_execution_verified": false,
+                "independent_partition_verified": false,
+                "evaluation_verdict": null
+              },
+              "packaged_run_inclusion": {
+                "run_snapshots_verified": 1,
+                "artifact_entries_verified": 39,
+                "scientific_verdict": null,
+                "archive_members_verified": 176,
+                "primary_bytes_verified": 335671535,
+                "archive_sha256": "d723d4842d0ef353fc135637318fd11acf070112d31cffe02a5d811acd6ce25b",
+                "compatibility": "dereferenced-glog-aliases-v1",
+                "verified_redundant_aliases": [
+                  {
+                    "omitted_alias": "study/run/native.events-log/EventsLog/NeuroModeler.INFO",
+                    "retained_target": "study/run/native.events-log/EventsLog/NeuroModeler.user-X99.user.log.INFO.20261128-204959.754337",
+                    "bytes": 251,
+                    "sha256": "31143b3653336c07783d09b898e55c449eda0eca02e37169fd644b0e7b5a9be0",
+                    "owner_pid": 754337,
+                    "original_symlink_target_attested": false
+                  }
+                ]
+              },
+              "frozen_control_Git": {
+                "study": {
+                  "commit": "04e9b00077e375773f21bc82a62f9eaf26c4b901",
+                  "files": 8
+                },
+                "publisher": {
+                  "commit": "fdc816798f4d0bba63d584b95b3d19df31757f9b",
+                  "files": 3
+                }
+              },
+              "actual_loaded_file_counts": {
+                "native": 28,
+                "outer": 6,
+                "publisher": 18
+              },
+              "recorded_runtime_file_counts": {
+                "native": 30,
+                "outer": 8
+              },
+              "auxiliary_cli_loaded_map_not_reclassified": true,
+              "all_primary_names_and_bytes_retained": true,
+              "source_inventory_before_after_equal": true,
+              "restore_policy": "dereferenced-glog-aliases-v1",
+              "original_complete_training_primary": "experiments/2026-11-28/Classic-Rs-16-verbatim-primary-fr1087.json",
+              "new_Train": false,
+              "source_training_outcome": "budget_exhausted",
+              "training_completed": false,
+              "new_positive_class_assessed": false,
+              "manual_visual_review_complete": false,
+              "independent_readback_complete": false,
+              "scientific_verdict": null
+            },
+            "objects": {
+              "bundle.json": {
+                "bytes": 31896,
+                "sha256": "c525c760ed1a6e875cd5016c7f81b5e658b49cae4f0dc3eda78f3294f408c5d8"
+              },
+              "primary.tar.xz": {
+                "bytes": 27225148,
+                "sha256": "d723d4842d0ef353fc135637318fd11acf070112d31cffe02a5d811acd6ce25b"
+              }
+            },
+            "catalogue_sha256": "e3f5ac892fac2a2af67a772c8fa1bb91c421e663be34e987a37189cb0a62f0e6"
+          },
+          "reader": {
+            "verified": true,
+            "metadata": {
+              "kind": "independent_new_negative_holdout_reader_and_full_temporal_gallery",
+              "schema_version": 1,
+              "source_primary": {
+                "kind": "nmsdk_structtrain_external_object",
+                "schema_version": 1,
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "object": "objects/sha256/e3/e3f5ac892fac2a2af67a772c8fa1bb91c421e663be34e987a37189cb0a62f0e6",
+                "sha256": "e3f5ac892fac2a2af67a772c8fa1bb91c421e663be34e987a37189cb0a62f0e6",
+                "bytes": 3848
+              },
+              "reader": {
+                "execution": "completed",
+                "validity": "valid",
+                "members": 176,
+                "expanded_bytes": 335671535,
+                "complete_production_manifest_reaudit": true,
+                "counts": {
+                  "TP": 1,
+                  "FP": 0,
+                  "FN": 0,
+                  "TN": 7,
+                  "targets": 1,
+                  "foils": 7,
+                  "target_trials_with_outside_spikes": 0,
+                  "accuracy": 1.0,
+                  "target_hit_rate": 1.0,
+                  "foil_response_rate": 0.0
+                },
+                "original_unique_negative_hashes": 7,
+                "new_unique_negative_hashes": 7,
+                "disjoint_negative_hashes_verified": true,
+                "target_position": 5,
+                "target_complete_response_preserved": true,
+                "control_Git": {
+                  "study": {
+                    "commit": "04e9b00077e375773f21bc82a62f9eaf26c4b901",
+                    "tracked_files": 8,
+                    "bundle_import_fsck_and_frozen_bytes_equal": true
+                  },
+                  "publisher": {
+                    "commit": "fdc816798f4d0bba63d584b95b3d19df31757f9b",
+                    "tracked_files": 3,
+                    "bundle_import_fsck_and_frozen_bytes_equal": true
+                  }
+                },
+                "actual_loaded_file_counts": {
+                  "native": 28,
+                  "outer": 6,
+                  "publisher": 18
+                },
+                "source_archive_not_modified": true,
+                "new_native_execution": false,
+                "independence_scope": "negative_patterns_only; original_positive_is_repeated_control",
+                "scientific_verdict": null
+              },
+              "report": {
+                "report": {
+                  "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-Rs-new-negative-reader-gallery-fr1215/figures/report.json",
+                  "sha256": "926afeea0e0e97f2b8cbec620e611b07beac319bff4c2d9af9b34ac8c93fd7a1",
+                  "size": 241382
+                },
+                "trial_count": 8,
+                "soma_count": 4,
+                "full_windows": true,
+                "input_overlay": true,
+                "downsampling": false,
+                "time_view_policy": "full-window-and-measured-peak-details"
+              },
+              "objects": {
+                "bundle.json": {
+                  "kind": "nmsdk_structtrain_external_object",
+                  "schema_version": 1,
+                  "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                  "object": "objects/sha256/c0/c09c3fb6de47d4ad76adb2d5a3409483583baa4f8ae5e9cad23cc241e6e18052",
+                  "sha256": "c09c3fb6de47d4ad76adb2d5a3409483583baa4f8ae5e9cad23cc241e6e18052",
+                  "bytes": 120490
+                },
+                "primary.tar.xz": {
+                  "kind": "nmsdk_structtrain_external_object",
+                  "schema_version": 1,
+                  "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                  "object": "objects/sha256/85/85679128a765fbe89d8a02a6435e07e5e19a9dfb66f3d547dd86879915c712e3",
+                  "sha256": "85679128a765fbe89d8a02a6435e07e5e19a9dfb66f3d547dd86879915c712e3",
+                  "bytes": 26137840
+                }
+              },
+              "members": 681,
+              "expanded_bytes": 44689453,
+              "manual_visual_review_complete": false,
+              "new_native_execution": false,
+              "scientific_verdict": null
+            },
+            "objects": {
+              "bundle.json": {
+                "bytes": 120490,
+                "sha256": "c09c3fb6de47d4ad76adb2d5a3409483583baa4f8ae5e9cad23cc241e6e18052"
+              },
+              "primary.tar.xz": {
+                "bytes": 26137840,
+                "sha256": "85679128a765fbe89d8a02a6435e07e5e19a9dfb66f3d547dd86879915c712e3"
+              }
+            },
+            "catalogue_sha256": "0838db6a3b0bdb004476aaeb3f76dbec706c623ff064afc2d99e3c7c33d50ec9"
+          }
+        },
+        "all_declared_objects_verified": true
+      }
+    },
+    "verified_bytes_read": 104551607,
+    "new_Native_calls": 0,
+    "new_scientific_results": false
+  },
+  "credit": "Existing fixed-model/threshold negative generalization; not new runs and not transferred to new model revisions",
+  "remaining_specific_evidence_gap": {
+    "id": "Classic-Ns-new-foil27",
+    "requirement": "Independent cross-host restoration of its exact98-member primary is not established by the currently reviewed source",
+    "next_action": "Locate any later restoration proof; otherwise perform archive-only restoration and production observation checks",
+    "new_Train": false
+  },
+  "latest_Fast3_independent_holdout_not_claimed": true,
+  "whole_scientific_matrix_complete": false
+}

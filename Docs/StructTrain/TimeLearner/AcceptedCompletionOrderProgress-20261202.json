@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T01:44:56.029712+00:00",
+  "UTC": "2026-12-03T02:11:04.433438+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -226,7 +226,10 @@
       "published_cache_bytes": 217971847,
       "full_destination_read_passes": 2,
       "all_links_resolve": true,
-      "selected_QA_bound_to_published_bytes": true
+      "selected_QA_bound_to_published_bytes": true,
+      "controls_readback_archive_published": true,
+      "controls_archive_members": 23,
+      "controls_archive_expanded_bytes": 227938
     },
     "configured_property_documentation": {
       "source_commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
@@ -272,11 +275,20 @@
       "Train_status_unchanged": "budget_exhausted",
       "closed_original_identities": 15,
       "full_primary_archive": "published and M40 objects verified",
-      "independent_reader_and_figures_pending": true,
+      "independent_reader_and_figures_pending": false,
       "logical_members": 393,
       "expanded_bytes": 1411654138,
       "compressed_bytes": 3704260,
-      "archive_record": "RetainedFast3TwoRecognitionPrimary-20261203.json"
+      "archive_record": "RetainedFast3TwoRecognitionPrimary-20261203.json",
+      "independent_complete_observations": 48,
+      "phases_independently_read": 6,
+      "source_members_restored": 393,
+      "all_counts_matched": true,
+      "Soma_LT_logical_figure_sets_published": 96,
+      "distinct_model_state_packages": 4,
+      "selected_PNGs_reviewed": 8,
+      "record": "RetainedFast3TwoIndependentReader-20261203.json"
     }
-  }
+  },
+  "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"
 }

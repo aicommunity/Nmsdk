@@ -1,0 +1,484 @@
+{
+  "kind": "timelearner_retained_fast3_independent_reader_predeclaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_windows_core_recognition_reader",
+    "schema_version": 2,
+    "corpus": "retained-fast3-two-frequency2000-v1",
+    "expected_primary_members": 393,
+    "worker_root": "C:\\Projects\\TimeLearnerWorker",
+    "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+    "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "output_root": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203",
+    "job_id": "win14-fast3-retained2-reader-20261203",
+    "worker_sha256": "cb275433aed1a9ed425e4ff998e6bbe5f2fc241c424c7a9491c52c8179ba6351",
+    "worker_origin_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+    "memory_bytes": 8589934592,
+    "maximum_output_bytes": 12884901888,
+    "minimum_free_bytes": 34359738368,
+    "maximum_wall_seconds": 21600,
+    "archive_root": "//10.245.1.17/disk4tb/Nmsdk-StructTrainExpArchive",
+    "data2_root": "//10.245.1.15/E/Nmsdk-StructTrainExpData",
+    "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 13782,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a8/a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+      "schema_version": 1,
+      "sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e"
+    },
+    "catalogue_relative_path": "experiments/2026-12-03/Win8-Fast3-retained2-recognition-full-primary-20261203.json",
+    "new_Native_calls": 0
+  },
+  "control_commit": "bddee8887c76860ea7fc65a55667c5e2bac4d180",
+  "request_sha256": "f070f3811b60561405d16bb6e7f7ebc2e9bec3f895b57e49f61d7ff449a0798a",
+  "worker_origin_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+  "expected_cases": 2,
+  "expected_phases": 6,
+  "expected_observations": 48,
+  "expected_primary_members": 393,
+  "expected_distinct_state_packages": 4,
+  "new_Native_calls": 0,
+  "state": "all393_primary_members_48_observations_independently_read",
+  "scientific_verdict": null,
+  "whole_plan_complete": false,
+  "dispatch": {
+    "control_commit": "bddee8887c76860ea7fc65a55667c5e2bac4d180",
+    "request_sha256": "f070f3811b60561405d16bb6e7f7ebc2e9bec3f895b57e49f61d7ff449a0798a",
+    "task": {
+      "task_name": "TimeLearner-win14-fast3-retained2-reader-20261203",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-fast3-retained2-reader-20261203\\bootstrap.py\"",
+      "instance_guid": "{76EA5A1A-5944-47C3-925D-193727431800}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "actual_readback": {
+    "UTC": "2026-12-03T01:54:43.678673+00:00",
+    "task": {
+      "last_result": 0,
+      "instances": 0,
+      "state": 3
+    },
+    "records": {
+      "declaration_tests": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-fast3-retained2-reader-20261203\\declaration-tests.json",
+        "sha256": "891babb4d071688bb2dfb0cd6b8df8b12f349fd378666dc22dd243a091b9d04b",
+        "size": 93
+      },
+      "owner": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\owner.json",
+        "sha256": "c8596243edd350568a2129c4adacb16cb4314628c49ef87bd9c79f47dadfc0cc",
+        "size": 156
+      },
+      "limits": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\limits-readback.json",
+        "sha256": "b34a4d8959c6d5c6d63e3ce453e7be0e9c4f376ca03f014bf603d9c1fb9f58fa",
+        "size": 114
+      },
+      "terminal": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\terminal.json",
+        "sha256": "7177e008324d1c6630269ba6355793c61960330c6abfae0c8417aa5f4ebce6ba",
+        "size": 7850
+      },
+      "restore_progress": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\progress-restore.json",
+        "sha256": "725d3271dec1d51a72e4fb8c7b4eb2bf31fd0fb9881f4bdd5274a79f88fd4f63",
+        "size": 64
+      },
+      "restoration": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\restoration.json",
+        "sha256": "f1e40db27450c41e0c573d3ebaa1b5ffa8d5e067f941cd9f3400a228b6f32dba",
+        "size": 425
+      }
+    },
+    "declaration_tests": {
+      "errors": 0,
+      "failures": 0,
+      "new_Native_calls": 0,
+      "skipped": 0,
+      "testsRun": 7
+    },
+    "owner": {
+      "creation_filetime": "134407363991644819",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "pid": 17900
+    },
+    "limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 23232512
+    },
+    "terminal": {
+      "actual_job_limits": {
+        "flags": 8744,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 496513024
+      },
+      "complete_observations": 48,
+      "execution": "completed",
+      "figures_rendered": false,
+      "manual_visual_QA_complete": false,
+      "new_Native_calls": 0,
+      "phases": 6,
+      "prepared_model_packages": [
+        {
+          "case_id": "Classic-Rs-2000Hz-baseline",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1902,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/40/4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f",
+            "schema_version": 1,
+            "sha256": "4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2169,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/04/04380d230850b22cce9020534bccc361650cfad41f731e763209ed51ffcf2a8f",
+              "schema_version": 2,
+              "sha256": "04380d230850b22cce9020534bccc361650cfad41f731e763209ed51ffcf2a8f",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 571328,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/19/19f93d3fdf6cb00cbb5e65568ec2eec0cfd2491ed7ba5b94625ea72e4a266e22",
+              "schema_version": 2,
+              "sha256": "19f93d3fdf6cb00cbb5e65568ec2eec0cfd2491ed7ba5b94625ea72e4a266e22",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 8,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-baseline-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Rs-2000Hz-recognition",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1921,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/25/2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48",
+            "schema_version": 1,
+            "sha256": "2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3729,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/21/21fa354fb09c6848c137753225f8d3bb4f3cce02bbbf313fcd35d43e727c99ae",
+              "schema_version": 2,
+              "sha256": "21fa354fb09c6848c137753225f8d3bb4f3cce02bbbf313fcd35d43e727c99ae",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 990588,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a6/a6c7a8d1816f79313ec7347e1085a24ea1ae5de3862ab2089d0a4de34e4ca1cd",
+              "schema_version": 2,
+              "sha256": "a6c7a8d1816f79313ec7347e1085a24ea1ae5de3862ab2089d0a4de34e4ca1cd",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-recognition-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-baseline",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1900,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/56/567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861",
+            "schema_version": 1,
+            "sha256": "567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2159,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/f6/f619174a8a304ebd4ae51e47d38df390fdec8065d0e085a743950925c6c57197",
+              "schema_version": 2,
+              "sha256": "f619174a8a304ebd4ae51e47d38df390fdec8065d0e085a743950925c6c57197",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 50792,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/8a/8a3e8ad17e3680dcfc2ca68fd494d0cbb8a10773f69e5ca85c1958302265454a",
+              "schema_version": 2,
+              "sha256": "8a3e8ad17e3680dcfc2ca68fd494d0cbb8a10773f69e5ca85c1958302265454a",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 8,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-baseline-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-recognition",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1918,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/92/927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe",
+            "schema_version": 1,
+            "sha256": "927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3710,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/e7/e7c66ab2cdfe45ee3a95eba3262faa1a6efc4e17ff62bdbd7b2d716599054646",
+              "schema_version": 2,
+              "sha256": "e7c66ab2cdfe45ee3a95eba3262faa1a6efc4e17ff62bdbd7b2d716599054646",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 71524,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/64/64061909557783dda3ec7a7bd941e23f45acc06c48976f8f242e49941d730be6",
+              "schema_version": 2,
+              "sha256": "64061909557783dda3ec7a7bd941e23f45acc06c48976f8f242e49941d730be6",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-recognition-prepared-20261203.json"
+        }
+      ],
+      "reader": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\independent-reader.json",
+        "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+        "size": 48736
+      },
+      "scientific_verdict": null,
+      "validity": "valid"
+    },
+    "restore_progress": {
+      "expected_members": 393,
+      "phase": "restore-all-primary"
+    },
+    "restoration": {
+      "archive_members_verified": 393,
+      "archive_sha256": "74950cb4f927b1030e40b3917f1a184745dba5d54a777ebda2d2868eb9b8e7b2",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 393,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "owner_identity_live": false,
+    "prepared_model_catalogues": [
+      "branch-rs-2000hz-baseline",
+      "branch-rs-2000hz-recognition",
+      "classic-rs-2000hz-baseline",
+      "classic-rs-2000hz-recognition"
+    ]
+  },
+  "scientific_rows": [
+    {
+      "case_id": "Classic-Rs-2000Hz",
+      "phase": "baseline",
+      "counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": []
+    },
+    {
+      "case_id": "Classic-Rs-2000Hz",
+      "phase": "confirmation",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": [
+        3.0
+      ]
+    },
+    {
+      "case_id": "Classic-Rs-2000Hz",
+      "phase": "Test",
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": [
+        3.0
+      ]
+    },
+    {
+      "case_id": "Branch-Rs-2000Hz",
+      "phase": "baseline",
+      "counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": []
+    },
+    {
+      "case_id": "Branch-Rs-2000Hz",
+      "phase": "confirmation",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": [
+        -396.5
+      ]
+    },
+    {
+      "case_id": "Branch-Rs-2000Hz",
+      "phase": "Test",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_from_last_ms": [
+        -396.5
+      ]
+    }
+  ],
+  "all_original_counts_match": true,
+  "full_reader_external_metadata_publication_pending": false,
+  "source_Train_outcomes_unchanged": true,
+  "figures_pending": true,
+  "full_reader_external_metadata": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 48736,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/4c/4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+    "schema_version": 2,
+    "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "metadata_publication_readback": {
+    "terminal.json": {
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "reader_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 48736,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/4c/4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+        "schema_version": 2,
+        "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "scientific_verdict": null,
+      "source_actor_unchanged": true,
+      "source_bytes_unchanged": true,
+      "source_record": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\independent-reader.json",
+        "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+        "size": 48736
+      },
+      "validity": "valid"
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 805295,
+      "start_ticks": "533822705",
+      "unit": "timelearner-m40-fast3-retained2-reader-receipt-20261203"
+    },
+    "unit": "MainPID=0\nInvocationID=\n",
+    "PID_absent": true,
+    "published_metadata_SHA_verified": true
+  },
+  "prepared_packages_M40_verified": true,
+  "gallery_declaration": "RetainedFast3GalleryDeclaration-20261203.json"
+}

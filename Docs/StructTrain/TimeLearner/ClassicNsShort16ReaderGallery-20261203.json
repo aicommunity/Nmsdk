@@ -979,7 +979,7 @@
     ],
     "selected_PNG_bytes_verified_in_published_cache": true
   },
-  "controls_readback_archive_pending": true,
+  "controls_readback_archive_pending": false,
   "cache_publication_readback": {
     "terminal.json": {
       "execution": "completed",
@@ -1119,5 +1119,139 @@
     "all_local_file_links_resolve": true,
     "visual_QA_complete": false,
     "files": 1430
+  },
+  "controls_archive_declaration": {
+    "kind": "timelearner_closed_reader_gallery_metadata_archive",
+    "schema_version": 1,
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "job_id": "m40-classicns-short16-closeout-metadata-20261203",
+    "unit": "timelearner-m40-classicns-short16-closeout-metadata-20261203",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "source_primary": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/f7/f7d4ffe3ca53ffba86ed6e8d45fa2b209dc25482ff798d42ca591207ba4aefc3",
+      "sha256": "f7d4ffe3ca53ffba86ed6e8d45fa2b209dc25482ff798d42ca591207ba4aefc3",
+      "bytes": 182261
+    },
+    "closed_PIDs": [
+      782075,
+      791250
+    ],
+    "closed_terminals": [
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-reader-gallery-20261203/terminal.json",
+        "sha256": "84893cf9e873953fe4fcd88c5b52405003a1a65fd9a3e35fb5446a197a35a89b",
+        "size": 839
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-cache-publication-20261203/terminal.json",
+        "sha256": "c0da44919feb2ab10b86beb64cf710524ec2fb79a3a458b8e913490a049b1904",
+        "size": 2384
+      }
+    ],
+    "sources": {
+      "accepted-reader-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-classicns-short16-reader-gallery-20261203",
+      "accepted-reader-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-reader-gallery-20261203",
+      "cache-publication-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-classicns-short16-cache-publication-20261203",
+      "cache-publication-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-cache-publication-20261203"
+    },
+    "controls": {
+      "reader": "/media/user/Data/TimeLearnerRefactor/requests/m40-classicns-short16-reader-gallery-20261203",
+      "publication": "/media/user/Data/TimeLearnerRefactor/requests/m40-classicns-short16-cache-publication-20261203"
+    },
+    "maximum_new_metadata_bytes": 4194304,
+    "new_Native_calls": 0,
+    "worker_sha256": "7b51967584f718b8f4dd2e88fecdeb9fca9cae84cc116af45338e15f0ef4383f"
+  },
+  "controls_archive_dispatch": {
+    "control_commit": "274950f15ed92e4948dd15550eb9983d7526c61e",
+    "request_sha256": "014110bf8656c26b74253c1bd08ecc67785ed68ce1af27e03c5930fc799b8817",
+    "unit": "timelearner-m40-classicns-short16-closeout-metadata-20261203",
+    "state": "MainPID=803448\nActiveState=active\nSubState=running\nInvocationID=9d78fb83602343738bf9d1cfd2c7abf2\n"
+  },
+  "controls_archive_actual_readback": {
+    "terminal.json": {
+      "execution": "completed",
+      "validity": "bytes_and_closed_source_verified",
+      "catalogue": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/73/73c72a5c37936dbde2e1e4310ea5f16272bf384298fca21bc1ebf0048e04c594",
+        "sha256": "73c72a5c37936dbde2e1e4310ea5f16272bf384298fca21bc1ebf0048e04c594",
+        "bytes": 1804,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "members": 23,
+      "expanded_bytes": 227938,
+      "new_Native_calls": 0,
+      "scientific_verdict": null
+    },
+    "unit": "MainPID=0\nInvocationID=\n",
+    "PID_absent": null,
+    "published_metadata_SHA_verified": true,
+    "catalogue_document": {
+      "kind": "timelearner_closed_reader_gallery_metadata_primary",
+      "schema_version": 1,
+      "source_primary": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/f7/f7d4ffe3ca53ffba86ed6e8d45fa2b209dc25482ff798d42ca591207ba4aefc3",
+        "sha256": "f7d4ffe3ca53ffba86ed6e8d45fa2b209dc25482ff798d42ca591207ba4aefc3",
+        "bytes": 182261
+      },
+      "objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/10/104e47be0263930df757369329134112e606688246c03967b6b3140b11e46cb3",
+          "sha256": "104e47be0263930df757369329134112e606688246c03967b6b3140b11e46cb3",
+          "bytes": 4167,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/46/4602e86cd32446fe98e030b962bf3a24d88afb26e70d1cb3b8c8e1babcb1de27",
+          "sha256": "4602e86cd32446fe98e030b962bf3a24d88afb26e70d1cb3b8c8e1babcb1de27",
+          "bytes": 46084,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "members": 23,
+      "expanded_bytes": 227938,
+      "source_controls_and_control_git_retained": true,
+      "no_failed_reader_bootstrap_in_this_job": true,
+      "original_raw_primary_not_duplicated": true,
+      "new_Native_calls": 0,
+      "scientific_verdict": null
+    },
+    "object_SHA_verified": {
+      "bundle.json": "104e47be0263930df757369329134112e606688246c03967b6b3140b11e46cb3",
+      "primary.tar.xz": "4602e86cd32446fe98e030b962bf3a24d88afb26e70d1cb3b8c8e1babcb1de27"
+    }
+  },
+  "controls_archive_administrative_closeout": {
+    "original_Main_PID": 803448,
+    "PID_absent": true,
+    "cgroup_absent": true,
+    "unit": "MainPID=0\nInvocationID=\n",
+    "managed_recovery_claimed": false
   }
 }
