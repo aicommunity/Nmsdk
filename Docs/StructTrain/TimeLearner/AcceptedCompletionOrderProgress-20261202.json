@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T11:35:17.658789+00:00",
+  "UTC": "2026-12-03T12:14:29.834937+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -46,7 +46,7 @@
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
       "last_observation": "2026-12-03T02:40:08.350342+00:00",
       "raw_trials": 510,
-      "execution": "source terminated oom-kill; baseline8 complete; threshold candidate applied; actual confirmation/Test16 running",
+      "execution": "source oom-kill preserved; actual confirmation8 complete1TP/1FP/0FN/6TN; separate frozenTest8 running",
       "model_revision_pending": false,
       "original_source_failure_preserved": true,
       "current_job": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1"
@@ -365,8 +365,12 @@
       "original_restore_epoch_refusal_retained": true,
       "no_new_Native_calls": true,
       "recognition_complete": false
-    }
+    },
+    "BranchNs_profile48_complete": "BranchNsProfilePairFullPrimary-20261203.json",
+    "BranchNs_profile_selected10_visual_QA": "BranchNsProfilePairSelectedVisualQA-20261203.json",
+    "Windows_single_actual_recognition": "WindowsSingleStateRecognitionAcceptance-20261203.json"
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json",
-  "accepted_order_current_execution": "FiniteCompletionExecution-20261203.ru.md"
+  "accepted_order_current_execution": "FiniteCompletionExecution-20261203.ru.md",
+  "current_structural_inhibition_progress": "StructuralInhibitionScientificProgress-20261203.json"
 }

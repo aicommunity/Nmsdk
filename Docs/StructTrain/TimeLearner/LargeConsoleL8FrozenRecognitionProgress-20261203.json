@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_large_Console_L8_actual_frozen_recognition_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T11:09:42.178511+00:00",
+  "UTC": "2026-12-03T12:04:56.183238+00:00",
   "original_source_job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
   "original_Train_not_repeated": true,
   "source_Native_execution": "process_error_oom_kill",
@@ -151,5 +151,36 @@
   "full_external_primary_archive_complete": false,
   "independent_reader_complete": false,
   "L8_contract_closed": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "actual_confirmation_result": {
+    "complete_observations": 8,
+    "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+    "counts": {
+      "FN": 0,
+      "FP": 1,
+      "TN": 6,
+      "TP": 1,
+      "accuracy": 0.875,
+      "foil_response_rate": 0.14285714285714285,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "effective_threshold": 0.01763702305304904,
+    "frozen_model_verified": true,
+    "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+    "phase": "confirmation",
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/confirmation/run-manifest.json",
+      "sha256": "dcea619d225a58c9002b9962463961a85798b1303e2f3aa376a78c3a5cc5bf54",
+      "size": 65043
+    },
+    "scientific_verdict": null
+  },
+  "last_observed_progress": {
+    "completed_phases": 1,
+    "elapsed_seconds": 2516.996832520701,
+    "phase": "frozen-test"
+  }
 }

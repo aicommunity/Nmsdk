@@ -151,8 +151,14 @@ Classic/Ns/Gen/Both на M40 и Branch/Ns/Gen/Both на .14 завершили N
 оба Train имеют InvalidObservation без completed boundary. Ошибка JSON
 после Native исправлена у владельца отчёта,2/2 реальных регрессии прошли;
 полные первичные аудиты обеих историй приняты без повторного обучения.
-Распознавание этих двух состояний остаётся впереди. Работают следующие
-Classic/Rs/Both на M40, Branch/Rs/Both на .8 и Branch/Ns/NextSeg на .14.
+У Branch/Ns/Both завершены настоящий baseline8 и отдельный frozen Test8:
+максимумы LT одинаковы у всех паттернов, калибровка NonSeparable;
+при сохранённом пороге100 получены0 TP,0 FP,1 FN,7 TN. Это оценка
+остановленного состояния, не сертификат обучения. Classic/Ns/Both ещё
+ожидает Test. Следующие Classic/Rs/Both, Branch/Rs/Both и Branch/Ns/NextSeg
+уже завершили Native; их полные истории проверены. Branch/Rs/Both на .8
+и Branch/Ns/NextSeg на .14 проходят настоящие recognition-пробы,
+Classic/Ns/NextSeg на M40 продолжает Train.
 Исходный Windows отказ
 до Native сохранён; исправлена только привязка byte-identical backend к
 фактическому пути отдельного Python-дерева.
