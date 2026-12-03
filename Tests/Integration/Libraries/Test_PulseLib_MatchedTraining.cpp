@@ -160,15 +160,17 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
         model->Calculate();const double time=core.environment->GetTime().GetDoubleTime();
         neuron=owner->template GetComponentL<NPulseNeuron>("Neuron",true);
         source=owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);
-        RequireMatched(neuron && source && source->Output.GetSize()==1,"matched_training_live_graph_missing");
+        RequireMatched(neuron && source && source->Output.GetData().GetSize()==1 &&
+            std::isfinite(source->Output(0,0)),"matched_training_live_graph_missing_or_nonfinite");
         csv<<time<<','<<source->Output(0,0);
         for(unsigned i=0;i<(branch?1u:4u);++i) {
             auto soma=neuron->template GetComponentL<NPulseMembrane>("Soma"+std::to_string(i+1),true);
-            RequireMatched(soma && soma->SumPotential.GetSize()==1 && std::isfinite(soma->SumPotential(0,0)),"matched_training_nonfinite_or_missing_soma");
+            RequireMatched(soma && soma->SumPotential.GetData().GetSize()==1 && std::isfinite(soma->SumPotential(0,0)),"matched_training_nonfinite_or_missing_soma");
             csv<<','<<soma->SumPotential(0,0);
         }
         auto zone=neuron->template GetComponentL<NPulseLTZoneCommon>("LTZone",true);
-        RequireMatched(zone && std::isfinite(zone->Potential.GetData()) && zone->Output.GetSize()==1,"matched_training_invalid_LT_sample");
+        RequireMatched(zone && std::isfinite(zone->Potential.GetData()) && zone->Output.GetData().GetSize()==1 &&
+            std::isfinite(zone->Output(0,0)),"matched_training_invalid_LT_sample");
         csv<<','<<zone->Potential.GetData()<<','<<zone->Output(0,0)<<'\n';
         auto state=ControlState(*owner);
         if(state!=last) {
