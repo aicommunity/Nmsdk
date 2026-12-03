@@ -23,13 +23,6 @@ def _digest(path):
 def _decision_threshold(axis, value):
     """Keep the real threshold without making a signal zoom unreadable."""
     axis.axhline(value, color='#397438', linestyle='--', linewidth=1)
-    low, high = axis.get_ylim()
-    if not low <= value <= high:
-        relation = 'выше масштаба' if value > high else 'ниже масштаба'
-        axis.text(.02, .97, 'Порог '+format(value, '.10g')+' '+relation,
-                  transform=axis.transAxes, ha='left', va='top', fontsize=8,
-                  color='#397438', bbox=dict(facecolor='white', alpha=.9,
-                                            edgecolor='none', pad=2))
 
 
 def _checked_heading(figure, lines, height):
@@ -297,6 +290,17 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
             heading = [part for line in row['title'].splitlines()
                        for part in textwrap.wrap(line, width=66, break_on_hyphens=False)]
             heading.append(response_label(row['response'],stimuli,spikes))
+            threshold_note=None
+            if channel_source=='lt_potential':
+                low,high=response_limits[(row['case_id'],0)]
+                span=max(high-low,abs(low)*.01,1e-8)
+                threshold=decision_thresholds[row['case_id']]
+                if not low-.05*span<=threshold<=high+.08*span:
+                    relation='выше' if threshold>high else 'ниже'
+                    threshold_note='Порог '+format(threshold,'.10g')+' '+relation+' масштаба отклика'
+                    # The note belongs outside the data axes: an opaque label
+                    # inside the zoom can cover the measured maximum itself.
+                    heading.append(threshold_note)
             extra_header = .2 * max(0, len(heading)-2)
             height=max(3.,1.7*count+.6) + extra_header
             fig,axes=plt.subplots(count,2,figsize=(6.35,height),squeeze=False)
@@ -401,7 +405,8 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                         color='#df7b20',alpha=.65,linewidth=1)
                     stimulus_axis.set_ylim(0,1.25);stimulus_axis.set_yticks([0,1])
                     if column==1:stimulus_axis.set_ylabel('Входной импульс')
-                _checked_heading(detail,heading[:2]+['Увеличение по зарегистрированным отсчётам'],3.8)
+                _checked_heading(detail,heading[:2]+['Увеличение по зарегистрированным отсчётам']+
+                                 ([threshold_note] if threshold_note else []),3.8)
                 detail_paths=[]
                 for suffix in ('png','svg'):
                     path=output/(row['id']+'-native-detail.'+suffix)
