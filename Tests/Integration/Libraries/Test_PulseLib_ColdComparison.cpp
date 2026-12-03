@@ -19,6 +19,7 @@
 #include <cstdlib>
 #include <iomanip>
 #include <locale>
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <type_traits>
@@ -142,12 +143,14 @@ template<class Learner> ColdRole MeasureColdRole(int normalization,bool adopt,co
         spec.peakSelection=PeakSelectionPolicy::AssignedBurstWave;
         for(int ordinal=0;ordinal<4;++ordinal)spec.expectedStimulusIds.push_back("pulse"+std::to_string(ordinal));
         spec.windows={{request.inputId,branch?0u:input,0.,Duration,"pulse"+std::to_string(input)}};
-        double begin=0.;request.onPrepared=[&](const auto&,const ProbeSpec& prepared){begin=prepared.begin;};
+        double begin=0.,low=std::numeric_limits<double>::max(),high=std::numeric_limits<double>::lowest();
+        request.onPrepared=[&](const auto&,const ProbeSpec& prepared){begin=prepared.begin;};
         std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"time_from_probe_begin,stimulus";
         for(std::size_t channel=0;channel<(branch?1u:4u);++channel)csv<<",soma"<<channel;csv<<'\n';
         request.onSample=[&](const NativeProbeSample& sample) {
+            RequireCold(std::isfinite(sample.time) && std::isfinite(sample.stimulus),"cold_comparison_nonfinite_source");
             csv<<sample.time-begin<<','<<sample.stimulus;
-            for(double value:sample.potentials){RequireCold(std::isfinite(value),"cold_comparison_nonfinite_waveform");csv<<','<<value;}
+            for(double value:sample.potentials){RequireCold(std::isfinite(value),"cold_comparison_nonfinite_waveform");low=std::min(low,value);high=std::max(high,value);csv<<','<<value;}
             csv<<'\n';
         };
         owner->QueueNativeProbe(std::move(request));unsigned ticks=0;
@@ -161,6 +164,8 @@ template<class Learner> ColdRole MeasureColdRole(int normalization,bool adopt,co
         RequireCold(packet->status==NativeProbeStatus::Completed && packet->observation && packet->observation->complete,
             "cold_comparison_incomplete_characterization");
         RequireCold(packet->observation->stimuli.size()==4,"cold_comparison_actual_stimulus_count");
+        WriteCold(output,"input"+std::to_string(input)+"-range.json",QJsonObject{{"minimum",low},{"maximum",high}});
+        RequireCold(high-low>1e-8,"cold_comparison_flat_response_does_not_admit_physics");
         const auto bytes=QByteArray::fromStdString(csv.str());WriteCold(output,"input"+std::to_string(input)+".csv",bytes);
         result.waveform[input]=QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex();
         RequireCold(owner->NativeTrainingController().State()==NativeTrainingState::Idle,"cold_comparison_unexpected_Train");
