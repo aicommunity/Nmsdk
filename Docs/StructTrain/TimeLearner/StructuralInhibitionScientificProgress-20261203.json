@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_structural_inhibition_scientific_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T20:00:22.413748+00:00",
+  "UTC": "2026-12-03T20:12:14.097057+00:00",
   "whole_plan_complete": false,
   "whole_scientific_matrix_complete": false,
   "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
@@ -1006,7 +1006,7 @@
       "job_sha256": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "actual retained model recognition running; no new Train",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "Jump12",
       "execution_job_id": "Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1",
@@ -1035,7 +1035,36 @@
       "last_verified_recognition_progress": {
         "phase": "baseline",
         "wall_seconds": 14.982681280001998
-      }
+      },
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1,
+        "accuracy": 0.5,
+        "foil_response_rate": 0.5714285714285714,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.012752965830522836,
+      "recognition_model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.493
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 0,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicRs-Off-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1831383,
+        "sha256": "0ad37c969452ef0ded455e4b744bb2e491a8fea820499a63e5deb4e135ad64e5"
+      },
+      "actual_result_receipt": "Retained-Classic-Rs-Gen-off-ActualResult-20261203.json"
     },
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
@@ -1348,7 +1377,7 @@
       "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "only missing frozen Test running; completed baseline and confirmation reused without repetition",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Branch-Ns-Gen-off-20261203-r1",
@@ -1388,7 +1417,36 @@
       "source_Train_not_repeated": true,
       "completed_baseline_not_repeated": true,
       "disk_recovery": "M40VerifiedCacheRelocation-20261203.json",
-      "completed_confirmation_not_repeated": true
+      "completed_confirmation_not_repeated": true,
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1,
+        "accuracy": 0.625,
+        "foil_response_rate": 0.42857142857142855,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.023702245815903078,
+      "recognition_model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.2525
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 1,
+      "actual_target_observation": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3/frozen-test/native/trial-0.json",
+        "size": 1372977,
+        "sha256": "e57e15e6e24d8556b66f323586117544bf3c92425235ca5567e19f07c0dceb5b"
+      },
+      "actual_result_receipt": "Retained-Branch-Ns-Gen-off-ActualResult-20261203.json"
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -1614,7 +1672,7 @@
       "job_sha256": "f3843e5eb2b71763fa357a85fe12ad0e4852dac33ea02688bc1f9d6b4d4a5754",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "not_started",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Branch-Rs-Gen-off-20261203-r1",
@@ -1636,7 +1694,39 @@
         "unit": "tl-M40-inhibition-Branch-Rs-Gen-off-20261203-r1"
       },
       "observed_UTC": "2026-12-03T18:48:57.677580+00:00",
-      "full_primary_audit": "passed on Elder without new Native"
+      "full_primary_audit": "passed on Elder without new Native",
+      "recognition_job_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "afe1030c6df349f8d162cc5a0d7f73cd3606feb4",
+      "recognition_request_sha256": "e15950acd8141c0e74d33154aaad7b2580a360e151279e29cc28c555929064f2",
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.015805019498043027,
+      "recognition_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.0945
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 1,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1387299,
+        "sha256": "e1adc4ea1e80a163f9092439bae80abf918d8b299c65de8649014b738a7ee863"
+      },
+      "actual_result_receipt": "Retained-Branch-Rs-Gen-off-ActualResult-20261203.json"
     },
     "Branch-Rs-Gen-next_segment": {
       "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
@@ -2131,21 +2221,24 @@
     "Classic-Ns-Gen-segment_ei",
     "Classic-Ns-Gen-both",
     "Classic-Ns-Preinh2_5-both",
+    "Classic-Rs-Gen-off",
     "Classic-Rs-Gen-next_segment",
     "Classic-Rs-Gen-segment_ei",
     "Classic-Rs-Gen-both",
     "Classic-Rs-Preinh2_5-both",
+    "Branch-Ns-Gen-off",
     "Branch-Ns-Gen-next_segment",
     "Branch-Ns-Gen-segment_ei",
     "Branch-Ns-Gen-both",
     "Branch-Ns-Preinh2_5-both",
+    "Branch-Rs-Gen-off",
     "Branch-Rs-Gen-next_segment",
     "Branch-Rs-Gen-segment_ei",
     "Branch-Rs-Gen-both",
     "Branch-Rs-Preinh2_5-both"
   ],
   "Win14_next_case_deferred": false,
-  "current_verified_results_summary": "17 models have actual complete frozen Test; all20 Native Trains closed. Original non-convergence and early target events retained; full external primary/independent readers remain separate.",
+  "current_verified_results_summary": "20 models have actual complete frozen Test; all20 Native Trains closed. Original non-convergence and early target events retained; full external primary/independent readers remain separate.",
   "new_recognition_external_primaries": {
     "Win14": {
       "catalogue": {

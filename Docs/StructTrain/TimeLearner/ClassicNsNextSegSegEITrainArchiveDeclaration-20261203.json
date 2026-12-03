@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_two_closed_Train_external_primary_declaration",
   "schema_version": 1,
-  "UTC": "2026-12-03T20:00:22.413748+00:00",
+  "UTC": "2026-12-03T20:13:33.656520+00:00",
   "control": {
     "control_commit": "04707f8819ec14406c338eb8220998d20dcc84ab",
     "request_sha256": "93ffc5c7d1693d7bb3111509b8b41da158661fa88a719c76a24ed3a6bcb8347c",
@@ -22,11 +22,134 @@
     "Classic-Ns-Gen-segment_ei"
   ],
   "full_Train_audits_already_passed": true,
-  "archive_complete": false,
+  "archive_complete": true,
   "independent_restoration_complete": false,
   "recognition_included": false,
   "new_Native_calls": 0,
   "new_Train": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "actual_closed_readback": {
+    "terminal.json": {
+      "cases": [
+        {
+          "case_id": "Classic-Ns-Gen-next_segment",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3119,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/2b/2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+            "schema_version": 2,
+            "sha256": "2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "completed_boundary": false,
+          "compressed_bytes": 47898516,
+          "expanded_bytes": 924543145,
+          "members": 1260,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 229269,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/57/575afbd061eccab5346cfe4c70dd92027b444471a13d41d3f68ad256cc5b55f8",
+              "schema_version": 2,
+              "sha256": "575afbd061eccab5346cfe4c70dd92027b444471a13d41d3f68ad256cc5b55f8",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 47898516,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/15/15febb767dc64007d0cc74a6a7cbacadab42c52484d925b323e4afdd47306e08",
+              "schema_version": 2,
+              "sha256": "15febb767dc64007d0cc74a6a7cbacadab42c52484d925b323e4afdd47306e08",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "training_outcome": "budget_exhausted"
+        },
+        {
+          "case_id": "Classic-Ns-Gen-segment_ei",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3110,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/13/13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+            "schema_version": 2,
+            "sha256": "13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "completed_boundary": false,
+          "compressed_bytes": 57710912,
+          "expanded_bytes": 1070268924,
+          "members": 1260,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 229305,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/10/10efdbb72630c6b54e5765b61299bfb4ab24da70df47c68f24ac752f764d4b77",
+              "schema_version": 2,
+              "sha256": "10efdbb72630c6b54e5765b61299bfb4ab24da70df47c68f24ac752f764d4b77",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 57710912,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a5/a5343263767bc132abe91a59cd06cdbb477b610c8491ac052b9460e2d44af5cf",
+              "schema_version": 2,
+              "sha256": "a5343263767bc132abe91a59cd06cdbb477b610c8491ac052b9460e2d44af5cf",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "training_outcome": "budget_exhausted"
+        }
+      ],
+      "execution": "completed",
+      "independent_restoration_complete": false,
+      "new_Native_calls": 0,
+      "recognition_included": false,
+      "scientific_verdict": null,
+      "source_files_deleted": false,
+      "validity": "valid_complete_Train_primary"
+    },
+    "owner.json": {
+      "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+      "pid": 395767,
+      "start_ticks": "589729672",
+      "unit": "tl-Elder-inhibition-ClassicNs-NextSeg-SegEI-Train-primaries-20261203-r2"
+    },
+    "request_sha256": "93ffc5c7d1693d7bb3111509b8b41da158661fa88a719c76a24ed3a6bcb8347c",
+    "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n"
+  },
+  "independent_reader_readback": {
+    "owner.json": {
+      "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+      "pid": 2858843,
+      "start_ticks": "332537597",
+      "unit": "tl-Worker4-ClassicNs-NextSeg-SegEI-Train-independent-reader-20261203-r1"
+    },
+    "request_sha256": "1934c3f9f37470efc9554cc52ff9a2053ca2b923751dbb82d8cd4e9a53f6c1c3",
+    "unit": "MainPID=2858843\nResult=success\nActiveState=active\nSubState=running\n"
+  }
 }

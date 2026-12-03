@@ -1,0 +1,129 @@
+{
+  "kind": "timelearner_two_closed_Train_external_primary_publication",
+  "schema_version": 1,
+  "UTC": "2026-12-03T20:13:33.656520+00:00",
+  "case_ids": [
+    "Classic-Ns-Preinh2_5-both",
+    "Classic-Rs-Preinh2_5-both"
+  ],
+  "actual_closed_readback": {
+    "terminal.json": {
+      "cases": [
+        {
+          "case_id": "Classic-Ns-Preinh2_5-both",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3121,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/49/4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+            "schema_version": 2,
+            "sha256": "4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "completed_boundary": false,
+          "compressed_bytes": 24862776,
+          "expanded_bytes": 512357633,
+          "members": 652,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 118102,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/ed/ed8078b3fc796e13f6c7b047532542e5f10a7eed047aa0069bbd1a4a8fc91717",
+              "schema_version": 2,
+              "sha256": "ed8078b3fc796e13f6c7b047532542e5f10a7eed047aa0069bbd1a4a8fc91717",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 24862776,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a2/a230c4e7e45ffd5f301dc9c06f01ffe817258e12eb7c07d56c6a06ccd4ed1ff6",
+              "schema_version": 2,
+              "sha256": "a230c4e7e45ffd5f301dc9c06f01ffe817258e12eb7c07d56c6a06ccd4ed1ff6",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "training_outcome": "invalid_observation"
+        },
+        {
+          "case_id": "Classic-Rs-Preinh2_5-both",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3121,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/a9/a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+            "schema_version": 2,
+            "sha256": "a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "completed_boundary": false,
+          "compressed_bytes": 23419392,
+          "expanded_bytes": 530893473,
+          "members": 614,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 111154,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/dd/dd9e9fabd2d12d7949cda8c49024d08f742e01e9f74461bad74a0fba6bb536bc",
+              "schema_version": 2,
+              "sha256": "dd9e9fabd2d12d7949cda8c49024d08f742e01e9f74461bad74a0fba6bb536bc",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 23419392,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/33/3332112f0fcef9d634a559c6bf978929a02b4fb308e93b35e4cf8db8806fc8ae",
+              "schema_version": 2,
+              "sha256": "3332112f0fcef9d634a559c6bf978929a02b4fb308e93b35e4cf8db8806fc8ae",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "training_outcome": "invalid_observation"
+        }
+      ],
+      "execution": "completed",
+      "independent_restoration_complete": false,
+      "new_Native_calls": 0,
+      "recognition_included": false,
+      "scientific_verdict": null,
+      "source_files_deleted": false,
+      "validity": "valid_complete_Train_primary"
+    },
+    "owner.json": {
+      "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+      "pid": 405107,
+      "start_ticks": "589811255",
+      "unit": "tl-Elder-inhibition-Classic-Preinh-Train-primaries-20261203-r1"
+    },
+    "request_sha256": "95f4d55da0088887ebe2255ff01c03ed843224d23d25c11829c6867e1da90603",
+    "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n"
+  },
+  "archive_complete": true,
+  "independent_restoration_complete": false,
+  "recognition_included": false,
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
