@@ -154,13 +154,19 @@ Classic/Ns/Gen/Both на M40 и Branch/Ns/Gen/Both на .14 завершили N
 У Branch/Ns/Both завершены настоящий baseline8 и отдельный frozen Test8:
 максимумы LT одинаковы у всех паттернов, калибровка NonSeparable;
 при сохранённом пороге100 получены0 TP,0 FP,1 FN,7 TN. Это оценка
-остановленного состояния, не сертификат обучения. Classic/Ns/Both ещё
-ожидает Test. Следующие Classic/Rs/Both, Branch/Rs/Both и Branch/Ns/NextSeg
-уже завершили Native; их полные истории проверены. Branch/Rs/Both на .8
-и Branch/Ns/NextSeg на .14 проходят настоящие recognition-пробы,
-Classic/Ns/NextSeg на M40 продолжает Train.
+остановленного состояния, не сертификат обучения. Classic/Ns/Both и
+Branch/Rs/Both также завершили настоящий Test8 с NonSeparable и молчанием.
+Branch/Ns/NextSeg завершил подтверждение и отдельный Test8 с1 TP/1 FP/6 TN;
+его целевой выход249,5мс предшествует последнему импульсу480мс. Полные
+Windows-комплекты двух Ns-моделей и одной Rs-модели опубликованы с
+1747 и984 файлами. Classic/Ns/NextSeg завершил Train с BudgetExhausted;
+полный аудит принят на Elder. Из20 случаев начаты девять: следующие
+Classic/Rs/NextSeg, Branch/Rs/NextSeg и Branch/Ns/SegEI работают на M40,
+.8 и .14. Одиннадцать ещё не начаты.
 Исходный Windows отказ
 до Native сохранён; исправлена только привязка byte-identical backend к
 фактическому пути отдельного Python-дерева.
 
 [Ведомость, источники и внешние объекты](StructuralInhibitionScientificProgress-20261203.json).
+[Фактические четыре Test](InhibitionFrozenRecognitionResults-20261203.json),
+[опубликованные Windows-комплекты](InhibitionWindowsFullPrimary-20261203.json).

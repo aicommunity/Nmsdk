@@ -1,12 +1,39 @@
 {
   "kind": "timelearner_frozen_algorithm_lifecycle_acceptance_remainder",
   "schema_version": 1,
-  "UTC": "2026-12-03T11:09:42.178511+00:00",
-  "scope": "A1-A8/L1-L8 only; full original stages0-12 and scientific matrix retained",
+  "UTC": "2026-12-03T13:14:10.428096+00:00",
+  "scope": "Original A1-A8/L1-L8 declared mechanism acceptance only; original full stages0-12 retained",
   "existing_coverage": "ReviewedContractCoverage-20261202.json",
-  "accepted_contracts": 15,
+  "accepted_contracts": 16,
   "total_contracts": 16,
-  "remaining": [
+  "new_full_audit_required": false,
+  "new_cartesian_matrix_required": false,
+  "scientific_matrix_finite_case_list_complete": false,
+  "whole_plan_complete": false,
+  "scope_change": false,
+  "latest_runtime_observation": {
+    "UTC": "2026-12-03T04:48:13.998224+00:00",
+    "raw_trial_JSON_file_count": 552,
+    "raw_file_count_is_not_completed_candidate_count": true,
+    "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    12:23:13  108 2023200 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
+    "physical_snapshot_files": [],
+    "source_or_runtime_changed": false,
+    "new_Train_started": false
+  },
+  "mode_specific_followup_findings": [
+    {
+      "ID": "A8-H1",
+      "source_review": "MixedInhibitionOwnershipGap-20261203.json",
+      "status": "Windows and Linux native12+reader4 accepted; both published archives independently restored on Worker4",
+      "native_new_cases": 8,
+      "existing_targeted_regressions": 4,
+      "unaffected_scientific_reruns_required": false,
+      "state": "closed in bounded declared scope",
+      "final_acceptance": "MixedInhibitionLinuxAcceptance-20261203.json"
+    }
+  ],
+  "latest_mode_review_UTC": "2026-12-03T03:18:32.486177+00:00",
+  "completed_remaining_contracts": [
     {
       "ID": "L8",
       "job_id": "classic-rs-cold32-snapshot-r6-jump12-20261202",
@@ -33,7 +60,7 @@
         "frozen model and threshold hashes preserved; observed negatives remain results",
         "external complete source/recognition primary archive and independent reader"
       ],
-      "source_state": "closed_process_error_oom_kill; DATA4 audited/imported; baseline8 complete; threshold candidate natively applied; real confirmation/Test16 running",
+      "source_state": "accepted declared L8 chain; original OOM/capture failure retained",
       "last_live_readback_before_terminal": {
         "UTC": "2026-12-03T00:42:47.312223+00:00",
         "unit": "MainPID=862428\nLoadState=loaded\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
@@ -170,34 +197,11 @@
       "new_frozen_baseline_job_state": "completed8 complete observations,high threshold silence",
       "new_native_threshold_candidate": "completed,not calibrated",
       "current_confirmation_and_Test_job": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1",
-      "recognition_progress_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json"
+      "recognition_progress_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json",
+      "final_acceptance": "LargeConsoleL8Accepted-20261203.json"
     }
   ],
-  "new_full_audit_required": false,
-  "new_cartesian_matrix_required": false,
-  "scientific_matrix_finite_case_list_complete": false,
-  "whole_plan_complete": false,
-  "scope_change": false,
-  "latest_runtime_observation": {
-    "UTC": "2026-12-03T04:48:13.998224+00:00",
-    "raw_trial_JSON_file_count": 552,
-    "raw_file_count_is_not_completed_candidate_count": true,
-    "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    12:23:13  108 2023200 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
-    "physical_snapshot_files": [],
-    "source_or_runtime_changed": false,
-    "new_Train_started": false
-  },
-  "mode_specific_followup_findings": [
-    {
-      "ID": "A8-H1",
-      "source_review": "MixedInhibitionOwnershipGap-20261203.json",
-      "status": "Windows and Linux native12+reader4 accepted; both published archives independently restored on Worker4",
-      "native_new_cases": 8,
-      "existing_targeted_regressions": 4,
-      "unaffected_scientific_reruns_required": false,
-      "state": "closed in bounded declared scope",
-      "final_acceptance": "MixedInhibitionLinuxAcceptance-20261203.json"
-    }
-  ],
-  "latest_mode_review_UTC": "2026-12-03T03:18:32.486177+00:00"
+  "original_A1_A8_L1_L8_contracts_complete": true,
+  "current_acceptance": "LargeConsoleL8Accepted-20261203.json",
+  "remaining": []
 }

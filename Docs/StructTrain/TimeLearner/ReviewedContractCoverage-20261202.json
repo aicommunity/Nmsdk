@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_reviewed_algorithm_lifecycle_contract_coverage",
   "schema_version": 1,
-  "UTC": "2026-12-03T10:44:36.172649+00:00",
+  "UTC": "2026-12-03T13:14:10.428096+00:00",
   "approved_original_scope_retained": true,
   "contracts": [
     {
@@ -2681,7 +2681,7 @@
     },
     {
       "ID": "L8",
-      "status": "known_missing_acceptance",
+      "status": "proven_in_declared_mechanism_scope",
       "reviewed_evidence": [
         {
           "source": "PhysicalFirstConsoleWriteAcceptance-20261202.json",
@@ -2689,11 +2689,9 @@
           "accepted": true
         }
       ],
-      "remaining": [
-        "Большой реальный Console Train DATA4 R6 на .12 и штатный импорт/frozen Test. Console/Live отказ записи уже проверен; повторять его не требуется."
-      ],
+      "remaining": [],
       "new_defect_asserted": false,
-      "current_execution_record": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "current_execution_record": "LargeConsoleL8Accepted-20261203.json",
       "new_evidence": {
         "source_Train_closed": true,
         "source_Train_Native_execution": "process_error_oom_kill",
@@ -2701,17 +2699,22 @@
         "actual_DATA4_audited": true,
         "native_identity_import_roundtrip_verified": true,
         "frozen_baseline_job": "Jump12-L8-actual-DATA4-baseline8-20261203-r1",
-        "full_Test_and_archive_still_pending": true,
+        "full_Test_and_archive_still_pending": false,
         "frozen_baseline_complete_observations": 8,
         "real_native_threshold_candidate_applied": true,
-        "real_confirmation_and_Test": "running",
-        "current_execution_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json"
+        "real_confirmation_and_Test": "completed; each1TP/1FP/0FN/6TN",
+        "current_execution_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json",
+        "external_source_and_native_inputs_primary_complete": true,
+        "independent_restored_members": 1749,
+        "independent_complete_observations": 24,
+        "independent_Git_controls": 13,
+        "accepted_receipt": "LargeConsoleL8Accepted-20261203.json"
       }
     }
   ],
-  "proven_mechanism_contracts": 15,
+  "proven_mechanism_contracts": 16,
   "existing_evidence_reviews_remaining": 0,
-  "known_missing_acceptance_contracts": 1,
+  "known_missing_acceptance_contracts": 0,
   "accepted_algorithm_closure": {
     "request": {
       "path": "/home/user/Nmsdk-experiments/requests/Jump12-algorithm-requirements836-parallel4-20261202/request.json",
@@ -2806,5 +2809,6 @@
       "status": "Windows and Linux native12+reader4 accepted; both published archives independently restored on Worker4",
       "final_acceptance": "MixedInhibitionLinuxAcceptance-20261203.json"
     }
-  ]
+  ],
+  "full_scientific_matrix_complete": false
 }

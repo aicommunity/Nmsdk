@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_structural_inhibition_scientific_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T12:04:56.183238+00:00",
+  "UTC": "2026-12-03T13:50:29.886141+00:00",
   "whole_plan_complete": false,
   "whole_scientific_matrix_complete": false,
   "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
@@ -618,12 +618,21 @@
     "Classic-Ns-Gen-next_segment": {
       "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
       "effective_graph_preflight": "passed",
-      "Train": "launched",
-      "recognition": "not_started",
+      "Train": "completed",
+      "recognition": "pending",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Classic-Ns-Gen-nextseg-20261203-r1",
-      "controls_commit": "95b53524d3ca77dd25191215b04e0b2a1efdda40"
+      "controls_commit": "95b53524d3ca77dd25191215b04e0b2a1efdda40",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "d46b630f5a4b6a5da6bb1429034ed5a53e007f7da738e5d31ebb82ddcfc98339",
+      "full_primary_audit": "passed independently on Elder",
+      "full_primary_audit_record": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicNs-NextSeg-retained-full-audit-20261203-r1/full-primary-audit.json",
+        "sha256": "fdd34ae8490b92ffe102303278414fb43f7077ed319595c23ddc9615a47fb647",
+        "size": 67520
+      }
     },
     "Classic-Ns-Gen-segment_ei": {
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
@@ -636,7 +645,7 @@
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "pending",
+      "recognition": "completed actual baseline8 and separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "full_primary_audit": "passed on Worker4",
@@ -644,7 +653,27 @@
       "completed_boundary": false,
       "original_controller_failure_preserved": true,
       "primary_publication": "completed external654 files / 519942470 expanded bytes / 28823756 XZ bytes",
-      "independent_archive_reader": "all654 members and full production Train audit confirmed on Elder; original restore epoch refusal retained"
+      "independent_archive_reader": "all654 members and full production Train audit confirmed on Elder; original restore epoch refusal retained",
+      "recognition_job_id": "m40-inhibition-classicns-both-recognition-20261203-r3",
+      "recognition_controls_commit": "3fef55819b8f49618ac2a6e686052d404c6bf568",
+      "recognition_request_sha256": "1d3d2936fb8a5c48a1fc0c8a7aeb8a9ca3d986a950406e2884ed89301a2a056b",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "model_unchanged_in_frozen_Test": true,
+      "effective_Test_threshold": 100.0,
+      "recognition_publication": "pending",
+      "figures": "pending"
     },
     "Classic-Ns-Preinh2_5-both": {
       "job_sha256": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
@@ -663,9 +692,30 @@
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "running_actual_native_train",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "M40",
+      "execution_job_id": "M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r2",
+      "controls_commit": "2398f06bac18fe21e8d3c0d45822bef5671f5e6f",
+      "request_sha256": "c59a36653746cc7b456ab3e74ecdefe25de4b317183dc55f785aa982b26e1b0c",
+      "prior_preparation_attempt": {
+        "job_id": "M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r1",
+        "controls_commit": "a575cf5ce48f0e1cc0b5230e60361c4a3f3beea5",
+        "new_Train_started": false,
+        "reason": "controller MemoryMax12GiB disagreed with declared4GiB; separately contained Native8"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 6.4522269712761045,
+        "phase": "train-Classic-Rs-Gen-next_segment"
+      },
+      "last_verified_owner": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 1598513,
+        "start_ticks": "537983337",
+        "unit": "tl-M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r2"
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00"
     },
     "Classic-Rs-Gen-segment_ei": {
       "job_sha256": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
@@ -717,7 +767,7 @@
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "running native baseline/confirmation-if-candidate/separateTest",
+      "recognition": "completed actual native import/baseline/confirmation-if-candidate/separateTest",
       "scientific_verdict": null,
       "worker": "Win14",
       "full_primary_audit": "passed; retained complete Train, no new Native",
@@ -734,14 +784,67 @@
         "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-inhibition-branchns-nextseg-recognition-20261203-r1-prepare\\bootstrap-failure.json",
         "sha256": "288e650613d97198e64f755ba15527e3d799dc59cbdcf709d894e7d3aa64ea8c",
         "size": 505
+      },
+      "calibration": "candidate",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.14285714285714285
+      },
+      "effective_Test_threshold": 0.008746307347455962,
+      "recognition_model_revision": "9bbccf5e5673bec5d05be0125c1f88a2e7e2cf2c9a1fab05c374e723dc2ae5c2",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending",
+      "target_relative_spike_times": [
+        0.2495
+      ],
+      "target_last_input_seconds": 0.48,
+      "early_target_output": true,
+      "working_example_by_user_TP_TN_criterion": true,
+      "independent_holdout": false,
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 32378,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c",
+        "schema_version": 1,
+        "sha256": "2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c"
       }
     },
     "Branch-Ns-Gen-segment_ei": {
       "job_sha256": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "running_actual_native_train",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "Win14",
+      "execution_job_id": "Win14-inhibition-Branch-Ns-Gen-segei-20261203-r2",
+      "controls_commit": "c09b27011b594fe8ba2b34bb2cc3903be9ed30fe",
+      "request_sha256": "11d8ebec9f69037ca9fd4e5d48836fb3793d5eb70602c2bafb2d9c6cb0671beb",
+      "prior_preparation_attempt": {
+        "job_id": "Win14-inhibition-Branch-Ns-Gen-segei-20261203-r1",
+        "controls_commit": "5fc1c3304cb8ae01a6c4fa463331cf4394566552",
+        "new_Train_started": false,
+        "reason": "missing matched Linux CSV"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 14.922266300069168,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407782228816032",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "pid": 22572
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00"
     },
     "Branch-Ns-Gen-both": {
       "job_sha256": "f2039811761f5d1a389480988122393742b7089d7172b90d9ccf3f68a44a2130",
@@ -772,8 +875,16 @@
       },
       "model_unchanged_in_frozen_Test": true,
       "effective_Test_threshold": 100.0,
-      "recognition_publication": "pending",
-      "figures": "pending"
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending",
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 32378,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c",
+        "schema_version": 1,
+        "sha256": "2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c"
+      }
     },
     "Branch-Ns-Preinh2_5-both": {
       "job_sha256": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
@@ -792,9 +903,29 @@
     "Branch-Rs-Gen-next_segment": {
       "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "running_actual_native_train",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "Win8",
+      "execution_job_id": "Win8-inhibition-Branch-Rs-Gen-nextseg-20261203-r2",
+      "controls_commit": "ee7a17da6cfcae924f7079813ed80f0c79be6ecc",
+      "request_sha256": "3d5a406c1bb499e9d4a2f0bdc9136b2782237767ef91d62af14dda7a5f61d8aa",
+      "prior_preparation_attempt": {
+        "job_id": "Win8-inhibition-Branch-Rs-Gen-nextseg-20261203-r1",
+        "controls_commit": "209fd8c2a42a4ddaf33aec688ff88b015d8c8174",
+        "new_Train_started": false,
+        "reason": "missing matched Linux CSV"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 19.945041400147602,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407782384884386",
+        "executable": "C:\\Python313\\pythonw.exe",
+        "pid": 13548
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00"
     },
     "Branch-Rs-Gen-segment_ei": {
       "job_sha256": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
@@ -807,7 +938,7 @@
       "job_sha256": "bef082540ae252e6b2a1912cd39c2d465a67d312c9ad43f1f0a9d2bbbc206df1",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "running native baseline/confirmation-if-candidate/separateTest",
+      "recognition": "completed actual native import/baseline/confirmation-if-candidate/separateTest",
       "scientific_verdict": null,
       "worker": "Win8",
       "full_primary_audit": "passed; retained complete Train, no new Native",
@@ -824,6 +955,32 @@
         "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-inhibition-branchrs-both-recognition-20261203-r1-prepare\\bootstrap-failure.json",
         "sha256": "84401d29a5cd3e03bb4f62651a902cf50064cfd51c48f8b6d016058ebd5d4d4c",
         "size": 501
+      },
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "f860da3bb6f8c49243f45b7a34a46d6c05d04c977b09bf60d0ebe8c2f6c93f3a",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending",
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 16162,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/be/bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d",
+        "schema_version": 1,
+        "sha256": "bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d"
       }
     },
     "Branch-Rs-Preinh2_5-both": {
@@ -1063,88 +1220,21 @@
   },
   "auxiliary_reader_loaded_map": "unknown; reader consistency is not a new native runtime attestation",
   "gate_native_call_count_scope": "60 principal preflight/probe operations; auxiliary --help capability checks are separate",
-  "latest_tool_commit": "ec6877dc31d5229c142e22148331ffe007476866",
+  "latest_tool_commit": "cd04b86193cd559f45dd337c1e461ed2a0338573",
   "physical_audit_JSON_defect": "PhysicalAuditJSONRegression-20261203.json",
-  "current_distinct_cases": [
-    {
-      "case_id": "Classic-Ns-Gen-both",
-      "worker": "M40",
-      "Train_Native_execution": "completed",
-      "training_outcome": "invalid_observation",
-      "source_controller": "failed after Native: strict JSON tuple",
-      "full_primary_audit": "passed on Worker4",
-      "primary_publication": "completed external654 files; independent restored audit on Elder passed",
-      "recognition": "pending"
-    },
-    {
-      "case_id": "Branch-Ns-Gen-both",
-      "worker": "Win14",
-      "Train_Native_execution": "completed",
-      "training_outcome": "invalid_observation",
-      "source_controller": "failed after Native: strict JSON tuple",
-      "full_primary_audit": "passed on Win14",
-      "primary_publication": "pending",
-      "recognition": "pending"
-    },
-    {
-      "case_id": "Classic-Rs-Gen-both",
-      "worker": "M40",
-      "job_id": "M40-inhibition-Classic-Rs-Gen-both-20261203-r1",
-      "Train_Native_execution": "completed",
-      "controls_commit": "87ffff8abe194e490ae5bf20882b8d40d61ac531",
-      "training_outcome": "invalid_observation",
-      "completed_boundary": false,
-      "full_primary_audit": "pending",
-      "recognition": "pending",
-      "model_revision": "e3e96d2afec8fce7f8e6c5c057174cd470d8d89cc3dd0dd9cd09b370b1e92dd5"
-    },
-    {
-      "case_id": "Branch-Rs-Gen-both",
-      "worker": "Win8",
-      "job_id": "win8-inhibition-branch-rs-gen-both-20261203-r1",
-      "Train_Native_execution": "completed",
-      "controls_commit": "d4f233f92baa5d764ec30e4b764e75203cfdb35b",
-      "training_outcome": "invalid_observation",
-      "completed_boundary": false,
-      "model_revision": "f860da3bb6f8c49243f45b7a34a46d6c05d04c977b09bf60d0ebe8c2f6c93f3a",
-      "full_primary_audit": "pending",
-      "recognition": "pending"
-    },
-    {
-      "case_id": "Branch-Ns-Gen-next_segment",
-      "worker": "Win14",
-      "job_id": "Win14-inhibition-Branch-Ns-Gen-nextseg-20261203-r1",
-      "Train_Native_execution": "completed",
-      "controls_commit": "b35e59404f8cab3bc41fc859d9e310ed443efa3a",
-      "training_outcome": "invalid_observation",
-      "completed_boundary": false,
-      "model_revision": "6ef6b33d44f03816ccfe4c422a745c52eba2a8d492c223cb4ba2cf00fab6b80e",
-      "full_primary_audit": "pending",
-      "recognition": "pending"
-    },
-    {
-      "case_id": "Classic-Ns-Gen-next_segment",
-      "worker": "M40",
-      "job_id": "M40-inhibition-Classic-Ns-Gen-nextseg-20261203-r1",
-      "Train_Native_execution": "launched",
-      "controls_commit": "95b53524d3ca77dd25191215b04e0b2a1efdda40"
-    }
-  ],
+  "current_distinct_cases": 9,
   "not_started_case_ids": [
-    "Branch-Ns-Gen-off",
-    "Branch-Ns-Gen-segment_ei",
-    "Branch-Ns-Preinh2_5-both",
-    "Branch-Rs-Gen-next_segment",
-    "Branch-Rs-Gen-off",
-    "Branch-Rs-Gen-segment_ei",
-    "Branch-Rs-Preinh2_5-both",
     "Classic-Ns-Gen-off",
     "Classic-Ns-Gen-segment_ei",
     "Classic-Ns-Preinh2_5-both",
-    "Classic-Rs-Gen-next_segment",
     "Classic-Rs-Gen-off",
     "Classic-Rs-Gen-segment_ei",
-    "Classic-Rs-Preinh2_5-both"
+    "Classic-Rs-Preinh2_5-both",
+    "Branch-Ns-Gen-off",
+    "Branch-Ns-Preinh2_5-both",
+    "Branch-Rs-Gen-off",
+    "Branch-Rs-Gen-segment_ei",
+    "Branch-Rs-Preinh2_5-both"
   ],
   "new_runtime_admission": "Win8H1ScientificAdmission-20261203.json",
   "metadata_correction": {
@@ -1159,7 +1249,132 @@
   },
   "current_state_fields": "scientific_cases and current_distinct_cases; dispatch.state records are historical launch observations",
   "first_retained_Train_primary_record": "FirstInhibitionClassicNsFullPrimary-20261203.json",
-  "completed_Native_Trains": 5,
+  "completed_Native_Trains": 6,
   "scientific_classification_of_these_new_states_complete": false,
-  "new_single_state_recognition_acceptance": "WindowsSingleStateRecognitionAcceptance-20261203.json"
+  "new_single_state_recognition_acceptance": "WindowsSingleStateRecognitionAcceptance-20261203.json",
+  "completed_current_model_recognition_cases": [
+    "Classic-Ns-Gen-both",
+    "Branch-Ns-Gen-next_segment",
+    "Branch-Ns-Gen-both",
+    "Branch-Rs-Gen-both"
+  ],
+  "Win14_next_case_deferred": {
+    "admission": "deferred_memory_with2GiB_archive_and2GiB_reserve",
+    "available_memory_bytes": 17063968768,
+    "job": "Win14-inhibition-Branch-Ns-Gen-segei-20261203-r1",
+    "new_Train_started": false,
+    "superseded_by_admitted_launch": {
+      "control_commit": "5fc1c3304cb8ae01a6c4fa463331cf4394566552",
+      "launcher": "{\"task_name\":\"TimeLearner-Win14-inhibition-Branch-Ns-Gen-segei-20261203-r1-prepare\",\"executable\":\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\pythonw.exe\",\"arguments\":\"-B \\\"C:\\\\Projects\\\\TimeLearnerWorker\\\\controls\\\\Win14-inhibition-Branch-Ns-Gen-segei-20261203-r1\\\\worker.py\\\"\",\"instance_guid\":\"{B5587447-DCE7-45EA-9DBB-91307E91121F}\",\"controller_console_expected\":false,\"scientific_verdict\":null}\r\n",
+      "preflight": {
+        "archive_closed": true,
+        "available_memory_bytes": 16576753664,
+        "other_archive_reserved_memory_bytes": 0
+      },
+      "case_id": "Branch-Ns-Gen-segment_ei"
+    }
+  },
+  "current_verified_results_summary": "Four actual frozen model cases complete: NextSeg Branch Ns1TP/1FP/6TN with early249.5ms target; three Both states NonSeparable and silent at100. Source outcomes preserved.",
+  "new_recognition_external_primaries": {
+    "Win14": {
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win14-inhibition-retained-scientific-primary-20261203.json",
+        "sha256": "2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c",
+        "size": 32378
+      },
+      "catalogue_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 32378,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c",
+        "schema_version": 1,
+        "sha256": "2712bc01340909f5cbc9e07b0653af591323de91d6f6204fd1c94bff35c1493c"
+      },
+      "compressed_bytes": 38254348,
+      "execution": "completed",
+      "expanded_bytes": 1153301594,
+      "members": 1747,
+      "new_Native_calls": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 354632,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/36/361386d320fe8a0bf30c0bc8d382a91a0a0676b9c3a7898ec1d5b1dca371e36d",
+          "schema_version": 2,
+          "sha256": "361386d320fe8a0bf30c0bc8d382a91a0a0676b9c3a7898ec1d5b1dca371e36d",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 38254348,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/35/354f88e40a3ca48b12b0248b3117a1e231fc836b9145e0a6a658da8d08efe3d6",
+          "schema_version": 2,
+          "sha256": "354f88e40a3ca48b12b0248b3117a1e231fc836b9145e0a6a658da8d08efe3d6",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "sources_deleted": false,
+      "validity": "valid"
+    },
+    "Win8": {
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win8-inhibition-retained-scientific-primary-20261203.json",
+        "sha256": "bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d",
+        "size": 16162
+      },
+      "catalogue_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 16162,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/be/bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d",
+        "schema_version": 1,
+        "sha256": "bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d"
+      },
+      "compressed_bytes": 21535816,
+      "execution": "completed",
+      "expanded_bytes": 632943859,
+      "members": 984,
+      "new_Native_calls": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 196417,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/55/5506c32c96fb940f42ecff443798a00a3a9217cf30baca96f6e94acb260601b1",
+          "schema_version": 2,
+          "sha256": "5506c32c96fb940f42ecff443798a00a3a9217cf30baca96f6e94acb260601b1",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 21535816,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/eb/ebe6a4407aa04f74d6b7736aa5419be42921cecf922f797fc9b4b1a9586597d0",
+          "schema_version": 2,
+          "sha256": "ebe6a4407aa04f74d6b7736aa5419be42921cecf922f797fc9b4b1a9586597d0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "sources_deleted": false,
+      "validity": "valid"
+    }
+  },
+  "running_actual_Native_Trains": 3,
+  "launch_regression_acceptance": "InhibitionLaunchAssetsAccepted-20261203.json"
 }

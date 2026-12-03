@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T12:14:29.834937+00:00",
+  "UTC": "2026-12-03T13:52:06.963033+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -11,9 +11,9 @@
     "integration"
   ],
   "algorithm_and_lifecycle_contracts": {
-    "proven": 15,
+    "proven": 16,
     "total": 16,
-    "remaining": "L8: large real Console Train and actual frozen Test",
+    "remaining": null,
     "console_live_write_refusal_part_accepted": true,
     "finite_remainder": "FiniteAlgorithmLifecycleRemainder-20261203.json",
     "specific_remaining_acceptance_list_frozen": true,
@@ -25,7 +25,8 @@
         "state": "accepted",
         "record": "MixedInhibitionLinuxAcceptance-20261203.json"
       }
-    ]
+    ],
+    "L8_closed": "LargeConsoleL8Accepted-20261203.json"
   },
   "completed_now": [
     "finite native15 and R6 native18/Python5 archives independently restored",
@@ -46,7 +47,7 @@
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
       "last_observation": "2026-12-03T02:40:08.350342+00:00",
       "raw_trials": 510,
-      "execution": "source oom-kill preserved; actual confirmation8 complete1TP/1FP/0FN/6TN; separate frozenTest8 running",
+      "execution": "actual confirmation/Test completed; full available primary and independent1749-file/24-observation reader accepted",
       "model_revision_pending": false,
       "original_source_failure_preserved": true,
       "current_job": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1"
@@ -368,9 +369,36 @@
     },
     "BranchNs_profile48_complete": "BranchNsProfilePairFullPrimary-20261203.json",
     "BranchNs_profile_selected10_visual_QA": "BranchNsProfilePairSelectedVisualQA-20261203.json",
-    "Windows_single_actual_recognition": "WindowsSingleStateRecognitionAcceptance-20261203.json"
+    "Windows_single_actual_recognition": "WindowsSingleStateRecognitionAcceptance-20261203.json",
+    "L8_actual_Test_and_primary": "L8CompleteAvailablePrimary-20261203.json",
+    "four_inhibition_models_actual_Test": "InhibitionFrozenRecognitionResults-20261203.json",
+    "declared_AL_contracts16": "LargeConsoleL8Accepted-20261203.json"
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json",
   "accepted_order_current_execution": "FiniteCompletionExecution-20261203.ru.md",
-  "current_structural_inhibition_progress": "StructuralInhibitionScientificProgress-20261203.json"
+  "current_structural_inhibition_progress": "StructuralInhibitionScientificProgress-20261203.json",
+  "algorithm_and_lifecycle_contracts_current": {
+    "accepted": 16,
+    "total": 16,
+    "L8": "LargeConsoleL8Accepted-20261203.json",
+    "A8_H1_separate": "MixedInhibitionAccepted-20261203.ru.md",
+    "whole_plan_complete": false
+  },
+  "algorithm_and_lifecycle_contracts_at_previous_checkpoint": {
+    "proven": 15,
+    "total": 16,
+    "remaining": "L8: large real Console Train and actual frozen Test",
+    "console_live_write_refusal_part_accepted": true,
+    "finite_remainder": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+    "specific_remaining_acceptance_list_frozen": true,
+    "original16_contracts_scope_unchanged": true,
+    "new_mode_specific_open_findings": [],
+    "new_mode_specific_closed_findings": [
+      {
+        "id": "A8-H1",
+        "state": "accepted",
+        "record": "MixedInhibitionLinuxAcceptance-20261203.json"
+      }
+    ]
+  }
 }
