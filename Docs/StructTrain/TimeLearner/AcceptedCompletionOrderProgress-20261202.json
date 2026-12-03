@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T00:22:44.427972+00:00",
+  "UTC": "2026-12-03T00:45:37.428216+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -29,22 +29,23 @@
     "five historical primary archives reachable and SHA-verified; saved replay/cold Train/protocol16 credited",
     "12 core Gen PSI conditions:24 actual phase bindings/current input files rechecked; no repeated Train/Test",
     "core12 recognition primary published:3380 files/2696796081 expanded bytes; M40 verifies catalogue and both overflow objects; no new model calculation",
-    "core12 independently restored on Win14:3380 files,24 phases/192 full observations; all counts and actual event timing checked;12 model-specific figure packages published"
+    "core12 independently restored on Win14:3380 files,24 phases/192 full observations; all counts and actual event timing checked;12 model-specific figure packages published",
+    "core12 initial four Gen galleries published and eight target images inspected; one axis-label crop corrected and affected image visually verified on server-generated rerender"
   ],
   "scientific_jobs": {
     "Jump12": {
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
-      "last_observation": "2026-12-02T23:58:51Z",
-      "raw_trials": 442,
+      "last_observation": "2026-12-03T00:42:47Z",
+      "raw_trials": 471,
       "execution": "running",
       "model_revision_pending": true
     },
     "Worker4": {
       "job": "classic-ns-balanced-short16-worker4-20261202-r2",
-      "completed_cases": 14,
+      "completed_cases": 15,
       "total_cases": 16,
       "execution": "running",
-      "last_observation": "2026-12-02T23:58:53Z"
+      "last_observation": "2026-12-03T00:38:27Z"
     },
     "Win8": {
       "job": "win8-fast3-retained2-recognition-20261203",
@@ -56,7 +57,7 @@
       ],
       "parallel_Native_limit": 2,
       "declaration_tests_passed": 7,
-      "last_observation": "2026-12-02T23:36:21.643506+00:00",
+      "last_observation": "2026-12-03T00:42:47Z",
       "completed_phases": {
         "Classic-Rs-2000Hz/baseline": {
           "counts": {
@@ -76,6 +77,26 @@
             "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\terminal.json",
             "sha256": "4dfbbcf797a7c598bf791b57a84663811dd01e3d28dd826bca7ef79c7077ad1b",
             "size": 1118
+          }
+        },
+        "Classic-Rs-2000Hz/confirmation": {
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "effective_threshold": 0.019413808808118632,
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-confirmation\\terminal.json",
+            "sha256": "42345fdc96cbc432ea767e9f44a069bded55a2e5b611df7655aa300b90b0043a",
+            "size": 1152
           }
         },
         "Branch-Rs-2000Hz/baseline": {
@@ -117,9 +138,43 @@
             "sha256": "9b97444d2b3eb58f2ef5e2f43a1dff2cec0ef5ab15a65d459f92d45b4611a7ed",
             "size": 1146
           }
+        },
+        "Branch-Rs-2000Hz/Test": {
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "effective_threshold": 0.02677621381340528,
+          "terminal": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-Test\\terminal.json",
+            "sha256": "05ba29df71de1363e53b4bdfe09291b3ef77b1862a2edb788c8eb990c21b0a32",
+            "size": 1138
+          }
         }
       },
-      "separate_Test_complete": false
+      "separate_Test_complete": false,
+      "phase": "Test",
+      "Classic_confirmation_counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "Classic_confirmation_target_from_last_ms": 3,
+      "Branch_Test_counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      }
     }
   },
   "references": [

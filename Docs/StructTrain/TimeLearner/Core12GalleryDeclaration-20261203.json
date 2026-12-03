@@ -10,7 +10,7 @@
   "declared_cases": 12,
   "observations": 192,
   "expected_Soma_and_LT_figure_sets": 384,
-  "source_code_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+  "source_code_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
   "cases": [
     {
       "case_id": "Classic-Ns-Gen",
@@ -20,13 +20,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-ns-gen-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203",
+        "job_id": "m40-core12-classic-ns-gen-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -47,12 +47,145 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "published_QA_pending",
+      "state": "rendered_awaiting_cache_publication",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Ns-Gen",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-ns-gen-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1906,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/3d/3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3",
+              "schema_version": 1,
+              "sha256": "3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "published_QA_pending",
+          "dispatch": {
+            "control_commit": "3d94e20383caf23f9b885430547dbeea8f41dda8",
+            "request_sha256": "4d3e5957835ff887f16e1e2af09713acdcd8fd876ea8c3fd743418657ca60d4d",
+            "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203",
+            "state": "MainPID=724018\nActiveState=active\nSubState=running\nInvocationID=104b08b6b7bc458085d7463c61c583c9\n"
+          },
+          "actual_readback": {
+            "terminal.json": {
+              "classifications_recomputed_by_renderer": false,
+              "execution": "completed",
+              "manifests": [
+                {
+                  "channel": "soma",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203/soma/manifest.json",
+                    "sha256": "22c9bf751b88ed5004a7155b5aa5e328f08f9d46f3e2f1eb55f401c71e9b9019",
+                    "size": 59190
+                  },
+                  "matplotlib_version": "3.9.4"
+                },
+                {
+                  "channel": "lt_potential",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203/lt_potential/manifest.json",
+                    "sha256": "0ba35c638b2a525c4f4b60a8eef3f5bf3c429f9701861295044dae71d3eff246",
+                    "size": 97676
+                  },
+                  "matplotlib_version": "3.9.4"
+                }
+              ],
+              "manual_visual_QA_complete": false,
+              "new_Native_calls": 0,
+              "observations": 16,
+              "original_training_outcome": "budget_exhausted",
+              "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203",
+              "report_cache_publication_complete": false,
+              "scientific_verdict": null,
+              "source_catalogue": {
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "bytes": 1906,
+                "kind": "nmsdk_structtrain_external_object",
+                "object": "objects/sha256/3d/3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3",
+                "schema_version": 1,
+                "sha256": "3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3"
+              },
+              "source_model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
+              "source_primary_members_verified": 19,
+              "validity": "valid"
+            },
+            "owner.json": {
+              "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+              "pid": 724018,
+              "start_ticks": "533227873",
+              "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203"
+            },
+            "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+            "original_identity_live": false,
+            "reserved": {
+              "disk_bytes": 0,
+              "memory_bytes": 0,
+              "slots": 0
+            }
+          },
+          "cache_publication": {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Ns-Gen-SomaLT-20261203/cache.json",
+              "sha256": "2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
+              "size": 73748
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 73748,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/2d/2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
+              "schema_version": 2,
+              "sha256": "2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Classic-Ns-Gen",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Ns-Gen-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-classic-ns-gen-gallery-20261203/terminal.json",
+              "sha256": "6915e2184779e98f46a65b193f7bb2b727088e9367c5753611838e076cc1fd34",
+              "size": 1656
+            },
+            "visually_reviewed": false
+          }
+        }
+      ],
       "dispatch": {
-        "control_commit": "3d94e20383caf23f9b885430547dbeea8f41dda8",
-        "request_sha256": "4d3e5957835ff887f16e1e2af09713acdcd8fd876ea8c3fd743418657ca60d4d",
-        "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203",
-        "state": "MainPID=724018\nActiveState=active\nSubState=running\nInvocationID=104b08b6b7bc458085d7463c61c583c9\n"
+        "control_commit": "cf55b59a40fba5c7fec39af3a45bff90586b379a",
+        "request_sha256": "4095ac0306bd2677824e49449a48e553134be3c4e6e2fb82708a7e710ec73e11",
+        "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203-r2",
+        "state": "MainPID=743272\nActiveState=active\nSubState=running\nInvocationID=6c86c3ef6b354e2fb2c8470057610e00\n"
       },
       "actual_readback": {
         "terminal.json": {
@@ -63,9 +196,9 @@
               "channel": "soma",
               "figures": 16,
               "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203/soma/manifest.json",
-                "sha256": "22c9bf751b88ed5004a7155b5aa5e328f08f9d46f3e2f1eb55f401c71e9b9019",
-                "size": 59190
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203-r2/soma/manifest.json",
+                "sha256": "fd728be93c0ff8c0c1fc5a1139546b3d25f8b49cb6f54c23c7e5bcedc62a3f00",
+                "size": 60262
               },
               "matplotlib_version": "3.9.4"
             },
@@ -73,9 +206,9 @@
               "channel": "lt_potential",
               "figures": 16,
               "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203/lt_potential/manifest.json",
-                "sha256": "0ba35c638b2a525c4f4b60a8eef3f5bf3c429f9701861295044dae71d3eff246",
-                "size": 97676
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203-r2/lt_potential/manifest.json",
+                "sha256": "d1c66fd8da4140c26064663cad392b3a0916e0c8066078ece20a085f3f2d764c",
+                "size": 98748
               },
               "matplotlib_version": "3.9.4"
             }
@@ -84,7 +217,7 @@
           "new_Native_calls": 0,
           "observations": 16,
           "original_training_outcome": "budget_exhausted",
-          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-gen-gallery-20261203-r2",
           "report_cache_publication_complete": false,
           "scientific_verdict": null,
           "source_catalogue": {
@@ -101,9 +234,9 @@
         },
         "owner.json": {
           "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
-          "pid": 724018,
-          "start_ticks": "533227873",
-          "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203"
+          "pid": 743272,
+          "start_ticks": "533365929",
+          "unit": "timelearner-m40-core12-classic-ns-gen-gallery-20261203-r2"
         },
         "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
         "original_identity_live": false,
@@ -112,35 +245,6 @@
           "memory_bytes": 0,
           "slots": 0
         }
-      },
-      "cache_publication": {
-        "cache_manifest": {
-          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Ns-Gen-SomaLT-20261203/cache.json",
-          "sha256": "2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
-          "size": 73748
-        },
-        "cache_manifest_object": {
-          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-          "bytes": 73748,
-          "kind": "nmsdk_structtrain_external_object",
-          "object": "archive/objects/sha256/2d/2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
-          "schema_version": 2,
-          "sha256": "2d552f341e17349b3da75a645d09ebf0d8dd8ea5e3b56bdef454b1bf8299b54b",
-          "storage": {
-            "kind": "nmsdk_structtrain_shared_working_data",
-            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
-          }
-        },
-        "case_id": "Classic-Ns-Gen",
-        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Ns-Gen-SomaLT-20261203",
-        "figure_sets": 32,
-        "new_Native_calls": 0,
-        "source_terminal": {
-          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-classic-ns-gen-gallery-20261203/terminal.json",
-          "sha256": "6915e2184779e98f46a65b193f7bb2b727088e9367c5753611838e076cc1fd34",
-          "size": 1656
-        },
-        "visually_reviewed": false
       }
     },
     {
@@ -151,13 +255,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-ns-psi25-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203",
+        "job_id": "m40-core12-classic-ns-psi25-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -178,13 +282,111 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "dispatched",
-      "dispatch": {
-        "control_commit": "f57c8e9c7b331d9416561424399b3fac71f466e2",
-        "request_sha256": "2b31c09db8cfb0b6991b7922bf83ff604182578e2eef22fa32f6081a5fab114e",
-        "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203",
-        "state": "MainPID=734097\nActiveState=active\nSubState=running\nInvocationID=6da62e437e4347518faf164fd0d21172\n"
-      }
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Ns-PSI25",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-ns-psi25-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1907,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/6d/6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0",
+              "schema_version": 1,
+              "sha256": "6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "rendered_awaiting_cache_publication",
+          "dispatch": {
+            "control_commit": "f57c8e9c7b331d9416561424399b3fac71f466e2",
+            "request_sha256": "2b31c09db8cfb0b6991b7922bf83ff604182578e2eef22fa32f6081a5fab114e",
+            "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203",
+            "state": "MainPID=734097\nActiveState=active\nSubState=running\nInvocationID=6da62e437e4347518faf164fd0d21172\n"
+          },
+          "actual_readback": {
+            "terminal.json": {
+              "classifications_recomputed_by_renderer": false,
+              "execution": "completed",
+              "manifests": [
+                {
+                  "channel": "soma",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-psi25-gallery-20261203/soma/manifest.json",
+                    "sha256": "5215dd529bad6aa0af836616d1869a92cb1f11c960b4cbfb678ba00d7352bdc8",
+                    "size": 59502
+                  },
+                  "matplotlib_version": "3.9.4"
+                },
+                {
+                  "channel": "lt_potential",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-psi25-gallery-20261203/lt_potential/manifest.json",
+                    "sha256": "27c60f0b2601a0410b13179980a6bd9ea8c84fe5dde140e67985ce75a1824d2b",
+                    "size": 98032
+                  },
+                  "matplotlib_version": "3.9.4"
+                }
+              ],
+              "manual_visual_QA_complete": false,
+              "new_Native_calls": 0,
+              "observations": 16,
+              "original_training_outcome": "budget_exhausted",
+              "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-ns-psi25-gallery-20261203",
+              "report_cache_publication_complete": false,
+              "scientific_verdict": null,
+              "source_catalogue": {
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "bytes": 1907,
+                "kind": "nmsdk_structtrain_external_object",
+                "object": "objects/sha256/6d/6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0",
+                "schema_version": 1,
+                "sha256": "6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0"
+              },
+              "source_model_revision": "29cb6ba56554d5d8ff60061d80f89a1dc51cc5a07e8a13684589a9d9a4180dbf",
+              "source_primary_members_verified": 19,
+              "validity": "valid"
+            },
+            "owner.json": {
+              "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+              "pid": 734097,
+              "start_ticks": "533298192",
+              "unit": "timelearner-m40-core12-classic-ns-psi25-gallery-20261203"
+            },
+            "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+            "original_identity_live": false,
+            "reserved": {
+              "disk_bytes": 0,
+              "memory_bytes": 0,
+              "slots": 0
+            }
+          }
+        }
+      ]
     },
     {
       "case_id": "Classic-Ns-PSI10",
@@ -194,13 +396,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-ns-psi10-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-ns-psi10-gallery-20261203",
+        "job_id": "m40-core12-classic-ns-psi10-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-ns-psi10-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -221,7 +423,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Ns-PSI10",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-ns-psi10-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-ns-psi10-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1907,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/e6/e6c90c5ff45c798d55acf364d6f0d911221ac811084b9af4fcd2d357c964e45f",
+              "schema_version": 1,
+              "sha256": "e6c90c5ff45c798d55acf364d6f0d911221ac811084b9af4fcd2d357c964e45f"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Classic-Rs-Gen",
@@ -231,13 +472,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-rs-gen-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203",
+        "job_id": "m40-core12-classic-rs-gen-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -258,12 +499,145 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "published_QA_pending",
+      "state": "rendered_awaiting_cache_publication",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Rs-Gen",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-rs-gen-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1910,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/27/27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f",
+              "schema_version": 1,
+              "sha256": "27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "published_QA_pending",
+          "dispatch": {
+            "control_commit": "ebed651470b653d21c430d77123554dbf253f237",
+            "request_sha256": "c61163166ace535709dc6196cf169596817a37cd82083ffe990d7f20ac9eb05e",
+            "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203",
+            "state": "MainPID=728208\nActiveState=active\nSubState=running\nInvocationID=03f979316019489eb4936819975c5338\n"
+          },
+          "actual_readback": {
+            "terminal.json": {
+              "classifications_recomputed_by_renderer": false,
+              "execution": "completed",
+              "manifests": [
+                {
+                  "channel": "soma",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203/soma/manifest.json",
+                    "sha256": "368329a244d0422d7804c10fe7e2c648269cb6eaeb0275506da97da9044e66f1",
+                    "size": 59210
+                  },
+                  "matplotlib_version": "3.9.4"
+                },
+                {
+                  "channel": "lt_potential",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203/lt_potential/manifest.json",
+                    "sha256": "cb746fd66d545faab9df99bc8ad88403a7875b234787ab831174edeab780bcc0",
+                    "size": 97945
+                  },
+                  "matplotlib_version": "3.9.4"
+                }
+              ],
+              "manual_visual_QA_complete": false,
+              "new_Native_calls": 0,
+              "observations": 16,
+              "original_training_outcome": "invalid_observation",
+              "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203",
+              "report_cache_publication_complete": false,
+              "scientific_verdict": null,
+              "source_catalogue": {
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "bytes": 1910,
+                "kind": "nmsdk_structtrain_external_object",
+                "object": "objects/sha256/27/27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f",
+                "schema_version": 1,
+                "sha256": "27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f"
+              },
+              "source_model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+              "source_primary_members_verified": 19,
+              "validity": "valid"
+            },
+            "owner.json": {
+              "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+              "pid": 728208,
+              "start_ticks": "533256503",
+              "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203"
+            },
+            "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+            "original_identity_live": false,
+            "reserved": {
+              "disk_bytes": 0,
+              "memory_bytes": 0,
+              "slots": 0
+            }
+          },
+          "cache_publication": {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Rs-Gen-SomaLT-20261203/cache.json",
+              "sha256": "59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
+              "size": 73755
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 73755,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/59/59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
+              "schema_version": 2,
+              "sha256": "59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Classic-Rs-Gen",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Rs-Gen-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-classic-rs-gen-gallery-20261203/terminal.json",
+              "sha256": "4898303479d7d7434b5ae9b5d726394a0d99c48e3c754c6411f3658c85ef6c3c",
+              "size": 1659
+            },
+            "visually_reviewed": false
+          }
+        }
+      ],
       "dispatch": {
-        "control_commit": "ebed651470b653d21c430d77123554dbf253f237",
-        "request_sha256": "c61163166ace535709dc6196cf169596817a37cd82083ffe990d7f20ac9eb05e",
-        "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203",
-        "state": "MainPID=728208\nActiveState=active\nSubState=running\nInvocationID=03f979316019489eb4936819975c5338\n"
+        "control_commit": "7c35b852a28e027d55b3101da2aaa3d972d3eb76",
+        "request_sha256": "6e2ed79069b6d4bf80a077f355666e372d08db4c6357d4a1feefaf86433feb61",
+        "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203-r2",
+        "state": "MainPID=739130\nActiveState=active\nSubState=running\nInvocationID=4a9a4a79af024366b541288c52176e5f\n"
       },
       "actual_readback": {
         "terminal.json": {
@@ -274,9 +648,9 @@
               "channel": "soma",
               "figures": 16,
               "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203/soma/manifest.json",
-                "sha256": "368329a244d0422d7804c10fe7e2c648269cb6eaeb0275506da97da9044e66f1",
-                "size": 59210
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203-r2/soma/manifest.json",
+                "sha256": "9190108379fb696222ea3b17f507dfc1afcec232f706a4335ac786636a903df5",
+                "size": 60282
               },
               "matplotlib_version": "3.9.4"
             },
@@ -284,9 +658,9 @@
               "channel": "lt_potential",
               "figures": 16,
               "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203/lt_potential/manifest.json",
-                "sha256": "cb746fd66d545faab9df99bc8ad88403a7875b234787ab831174edeab780bcc0",
-                "size": 97945
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203-r2/lt_potential/manifest.json",
+                "sha256": "309859337d5f5b9ab538ad34fc6929818d4c41bee5da8f27dbbcb41b4b95a406",
+                "size": 99025
               },
               "matplotlib_version": "3.9.4"
             }
@@ -295,7 +669,7 @@
           "new_Native_calls": 0,
           "observations": 16,
           "original_training_outcome": "invalid_observation",
-          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-classic-rs-gen-gallery-20261203-r2",
           "report_cache_publication_complete": false,
           "scientific_verdict": null,
           "source_catalogue": {
@@ -312,9 +686,9 @@
         },
         "owner.json": {
           "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
-          "pid": 728208,
-          "start_ticks": "533256503",
-          "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203"
+          "pid": 739130,
+          "start_ticks": "533335329",
+          "unit": "timelearner-m40-core12-classic-rs-gen-gallery-20261203-r2"
         },
         "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
         "original_identity_live": false,
@@ -323,35 +697,6 @@
           "memory_bytes": 0,
           "slots": 0
         }
-      },
-      "cache_publication": {
-        "cache_manifest": {
-          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Rs-Gen-SomaLT-20261203/cache.json",
-          "sha256": "59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
-          "size": 73755
-        },
-        "cache_manifest_object": {
-          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-          "bytes": 73755,
-          "kind": "nmsdk_structtrain_external_object",
-          "object": "archive/objects/sha256/59/59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
-          "schema_version": 2,
-          "sha256": "59034fced6a266260aa06a4726f26d1c416953048b9d8d7b734cf85a6f0d4344",
-          "storage": {
-            "kind": "nmsdk_structtrain_shared_working_data",
-            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
-          }
-        },
-        "case_id": "Classic-Rs-Gen",
-        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Classic-Rs-Gen-SomaLT-20261203",
-        "figure_sets": 32,
-        "new_Native_calls": 0,
-        "source_terminal": {
-          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-classic-rs-gen-gallery-20261203/terminal.json",
-          "sha256": "4898303479d7d7434b5ae9b5d726394a0d99c48e3c754c6411f3658c85ef6c3c",
-          "size": 1659
-        },
-        "visually_reviewed": false
       }
     },
     {
@@ -362,13 +707,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-rs-psi25-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-rs-psi25-gallery-20261203",
+        "job_id": "m40-core12-classic-rs-psi25-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-rs-psi25-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -389,7 +734,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Rs-PSI25",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-rs-psi25-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-rs-psi25-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1911,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/60/6016d79a7f6cb98c6278eac0cce900927f442f18a0fd89fd71440e99a30966b3",
+              "schema_version": 1,
+              "sha256": "6016d79a7f6cb98c6278eac0cce900927f442f18a0fd89fd71440e99a30966b3"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Classic-Rs-PSI10",
@@ -399,13 +783,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-classic-rs-psi10-gallery-20261203",
-        "unit": "timelearner-m40-core12-classic-rs-psi10-gallery-20261203",
+        "job_id": "m40-core12-classic-rs-psi10-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-classic-rs-psi10-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -426,7 +810,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Classic-Rs-PSI10",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-classic-rs-psi10-gallery-20261203",
+            "unit": "timelearner-m40-core12-classic-rs-psi10-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1911,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/91/915d4538b6c5363cce7dcd8391d679d165ca663e8ceca18dde5bcfcab275c573",
+              "schema_version": 1,
+              "sha256": "915d4538b6c5363cce7dcd8391d679d165ca663e8ceca18dde5bcfcab275c573"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Branch-Ns-Gen",
@@ -436,13 +859,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-ns-gen-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203",
+        "job_id": "m40-core12-branch-ns-gen-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -463,100 +886,145 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "published_QA_pending",
-      "dispatch": {
-        "control_commit": "c1949dc2fe5740b9a11af6e96d531b80d2877d8b",
-        "request_sha256": "fe2788ef356263f845883bea2e4b6c0618f64883a04d9586a9ed20645a4435b0",
-        "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203",
-        "state": "MainPID=726966\nActiveState=active\nSubState=running\nInvocationID=15bea9f9b71941709af553d872a8d2c7\n"
-      },
-      "actual_readback": {
-        "terminal.json": {
-          "classifications_recomputed_by_renderer": false,
-          "execution": "completed",
-          "manifests": [
-            {
-              "channel": "soma",
-              "figures": 16,
-              "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203/soma/manifest.json",
-                "sha256": "a0075c826b938b9ffaaa8acc58cb570db3826833b38602db6751472e3df7590f",
-                "size": 56424
-              },
-              "matplotlib_version": "3.9.4"
-            },
-            {
-              "channel": "lt_potential",
-              "figures": 16,
-              "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203/lt_potential/manifest.json",
-                "sha256": "d5d060e909e98396e8c3730b1ee82b44534fc9ad9016450b2a7c008bac3af394",
-                "size": 97404
-              },
-              "matplotlib_version": "3.9.4"
-            }
-          ],
-          "manual_visual_QA_complete": false,
-          "new_Native_calls": 0,
-          "observations": 16,
-          "original_training_outcome": "invalid_observation",
-          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203",
-          "report_cache_publication_complete": false,
-          "scientific_verdict": null,
-          "source_catalogue": {
-            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-            "bytes": 1908,
-            "kind": "nmsdk_structtrain_external_object",
-            "object": "objects/sha256/59/5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa",
+      "state": "dispatched",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Ns-Gen",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
             "schema_version": 1,
-            "sha256": "5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa"
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-ns-gen-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1908,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/59/5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa",
+              "schema_version": 1,
+              "sha256": "5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
           },
-          "source_model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
-          "source_primary_members_verified": 19,
-          "validity": "valid"
-        },
-        "owner.json": {
-          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
-          "pid": 726966,
-          "start_ticks": "533248663",
-          "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203"
-        },
-        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
-        "original_identity_live": false,
-        "reserved": {
-          "disk_bytes": 0,
-          "memory_bytes": 0,
-          "slots": 0
-        }
-      },
-      "cache_publication": {
-        "cache_manifest": {
-          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Ns-Gen-SomaLT-20261203/cache.json",
-          "sha256": "032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
-          "size": 73141
-        },
-        "cache_manifest_object": {
-          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-          "bytes": 73141,
-          "kind": "nmsdk_structtrain_external_object",
-          "object": "archive/objects/sha256/03/032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
-          "schema_version": 2,
-          "sha256": "032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
-          "storage": {
-            "kind": "nmsdk_structtrain_shared_working_data",
-            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          "state": "published_QA_pending",
+          "dispatch": {
+            "control_commit": "c1949dc2fe5740b9a11af6e96d531b80d2877d8b",
+            "request_sha256": "fe2788ef356263f845883bea2e4b6c0618f64883a04d9586a9ed20645a4435b0",
+            "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203",
+            "state": "MainPID=726966\nActiveState=active\nSubState=running\nInvocationID=15bea9f9b71941709af553d872a8d2c7\n"
+          },
+          "actual_readback": {
+            "terminal.json": {
+              "classifications_recomputed_by_renderer": false,
+              "execution": "completed",
+              "manifests": [
+                {
+                  "channel": "soma",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203/soma/manifest.json",
+                    "sha256": "a0075c826b938b9ffaaa8acc58cb570db3826833b38602db6751472e3df7590f",
+                    "size": 56424
+                  },
+                  "matplotlib_version": "3.9.4"
+                },
+                {
+                  "channel": "lt_potential",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203/lt_potential/manifest.json",
+                    "sha256": "d5d060e909e98396e8c3730b1ee82b44534fc9ad9016450b2a7c008bac3af394",
+                    "size": 97404
+                  },
+                  "matplotlib_version": "3.9.4"
+                }
+              ],
+              "manual_visual_QA_complete": false,
+              "new_Native_calls": 0,
+              "observations": 16,
+              "original_training_outcome": "invalid_observation",
+              "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-ns-gen-gallery-20261203",
+              "report_cache_publication_complete": false,
+              "scientific_verdict": null,
+              "source_catalogue": {
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "bytes": 1908,
+                "kind": "nmsdk_structtrain_external_object",
+                "object": "objects/sha256/59/5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa",
+                "schema_version": 1,
+                "sha256": "5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa"
+              },
+              "source_model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+              "source_primary_members_verified": 19,
+              "validity": "valid"
+            },
+            "owner.json": {
+              "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+              "pid": 726966,
+              "start_ticks": "533248663",
+              "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203"
+            },
+            "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+            "original_identity_live": false,
+            "reserved": {
+              "disk_bytes": 0,
+              "memory_bytes": 0,
+              "slots": 0
+            }
+          },
+          "cache_publication": {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Ns-Gen-SomaLT-20261203/cache.json",
+              "sha256": "032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
+              "size": 73141
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 73141,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/03/032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
+              "schema_version": 2,
+              "sha256": "032bf293da589bb165d7ad911fc02ba358a22b7f23c415d89a610e03aa01d520",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Branch-Ns-Gen",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Ns-Gen-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-branch-ns-gen-gallery-20261203/terminal.json",
+              "sha256": "4a2580770ae9476300fe8ad0494cfcf665d7879fffcae8722ef1943c6ebd5b68",
+              "size": 1656
+            },
+            "visually_reviewed": false
           }
-        },
-        "case_id": "Branch-Ns-Gen",
-        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Ns-Gen-SomaLT-20261203",
-        "figure_sets": 32,
-        "new_Native_calls": 0,
-        "source_terminal": {
-          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-branch-ns-gen-gallery-20261203/terminal.json",
-          "sha256": "4a2580770ae9476300fe8ad0494cfcf665d7879fffcae8722ef1943c6ebd5b68",
-          "size": 1656
-        },
-        "visually_reviewed": false
+        }
+      ],
+      "dispatch": {
+        "control_commit": "9d28f79b0804dc444cc6785f271d529848ee2c3d",
+        "request_sha256": "183dd683cd714e5ca0d8c30a16e776628d1a3535ca28dd6dcc88332e8ec7be05",
+        "unit": "timelearner-m40-core12-branch-ns-gen-gallery-20261203-r2",
+        "state": "MainPID=745743\nActiveState=active\nSubState=running\nInvocationID=f6d97eee8ec14fa682a82fc9450a4aec\n"
       }
     },
     {
@@ -567,13 +1035,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-ns-psi25-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-ns-psi25-gallery-20261203",
+        "job_id": "m40-core12-branch-ns-psi25-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-ns-psi25-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -594,7 +1062,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Ns-PSI25",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-ns-psi25-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-ns-psi25-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1909,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/40/409a876e94c7d1385bed09e24990fcb67112695b7ebb5f7609adb8c320390502",
+              "schema_version": 1,
+              "sha256": "409a876e94c7d1385bed09e24990fcb67112695b7ebb5f7609adb8c320390502"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Branch-Ns-PSI10",
@@ -604,13 +1111,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-ns-psi10-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-ns-psi10-gallery-20261203",
+        "job_id": "m40-core12-branch-ns-psi10-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-ns-psi10-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -631,7 +1138,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Ns-PSI10",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-ns-psi10-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-ns-psi10-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1910,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/fd/fd897dc924408527a43e6580aee63ef23a0ebe2bc39ec377e761daa1634862d9",
+              "schema_version": 1,
+              "sha256": "fd897dc924408527a43e6580aee63ef23a0ebe2bc39ec377e761daa1634862d9"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Branch-Rs-Gen",
@@ -641,13 +1187,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-rs-gen-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203",
+        "job_id": "m40-core12-branch-rs-gen-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -668,101 +1214,140 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "published_QA_pending",
-      "dispatch": {
-        "control_commit": "37d897759179841b571b288569213f7ab2828ec1",
-        "request_sha256": "97fbc5b3b4c768c2639ee5d1b06caa1a08c0f90c37a1d1b7d08eb46b5e36e06d",
-        "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203",
-        "state": "MainPID=728975\nActiveState=active\nSubState=running\nInvocationID=8c532ba8e16041e18d0e6465cb1f47af\n"
-      },
-      "actual_readback": {
-        "terminal.json": {
-          "classifications_recomputed_by_renderer": false,
-          "execution": "completed",
-          "manifests": [
-            {
-              "channel": "soma",
-              "figures": 16,
-              "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203/soma/manifest.json",
-                "sha256": "e579f5e0d4234af432addd417baa57a5181d7a7a0c0b20271df46d11b907381b",
-                "size": 56380
-              },
-              "matplotlib_version": "3.9.4"
-            },
-            {
-              "channel": "lt_potential",
-              "figures": 16,
-              "manifest": {
-                "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203/lt_potential/manifest.json",
-                "sha256": "846ddf14fc0a72a09df66eb2f95f83486ab377f5f616252d0565c6b06d25ea84",
-                "size": 97432
-              },
-              "matplotlib_version": "3.9.4"
-            }
-          ],
-          "manual_visual_QA_complete": false,
-          "new_Native_calls": 0,
-          "observations": 16,
-          "original_training_outcome": "budget_exhausted",
-          "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203",
-          "report_cache_publication_complete": false,
-          "scientific_verdict": null,
-          "source_catalogue": {
-            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-            "bytes": 1905,
-            "kind": "nmsdk_structtrain_external_object",
-            "object": "objects/sha256/a1/a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8",
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Rs-Gen",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
             "schema_version": 1,
-            "sha256": "a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8"
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-rs-gen-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1905,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/a1/a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8",
+              "schema_version": 1,
+              "sha256": "a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
           },
-          "source_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
-          "source_primary_members_verified": 19,
-          "validity": "valid"
-        },
-        "owner.json": {
-          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
-          "pid": 728975,
-          "start_ticks": "533261371",
-          "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203"
-        },
-        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
-        "original_identity_live": false,
-        "reserved": {
-          "disk_bytes": 0,
-          "memory_bytes": 0,
-          "slots": 0
-        }
-      },
-      "cache_publication": {
-        "cache_manifest": {
-          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Rs-Gen-SomaLT-20261203/cache.json",
-          "sha256": "a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
-          "size": 73095
-        },
-        "cache_manifest_object": {
-          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-          "bytes": 73095,
-          "kind": "nmsdk_structtrain_external_object",
-          "object": "archive/objects/sha256/a0/a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
-          "schema_version": 2,
-          "sha256": "a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
-          "storage": {
-            "kind": "nmsdk_structtrain_shared_working_data",
-            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          "state": "published_QA_pending",
+          "dispatch": {
+            "control_commit": "37d897759179841b571b288569213f7ab2828ec1",
+            "request_sha256": "97fbc5b3b4c768c2639ee5d1b06caa1a08c0f90c37a1d1b7d08eb46b5e36e06d",
+            "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203",
+            "state": "MainPID=728975\nActiveState=active\nSubState=running\nInvocationID=8c532ba8e16041e18d0e6465cb1f47af\n"
+          },
+          "actual_readback": {
+            "terminal.json": {
+              "classifications_recomputed_by_renderer": false,
+              "execution": "completed",
+              "manifests": [
+                {
+                  "channel": "soma",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203/soma/manifest.json",
+                    "sha256": "e579f5e0d4234af432addd417baa57a5181d7a7a0c0b20271df46d11b907381b",
+                    "size": 56380
+                  },
+                  "matplotlib_version": "3.9.4"
+                },
+                {
+                  "channel": "lt_potential",
+                  "figures": 16,
+                  "manifest": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203/lt_potential/manifest.json",
+                    "sha256": "846ddf14fc0a72a09df66eb2f95f83486ab377f5f616252d0565c6b06d25ea84",
+                    "size": 97432
+                  },
+                  "matplotlib_version": "3.9.4"
+                }
+              ],
+              "manual_visual_QA_complete": false,
+              "new_Native_calls": 0,
+              "observations": 16,
+              "original_training_outcome": "budget_exhausted",
+              "output": "/home/user/TimeLearnerCadenceOutputs/m40-core12-branch-rs-gen-gallery-20261203",
+              "report_cache_publication_complete": false,
+              "scientific_verdict": null,
+              "source_catalogue": {
+                "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                "bytes": 1905,
+                "kind": "nmsdk_structtrain_external_object",
+                "object": "objects/sha256/a1/a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8",
+                "schema_version": 1,
+                "sha256": "a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8"
+              },
+              "source_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+              "source_primary_members_verified": 19,
+              "validity": "valid"
+            },
+            "owner.json": {
+              "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+              "pid": 728975,
+              "start_ticks": "533261371",
+              "unit": "timelearner-m40-core12-branch-rs-gen-gallery-20261203"
+            },
+            "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+            "original_identity_live": false,
+            "reserved": {
+              "disk_bytes": 0,
+              "memory_bytes": 0,
+              "slots": 0
+            }
+          },
+          "cache_publication": {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Rs-Gen-SomaLT-20261203/cache.json",
+              "sha256": "a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
+              "size": 73095
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 73095,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a0/a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
+              "schema_version": 2,
+              "sha256": "a0769aa8d9dad6720553bde58b76e9fa8d77ba0910a6f84773834ec26e7e71ae",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Branch-Rs-Gen",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Rs-Gen-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-branch-rs-gen-gallery-20261203/terminal.json",
+              "sha256": "9f1c0970d375acf64bc5d2f17c4efbc7eb1da7a57ea8d4c8f050396510049dbc",
+              "size": 1653
+            },
+            "visually_reviewed": false
           }
-        },
-        "case_id": "Branch-Rs-Gen",
-        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Core12-Branch-Rs-Gen-SomaLT-20261203",
-        "figure_sets": 32,
-        "new_Native_calls": 0,
-        "source_terminal": {
-          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-branch-rs-gen-gallery-20261203/terminal.json",
-          "sha256": "9f1c0970d375acf64bc5d2f17c4efbc7eb1da7a57ea8d4c8f050396510049dbc",
-          "size": 1653
-        },
-        "visually_reviewed": false
-      }
+        }
+      ]
     },
     {
       "case_id": "Branch-Rs-PSI25",
@@ -772,13 +1357,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-rs-psi25-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-rs-psi25-gallery-20261203",
+        "job_id": "m40-core12-branch-rs-psi25-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-rs-psi25-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -799,7 +1384,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Rs-PSI25",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-rs-psi25-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-rs-psi25-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1906,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/ff/ff67668e8edcbab0aed6778b1c4554af1cef3f09804fd76ec77054ea948ce137",
+              "schema_version": 1,
+              "sha256": "ff67668e8edcbab0aed6778b1c4554af1cef3f09804fd76ec77054ea948ce137"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     },
     {
       "case_id": "Branch-Rs-PSI10",
@@ -809,13 +1433,13 @@
         "base": "/media/user/Data/TimeLearnerRefactor",
         "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
         "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
-        "job_id": "m40-core12-branch-rs-psi10-gallery-20261203",
-        "unit": "timelearner-m40-core12-branch-rs-psi10-gallery-20261203",
+        "job_id": "m40-core12-branch-rs-psi10-gallery-20261203-r2",
+        "unit": "timelearner-m40-core12-branch-rs-psi10-gallery-20261203-r2",
         "output_root": "/home/user/TimeLearnerCadenceOutputs",
         "output_registry": "resource-reservations-cadence-os.sqlite3",
         "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
-        "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
-        "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
         "memory_bytes": 4294967296,
         "controller_disk_bytes": 8388608,
         "minimum_controller_free_bytes": 8589934592,
@@ -836,7 +1460,46 @@
         "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
         "new_Native_calls": 0
       },
-      "state": "declared_not_started"
+      "state": "declared_not_started",
+      "prior_attempts": [
+        {
+          "case_id": "Branch-Rs-PSI10",
+          "request": {
+            "kind": "timelearner_prepared_gallery_renderer",
+            "schema_version": 1,
+            "base": "/media/user/Data/TimeLearnerRefactor",
+            "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+            "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+            "job_id": "m40-core12-branch-rs-psi10-gallery-20261203",
+            "unit": "timelearner-m40-core12-branch-rs-psi10-gallery-20261203",
+            "output_root": "/home/user/TimeLearnerCadenceOutputs",
+            "output_registry": "resource-reservations-cadence-os.sqlite3",
+            "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+            "renderer_sha256": "08cbc0078d75a37f88b3530edcc0c8b04ee2e0c24749f76b63cc0d476c859a6c",
+            "source_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+            "memory_bytes": 4294967296,
+            "controller_disk_bytes": 8388608,
+            "minimum_controller_free_bytes": 8589934592,
+            "maximum_output_bytes": 4294967296,
+            "minimum_output_free_bytes": 34359738368,
+            "maximum_wall_seconds": 21600,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1906,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "objects/sha256/95/952c80d0472baecda9c108c9db5bf7a50adef2417686dfd612dfc49b243ff392",
+              "schema_version": 1,
+              "sha256": "952c80d0472baecda9c108c9db5bf7a50adef2417686dfd612dfc49b243ff392"
+            },
+            "expected_observations": 16,
+            "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+            "new_Native_calls": 0
+          },
+          "state": "declared_not_started"
+        }
+      ]
     }
   ],
   "execution_policy": "One real Main reservation at a time; no shadow pools and no new Native",
@@ -850,5 +1513,32 @@
     "defect": "cropped vertical LT label in Classic-Rs Gen positive-full",
     "scientific_observations_and_metrics_unchanged": true
   },
-  "renderer_layout_correction_pending_server_visual_validation": true
+  "renderer_layout_correction_pending_server_visual_validation": false,
+  "layout_generation": 2,
+  "initial_generation_summary": {
+    "models_rendered": 5,
+    "models_published": 4,
+    "selected_target_images_inspected": 8,
+    "axis_label_crop_found": true,
+    "raw_observations_repeated": false
+  },
+  "layout_correction": {
+    "root_commit": "e0362c8f2a0e9e3c1632b26ab153c59d7adfca61",
+    "export_bbox": "tight",
+    "padding_inches": 0.06,
+    "data_changed": false,
+    "original_caches_retained": true
+  },
+  "layout_correction_visual_acceptance": {
+    "local_source": "E:/Science-Repo/TimeLearner-Documents/2026-12-03-core12-gen4-selected-qa-r2/source.json",
+    "reviewed_image": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-core12-gen4-selected-qa-r2\\Classic-Rs-Gen-lt-target-positive-full.png",
+    "model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+    "observation": {
+      "bytes": 1831370,
+      "path": "primary/classic-rs-gen-frozen-test-0.json",
+      "sha256": "23d636adea928172e6e82b9d93bd2621078355e618d2836e9a29c2440b11c2bb"
+    },
+    "axis_label_fully_visible": true,
+    "all_gallery_images_reviewed": false
+  }
 }

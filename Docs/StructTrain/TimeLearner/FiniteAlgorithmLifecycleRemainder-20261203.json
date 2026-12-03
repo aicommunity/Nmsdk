@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_frozen_algorithm_lifecycle_acceptance_remainder",
   "schema_version": 1,
-  "UTC": "2026-12-03T00:02:44.196468+00:00",
+  "UTC": "2026-12-03T00:45:37.427160+00:00",
   "scope": "A1-A8/L1-L8 only; full original stages0-12 and scientific matrix retained",
   "existing_coverage": "ReviewedContractCoverage-20261202.json",
   "accepted_contracts": 15,
@@ -35,11 +35,11 @@
       ],
       "source_state": "running",
       "latest_readback": {
-        "UTC": "2026-12-02T23:58:51.334629+00:00",
+        "UTC": "2026-12-03T00:42:47.312223+00:00",
         "unit": "MainPID=862428\nLoadState=loaded\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
-        "raw_trials": 442,
+        "raw_trials": 471,
         "physical_snapshots": [],
-        "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    07:33:50  108 1464928 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
+        "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    08:17:46  108 1638180 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
         "progress.json": {
           "phase": "train",
           "wall_seconds": 31.665823976509273
