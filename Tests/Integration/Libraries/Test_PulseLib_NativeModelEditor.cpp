@@ -7446,7 +7446,7 @@ TEST(NativeInhibitionOwnership,MixedPolicyRoundtrip)
             post.resistanceBounds.assign(values.size(),{1.e6,1.e12});recognition.postTune=post;
         }
         else {recognition.mode=RecognitionConversionMode::HistoricalBranchN1;recognition.resistanceBounds.assign(values.size(),{1.e6,1.e12});}
-        auto current=values;const auto converted=detail::ApplyNativeRecognitionConversion(
+        auto current=values;const auto converted=NMSDK::TimeLearner::detail::ApplyNativeRecognitionConversion(
             QJsonObject{{"sha256",archive["sha256"]},{"model_revision",expected["sha256"]}},recognition,configuration,copy.neuron,copy.dataset,current,{1.,1.});
         EXPECT_EQ(converted.record["inhibition_policy"],QJsonValue("preserve_source"));
         EXPECT_DOUBLE_EQ(copy.neuron->GetComponentL<NPulseSynapseCommon>("Dendrite1_3.InhSynapse1",true)->Resistance.GetData(),20.e6);
