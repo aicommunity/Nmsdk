@@ -8,6 +8,7 @@
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
 #include "TimeLearner/AxoneArborAttachment.h"
+#include "TimeLearner/AxoneArborTrainingBinding.h"
 #include "TimeLearner/NativeOperationChecks.h"
 #include "TimeLearner/AxoneDelayAuthority.h"
 #include "TimeLearner/AxoneNetworkArchive.h"
@@ -803,6 +804,8 @@ TEST_F(AxoneArborAttachmentCheck, DifferentPreparedClockCannotBeSilentlyResample
     const auto result=AxoneArborAttachment::Apply(b,AttachmentConfig(prepared));AttachmentReport(result);EXPECT_FALSE(result.attached);
     EXPECT_EQ(result.report["reason"].toString(),"sandbox_prepared_branch_clock_mismatch");EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);
 }
+
+#include "../Support/AxoneArborTrainingBindingChecks.inc"
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
