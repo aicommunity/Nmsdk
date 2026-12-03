@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T03:18:32.486177+00:00",
+  "UTC": "2026-12-03T07:12:52.899868+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -105,7 +105,8 @@
     "RetainedFast3MetadataCloseout-20261203.json",
     "AsymRm11SourceDependencyReview-20261203.json",
     "LegacyMatrix333Inventory-20261203.json",
-    "MixedInhibitionOwnershipGap-20261203.json"
+    "MixedInhibitionOwnershipGap-20261203.json",
+    "MixedInhibitionCrossPlatformChecks-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -269,9 +270,10 @@
       },
       "scientific_Train_added": false,
       "implementation_fixed": false,
-      "final_candidate_native_acceptance": "queued; not passed",
+      "final_candidate_native_acceptance": "Windows exact12 +4 corpus run started after passed closed-build audit; actual outcome pending",
       "final_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
-      "current_state": "separate full SDK build running;12 native checks and4 reader checks queued; not accepted"
+      "current_state": "Linux Qt6 candidate SDK compiling; Windows direct artifact-only gate7 running; not accepted",
+      "cross_platform_declaration": "MixedInhibitionCrossPlatformChecks-20261203.json"
     },
     "script_migration_400_candidate": {
       "accepted_scope": "38-file historical dependency retirement; production400-source/absence plus restored-one-path negative; not whole stage9",

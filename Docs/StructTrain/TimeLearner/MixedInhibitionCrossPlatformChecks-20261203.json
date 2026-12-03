@@ -1,0 +1,110 @@
+{
+  "H1_accepted": false,
+  "L8_Train_unchanged": true,
+  "LinuxM40": {
+    "Qt_major": 6,
+    "build_parallelism": 2,
+    "compiler": "/usr/bin/c++",
+    "control": {
+      "control_commit": "f581416e156f4ff9d03c055ae17fdc9d5e33b76f",
+      "request_sha256": "12eed4faf44ba478b999208a9551b9a46f4c745ee31c69caadaf9a720eb8cb8c",
+      "state": "MainPID=1049298\nActiveState=active\nSubState=running\nInvocationID=ea8da9008482451ebd785c354c3ce81d\n",
+      "unit": "timelearner-m40-h1-linux-sdk-20261203-r2"
+    },
+    "home_root": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2",
+    "maximum_home_output_bytes": 6442450944,
+    "memory_bytes": 8589934592,
+    "minimum_home_free_bytes": 34359738368,
+    "registry_root": "/media/user/Data/TimeLearnerRefactor",
+    "state": "configuration passed; compiling; actual native acceptance pending",
+    "worker_sha256": "6f843fd4f4d065b389aeb52cd093a41e32a941e1d6e2a901d24dba06a5fd133b"
+  },
+  "UTC": "2026-12-03T07:12:52.899868+00:00",
+  "Windows14": {
+    "closed_build_audit": {
+      "audit_passed": true,
+      "compiled_tests_executed_by_audit": false,
+      "original_build_accepted": false,
+      "original_execution": "descendants_remaining",
+      "path": "C:/Projects/TimeLearnerWorker/jobs/win14-h1-inhibition-closed-acceptance-20261203-audit",
+      "records": {
+        "audit.json": "692a76df2a6efbd652d584015ad4fd16092635ba5b945ec5baa2256c8a96fc22",
+        "kernel-after.json": "be3ef7348005d93932836a92b14fed385769308e398ddcc6a632264062bdde7e",
+        "kernel-before.json": "be3ef7348005d93932836a92b14fed385769308e398ddcc6a632264062bdde7e",
+        "runtime-files.json.gz": "bb844bfefe933c5f84d08fd210833f52c3e5fbde25e70d7ff0a1b2059b933516",
+        "terminal.json": "918a4ea4a497fe67e21308a713ea543778ac53c0183ad1be6eb3685f7c04c12c"
+      },
+      "runtime_files": 63,
+      "source_files": 5365
+    },
+    "external_DATA_inputs_required": false,
+    "gate_schema": 7,
+    "job": "win14-h1-inhibition-native12-20261203",
+    "native_control": {
+      "control_commit": "8b28fb7e1192cd91585ead557f48d5d36904c22c",
+      "request_sha256": "258969e6a7595a6d93819968c6456a7a62c371eefa7ce7c45b8b4ebcb6663880",
+      "task": {
+        "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-h1-inhibition-native12-20261203\\worker.py\"",
+        "controller_console_expected": false,
+        "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "instance_guid": "{DD398011-4234-4963-AFF0-CB924A14C904}",
+        "scientific_verdict": null,
+        "task_name": "TimeLearner-Win14-H1-native12-20261203"
+      }
+    },
+    "native_outcome": "pending actual result; no PASS assumed"
+  },
+  "actual_corpus_reader_tests_expected": 4,
+  "closure_criteria": [
+    "All exact12 native IDs observed without failures/errors/skips; process capture and complete group closure valid",
+    "Four actual-corpus reader checks pass without skips",
+    "Per-input Rs policy, fixed shared bank constraint, schema1/2 compatibility and schema3 roundtrip checked on effective components",
+    "Recognition preserve_source keeps inhibitory resistances during conversion/PostTune",
+    "Archive all attempts and provenance externally; independently verify published objects",
+    "A separate Linux compilation/targeted behavior readback is recorded, not inherited from Windows"
+  ],
+  "expected_native_test_ids": [
+    "NativeInhibitionOwnership/ClassicRsBoth2000",
+    "NativeInhibitionOwnership/BranchRsBothFixedOverride2000",
+    "NativeInhibitionOwnership/BranchRsBothDefault2000",
+    "NativeInhibitionOwnership/BranchNsBoth2000",
+    "NativeInhibitionOwnership/BranchRsBoth20000",
+    "NativeInhibitionOwnership/BranchRsDelta1Priority2000",
+    "NativeInhibitionOwnership/BranchSharedBankConflictingPolicy",
+    "NativeInhibitionOwnership/MixedPolicyRoundtrip",
+    "NativeResistanceDomains/ClassicScaledInhibitionDomain",
+    "NativeResistanceDomains/BranchScaledInhibitionDomain",
+    "NativeModelBuilder/ClassicColdDeclaredInhibition",
+    "NativeModelBuilder/BranchColdDeclaredInhibition"
+  ],
+  "kind": "timelearner_bounded_H1_cross_platform_acceptance",
+  "native_tests_expected": 12,
+  "preserved_attempts": [
+    {
+      "job": "win14-h1-inhibition-sdk-20261203-r4",
+      "outcome": "compile and link returned0; descendants_remaining; all group closed; original negative acceptance retained; independent production audit passed"
+    },
+    {
+      "job": "win14-h1-inhibition-closed-acceptance-20261203",
+      "outcome": "production audit passed; validation v3 rejected empty external data_inputs before Native; no compiled test was executed"
+    },
+    {
+      "job": "m40-h1-linux-sdk-20261203",
+      "outcome": "wrong Qt5 selection; working cache actually Qt6; failed configuration before compilation; no Native"
+    }
+  ],
+  "requirement": "A8-H1 per-rule inhibition resistance ownership; eight new real-graph cases and four existing regressions",
+  "schema_version": 1,
+  "scientific_Train_added": false,
+  "source_commits": {
+    ".": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+    "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+    "Libraries/Nmsdk-PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+    "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+    "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+    "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "whole_A8_or_original_plan_reopened": false
+}
