@@ -1,0 +1,72 @@
+{
+  "kind": "axone_p5_synthesis_replot_result",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "170b267c66383c7acce2ff2cc2426330b4bcb9ac",
+  "original_qualified_root": "7db3d72353a94b59ef2012e076e14e5de8da32b4",
+  "models_executed": false,
+  "metadata_recollected": false,
+  "original_source_unchanged": true,
+  "dataset_unchanged": true,
+  "dataset_sha256": "80a8da81efed4b18ed7720e0400754fbdef7bfbf866d53e44db8fd1213f703b7",
+  "plot_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-983eedb1-2a95-4c0e-9e72-c4f45cb7a5f4",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134407340937094448",
+      "exit_filetime": "134407341181996677",
+      "kernel_time_100ns": "6875000",
+      "user_time_100ns": "92031250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 24.577001500001643
+  },
+  "stop_reason": null,
+  "peak_figure_bytes": 1012556,
+  "figure_output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p5-synthesis-170b267c-01",
+  "files": [
+    {
+      "name": "p5_final_errors.png",
+      "bytes": 173006,
+      "sha256": "9db354e83b2fe78cdd04c8c1c5eefe7e5069ea77beb51f26653f8f4acb22c86a"
+    },
+    {
+      "name": "p5_final_errors.svg",
+      "bytes": 52441,
+      "sha256": "f17768d5319f2b75a4dd0e5ba13fced4c22155ad4e6b4697cdaeab80acb618fd"
+    },
+    {
+      "name": "p5_final_delays.png",
+      "bytes": 317644,
+      "sha256": "6c19f069ae34c952fffbb6fc01e6c1cb50deb922d4829ab6e9e809e74779c334"
+    },
+    {
+      "name": "p5_final_delays.svg",
+      "bytes": 113567,
+      "sha256": "ea7cfce3f7b4e391c449decc67fe293751c8bb0ed2d91b4f578362d11a82e03e"
+    },
+    {
+      "name": "p5_local_mechanisms.png",
+      "bytes": 161461,
+      "sha256": "1616f8d66f891633e2c15c8705454a2748c89598394df2e5a1a41bad76047b9e"
+    },
+    {
+      "name": "p5_local_mechanisms.svg",
+      "bytes": 78311,
+      "sha256": "aef539e3b409c68fff4c4b8b563b486ecd8edb24a88c3af88098fad54cbc9065"
+    }
+  ]
+}
