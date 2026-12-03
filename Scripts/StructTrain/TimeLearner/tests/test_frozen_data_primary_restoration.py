@@ -26,6 +26,9 @@ class FrozenDataPrimaryRestorationTest(unittest.TestCase):
     EXPANDED_BYTES = 317451632
     ARCHIVE_BYTES = 2383552
     MODEL_REVISION = '0fe43bddd70414e903ec41e68eb3433d9b85feaa5799448e2af7793ed8c5ff9f'
+    MEMBERS = 199
+    RETAINED_REGULAR_FILES = 196
+    OMITTED_ALIASES = 3
     RUNS = (
         ('s11-branch-recognition-data-replay-m40-a1', 8, (1, 1, 0, 6)),
         ('s11-branch-DATA-frozen-order-m40-a1/run', 56, (7, 7, 0, 42)),
@@ -44,7 +47,7 @@ class FrozenDataPrimaryRestorationTest(unittest.TestCase):
         self.assertEqual(bundle['archive_sha256'], reference['sha256'])
         self.assertEqual(bundle['expanded_bytes'], self.EXPANDED_BYTES)
         self.assertEqual(bundle['archive_bytes'], self.ARCHIVE_BYTES)
-        self.assertEqual(len(bundle['members']), 199)
+        self.assertEqual(len(bundle['members']), self.MEMBERS)
         rows = []
         with tempfile.TemporaryDirectory(prefix='frozen-data-primary-restore-',
                                          dir=os.environ['TMPDIR']) as temporary:
@@ -57,9 +60,9 @@ class FrozenDataPrimaryRestorationTest(unittest.TestCase):
             # then omits only redundant aliases from this disposable view.
             # Original archives and recorded process identities stay unchanged.
             receipt = restore_native_bundle(local/'bundle.json', restored, compatibility=ALIAS_ADAPTER)
-            self.assertEqual(receipt['archive_members_verified'], 199)
-            self.assertEqual(receipt['retained_regular_files'], 196)
-            self.assertEqual(len(receipt['omitted_redundant_aliases']), 3)
+            self.assertEqual(receipt['archive_members_verified'], self.MEMBERS)
+            self.assertEqual(receipt['retained_regular_files'], self.RETAINED_REGULAR_FILES)
+            self.assertEqual(len(receipt['omitted_redundant_aliases']), self.OMITTED_ALIASES)
             self.assertFalse(receipt['source_archive_modified'])
             self.assertFalse(receipt['native_execution_attested'])
             for relative, count, counts in self.RUNS:
@@ -118,3 +121,17 @@ class ClassicFrozenDataPrimaryRestorationTest(FrozenDataPrimaryRestorationTest):
         ('s11-classic-frozen-new-foils-elder-a1/run', 27, (1, 4, 0, 22)),
     )
     PROOF_NAME = 'classic-frozen-data-primary-restoration-proof.json'
+
+
+class ClassicCountNewFoilPrimaryRestorationTest(FrozenDataPrimaryRestorationTest):
+    """The exact98-member M40 Ns corpus; no replacement or new experiment."""
+    PUBLICATION_ENV = 'TIMELEARNER_CLASSIC_COUNT_NEW_FOIL_PRIMARY_PUBLICATION'
+    ARCHIVE_SHA = 'afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461'
+    EXPANDED_BYTES = 162308087
+    ARCHIVE_BYTES = 1300404
+    MODEL_REVISION = 'cbf49f5990229085ec8395a98b1c85418e2b6744b8e6bc1255ce8bf69de1bf7b'
+    MEMBERS = 98
+    RETAINED_REGULAR_FILES = 97
+    OMITTED_ALIASES = 1
+    RUNS = (('closed-study/run', 27, (1, 1, 0, 25)),)
+    PROOF_NAME = 'classic-ns27-primary-restoration-proof.json'
