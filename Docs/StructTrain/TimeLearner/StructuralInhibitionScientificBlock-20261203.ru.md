@@ -160,13 +160,17 @@ Branch/Ns/NextSeg завершил подтверждение и отдельн�
 его целевой выход249,5мс предшествует последнему импульсу480мс. Полные
 Windows-комплекты двух Ns-моделей и одной Rs-модели опубликованы с
 1747 и984 файлами. Classic/Ns/NextSeg завершил Train с BudgetExhausted;
-полный аудит принят на Elder. Из20 случаев начаты девять: следующие
-Classic/Rs/NextSeg, Branch/Rs/NextSeg и Branch/Ns/SegEI работают на M40,
-.8 и .14. Одиннадцать ещё не начаты.
+полный аудит принят на Elder. Из20 случаев начаты одиннадцать, девять
+Native Train завершены. Classic/Rs/NextSeg прошёл полный аудит на Elder.
+Branch/Rs/NextSeg прошёл полный аудит, baseline8 и отдельный Test8:
+NonSeparable,0 TP/0 FP/1 FN/7 TN при сохранённом пороге100; полный
+архив1440 файлов опубликован. На M40 и .8 работают Classic/Ns/SegEI
+и Branch/Rs/SegEI. Branch/Ns/SegEI завершил Native с InvalidObservation,
+на .14 начат полный аудит и recognition. Девять случаев ещё не начаты.
 Исходный Windows отказ
 до Native сохранён; исправлена только привязка byte-identical backend к
 фактическому пути отдельного Python-дерева.
 
 [Ведомость, источники и внешние объекты](StructuralInhibitionScientificProgress-20261203.json).
-[Фактические четыре Test](InhibitionFrozenRecognitionResults-20261203.json),
+[Фактические пять Test](InhibitionFrozenRecognitionResults-20261203.json),
 [опубликованные Windows-комплекты](InhibitionWindowsFullPrimary-20261203.json).

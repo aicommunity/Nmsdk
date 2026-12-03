@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T13:14:10.428096+00:00",
+  "UTC": "2026-12-03T14:19:53.373129+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-both": {
@@ -182,6 +182,73 @@
         "schema_version": 1,
         "sha256": "bee0d27e5a3654c63f86a46323dfc19e476ba250bdef29025e125c9ced5f441d"
       }
+    },
+    "Branch-Rs-Gen-next_segment": {
+      "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/separateTest8",
+      "scientific_verdict": null,
+      "worker": "Win8",
+      "execution_job_id": "Win8-inhibition-Branch-Rs-Gen-nextseg-20261203-r2",
+      "controls_commit": "ee7a17da6cfcae924f7079813ed80f0c79be6ecc",
+      "request_sha256": "3d5a406c1bb499e9d4a2f0bdc9136b2782237767ef91d62af14dda7a5f61d8aa",
+      "prior_preparation_attempt": {
+        "job_id": "Win8-inhibition-Branch-Rs-Gen-nextseg-20261203-r1",
+        "controls_commit": "209fd8c2a42a4ddaf33aec688ff88b015d8c8174",
+        "new_Train_started": false,
+        "reason": "missing matched Linux CSV"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 19.945041400147602,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407782384884386",
+        "executable": "C:\\Python313\\pythonw.exe",
+        "pid": 13548
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00",
+      "full_history_audit_complete": true,
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "68693ad6c8b71bce8b53c4a8d61e3f7775bb92d9efb0b850ca601d4751dc2e19",
+      "recognition_job_id": "win8-inhibition-branchrs-nextseg-recognition-20261203-r1",
+      "recognition_bootstrap_control_commit": "ff4e64d9267836e1ebea0000f0b305d3fc5145a6",
+      "full_primary_audit": "passed on Win8; source complete BudgetExhausted retained",
+      "calibration": "nonseparable",
+      "recognition_controls_commit": "48a6cdf5c7ab9b4a86ab4a3c7e6110a355ce4da9",
+      "recognition_request_sha256": "60f9ebfac211089a8c71066b8dc13bdb8155a90d9c97c088ce834e4cda6f6481",
+      "Test_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "68693ad6c8b71bce8b53c4a8d61e3f7775bb92d9efb0b850ca601d4751dc2e19",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending for this new16 observation source",
+      "working_example_by_user_TP_TN_criterion": false,
+      "independent_holdout": false,
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 15670,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4a/4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024",
+        "schema_version": 1,
+        "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024"
+      }
     }
   },
   "protocol": "historical_same_matrix; reset_per_trial; complete2s windows",
@@ -190,5 +257,6 @@
   "all_threshold_candidates_confirmed_by_real_Native": true,
   "remaining_publication_and_figures": true,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "completed_models": 5
 }

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_inhibition_launch_assets_regression_acceptance",
   "schema_version": 1,
-  "UTC": "2026-12-03T13:50:29.886141+00:00",
+  "UTC": "2026-12-03T14:09:12.085980+00:00",
   "source_root_commit": "cd04b86193cd559f45dd337c1e461ed2a0338573",
   "controls_commit": "6dc2d14bc0a662b375f0c02cf69a2d7d6e3e46dc",
   "request_sha256": "7d9b48646b77c65dc05358f3ef822b3bc3a077aadd9a097985e6bd13bd4aa2ea",
@@ -173,7 +173,53 @@
     "Native_calls": 0,
     "original_unchanged": true
   },
-  "external_primary_publication": "pending; closed actual worker outputs preserved",
+  "external_primary_publication": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2010,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/63/63b3a609194ce570fb97e4ac1905a82ed21f82a2f6eb9d6b199d0c9d6cbb5467",
+      "schema_version": 2,
+      "sha256": "63b3a609194ce570fb97e4ac1905a82ed21f82a2f6eb9d6b199d0c9d6cbb5467",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_tests_run": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 16972,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/98/98a49d3398f12cf1550924ccab6fa9b4ec8937c9376072b2cac7857b1cf4369f",
+        "schema_version": 2,
+        "sha256": "98a49d3398f12cf1550924ccab6fa9b4ec8937c9376072b2cac7857b1cf4369f",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5448620,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/f6/f665da9b2f9e415f1f304d2ba70ec6f5822691579696525daa617cdc546511b3",
+        "schema_version": 2,
+        "sha256": "f665da9b2f9e415f1f304d2ba70ec6f5822691579696525daa617cdc546511b3",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_primary_byte_and_group_closure"
+  },
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "primary_collection_controls_commit": "3f12026944cfb5d87a380e6a7555f0686bb8bcb4",
+  "primary_collection_request_sha256": "695545a469f4decf3531c128726aa823240043a1ce890334e07833c8daec9278"
 }
