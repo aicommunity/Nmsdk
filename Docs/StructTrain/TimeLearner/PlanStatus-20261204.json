@@ -1,9 +1,9 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-03T21:29:21.246071+00:00",
+  "UTC": "2026-12-03T22:40:55.035456+00:00",
   "local_status_date": "2026-12-04",
-  "local_status_time": "00:29 Europe/Moscow",
+  "local_status_time": "01:40 Europe/Moscow",
   "whole_plan_complete": false,
   "complete_original_stages": [
     0
@@ -1562,7 +1562,8 @@
     ],
     "selected_visual_QA_count": 10,
     "all_432_sets_manually_reviewed": false,
-    "last_48_sets_selected_visual_review_complete": false
+    "last_48_sets_selected_visual_review_complete": true,
+    "last48_visual_QA_receipt": "BranchNsOffSelectedVisualQA-20261204.json"
   },
   "four_Off_Train_independent_reader": {
     "job_id": "Jump12-four-Off-Train-independent-archives-reader-20261204-r1",
@@ -1883,11 +1884,12 @@
       "source_files_deleted": false,
       "validity": "valid_complete_Train_primary"
     },
-    "independent_reader_complete": false
+    "independent_reader_complete": true,
+    "independent_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json"
   },
-  "fleet_verified_at": "2026-12-04T00:29:19+03:00",
+  "fleet_verified_at": "2026-12-03T22:40:55.035456+00:00",
   "all_six_hosts_reachable": true,
-  "active_plan_Native_Trains": 0,
+  "active_plan_Native_Trains": 2,
   "active_plan_builds": 0,
   "polled_analysis_jobs_all_closed": true,
   "remaining_in_order": [
@@ -1899,7 +1901,10 @@
       "physical_admission_passed": true,
       "actual_training_references_comparison_pending": true,
       "truthful_legacy_final_model_handoff_pending": true,
-      "Train_started": false
+      "Train_started": true,
+      "completed_cold_Trains": 1,
+      "actual_live_Native_Trains": 2,
+      "recognition_assessed": false
     },
     {
       "work": "credit complete required scientific axes; execute confirmed gaps only",
@@ -1925,5 +1930,6 @@
     }
   ],
   "success_does_not_require_8_of_8_or_Exact_for_each_Train": true,
-  "main_user_checkout_untouched": true
+  "main_user_checkout_untouched": true,
+  "matched_comparison_progress_receipt": "MatchedLegacyV2ScientificProgress-20261204.json"
 }

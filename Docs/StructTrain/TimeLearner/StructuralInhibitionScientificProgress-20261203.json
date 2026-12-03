@@ -660,7 +660,7 @@
       "recognition_model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [
         0.2535
       ],
@@ -720,7 +720,40 @@
         "source_Train_included": false
       },
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
-      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_history_audit_complete": true,
+      "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3091,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/f0/f0ffa1ce06e60d5a60b9337c1f1bf2ab8bcc50b7d5ab6da9b5a8a0b4d2c8d2f0",
+          "schema_version": 2,
+          "sha256": "f0ffa1ce06e60d5a60b9337c1f1bf2ab8bcc50b7d5ab6da9b5a8a0b4d2c8d2f0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 1260,
+        "expanded_bytes": 865121286,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader_receipt": "PlanStatus-20261204.json#four_Off_Train_independent_reader",
+      "figure_cache_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 33336,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "schema_version": 2,
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Ns-Gen-next_segment": {
       "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
@@ -760,7 +793,7 @@
       "recognition_model_revision": "0e972fe87edc1af2f78efcae41e6eef1625e975e4c8b908eb7d71e714d58d0eb",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [
         0.2495
       ],
@@ -822,18 +855,39 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3119,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/2b/2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+          "schema_version": 2,
+          "sha256": "2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 1260,
+        "expanded_bytes": 924543145,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json",
+      "full_history_audit_complete": true,
+      "independent_Train_archive_reader_receipt": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3119,
+        "bytes": 33336,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/2b/2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "schema_version": 2,
-        "sha256": "2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json"
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Ns-Gen-segment_ei": {
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
@@ -913,7 +967,7 @@
       "recognition_model_revision": "a89cf3b472c7da52dcf4efafd94b73d4ab576afa8d5bfe1281387ce4e93c6c6d",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [
         0.2525
       ],
@@ -975,18 +1029,38 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3110,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/13/13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+          "schema_version": 2,
+          "sha256": "13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 1260,
+        "expanded_bytes": 1070268924,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json",
+      "independent_Train_archive_reader_receipt": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3110,
+        "bytes": 33336,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/13/13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "schema_version": 2,
-        "sha256": "13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json"
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Ns-Gen-both": {
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
@@ -1164,7 +1238,7 @@
       "recognition_model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [],
       "last_relative_stimulus_time": 0.48,
       "early_target_spike_count": 0,
@@ -1224,18 +1298,39 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3121,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/49/4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+          "schema_version": 2,
+          "sha256": "4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 652,
+        "expanded_bytes": 512357633,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json",
+      "full_history_audit_complete": true,
+      "independent_Train_archive_reader_receipt": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3121,
+        "bytes": 33336,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/49/4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "schema_version": 2,
-        "sha256": "4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json"
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Rs-Gen-off": {
       "job_sha256": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
@@ -1288,7 +1383,7 @@
       "recognition_model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [
         0.493
       ],
@@ -1348,7 +1443,40 @@
         "source_Train_included": false
       },
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
-      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_history_audit_complete": true,
+      "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3097,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/74/741f389156c65e848941ea740c6b3f8baf1f636804a1b1220dd8dec8a522086b",
+          "schema_version": 2,
+          "sha256": "741f389156c65e848941ea740c6b3f8baf1f636804a1b1220dd8dec8a522086b",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 690,
+        "expanded_bytes": 468342418,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader_receipt": "PlanStatus-20261204.json#four_Off_Train_independent_reader",
+      "figure_cache_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 33336,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "schema_version": 2,
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
@@ -1377,7 +1505,7 @@
         "unit": "tl-M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r2"
       },
       "observed_UTC": "2026-12-03T13:50:29.886141+00:00",
-      "full_history_audit_complete": false,
+      "full_history_audit_complete": true,
       "Native_execution": "completed",
       "all_Native_groups_closed": true,
       "training_outcome": "invalid_observation",
@@ -1418,7 +1546,7 @@
       "last_target_input_relative_seconds": 0.48,
       "target_response_timing": "one target output9.5ms after the last input; no early target outputs in this Test",
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "recognition_primary": {
         "case_id": "Classic-Rs-Gen-next_segment",
         "catalogue": {
@@ -1467,7 +1595,39 @@
         "source_Train_included": false
       },
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
-      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3123,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a3/a3a7b01be21e87d68a59b0d5d71df5e5ce1ffed2f3a4ac839caa1affb1bbac51",
+          "schema_version": 2,
+          "sha256": "a3a7b01be21e87d68a59b0d5d71df5e5ce1ffed2f3a4ac839caa1affb1bbac51",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 690,
+        "expanded_bytes": 514512529,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json",
+      "figure_cache_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 33336,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "schema_version": 2,
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Rs-Gen-segment_ei": {
       "job_sha256": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
@@ -1590,7 +1750,7 @@
       "working_example_by_user_TP_TN_criterion": false,
       "independent_holdout": false,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "recognition_primary": {
         "case_id": "Classic-Rs-Gen-both",
         "catalogue": {
@@ -1639,7 +1799,40 @@
         "source_Train_included": false
       },
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
-      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_history_audit_complete": true,
+      "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3101,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/9b/9bd3bef4bca69077e007cb8729ce53a18cfcc751fcabb4d1c23ac7cd68d4903c",
+          "schema_version": 2,
+          "sha256": "9bd3bef4bca69077e007cb8729ce53a18cfcc751fcabb4d1c23ac7cd68d4903c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 614,
+        "expanded_bytes": 532429101,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json",
+      "figure_cache_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 33336,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "schema_version": 2,
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Classic-Rs-Preinh2_5-both": {
       "job_sha256": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8",
@@ -1752,7 +1945,7 @@
       "recognition_model_revision": "3d58d9fb93fb9431707badd56388a32980ffc1ee00616ddf2d59a0b8ad84ab54",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "actual_result_receipt": "ClassicRsPreinhActualResult-20261203.json",
       "recognition_primary": {
         "case_id": "Classic-Rs-Preinh2_5-both",
@@ -1804,18 +1997,39 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3121,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a9/a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+          "schema_version": 2,
+          "sha256": "a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 614,
+        "expanded_bytes": 530893473,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json",
+      "full_history_audit_complete": true,
+      "independent_Train_archive_reader_receipt": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3121,
+        "bytes": 33336,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/a9/a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "schema_version": 2,
-        "sha256": "a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json"
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Branch-Ns-Gen-off": {
       "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
@@ -1879,7 +2093,7 @@
       "recognition_model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "pending independent primary reader and figures",
+      "figures": "Complete48 Soma/LT figure sets from24 phase observations;4 selected images visually accepted",
       "target_relative_spike_times": [
         0.2525
       ],
@@ -1941,18 +2155,39 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "BranchNsOffThreeAttemptPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3089,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/93/93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+          "schema_version": 2,
+          "sha256": "93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 690,
+        "expanded_bytes": 339710068,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "pending independent restored production audit",
+      "full_history_audit_complete": true,
+      "independent_Train_archive_reader_receipt": "PlanStatus-20261204.json#four_Off_Train_independent_reader",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3089,
+        "bytes": 5384,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/93/93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+        "object": "archive/objects/sha256/05/050f1f9628ea34bac8c4d2c0c6919b91340f67b65ec722f70670ef4115d39705",
         "schema_version": 2,
-        "sha256": "93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+        "sha256": "050f1f9628ea34bac8c4d2c0c6919b91340f67b65ec722f70670ef4115d39705",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "pending independent restored production audit"
+      "figure_evidence_receipt": "BranchNsOffSelectedVisualQA-20261204.json"
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -2221,7 +2456,7 @@
       "recognition_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
       "model_unchanged_in_frozen_Test": true,
       "recognition_publication": "complete full external recognition primary; source Train primary separate",
-      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "figures": "Complete384 Soma/LT figure sets from192 phase observations across this9-case cohort;10 selected images accepted, no whole-cohort manual-review claim",
       "target_relative_spike_times": [
         0.0945
       ],
@@ -2283,18 +2518,39 @@
       "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
       "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
       "full_Train_primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3084,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/28/2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+          "schema_version": 2,
+          "sha256": "2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members_verified": 1260,
+        "expanded_bytes": 351027130,
+        "independently_restored": true,
+        "recognition_included": false
+      },
+      "independent_Train_archive_reader": "pending independent restored production audit",
+      "full_history_audit_complete": true,
+      "independent_Train_archive_reader_receipt": "PlanStatus-20261204.json#four_Off_Train_independent_reader",
+      "figure_cache_catalogue": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "bytes": 3084,
+        "bytes": 33336,
         "kind": "nmsdk_structtrain_external_object",
-        "object": "archive/objects/sha256/28/2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+        "object": "archive/objects/sha256/ba/ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "schema_version": 2,
-        "sha256": "2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+        "sha256": "ba439b1dd85b688b6f88f696f24ee2b5d0d1f417659716d23432577155b8ee12",
         "storage": {
           "kind": "nmsdk_structtrain_shared_working_data",
           "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
         }
       },
-      "independent_Train_archive_reader": "pending independent restored production audit"
+      "figure_evidence_receipt": "PlanStatus-20261204.json#additional_completed_galleries"
     },
     "Branch-Rs-Gen-next_segment": {
       "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
@@ -2972,5 +3228,34 @@
   "new_Train_primary_archive_batch": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json",
   "new_Linux_recognition_archive_reader": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
   "BranchNs_Off_complete_archive_reader": "BranchNsOffThreeAttemptPrimaryAndIndependentReader-20261203.json",
-  "matched_legacy_V2_design": "MatchedLegacyV2ColdComparison-20261203.ru.md"
+  "matched_legacy_V2_design": "MatchedLegacyV2ColdComparison-20261203.ru.md",
+  "archive_and_figures_reconciled_20261204": {
+    "accepted_independent_Train_archives": [
+      "Branch-Ns-Gen-off",
+      "Branch-Rs-Gen-off",
+      "Classic-Ns-Gen-next_segment",
+      "Classic-Ns-Gen-off",
+      "Classic-Ns-Gen-segment_ei",
+      "Classic-Ns-Preinh2_5-both",
+      "Classic-Rs-Gen-both",
+      "Classic-Rs-Gen-next_segment",
+      "Classic-Rs-Gen-off",
+      "Classic-Rs-Preinh2_5-both"
+    ],
+    "does_not_claim_all20_Train_archives_formally_reconciled": true,
+    "gallery_cases_updated": [
+      "Classic-Ns-Gen-off",
+      "Classic-Ns-Gen-next_segment",
+      "Classic-Ns-Gen-segment_ei",
+      "Classic-Ns-Preinh2_5-both",
+      "Classic-Rs-Gen-off",
+      "Classic-Rs-Gen-next_segment",
+      "Classic-Rs-Gen-both",
+      "Classic-Rs-Preinh2_5-both",
+      "Branch-Rs-Gen-off",
+      "Branch-Ns-Gen-off"
+    ],
+    "new_Native_calls": 0,
+    "scientific_counts_or_training_outcomes_changed": false
+  }
 }
