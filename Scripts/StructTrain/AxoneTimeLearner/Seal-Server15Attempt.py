@@ -163,6 +163,7 @@ def terminal(attempt, role):
                                         "axone_conduction_independent_reader_dispatch",
                                         "axone_conduction_matrix_dispatch",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
+                                        "axone_p5_synthesis_preparation", "axone_p5_synthesis_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
                                         "axone_unified_validation_summary", "axone_native_probe_cost_figures",
