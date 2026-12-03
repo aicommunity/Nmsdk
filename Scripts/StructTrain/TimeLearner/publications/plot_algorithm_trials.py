@@ -270,7 +270,11 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
     records=[]
     style={'font.family':'DejaVu Sans','font.size':10.5,'axes.titlesize':10.5,
            'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,
-           'svg.fonttype':'none','savefig.facecolor':'white'}
+           'svg.fonttype':'none','savefig.facecolor':'white',
+           # Tick precision changes the space needed by a vertical label.
+           # Export the complete artists rather than cropping at the fixed
+           # canvas edge; the sampled data and per-case limits are unchanged.
+           'savefig.bbox':'tight','savefig.pad_inches':.06}
     with plt.rc_context(style):
         for row,observation,times,potentials,stimuli,spikes,left,right in prepared:
             frequency=number(observation['frequency_hz'])
@@ -402,6 +406,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 relative_stimulus_times=stimuli,relative_spike_times=spikes,
                 relative_begin=left,relative_end=right,frequency_hz=frequency,
                 channel_source=channel_source,recorded_channel_maximum_times=peak_times,
+                export_bbox='tight',export_padding_inches=.06,
                 plotted_channel_count=count,soma_count=len(observation['samples'][0]['soma']),
                 limits_scope='all declared illustrated trials of this case',
                 response_limits_scope='right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels',

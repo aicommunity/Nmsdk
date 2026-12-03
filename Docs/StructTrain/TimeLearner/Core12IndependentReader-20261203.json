@@ -1,0 +1,1060 @@
+{
+  "kind": "timelearner_core12_independent_reader_predeclaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_windows_core_recognition_reader",
+    "schema_version": 1,
+    "worker_root": "C:\\Projects\\TimeLearnerWorker",
+    "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+    "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "output_root": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203",
+    "job_id": "win14-core12-reader-20261203",
+    "worker_sha256": "e3e05016c8e51aea5d6fcf63dba991edb9f9a37b7363cd22f755405dc053c526",
+    "worker_origin_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+    "memory_bytes": 8589934592,
+    "maximum_output_bytes": 12884901888,
+    "minimum_free_bytes": 34359738368,
+    "maximum_wall_seconds": 21600,
+    "archive_root": "//10.245.1.17/disk4tb/Nmsdk-StructTrainExpArchive",
+    "data2_root": "//10.245.1.15/E/Nmsdk-StructTrainExpData",
+    "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 88510,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c9/c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a",
+      "schema_version": 1,
+      "sha256": "c9863143c32c8773865d00291a3998341c66ceb60c742a3357aef85e8adc886a"
+    },
+    "catalogue_relative_path": "experiments/2026-12-03/Win8-Core12-recognition-full-primary-20261203.json",
+    "new_Native_calls": 0
+  },
+  "control_commit": "b1d7a66bbee265331337f8c7f865e7ed884bafde",
+  "request_sha256": "6171b189bbaea1d67525b3038196fe704dbc59dbb4c71011bd78da52643fce38",
+  "worker_origin_commit": "d77ce0a4c8730d888f9ccaa93d125b14a3138ece",
+  "expected_cases": 12,
+  "expected_phases": 24,
+  "expected_observations": 192,
+  "expected_primary_members": 3380,
+  "new_Native_calls": 0,
+  "state": "independently_read_and_prepared",
+  "scientific_verdict": null,
+  "whole_plan_complete": false,
+  "dispatch": {
+    "control_commit": "b1d7a66bbee265331337f8c7f865e7ed884bafde",
+    "request_sha256": "6171b189bbaea1d67525b3038196fe704dbc59dbb4c71011bd78da52643fce38",
+    "task": {
+      "task_name": "TimeLearner-win14-core12-reader-20261203",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-core12-reader-20261203\\bootstrap.py\"",
+      "instance_guid": "{26F3EA1C-C5EB-4FF7-8BF3-67AB9ED71FA0}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "actual_readback": {
+    "UTC": "2026-12-03T00:11:14.444090+00:00",
+    "task": {
+      "last_result": 0,
+      "instances": 0,
+      "state": 3
+    },
+    "records": {
+      "owner": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\owner.json",
+        "sha256": "0a992230353913f2eb4dd1041e4c6a86cf842f603da287b1d89aabe72295a644",
+        "size": 156
+      },
+      "limits": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\limits-readback.json",
+        "sha256": "2fa70ac7bef31359678f1e60de0587bd8e9a79bd389d13babac3b4275d80bd57",
+        "size": 114
+      },
+      "terminal": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\terminal.json",
+        "sha256": "e6fae7ca33fb3239bf23860b3d8ac6bcbc67bb18580bcdeacdadb040e5eef6d1",
+        "size": 21886
+      },
+      "restore_progress": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\progress-restore.json",
+        "sha256": "be479539c973e286924d563661d64f775c9d3b1b1a0131bf1a00403b825d6c60",
+        "size": 65
+      },
+      "restoration": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\restoration.json",
+        "sha256": "bd37151047e44d8684a52ac7defa484caeda9291f93f3876fb66705534ca4c08",
+        "size": 427
+      }
+    },
+    "owner": {
+      "creation_filetime": "134407301316926154",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "pid": 23208
+    },
+    "limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 22536192
+    },
+    "terminal": {
+      "actual_job_limits": {
+        "flags": 8744,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 203698176
+      },
+      "complete_observations": 192,
+      "execution": "completed",
+      "figures_rendered": false,
+      "manual_visual_QA_complete": false,
+      "new_Native_calls": 0,
+      "phases": 24,
+      "prepared_model_packages": [
+        {
+          "case_id": "Classic-Ns-Gen",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1906,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/3d/3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3",
+            "schema_version": 1,
+            "sha256": "3dfd29e9c884e727ee973bbf5782f36f0f4f97dbb801fb75fc479062d11e4ac3"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3738,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/dd/ddcf597de05e71ff2ee4e96aa55944f2adc9d689f09d8c49fc3db956934ce972",
+              "schema_version": 2,
+              "sha256": "ddcf597de05e71ff2ee4e96aa55944f2adc9d689f09d8c49fc3db956934ce972",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 828320,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/d9/d959f5c40d1dce421f479dd1c8cb611c5d354d57ae5d7c7e670498429fcbf3db",
+              "schema_version": 2,
+              "sha256": "d959f5c40d1dce421f479dd1c8cb611c5d354d57ae5d7c7e670498429fcbf3db",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-ns-gen-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Ns-PSI25",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1907,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/6d/6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0",
+            "schema_version": 1,
+            "sha256": "6d43d2e21855764fd538047990a6c802d80ecd2a63b632d866dd153cadfb87e0"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3774,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/33/33126239697c24e0b5017d29f8174416925021563ec63a95e6d1ee8dafd91b5d",
+              "schema_version": 2,
+              "sha256": "33126239697c24e0b5017d29f8174416925021563ec63a95e6d1ee8dafd91b5d",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 877492,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/98/98c7a4df8489d2f4b2229d23a197e757e3c6f2b633e0a03a34cae18b756e8ec7",
+              "schema_version": 2,
+              "sha256": "98c7a4df8489d2f4b2229d23a197e757e3c6f2b633e0a03a34cae18b756e8ec7",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-ns-psi25-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Ns-PSI10",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1907,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/e6/e6c90c5ff45c798d55acf364d6f0d911221ac811084b9af4fcd2d357c964e45f",
+            "schema_version": 1,
+            "sha256": "e6c90c5ff45c798d55acf364d6f0d911221ac811084b9af4fcd2d357c964e45f"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3774,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/29/2983143254c077ac37c8a96c060923f461d06adc86cee272ce47266e35e0a1d9",
+              "schema_version": 2,
+              "sha256": "2983143254c077ac37c8a96c060923f461d06adc86cee272ce47266e35e0a1d9",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 842752,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/5c/5c112f7f83412f93bfd2ec823315b7d7b195c7c770a4fe68754de807b9bcd340",
+              "schema_version": 2,
+              "sha256": "5c112f7f83412f93bfd2ec823315b7d7b195c7c770a4fe68754de807b9bcd340",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-ns-psi10-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Rs-Gen",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1910,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/27/27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f",
+            "schema_version": 1,
+            "sha256": "27dd5eac2161c7ab558a243d76b65edc2a75a00608e08bc26bac5faa59503e2f"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3739,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/94/94cfc4d8cabd66fc1ec66f621393eaeaf0a9bbd2f3203cf056c353374455de8f",
+              "schema_version": 2,
+              "sha256": "94cfc4d8cabd66fc1ec66f621393eaeaf0a9bbd2f3203cf056c353374455de8f",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1105476,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/eb/eb58cd2e43595080d99c861a01cd6950bfacf3fc2368381a06cc5d3f8ec066f5",
+              "schema_version": 2,
+              "sha256": "eb58cd2e43595080d99c861a01cd6950bfacf3fc2368381a06cc5d3f8ec066f5",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-rs-gen-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Rs-PSI25",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1911,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/60/6016d79a7f6cb98c6278eac0cce900927f442f18a0fd89fd71440e99a30966b3",
+            "schema_version": 1,
+            "sha256": "6016d79a7f6cb98c6278eac0cce900927f442f18a0fd89fd71440e99a30966b3"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3774,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/6c/6c0d3268c2ea9cf238d83371ae0e670bc31eb254a499334e109ae398d885e79f",
+              "schema_version": 2,
+              "sha256": "6c0d3268c2ea9cf238d83371ae0e670bc31eb254a499334e109ae398d885e79f",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 953052,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/56/56e3a020c48fc2b6423ab73e44accc874013358ea2c0825864465439219f3aa1",
+              "schema_version": 2,
+              "sha256": "56e3a020c48fc2b6423ab73e44accc874013358ea2c0825864465439219f3aa1",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-rs-psi25-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Rs-PSI10",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1911,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/91/915d4538b6c5363cce7dcd8391d679d165ca663e8ceca18dde5bcfcab275c573",
+            "schema_version": 1,
+            "sha256": "915d4538b6c5363cce7dcd8391d679d165ca663e8ceca18dde5bcfcab275c573"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3775,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/7e/7e2857344f5697e151e20304bb77b53a25c703a0cc4cf53393108d28ebb71d21",
+              "schema_version": 2,
+              "sha256": "7e2857344f5697e151e20304bb77b53a25c703a0cc4cf53393108d28ebb71d21",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1240940,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/28/28628a3516f08ecbba90c91e8debd8869c49c5ef8dea48cafadb904c34eea4e9",
+              "schema_version": 2,
+              "sha256": "28628a3516f08ecbba90c91e8debd8869c49c5ef8dea48cafadb904c34eea4e9",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-classic-rs-psi10-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Ns-Gen",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1908,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/59/5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa",
+            "schema_version": 1,
+            "sha256": "5908f82adc7241273adda68fec3cf2da7fab8cae12700b7b00ac49aef10be1fa"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3720,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/2e/2e7d14151d089b02bc314753ca185e71fad443b7b1de8ad7d21ccfd60aca59e9",
+              "schema_version": 2,
+              "sha256": "2e7d14151d089b02bc314753ca185e71fad443b7b1de8ad7d21ccfd60aca59e9",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 646576,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/eb/eb287536ed53558024030feb219b4c9e2f55536717252d9094b7bca63ba98b09",
+              "schema_version": 2,
+              "sha256": "eb287536ed53558024030feb219b4c9e2f55536717252d9094b7bca63ba98b09",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-ns-gen-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Ns-PSI25",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1909,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/40/409a876e94c7d1385bed09e24990fcb67112695b7ebb5f7609adb8c320390502",
+            "schema_version": 1,
+            "sha256": "409a876e94c7d1385bed09e24990fcb67112695b7ebb5f7609adb8c320390502"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3756,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/1a/1a5c52656e7e23ea030fd3370961d74ef529f1a4e8033c38adb2f7f3e72a82f3",
+              "schema_version": 2,
+              "sha256": "1a5c52656e7e23ea030fd3370961d74ef529f1a4e8033c38adb2f7f3e72a82f3",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 646900,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/ef/ef36e48fbf3c3bdbb929b231cb264053f6324f6bf4a3ec291759a74f85ba599b",
+              "schema_version": 2,
+              "sha256": "ef36e48fbf3c3bdbb929b231cb264053f6324f6bf4a3ec291759a74f85ba599b",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-ns-psi25-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Ns-PSI10",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1910,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/fd/fd897dc924408527a43e6580aee63ef23a0ebe2bc39ec377e761daa1634862d9",
+            "schema_version": 1,
+            "sha256": "fd897dc924408527a43e6580aee63ef23a0ebe2bc39ec377e761daa1634862d9"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3756,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/ec/ecd3e5ef94d0d3c37c4f2c16ee3c0f5b7afd3829207e010d0f94aa3dabf0385d",
+              "schema_version": 2,
+              "sha256": "ecd3e5ef94d0d3c37c4f2c16ee3c0f5b7afd3829207e010d0f94aa3dabf0385d",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 659108,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/5d/5dfff131030fc0911ceebb42b9c8ed41c271398b1f451aab0974371fac5764de",
+              "schema_version": 2,
+              "sha256": "5dfff131030fc0911ceebb42b9c8ed41c271398b1f451aab0974371fac5764de",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-ns-psi10-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-Gen",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1905,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/a1/a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8",
+            "schema_version": 1,
+            "sha256": "a18684922f32ec81e12ad4a63222bacaecc9a1f6a8fe042d1442862bccab2bd8"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3720,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/bf/bfdc7c32d677528a29f3901980d84c03a46c0aee979152d1e837f10566b2e176",
+              "schema_version": 2,
+              "sha256": "bfdc7c32d677528a29f3901980d84c03a46c0aee979152d1e837f10566b2e176",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 230948,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a0/a0d75127900e6f47ed41491d7c571d63b65775327d05e8a5190689ddd2df8e7e",
+              "schema_version": 2,
+              "sha256": "a0d75127900e6f47ed41491d7c571d63b65775327d05e8a5190689ddd2df8e7e",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-rs-gen-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-PSI25",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1906,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/ff/ff67668e8edcbab0aed6778b1c4554af1cef3f09804fd76ec77054ea948ce137",
+            "schema_version": 1,
+            "sha256": "ff67668e8edcbab0aed6778b1c4554af1cef3f09804fd76ec77054ea948ce137"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3756,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/c4/c4e1da4376446dead002601e54afda5bc3bbe9d3edf14b2c33598c65e26d85a7",
+              "schema_version": 2,
+              "sha256": "c4e1da4376446dead002601e54afda5bc3bbe9d3edf14b2c33598c65e26d85a7",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 189192,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/c0/c0b9a78ec88d2356b79ace3c4c50ba233c9e4df94e3b2bf53f2ade287abf1107",
+              "schema_version": 2,
+              "sha256": "c0b9a78ec88d2356b79ace3c4c50ba233c9e4df94e3b2bf53f2ade287abf1107",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-rs-psi25-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-PSI10",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1906,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/95/952c80d0472baecda9c108c9db5bf7a50adef2417686dfd612dfc49b243ff392",
+            "schema_version": 1,
+            "sha256": "952c80d0472baecda9c108c9db5bf7a50adef2417686dfd612dfc49b243ff392"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3756,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/0f/0f6341f0fb5cf331d311db2eb304d43491da234ccab4a59e4a7776f91d931897",
+              "schema_version": 2,
+              "sha256": "0f6341f0fb5cf331d311db2eb304d43491da234ccab4a59e4a7776f91d931897",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 206532,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/21/2106208eaeacca9d283aba91bfa57150564ccc17497ee9f0dd5a23515933ef34",
+              "schema_version": 2,
+              "sha256": "2106208eaeacca9d283aba91bfa57150564ccc17497ee9f0dd5a23515933ef34",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Core12-branch-rs-psi10-prepared-20261203.json"
+        }
+      ],
+      "reader": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\independent-reader.json",
+        "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+        "size": 201080
+      },
+      "scientific_verdict": null,
+      "validity": "valid"
+    },
+    "restore_progress": {
+      "expected_members": 3380,
+      "phase": "restore-all-primary"
+    },
+    "restoration": {
+      "archive_members_verified": 3380,
+      "archive_sha256": "24efe01335b80d2b658ecdb7ed8c5eceb8d0b39a7e3cb458b54ca5c9f8a22636",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 3380,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "owner_identity_live": false,
+    "prepared_model_catalogues": [
+      "branch-ns-gen",
+      "branch-ns-psi10",
+      "branch-ns-psi25",
+      "branch-rs-gen",
+      "branch-rs-psi10",
+      "branch-rs-psi25",
+      "classic-ns-gen",
+      "classic-ns-psi10",
+      "classic-ns-psi25",
+      "classic-rs-gen",
+      "classic-rs-psi10",
+      "classic-rs-psi25"
+    ]
+  },
+  "reader_object": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 201080,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/83/83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+    "schema_version": 2,
+    "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "source_reader_record": {
+    "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\independent-reader.json",
+    "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+    "size": 201080
+  },
+  "numerical_observations_checked": 192,
+  "all_24_phase_counts_match": true,
+  "actual_event_timing_checked": true,
+  "frozen_Test_summary": [
+    {
+      "case_id": "Classic-Ns-Gen",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
+      "threshold": 0.015612446233191926,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -226.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Classic-Ns-PSI25",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "29cb6ba56554d5d8ff60061d80f89a1dc51cc5a07e8a13684589a9d9a4180dbf",
+      "threshold": 0.03732903105707308,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -221.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Classic-Ns-PSI10",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+      "threshold": 0.03723513437208162,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -215.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Classic-Rs-Gen",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+      "threshold": 0.012752965830522836,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        13.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    },
+    {
+      "case_id": "Classic-Rs-PSI25",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "model_revision": "6708cb0a1de684c20765ced1735ecf88674aec8691d655ecc28c0133251ea574",
+      "threshold": 0.029831878086607727,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        18.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    },
+    {
+      "case_id": "Classic-Rs-PSI10",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "model_revision": "b23e45bb5d4aa829d7a51d72ca1a15c0e33b46a81e793f11792823feda0f77de",
+      "threshold": 0.02969029600859595,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        25.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    },
+    {
+      "case_id": "Branch-Ns-Gen",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+      "threshold": 0.023702245815903078,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        -227.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Branch-Ns-PSI25",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "1d78b52b7da26c16f122c21460c53412af441824167e41d44d1751a0825d3b82",
+      "threshold": 0.05516040498049096,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        -221.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Branch-Ns-PSI10",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "model_revision": "f00ece04047a493239429c0899aa900d073dec116f8894cbe3541b72e15c2982",
+      "threshold": 0.055041326450212535,
+      "training_outcome": "invalid_observation",
+      "target_spikes_from_last_input_ms": [
+        -215.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5"
+      ]
+    },
+    {
+      "case_id": "Branch-Rs-Gen",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+      "threshold": 0.015805019498043027,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -385.5
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-1",
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    },
+    {
+      "case_id": "Branch-Rs-PSI25",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "model_revision": "294e368735b9e62436a2de5beb9f14b146e3c433b2fb3d16b0664945396ca3f2",
+      "threshold": 0.03685586906663496,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -380.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-1",
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    },
+    {
+      "case_id": "Branch-Rs-PSI10",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "model_revision": "83dc885b27302b0c00407c1618181d550b810d4ada7e0d6f2e14a667e36dfa5c",
+      "threshold": 0.03666296165544575,
+      "training_outcome": "budget_exhausted",
+      "target_spikes_from_last_input_ms": [
+        -373.0
+      ],
+      "foil_FP_sample_ids": [
+        "phasea-row-1",
+        "phasea-row-2",
+        "phasea-row-4",
+        "phasea-row-5",
+        "phasea-row-6",
+        "phasea-row-7"
+      ]
+    }
+  ],
+  "figures_complete": false,
+  "manual_visual_QA_complete": false,
+  "receipt_publication": {
+    "request": {
+      "kind": "timelearner_core12_reader_receipt_publication",
+      "schema_version": 1,
+      "job_id": "m40-core12-reader-receipt-20261203-r2",
+      "unit": "timelearner-m40-core12-reader-receipt-20261203-r2",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "reader_bytes": 201080,
+      "reader_sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+      "source_record": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\independent-reader.json",
+        "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+        "size": 201080
+      },
+      "minimum_base_free_bytes": 8589934592,
+      "minimum_data_free_bytes": 34359738368,
+      "new_Native_calls": 0,
+      "worker_sha256": "e8be907341593f65af8343046fc58e0adbeba488de07f331a1b5f860376951c4"
+    },
+    "readback": {
+      "terminal.json": {
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "reader_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 201080,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/83/83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+          "schema_version": 2,
+          "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "scientific_verdict": null,
+        "source_actor_unchanged": true,
+        "source_bytes_unchanged": true,
+        "source_record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-core12-reader-20261203\\independent-reader.json",
+          "sha256": "83772ebd3bf20319d85cdab70c9430da7ece0f61559008fb6443bd2377cc639b",
+          "size": 201080
+        },
+        "validity": "valid"
+      },
+      "owner.json": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 722202,
+        "start_ticks": "533214654",
+        "unit": "timelearner-m40-core12-reader-receipt-20261203-r2"
+      },
+      "reservations.json": {
+        "main": {
+          "demands": {
+            "disk_bytes": 1048576,
+            "memory_bytes": 2147483648,
+            "slots": 1
+          },
+          "job_id": "m40-core12-reader-receipt-20261203-r2",
+          "owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "executable": "/usr/bin/python3.12",
+            "pid": 722202,
+            "start_ticks": "533214654",
+            "uid": 1000
+          },
+          "resources": [
+            {
+              "access": "read",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2"
+            },
+            {
+              "access": "write",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-reader-receipt-20261203-r2",
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-core12-reader-receipt-20261203-r2"
+            },
+            {
+              "access": "read",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/m40-core12-reader-receipt-20261203-r2",
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/m40-core12-reader-receipt-20261203-r2"
+            }
+          ],
+          "scientific_verdict": null,
+          "state": "held",
+          "token": "89839170-de0f-4bc4-be28-7d3f3161d47c"
+        },
+        "volume": {
+          "demands": {
+            "disk_bytes": 4194304
+          },
+          "job_id": "m40-core12-reader-receipt-20261203-r2",
+          "owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "executable": "/usr/bin/python3.12",
+            "pid": 722202,
+            "start_ticks": "533214654",
+            "uid": 1000
+          },
+          "resources": [
+            {
+              "access": "write",
+              "canonical_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/archive",
+              "requested_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/archive"
+            }
+          ],
+          "scientific_verdict": null,
+          "state": "held",
+          "token": "b31dd5c2-59f8-4712-9aa5-005231e727e7"
+        }
+      },
+      "unit": "MainPID=0\nResult=success\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+      "free_home": 42719916032,
+      "free_metadata": 8614756352,
+      "ledgers": {
+        "resource-reservations.sqlite3": {
+          "capacity": {
+            "disk_bytes": 34359738368,
+            "memory_bytes": 34359738368,
+            "slots": 1
+          },
+          "reserved": {
+            "disk_bytes": 0,
+            "memory_bytes": 0,
+            "slots": 0
+          }
+        },
+        "resource-reservations-cadence-os.sqlite3": {
+          "capacity": {
+            "disk_bytes": 34359738368
+          },
+          "reserved": {
+            "disk_bytes": 0
+          }
+        }
+      }
+    },
+    "prior_failure": {
+      "failure.json": {
+        "new_Native_calls": 0,
+        "reason": "ReservationError('reservation_existing_database_required')",
+        "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-core12-reader-receipt-20261203/worker.py\", line 17, in <module>\n    before=_source_snapshot(A,q['actor_commit']);main=Reservations.open_existing(B/'resource-reservations.sqlite3');volume=Reservations.open_existing(B/'resource-reservations-Data2-gallery-volume-20261201.sqlite3');assert not main.disk_only and volume.disk_only\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 202, in open_existing\n    with cls._existing_reader(database, managed_units=managed_units) as (registry, _):\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 149, in _existing_reader\n    _require(requested.is_file(), 'reservation_existing_database_required')\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_existing_database_required\n"
+      },
+      "owner.json": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 721409,
+        "start_ticks": "533209966",
+        "unit": "timelearner-m40-core12-reader-receipt-20261203"
+      },
+      "worker.log": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-core12-reader-receipt-20261203/worker.py\", line 17, in <module>\n    before=_source_snapshot(A,q['actor_commit']);main=Reservations.open_existing(B/'resource-reservations.sqlite3');volume=Reservations.open_existing(B/'resource-reservations-Data2-gallery-volume-20261201.sqlite3');assert not main.disk_only and volume.disk_only\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 202, in open_existing\n    with cls._existing_reader(database, managed_units=managed_units) as (registry, _):\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 149, in _existing_reader\n    _require(requested.is_file(), 'reservation_existing_database_required')\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_existing_database_required\n",
+      "unit": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nLoadState=loaded\nActiveState=failed\nInvocationID=9316a845d08a4be08e87b522e031e065\n",
+      "volume_registry_names": [
+        "Data2-gallery-io-20261201.sqlite3",
+        "Data2-gallery-volume-20261201.sqlite3"
+      ]
+    },
+    "closure_kind": "administrative_metadata_closeout_not_managed_recovery"
+  },
+  "gallery_declaration": "Core12GalleryDeclaration-20261203.json"
+}
