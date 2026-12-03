@@ -1,0 +1,115 @@
+{
+  "kind": "timelearner_three_attempt_recognition_complete_primary_and_independent_reader",
+  "schema_version": 1,
+  "UTC": "2026-12-03T20:46:18.029338+00:00",
+  "case_id": "Branch-Ns-Gen-off",
+  "producer_control": {
+    "control_commit": "2ab09dd1819872cc6b39910bd7ba59d4fde540af",
+    "request_sha256": "d8975861f7a2a614bef3c5d63759eb9a23e27e884bd29bab700bbfe6b7644ac3",
+    "unit": "tl-M40-BranchNs-Off-three-attempts-complete-recognition-primary-20261203-r1",
+    "state": "MainPID=2460587\nActiveState=active\nSubState=running\nInvocationID=ce60aa1586174c108993f3bc02827b5c\n"
+  },
+  "producer_closed_readback": {
+    "terminal.json": {
+      "cases": [
+        {
+          "case_id": "Branch-Ns-Gen-off",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 13069,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/54/542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7",
+            "schema_version": 1,
+            "sha256": "542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7"
+          },
+          "compressed_bytes": 2158968,
+          "expanded_bytes": 610772727,
+          "members": 286,
+          "named_catalogue": {
+            "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/M40-Branch-Ns-Gen-off-complete-recognition-primary-20261203.json",
+            "sha256": "542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7",
+            "size": 13069
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 61365,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/5b/5bca43a7d22942eb3576c72d79a5c398077f387d3ab96499dee45377d35f09d9",
+              "schema_version": 2,
+              "sha256": "5bca43a7d22942eb3576c72d79a5c398077f387d3ab96499dee45377d35f09d9",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2158968,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/cc/cc54197473dfddc76468a0692850f7948675b366c5d21dce3936b14a5a6b1633",
+              "schema_version": 2,
+              "sha256": "cc54197473dfddc76468a0692850f7948675b366c5d21dce3936b14a5a6b1633",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "recognition_observations": 24,
+          "source_Train_included": false
+        }
+      ],
+      "execution": "completed",
+      "independent_restoration_complete": false,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "scientific_verdict": null,
+      "source_files_deleted": false,
+      "validity": "valid_complete_recognition_primary"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+  },
+  "independent_reader_control": {
+    "control_commit": "58f4b04248aeffee6a2eb1e4fa6798574fee129d",
+    "request_sha256": "2e7e534b40d724939f5f633412fd431e12948187f3682b3e0c49399de6d1df19",
+    "unit": "tl-Jump12-BranchNs-Off-three-attempts-independent24-reader-20261203-r1",
+    "state": "MainPID=2536362\nActiveState=active\nSubState=running\nInvocationID=b5c4912cf9d34520bcd2164d3df7bc62\n"
+  },
+  "independent_closed_readback": {
+    "terminal.json": {
+      "cases": 1,
+      "complete_observations": 24,
+      "execution": "completed",
+      "figures_complete": false,
+      "independent_reader": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3165,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/4d/4de025ab8b8ec0e5a917df1d25ddc6cbe4688fef1e7bacd4959989b016f973ac",
+        "schema_version": 2,
+        "sha256": "4de025ab8b8ec0e5a917df1d25ddc6cbe4688fef1e7bacd4959989b016f973ac",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "restored_members": 286,
+      "scientific_verdict": null,
+      "source_files_deleted": false,
+      "validity": "valid_independent_complete_recognition_readback"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+  },
+  "recognition_primary_complete": true,
+  "independent_restoration_complete": true,
+  "original_failed_attempts_preserved": true,
+  "completed_baseline_and_confirmation_not_repeated": true,
+  "complete_observations": 24,
+  "figures_complete": false,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_two_closed_Train_external_primary_publication",
   "schema_version": 1,
-  "UTC": "2026-12-03T20:13:33.656520+00:00",
+  "UTC": "2026-12-03T20:46:18.029338+00:00",
   "case_ids": [
     "Classic-Ns-Preinh2_5-both",
     "Classic-Rs-Preinh2_5-both"
@@ -120,10 +120,133 @@
     "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n"
   },
   "archive_complete": true,
-  "independent_restoration_complete": false,
+  "independent_restoration_complete": true,
   "recognition_included": false,
   "new_Native_calls": 0,
   "new_Train": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "independent_reader_control": {
+    "control_commit": "45fc853d2324830ab5c81448189c6f74842110f1",
+    "request_sha256": "6f8583c6f5dcbe91f3a3ca30585873be9cd69d6b5137a6d40ee91489d696ab08",
+    "unit": "tl-Worker4-Classic-Preinh-Train-independent-reader-20261203-r1",
+    "state": "MainPID=2867579\nActiveState=active\nSubState=running\nInvocationID=3db765460a744c9490ee4ccdf49b181d\n"
+  },
+  "independent_closed_readback": {
+    "terminal.json": {
+      "cases": [
+        {
+          "case_id": "Classic-Ns-Preinh2_5-both",
+          "completed_boundary": false,
+          "expanded_bytes": 512357633,
+          "full_production_Train_audit_matches": true,
+          "members_verified": 652,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "original_Native_kernel_not_reattested": true,
+          "physical_audit": {
+            "branch": false,
+            "calibration_confirmed": false,
+            "data_only": true,
+            "effective_threshold": 100.0,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": false,
+            "frequency_hz": 2000.0,
+            "kind": "physical_model_data_audit",
+            "model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
+            "native_conversion_verified": false,
+            "native_import_verified": false,
+            "pattern_size": 4,
+            "schema_version": 1,
+            "source_training_evidence_checked": false,
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "threshold_path": "$.LTZone",
+            "training_certificate_transferred": false
+          },
+          "recognition_included": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3121,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/49/4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+            "schema_version": 2,
+            "sha256": "4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "source_training_outcome": "invalid_observation"
+        },
+        {
+          "case_id": "Classic-Rs-Preinh2_5-both",
+          "completed_boundary": false,
+          "expanded_bytes": 530893473,
+          "full_production_Train_audit_matches": true,
+          "members_verified": 614,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "original_Native_kernel_not_reattested": true,
+          "physical_audit": {
+            "branch": false,
+            "calibration_confirmed": false,
+            "data_only": true,
+            "effective_threshold": 100.0,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": false,
+            "frequency_hz": 2000.0,
+            "kind": "physical_model_data_audit",
+            "model_revision": "3d58d9fb93fb9431707badd56388a32980ffc1ee00616ddf2d59a0b8ad84ab54",
+            "native_conversion_verified": false,
+            "native_import_verified": false,
+            "pattern_size": 4,
+            "schema_version": 1,
+            "source_training_evidence_checked": false,
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "threshold_path": "$.LTZone",
+            "training_certificate_transferred": false
+          },
+          "recognition_included": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 3121,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/a9/a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+            "schema_version": 2,
+            "sha256": "a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "source_training_outcome": "invalid_observation"
+        }
+      ],
+      "execution": "completed",
+      "independent_reader": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3723,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/4a/4a758de1a8a3d08af55054e6ca41a3c8eef6ee5962121d46e8c144d20b9467a4",
+        "schema_version": 2,
+        "sha256": "4a758de1a8a3d08af55054e6ca41a3c8eef6ee5962121d46e8c144d20b9467a4",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "new_Native_calls": 0,
+      "recognition_included": false,
+      "scientific_verdict": null,
+      "source_files_deleted": false,
+      "validity": "valid_complete_archived_Train_primary"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+  }
 }

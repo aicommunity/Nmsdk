@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T20:12:14.097057+00:00",
+  "UTC": "2026-12-03T20:46:18.029338+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-off": {
@@ -55,8 +55,8 @@
       "effective_Test_threshold": 0.015612446233191926,
       "recognition_model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [
         0.2535
       ],
@@ -67,7 +67,56 @@
         "size": 1847011,
         "sha256": "27f5b88c07a0d243b98643fd644208c0c39eab936521b14335907a6c6c8bba51"
       },
-      "actual_result_receipt": "ClassicNsOffActualResult-20261203.json"
+      "actual_result_receipt": "ClassicNsOffActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Ns-Gen-off",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12393,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/60/6023365e44e3f90c02b199aafe30265d6ca83e15032116aec6d983177131aca0",
+          "schema_version": 1,
+          "sha256": "6023365e44e3f90c02b199aafe30265d6ca83e15032116aec6d983177131aca0"
+        },
+        "compressed_bytes": 2023056,
+        "expanded_bytes": 157888551,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Ns-Gen-off-complete-recognition-primary-20261203.json",
+          "sha256": "6023365e44e3f90c02b199aafe30265d6ca83e15032116aec6d983177131aca0",
+          "size": 12393
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45278,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/8a/8aca0e5649164eb1649bc52807cf04db43949e4be29a788a84e2114d25f177d9",
+            "schema_version": 2,
+            "sha256": "8aca0e5649164eb1649bc52807cf04db43949e4be29a788a84e2114d25f177d9",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2023056,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/71/712efc319111aa0a905c0d7b2ceb6d7af00f762d6a3f8edae6f6f8c424a3a928",
+            "schema_version": 2,
+            "sha256": "712efc319111aa0a905c0d7b2ceb6d7af00f762d6a3f8edae6f6f8c424a3a928",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
     },
     "Classic-Ns-Gen-next_segment": {
       "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
@@ -106,8 +155,8 @@
       "effective_Test_threshold": 0.006352989581314583,
       "recognition_model_revision": "0e972fe87edc1af2f78efcae41e6eef1625e975e4c8b908eb7d71e714d58d0eb",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [
         0.2495
       ],
@@ -118,7 +167,69 @@
         "size": 1868612,
         "sha256": "5298e5d6084cc92df95c542bb002c61f17b65eb3d0f69d2b8886acbcb4b4ade8"
       },
-      "actual_result_receipt": "Retained-Classic-Ns-Gen-next_segment-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Classic-Ns-Gen-next_segment-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Ns-Gen-next_segment",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12454,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/47/471ab466f88493cc355bbdabeb2329c846a72261b484347a246c77ac1500a235",
+          "schema_version": 1,
+          "sha256": "471ab466f88493cc355bbdabeb2329c846a72261b484347a246c77ac1500a235"
+        },
+        "compressed_bytes": 2034388,
+        "expanded_bytes": 170911867,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Ns-Gen-next_segment-complete-recognition-primary-20261203.json",
+          "sha256": "471ab466f88493cc355bbdabeb2329c846a72261b484347a246c77ac1500a235",
+          "size": 12454
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45611,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/94/9400257d460d765faf3ef54594d0757a01e5ea0a3aaa7261eb1f4eb8e49c4f4d",
+            "schema_version": 2,
+            "sha256": "9400257d460d765faf3ef54594d0757a01e5ea0a3aaa7261eb1f4eb8e49c4f4d",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2034388,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/0d/0dbc46af5248ffd37c816951d702c2fe49ed944bb8489467354f2e66bd930f4f",
+            "schema_version": 2,
+            "sha256": "0dbc46af5248ffd37c816951d702c2fe49ed944bb8489467354f2e66bd930f4f",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3119,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/2b/2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+        "schema_version": 2,
+        "sha256": "2b19ab44152e0d8d340fbf85bd2d336990715fa991f81ef510241fc0a754e339",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json"
     },
     "Classic-Ns-Gen-segment_ei": {
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
@@ -197,8 +308,8 @@
       "effective_Test_threshold": 0.015719548915220163,
       "recognition_model_revision": "a89cf3b472c7da52dcf4efafd94b73d4ab576afa8d5bfe1281387ce4e93c6c6d",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [
         0.2525
       ],
@@ -209,7 +320,69 @@
         "size": 1854640,
         "sha256": "d177bf6d2310b43446fb9e1e7784ee5e7729a3fa108b4f35ce050834d6d3c07d"
       },
-      "actual_result_receipt": "Retained-Classic-Ns-Gen-segment_ei-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Classic-Ns-Gen-segment_ei-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Ns-Gen-segment_ei",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12419,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/c5/c5bda70d51eb0301d259df0def684de98120b804c17222fab6b9258f5837e7ad",
+          "schema_version": 1,
+          "sha256": "c5bda70d51eb0301d259df0def684de98120b804c17222fab6b9258f5837e7ad"
+        },
+        "compressed_bytes": 2458496,
+        "expanded_bytes": 219621966,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Ns-Gen-segment_ei-complete-recognition-primary-20261203.json",
+          "sha256": "c5bda70d51eb0301d259df0def684de98120b804c17222fab6b9258f5837e7ad",
+          "size": 12419
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45454,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/4e/4efa70f4967c48e9e883745489b9e7d7a93ffd87119561265c9b2451aef6f590",
+            "schema_version": 2,
+            "sha256": "4efa70f4967c48e9e883745489b9e7d7a93ffd87119561265c9b2451aef6f590",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2458496,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/fc/fcb098fe975e9a8d27e3c66268cd7f8ba036ac8dc11c677a55117831678d6cb8",
+            "schema_version": 2,
+            "sha256": "fcb098fe975e9a8d27e3c66268cd7f8ba036ac8dc11c677a55117831678d6cb8",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3110,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/13/13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+        "schema_version": 2,
+        "sha256": "13b3bdfc80e9a54e8626bc8b58491c09857aa91b54c13287976022c9e8903035",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "ClassicNsNextSegSegEITrainArchiveDeclaration-20261203.json"
     },
     "Classic-Ns-Gen-both": {
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
@@ -386,8 +559,8 @@
       "effective_Test_threshold": 100.0,
       "recognition_model_revision": "61b56308d14b9a1d22634d92583c2b65e1e03b998d2028a1e35f05f4407535a7",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [],
       "last_relative_stimulus_time": 0.48,
       "early_target_spike_count": 0,
@@ -396,7 +569,69 @@
         "size": 1775991,
         "sha256": "2d7e2c5f85eb81478cd44cb55a613df6cf98119b1acf21b776c1d5769b59d583"
       },
-      "actual_result_receipt": "Retained-Classic-Ns-Preinh2_5-both-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Classic-Ns-Preinh2_5-both-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Ns-Preinh2_5-both",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 11344,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/f0/f0aef63976dd4a7ecf13d0c20538ef5c7f43644810a16088121b7a7a1bd2c95a",
+          "schema_version": 1,
+          "sha256": "f0aef63976dd4a7ecf13d0c20538ef5c7f43644810a16088121b7a7a1bd2c95a"
+        },
+        "compressed_bytes": 1335512,
+        "expanded_bytes": 91312646,
+        "members": 150,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Ns-Preinh2_5-both-complete-recognition-primary-20261203.json",
+          "sha256": "f0aef63976dd4a7ecf13d0c20538ef5c7f43644810a16088121b7a7a1bd2c95a",
+          "size": 11344
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 28418,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/2c/2c38b3339946d818fcdd5d425f29416863802c5d531dba0a5ad5130e702bbdc2",
+            "schema_version": 2,
+            "sha256": "2c38b3339946d818fcdd5d425f29416863802c5d531dba0a5ad5130e702bbdc2",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1335512,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/f4/f49e8997615c413d514e1d3308942c4a6118d1e0b52d02cfd3ae33eaa03cd0ad",
+            "schema_version": 2,
+            "sha256": "f49e8997615c413d514e1d3308942c4a6118d1e0b52d02cfd3ae33eaa03cd0ad",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 16,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3121,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/49/4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+        "schema_version": 2,
+        "sha256": "4936923edf5e22f1814d6361a611e895204fa0c1b1128635dd88995ba17ab2fe",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json"
     },
     "Classic-Rs-Gen-off": {
       "job_sha256": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
@@ -448,8 +683,8 @@
       "effective_Test_threshold": 0.012752965830522836,
       "recognition_model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [
         0.493
       ],
@@ -460,7 +695,56 @@
         "size": 1831383,
         "sha256": "0ad37c969452ef0ded455e4b744bb2e491a8fea820499a63e5deb4e135ad64e5"
       },
-      "actual_result_receipt": "Retained-Classic-Rs-Gen-off-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Classic-Rs-Gen-off-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Rs-Gen-off",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12391,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/1a/1a23f3f74b660a4a287b4acb81ee4e26254862074c8ab5dbe1b1ba3b0da3db88",
+          "schema_version": 1,
+          "sha256": "1a23f3f74b660a4a287b4acb81ee4e26254862074c8ab5dbe1b1ba3b0da3db88"
+        },
+        "compressed_bytes": 2447332,
+        "expanded_bytes": 191115564,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Rs-Gen-off-complete-recognition-primary-20261203.json",
+          "sha256": "1a23f3f74b660a4a287b4acb81ee4e26254862074c8ab5dbe1b1ba3b0da3db88",
+          "size": 12391
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45279,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/7b/7baefb5070ae9ccfe662f2f7e86a022d8b5d55e84d00523eae02331d59f997db",
+            "schema_version": 2,
+            "sha256": "7baefb5070ae9ccfe662f2f7e86a022d8b5d55e84d00523eae02331d59f997db",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2447332,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/3a/3a53a195bdf8b8574b53cb8d2a8a1d91c1710204a6a64fc472351edb34b37842",
+            "schema_version": 2,
+            "sha256": "3a53a195bdf8b8574b53cb8d2a8a1d91c1710204a6a64fc472351edb34b37842",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
     },
     "Classic-Rs-Gen-next_segment": {
       "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
@@ -529,8 +813,57 @@
       ],
       "last_target_input_relative_seconds": 0.48,
       "target_response_timing": "one target output9.5ms after the last input; no early target outputs in this Test",
-      "recognition_publication": "pending full external primary",
-      "figures": "pending"
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "recognition_primary": {
+        "case_id": "Classic-Rs-Gen-next_segment",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12457,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/b4/b4ee4a6420ce940d399aa635e18234cd8a869444dc2b51477dc34d574ed5ced2",
+          "schema_version": 1,
+          "sha256": "b4ee4a6420ce940d399aa635e18234cd8a869444dc2b51477dc34d574ed5ced2"
+        },
+        "compressed_bytes": 2576240,
+        "expanded_bytes": 225554940,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Rs-Gen-next_segment-complete-recognition-primary-20261203.json",
+          "sha256": "b4ee4a6420ce940d399aa635e18234cd8a869444dc2b51477dc34d574ed5ced2",
+          "size": 12457
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45620,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/d5/d516dfc8015ffb7125dce41a832618e4fdbff77dac14a822f134835cbd51e1e0",
+            "schema_version": 2,
+            "sha256": "d516dfc8015ffb7125dce41a832618e4fdbff77dac14a822f134835cbd51e1e0",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2576240,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/68/68b9f920e6d2572e5d710179fb45260f804f590b02bb95c3260bb732726245b3",
+            "schema_version": 2,
+            "sha256": "68b9f920e6d2572e5d710179fb45260f804f590b02bb95c3260bb732726245b3",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
     },
     "Classic-Rs-Gen-segment_ei": {
       "job_sha256": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
@@ -652,8 +985,57 @@
       "all_recognition_Native_groups_closed": true,
       "working_example_by_user_TP_TN_criterion": false,
       "independent_holdout": false,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending"
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "recognition_primary": {
+        "case_id": "Classic-Rs-Gen-both",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 11308,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/24/24eeddcb191ccb98face6942cb4d09bd13091578b6549905da1a604d21af6115",
+          "schema_version": 1,
+          "sha256": "24eeddcb191ccb98face6942cb4d09bd13091578b6549905da1a604d21af6115"
+        },
+        "compressed_bytes": 1137144,
+        "expanded_bytes": 91380875,
+        "members": 172,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Rs-Gen-both-complete-recognition-primary-20261203.json",
+          "sha256": "24eeddcb191ccb98face6942cb4d09bd13091578b6549905da1a604d21af6115",
+          "size": 11308
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 33198,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/e9/e9bf55cce17d4e373a8fe013898f8be8deadc371ffd6382930353276a17a8b26",
+            "schema_version": 2,
+            "sha256": "e9bf55cce17d4e373a8fe013898f8be8deadc371ffd6382930353276a17a8b26",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1137144,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/d3/d39a16dd92c6201a8d65958ee31d73be976e3511d6641f9d33fa5b78bab26ba2",
+            "schema_version": 2,
+            "sha256": "d39a16dd92c6201a8d65958ee31d73be976e3511d6641f9d33fa5b78bab26ba2",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 16,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json"
     },
     "Classic-Rs-Preinh2_5-both": {
       "job_sha256": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8",
@@ -765,9 +1147,71 @@
       "effective_Test_threshold": 100.0,
       "recognition_model_revision": "3d58d9fb93fb9431707badd56388a32980ffc1ee00616ddf2d59a0b8ad84ab54",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
-      "actual_result_receipt": "ClassicRsPreinhActualResult-20261203.json"
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
+      "actual_result_receipt": "ClassicRsPreinhActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Classic-Rs-Preinh2_5-both",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 11344,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/ab/ab0f7b39cf8a50c23f78defd654ed5a00feba5e7945c69d0278b4672c2cbc5ac",
+          "schema_version": 1,
+          "sha256": "ab0f7b39cf8a50c23f78defd654ed5a00feba5e7945c69d0278b4672c2cbc5ac"
+        },
+        "compressed_bytes": 1181380,
+        "expanded_bytes": 90335831,
+        "members": 150,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Classic-Rs-Preinh2_5-both-complete-recognition-primary-20261203.json",
+          "sha256": "ab0f7b39cf8a50c23f78defd654ed5a00feba5e7945c69d0278b4672c2cbc5ac",
+          "size": 11344
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 28419,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/c1/c1e05c08f89f7a778e175476b695a03d81091cd6acbc987620c06dd42de7958b",
+            "schema_version": 2,
+            "sha256": "c1e05c08f89f7a778e175476b695a03d81091cd6acbc987620c06dd42de7958b",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1181380,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/0c/0cdfac6e655c1d01b15e97efc8b56f0540458ef19dc817f402c0e2e82d50e6a3",
+            "schema_version": 2,
+            "sha256": "0cdfac6e655c1d01b15e97efc8b56f0540458ef19dc817f402c0e2e82d50e6a3",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 16,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3121,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/a9/a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+        "schema_version": 2,
+        "sha256": "a94fb42f407031cde10e79d1d90a7d4ee80f876bea862b92cf51e344916f516f",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "ClassicPreinhTwoTrainArchivesAccepted-20261203.json"
     },
     "Branch-Ns-Gen-off": {
       "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
@@ -830,7 +1274,7 @@
       "effective_Test_threshold": 0.023702245815903078,
       "recognition_model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
       "figures": "pending independent primary reader and figures",
       "target_relative_spike_times": [
         0.2525
@@ -842,7 +1286,69 @@
         "size": 1372977,
         "sha256": "e57e15e6e24d8556b66f323586117544bf3c92425235ca5567e19f07c0dceb5b"
       },
-      "actual_result_receipt": "Retained-Branch-Ns-Gen-off-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Branch-Ns-Gen-off-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Branch-Ns-Gen-off",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 13069,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/54/542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7",
+          "schema_version": 1,
+          "sha256": "542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7"
+        },
+        "compressed_bytes": 2158968,
+        "expanded_bytes": 610772727,
+        "members": 286,
+        "named_catalogue": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/M40-Branch-Ns-Gen-off-complete-recognition-primary-20261203.json",
+          "sha256": "542f1dd911c3b62f843b5380802e71c72e0c5fdd8812cb3a686db541aa503cc7",
+          "size": 13069
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 61365,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/5b/5bca43a7d22942eb3576c72d79a5c398077f387d3ab96499dee45377d35f09d9",
+            "schema_version": 2,
+            "sha256": "5bca43a7d22942eb3576c72d79a5c398077f387d3ab96499dee45377d35f09d9",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2158968,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/cc/cc54197473dfddc76468a0692850f7948675b366c5d21dce3936b14a5a6b1633",
+            "schema_version": 2,
+            "sha256": "cc54197473dfddc76468a0692850f7948675b366c5d21dce3936b14a5a6b1633",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "BranchNsOffThreeAttemptPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3089,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/93/93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+        "schema_version": 2,
+        "sha256": "93785520fca9cfb88e8740cacdb5cf61f28e805b711fa2d6718ddfda22069c14",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "pending independent restored production audit"
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -1110,8 +1616,8 @@
       "effective_Test_threshold": 0.015805019498043027,
       "recognition_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
       "model_unchanged_in_frozen_Test": true,
-      "recognition_publication": "pending full external primary",
-      "figures": "pending independent primary reader and figures",
+      "recognition_publication": "complete full external recognition primary; source Train primary separate",
+      "figures": "192-observation /384-figure-set cohort is rendering on Worker4; final cache and selected visual QA pending",
       "target_relative_spike_times": [
         0.0945
       ],
@@ -1122,7 +1628,69 @@
         "size": 1387299,
         "sha256": "e1adc4ea1e80a163f9092439bae80abf918d8b299c65de8649014b738a7ee863"
       },
-      "actual_result_receipt": "Retained-Branch-Rs-Gen-off-ActualResult-20261203.json"
+      "actual_result_receipt": "Retained-Branch-Rs-Gen-off-ActualResult-20261203.json",
+      "recognition_primary": {
+        "case_id": "Branch-Rs-Gen-off",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 12372,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/c8/c81abc1a1be7326e622ad2df6c90483e8e9ea5ac34bf9867341dea84bdb4495d",
+          "schema_version": 1,
+          "sha256": "c81abc1a1be7326e622ad2df6c90483e8e9ea5ac34bf9867341dea84bdb4495d"
+        },
+        "compressed_bytes": 688904,
+        "expanded_bytes": 70641674,
+        "members": 236,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Jump12-Branch-Rs-Gen-off-complete-recognition-primary-20261203.json",
+          "sha256": "c81abc1a1be7326e622ad2df6c90483e8e9ea5ac34bf9867341dea84bdb4495d",
+          "size": 12372
+        },
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 45191,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/41/4172f1ad4b259dccb349ceae177831cd52b18e88781dfe6f18ef6023cccad479",
+            "schema_version": 2,
+            "sha256": "4172f1ad4b259dccb349ceae177831cd52b18e88781dfe6f18ef6023cccad479",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 688904,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/35/35a4c66affe05b5e0a7fb3539dd29d291f733c6ec420e25059a80515cc996693",
+            "schema_version": 2,
+            "sha256": "35a4c66affe05b5e0a7fb3539dd29d291f733c6ec420e25059a80515cc996693",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "recognition_observations": 24,
+        "source_Train_included": false
+      },
+      "independent_recognition_reader": "complete archived bytes and production metrics on a different host",
+      "independent_recognition_reader_receipt": "LinuxNineRecognitionPrimaryAndIndependentReader-20261203.json",
+      "full_Train_primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3084,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/28/2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+        "schema_version": 2,
+        "sha256": "2808eb3fd6595dece24dcc78e062eceb6f9b9108657f194aabad71505d2c7a14",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "independent_Train_archive_reader": "pending independent restored production audit"
     },
     "Branch-Rs-Gen-next_segment": {
       "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
