@@ -62,7 +62,8 @@ def run(request):
         require(shutil.disk_usage(W).free >= 32*1024**3 and
                 _allocated_output_bytes(W) <= q['maximum_primary_bytes'], 'matched_training_primary_bound')
         pool.heartbeat(lease['token'], ttl_seconds=1200)
-        disk.heartbeat(dl['token'], ttl_seconds=1200)
+        if dl is not None:
+            disk.heartbeat(dl['token'], ttl_seconds=1200)
 
     try:
         require(q['kind'] == 'timelearner_matched_legacy_native_training_job' and q['schema_version'] == 1,
@@ -91,14 +92,23 @@ def run(request):
         require(shutil.disk_usage(W).free >= 32*1024**3+q['maximum_primary_bytes'],
                 'matched_training_initial_primary_capacity')
         pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
-        disk = Reservations.open_existing(q['primary_registry'])
-        lease = pool.reserve(q['job_id'], [dict(path=str(p), access=a) for p, a in
+        same_registry = Path(q['primary_registry']).resolve(strict=True) == (B/'resource-reservations.sqlite3').resolve(strict=True)
+        if same_registry:
+            require(W.stat().st_dev == B.stat().st_dev, 'matched_training_combined_registry_wrong_volume')
+        else:
+            disk = Reservations.open_existing(q['primary_registry'])
+        resources = [dict(path=str(p), access=a) for p, a in
             ((A, 'read'), (S, 'read'), (C, 'read'), (runtime_path.parent, 'read'),
-             (Path(runtime['executable']['path']).parent, 'read'), (O, 'write'))],
-            ttl_seconds=1200, demands=dict(slots=1, memory_bytes=9*1024**3, disk_bytes=32*1024**2))
-        dl = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
-                          demands=dict(disk_bytes=q['maximum_primary_bytes']))
-        write('reservations.json', dict(main=lease, primary=dl))
+             (Path(runtime['executable']['path']).parent, 'read'), (O, 'write'))]
+        if same_registry:
+            resources.append(dict(path=str(W), access='write'))
+        lease = pool.reserve(q['job_id'], resources, ttl_seconds=1200,
+            demands=dict(slots=1, memory_bytes=9*1024**3,
+                         disk_bytes=32*1024**2+(q['maximum_primary_bytes'] if same_registry else 0)))
+        if not same_registry:
+            dl = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
+                              demands=dict(disk_bytes=q['maximum_primary_bytes']))
+        write('reservations.json', dict(main=lease, primary=dl, primary_in_main_filesystem=same_registry))
         write('owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(') ', 1)[1].split()[19],
             boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), unit=q['unit']))
 
