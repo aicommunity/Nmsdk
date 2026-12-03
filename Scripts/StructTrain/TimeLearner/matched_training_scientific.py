@@ -1,0 +1,188 @@
+"""Bounded real legacy/native comparison against an immutable compiled SDK.
+
+Each declared role runs in its own contained process. GTest success means that
+the physical observations were saved, never Exact or scientific recognition.
+The compiled fixture owns the actual scheduler and training dispatch.
+"""
+from pathlib import Path
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+import traceback
+
+
+def run(request):
+    request = Path(request).resolve(strict=True)
+    C = request.parent
+    q = json.loads(request.read_bytes())
+    B, A, S, W = map(Path, (q[k] for k in ('base', 'actor', 'sdk_source', 'primary_output')))
+    O = B/'readbacks'/q['job_id']
+    if O.exists() or W.exists():
+        raise ValueError('matched_training_output_already_exists')
+    O.mkdir()
+    W.mkdir(parents=True)
+    log = (O/'worker.log').open('x', encoding='utf8', buffering=1)
+    sys.stdout = sys.stderr = log
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(A))
+    from Scripts.StructTrain.TimeLearner.runtime import file_record, source_closure
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.external_archive import _data_root
+    from Scripts.StructTrain.TimeLearner.native_gate import run_native_gate, supported_specification
+    from Scripts.StructTrain.TimeLearner.native_test_environment import ARTIFACT_ENVIRONMENT
+    from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
+    pool = disk = lease = dl = thread = None
+    stop = threading.Event()
+    monitor_errors = []
+    begun = time.monotonic()
+    groups = []
+
+    def require(value, reason):
+        if not value:
+            raise ValueError(reason)
+
+    def load(path):
+        return json.loads(Path(path).read_bytes())
+
+    def write(name, value):
+        return write_json_record(O/name, value, output_root=O)
+
+    def guard():
+        require(not monitor_errors and not (C/'cancel.request').exists() and
+                time.monotonic()-begun < q['maximum_wall_seconds'], 'matched_training_cancel_wall_or_monitor')
+        require(shutil.disk_usage(B).free >= q['minimum_metadata_free_bytes'] and
+                _allocated_output_bytes(O) <= 32*1024**2, 'matched_training_metadata_bound')
+        require(shutil.disk_usage(W).free >= 32*1024**3 and
+                _allocated_output_bytes(W) <= q['maximum_primary_bytes'], 'matched_training_primary_bound')
+        pool.heartbeat(lease['token'], ttl_seconds=1200)
+        disk.heartbeat(dl['token'], ttl_seconds=1200)
+
+    try:
+        require(q['kind'] == 'timelearner_matched_legacy_native_training_job' and q['schema_version'] == 1,
+                'matched_training_request_schema')
+        require(file_record(C/'worker.py')['sha256'] == q['worker_sha256'] and
+                file_record(Path(__file__).resolve())['sha256'] == q['controller_sha256'] and
+                file_record(C/'matched-training-input.json')['sha256'] == q['input_sha256'],
+                'matched_training_control_bytes_changed')
+        group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[-1].lstrip('/')
+        require((group/'memory.max').read_text().strip() == str(1024**3) and
+                (group/'memory.swap.max').read_text().strip() == '0', 'matched_training_controller_kernel_limits')
+        _data_root(Path(q['data']))
+        runtime_path = Path(q['runtime_manifest']['path'])
+        require(file_record(runtime_path) == q['runtime_manifest'], 'matched_training_runtime_manifest_changed')
+        runtime = load(runtime_path)
+        verify_runtime(runtime)
+        require(runtime['additional_fixture_Git'] == q['fixture_Git'] and
+                source_closure(S) == runtime['source_closure'], 'matched_training_source_binding_changed')
+        before = _source_snapshot(S, q['sdk_root_commit'])
+        actor_before = _source_snapshot(A, q['actor_commit'])
+        expected = set('TimeLearnerMatchedTraining.'+topology+normalization+role
+                       for topology in ('Classic', 'Branch') for normalization in ('Ns', 'Rs')
+                       for role in ('Legacy', 'Native'))
+        require(0 < len(q['test_ids']) <= 8 and len(q['test_ids']) == len(set(q['test_ids'])) and
+                set(q['test_ids']) <= expected, 'matched_training_declared_roles')
+        require(shutil.disk_usage(W).free >= 32*1024**3+q['maximum_primary_bytes'],
+                'matched_training_initial_primary_capacity')
+        pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
+        disk = Reservations.open_existing(q['primary_registry'])
+        lease = pool.reserve(q['job_id'], [dict(path=str(p), access=a) for p, a in
+            ((A, 'read'), (S, 'read'), (C, 'read'), (runtime_path.parent, 'read'),
+             (Path(runtime['executable']['path']).parent, 'read'), (O, 'write'))],
+            ttl_seconds=1200, demands=dict(slots=1, memory_bytes=9*1024**3, disk_bytes=32*1024**2))
+        dl = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
+                          demands=dict(disk_bytes=q['maximum_primary_bytes']))
+        write('reservations.json', dict(main=lease, primary=dl))
+        write('owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(') ', 1)[1].split()[19],
+            boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), unit=q['unit']))
+
+        def watch():
+            while not stop.wait(10):
+                try:
+                    guard()
+                except BaseException as error:
+                    monitor_errors.append(repr(error))
+                    for group in groups:
+                        cancel = group.parent/'cancel.request'
+                        if cancel.parent.is_dir() and not cancel.exists():
+                            cancel.write_text('matched training owned monitor: '+repr(error)+'\n', 'utf8')
+                    return
+
+        thread = threading.Thread(target=watch, daemon=True)
+        thread.start()
+        results = []
+        for test_id in q['test_ids']:
+            guard()
+            case = test_id.split('.')[-1]
+            spec = dict(kind='timelearner_native_test_gate', schema_version=6,
+                runtime_manifest=str(runtime_path), source_root=str(S), expected_test_ids=[test_id],
+                maximum_wall_seconds=2160, asan_options='', cooperative_runtime_capture=True,
+                process_limits=dict(memory_bytes=8*1024**3, tasks=64),
+                data_inputs=[dict(name='matched-training-input.json', path=str(C/'matched-training-input.json'),
+                    bytes=(C/'matched-training-input.json').stat().st_size,
+                    sha256=file_record(C/'matched-training-input.json')['sha256'])],
+                artifact_directories={key:'artifact-'+str(i) for i, key in enumerate(sorted(ARTIFACT_ENVIRONMENT))})
+            require(supported_specification(spec), 'matched_training_native_request_invalid')
+            spec_path = W/(case+'-specification.json')
+            write_json_record(spec_path, spec, output_root=W)
+            output = W/case
+            groups.append(output/'process/contained')
+            native = run_native_gate(spec_path, output)
+            write(case+'-native-result.json', native)
+            closed = inspect(output/'process/contained')
+            require(closed['all_processes_closed'], 'matched_training_native_group_live')
+            require(native['validity'] == 'valid' and native['assertion_status'] == 'passed' and
+                    native['inventory']['expected'] == native['inventory']['observed'] == 1,
+                    'matched_training_physical_observations_not_complete:'+case)
+            reports = list((output/'native/matched-training').glob('*/*/result.json'))
+            require(len(reports) == 1, 'matched_training_result_inventory')
+            report_path = reports[0]
+            result = load(report_path)
+            native_role = case.endswith('Native')
+            require(result['role'] == ('native_service' if native_role else 'ordinary_legacy_dispatch') and
+                    result['recognition_assessed'] is False and result['scientific_verdict'] is None,
+                    'matched_training_role_or_verdict_changed')
+            row = dict(test_id=test_id, native_gate=file_record(O/(case+'-native-result.json')),
+                result_file=file_record(report_path), result=result, all_processes_closed=True)
+            if native_role:
+                row['physical_DATA_audit'] = audit_physical_model_data(load(report_path.parent/'native-physical-data.json'))
+            results.append(row)
+            write(case+'-accepted-Train-observations.json', row)
+            guard()
+        require(_source_snapshot(S, q['sdk_root_commit']) == before and
+                _source_snapshot(A, q['actor_commit']) == actor_before, 'matched_training_frozen_sources_changed')
+        guard()
+        write('terminal.json', dict(execution='completed', validity='valid_complete_declared_Train_observations',
+            cases=results, recognition_assessed=False, calibration_assessed=False,
+            independent_restoration_complete=False, scientific_verdict=None))
+    except BaseException as error:
+        write('failure.json', dict(reason=repr(error), traceback=traceback.format_exc(),
+                                  no_automatic_Native_retry=True, scientific_verdict=None))
+        raise
+    finally:
+        stop.set()
+        if thread is not None:
+            thread.join(timeout=15)
+        closure = []
+        for group in groups:
+            try:
+                closure.append(dict(path=str(group), state=inspect(group)))
+            except BaseException as error:
+                closure.append(dict(path=str(group), error=repr(error), all_processes_closed=False))
+        closed = all(row.get('state', {}).get('all_processes_closed') is True for row in closure)
+        write('final-closure.json', dict(groups=closure, all_processes_closed=closed))
+        if closed:
+            if dl is not None:
+                disk.release(dl['token'], note='Declared matched Train groups closed; all primary observations retained')
+            if lease is not None:
+                pool.release(lease['token'], note='Declared matched Train groups closed; no recognition/Exact inferred')
+
+
+if __name__ == '__main__':
+    run(sys.argv[1])
