@@ -1,0 +1,256 @@
+{
+  "kind": "axone_dendritic_pinned_source_delta",
+  "schema_version": 1,
+  "observed_utc": "2026-12-03T11:16:59.3148463Z",
+  "previous_dendritic_root": "ceca18e236fda31e8e7bbc1996b28c9a1367990c",
+  "dendritic_root": "a95ea782c641c5f39c886106b803f2b7fa33124d",
+  "axone_root": "ce48fe979ca93e8a8ea756cef2ca974bc3997fa3",
+  "models_executed": false,
+  "tests_executed": false,
+  "dendritic_primary_archives_reaudited": false,
+  "checks": {
+    "root_delta": {
+      "arguments": [
+        "diff",
+        "--name-status",
+        "ceca18e236fda31e8e7bbc1996b28c9a1367990c",
+        "a95ea782c641c5f39c886106b803f2b7fa33124d"
+      ],
+      "exit_code": 0,
+      "output": [
+        "M\tDocs/StructTrain/TimeLearner/AcceptedCompletionOrderProgress-20261202.json",
+        "M\tDocs/StructTrain/TimeLearner/AcceptedCompletionOrderProgress-20261202.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/AdditionalProfileEvidenceCreditCorrection-20261202.json",
+        "M\tDocs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/authoring-status-20261202.json",
+        "A\tDocs/StructTrain/TimeLearner/AsymRm11SourceDependencyReview-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/AsymRm11SourceDependencyReview-20261203.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/BranchNs32IndependentReaderAccepted-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/BranchNs32IndependentReaderAccepted-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/BranchNs32ScientificGallery-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/BranchNs32ScientificGallery-20261203.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/ClassicCountFrozenNewFoilsResults-20261122.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/ClassicNs27IndependentRestoration-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/ClassicNsBalancedShort16Declared-20261202.json",
+        "A\tDocs/StructTrain/TimeLearner/ClassicNsShort16Primary-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/ClassicNsShort16ReaderGallery-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/ClassicRsShort16ReaderGallery-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/ClassicRsShort16ReaderGallery-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/ClassicRsShort16RestorationRetirement-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/CompletionBoundaryProposal-20261202.json",
+        "M\tDocs/StructTrain/TimeLearner/ConfiguredPropertyContracts.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/ConfiguredPropertyReview-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/Core12GalleryDeclaration-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/Core12IndependentReader-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/Core12IndependentReader-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/Core12RecognitionPrimary-20261203-a1.json",
+        "A\tDocs/StructTrain/TimeLearner/Core12RecognitionPrimary-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/Core12RecognitionPrimary-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/FiniteAlgorithmLifecycleRemainder-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/FiniteAlgorithmLifecycleRemainder-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/FrozenIndependentEvidenceCredit-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/LegacyMatrix333Inventory-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/LegacyMatrix333Inventory-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionAccepted-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionBaselineArchive-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionBaselineBuild-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionBaselineRun-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionCandidateAcceptance-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionCandidateBuild-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionCorrectedFixtureAcceptance-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionCorrectedFixtureBuild-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionCrossPlatformChecks-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionExplicitPathAcceptance-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionExplicitPathBuild-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionFinalAcceptance-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionFinalBuild-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionImplementation-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionLinuxAcceptance-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionOwnershipGap-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionOwnershipGap-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/MixedInhibitionWindowsAcceptance-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/NativeModelBuilder.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/PhysicsPropertyContracts.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/PlanStatus-20261202-evening.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/RetainedFast3FrequencyFullAudit-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/RetainedFast3FrequencyFullAudit-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3GalleryDeclaration-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3MetadataCloseout-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3TwoIndependentReader-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3TwoRecognitionDeclared-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3TwoRecognitionDeclared-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/RetainedFast3TwoRecognitionPrimary-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/ReviewedContractCoverage-20261202.json",
+        "M\tDocs/StructTrain/TimeLearner/ReviewedContractCoverage-20261202.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/ScientificEvidenceCredit-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/ScientificEvidenceCredit-20261203.ru.md",
+        "M\tDocs/StructTrain/TimeLearner/ScientificFollowupDispatches-20261203.json",
+        "A\tDocs/StructTrain/TimeLearner/StructuralInhibitionScientificBlock-20261203.ru.md",
+        "A\tDocs/StructTrain/TimeLearner/StructuralInhibitionScientificProgress-20261203.json",
+        "M\tDocs/StructTrain/TimeLearner/TimingAndTargetPropertyContracts.ru.md",
+        "M\tLibraries/Nmsdk-PulseLib",
+        "M\tScripts/StructTrain/TimeLearner/domain_evidence.py",
+        "A\tScripts/StructTrain/TimeLearner/inhibition_modes.py",
+        "M\tScripts/StructTrain/TimeLearner/linux_data2_cadence_gallery.py",
+        "A\tScripts/StructTrain/TimeLearner/linux_inhibition_scientific.py",
+        "M\tScripts/StructTrain/TimeLearner/native_model_spec.py",
+        "M\tScripts/StructTrain/TimeLearner/physical_model_data_evidence.py",
+        "M\tScripts/StructTrain/TimeLearner/publications/plot_algorithm_trials.py",
+        "M\tScripts/StructTrain/TimeLearner/recognition_trial_evidence.py",
+        "A\tScripts/StructTrain/TimeLearner/specs/native-inhibition-ownership-v1.json",
+        "A\tScripts/StructTrain/TimeLearner/specs/structural-inhibition-m4/Branch-Gen-Rs-source.json",
+        "A\tScripts/StructTrain/TimeLearner/specs/structural-inhibition-m4/Classic-Gen-Rs-source.json",
+        "A\tScripts/StructTrain/TimeLearner/specs/structural-inhibition-m4/matrix.json",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_closed_recognition_corpus.py",
+        "M\tScripts/StructTrain/TimeLearner/tests/test_frozen_data_primary_restoration.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_gallery_split_volume_limits.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_inhibition_modes.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_native_inhibition_ownership.py",
+        "M\tScripts/StructTrain/TimeLearner/tests/test_native_model_spec.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_physical_audit_generated_metadata.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_windows_audited_recognition_cases.py",
+        "A\tScripts/StructTrain/TimeLearner/tests/test_windows_closed_primary_archive.py",
+        "M\tScripts/StructTrain/TimeLearner/windows_audited_pair_recognition.py",
+        "A\tScripts/StructTrain/TimeLearner/windows_closed_primary_archive.py",
+        "A\tScripts/StructTrain/TimeLearner/windows_core_recognition_reader.py",
+        "A\tScripts/StructTrain/TimeLearner/windows_inhibition_train.py",
+        "M\tTests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp"
+      ]
+    },
+    "module_pins": {
+      "arguments": [
+        "ls-tree",
+        "a95ea782c641c5f39c886106b803f2b7fa33124d",
+        "Bin",
+        "Libraries/Nmsdk-PulseLib",
+        "Rdk"
+      ],
+      "exit_code": 0,
+      "output": [
+        "160000 commit e0036af9665e0b5250a1ef0f0944a3adca61156f\tBin",
+        "160000 commit 216167ea121ac82ae5d1a28f35633aa6f81d229f\tLibraries/Nmsdk-PulseLib",
+        "160000 commit 33e9b664306b49ad93d2fd7886c249f1026407fa\tRdk"
+      ]
+    },
+    "pulse_delta": {
+      "arguments": [
+        "diff",
+        "--name-status",
+        "aff4a110f98ed760cedb5aa772f797137981eb60",
+        "216167ea121ac82ae5d1a28f35633aa6f81d229f"
+      ],
+      "exit_code": 0,
+      "output": [
+        "M\tCore/NNeuronTimeLearner.cpp",
+        "M\tCore/NNeuronTimeLearnerBranch.cpp",
+        "M\tCore/TimeLearner/ConfiguredNativeTraining.cpp",
+        "M\tCore/TimeLearner/NativeModelBuilder.cpp",
+        "M\tCore/TimeLearner/NativeModelBuilder.h",
+        "M\tCore/TimeLearner/NativeModelEditor.cpp",
+        "M\tCore/TimeLearner/NativeModelEditor.h",
+        "M\tCore/TimeLearner/NativeModelOwner.h",
+        "M\tCore/TimeLearner/ProbeEvidenceJson.cpp",
+        "M\tCore/TimeLearner/ResistanceDomain.h",
+        "A\tDocs/TimeLearner/InhibitionResistanceOwnership.ru.md"
+      ]
+    },
+    "root_current_merge": {
+      "arguments": [
+        "merge-tree",
+        "--write-tree",
+        "ce48fe979ca93e8a8ea756cef2ca974bc3997fa3",
+        "a95ea782c641c5f39c886106b803f2b7fa33124d"
+      ],
+      "exit_code": 1,
+      "output": [
+        "91e072001b2e6d488e53cc1a3d08cc50c1074ecf",
+        "160000 402867ffcf2b9d6fc145bbe5e16f016e15269054 1\tBin",
+        "160000 9698a98194805d885e5f449cbf5134957056a4de 2\tBin",
+        "160000 e0036af9665e0b5250a1ef0f0944a3adca61156f 3\tBin",
+        "160000 0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8 1\tLibraries/Nmsdk-PulseLib",
+        "160000 579d82af09294db793fcef2242e5ba49b6d41546 2\tLibraries/Nmsdk-PulseLib",
+        "160000 216167ea121ac82ae5d1a28f35633aa6f81d229f 3\tLibraries/Nmsdk-PulseLib",
+        "",
+        "Auto-merging AGENTS.md",
+        "Failed to merge submodule Bin",
+        "CONFLICT (submodule): Merge conflict in Bin",
+        "Failed to merge submodule Libraries/Nmsdk-PulseLib",
+        "CONFLICT (submodule): Merge conflict in Libraries/Nmsdk-PulseLib",
+        "Auto-merging Tests/Integration/Libraries/CMakeLists.txt"
+      ]
+    },
+    "root84_merge": {
+      "arguments": [
+        "merge-tree",
+        "--write-tree",
+        "0f7f2bb4e33810430d3fa6b85685240fca847656",
+        "a95ea782c641c5f39c886106b803f2b7fa33124d"
+      ],
+      "exit_code": 1,
+      "output": [
+        "87c03c59f984e003dc1cd9049c666389ecba1b8a",
+        "160000 402867ffcf2b9d6fc145bbe5e16f016e15269054 1\tBin",
+        "160000 4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace 2\tBin",
+        "160000 e0036af9665e0b5250a1ef0f0944a3adca61156f 3\tBin",
+        "160000 0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8 1\tLibraries/Nmsdk-PulseLib",
+        "160000 033521376ca52bc9e8a358f062db93d024ee9daa 2\tLibraries/Nmsdk-PulseLib",
+        "160000 216167ea121ac82ae5d1a28f35633aa6f81d229f 3\tLibraries/Nmsdk-PulseLib",
+        "",
+        "Auto-merging AGENTS.md",
+        "Failed to merge submodule Bin",
+        "CONFLICT (submodule): Merge conflict in Bin",
+        "Failed to merge submodule Libraries/Nmsdk-PulseLib",
+        "CONFLICT (submodule): Merge conflict in Libraries/Nmsdk-PulseLib",
+        "Auto-merging Tests/Integration/Libraries/CMakeLists.txt"
+      ]
+    },
+    "pulse_merge": {
+      "arguments": [
+        "merge-tree",
+        "--write-tree",
+        "579d82af09294db793fcef2242e5ba49b6d41546",
+        "216167ea121ac82ae5d1a28f35633aa6f81d229f"
+      ],
+      "exit_code": 0,
+      "output": [
+        "aec86d65a0acc53884bd2d9d97d28e3c9cb79c38"
+      ]
+    },
+    "bin_merge": {
+      "arguments": [
+        "merge-tree",
+        "--write-tree",
+        "9698a98194805d885e5f449cbf5134957056a4de",
+        "e0036af9665e0b5250a1ef0f0944a3adca61156f"
+      ],
+      "exit_code": 0,
+      "output": [
+        "1c807b0f12fa991c00738be8f546c0a8d095c185"
+      ]
+    },
+    "reviewed_source_blobs": {
+      "arguments": [
+        "ls-tree",
+        "-r",
+        "a95ea782c641c5f39c886106b803f2b7fa33124d",
+        "--",
+        "Docs/StructTrain/TimeLearner/ScientificEvidenceCredit-20261203.ru.md",
+        "Docs/StructTrain/TimeLearner/Core12IndependentReader-20261203.ru.md",
+        "Docs/StructTrain/TimeLearner/RetainedFast3TwoIndependentReader-20261203.json",
+        "Docs/StructTrain/TimeLearner/StructuralInhibitionScientificBlock-20261203.ru.md",
+        "Docs/StructTrain/TimeLearner/StructuralInhibitionScientificProgress-20261203.json",
+        "Scripts/StructTrain/TimeLearner/native_model_spec.py",
+        "Scripts/StructTrain/TimeLearner/domain_evidence.py"
+      ],
+      "exit_code": 0,
+      "output": [
+        "100644 blob 975d74099ef205853efdbe16b047ae02a4012931\tDocs/StructTrain/TimeLearner/Core12IndependentReader-20261203.ru.md",
+        "100644 blob d4e51c69ffdb0bb967f5820c7a27336177463825\tDocs/StructTrain/TimeLearner/RetainedFast3TwoIndependentReader-20261203.json",
+        "100644 blob 990cd73ad82a940cfa2e040a70fc84e169474239\tDocs/StructTrain/TimeLearner/ScientificEvidenceCredit-20261203.ru.md",
+        "100644 blob ddc6bac63639356abd1d24d859a08f0818d7b079\tDocs/StructTrain/TimeLearner/StructuralInhibitionScientificBlock-20261203.ru.md",
+        "100644 blob f81623b64c264ed9176bf7a773d65a67d5114d7a\tDocs/StructTrain/TimeLearner/StructuralInhibitionScientificProgress-20261203.json",
+        "100644 blob fc8ccf31bbde2712c33247af3ec6dce7c9b38766\tScripts/StructTrain/TimeLearner/domain_evidence.py",
+        "100644 blob 42e46b0824efff64be9644fb712ce2305dcbed34\tScripts/StructTrain/TimeLearner/native_model_spec.py"
+      ]
+    }
+  }
+}
