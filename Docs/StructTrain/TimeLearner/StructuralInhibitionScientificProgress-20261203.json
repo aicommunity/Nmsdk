@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_structural_inhibition_scientific_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T19:12:17.023733+00:00",
+  "UTC": "2026-12-03T19:29:55.934285+00:00",
   "whole_plan_complete": false,
   "whole_scientific_matrix_complete": false,
   "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
@@ -677,7 +677,7 @@
       "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "dispatched real retained-state recognition; Native phase confirmation pending",
+      "recognition": "completed actual native import/baseline8/confirmation-if-candidate/separate frozenTest8",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Classic-Ns-Gen-nextseg-20261203-r1",
@@ -693,13 +693,42 @@
       },
       "recognition_job_id": "Jump12-inhibition-ClassicNs-NextSeg-retained-recognition-20261203-r1",
       "recognition_controls_commit": "4dfc5cbbbe3dabf0a0c481c4309724bb1305e409",
-      "recognition_request_sha256": "4973d91744f2a3456cb0f4acf69638507aa198431045b00b5a6e4ee1ca0ca7ee"
+      "recognition_request_sha256": "4973d91744f2a3456cb0f4acf69638507aa198431045b00b5a6e4ee1ca0ca7ee",
+      "calibration": "candidate",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.14285714285714285,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.006352989581314583,
+      "recognition_model_revision": "0e972fe87edc1af2f78efcae41e6eef1625e975e4c8b908eb7d71e714d58d0eb",
+      "model_unchanged_in_frozen_Test": true,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending independent primary reader and figures",
+      "target_relative_spike_times": [
+        0.2495
+      ],
+      "last_relative_stimulus_time": 0.48,
+      "early_target_spike_count": 1,
+      "actual_target_observation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-ClassicNs-NextSeg-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+        "size": 1868612,
+        "sha256": "5298e5d6084cc92df95c542bb002c61f17b65eb3d0f69d2b8886acbcb4b4ade8"
+      },
+      "actual_result_receipt": "Retained-Classic-Ns-Gen-next_segment-ActualResult-20261203.json"
     },
     "Classic-Ns-Gen-segment_ei": {
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "not_started",
+      "recognition": "actual native threshold confirmation running; separate frozenTest pending",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Classic-Ns-Gen-segei-20261203-r1",
@@ -748,6 +777,13 @@
         "training_outcome": "budget_exhausted",
         "validity": "valid_source_primary",
         "wall_seconds": 355.19553679414093
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicNs-SegEI-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "220f8638ab8025eb4c17090f2356e7c9cfcc4f68",
+      "recognition_request_sha256": "472b373da165e89b9d3c70e9f91ccc80bc8b0fc8a8b133307854c28d1f893f24",
+      "last_verified_recognition_progress": {
+        "phase": "confirmation",
+        "wall_seconds": 263.99348538648337
       }
     },
     "Classic-Ns-Gen-both": {
@@ -1246,7 +1282,7 @@
       "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
       "effective_graph_preflight": "passed",
       "Train": "completed",
-      "recognition": "completed baseline8 retained; threshold model edit refused at disk admission; phase-boundary recovery pending after cache offload",
+      "recognition": "resumed at completed baseline boundary; actual threshold edit completed and confirmation running",
       "scientific_verdict": null,
       "worker": "M40",
       "execution_job_id": "M40-inhibition-Branch-Ns-Gen-off-20261203-r1",
@@ -1269,12 +1305,12 @@
       "completed_boundary": false,
       "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
       "full_primary_audit": "passed on Elder without new Native",
-      "recognition_job_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1",
-      "recognition_controls_commit": "edda6427d902cb5720ab8582b1d237e152c279c3",
-      "recognition_request_sha256": "4e062e9a048ba820898f735ac37ed3281a93fe606ac3192b42cc1bbf14c66e33",
+      "recognition_job_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
+      "recognition_controls_commit": "7085dbe7478b17f652873084d951890c180149ef",
+      "recognition_request_sha256": "e3a751c288690c4c1af9de44e916d3f16d6af511e79b8ad7d70f0c57e86656f5",
       "last_verified_recognition_progress": {
-        "phase": "baseline",
-        "wall_seconds": 21.618847938254476
+        "phase": "confirmation",
+        "wall_seconds": 42.921671740710735
       },
       "recognition_failure": {
         "new_Train": false,
@@ -1282,7 +1318,10 @@
         "reason": "EvidenceError('physical_export_disk_admission')",
         "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 53, in <module>\n    if proposal['status']=='candidate':M=edit('threshold',M,proposal['threshold']);confirmation=evaluate('confirmation',M)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 37, in edit\n    write(phase+'-controls.json',dict(commit=git(CC,'rev-parse','HEAD').decode().strip(),specification=file_record(CC/'specification.json')));groups.append(P/'process/contained');native_edit(CC);term=json.loads((P/'terminal.json').read_bytes());req(term['physical_roundtrip_verified']and not term['calibration_confirmed']and inspect(P/'process/contained')['all_processes_closed'],'actual_native_import_or_threshold_not_verified');guard();return P/'native/model.json'\n                                                                                                                                                                                   ^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/prepared_physical_export.py\", line 308, in run\n    require(shutil.disk_usage(base).free >= sum(disk.values()), 'physical_export_disk_admission')\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: physical_export_disk_admission\n"
       },
-      "recognition_Test_complete": false
+      "recognition_Test_complete": false,
+      "source_Train_not_repeated": true,
+      "completed_baseline_not_repeated": true,
+      "disk_recovery": "M40VerifiedCacheRelocation-20261203.json"
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -2021,6 +2060,7 @@
   "new_single_state_recognition_acceptance": "WindowsSingleStateRecognitionAcceptance-20261203.json",
   "completed_current_model_recognition_cases": [
     "Classic-Ns-Gen-off",
+    "Classic-Ns-Gen-next_segment",
     "Classic-Ns-Gen-both",
     "Classic-Rs-Gen-next_segment",
     "Classic-Rs-Gen-segment_ei",
@@ -2036,7 +2076,7 @@
     "Branch-Rs-Preinh2_5-both"
   ],
   "Win14_next_case_deferred": false,
-  "current_verified_results_summary": "All20 Native Trains completed;14 actual complete Test models. New Classic Ns Off has1TP/3FP/4TN; actual target timing recorded separately. Classic Rs NextSeg target+9.5ms and Classic Rs SegEI+14.5ms have no early target events. Branch Ns Off baseline retained after threshold disk-admission refusal; no completed probe repeated.",
+  "current_verified_results_summary": "15 models have actual complete frozen Test; all20 Native Trains closed. Original non-convergence and early target events retained; full external primary/independent readers remain separate.",
   "new_recognition_external_primaries": {
     "Win14": {
       "catalogue": {
