@@ -53,12 +53,11 @@
   "whole_plan_complete": false,
   "scope_change": false,
   "latest_runtime_observation": {
-    "UTC": "2026-12-03T02:17:17.490439+00:00",
-    "unit": "MainPID=862428\nLoadState=loaded\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
-    "raw_trial_JSON_file_count": 503,
+    "UTC": "2026-12-03T04:48:13.998224+00:00",
+    "raw_trial_JSON_file_count": 552,
     "raw_file_count_is_not_completed_candidate_count": true,
+    "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    12:23:13  108 2023200 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
     "physical_snapshot_files": [],
-    "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    09:52:16  108 1810896 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
     "source_or_runtime_changed": false,
     "new_Train_started": false
   },
@@ -70,7 +69,8 @@
       "native_new_cases": 8,
       "existing_targeted_regressions": 4,
       "unaffected_scientific_reruns_required": false,
-      "state": "runtime defect reproduced; per-rule ownership fix and12 targeted checks pending"
+      "state": "runtime defect confirmed; code and corrected fixture acceptance queued on Windows14",
+      "final_acceptance": "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
     }
   ],
   "latest_mode_review_UTC": "2026-12-03T03:18:32.486177+00:00"

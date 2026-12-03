@@ -2,7 +2,7 @@
   "kind": "timelearner_bounded_mixed_inhibition_ownership_gap",
   "schema_version": 1,
   "id": "A8-H1",
-  "state": "runtime_defect_reproduced_fix_pending",
+  "state": "runtime_defect_reproduced_code_available_final_fixture_corrected_acceptance_queued",
   "UTC": "2026-12-03T03:14:52.757026+00:00",
   "sources": [
     {
@@ -279,6 +279,13 @@
   },
   "implementation_available": true,
   "candidate_pulse_commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
-  "candidate_acceptance_declaration": "MixedInhibitionCandidateAcceptance-20261203.json",
-  "scope_boundary": "Solo edit ownership; Recognition retains explicit preserve_source inhibition including conversion/PostTune. Final source snapshot acceptance pending."
+  "candidate_acceptance_declaration": "MixedInhibitionCorrectedFixtureAcceptance-20261203.json",
+  "scope_boundary": "Solo edit ownership; Recognition retains explicit preserve_source inhibition including conversion/PostTune. Final source snapshot acceptance pending.",
+  "candidate_root_commit": "5115f25ebbdc2d42013f8aa11dd321d5d8f81a8a",
+  "acceptance_attempts": [
+    "MixedInhibitionCandidateAcceptance-20261203.json",
+    "MixedInhibitionFinalAcceptance-20261203.json",
+    "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
+  ],
+  "latest_status_UTC": "2026-12-03T05:45:36.119542+00:00"
 }

@@ -21,7 +21,7 @@
     "new_mode_specific_open_findings": [
       {
         "id": "A8-H1",
-        "state": "runtime_defect_reproduced_fix_pending",
+        "state": "runtime_defect_reproduced_code_available_acceptance_queued",
         "record": "MixedInhibitionOwnershipGap-20261203.json"
       }
     ]
@@ -268,7 +268,9 @@
         }
       },
       "scientific_Train_added": false,
-      "implementation_fixed": false
+      "implementation_fixed": false,
+      "final_candidate_native_acceptance": "queued; not passed",
+      "final_declaration": "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
     }
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"
