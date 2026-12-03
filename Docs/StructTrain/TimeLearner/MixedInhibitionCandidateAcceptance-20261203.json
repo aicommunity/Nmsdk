@@ -56,7 +56,14 @@
     "native_tests_scheduled": 12,
     "native_tests_completed": 0
   },
-  "state": "waiting_for_closed_build",
+  "state": "not_started_due_to_failed_build",
   "native_acceptance_passed": false,
-  "scientific_Train_added": false
+  "scientific_Train_added": false,
+  "actual_failure": {
+    "reason": "RuntimeError('H1_candidate_SDK_build_failed')",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\TimeLearnerWorker\\requests\\win14-h1-inhibition-acceptance-20261203\\worker.py\", line 23, in <module>\n    if(prior/'failure.json').exists():raise RuntimeError('H1_candidate_SDK_build_failed')\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: H1_candidate_SDK_build_failed\n",
+    "no_automatic_Native_retry": true,
+    "scientific_Train_added": false
+  },
+  "native_tests_executed": 0
 }

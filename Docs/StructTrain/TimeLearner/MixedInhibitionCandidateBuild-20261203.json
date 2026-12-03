@@ -26,11 +26,35 @@
     },
     "new_Native_runs": 0
   },
-  "state": "dispatched_build_only",
+  "state": "build_failed_in_new_test_fixture_before_native_tests",
   "native_acceptance": "pending12 cases plus corpus reader",
   "preparation_failures": [
     "Nonexistent C:/Python313/python.exe; no directory or task created.",
     "Requested starter absent from old actor projection; frozen worker restored but no task created. Same unchanged worker then launched with production starter retained in a separate immutable launch Git."
   ],
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "actual_readback": {
+    "kind": "timelearner_windows_process_result",
+    "schema_version": 1,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "reason": "descendants_remaining",
+    "returncode": 13,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "descendants_at_main_exit": [
+      28404
+    ],
+    "all_processes_closed": true,
+    "cooperative_capture": "not_requested",
+    "runtime_provenance": "loaded_files_captured",
+    "observed_module_files": 12,
+    "wall_seconds": 2241.6967366999015,
+    "child_resumed": true,
+    "job_name": "Local\\TimeLearner-bfa5362e-fc19-455a-aaff-939402b1f726"
+  },
+  "compile_diagnostic": "MSVC C2664 at Test_PulseLib_NativeModelEditor.cpp:7421: const UEPtr<NDatasetMatrix> cannot convert to UEPtr<UContainer>. Corrected fixture uses an explicit pointer through Get(). No production algorithm changed for this compiler failure.",
+  "native_tests_executed": 0
 }

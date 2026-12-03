@@ -7418,7 +7418,7 @@ TEST(NativeInhibitionOwnership,MixedPolicyRoundtrip)
         {"conversion",QJsonObject{{"mode","none"}}}};
     const auto archive=NmsdkTools::ExportModelArchive(rig.neuron,metadata,rig.ports);
     const auto originalDataset=rig.learner->GetComponentL<NDatasetMatrix>("DatasetMatrix",true);
-    const auto datasetSnapshot=NmsdkTools::ExportDatasetSnapshot(originalDataset);
+    const auto datasetSnapshot=NmsdkTools::ExportDatasetSnapshot(UEPtr<UContainer>(originalDataset.Get()));
     auto restoredDataset=dynamic_pointer_cast<NDatasetMatrix>(NmsdkTools::ImportDatasetSnapshot(datasetSnapshot,core.storage,core.environment));ASSERT_TRUE(restoredDataset);
     auto restoredSource=restoredDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(restoredSource);
     NmsdkTools::ModelBoundarySources ports{{&restoredSource->Output,"burst"}};
