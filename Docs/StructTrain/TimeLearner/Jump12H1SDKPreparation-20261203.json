@@ -3,7 +3,7 @@
   "schema_version": 1,
   "UTC": "2026-12-03T16:25:46.011209+00:00",
   "purpose": "Accelerate the finite remaining H1 scientific cases on an Ubuntu22.04 worker; target glibc2.35 may also admit Elder after actual separate portability checks. No scientific condition changes.",
-  "status": "isolated actual C++ build and native12/reader4 completed; no new scientific Train on this runtime",
+  "status": "isolated C++ build, native12/reader4 and scientific60 runtime gate completed; first predeclared Off Train actually running",
   "job_id": "jump12-h1-isolated-native-SDK-20261203-r2",
   "control_commit": "d52502b21db00461f36b799d5d9401de1f56bad8",
   "request_sha256": "ff96a8611bae66e5e836dfd4e56042035cd2a4fb55202de8980de1bba98744f9",
@@ -147,8 +147,8 @@
       "files_preserved": true
     }
   ],
-  "runtime_recommendation": "admitted for finite retained-model evaluation; original 60-call inhibition gate has a different runtime fingerprint and is not relabelled",
-  "new_scientific_Train": false,
+  "runtime_recommendation": "admitted finite20 inhibition cases2000Hz Gen/Preinh by actual scientific gate60; full plan completion is separate",
+  "new_scientific_Train": true,
   "existing_workers_or_runtime_changed": false,
   "whole_plan_complete": false,
   "scientific_verdict": null,
@@ -238,5 +238,8 @@
   "preserved_evaluation_preparation_refusal": {
     "job": "Jump12-inhibition-ClassicRs-Both-retained-recognition-20261203-r1",
     "reason": "Windows-only cancel_file keyword refused before first Native; Linux run(controls) used by separate r2; no source or completed Train repeated"
-  }
+  },
+  "new_scientific_Train_job": "Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1",
+  "scientific_runtime_gate": "Jump12H1ScientificGateDeclaration-20261203.json",
+  "latest_actual_recognition": "ClassicRsNextSegScientificResult-20261203.json"
 }

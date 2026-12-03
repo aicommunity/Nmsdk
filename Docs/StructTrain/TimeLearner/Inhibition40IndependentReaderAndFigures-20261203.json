@@ -616,10 +616,48 @@
       ]
     }
   ],
-  "selected_PNG_visual_review": false,
-  "visual_review_note": "Selected PNG bytes bound and read back on Worker4. Local direct SMB preview was unavailable; no visual acceptance is claimed. Existing accepted actual80 renderer QA remains separate.",
+  "selected_PNG_visual_review": true,
+  "visual_review_note": "Six exact selected PNGs were read from external cache through read-only SSH and visually inspected at native resolution: target LT full and native-sample detail, target soma full, FP/TN LT full, silent high-threshold FN full. Input events, actual output markers, threshold and axes readable; headings and axes not clipped; threshold note does not mask signal. This is selected review, not review of all453 cache files. No images written locally or to Git.",
   "new_Native_calls": 0,
   "original_Train_and_classification_unchanged": true,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "visually_reviewed_files": [
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-positive-full.png",
+      "size": 117099,
+      "sha256": "fdc99a2fd68032f25f40a64c9b301379a9674e44f52c3f584513c4a541857841"
+    },
+    {
+      "view": "native_event_detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-native-detail.png",
+      "size": 106627,
+      "sha256": "01861b43f9818c639a55570f76c056a318dcef42f5ea4167bdbc0f645b50d8be"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/soma/branch-ns-gen-segment-ei-test-0-positive-full.png",
+      "size": 113892,
+      "sha256": "1676e7026c1822648c33ca24e1006e5623876a29ff8c74784706bebf92e8c6ab"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-4-positive-full.png",
+      "size": 111797,
+      "sha256": "7d0ce75f339979576074c564fa4523271955877a909d1779c52218b5910951c8"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-1-positive-full.png",
+      "size": 111395,
+      "sha256": "147f78d0c44acd8b87a3f8743da6860a89cb77ac35babae03693bd044cb38fa3"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-rs-gen-next-segment-test-0-positive-full.png",
+      "size": 109413,
+      "sha256": "826b9d3c9c9459b0df66363ea6dcf8dbcac5586f2b36980708428bca263fb5cf"
+    }
+  ]
 }

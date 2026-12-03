@@ -1,0 +1,106 @@
+{
+  "kind": "timelearner_new_compiler_scientific_gate_declaration",
+  "control": {
+    "control_commit": "c84bc301ac30bcdee7421bb3f9b926fc83a960b3",
+    "request_sha256": "bbea65fd5d8332709d27525b25ed1463fb049d35123f93f16993b9f86b6e3d0e",
+    "unit": "tl-Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+    "state": "MainPID=1785691\nActiveState=active\nSubState=running\nInvocationID=0160be37f5d0439d9891251bd537bb5e\n"
+  },
+  "request": {
+    "kind": "timelearner_finite_inhibition_scientific_job",
+    "schema_version": 1,
+    "operation": "gate",
+    "job_id": "Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+    "unit": "tl-Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+    "control_root": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2",
+    "registry_root": "/home/user/Nmsdk-experiments",
+    "actor": "/home/user/Nmsdk-experiments/operators/inhibition-launch-cd04b86193cd-20261203",
+    "actor_commit": "cd04b86193cd559f45dd337c1e461ed2a0338573",
+    "sdk_source": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/source",
+    "metadata_output": "/home/user/Nmsdk-experiments/readbacks/Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+    "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+    "primary_registry": "/home/user/Nmsdk-experiments/resource-reservations-disk2tb.sqlite3",
+    "case_ids": [
+      "Classic-Ns-Gen-off",
+      "Classic-Ns-Gen-next_segment",
+      "Classic-Ns-Gen-segment_ei",
+      "Classic-Ns-Gen-both",
+      "Classic-Ns-Preinh2_5-both",
+      "Classic-Rs-Gen-off",
+      "Classic-Rs-Gen-next_segment",
+      "Classic-Rs-Gen-segment_ei",
+      "Classic-Rs-Gen-both",
+      "Classic-Rs-Preinh2_5-both",
+      "Branch-Ns-Gen-off",
+      "Branch-Ns-Gen-next_segment",
+      "Branch-Ns-Gen-segment_ei",
+      "Branch-Ns-Gen-both",
+      "Branch-Ns-Preinh2_5-both",
+      "Branch-Rs-Gen-off",
+      "Branch-Rs-Gen-next_segment",
+      "Branch-Rs-Gen-segment_ei",
+      "Branch-Rs-Gen-both",
+      "Branch-Rs-Preinh2_5-both"
+    ],
+    "controller_memory_bytes": 4294967296,
+    "native_memory_bytes": 8589934592,
+    "maximum_primary_bytes": 6442450944,
+    "minimum_primary_free_bytes": 34359738368,
+    "minimum_metadata_free_bytes": 34359738368,
+    "maximum_wall_seconds": 43200,
+    "native_wall_seconds": 36000,
+    "worker_sha256": "d54419e27be3a62a49f0c7f8d9cb3c763d7eb093c52c83c8e95fda189a0a978b",
+    "runtime_manifest": {
+      "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/NeuroModelerConsole-runtime.json",
+      "sha256": "fa37f0f3125ba07cdad37ca4f9fab24fe2cb6cf45db992646b3314e69dbd6951",
+      "size": 12578
+    },
+    "controller_module": {
+      "path": "/home/user/Nmsdk-experiments/operators/inhibition-launch-cd04b86193cd-20261203/Scripts/StructTrain/TimeLearner/linux_inhibition_scientific.py",
+      "sha256": "95f6812a01e17f25126fa86d3ef58b43efeb6c57c1f4914d269cb0eb7eff3564",
+      "size": 17091
+    },
+    "data_storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+    "purpose": "One scientific runtime gate for the newly built GCC11/Ubuntu22.04 runtime. Existing M40 gate binds a different runtime fingerprint and cannot be relabelled; required before remaining four Off conditions on Jump12. Exactly20 cold graphs plus8 unwired graphs plus32 real burst responses. Existing algorithm and lifecycle contracts not reopened.",
+    "existing_M40_gate_reused_as_new_runtime": false,
+    "new_scientific_Train": false,
+    "declared_Native_calls": 60
+  },
+  "execution": "completed",
+  "scope": "Exactly one new-runtime gate because compiler/binary runtime fingerprint changed; original M40 gate and general algorithm/lifecycle acceptance remain accepted",
+  "new_scientific_Train": false,
+  "validity": "valid",
+  "actual_closed_readback": {
+    "terminal.json": {
+      "all_Native_groups_closed": true,
+      "execution": "completed",
+      "full_history_audit_complete": false,
+      "operation": "gate",
+      "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1",
+      "primary_publication_complete": false,
+      "recognition_complete": false,
+      "result": {
+        "gate": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1/accepted-gate.json",
+          "sha256": "7263a2150fd7f7b984636fe6b43d76aa3d24afed8000e47ada924a415c6d2725",
+          "size": 27318
+        },
+        "native_calls": 60
+      },
+      "scientific_verdict": null,
+      "validity": "valid"
+    },
+    "progress.json": {
+      "elapsed_seconds": 505.2456079740077,
+      "phase": "response-Branch-Rs-Preinh2_5-both-unwired-1"
+    },
+    "owner.json": {
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+      "pid": 1785691,
+      "start_ticks": "695180423",
+      "unit": "tl-Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\n"
+  },
+  "primary_publication": "pending"
+}

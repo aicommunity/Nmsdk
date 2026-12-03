@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T16:25:46.011209+00:00",
+  "UTC": "2026-12-03T16:50:18.029136+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-both": {
@@ -238,7 +238,7 @@
       "model_unchanged_in_frozen_Test": true,
       "all_recognition_Native_groups_closed": true,
       "recognition_publication": "completed external full Train/audit/recognition primary",
-      "figures": "complete40 independent observations /80 Soma-LT sets; cache453 files double-read; selected visual review pending",
+      "figures": "complete40 observations /80 Soma-LT sets; cache453 files double-read; six selected PNGs visually accepted",
       "working_example_by_user_TP_TN_criterion": false,
       "independent_holdout": false,
       "external_primary": {
@@ -311,7 +311,7 @@
       ],
       "last_target_input_relative_seconds": 0.48,
       "target_response_timing": "early; no complete four-pulse recognition claim",
-      "figures": "complete40 independent observations /80 Soma-LT sets; cache453 files double-read; selected visual review pending",
+      "figures": "complete40 observations /80 Soma-LT sets; cache453 files double-read; six selected PNGs visually accepted",
       "external_primary": {
         "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
         "bytes": 18448,
@@ -372,7 +372,8 @@
         "sha256": "749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3"
       },
       "recognition_publication": "completed external full Train/audit/recognition primary",
-      "figures": "pending independent reader of this new16 observation source"
+      "figures": "complete32 independent observations /64 Soma-LT sets; cache364 files double-read; selected visual review pending",
+      "figures_evidence": "Inhibition32IndependentReaderAndFigures-20261203.json"
     },
     "Branch-Rs-Gen-segment_ei": {
       "job_sha256": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
@@ -434,7 +435,8 @@
         "sha256": "05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86"
       },
       "recognition_publication": "completed external full Train/audit/recognition primary",
-      "figures": "pending independent reader of this new16 observation source"
+      "figures": "complete32 independent observations /64 Soma-LT sets; cache364 files double-read; selected visual review pending",
+      "figures_evidence": "Inhibition32IndependentReaderAndFigures-20261203.json"
     },
     "Classic-Rs-Gen-both": {
       "job_sha256": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
@@ -484,6 +486,76 @@
       "independent_holdout": false,
       "recognition_publication": "pending full external primary",
       "figures": "pending"
+    },
+    "Classic-Rs-Gen-next_segment": {
+      "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/confirmation8/separateTest8 on admitted Jump12 H1 runtime",
+      "scientific_verdict": null,
+      "worker": "M40",
+      "execution_job_id": "M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r2",
+      "controls_commit": "2398f06bac18fe21e8d3c0d45822bef5671f5e6f",
+      "request_sha256": "c59a36653746cc7b456ab3e74ecdefe25de4b317183dc55f785aa982b26e1b0c",
+      "prior_preparation_attempt": {
+        "job_id": "M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r1",
+        "controls_commit": "a575cf5ce48f0e1cc0b5230e60361c4a3f3beea5",
+        "new_Train_started": false,
+        "reason": "controller MemoryMax12GiB disagreed with declared4GiB; separately contained Native8"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 6.4522269712761045,
+        "phase": "train-Classic-Rs-Gen-next_segment"
+      },
+      "last_verified_owner": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 1598513,
+        "start_ticks": "537983337",
+        "unit": "tl-M40-inhibition-Classic-Rs-Gen-nextseg-20261203-r2"
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00",
+      "full_history_audit_complete": false,
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "94fb1b2d0992698dcc104626e10c45ba2742eb205e66280ee7664ecb272d4aa0",
+      "full_primary_audit": "passed independently on Elder",
+      "full_primary_audit_job_id": "Elder-inhibition-ClassicRs-NextSeg-retained-full-audit-20261203-r1",
+      "full_primary_audit_record": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicRs-NextSeg-retained-full-audit-20261203-r1/full-primary-audit.json",
+        "sha256": "b0ff7ba491187c2ccbe1ea9f8858a2dbffe04b8a7359dae3bdc42fa237854efb",
+        "size": 42738
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicRs-NextSeg-retained-recognition-20261203-r1",
+      "recognition_controls_commit": "b3d391aea1697f7cdc4bab2380544d8112b6e6f0",
+      "recognition_request_sha256": "ee57c479fe8b02fb897fc9b897fb1482d0a02c2d946ae2ef3ccad847f9e5b520",
+      "calibration": "candidate actually confirmed",
+      "Test_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 0.006316451047820193,
+      "recognition_model_revision": "fd3a7369366332d177cec5ae712dc19a79c1dc0d05ff31032dc2e99d346ad842",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": true,
+      "independent_holdout": false,
+      "target_spike_times_relative_seconds": [
+        0.4895
+      ],
+      "last_target_input_relative_seconds": 0.48,
+      "target_response_timing": "one target output9.5ms after the last input; no early target outputs in this Test",
+      "recognition_publication": "pending full external primary",
+      "figures": "pending"
     }
   },
   "protocol": "historical_same_matrix; reset_per_trial; complete2s windows",
@@ -493,5 +565,5 @@
   "remaining_publication_and_figures": true,
   "whole_plan_complete": false,
   "scientific_verdict": null,
-  "completed_models": 9
+  "completed_models": 10
 }

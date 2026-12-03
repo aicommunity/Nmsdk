@@ -10,8 +10,10 @@
 [Источники и визуальная проверка](Actual80IndependentReadersAndFigures-20261203.json).
 На новом runtime .12 приняты12/12 нативных проверок и4/4 проверки корпуса;
 на нём завершён Test сохранённой модели без повторного Train. Блок торможения
-имеет девять завершённых оценок; [новые результаты SegEI/PSI](InhibitionSegEIAndPSIProgress-20261203.ru.md)
+имеет десять завершённых оценок; [новые результаты SegEI/PSI](InhibitionSegEIAndPSIProgress-20261203.ru.md)
 сохраняют ранние ответы, NonSeparable и незавершённое обучение раздельно.
+Новый [Classic/Rs/NextSeg](ClassicRsNextSegScientificResult-20261203.ru.md)
+даёт1 TP/2 FP/5 TN и один целевой выход после последнего импульса.
 Датированные состояния ниже сохраняются как история; актуальный остаток —
 в [ведомости выполнения](FiniteCompletionExecution-20261203.ru.md).
 
