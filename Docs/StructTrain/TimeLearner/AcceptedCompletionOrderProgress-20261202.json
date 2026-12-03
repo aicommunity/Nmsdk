@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T02:49:11.737126+00:00",
+  "UTC": "2026-12-03T03:18:32.486177+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -16,7 +16,15 @@
     "remaining": "L8: large real Console Train and actual frozen Test",
     "console_live_write_refusal_part_accepted": true,
     "finite_remainder": "FiniteAlgorithmLifecycleRemainder-20261203.json",
-    "specific_remaining_acceptance_list_frozen": true
+    "specific_remaining_acceptance_list_frozen": true,
+    "original16_contracts_scope_unchanged": true,
+    "new_mode_specific_open_findings": [
+      {
+        "id": "A8-H1",
+        "state": "runtime_defect_reproduced_fix_pending",
+        "record": "MixedInhibitionOwnershipGap-20261203.json"
+      }
+    ]
   },
   "completed_now": [
     "finite native15 and R6 native18/Python5 archives independently restored",
@@ -95,7 +103,9 @@
     "FrozenIndependentEvidenceCredit-20261203.json",
     "ClassicNs27IndependentRestoration-20261203.json",
     "RetainedFast3MetadataCloseout-20261203.json",
-    "AsymRm11SourceDependencyReview-20261203.json"
+    "AsymRm11SourceDependencyReview-20261203.json",
+    "LegacyMatrix333Inventory-20261203.json",
+    "MixedInhibitionOwnershipGap-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -222,6 +232,43 @@
       "retired_now": 0,
       "cpp_defect_claimed": false,
       "new_Native_calls": 0
+    },
+    "legacy_matrix_inventory": {
+      "record": "LegacyMatrix333Inventory-20261203.json",
+      "cases": 333,
+      "waves": 48,
+      "declared480ms": 93,
+      "other_durations": 240,
+      "new_Native_calls": 0
+    },
+    "A8_H1_baseline": {
+      "runtime_defect_reproduced": true,
+      "graph": {
+        "nextseg_after": 43000000,
+        "nextseg_before": 20000000,
+        "required_nextseg_after": 20000000,
+        "required_segei_after": 21500000,
+        "segei_after": 21500000,
+        "segei_before": 43000000,
+        "tip_after": 43000000,
+        "tip_before": 86000000
+      },
+      "archive_members": 224,
+      "expanded_bytes": 55930750,
+      "archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3228,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/31/3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+        "schema_version": 2,
+        "sha256": "3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "scientific_Train_added": false,
+      "implementation_fixed": false
     }
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"

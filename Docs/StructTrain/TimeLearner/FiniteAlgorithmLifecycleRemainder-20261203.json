@@ -61,5 +61,17 @@
     "Native_process": "    PID    PPID     ELAPSED %CPU   RSS COMMAND\n 864357    1426    09:52:16  108 1810896 /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole --app-ini /home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime/NeuroModelerConsole.ini --timelearner-train /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train-job.json --timelearner-output /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/native --timelearner-capture-directory /home/user/Nmsdk-experiments/readbacks/classic-rs-cold32-snapshot-r6-jump12-20261202/train/process\n",
     "source_or_runtime_changed": false,
     "new_Train_started": false
-  }
+  },
+  "mode_specific_followup_findings": [
+    {
+      "ID": "A8-H1",
+      "source_review": "MixedInhibitionOwnershipGap-20261203.json",
+      "status": "runtime defect reproduced; per-rule ownership fix and12 targeted checks pending",
+      "native_new_cases": 8,
+      "existing_targeted_regressions": 4,
+      "unaffected_scientific_reruns_required": false,
+      "state": "runtime defect reproduced; per-rule ownership fix and12 targeted checks pending"
+    }
+  ],
+  "latest_mode_review_UTC": "2026-12-03T03:18:32.486177+00:00"
 }

@@ -1,0 +1,178 @@
+{
+  "kind": "timelearner_H1_native_baseline_evidence_archive_declaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_bounded_H1_baseline_primary_archive",
+    "schema_version": 1,
+    "job_id": "m40-h1-baseline-evidence-archive-20261203",
+    "unit": "timelearner-m40-h1-baseline-evidence-archive-20261203",
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "home_output": "/home/user/TimeLearnerCadenceOutputs/m40-h1-baseline-evidence-archive-20261203",
+    "build_jobs": [
+      "m40-h1-mixed-inhibition-baseline-build-20261203",
+      "m40-h1-mixed-inhibition-baseline-build-20261203-r2",
+      "m40-h1-mixed-inhibition-baseline-build-20261203-r3",
+      "m40-h1-mixed-inhibition-baseline-build-20261203-r4",
+      "m40-h1-mixed-inhibition-baseline-build-20261203-r5",
+      "m40-h1-mixed-inhibition-baseline-build-20261203-r6"
+    ],
+    "native_jobs": [
+      "m40-h1-mixed-inhibition-baseline-native-20261203",
+      "m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+      "m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+      "m40-h1-mixed-inhibition-baseline-native-20261203-r4"
+    ],
+    "closed_controller_PIDs": [
+      875025,
+      876393,
+      884949,
+      886569,
+      892341,
+      902121,
+      881844,
+      889297,
+      895712,
+      905329
+    ],
+    "accepted_native_job": "m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+    "accepted_values": {
+      "nextseg_after": 43000000,
+      "nextseg_before": 20000000,
+      "required_nextseg_after": 20000000,
+      "required_segei_after": 21500000,
+      "segei_after": 21500000,
+      "segei_before": 43000000,
+      "tip_after": 43000000,
+      "tip_before": 86000000
+    },
+    "accepted_values_file": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native/Branch_2000_N1_h1_branch_fixed_nextseg_actual_resistances.json",
+      "sha256": "a18be39317afea801618ae8f69c814337d677145a9e7259376c740d1dd7db1ae",
+      "size": 258
+    },
+    "compiled_executable": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r6/Test_PulseLib_StorageComponents",
+      "sha256": "49845bf0127e44c780d5990277ebb8fa52ba1256f4ebfa457e4d1d9b7ce0fc35",
+      "size": 52208184
+    },
+    "source_fixture": {
+      "path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129/Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+      "size": 572073,
+      "sha256": "a8179b06b13990267b150de328bc4b990be49c1fd095e81a83e0a5d6c4ea9db1"
+    },
+    "source_sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+    "source_equivalence_sha256": "afdcc78a184fb502ce7a36d97e7aab83c30e3578c72ece58e9b3e3e1866a6d6e",
+    "minimum_base_free_bytes": 8589934592,
+    "minimum_home_free_bytes": 34359738368,
+    "maximum_home_output_bytes": 2147483648,
+    "maximum_selected_expanded_bytes": 268435456,
+    "new_Native_model_runs": 0,
+    "worker_sha256": "740a5643d30c86cff1ba75dc4dd6960aed87845242c97a66ca47eac4b279bd9b"
+  },
+  "dispatch": {
+    "control_commit": "6c09e3ab0b885c3437c6a8d3cbf2f9a44820335c",
+    "request_sha256": "fe28aa2801db9f1f7d40c58d3824e0b5dda0e0012b61282c6992530c8dc41cca",
+    "unit": "timelearner-m40-h1-baseline-evidence-archive-20261203",
+    "state": "MainPID=912949\nActiveState=active\nSubState=running\nInvocationID=2a2f84b44d90479c9f54546207ef61a4\n"
+  },
+  "state": "published_and_all_objects_byte_verified",
+  "scientific_verdict": null,
+  "actual_readback": {
+    "terminal": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3228,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/31/3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+        "schema_version": 2,
+        "sha256": "3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 55930750,
+      "members": 224,
+      "new_Native_model_runs": 0,
+      "runtime_defect_reproduced": true,
+      "scientific_verdict": null,
+      "validity": "selected_primary_bytes_and_closed_groups_verified"
+    },
+    "catalogue": {
+      "accepted_native_job": "m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+      "actual_values": {
+        "nextseg_after": 43000000,
+        "nextseg_before": 20000000,
+        "required_nextseg_after": 20000000,
+        "required_segei_after": 21500000,
+        "segei_after": 21500000,
+        "segei_before": 43000000,
+        "tip_after": 43000000,
+        "tip_before": 86000000
+      },
+      "all_diagnostic_attempts_and_failures_retained": true,
+      "control_git": {
+        "m40-h1-mixed-inhibition-baseline-build-20261203": "5e81492e8e86786c4d40462a832672b7e6809e1c",
+        "m40-h1-mixed-inhibition-baseline-build-20261203-r2": "52c598a68b6bed5ac7fa64af48bf907416d269b6",
+        "m40-h1-mixed-inhibition-baseline-build-20261203-r3": "0f3e03830878f3885b81e5c9812ee85c3190e4e6",
+        "m40-h1-mixed-inhibition-baseline-build-20261203-r4": "1bacbf2fca6bcd5b991490dc686d87c47d982a77",
+        "m40-h1-mixed-inhibition-baseline-build-20261203-r5": "0025dbb48f40caa8acf8a2f89ca65658db2000ea",
+        "m40-h1-mixed-inhibition-baseline-build-20261203-r6": "55a30bf3bac4e36e2dff3d09d012e8fb00038354",
+        "m40-h1-mixed-inhibition-baseline-native-20261203": "5d893f2e9df207d24216855dc7d2ab3e0c9cd70d",
+        "m40-h1-mixed-inhibition-baseline-native-20261203-r2": "98677afd8f5a2192cd478396f1278ebfadb8b77f",
+        "m40-h1-mixed-inhibition-baseline-native-20261203-r3": "e4b11d2a550ad844c91978798d4fde8f43afbf6f",
+        "m40-h1-mixed-inhibition-baseline-native-20261203-r4": "f7760df61979e1ceeb377ef7d7e50e5dd4939a69"
+      },
+      "expanded_bytes": 55930750,
+      "kind": "timelearner_H1_native_baseline_primary",
+      "members": 224,
+      "new_Native_model_runs": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 46163,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/78/78d49ea7a60e13032fe227dac4182f85f8ac4599eb24b25c9d1e4330ca79977f",
+          "schema_version": 2,
+          "sha256": "78d49ea7a60e13032fe227dac4182f85f8ac4599eb24b25c9d1e4330ca79977f",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 11765564,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/bc/bc945d75f246499b052a242c21c390d85e14493cc5a08034a7e9fc5ebf72468c",
+          "schema_version": 2,
+          "sha256": "bc945d75f246499b052a242c21c390d85e14493cc5a08034a7e9fc5ebf72468c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "runtime_defect_reproduced": true,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "selected_sources": "All immutable controls/Git bundles/readbacks and complete native/process outputs; one accepted diagnostic executable. Original SDK libraries remain external original runtime inputs identified by captured hashes; auxiliary test-events-log debug caches are not duplicated.",
+      "source_scope": "Frozen b977/0d SDK;5 production files and4 exact function bodies equal AFF. Source equivalence and full original fixture retained."
+    },
+    "verified_objects": {
+      "bundle.json": {
+        "sha256": "78d49ea7a60e13032fe227dac4182f85f8ac4599eb24b25c9d1e4330ca79977f",
+        "bytes": 46163
+      },
+      "primary.tar.xz": {
+        "sha256": "bc945d75f246499b052a242c21c390d85e14493cc5a08034a7e9fc5ebf72468c",
+        "bytes": 11765564
+      }
+    },
+    "all_byte_hashes_verified": true
+  }
+}
