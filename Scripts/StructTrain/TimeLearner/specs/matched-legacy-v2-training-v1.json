@@ -1,0 +1,987 @@
+{
+  "kind": "timelearner_matched_legacy_native_training_basis",
+  "schema_version": 1,
+  "common_frequency_hz": 2000,
+  "common_model_budget_seconds": 160.0,
+  "common_wall_budget_seconds": 1800.0,
+  "calculate_mode": 0,
+  "effective_model_binding": "shared legacy storage factory and real prestimulus DescribeNativeLearnerModel",
+  "resistance_envelope": "Ns fixed86Mohm; Rs effective legacy per-input bounds read before adoption; reference input remains fixed",
+  "cases": {
+    "Classic-Ns": {
+      "configuration": {
+        "base_schema_version": 1,
+        "composite_measurement": {
+          "attempt_limits": {
+            "maximum_groups": 512,
+            "maximum_native_probes": 3072,
+            "maximum_total_samples": 11074560
+          },
+          "candidate_window_policy": {
+            "coordinate_mode": "declared_native_frame_interval",
+            "inputs": [
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              }
+            ],
+            "maximum_feature_terms": 4096,
+            "policy_id": "declared-native-envelope-window-v2",
+            "proposals_per_logical_request": 1,
+            "schema_version": 2,
+            "seed_rule": "immutable_reference_full_before"
+          },
+          "context_policy": {
+            "baseline_absolute": 1e-12,
+            "comparison_radius_ticks": 1,
+            "influence_absolute": 1e-06,
+            "influence_relative": 0.0,
+            "maximum_native_probes": 6,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "repeatability_relative": 0.0,
+            "schema_version": 1,
+            "time_comparison_tolerance": 1e-10
+          },
+          "geometry_policy": {
+            "maximum_inputs": 4,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "schema_version": 1
+          },
+          "maximum_group_model_seconds": 20.0,
+          "maximum_group_wall_seconds": 1800.0,
+          "maximum_total_primary_bytes": 536870912,
+          "method_id": "declared-window-basin-necessity-v1",
+          "schema_version": 2
+        },
+        "duration": 1.8,
+        "invalid_measurement_recovery": "advance_rejected_candidate_window",
+        "kind": "timelearner_native_cold_configuration",
+        "maximum_invalid_reference_probes": 0,
+        "maximum_model_seconds": 160.0,
+        "maximum_reference_probes": 8,
+        "maximum_sample_gap": 0.0005,
+        "maximum_samples": 3605,
+        "maximum_wall_seconds": 1800.0,
+        "minimum_amplitude": 1e-06,
+        "model": {
+          "allocated_cable_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": false,
+          "configured_minimum_resistance": 0.0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100.0,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000.0,
+          "neuron_class": "NSPNeuronGen",
+          "neuron_structure_mode": 2,
+          "normalization": "N0",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "peak_selection": "isolated_window",
+        "protocol_revision": "matched-Rs-frequency-cap8-v1",
+        "record_spikes": false,
+        "run_id": "matched-legacy-V2/Classic-Ns/late-bound-role",
+        "sample_id": "phasea-target",
+        "schema_version": 9,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0.0,
+            "sync": 0.02
+          }
+        },
+        "stimulus_profile": {
+          "amplitude": 1.0,
+          "frequency_deviation": 0.0,
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "pulse_length": 0.001,
+          "use_pattern_output": false,
+          "use_transit_signal": false
+        },
+        "terminal_base_schema_version": 8,
+        "terminal_selection": {
+          "maximum_wall_seconds": 30.0,
+          "schema_version": 1
+        },
+        "windows": [
+          {
+            "begin": 0.009,
+            "end": 0.05
+          },
+          {
+            "begin": 0.089,
+            "end": 0.13
+          },
+          {
+            "begin": 0.249,
+            "end": 0.29
+          },
+          {
+            "begin": 0.489,
+            "end": 0.53
+          }
+        ]
+      },
+      "source_job": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1/train-job.json",
+      "source_job_sha256": "fe081fce74e50cba5047ca2e840522b2e102a004828f15c822116930daa7b116",
+      "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1"
+    },
+    "Classic-Rs": {
+      "configuration": {
+        "base_schema_version": 1,
+        "composite_measurement": {
+          "attempt_limits": {
+            "maximum_groups": 512,
+            "maximum_native_probes": 3072,
+            "maximum_total_samples": 11074560
+          },
+          "candidate_window_policy": {
+            "coordinate_mode": "declared_native_frame_interval",
+            "inputs": [
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              }
+            ],
+            "maximum_feature_terms": 4096,
+            "policy_id": "declared-native-envelope-window-v2",
+            "proposals_per_logical_request": 1,
+            "schema_version": 2,
+            "seed_rule": "immutable_reference_full_before"
+          },
+          "context_policy": {
+            "baseline_absolute": 1e-12,
+            "comparison_radius_ticks": 1,
+            "influence_absolute": 1e-06,
+            "influence_relative": 0.0,
+            "maximum_native_probes": 6,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "repeatability_relative": 0.0,
+            "schema_version": 1,
+            "time_comparison_tolerance": 1e-10
+          },
+          "geometry_policy": {
+            "maximum_inputs": 4,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "schema_version": 1
+          },
+          "maximum_group_model_seconds": 20.0,
+          "maximum_group_wall_seconds": 1800.0,
+          "maximum_total_primary_bytes": 536870912,
+          "method_id": "declared-window-basin-necessity-v1",
+          "schema_version": 2
+        },
+        "duration": 1.8,
+        "invalid_measurement_recovery": "advance_rejected_candidate_window",
+        "kind": "timelearner_native_cold_configuration",
+        "maximum_invalid_reference_probes": 0,
+        "maximum_model_seconds": 160.0,
+        "maximum_reference_probes": 8,
+        "maximum_sample_gap": 0.0005,
+        "maximum_samples": 3605,
+        "maximum_wall_seconds": 1800.0,
+        "minimum_amplitude": 1e-06,
+        "model": {
+          "allocated_cable_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": false,
+          "configured_minimum_resistance": 0.0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100.0,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000.0,
+          "neuron_class": "NSPNeuronGen",
+          "neuron_structure_mode": 2,
+          "normalization": "N1",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "peak_selection": "isolated_window",
+        "protocol_revision": "matched-Rs-frequency-cap8-v1",
+        "record_spikes": false,
+        "run_id": "matched-legacy-V2/Classic-Rs/late-bound-role",
+        "sample_id": "phasea-target",
+        "schema_version": 9,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0.0,
+            "sync": 0.02
+          }
+        },
+        "stimulus_profile": {
+          "amplitude": 1.0,
+          "frequency_deviation": 0.0,
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "pulse_length": 0.001,
+          "use_pattern_output": false,
+          "use_transit_signal": false
+        },
+        "terminal_base_schema_version": 8,
+        "terminal_selection": {
+          "maximum_wall_seconds": 30.0,
+          "schema_version": 1
+        },
+        "windows": [
+          {
+            "begin": 0.009,
+            "end": 0.05
+          },
+          {
+            "begin": 0.089,
+            "end": 0.13
+          },
+          {
+            "begin": 0.249,
+            "end": 0.29
+          },
+          {
+            "begin": 0.489,
+            "end": 0.53
+          }
+        ]
+      },
+      "source_job": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1/train-job.json",
+      "source_job_sha256": "d483d201d9825ba333cd538e9984b6b37a5fe1bb62e04856ec75a1c5b4a680a3",
+      "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1"
+    },
+    "Branch-Ns": {
+      "configuration": {
+        "base_schema_version": 1,
+        "composite_measurement": {
+          "attempt_limits": {
+            "maximum_groups": 512,
+            "maximum_native_probes": 3072,
+            "maximum_total_samples": 11074560
+          },
+          "candidate_window_policy": {
+            "coordinate_mode": "declared_native_frame_interval",
+            "inputs": [
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              }
+            ],
+            "maximum_feature_terms": 4096,
+            "policy_id": "declared-native-envelope-window-v2",
+            "proposals_per_logical_request": 1,
+            "schema_version": 2,
+            "seed_rule": "immutable_reference_full_before"
+          },
+          "context_policy": {
+            "baseline_absolute": 1e-12,
+            "comparison_radius_ticks": 1,
+            "influence_absolute": 1e-06,
+            "influence_relative": 0.0,
+            "maximum_native_probes": 6,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "repeatability_relative": 0.0,
+            "schema_version": 1,
+            "time_comparison_tolerance": 1e-10
+          },
+          "geometry_policy": {
+            "maximum_inputs": 4,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "schema_version": 1
+          },
+          "maximum_group_model_seconds": 20.0,
+          "maximum_group_wall_seconds": 1800.0,
+          "maximum_total_primary_bytes": 536870912,
+          "method_id": "declared-window-basin-necessity-v1",
+          "schema_version": 2
+        },
+        "duration": 1.8,
+        "invalid_measurement_recovery": "advance_rejected_candidate_window",
+        "kind": "timelearner_native_cold_configuration",
+        "maximum_invalid_reference_probes": 0,
+        "maximum_model_seconds": 160.0,
+        "maximum_reference_probes": 8,
+        "maximum_sample_gap": 0.0005,
+        "maximum_samples": 3605,
+        "maximum_wall_seconds": 1800.0,
+        "minimum_amplitude": 1e-06,
+        "model": {
+          "allocated_cable_lengths": [
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": true,
+          "configured_minimum_resistance": 0.0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100.0,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000.0,
+          "neuron_class": "NSPNeuronGen",
+          "neuron_structure_mode": 2,
+          "normalization": "N0",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "peak_selection": "isolated_window",
+        "protocol_revision": "matched-Rs-frequency-cap8-v1",
+        "record_spikes": false,
+        "run_id": "matched-legacy-V2/Branch-Ns/late-bound-role",
+        "sample_id": "phasea-target",
+        "schema_version": 9,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0.0,
+            "sync": 0.02
+          }
+        },
+        "stimulus_profile": {
+          "amplitude": 1.0,
+          "frequency_deviation": 0.0,
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "pulse_length": 0.001,
+          "use_pattern_output": false,
+          "use_transit_signal": false
+        },
+        "terminal_base_schema_version": 8,
+        "terminal_selection": {
+          "maximum_wall_seconds": 30.0,
+          "schema_version": 1
+        },
+        "windows": [
+          {
+            "begin": 0.009,
+            "end": 0.05
+          },
+          {
+            "begin": 0.089,
+            "end": 0.13
+          },
+          {
+            "begin": 0.249,
+            "end": 0.29
+          },
+          {
+            "begin": 0.489,
+            "end": 0.53
+          }
+        ]
+      },
+      "source_job": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Ns-Gen-off-20261203-r1/train-job.json",
+      "source_job_sha256": "153e96429befdd28a5607346dd51da12a7d18b42ecfecbad2cfba1228e59634c",
+      "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1"
+    },
+    "Branch-Rs": {
+      "configuration": {
+        "base_schema_version": 1,
+        "composite_measurement": {
+          "attempt_limits": {
+            "maximum_groups": 512,
+            "maximum_native_probes": 3072,
+            "maximum_total_samples": 11074560
+          },
+          "candidate_window_policy": {
+            "coordinate_mode": "declared_native_frame_interval",
+            "inputs": [
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              },
+              {
+                "base_left_guard_frames": 0,
+                "base_right_guard_frames": 0,
+                "capacitance_change_guard_frames": 0,
+                "delay_frames_per_segment": 0,
+                "hard_first_frame": 0,
+                "hard_last_frame": 3600,
+                "length_guard_frames": 0,
+                "maximum_window_frames": 3601,
+                "resistance_change_guard_frames": 0,
+                "synapse_count_guard_frames": 0
+              }
+            ],
+            "maximum_feature_terms": 4096,
+            "policy_id": "declared-native-envelope-window-v2",
+            "proposals_per_logical_request": 1,
+            "schema_version": 2,
+            "seed_rule": "immutable_reference_full_before"
+          },
+          "context_policy": {
+            "baseline_absolute": 1e-12,
+            "comparison_radius_ticks": 1,
+            "influence_absolute": 1e-06,
+            "influence_relative": 0.0,
+            "maximum_native_probes": 6,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "repeatability_relative": 0.0,
+            "schema_version": 1,
+            "time_comparison_tolerance": 1e-10
+          },
+          "geometry_policy": {
+            "maximum_inputs": 4,
+            "maximum_samples": 3605,
+            "maximum_total_samples": 21630,
+            "repeatability_absolute": 1e-10,
+            "schema_version": 1
+          },
+          "maximum_group_model_seconds": 20.0,
+          "maximum_group_wall_seconds": 1800.0,
+          "maximum_total_primary_bytes": 536870912,
+          "method_id": "declared-window-basin-necessity-v1",
+          "schema_version": 2
+        },
+        "duration": 1.8,
+        "invalid_measurement_recovery": "advance_rejected_candidate_window",
+        "kind": "timelearner_native_cold_configuration",
+        "maximum_invalid_reference_probes": 0,
+        "maximum_model_seconds": 160.0,
+        "maximum_reference_probes": 8,
+        "maximum_sample_gap": 0.0005,
+        "maximum_samples": 3605,
+        "maximum_wall_seconds": 1800.0,
+        "minimum_amplitude": 1e-06,
+        "model": {
+          "allocated_cable_lengths": [
+            1
+          ],
+          "allow_muted_input_baseline": false,
+          "branch": true,
+          "configured_minimum_resistance": 0.0,
+          "dataset_class": "NDatasetMatrix",
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "inhibition": [],
+          "initial_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "initial_threshold": 100.0,
+          "inputs": [
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            },
+            {
+              "attachment": 1,
+              "resistance": 86000000.0,
+              "synapses": 1
+            }
+          ],
+          "maximum_cable_length": 256,
+          "maximum_resistance_ratio": 1000.0,
+          "neuron_class": "NSPNeuronGen",
+          "neuron_structure_mode": 2,
+          "normalization": "N1",
+          "preserve_allocated_cable": false,
+          "scale_inhibition_with_input": true,
+          "schema_version": 2
+        },
+        "peak_selection": "isolated_window",
+        "protocol_revision": "matched-Rs-frequency-cap8-v1",
+        "record_spikes": false,
+        "run_id": "matched-legacy-V2/Branch-Rs/late-bound-role",
+        "sample_id": "phasea-target",
+        "schema_version": 9,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 1000000.0,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000.0,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000.0,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0.0,
+            "sync": 0.02
+          }
+        },
+        "stimulus_profile": {
+          "amplitude": 1.0,
+          "frequency_deviation": 0.0,
+          "frequency_hz": 2000,
+          "generator_class": "NPulseGeneratorTransit",
+          "pulse_length": 0.001,
+          "use_pattern_output": false,
+          "use_transit_signal": false
+        },
+        "terminal_base_schema_version": 8,
+        "terminal_selection": {
+          "maximum_wall_seconds": 30.0,
+          "schema_version": 1
+        },
+        "windows": [
+          {
+            "begin": 0.009,
+            "end": 0.05
+          },
+          {
+            "begin": 0.089,
+            "end": 0.13
+          },
+          {
+            "begin": 0.249,
+            "end": 0.29
+          },
+          {
+            "begin": 0.489,
+            "end": 0.53
+          }
+        ]
+      },
+      "source_job": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Rs-Gen-off-20261203-r1/train-job.json",
+      "source_job_sha256": "116bae14cd826d425751e9675fa169138d2f8b3a402cbaca10b66dfbad2b14e4",
+      "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1"
+    }
+  },
+  "scientific_Train_already_started": false
+}
