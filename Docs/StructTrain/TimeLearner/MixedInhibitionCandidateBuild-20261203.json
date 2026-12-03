@@ -1,0 +1,36 @@
+{
+  "kind": "timelearner_H1_candidate_windows_SDK_build",
+  "schema_version": 1,
+  "job_id": "win14-h1-inhibition-sdk-20261203",
+  "source_commits": {
+    ".": "1483961e002ddcfb8b5349a749645b2b0f541e25",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+    "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "Libraries/Nmsdk-PulseLib": "5d8c8e34050052cb247f117f5f98afe839702908",
+    "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+    "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+    "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+    "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9"
+  },
+  "dispatch": {
+    "launch_control_commit": "9130559a9d009bbc0f083695c101e84cb5468540",
+    "worker_control_commit": "eba8ab451104ce21faf5a574e983051005bfc7a8",
+    "request_sha256": "bd58fe693ba060eb6ac8da23e814a51dccef97960e770326afbe97ce18ea5db4",
+    "task": {
+      "task_name": "TimeLearner-win14-h1-inhibition-sdk-20261203",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\requests\\win14-h1-inhibition-sdk-20261203\\worker.py\"",
+      "instance_guid": "{976CFE4F-724B-4106-828B-3A4AF20E876D}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    },
+    "new_Native_runs": 0
+  },
+  "state": "dispatched_build_only",
+  "native_acceptance": "pending12 cases plus corpus reader",
+  "preparation_failures": [
+    "Nonexistent C:/Python313/python.exe; no directory or task created.",
+    "Requested starter absent from old actor projection; frozen worker restored but no task created. Same unchanged worker then launched with production starter retained in a separate immutable launch Git."
+  ],
+  "scientific_verdict": null
+}

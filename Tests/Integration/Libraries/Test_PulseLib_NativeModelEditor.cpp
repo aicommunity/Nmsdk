@@ -7425,6 +7425,37 @@ TEST(NativeInhibitionOwnership,MixedPolicyRoundtrip)
     auto restoredNeuron=dynamic_pointer_cast<NPulseNeuron>(NmsdkTools::ImportModelArchive(archive,core.storage,core.environment,"h1-native-model-roundtrip-v1",ports));ASSERT_TRUE(restoredNeuron);
     EXPECT_EQ(NmsdkTools::IdentifyModel(restoredNeuron,ports),expected);
     auto rebased=DecodeNativeModelSpec(wire);for(std::size_t i=0;i<values.size();++i)rebased.inputs[i]={values[i].length,values[i].synapses,values[i].resistance};
+    // These are private physical converter calls, not fabricated completed
+    // training packages. Recognition's explicit preserve_source contract is
+    // different from a subsequent Solo Rs edit, including after PostTune.
+    for(bool postTune:{false,true}) {
+        struct PrivateChildren {
+            UEPtr<NPulseNeuron> neuron;UEPtr<NDatasetMatrix> dataset;
+            ~PrivateChildren(){if(neuron){neuron->BreakLinks();neuron->GetStorage()->ReturnObject(neuron);}
+                if(dataset){dataset->BreakLinks();dataset->GetStorage()->ReturnObject(dataset);}}
+        } copy;
+        copy.dataset=dynamic_pointer_cast<NDatasetMatrix>(NmsdkTools::ImportDatasetSnapshot(datasetSnapshot,core.storage,core.environment));ASSERT_TRUE(copy.dataset);
+        auto source=copy.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+        NmsdkTools::ModelBoundarySources boundary{{&source->Output,"burst"}};
+        copy.neuron=dynamic_pointer_cast<NPulseNeuron>(NmsdkTools::ImportModelArchive(archive,core.storage,core.environment,"h1-native-model-roundtrip-v1",boundary));ASSERT_TRUE(copy.neuron);
+        ConfiguredNativeTraining configuration;configuration.model=rebased;
+        NativeRecognitionSpec recognition;
+        if(postTune) {
+            NativePostTuneSpec post;post.mode=NativePostTuneMode::FlatLastR;
+            post.sourceModelRevision=expected["sha256"].toString().toStdString();post.canonicalLast=30.e6;
+            post.resistanceBounds.assign(values.size(),{1.e6,1.e12});recognition.postTune=post;
+        }
+        else {recognition.mode=RecognitionConversionMode::HistoricalBranchN1;recognition.resistanceBounds.assign(values.size(),{1.e6,1.e12});}
+        auto current=values;const auto converted=detail::ApplyNativeRecognitionConversion(
+            QJsonObject{{"sha256",archive["sha256"]},{"model_revision",expected["sha256"]}},recognition,configuration,copy.neuron,copy.dataset,current,{1.,1.});
+        EXPECT_EQ(converted.record["inhibition_policy"],QJsonValue("preserve_source"));
+        EXPECT_DOUBLE_EQ(copy.neuron->GetComponentL<NPulseSynapseCommon>("Dendrite1_3.InhSynapse1",true)->Resistance.GetData(),20.e6);
+        EXPECT_DOUBLE_EQ(copy.neuron->GetComponentL<NPulseSynapseCommon>("Dendrite1_5.InhSynapse1",true)->Resistance.GetData(),values[0].resistance/2.);
+        EXPECT_DOUBLE_EQ(current[0].resistance,postTune?30.e6:values[0].resistance*2.);
+        const auto inspected=InspectNativePreparedChildren(rebased,copy.neuron,copy.dataset,{values[0].length,values[1].length});
+        EXPECT_EQ(inspected.status,NativeModelBuildStatus::Adopted)<<inspected.reason;
+        Artifact(rig.name+(postTune?"_private_post_tune.json":"_private_conversion.json"),QJsonDocument(converted.record).toJson());
+    }
     auto fresh=dynamic_pointer_cast<NNeuronTimeLearnerBranch>(core.storage->TakeObject("NNeuronTimeLearnerBranch"));ASSERT_TRUE(fresh);
     fresh->Name="MixedImportedOwner";fresh->SetGlobalTimeStep(2000);UEPtr<UContainer> node=fresh;ASSERT_NE(rig.model->AddComponent(node),ForbiddenId);
     const auto installed=fresh->InstallNativePreparedModel(rebased,restoredNeuron,restoredDataset,values);
