@@ -1,0 +1,62 @@
+{
+  "kind": "timelearner_H1_ExplicitPathAcceptance_declaration",
+  "schema_version": 1,
+  "job_id": "win14-h1-inhibition-acceptance-20261203-r4",
+  "request": {
+    "kind": "timelearner_bounded_H1_postbuild_acceptance",
+    "schema_version": 1,
+    "job_id": "win14-h1-inhibition-acceptance-20261203-r4",
+    "worker_root": "C:/Projects/TimeLearnerWorker",
+    "actor": "C:/Projects/TimeLearnerWorker/source-generated-catalogue-20261130",
+    "predecessor_job": "win14-h1-inhibition-sdk-20261203-r4",
+    "build_job": "sdk-h1-inhibition-build-20261203-r4",
+    "source_root": "C:/Projects/TimeLearnerWorker/source-h1-inhibition-20261203-r4",
+    "runtime_root": "C:/Projects/TimeLearnerWorker/runtime-h1-inhibition-20261203-r4",
+    "cmake_cache": "C:/Projects/TimeLearnerWorker/build-h1-inhibition-20261203-r4/CMakeCache.txt",
+    "source_commits": {
+      ".": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+      "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "Libraries/Nmsdk-PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    "expected_test_ids": [
+      "NativeInhibitionOwnership/ClassicRsBoth2000",
+      "NativeInhibitionOwnership/BranchRsBothFixedOverride2000",
+      "NativeInhibitionOwnership/BranchRsBothDefault2000",
+      "NativeInhibitionOwnership/BranchNsBoth2000",
+      "NativeInhibitionOwnership/BranchRsBoth20000",
+      "NativeInhibitionOwnership/BranchRsDelta1Priority2000",
+      "NativeInhibitionOwnership/BranchSharedBankConflictingPolicy",
+      "NativeInhibitionOwnership/MixedPolicyRoundtrip",
+      "NativeResistanceDomains/ClassicScaledInhibitionDomain",
+      "NativeResistanceDomains/BranchScaledInhibitionDomain",
+      "NativeModelBuilder/ClassicColdDeclaredInhibition",
+      "NativeModelBuilder/BranchColdDeclaredInhibition"
+    ],
+    "maximum_wait_seconds": 44000,
+    "worker_sha256": "7e5c8f800e68639988479c735e474e036b060ce117b65c0fc07f9d4edad3dc47",
+    "reader_sha256": "e9e71fa4a59eee61c53e19c7f03dd76928ee8ccbb2a5720c5fb60c0c3c2902f4",
+    "starter_sha256": "1b3b171a1dc5dddf4482d03ba0f2f372a792d225476612ae3ee7cc5132c6fe64",
+    "scientific_Train_added": false
+  },
+  "dispatch": {
+    "control_commit": "4df7c90d5fd767a222a13ab2192875d4d98351f4",
+    "request_sha256": "7cee23d882840f85b8b2c2978207307b01534c71f93e4baee1de676b0e298148",
+    "task": {
+      "task_name": "TimeLearner-win14-h1-inhibition-acceptance-20261203-r4",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\requests\\win14-h1-inhibition-acceptance-20261203-r4\\worker.py\"",
+      "instance_guid": "{4418331C-393D-4872-8BDA-306A18506F32}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    },
+    "native_tests_completed": 0
+  },
+  "state": "waiting_for_closed_predecessors",
+  "native_acceptance_passed": false,
+  "scientific_Train_added": false
+}

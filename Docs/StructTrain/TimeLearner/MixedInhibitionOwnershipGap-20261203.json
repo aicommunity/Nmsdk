@@ -2,7 +2,7 @@
   "kind": "timelearner_bounded_mixed_inhibition_ownership_gap",
   "schema_version": 1,
   "id": "A8-H1",
-  "state": "runtime_defect_reproduced_code_available_final_fixture_corrected_acceptance_queued",
+  "state": "runtime_defect_reproduced_code_available_explicit_path_build_running",
   "UTC": "2026-12-03T03:14:52.757026+00:00",
   "sources": [
     {
@@ -279,13 +279,41 @@
   },
   "implementation_available": true,
   "candidate_pulse_commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
-  "candidate_acceptance_declaration": "MixedInhibitionCorrectedFixtureAcceptance-20261203.json",
+  "candidate_acceptance_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
   "scope_boundary": "Solo edit ownership; Recognition retains explicit preserve_source inhibition including conversion/PostTune. Final source snapshot acceptance pending.",
-  "candidate_root_commit": "5115f25ebbdc2d42013f8aa11dd321d5d8f81a8a",
+  "candidate_root_commit": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
   "acceptance_attempts": [
     "MixedInhibitionCandidateAcceptance-20261203.json",
     "MixedInhibitionFinalAcceptance-20261203.json",
     "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
   ],
-  "latest_status_UTC": "2026-12-03T05:45:36.119542+00:00"
+  "latest_status_UTC": "2026-12-03T05:45:36.119542+00:00",
+  "latest_build_observation": {
+    "UTC": "2026-12-03T06:35:26.034313+00:00",
+    "jobs": {
+      "win14-h1-inhibition-sdk-20261203-r4": {
+        "owner.json": {
+          "pid": 27100,
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "creation_filetime": "134407518270826175"
+        },
+        "progress.json": {
+          "stage": "owned-native-SDK-build",
+          "new_scientific_models": false
+        },
+        "live": true
+      },
+      "sdk-h1-inhibition-build-20261203-r4": {
+        "build-process/stdout.log": "Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZone.cpp.obj\r\n[369/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZoneCommon.cpp.obj\r\n[370/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZoneIzhikevich.cpp.obj\r\n[371/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLibrary.cpp.obj\r\n[372/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLifeNeuron.cpp.obj\r\n[373/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembrane.cpp.obj\r\n[374/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembraneCommon.cpp.obj\r\n[375/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembraneIzhikevich.cpp.obj\r\n[376/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuron.cpp.obj\r\n[377/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuronCommon.cpp.obj\r\n[378/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuronIzhikevich.cpp.obj\r\n[379/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulsePerseptron.cpp.obj\r\n[380/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynChannel.cpp.obj\r\n[381/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapse.cpp.obj\r\n[382/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapseCommon.cpp.obj\r\n[383/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapseStdp.cpp.obj\r\n[384/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NReceiver.cpp.obj\r\n"
+      },
+      "win14-h1-inhibition-acceptance-20261203-r4": {
+        "owner.json": {
+          "pid": 23532,
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "creation_filetime": "134407518294291108"
+        },
+        "live": true
+      }
+    }
+  }
 }

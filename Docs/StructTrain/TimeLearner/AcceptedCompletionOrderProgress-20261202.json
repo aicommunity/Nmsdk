@@ -270,7 +270,40 @@
       "scientific_Train_added": false,
       "implementation_fixed": false,
       "final_candidate_native_acceptance": "queued; not passed",
-      "final_declaration": "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
+      "final_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
+      "current_state": "separate full SDK build running;12 native checks and4 reader checks queued; not accepted"
+    },
+    "script_migration_400_candidate": {
+      "accepted_scope": "38-file historical dependency retirement; production400-source/absence plus restored-one-path negative; not whole stage9",
+      "root_branch": "codex/timelearner-asymrm-script-closure-20261203",
+      "root_commit": "3d1ab39f1c093673a8fb25e76aacc8311c7e7da8",
+      "Bin_commit": "dadb31d49800ce6684a432b0e031b649e7f409b5",
+      "receipt_git_path": "Docs/StructTrain/TimeLearner/ScriptMigration400ServerAcceptance-20261203.json",
+      "tests": {
+        "testsRun": 1,
+        "expected_tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "source_records_expected": 400,
+        "historical_scripts_executed": false,
+        "new_Native_calls": 0
+      },
+      "catalogue": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "bytes": 3535,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "M40_all_archive_objects_byte_verified": true,
+      "merged_into_develop": false,
+      "new_scientific_Train": false
     }
   },
   "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"
