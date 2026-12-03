@@ -29,7 +29,9 @@ def figures(data,plt):
                 ax.scatter([n+(k-2)*.12 for n in range(5)],[row(s,state,method)[key] for s in p.SPANS],
                     s=48,marker=MARKERS[k],color=COLORS[k],label=LABELS[k],zorder=3)
             ax.axhline(tolerance,color='#b52d36',ls='--',lw=1,label='Заданный допуск' if i==0 and j==0 else None)
-            ax.set_yscale('symlog',linthresh=tolerance);ax.set_ylim(bottom=-tolerance*.1)
+            maximum=max(row(s,state,m)[key] for s in p.SPANS for m in p.METHODS)
+            ax.set_yscale('symlog',linthresh=tolerance)
+            ax.set_ylim(-tolerance*.1,max(1.35*maximum,1.3*tolerance))
             ax.set_xticks(range(5),[str(s) for s in p.SPANS]);ax.set_xlabel('Длительность паттерна, мс');ax.set_ylabel(label)
             ax.set_title(INITIAL[state]);ax.grid(alpha=.22)
     handles,labels=axes[0,0].get_legend_handles_labels()
@@ -91,6 +93,7 @@ def main():
         classification_evaluated=False,raw_waveform_samples_reaudited=0,png_visual_qa_performed=False,files=[])
     try:
         sys.path.insert(0,str(args.site_packages));os.environ['MPLCONFIGDIR']=str(out/'matplotlib-cache')
+        for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[key]='1'
         import matplotlib,numpy,PIL
         p.need((matplotlib.__version__,numpy.__version__,PIL.__version__)==('3.10.7','2.5.5','13.0.0'),'pinned_renderer_versions')
         matplotlib.use('Agg');import matplotlib.pyplot as plt
