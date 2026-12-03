@@ -1,0 +1,79 @@
+{
+  "kind": "timelearner_structural_inhibition_scientific_matrix_inputs",
+  "schema_version": 1,
+  "run_prefix": "H1Modes-M4-GenPSI25-20261203",
+  "source_files": {
+    "Classic": "Classic-Gen-Rs-source.json",
+    "Branch": "Branch-Gen-Rs-source.json"
+  },
+  "source_upstream_records": {
+    "Classic": {
+      "path": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/original-job.json",
+      "sha256": "1d547bebbfee75d6f22703d352821d4e24680229e700636df9c74e0080d2430f",
+      "size": 7636
+    },
+    "Branch": {
+      "path": "/media/user/Data/TimeLearnerRefactor/requests/stockgen-ns-branch-m40-20261130/original-job.json",
+      "sha256": "5d4518cd61c09b8ef57423e44a2255d8f6219e28fc0058bb9618dd9f13ac5e9f",
+      "size": 7607
+    }
+  },
+  "source_representation": "Decoded original native values, preserved signed semantic job SHA; new JSON bytes are not asserted equal to upstream formatting",
+  "defaults": {
+    "segment_delta": 8,
+    "segment_alpha": 1.0,
+    "Branch_fixed_NextSeg_resistance_ohms": 86000000.0
+  },
+  "native_root": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+  "PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+  "expected_case_ids": [
+    "Classic-Ns-Gen-off",
+    "Classic-Ns-Gen-next_segment",
+    "Classic-Ns-Gen-segment_ei",
+    "Classic-Ns-Gen-both",
+    "Classic-Ns-Preinh2_5-both",
+    "Classic-Rs-Gen-off",
+    "Classic-Rs-Gen-next_segment",
+    "Classic-Rs-Gen-segment_ei",
+    "Classic-Rs-Gen-both",
+    "Classic-Rs-Preinh2_5-both",
+    "Branch-Ns-Gen-off",
+    "Branch-Ns-Gen-next_segment",
+    "Branch-Ns-Gen-segment_ei",
+    "Branch-Ns-Gen-both",
+    "Branch-Ns-Preinh2_5-both",
+    "Branch-Rs-Gen-off",
+    "Branch-Rs-Gen-next_segment",
+    "Branch-Rs-Gen-segment_ei",
+    "Branch-Rs-Gen-both",
+    "Branch-Rs-Preinh2_5-both"
+  ],
+  "case_job_sha256": {
+    "Classic-Ns-Gen-off": "52448fb2c288aae698110ed9ae731b88578331c91cd9084801ae0a50595f478c",
+    "Classic-Ns-Gen-next_segment": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
+    "Classic-Ns-Gen-segment_ei": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
+    "Classic-Ns-Gen-both": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
+    "Classic-Ns-Preinh2_5-both": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
+    "Classic-Rs-Gen-off": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
+    "Classic-Rs-Gen-next_segment": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
+    "Classic-Rs-Gen-segment_ei": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
+    "Classic-Rs-Gen-both": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
+    "Classic-Rs-Preinh2_5-both": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8",
+    "Branch-Ns-Gen-off": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
+    "Branch-Ns-Gen-next_segment": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
+    "Branch-Ns-Gen-segment_ei": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
+    "Branch-Ns-Gen-both": "f2039811761f5d1a389480988122393742b7089d7172b90d9ccf3f68a44a2130",
+    "Branch-Ns-Preinh2_5-both": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
+    "Branch-Rs-Gen-off": "f3843e5eb2b71763fa357a85fe12ad0e4852dac33ea02688bc1f9d6b4d4a5754",
+    "Branch-Rs-Gen-next_segment": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
+    "Branch-Rs-Gen-segment_ei": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
+    "Branch-Rs-Gen-both": "bef082540ae252e6b2a1912cd39c2d465a67d312c9ad43f1f0a9d2bbbc206df1",
+    "Branch-Rs-Preinh2_5-both": "f29e5c444689b7bd333dcdb30844cbf925b874f12763984cea785f94a34d4d83"
+  },
+  "calibration": "Historical Same-Matrix, actual threshold confirmation required",
+  "evaluation": "Frozen Same-Matrix8 for the declared comparison; frozen held-out catalogue audited separately, without Test tuning",
+  "scientific_PASS_required": false,
+  "Exact_required": false,
+  "series_D_resumed": false,
+  "native_Train_started": false
+}
