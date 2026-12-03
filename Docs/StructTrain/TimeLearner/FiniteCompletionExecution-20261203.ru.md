@@ -102,15 +102,15 @@ Branch/Ns/NextSeg после реального подтверждения по�
 
 ## Конечный блок торможения
 
-Из20 заранее объявленных случаев начаты семнадцать различных Train;
-пятнадцать Native завершены, два следующих работают на M40 и .12.
-Десять сохранённых моделей уже прошли настоящий отдельный Test.
+Из20 заранее объявленных случаев начаты восемнадцать различных Train;
+шестнадцать Native завершены, два следующих работают на M40 и .12.
+Одиннадцать сохранённых моделей уже оценены в полном отдельном Test.
 Это датированный срез подтверждённых фаз; подготовка следующих заданий
 не прибавляется к числу начатых Train:
 
 | Случай | Исполнитель | Стадия |
 |---|---|---|
-| Classic/Ns/Gen/Both | M40 | полный аудит, baseline8 и Test8 завершены; NonSeparable; архив Train654 файлов принят; recognition-архив и рисунки впереди |
+| Classic/Ns/Gen/Both | M40 / Elder / .4 | полный аудит, baseline8 и Test8 завершены; NonSeparable; опубликован composite из Train654 и recognition154 файлов; независимый читатель16 и рисунки32 запущены |
 | Branch/Ns/Gen/Both | .14 | полный аудит и настоящий Test8 завершены; NonSeparable; полный архив, независимый читатель и рисунки приняты |
 | Classic/Rs/Gen/Both | M40 / Elder / .12 | Native, независимый полный аудит и настоящий baseline8/Test8 завершены; NonSeparable,0 TP/0 FP/1 FN/7 TN; Train InvalidObservation |
 | Branch/Rs/Gen/Both | .8 | полный аудит и Test8 завершены; NonSeparable; полный архив, независимый читатель и рисунки приняты; Train InvalidObservation |
@@ -123,12 +123,13 @@ Branch/Ns/NextSeg после реального подтверждения по�
 | Branch/Rs/Gen/SegEI | .8 | аудит, baseline8 и Test8 завершены: NonSeparable,0 TP/0 FP/1 FN/7 TN; полный архив опубликован |
 | Branch/Ns/Preinh2,5/Both | .14 | аудит, baseline8 и Test8 завершены: NonSeparable,0 TP/0 FP/1 FN/7 TN; полный архив опубликован |
 | Classic/Ns/Preinh2,5/Both | M40 / Elder | Native завершён с InvalidObservation; источник и процессы закрыты; Elder проверяет полную историю |
-| Classic/Rs/Gen/SegEI | .14 | Native завершён с InvalidObservation; начат полный аудит, затем назначен настоящий recognition |
+| Classic/Rs/Gen/SegEI | .14 | полный аудит, подтверждение и Test8 завершены:1 TP/3 FP/4 TN; опубликован полный архив948 файлов; Train InvalidObservation |
 | Branch/Rs/Preinh2,5/Both | .8 | Native завершён с InvalidObservation; начат полный аудит, затем назначен настоящий recognition |
-| Classic/Rs/Preinh2,5/Both | M40 | следующий отдельный Train фактически работает; предыдущий Ns-источник сохранён |
+| Classic/Rs/Preinh2,5/Both | M40 | Native завершён с InvalidObservation; полный аудит и recognition впереди |
 | Classic/Ns/Gen/Off | .12 | новый отдельный Train фактически работает после полного допуска нового runtime |
+| Branch/Ns/Gen/Off | M40 | следующий отдельный Train фактически работает; предыдущий Rs/PSI-источник закрыт и сохранён |
 
-Три остальных ID —Classic/Rs, Branch/Ns и Branch/Rs без
+Два остальных ID —Classic/Rs и Branch/Rs без
 торможения, с профилем Gen —перечислены в
 [ведомости блока](StructuralInhibitionScientificProgress-20261203.json).
 Последние три завершённые оценки и их первичные источники приведены

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T16:50:18.029136+00:00",
+  "UTC": "2026-12-03T17:47:04.777716+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-both": {
@@ -35,8 +35,16 @@
       },
       "model_unchanged_in_frozen_Test": true,
       "effective_Test_threshold": 100.0,
-      "recognition_publication": "pending",
-      "figures": "pending"
+      "recognition_publication": "completed composite primary: source Train654 reused and recognition/control154 new files",
+      "figures": "independent16 reader/gallery32 dispatched on Worker4",
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 14296,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e",
+        "schema_version": 1,
+        "sha256": "75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e"
+      }
     },
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
@@ -556,6 +564,69 @@
       "target_response_timing": "one target output9.5ms after the last input; no early target outputs in this Test",
       "recognition_publication": "pending full external primary",
       "figures": "pending"
+    },
+    "Classic-Rs-Gen-segment_ei": {
+      "job_sha256": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/confirmation8/separateTest8",
+      "scientific_verdict": null,
+      "worker": "Win14",
+      "execution_job_id": "Win14-inhibition-Classic-Rs-Gen-segei-20261203-r1",
+      "controls_commit": "feac5b03035bceb2e60b6d9f8c5380d97a3bdde3",
+      "request_sha256": "0fe172b9ef7d13161b2fa0764f0f7c0ff7f74ef29f9f239000ac65b5633ae847",
+      "last_verified_progress": {
+        "elapsed_seconds": 18.408156799850985,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407879656036439",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "pid": 11660
+      },
+      "observed_UTC": "2026-12-03T16:24:01.509482+00:00",
+      "control_assets_preflight": "passed with exact matched CSV transported as Git controls; native cold graph and whole-burst input0 equality passed",
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "4053f01a23f8da52377e763ded9b1df155ebc3b4d6dad016d62b0b74f28bd46a",
+      "recognition_job_id": "win14-inhibition-classicrs-segei-recognition-20261203-r1",
+      "recognition_bootstrap_control_commit": "2520d62e0451740842c0080c8f03f5709c2af684",
+      "recognition_controls_commit": "1d52481daf4269437a2fabcaf62901a90c7a0ca8",
+      "recognition_request_sha256": "8c45b3ce3bb03b532ac623f9383ce560c717d56182d4c9260c67fb174da26037",
+      "full_history_audit_complete": true,
+      "full_primary_audit": "passed on Win14",
+      "calibration": "candidate actually confirmed",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.625,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.42857142857142855
+      },
+      "effective_Test_threshold": 0.011902605311805523,
+      "recognition_model_revision": "ab16cc6cf6ce6283f0d68a947b236e1edb32f0753674cde1dc5182c25d2be08a",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": true,
+      "independent_holdout": false,
+      "target_response_timing": "pending direct target event readback",
+      "recognition_publication": "completed full948-file external primary",
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 18152,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b1/b19dce0ed6f2746ec682a60e48613829d94b63250882967108cf526054cf2fe1",
+        "schema_version": 1,
+        "sha256": "b19dce0ed6f2746ec682a60e48613829d94b63250882967108cf526054cf2fe1"
+      },
+      "figures": "pending independent reader"
     }
   },
   "protocol": "historical_same_matrix; reset_per_trial; complete2s windows",
@@ -565,5 +636,5 @@
   "remaining_publication_and_figures": true,
   "whole_plan_complete": false,
   "scientific_verdict": null,
-  "completed_models": 10
+  "completed_models": 11
 }
