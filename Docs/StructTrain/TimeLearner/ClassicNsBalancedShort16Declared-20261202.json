@@ -292,7 +292,7 @@
     }
   },
   "actual_committed_declaration_readback": {
-    "UTC": "2026-12-03T00:38:27.926589+00:00",
+    "UTC": "2026-12-03T00:52:32.059742+00:00",
     "job": "classic-ns-balanced-short16-worker4-20261202-r2",
     "declared_cases": {
       "path": "/home/user/Nmsdk-experiments/requests/classic-ns-balanced-short16-worker4-20261202-r2/declared-cases.json",
@@ -327,12 +327,12 @@
     "threshold": 0.013793543688814955,
     "concurrency": 1,
     "aggregate_memory_bytes": 10737418240,
-    "unit": "MainPID=412957\nActiveState=active\nInvocationID=7ba14ba028d545dda7172737cac9184b\n",
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
     "progress": {
-      "UTC": "2026-12-03T00:15:54.814854+00:00",
+      "UTC": "2026-12-03T00:42:17.855696+00:00",
       "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-ns-balanced-short16-worker4-20261202-r2",
       "phase": "parallel-frozen-balanced-orders",
-      "completed_cases": 15,
+      "completed_cases": 16,
       "parallel_limit": 1
     },
     "result_files": [
@@ -348,6 +348,7 @@
       "preserve-0-result.json",
       "preserve-2-result.json",
       "reset-1-result.json",
+      "preserve-7-result.json",
       "reset-4-result.json",
       "preserve-3-result.json",
       "reset-7-result.json"

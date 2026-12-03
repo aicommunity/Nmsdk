@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T00:45:37.428216+00:00",
+  "UTC": "2026-12-03T01:36:08.721676+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -197,5 +197,75 @@
   "stages_1_to_12_partial": true,
   "existing_user_worktree_modified": false,
   "finite_scientific_case_list_complete": false,
-  "previous_goal_turn_classification": "progress"
+  "previous_goal_turn_classification": "progress",
+  "current_verified_additions_20261203": {
+    "core12_generation2_galleries": {
+      "models": 12,
+      "complete_observations": 192,
+      "logical_Soma_LT_figure_sets": 384,
+      "selected_target_PNGs_reviewed": 8,
+      "all_gallery_images_manually_reviewed": false,
+      "record": "Core12GalleryDeclaration-20261203.json"
+    },
+    "Classic_Ns_short16": {
+      "Native_cases_completed": 16,
+      "complete_observations": 128,
+      "primary_archive_published_and_M40_objects_verified": true,
+      "logical_members": 1039,
+      "archive_bytes": 8982824,
+      "expanded_bytes": 5984559306,
+      "independent_reader_and_graphics": "running on M40",
+      "record": "ClassicNsShort16Primary-20261203.json"
+    },
+    "configured_property_documentation": {
+      "source_commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "six_current_records_reviewed": true,
+      "Delay_two_setters_corrected_in_docs": true,
+      "new_runtime_tests": 0,
+      "record": "ConfiguredPropertyReview-20261203.json"
+    },
+    "duplicate_restoration_retired": {
+      "logical_bytes": 7449502949,
+      "byte_verified_against_preserved_archive": true,
+      "new_requirement": false
+    },
+    "retained_Fast3_recognition": {
+      "all_six_phases_completed": true,
+      "actual_Test_counts": {
+        "Classic-Rs-2000Hz": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.14285714285714285
+        },
+        "Branch-Rs-2000Hz": {
+          "TP": 1,
+          "FP": 6,
+          "FN": 0,
+          "TN": 1,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.25,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.8571428571428571
+        }
+      },
+      "model_and_threshold_frozen": true,
+      "Train_status_unchanged": "budget_exhausted",
+      "closed_original_identities": 15,
+      "full_primary_archive": "published and M40 objects verified",
+      "independent_reader_and_figures_pending": true,
+      "logical_members": 393,
+      "expanded_bytes": 1411654138,
+      "compressed_bytes": 3704260,
+      "archive_record": "RetainedFast3TwoRecognitionPrimary-20261203.json"
+    }
+  }
 }

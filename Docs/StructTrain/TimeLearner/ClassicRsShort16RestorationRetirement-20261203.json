@@ -1,0 +1,125 @@
+{
+  "request": {
+    "kind": "timelearner_verified_duplicate_restoration_retirement",
+    "schema_version": 1,
+    "job_id": "m40-retire-verified-Rs16-restoration-20261203",
+    "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203",
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "source_job": "m40-classicrs-short16-reader-gallery-20261203-r2",
+    "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-classicrs-short16-reader-gallery-20261203-r2",
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/b4/b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "sha256": "b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "bytes": 178631
+    },
+    "published_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-balanced-short16-SomaLT-20261203",
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "worker_sha256": "681c99048b97468b7c94b40b35908e8045fef598cd201df9b7f3291b613a3fd8"
+  },
+  "state": "verified_duplicate_only_removed",
+  "dispatch": {
+    "control_commit": "e75479b56e8efc04b9d31b88a30f25ff07f682bb",
+    "request_sha256": "674f6c5dce2ab4ee7b7312323fa82d6148652d9c8e2d10355065a609f948a5f8",
+    "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203",
+    "state": "MainPID=0\nActiveState=failed\nSubState=failed\nInvocationID=0ed2915d85af405e86f187b3a16a3ffd\n"
+  },
+  "original_failed_admission": {
+    "failure.json": {
+      "reason": "ReservationError('reservation_disk_filesystem_mismatch')",
+      "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-retire-verified-Rs16-restoration-20261203/worker.py\", line 23, in <module>\n    lease=pool.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in[(C,'read'),(A,'read'),(O,'write'),(S,'read'),(target,'write')]],demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=1024**2),ttl_seconds=300);thread=threading.Thread(target=beat,daemon=True);thread.start()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 346, in reserve\n    self._validate_disk_resources(resources)\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 409, in _validate_disk_resources\n    _require(all(r['access'] == 'read' or _disk_device(r['canonical_path']) == self.disk_device\n  File \"/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_disk_filesystem_mismatch\n"
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 779627,
+      "start_ticks": "533631144",
+      "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203"
+    },
+    "journal": "Dec 03 04:25:13 M40 systemd[3389]: Starting timelearner-m40-retire-verified-Rs16-restoration-20261203.service - /usr/bin/python3 -B /media/user/Data/TimeLearnerRefactor/requests/m40-retire-verified-Rs16-restoration-20261203/worker.py /media/user/Data/TimeLearnerRefactor/requests/m40-retire-verified-Rs16-restoration-20261203/request.json...\nDec 03 04:25:13 M40 systemd[3389]: Started timelearner-m40-retire-verified-Rs16-restoration-20261203.service - /usr/bin/python3 -B /media/user/Data/TimeLearnerRefactor/requests/m40-retire-verified-Rs16-restoration-20261203/worker.py /media/user/Data/TimeLearnerRefactor/requests/m40-retire-verified-Rs16-restoration-20261203/request.json.\nDec 03 04:25:13 M40 systemd[3389]: timelearner-m40-retire-verified-Rs16-restoration-20261203.service: Main process exited, code=exited, status=1/FAILURE\nDec 03 04:25:13 M40 systemd[3389]: timelearner-m40-retire-verified-Rs16-restoration-20261203.service: Failed with result 'exit-code'.\n"
+  },
+  "r2_request": {
+    "kind": "timelearner_verified_duplicate_restoration_retirement",
+    "schema_version": 1,
+    "job_id": "m40-retire-verified-Rs16-restoration-20261203-r2",
+    "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203-r2",
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "source_job": "m40-classicrs-short16-reader-gallery-20261203-r2",
+    "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-classicrs-short16-reader-gallery-20261203-r2",
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/b4/b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "sha256": "b47ebddf2e000b5c104e9f5cfc4062d63418327a2c06864dabdc3bf541e8f34b",
+      "bytes": 178631
+    },
+    "published_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-balanced-short16-SomaLT-20261203",
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "worker_sha256": "214ad560a3464f5d3252e628fa0f4794ae64e074938a0207799d2a4ae2102cad"
+  },
+  "r2_dispatch": {
+    "control_commit": "0be7bcdb74267618c8823d507a5b6247c86a4922",
+    "request_sha256": "3bcedb3bbc96a7592731cc5cb0af27b1a2792abef05060b5c2494fa0ce34c890",
+    "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203-r2",
+    "state": "MainPID=780335\nActiveState=active\nSubState=running\nInvocationID=d8a4246c9bfc4282a2e813d848c4a1ff\n"
+  },
+  "actual_readback": {
+    "terminal.json": {
+      "execution": "completed",
+      "files": 1037,
+      "free_after": 49501483008,
+      "free_before": 42048745472,
+      "logical_bytes": 7449502949,
+      "new_Native_calls": 0,
+      "original_primary_retained": true,
+      "published_gallery_retained": true,
+      "reader_and_control_metadata_retained": true,
+      "removed_only_verified_duplicate_restoration": "/home/user/TimeLearnerCadenceOutputs/m40-classicrs-short16-reader-gallery-20261203-r2/restored"
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 780335,
+      "start_ticks": "533635486",
+      "unit": "timelearner-m40-retire-verified-Rs16-restoration-20261203-r2"
+    },
+    "verified-before-removal.json": {
+      "all_local_bytes_equal_archived_members": true,
+      "bundle": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 179830,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/53/5311950a3acb16c6d703cb9b9842bbd2a6df1a6470691a42677394977ea738ca",
+        "schema_version": 2,
+        "sha256": "5311950a3acb16c6d703cb9b9842bbd2a6df1a6470691a42677394977ea738ca",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "bytes": 7449502949,
+      "files": 1037,
+      "primary_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 15301260,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/f0/f0f5d8601af383ee1b6fbf18f83075f2f6bbed9f706c23f7f18785d1f6d1448b",
+        "schema_version": 2,
+        "sha256": "f0f5d8601af383ee1b6fbf18f83075f2f6bbed9f706c23f7f18785d1f6d1448b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "published_gallery_verified": true,
+      "target": "/home/user/TimeLearnerCadenceOutputs/m40-classicrs-short16-reader-gallery-20261203-r2/restored"
+    },
+    "unit": "MainPID=0\nInvocationID=\n",
+    "home_free": 49501483008
+  }
+}
