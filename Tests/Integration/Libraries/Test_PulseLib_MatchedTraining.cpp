@@ -7,6 +7,8 @@
 #include "TimeLearner/ModelInspection.h"
 #include "TimeLearner/NativePhysicalModelData.h"
 #include "TimeLearner/NativeTrainingBindings.h"
+#include "TimeLearner/NativeCompositeTrainingEvidence.h"
+#include "TimeLearner/ProbeEvidenceJson.h"
 #include "../Support/ConsoleLikeInit.h"
 #include <QDir>
 #include <QFile>
@@ -57,8 +59,10 @@ template<class Learner> QJsonObject ControlState(Learner& owner)
 
 // This opt-in scientific executor runs the ACTUAL legacy scheduler or the
 // actual common service. It never simulates either algorithm in test code.
-template<class Learner> void TrainMatchedRole(int normalization,bool native,const QString& output,const QJsonObject& basis)
+template<class Learner> void TrainMatchedRole(int normalization,bool native,const QString& output,const QJsonObject& basis,
+    bool closedExportRegression=false)
 {
+    const double modelBudget=closedExportRegression?.005:ModelBudget;
     constexpr bool branch=std::is_same_v<Learner,NNeuronTimeLearnerBranch>;
     const std::string name=std::string(branch?"Branch":"Classic")+"-"+(normalization?"Rs":"Ns");
     auto configuration=DecodeConfiguredNativeTraining(basis["cases"].toObject()[QString::fromStdString(name)].toObject()["configuration"].toObject());
@@ -128,7 +132,7 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     for(const auto& input:actual)RequireMatched(input.length==1 && input.synapses==1 && input.resistance==86e6,"matched_training_not_cold");
     RequireMatched(!neuron->GetComponent("LTMembrane",true),"matched_training_extra_LT_membrane");
     configuration.model=declaration;configuration.runId="matched-legacy-V2/"+name+"/"+(native?"native":"legacy");
-    configuration.maximumModelSeconds=ModelBudget;configuration.maximumWallSeconds=WallBudget;
+    configuration.maximumModelSeconds=modelBudget;configuration.maximumWallSeconds=WallBudget;
     configuration.search.bounds.clear();
     for(std::size_t i=0;i<4;++i) {
         const double low=normalization && i<3?minima.at(i):86e6,high=normalization && i<3?maxima.at(i):86e6;
@@ -142,7 +146,8 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     WriteMatched(output,"initial-state.json",ControlState(*owner));
     WriteMatched(output,"declaration.json",QJsonObject{{"role",native?"native_service":"ordinary_legacy_dispatch"},
         {"controller_version_property",owner->ControllerVersion.GetData()},{"calculate_mode",owner->CalculateMode.GetData()},
-        {"adoption_performed",native},{"maximum_model_seconds",ModelBudget},{"maximum_wall_seconds",WallBudget},
+        {"adoption_performed",native},{"maximum_model_seconds",modelBudget},{"maximum_wall_seconds",WallBudget},
+        {"purpose",closedExportRegression?"closed_export_regression":"matched_scientific_Train"},
         {"native_training_started",false},{"stimulus_emitted_before_declaration",false},{"amplitude_goal","captured_per_input"},
         {"Rs_bounds_source","effective_per_input_legacy_component_before_adoption"},
         {"configured_V2_execution",false},{"source_pulse_counter",source->PulseCounter.GetData()}});
@@ -160,7 +165,7 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
         // Classic Failed=4; Branch reserves4 for PostTune and Failed=5.
         if(!native && (!owner->IsNeedToTrain.GetData() || owner->TrainingPhase.GetData()==(branch?5:4)))break;
         wallLimit=NativeTrainingWallTime()-wall>=WallBudget;
-        modelLimit=core.environment->GetTime().GetDoubleTime()-begun>=ModelBudget+(native?1./Frequency:0.);
+        modelLimit=core.environment->GetTime().GetDoubleTime()-begun>=modelBudget+(native?1./Frequency:0.);
         if(wallLimit || modelLimit)break;
         model->Calculate();const double time=core.environment->GetTime().GetDoubleTime();
         neuron=owner->template GetComponentL<NPulseNeuron>("Neuron",true);
@@ -216,25 +221,35 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     WriteMatched(output,"dataset-snapshot.json",snapshot);
     WriteMatched(output,"physical-model-archive.json",NmsdkTools::ExportModelArchive(neuron,metadata,{{&source->Output,"burst"}},additional));
     WriteMatched(output,"final-neuron-identity.json",identity);
-    if(native) {
-        WriteMatched(output,"native-physical-data.json",CaptureNativePhysicalModelDataAtBoundary(*owner,configuration,service,
-            owner->ReadNativeParameters(),1,0,1,Implementation));
-        const auto exported=owner->ExportNativeLearnedBoundary(Implementation);
-        WriteMatched(output,"native-learned-state.json",exported.learnedState);
-        WriteMatched(output,"native-summary.json",exported.summary);
-    }
+    // Persist the actual closed outcome BEFORE any potentially expensive history
+    // serialization. A later export failure must not erase the observed Train.
     WriteMatched(output,"result.json",QJsonObject{{"kind","matched_legacy_native_training_observation"},{"schema_version",1},
         {"case_id",QString::fromStdString(name)},{"role",native?"native_service":"ordinary_legacy_dispatch"},
-        {"controller_version_property",1},{"native_service_state",int(service.State())},
+        {"controller_version_property",owner->ControllerVersion.GetData()},{"native_service_state",int(service.State())},
         {"training_status",native?TrainingStatusName(service.Outcome()):"legacy_uncertified"},
         {"training_reason",native?QString::fromStdString(service.Reason()):QString("legacy_phase_and_flags_reported_without_Exact_claim")},
         {"outer_model_limit",modelLimit},{"outer_wall_limit",wallLimit},{"model_elapsed",core.environment->GetTime().GetDoubleTime()-begun},
         {"wall_elapsed",NativeTrainingWallTime()-wall},{"scheduler_ticks",int(ticks)},{"raw_final_state",rawFinal},
         {"physical_model_revision",identity["sha256"]},{"recognition_assessed",false},
         {"scientific_verdict",QJsonValue(QJsonValue::Null)}});
+    if(native) {
+        WriteMatched(output,"native-physical-data.json",CaptureNativePhysicalModelDataAtBoundary(*owner,configuration,service,
+            owner->ReadNativeParameters(),owner->ControllerVersion.GetData(),0,1,Implementation));
+        // This is an explicitly adopted native service with property version1,
+        // not configured V2. Its production archive and summary preserve the
+        // real history without inventing a version2 portable learned package.
+        const auto archive=EncodeNativeCandidateWindowServiceArchive(service);
+        WriteMatched(output,"native-measurement-archive.json",archive.document);
+        for(const auto& item:archive.primary)WriteMatched(output,item.first.toStdString(),item.second);
+        WriteMatched(output,"native-summary.json",EncodeNativeTrainingState(service,
+            identity["sha256"].toString().toStdString(),owner->ReadNativeParameters()));
+        WriteMatched(output,"native-export-scope.json",QJsonObject{{"controller_version_property",owner->ControllerVersion.GetData()},
+            {"configured_V2_execution",false},{"portable_learned_state",false},{"full_physical_model_archive",true},
+            {"native_service_measurement_archive",true},{"controller_checkpoint",false}});
+    }
 }
 
-template<class Learner> void RunMatched(int normalization,bool native)
+template<class Learner> void RunMatched(int normalization,bool native,bool closedExportRegression=false)
 {
     const auto root=std::getenv("TIMELEARNER_EXECUTION_OUTPUT");
     if(!root)GTEST_SKIP()<<"Explicit finite scientific Train; source graph/data and owned process limits required";
@@ -243,8 +258,9 @@ template<class Learner> void RunMatched(int normalization,bool native)
     QJsonParseError error;const auto document=QJsonDocument::fromJson(input.readAll(),&error);
     ASSERT_EQ(error.error,QJsonParseError::NoError);ASSERT_TRUE(document.isObject());
     const auto name=std::string(std::is_same_v<Learner,NNeuronTimeLearnerBranch>?"Branch":"Classic")+"-"+(normalization?"Rs":"Ns");
-    const auto output=base+"/matched-training/"+QString::fromStdString(name)+(native?"/native":"/legacy");
-    try {TrainMatchedRole<Learner>(normalization,native,output,document.object());}
+    const auto output=base+"/matched-training/"+QString::fromStdString(name)+
+        (closedExportRegression?"/native-closed-export":native?"/native":"/legacy");
+    try {TrainMatchedRole<Learner>(normalization,native,output,document.object(),closedExportRegression);}
     catch(const UException& e){FAIL()<<e.what();}
     catch(const std::exception& e){FAIL()<<e.what();}
 }
@@ -256,4 +272,8 @@ TEST(TimeLearnerMatchedTraining,BranchNsLegacy){RunMatched<NNeuronTimeLearnerBra
 TEST(TimeLearnerMatchedTraining,BranchNsNative){RunMatched<NNeuronTimeLearnerBranch>(0,true);}
 TEST(TimeLearnerMatchedTraining,BranchRsLegacy){RunMatched<NNeuronTimeLearnerBranch>(1,false);}
 TEST(TimeLearnerMatchedTraining,BranchRsNative){RunMatched<NNeuronTimeLearnerBranch>(1,true);}
+// Small, real native closed boundaries exercising the exact export path above.
+// These are regression checks, never credited as completed scientific Trains.
+TEST(TimeLearnerMatchedTraining,ClassicNsNativeClosedExport){RunMatched<NNeuronTimeLearner>(0,true,true);}
+TEST(TimeLearnerMatchedTraining,BranchRsNativeClosedExport){RunMatched<NNeuronTimeLearnerBranch>(1,true,true);}
 }
