@@ -20,6 +20,18 @@ def _digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _decision_threshold(axis, value):
+    """Keep the real threshold without making a signal zoom unreadable."""
+    axis.axhline(value, color='#397438', linestyle='--', linewidth=1)
+    low, high = axis.get_ylim()
+    if not low <= value <= high:
+        relation = 'выше масштаба' if value > high else 'ниже масштаба'
+        axis.text(.02, .97, 'Порог '+format(value, '.10g')+' '+relation,
+                  transform=axis.transAxes, ha='left', va='top', fontsize=8,
+                  color='#397438', bbox=dict(facecolor='white', alpha=.9,
+                                            edgecolor='none', pad=2))
+
+
 def _checked_heading(figure, lines, height):
     """Keep the complete scientific title inside the exported image."""
     title = figure.suptitle('\n'.join(lines), fontsize=11, y=1-.04/height)
@@ -101,7 +113,9 @@ def _index(output, records, *, observation_root=None):
             analysis+=('Наибольшее записанное значение сигнала решения впервые достигнуто в '+
                 format(maximum_times[0],'.8g')+' с от первого входного импульса. '+
                 'Действующий порог '+format(row['decision_threshold'],'.10g')+
-                ' отмечен зелёной штриховой линией. ')
+                (' находится вне масштаба отклика и подписан числом; зелёная линия видна в полном диапазоне. '
+                 if row.get('threshold_clipped_in_positive_full_view') else
+                 ' отмечен зелёной штриховой линией. '))
         elif row['soma_count']==1:
             analysis+=('Наибольший записанный потенциал сомы впервые достигнут в '+
                 format(row['recorded_soma_maximum_times'][0],'.8g')+' с от первого входного импульса. ')
@@ -257,12 +271,13 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
             potentials=[[number(sample['lt_potential']) for sample in samples]]
         for channel,values in enumerate(potentials):
             finite=[v for v in values if math.isfinite(v)];key=(group,channel)
+            signal_high=max(finite)
             if channel_source=='lt_potential':finite=finite+[decision_thresholds[group]]
             low,high=limits.get(key,(min(finite),max(finite)))
             limits[key]=(min(low,min(finite)),max(high,max(finite)))
             baseline=values[0]
-            response_low,response_high=response_limits.get(key,(baseline,max(finite)))
-            response_limits[key]=(min(response_low,baseline),max(response_high,max(finite)))
+            response_low,response_high=response_limits.get(key,(baseline,signal_high))
+            response_limits[key]=(min(response_low,baseline),max(response_high,signal_high))
         prepared.append((row,observation,times,potentials,stimuli,spikes,begin-onset,end-onset))
     require(decision_thresholds is None or set(decision_thresholds)=={r[0]['case_id'] for r in prepared},
             'scientific_figure_foreign_threshold_case')
@@ -318,7 +333,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                     if column==0:axis.set_ylabel('Сигнал решения\nусл. ед.' if channel_source=='lt_potential'
                                                 else 'Участок '+str(channel+1)+'\nусл. ед.')
                     if channel_source=='lt_potential':
-                        axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
+                        _decision_threshold(axis, decision_thresholds[row['case_id']])
                     if channel+1==count:axis.set_xlabel('Время от первого импульса, с')
                     input_axis=axis.twinx();input_axis.set_ylim(0,1.25);input_axis.set_yticks([])
                     input_axis.vlines(stimuli,0,1,color='#df7b20',linewidth=.9,alpha=.8,zorder=2)
@@ -347,7 +362,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 axis.set_ylabel('Сигнал решения\nусл. ед.' if channel_source=='lt_potential'
                                 else 'Участок '+str(channel+1)+'\nусл. ед.')
                 if channel_source=='lt_potential':
-                    axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
+                    _decision_threshold(axis, decision_thresholds[row['case_id']])
                 if channel==0:axis.set_title('Положительный отклик — полное окно',y=1.,pad=5)
                 if channel+1==count:axis.set_xlabel('Время от первого импульса, с')
                 input_axis=axis.twinx();input_axis.set_ylim(0,1.25);input_axis.set_yticks([])
@@ -375,7 +390,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                     low,high=(limits if column==0 else response_limits)[(row['case_id'],0)]
                     span=max(high-low,abs(low)*.01,1e-8)
                     axis.set_ylim(low-.05*span,high+.08*span);axis.set_xlim(*window)
-                    axis.axhline(decision_thresholds[row['case_id']],color='#397438',linestyle='--',linewidth=1)
+                    _decision_threshold(axis, decision_thresholds[row['case_id']])
                     for t in spikes:axis.axvline(t,color='#a51b23',linestyle='--',linewidth=1)
                     axis.set_title('Полный диапазон' if column==0 else 'Положительная область',pad=8)
                     axis.set_xlabel('От первого импульса, с');axis.grid(alpha=.22,linewidth=.5)
@@ -413,11 +428,14 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 positive_full_view=dict(full_observation_window=True,late_positive_lobes_retained=True,
                     negative_recharge_shown_in_primary_full_window=True,
                     amplitude_limits_shared_with_other_trials_of_case=True,
+                    potential_limits=[list(axis.get_ylim()) for axis in full_axes[:,0]],
                     files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p)) for p in full_paths]),
                 data_rescaled=False,files=[dict(name=p.name,bytes=p.stat().st_size,sha256=_digest(p)) for p in paths])
             if channel_source=='soma':record['recorded_soma_maximum_times']=peak_times
             else:
                 record['decision_threshold']=decision_thresholds[row['case_id']]
+                low,high=record['positive_full_view']['potential_limits'][0]
+                record['threshold_clipped_in_positive_full_view']=not low<=record['decision_threshold']<=high
                 record['recorded_channel_descriptor']=observation['threshold_potential_source']
                 record['native_event_detail']=native_detail
             records.append(record)
