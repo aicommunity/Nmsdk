@@ -1,5 +1,15 @@
 # Семантическая проверка новых свойств configured controller
 
+Актуализация H1: по PulseLib216167ea публичные заголовки обоих классов
+не изменились относительно описанного aff4a110. Четыре изменённых C++ hunk
+относятся к трём функциям формирования и применения native edit policy;
+регистрация шести configured-свойств, их defaults и setters не менялись.
+Объявленная solo-политика торможения сохраняется при дальнейших проверках,
+а inspection recognition-состояния рассматривается отдельно.
+[Точная source-сверка](H1PropertySourceReconciliation-20261203.json),
+[адресная runtime-приёмка владельца](MixedInhibitionAccepted-20261203.ru.md).
+Это не новая проверка всех217 свойств в runtime.
+
 Актуализировано03.12.2026 по неизменяемым исходникам PulseLib
 `aff4a110f98ed760cedb5aa772f797137981eb60` двух классов:
 `NNeuronTimeLearner` и `NNeuronTimeLearnerBranch`. Исходный обзор выполнен

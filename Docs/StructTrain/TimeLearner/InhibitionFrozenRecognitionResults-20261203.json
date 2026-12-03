@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_actual_inhibition_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-03T14:19:53.373129+00:00",
+  "UTC": "2026-12-03T16:25:46.011209+00:00",
   "source": "StructuralInhibitionScientificProgress-20261203.json",
   "cases": {
     "Classic-Ns-Gen-both": {
@@ -238,7 +238,7 @@
       "model_unchanged_in_frozen_Test": true,
       "all_recognition_Native_groups_closed": true,
       "recognition_publication": "completed external full Train/audit/recognition primary",
-      "figures": "pending for this new16 observation source",
+      "figures": "complete40 independent observations /80 Soma-LT sets; cache453 files double-read; selected visual review pending",
       "working_example_by_user_TP_TN_criterion": false,
       "independent_holdout": false,
       "external_primary": {
@@ -248,7 +248,242 @@
         "object": "objects/sha256/4a/4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024",
         "schema_version": 1,
         "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024"
-      }
+      },
+      "figures_evidence": "Inhibition40IndependentReaderAndFigures-20261203.json"
+    },
+    "Branch-Ns-Gen-segment_ei": {
+      "job_sha256": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/confirmation8/separateTest8",
+      "scientific_verdict": null,
+      "worker": "Win14",
+      "execution_job_id": "Win14-inhibition-Branch-Ns-Gen-segei-20261203-r2",
+      "controls_commit": "c09b27011b594fe8ba2b34bb2cc3903be9ed30fe",
+      "request_sha256": "11d8ebec9f69037ca9fd4e5d48836fb3793d5eb70602c2bafb2d9c6cb0671beb",
+      "prior_preparation_attempt": {
+        "job_id": "Win14-inhibition-Branch-Ns-Gen-segei-20261203-r1",
+        "controls_commit": "5fc1c3304cb8ae01a6c4fa463331cf4394566552",
+        "new_Train_started": false,
+        "reason": "missing matched Linux CSV"
+      },
+      "last_verified_progress": {
+        "elapsed_seconds": 14.922266300069168,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407782228816032",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "pid": 22572
+      },
+      "observed_UTC": "2026-12-03T13:50:29.886141+00:00",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "af6ab5b14103bddf8d38b18a6b473f2d8b88f24e6fa41b4aff30925608b9b1c3",
+      "all_Native_groups_closed": true,
+      "recognition_job_id": "win14-inhibition-branchns-segei-recognition-20261203-r1",
+      "recognition_bootstrap_control_commit": "9e03dd595c7a724ceedde1109f8e29d3adbe31c4",
+      "Native_execution": "completed",
+      "full_history_audit_complete": true,
+      "recognition_controls_commit": "d25e6ceeb080ff682f0bac138ffcc492172bea20",
+      "recognition_request_sha256": "823b76687a66577f2a23235b6fde353bb10c5a4919141b5d3841a30b3a0bbc2b",
+      "calibration": "candidate actually confirmed",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.75,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.2857142857142857
+      },
+      "effective_Test_threshold": 0.022450026750671204,
+      "recognition_model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": true,
+      "independent_holdout": false,
+      "target_spike_times_relative_seconds": [
+        0.253
+      ],
+      "last_target_input_relative_seconds": 0.48,
+      "target_response_timing": "early; no complete four-pulse recognition claim",
+      "figures": "complete40 independent observations /80 Soma-LT sets; cache453 files double-read; selected visual review pending",
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 18448,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/87/87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5",
+        "schema_version": 1,
+        "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5"
+      },
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures_evidence": "Inhibition40IndependentReaderAndFigures-20261203.json"
+    },
+    "Branch-Ns-Preinh2_5-both": {
+      "job_sha256": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/separateTest8",
+      "scientific_verdict": null,
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+      "observed_UTC": "2026-12-03T15:57:44.938148+00:00",
+      "worker": "Win14",
+      "execution_job_id": "Win14-inhibition-Branch-Ns-Preinh2_5-both-20261203-r1",
+      "controls_commit": "8f5c6b34149350997b682f73568a838530b84275",
+      "request_sha256": "8ed1db534ad279402bbe82f140325458403fe41223298b62797ddbc0adff603c",
+      "full_history_audit_complete": true,
+      "full_primary_audit": "passed on original Windows worker",
+      "recognition_job_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1",
+      "recognition_controls_commit": "fa12ff622bc4e303072ae071b4154d9058bd2d40",
+      "recognition_request_sha256": "1123a63cf369b30ffc052f5491116ae1026a71655ab69f6d6fd21f0186dbabeb",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": false,
+      "independent_holdout": false,
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 15752,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/74/749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3",
+        "schema_version": 1,
+        "sha256": "749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3"
+      },
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending independent reader of this new16 observation source"
+    },
+    "Branch-Rs-Gen-segment_ei": {
+      "job_sha256": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/separateTest8",
+      "scientific_verdict": null,
+      "worker": "Win8",
+      "execution_job_id": "Win8-inhibition-Branch-Rs-Gen-segei-20261203-r1",
+      "controls_commit": "8a885e86e41fbdd25904b7564d716282751f18a4",
+      "request_sha256": "8ac4fb9c43e0ccadde73f1dcec5e63b0e2612fa35dfe0b2dbcb6192ee9e793cd",
+      "last_verified_progress": {
+        "elapsed_seconds": 22.750502899987623,
+        "phase": "train"
+      },
+      "last_verified_owner": {
+        "creation_filetime": "134407806982062994",
+        "executable": "C:\\Python313\\pythonw.exe",
+        "pid": 10620
+      },
+      "control_assets_preflight": "passed exact matched real reference before dispatch; Native_calls0",
+      "concurrent_closed_source_archive": "2GiB plus12GiB Train were explicitly declared; source and current output disjoint",
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+      "observed_UTC": "2026-12-03T15:58:02.201553+00:00",
+      "full_history_audit_complete": true,
+      "full_primary_audit": "passed on original Windows worker",
+      "recognition_job_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1",
+      "recognition_controls_commit": "2719d96be4fd699675e88a3299747922980d228b",
+      "recognition_request_sha256": "9e9257f70843cfa3b43aebc81b33206b418c2c1c28f86dfd0b73643f7c280086",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": false,
+      "independent_holdout": false,
+      "external_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 15583,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/05/05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86",
+        "schema_version": 1,
+        "sha256": "05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86"
+      },
+      "recognition_publication": "completed external full Train/audit/recognition primary",
+      "figures": "pending independent reader of this new16 observation source"
+    },
+    "Classic-Rs-Gen-both": {
+      "job_sha256": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
+      "effective_graph_preflight": "passed",
+      "Train": "completed",
+      "recognition": "completed actual native import/baseline8/separateTest8 on admitted Jump12 H1 runtime",
+      "scientific_verdict": null,
+      "worker": "M40",
+      "full_primary_audit": "passed independently on Elder",
+      "execution_job_id": "M40-inhibition-Classic-Rs-Gen-both-20261203-r1",
+      "controls_commit": "87ffff8abe194e490ae5bf20882b8d40d61ac531",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "physical_DATA4_audit": "passed",
+      "model_revision": "e3e96d2afec8fce7f8e6c5c057174cd470d8d89cc3dd0dd9cd09b370b1e92dd5",
+      "full_primary_audit_record": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicRs-retained-Train-full-audit-20261203-r1/full-primary-audit.json",
+        "sha256": "0382272667f345f3f01491e9ae21dbf56c29337692dd77858f3cfd9161492a12",
+        "size": 37512
+      },
+      "physical_snapshots": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicRs-retained-Train-full-audit-20261203-r1/physical-snapshots.json",
+        "sha256": "1128f9aeb96b13f29800571f65fc22225f84e9160c359b8f7da3d9b8e6728966",
+        "size": 5876
+      },
+      "recognition_job_id": "Jump12-inhibition-ClassicRs-Both-retained-recognition-20261203-r2",
+      "recognition_controls_commit": "5cdc6792e9fb03538077c4f7a0a040ec687d2794",
+      "recognition_request_sha256": "f55e194a44c9350803ac0123b3d649212edfaf446dbc191052d11fbc19ce3647",
+      "calibration": "nonseparable",
+      "Test_counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "effective_Test_threshold": 100.0,
+      "recognition_model_revision": "e3e96d2afec8fce7f8e6c5c057174cd470d8d89cc3dd0dd9cd09b370b1e92dd5",
+      "model_unchanged_in_frozen_Test": true,
+      "all_recognition_Native_groups_closed": true,
+      "working_example_by_user_TP_TN_criterion": false,
+      "independent_holdout": false,
+      "recognition_publication": "pending full external primary",
+      "figures": "pending"
     }
   },
   "protocol": "historical_same_matrix; reset_per_trial; complete2s windows",
@@ -258,5 +493,5 @@
   "remaining_publication_and_figures": true,
   "whole_plan_complete": false,
   "scientific_verdict": null,
-  "completed_models": 5
+  "completed_models": 9
 }
