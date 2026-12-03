@@ -65,6 +65,8 @@ def run(request):
                 live_output_bytes(O) <= q['maximum_output_bytes'], 'inhibition_windows_disk_floor_or_output')
 
     try:
+        from .inhibition_launch import windows_control_assets
+        write(O/'control-assets-preflight.json', windows_control_assets(q, C))
         require(q['kind'] == 'timelearner_windows_finite_inhibition_train' and q['schema_version'] == 1 and
                 file_record(C/'worker.py')['sha256'] == q['worker_sha256'] and
                 file_record(Path(__file__).resolve()) == q['controller_module'], 'inhibition_windows_declaration')

@@ -84,7 +84,8 @@ def run(request):
     require(closure == runtime['source_closure'], 'inhibition_compiled_sources_changed')
     before = _source_snapshot(A, q['actor_commit'])
     group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[-1].lstrip('/')
-    require((group/'memory.max').read_text().strip() == str(q['controller_memory_bytes']) and
+    from .inhibition_launch import controller_process_memory
+    require((group/'memory.max').read_text().strip() == str(controller_process_memory(q)) and
             (group/'memory.swap.max').read_text().strip() == '0', 'inhibition_controller_kernel_limits')
     total_memory = q['controller_memory_bytes']+q['native_memory_bytes']
     main = Reservations.open_existing(B/'resource-reservations.sqlite3')
