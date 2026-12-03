@@ -35,6 +35,26 @@ def case_roles(q):
         re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,31}',r) for r in q['cases']),
         'audited_pair_recognition_declared_cases')
     return tuple(q['cases'])
+
+
+def declared_memory(q):
+    """Retain the original 16 GiB admission and admit one state at 10 GiB.
+
+    One evaluation child retains its 7 GiB job, including the 4 GiB Native
+    process. Serialized DATA edits use the production 8 GiB Native limit;
+    2 GiB for their Python owner therefore makes 10 GiB the single-case
+    floor. Two children retain the original 2 + 2*7 = 16 GiB envelope.
+    """
+    roles = case_roles(q)
+    minimum = max(2 + 7*len(roles), 2 + 8)*1024**3
+    require(type(q.get('memory_bytes')) is int and
+        q['memory_bytes'] in {minimum, 16*1024**3} and
+        type(q.get('child_memory_bytes')) is int and
+        q['child_memory_bytes'] == 7*1024**3 and
+        type(q.get('native_memory_bytes')) is int and
+        q['native_memory_bytes'] == 4*1024**3,
+        'audited_pair_recognition_declared_memory')
+    return q['memory_bytes']
 def load(p):return json.loads(Path(p).read_bytes())
 def require(value,reason):
     if not value:raise ValueError(reason)
@@ -45,12 +65,11 @@ def write(p,v):
 
 def context(C):
     C=Path(C).resolve(strict=True);q=load(C/'request.json');B=Path(q['base']);A=Path(q['actor']);O=B/'jobs'/q['job_id']
-    require(os.name=='nt' and B==Path('D:/Projects/TimeLearnerWorker') and C==B/'controls'/q['job_id']
+    require(os.name=='nt' and B in (Path('C:/Projects/TimeLearnerWorker'),
+        Path('D:/Projects/TimeLearnerWorker')) and C==B/'controls'/q['job_id']
         and A.is_relative_to(B),'audited_pair_recognition_worker_scope')
-    case_roles(q)
+    declared_memory(q)
     require(q['kind']=='timelearner_windows_audited_pair_recognition' and q['schema_version'] in (1,2)
-        and q['memory_bytes']==16*1024**3
-        and q['child_memory_bytes']==7*1024**3 and q['native_memory_bytes']==4*1024**3
         and q['maximum_output_bytes']==16*1024**3 and q['minimum_free_bytes']==32*1024**3
         and q['maximum_wall_seconds']==43200 and q['native_wall_seconds']==7200,
         'audited_pair_recognition_declared_limits')
