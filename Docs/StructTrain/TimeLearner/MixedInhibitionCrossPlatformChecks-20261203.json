@@ -16,8 +16,14 @@
     "memory_bytes": 8589934592,
     "minimum_home_free_bytes": 34359738368,
     "registry_root": "/media/user/Data/TimeLearnerRefactor",
-    "state": "configuration passed; compiling; actual native acceptance pending",
-    "worker_sha256": "6f843fd4f4d065b389aeb52cd093a41e32a941e1d6e2a901d24dba06a5fd133b"
+    "state": "SDK built successfully; same12 native +4 actual-corpus checks running",
+    "worker_sha256": "6f843fd4f4d065b389aeb52cd093a41e32a941e1d6e2a901d24dba06a5fd133b",
+    "native_launch": {
+      "control_commit": "52a816d5fc14f50b9d349944d5e363573c2ebf87",
+      "request_sha256": "c5001535170da9f5fd58b827416428f08bc0c6196e5786400ce80597e8d5ba05",
+      "unit": "timelearner-m40-h1-inhibition-native12-20261203",
+      "state": "MainPID=1070580\nActiveState=active\nSubState=running\nInvocationID=572bc0f9ecf1405c8f60c660bca77772\n"
+    }
   },
   "UTC": "2026-12-03T07:12:52.899868+00:00",
   "Windows14": {
@@ -39,20 +45,21 @@
     },
     "external_DATA_inputs_required": false,
     "gate_schema": 7,
-    "job": "win14-h1-inhibition-native12-20261203",
+    "job": "win14-h1-inhibition-native12-20261203-r2",
     "native_control": {
-      "control_commit": "8b28fb7e1192cd91585ead557f48d5d36904c22c",
-      "request_sha256": "258969e6a7595a6d93819968c6456a7a62c371eefa7ce7c45b8b4ebcb6663880",
+      "control_commit": "d4673847c19cb1fcd596f7fb7cbb2930a24e70e8",
+      "request_sha256": "0be035c6e3cf3ec295d5946aaac15be1c5ef5d6f9be6fb61416aad900171a7a7",
       "task": {
-        "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-h1-inhibition-native12-20261203\\worker.py\"",
-        "controller_console_expected": false,
+        "task_name": "TimeLearner-Win14-H1-native12-20261203-r2",
         "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
-        "instance_guid": "{DD398011-4234-4963-AFF0-CB924A14C904}",
-        "scientific_verdict": null,
-        "task_name": "TimeLearner-Win14-H1-native12-20261203"
+        "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-h1-inhibition-native12-20261203-r2\\worker.py\"",
+        "instance_guid": "{EC801E86-5E17-4693-AFD1-4695682E6CA0}",
+        "controller_console_expected": false,
+        "scientific_verdict": null
       }
     },
-    "native_outcome": "pending actual result; no PASS assumed"
+    "native_outcome": "12/12 native PASS, 4/4 actual corpus reader PASS; published primary independently restored on Worker4",
+    "accepted_record": "MixedInhibitionWindowsAcceptance-20261203.json"
   },
   "actual_corpus_reader_tests_expected": 4,
   "closure_criteria": [
@@ -64,18 +71,18 @@
     "A separate Linux compilation/targeted behavior readback is recorded, not inherited from Windows"
   ],
   "expected_native_test_ids": [
-    "NativeInhibitionOwnership/ClassicRsBoth2000",
-    "NativeInhibitionOwnership/BranchRsBothFixedOverride2000",
-    "NativeInhibitionOwnership/BranchRsBothDefault2000",
-    "NativeInhibitionOwnership/BranchNsBoth2000",
-    "NativeInhibitionOwnership/BranchRsBoth20000",
-    "NativeInhibitionOwnership/BranchRsDelta1Priority2000",
-    "NativeInhibitionOwnership/BranchSharedBankConflictingPolicy",
-    "NativeInhibitionOwnership/MixedPolicyRoundtrip",
-    "NativeResistanceDomains/ClassicScaledInhibitionDomain",
-    "NativeResistanceDomains/BranchScaledInhibitionDomain",
-    "NativeModelBuilder/ClassicColdDeclaredInhibition",
-    "NativeModelBuilder/BranchColdDeclaredInhibition"
+    "NativeInhibitionOwnership.ClassicRsBoth2000",
+    "NativeInhibitionOwnership.BranchRsBothFixedOverride2000",
+    "NativeInhibitionOwnership.BranchRsBothDefault2000",
+    "NativeInhibitionOwnership.BranchNsBoth2000",
+    "NativeInhibitionOwnership.BranchRsBoth20000",
+    "NativeInhibitionOwnership.BranchRsDelta1Priority2000",
+    "NativeInhibitionOwnership.BranchSharedBankConflictingPolicy",
+    "NativeInhibitionOwnership.MixedPolicyRoundtrip",
+    "NativeResistanceDomains.ClassicScaledInhibitionDomain",
+    "NativeResistanceDomains.BranchScaledInhibitionDomain",
+    "NativeModelBuilder.ClassicColdDeclaredInhibition",
+    "NativeModelBuilder.BranchColdDeclaredInhibition"
   ],
   "kind": "timelearner_bounded_H1_cross_platform_acceptance",
   "native_tests_expected": 12,

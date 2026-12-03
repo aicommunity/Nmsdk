@@ -56,8 +56,15 @@ actual declaration и переводит Ns/R metadata в effective readback. Э
 и инвалидирует reference/search/certificate; physical model сохраняется.
 
 В declaration-owned режиме typed inhibition rules определяют реальные банки и
-Branch solo routing. При scaleInhibitionWithInput начальные отношения Rs
-сохраняются для следующих edits; статический вариант задаётся явно.
+Branch solo routing. В wire-схемах1/2 прежний общий scaleInhibitionWithInput
+сохраняет старую семантику. В схеме3 каждое правило имеет собственное владение:
+fixed сохраняет объявленное сопротивление; follow_input_ratio применяет
+зафиксированное отношение к Rs соответствующего входа. Для Branch NextSeg
+фиксирован, SegEI следует за входом; в Classic оба следуют за входом. Совпадающий
+фиксированный банк ограничивает допустимую правку вместо молчаливой перезаписи.
+Это правило Solo-обучения; явно заданное recognition preserve_source сохраняет
+тормозные сопротивления при conversion/PostTune.
+[Реальная приёмка и границы](MixedInhibitionWindowsAcceptance-20261203.json).
 Legacy inhibition properties не заменяют эту декларацию. Будущий configured
 frontend должен адресно преобразовывать/проверять факторы, а не объявлять
 неиспользованное legacy свойство действующим фактором.

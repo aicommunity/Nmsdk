@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T07:12:52.899868+00:00",
+  "UTC": "2026-12-03T07:33:13.744613+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -106,7 +106,8 @@
     "AsymRm11SourceDependencyReview-20261203.json",
     "LegacyMatrix333Inventory-20261203.json",
     "MixedInhibitionOwnershipGap-20261203.json",
-    "MixedInhibitionCrossPlatformChecks-20261203.json"
+    "MixedInhibitionCrossPlatformChecks-20261203.json",
+    "MixedInhibitionWindowsAcceptance-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -269,11 +270,20 @@
         }
       },
       "scientific_Train_added": false,
-      "implementation_fixed": false,
-      "final_candidate_native_acceptance": "Windows exact12 +4 corpus run started after passed closed-build audit; actual outcome pending",
+      "implementation_fixed": "verified on Windows real graph; overall H1 awaits Linux finite gate",
+      "final_candidate_native_acceptance": "Windows12 native +4 reader PASS; Worker4 independently restored446 files and repeated4 corpus checks",
       "final_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
-      "current_state": "Linux Qt6 candidate SDK compiling; Windows direct artifact-only gate7 running; not accepted",
-      "cross_platform_declaration": "MixedInhibitionCrossPlatformChecks-20261203.json"
+      "current_state": "Linux SDK built; same12+4 finite gate running",
+      "cross_platform_declaration": "MixedInhibitionCrossPlatformChecks-20261203.json",
+      "accepted_record": "MixedInhibitionWindowsAcceptance-20261203.json",
+      "primary_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 1520,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d9/d936e23481a919f71e4a6d3459512651ae4f6714740027f1207c429ecd4f0291",
+        "schema_version": 1,
+        "sha256": "d936e23481a919f71e4a6d3459512651ae4f6714740027f1207c429ecd4f0291"
+      }
     },
     "script_migration_400_candidate": {
       "accepted_scope": "38-file historical dependency retirement; production400-source/absence plus restored-one-path negative; not whole stage9",
