@@ -77,7 +77,7 @@
     "Render Soma and LT with actual inputs/events and close source group",
     "Publish complete stable cache and inspect selected scientific views"
   ],
-  "state": "reader_and_256_figure_sets_completed_cache_publication_running",
+  "state": "reader_and_gallery_published_selected_QA_passed",
   "dispatch": {
     "control_commit": "e4e9da751559620bafd1b60ba608150b7ff7af33",
     "request_sha256": "737daaeca28ec2c84ba9688be0210b39dfd89fc1f458c69406f0e6f5eafb8aea",
@@ -762,7 +762,7 @@
   ],
   "latest_unit": "MainPID=782075\nActiveState=active\nInvocationID=8a934044b8604488b4a6787e3ff452c3\n",
   "cache_publication": {
-    "state": "dispatched",
+    "state": "completed",
     "request": {
       "kind": "timelearner_closed_gallery_publication",
       "schema_version": 1,
@@ -976,7 +976,148 @@
           "sha256": "dfa129757312b54d4f9fb8de627159a03267538871e918832bfe759caf8bd905"
         }
       }
-    ]
+    ],
+    "selected_PNG_bytes_verified_in_published_cache": true
   },
-  "controls_readback_archive_pending": true
+  "controls_readback_archive_pending": true,
+  "cache_publication_readback": {
+    "terminal.json": {
+      "execution": "completed",
+      "source_terminal": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-reader-gallery-20261203/terminal.json",
+        "sha256": "84893cf9e873953fe4fcd88c5b52405003a1a65fd9a3e35fb5446a197a35a89b",
+        "size": 839
+      },
+      "cache_manifest": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs-balanced-short16-SomaLT-20261203/cache.json",
+        "sha256": "5735219fda66ebd407f5f8e0c19648bccb6022b356e6a1d01de0e75d43766299",
+        "size": 493110
+      },
+      "cache_manifest_object": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/57/5735219fda66ebd407f5f8e0c19648bccb6022b356e6a1d01de0e75d43766299",
+        "sha256": "5735219fda66ebd407f5f8e0c19648bccb6022b356e6a1d01de0e75d43766299",
+        "bytes": 493110,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "source_figure_count": {
+        "soma": 128,
+        "lt_potential": 128
+      },
+      "independent_reader_object": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/38/38ee7fab810715df3a5d2e241cab8b4b60b2bb5ef7386b21109ac8f829cc68a5",
+        "sha256": "38ee7fab810715df3a5d2e241cab8b4b60b2bb5ef7386b21109ac8f829cc68a5",
+        "bytes": 130317,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "renderer_terminal_object": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/84/84893cf9e873953fe4fcd88c5b52405003a1a65fd9a3e35fb5446a197a35a89b",
+        "sha256": "84893cf9e873953fe4fcd88c5b52405003a1a65fd9a3e35fb5446a197a35a89b",
+        "bytes": 839,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs-balanced-short16-SomaLT-20261203",
+      "visually_reviewed": false,
+      "new_Native_calls": 0,
+      "scientific_verdict": null
+    },
+    "owner.json": {
+      "pid": 791250,
+      "start_ticks": "533716664",
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "unit": "timelearner-m40-classicns-short16-cache-publication-20261203",
+      "executable": "/usr/bin/python3.12"
+    },
+    "source-administrative-closeout.json": {
+      "method": "closed_unmanaged_user_unit_with_completed_renderer",
+      "source_owner": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-reader-gallery-20261203/owner.json",
+        "size": 213,
+        "sha256": "aa00e345afe5d6e0b6f23f2d61233326e034e48836d5d99d4fa8b9b2293f81eb"
+      },
+      "source_terminal": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-classicns-short16-reader-gallery-20261203/terminal.json",
+        "size": 839,
+        "sha256": "84893cf9e873953fe4fcd88c5b52405003a1a65fd9a3e35fb5446a197a35a89b"
+      },
+      "PID_absent": true,
+      "cgroup_absent": true,
+      "managed_unit_recovery_claimed": false,
+      "new_Native_calls": 0
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+    "cache_summary": {
+      "expanded_bytes": 217971847,
+      "indexes": [
+        "LT-figures/index.html",
+        "soma-figures/index.html"
+      ],
+      "full_destination_read_passes": 2,
+      "all_local_file_links_resolve": true,
+      "visual_QA_complete": false,
+      "files": 1430
+    },
+    "selected_QA_bound_to_published_bytes": {
+      "soma-figures/preserve-0-0-positive-full.png": {
+        "bytes": 156917,
+        "sha256": "77a0af5336b8dea552af27d44bf39a9955142eea786b788f814f1a7fa4a50d8d"
+      },
+      "soma-figures/preserve-1-2-positive-full.png": {
+        "bytes": 167843,
+        "sha256": "fec318e2ea75023500c03c41a3e9fc77a00a425ca223458109d7285dcc6831e9"
+      },
+      "soma-figures/preserve-0-1-positive-full.png": {
+        "bytes": 180644,
+        "sha256": "86f831036cb1c0609ff172922de94ae6afcd995491a5a0143ba0902eab01c2b4"
+      },
+      "soma-figures/preserve-0-3-positive-full.png": {
+        "bytes": 178814,
+        "sha256": "ceacc4f96f5896ed022f3f9ebfd93fbf43653852f6f5cefdd97b12dd3e5d203e"
+      },
+      "LT-figures/preserve-0-0-positive-full.png": {
+        "bytes": 88543,
+        "sha256": "0bfe398cfc24dfa429d7e451d72a8cdcad7f210f7a6f982da5894166406663bd"
+      },
+      "LT-figures/preserve-1-2-positive-full.png": {
+        "bytes": 93922,
+        "sha256": "e424c11ff2b28edcf603792b7a5bcecf9fe924fd814b0fadf709aee01152ec11"
+      },
+      "LT-figures/preserve-0-1-positive-full.png": {
+        "bytes": 100155,
+        "sha256": "0ff50b40ac8e2891bd211d2663761be737c2a376cfd9db332f31aa2334a6c02f"
+      },
+      "LT-figures/preserve-0-3-positive-full.png": {
+        "bytes": 97851,
+        "sha256": "dfa129757312b54d4f9fb8de627159a03267538871e918832bfe759caf8bd905"
+      }
+    }
+  },
+  "cache_summary": {
+    "expanded_bytes": 217971847,
+    "indexes": [
+      "LT-figures/index.html",
+      "soma-figures/index.html"
+    ],
+    "full_destination_read_passes": 2,
+    "all_local_file_links_resolve": true,
+    "visual_QA_complete": false,
+    "files": 1430
+  }
 }
