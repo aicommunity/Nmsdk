@@ -112,5 +112,52 @@
   "source_runtime_not_reattested": true,
   "new_Native_calls": 0,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "selected_visual_QA_complete": true,
+  "selected_visual_QA_png_count": 2,
+  "selected_visual_QA": [
+    {
+      "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+      "case": "branch-ns-preinh2-5-both-test",
+      "channel": "lt_potential",
+      "response": "FN",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-ns-preinh2-5-both-test-0-positive-full.png",
+          "size": 112524,
+          "sha256": "2a5b33adb166e29af77a688a9816604233812325dca671579a3703c588893c29"
+        }
+      ]
+    },
+    {
+      "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+      "case": "branch-rs-gen-segment-ei-test",
+      "channel": "lt_potential",
+      "response": "FN",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-rs-gen-segment-ei-test-0-positive-full.png",
+          "size": 113928,
+          "sha256": "079c8933c3178aaa7f71ac8ef209040aa27f1057d3b7d2ca06f64db6aeaf7126"
+        }
+      ]
+    }
+  ],
+  "all_images_reviewed": false
 }

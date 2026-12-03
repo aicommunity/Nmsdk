@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_Classic_Ns_Both_complete_recognition_composite_primary_receipt",
   "schema_version": 1,
-  "UTC": "2026-12-03T17:47:04.777716+00:00",
+  "UTC": "2026-12-03T18:50:52.620657+00:00",
   "actual_terminal": {
     "actual_recognition_observations": 16,
     "catalogue": {
@@ -115,9 +115,132 @@
     "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
     "state": "MainPID=2791592\nActiveState=active\nSubState=running\nInvocationID=e2b5993211f341e3966cb65ed97f5804\n"
   },
-  "independent_reader_complete": false,
+  "independent_reader_complete": true,
   "new_Native_calls": 0,
   "source_files_deleted": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "independent_reader_receipt": {
+    "actual_closed_readback": {
+      "terminal.json": {
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "cache_files": 186,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 6481,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/51/51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+          "schema_version": 2,
+          "sha256": "51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "complete_observations": 16,
+        "execution": "completed",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2051,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/6a/6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+            "schema_version": 2,
+            "sha256": "6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 16468,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/9a/9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+            "schema_version": 2,
+            "sha256": "9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "restored_members": 154,
+        "scientific_verdict": null,
+        "validity": "valid",
+        "visual_review_complete": false
+      },
+      "progress.json": {
+        "observations": 16,
+        "phase": "render-lt_potential"
+      },
+      "cache-readback.json": {
+        "bytes": 44680048,
+        "files": 186,
+        "two_complete_stable_readbacks": true
+      },
+      "owner.json": {
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "pid": 2791592,
+        "start_ticks": "331699252",
+        "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1"
+      },
+      "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+    },
+    "control": {
+      "control_commit": "f65e9726294d622e83a609c0092a82c71f157692",
+      "request_sha256": "4347142da361b89b0fbaff06f51981e14bce5975ea10eef028be1d406eaecbca",
+      "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+      "state": "MainPID=2791592\nActiveState=active\nSubState=running\nInvocationID=e2b5993211f341e3966cb65ed97f5804\n"
+    },
+    "selected_visual_QA": [
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/lt_potential/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 108290,
+            "sha256": "c0eb48421d1ff4c324d13870038095299bf6dd2939141529f9f724c848a22827"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "soma",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/soma/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 183843,
+            "sha256": "86129a954fb8ac5645eac3a01ac4f365542b07276b963cff4ca9a91948d8eb88"
+          }
+        ]
+      }
+    ]
+  },
+  "selected_visual_QA_complete": true,
+  "selected_visual_QA_png_count": 2,
+  "all_images_reviewed": false
 }

@@ -1,0 +1,483 @@
+{
+  "kind": "timelearner_BranchRs_Preinh2_5_Both_actual_result_and_external_primary",
+  "schema_version": 1,
+  "UTC": "2026-12-03T18:50:52.620657+00:00",
+  "recognition_terminal": {
+    "execution": "completed",
+    "baselines": {
+      "Branch-Rs-Preinh2_5-both": {
+        "execution": "completed",
+        "validity": "valid",
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 7,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0
+        },
+        "model_revision": "f5b4fab5a2c460c871b8c9d65a42b0e3001ca85f9b4a0cd0fd25c952d10b9678",
+        "effective_threshold": 100.0,
+        "native_execution": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-preinh-both-recognition-20261203-r1\\Branch-Rs-Preinh2_5-both-baseline\\native\\execution.json",
+          "sha256": "2fe8230d19f163ee05a5a85502445adc58b80eb04ae37e1ab5da42290d9e1257",
+          "size": 3389
+        },
+        "source_DATA": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-preinh-both-recognition-20261203-r1-Branch-Rs-Preinh2_5-both-conversion\\native\\model.json",
+          "sha256": "d6c28fb8d597f9c81ed4c811867d6a7577a4736ca0746c0ca09f6ddd01016f49",
+          "size": 25555992
+        },
+        "source_training_outcome": "invalid_observation",
+        "frozen_model_verified": true,
+        "native_groups_closed": true,
+        "new_Train": false,
+        "scientific_verdict": null
+      }
+    },
+    "proposals": {
+      "Branch-Rs-Preinh2_5-both": {
+        "kind": "physical_DATA_same_matrix_threshold_proposal",
+        "schema_version": 1,
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "source_execution": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-preinh-both-recognition-20261203-r1\\Branch-Rs-Preinh2_5-both-baseline\\native\\execution.json",
+          "sha256": "2fe8230d19f163ee05a5a85502445adc58b80eb04ae37e1ab5da42290d9e1257",
+          "size": 3389
+        },
+        "source_model_revision": "f5b4fab5a2c460c871b8c9d65a42b0e3001ca85f9b4a0cd0fd25c952d10b9678",
+        "source_model_data_sha256": "15403c520d2dd922bbe46ecaed92e4ee5b68a67275ac13224347c549880846e5",
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "model_revision": "f5b4fab5a2c460c871b8c9d65a42b0e3001ca85f9b4a0cd0fd25c952d10b9678",
+          "schema_version": 8,
+          "sha256": "52eb9a7ff182d1790e3be19df7cb2c7ed689e0c65cdef5e9843f7c4b87866878",
+          "state_kind": "diagnostic"
+        },
+        "rows": [
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 0.025,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/1",
+            "sample_id": "phasea-row-1",
+            "label": "foil",
+            "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 2.0255,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/2",
+            "sample_id": "phasea-row-2",
+            "label": "foil",
+            "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 4.026,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/3",
+            "sample_id": "phasea-row-3",
+            "label": "foil",
+            "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 6.0265,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/4",
+            "sample_id": "phasea-row-4",
+            "label": "foil",
+            "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 8.027,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/5",
+            "sample_id": "phasea-row-5",
+            "label": "foil",
+            "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 10.0275,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/6",
+            "sample_id": "phasea-row-6",
+            "label": "foil",
+            "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 12.028,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          },
+          {
+            "trial_id": "win8-inhibition-branchrs-preinh-both-recognition-20261203-r1/Branch-Rs-Preinh2_5-both/baseline/7",
+            "sample_id": "phasea-row-7",
+            "label": "foil",
+            "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+            "lt_maximum": 0.018538118604965903,
+            "first_maximum_frame": 50,
+            "maximum_time": 14.0285,
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            }
+          }
+        ],
+        "status": "nonseparable",
+        "reason": "no_strictly_lower_foil_maximum",
+        "threshold": null,
+        "lower_peak": null,
+        "upper_peak": 0.018538118604965903,
+        "full_matrix_peak_margin": 0.0,
+        "nonspiking_proxy": null,
+        "protocol": "historical_same_matrix",
+        "maximum_observation_bytes": 67108864,
+        "all_baseline_primary_bytes_verified": true,
+        "frozen_model_verified": true,
+        "source_training_evidence_checked": false,
+        "training_certificate_transferred": false,
+        "calibrated": false,
+        "classification_assessed": false,
+        "actual_native_confirmation_required": true,
+        "native_execution_attested": false,
+        "scientific_verdict": null
+      }
+    },
+    "confirmations": {},
+    "tests": {
+      "Branch-Rs-Preinh2_5-both": {
+        "execution": "completed",
+        "validity": "valid",
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 7,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.875,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0
+        },
+        "model_revision": "f5b4fab5a2c460c871b8c9d65a42b0e3001ca85f9b4a0cd0fd25c952d10b9678",
+        "effective_threshold": 100.0,
+        "native_execution": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-preinh-both-recognition-20261203-r1\\Branch-Rs-Preinh2_5-both-Test\\native\\execution.json",
+          "sha256": "63717cdd994c64282db170c4258ea32c70f29b925f8754bc043c3a4953d92954",
+          "size": 3385
+        },
+        "source_DATA": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-preinh-both-recognition-20261203-r1-Branch-Rs-Preinh2_5-both-conversion\\native\\model.json",
+          "sha256": "d6c28fb8d597f9c81ed4c811867d6a7577a4736ca0746c0ca09f6ddd01016f49",
+          "size": 25555992
+        },
+        "source_training_outcome": "invalid_observation",
+        "frozen_model_verified": true,
+        "native_groups_closed": true,
+        "new_Train": false,
+        "scientific_verdict": null
+      }
+    },
+    "all_native_groups_closed": true,
+    "new_Train": false,
+    "source_training_outcomes_unchanged": true,
+    "protocol": "Historical Same-Matrix; reset per trial",
+    "independent_holdout": false,
+    "primary_publication_pending": true,
+    "figures_pending": true,
+    "scientific_verdict": null
+  },
+  "primary_terminal": {
+    "catalogue": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win8-inhibition-BranchRs-PreinhBoth-complete-primary-20261203.json",
+      "sha256": "a725b09a7a9861909f47355c7e5844f816fcf7628e0ed2a9c6c85c84735f0e29",
+      "size": 15753
+    },
+    "catalogue_object": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 15753,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a7/a725b09a7a9861909f47355c7e5844f816fcf7628e0ed2a9c6c85c84735f0e29",
+      "schema_version": 1,
+      "sha256": "a725b09a7a9861909f47355c7e5844f816fcf7628e0ed2a9c6c85c84735f0e29"
+    },
+    "compressed_bytes": 16503912,
+    "execution": "completed",
+    "expanded_bytes": 628697902,
+    "members": 947,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 193972,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/e1/e1809b777533db5b68ccc2063869f0c8c3244afa0d23dd1cae6a17a242004a6b",
+        "schema_version": 2,
+        "sha256": "e1809b777533db5b68ccc2063869f0c8c3244afa0d23dd1cae6a17a242004a6b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 16503912,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/79/794d6676e28fb810e5366eabb72605cfcc00da618df1ddf2da33bb0f3a385bea",
+        "schema_version": 2,
+        "sha256": "794d6676e28fb810e5366eabb72605cfcc00da618df1ddf2da33bb0f3a385bea",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "sources_deleted": false,
+    "validity": "valid"
+  },
+  "independent_reader": {
+    "actual_closed_readback": {
+      "terminal.json": {
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1",
+        "cache_files": 186,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 4609,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/c4/c44fe50a0aa4e5c6041f04d7df29d15997185df782b927839f0ba8c9d5d48dc4",
+          "schema_version": 2,
+          "sha256": "c44fe50a0aa4e5c6041f04d7df29d15997185df782b927839f0ba8c9d5d48dc4",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "complete_observations": 16,
+        "execution": "completed",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2044,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/13/13f983103a466f08acd8597cbe864b691341913358a1bfe47c2f9b82007183db",
+            "schema_version": 2,
+            "sha256": "13f983103a466f08acd8597cbe864b691341913358a1bfe47c2f9b82007183db",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 16168,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/1f/1f598e41f5a3c0ca4e22b355c31ffa7930e24b24b7d9439cabae69900b7387cd",
+            "schema_version": 2,
+            "sha256": "1f598e41f5a3c0ca4e22b355c31ffa7930e24b24b7d9439cabae69900b7387cd",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "restored_members": 947,
+        "scientific_verdict": null,
+        "validity": "valid",
+        "visual_review_complete": false
+      },
+      "progress.json": {
+        "observations": 16,
+        "phase": "render-lt_potential"
+      },
+      "cache-readback.json": {
+        "bytes": 31527526,
+        "files": 186,
+        "two_complete_stable_readbacks": true
+      },
+      "owner.json": {
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "pid": 2815983,
+        "start_ticks": "332006767",
+        "unit": "tl-Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1"
+      },
+      "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+    },
+    "control": {
+      "control_commit": "609d4cc8dd472edf4bd130b5c287019ec7f9ea97",
+      "request_sha256": "75e6107f40677785493039d2df05a38ead032f3c8b57339b57ddb0229d5a4e9a",
+      "unit": "tl-Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1",
+      "state": "MainPID=2815983\nActiveState=active\nSubState=running\nInvocationID=a07b98ab25394f7d9038c91cd401ed69\n"
+    },
+    "selected_visual_QA": []
+  },
+  "corrected_figure_labels": {
+    "actual_closed_readback": {
+      "terminal.json": {
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+        "cache_files": 185,
+        "complete_observations": 16,
+        "execution": "completed",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "new_Train": false,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1462,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/5b/5ba55b44c0631d2c5de9a795320e0965539971944dec4d079eda87e12b2eb581",
+            "schema_version": 2,
+            "sha256": "5ba55b44c0631d2c5de9a795320e0965539971944dec4d079eda87e12b2eb581",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 14620,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/4b/4bd1e496a210577649b32aec838e983e2fceb564d450b094180af90b2760a97e",
+            "schema_version": 2,
+            "sha256": "4bd1e496a210577649b32aec838e983e2fceb564d450b094180af90b2760a97e",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "only_titles_changed": true,
+        "scientific_verdict": null,
+        "source_independent_reader": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1/independent-reader.json",
+          "sha256": "c8132ae5e7412398558ed5c78bec4d706db539b9d96d1d1a840af5686f5ba5e6",
+          "size": 3235
+        },
+        "source_record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1/report/prepared/sources.json",
+          "sha256": "369a3704b71f00503aa6e9637201f702e2fa40bfc87f3ed9fd4f70a8c2a63a67",
+          "size": 23651
+        },
+        "two_complete_stable_cache_readbacks": true,
+        "validity": "valid_corrected_labels",
+        "visual_review_complete": false
+      },
+      "cache-readback.json": {
+        "bytes": 31856971,
+        "files": 185,
+        "two_complete_stable_readbacks": true
+      },
+      "owner.json": {
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "pid": 2820402,
+        "start_ticks": "332052936",
+        "unit": "tl-Worker4-BranchRs-Preinh-correct-labels32-20261203-r1"
+      },
+      "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+    },
+    "control": {
+      "control_commit": "12488c0f269f38245c4054c8fadda0e88afc39e1",
+      "request_sha256": "57418612e88fd8705caaf5f24957e416bf473d9b38adad9f045d6e9b7578f2cf",
+      "unit": "tl-Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+      "state": "MainPID=2820402\nActiveState=active\nSubState=running\nInvocationID=81ce1a940c0f4b378015af03a0927e5c\n"
+    },
+    "selected_visual_QA": [
+      {
+        "job": "Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+        "case": "branch-rs-preinh2-5-both-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-correct-labels32-20261203-r1/lt_potential/branch-rs-preinh2-5-both-test-0-positive-full.png",
+            "size": 111425,
+            "sha256": "b8c20a10d94df8ee75033e4806bd48d60b07b6578f4684e29be1ce179e5df7bf"
+          }
+        ]
+      }
+    ],
+    "supersedes_presentation_only": "Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1: inherited Gen/SegEI title; all source observations and metrics preserved"
+  },
+  "selected_visual_QA_complete": true,
+  "selected_corrected_png_count": 1,
+  "all_images_reviewed": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

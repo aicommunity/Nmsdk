@@ -1,0 +1,1110 @@
+{
+  "kind": "timelearner_finite20_native_Train_closure_and_new_readbacks",
+  "schema_version": 1,
+  "UTC": "2026-12-03T18:50:52.620657+00:00",
+  "distinct_scientific_cases": 20,
+  "completed_Native_Trains": 20,
+  "completed_actual_Test_models": 12,
+  "newly_closed_Off": {
+    "Classic-Ns-Gen-off": {
+      "control": {
+        "control_commit": "7fe974b5e7d699258c0e18e6876796f2949ad45d",
+        "request_sha256": "34f5b311bff968a81a643f6f98e61437e1190d6c3769d272ccb381a1965ff6ac",
+        "unit": "tl-Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1",
+        "state": "MainPID=1819564\nActiveState=active\nSubState=running\nInvocationID=2bf7e712e9824fd68ef06a9fe519cbb4\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "all_Native_groups_closed": true,
+          "execution": "completed",
+          "full_history_audit_complete": false,
+          "operation": "train",
+          "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1",
+          "primary_publication_complete": false,
+          "recognition_complete": false,
+          "result": {
+            "Native_execution": "completed",
+            "case_id": "Classic-Ns-Gen-off",
+            "native_calls": 2,
+            "physical_snapshot_audit": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1/physical-snapshots.json",
+              "sha256": "3f211db10f39121b777757134252c0bf9684fad60536851e99f34519710723d1",
+              "size": 1274
+            },
+            "physical_snapshots": 1
+          },
+          "scientific_verdict": null,
+          "validity": "valid"
+        },
+        "progress.json": {
+          "elapsed_seconds": 5.495265075005591,
+          "phase": "train-Classic-Ns-Gen-off"
+        },
+        "owner.json": {
+          "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+          "pid": 1819564,
+          "start_ticks": "695255466",
+          "unit": "tl-Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+        "Native_training_execution": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "model_revision": "659cf8006ef9990deeea73642cd3ea1839ed6b114df6e1388f546b7869a74a40",
+          "terminal_boundary": {
+            "actual_model_epoch": 24,
+            "actual_model_revision": "659cf8006ef9990deeea73642cd3ea1839ed6b114df6e1388f546b7869a74a40",
+            "historical_model_epoch": 24,
+            "historical_model_revision": "659cf8006ef9990deeea73642cd3ea1839ed6b114df6e1388f546b7869a74a40",
+            "historical_package_sha256": "4521caa4e0eaba146f9b438bd91bd7332837651f6bdc73f74489d53f3f84cae2",
+            "package_sha256": "e3a0199d25c61ddc00c764a41c5acd6d8e583804dd430166d841e560ace72b95",
+            "terminal_event_sha256": "658fb9bb6d8478123e4962d7e14c76d8c6b4b50362555741012c1a07f1b68c80",
+            "terminal_journal_sha256": "78c49062081d5287bd706c0ea98debc2ddcd687a6c062000ad6ef76c5651af27"
+          },
+          "training_outcome": "budget_exhausted"
+        }
+      },
+      "observed_UTC": "2026-12-03T18:48:57.271713+00:00"
+    },
+    "Classic-Rs-Gen-off": {
+      "control": {
+        "control_commit": "fcbcb4895455c32ad04834bb24125f8a3b116d2c",
+        "request_sha256": "9589ae1e055bd02dc6a3f868ded3fb4a432982c270ad537bc4a6da35fcad2b1e",
+        "unit": "tl-Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1",
+        "state": "MainPID=2072949\nActiveState=active\nSubState=running\nInvocationID=4eb342a8d33248ccb0da11fbf34daab4\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "all_Native_groups_closed": true,
+          "execution": "completed",
+          "full_history_audit_complete": false,
+          "operation": "train",
+          "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1",
+          "primary_publication_complete": false,
+          "recognition_complete": false,
+          "result": {
+            "Native_execution": "completed",
+            "case_id": "Classic-Rs-Gen-off",
+            "native_calls": 2,
+            "physical_snapshot_audit": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1/physical-snapshots.json",
+              "sha256": "b16897d5419547310acf2ebb8f5ce2c6795c606c478c2adcd2af38b4bd74a9c1",
+              "size": 1274
+            },
+            "physical_snapshots": 1
+          },
+          "scientific_verdict": null,
+          "validity": "valid"
+        },
+        "progress.json": {
+          "elapsed_seconds": 6.994331629946828,
+          "phase": "train-Classic-Rs-Gen-off"
+        },
+        "owner.json": {
+          "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+          "pid": 2072949,
+          "start_ticks": "695708197",
+          "unit": "tl-Jump12-inhibition-Classic-Rs-Gen-off-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+        "Native_training_execution": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "model_revision": "694c4a1824c6ad109e689fbfb713bc66f2ab7a853b357f9050a1e4d10de894c9",
+          "terminal_boundary": {
+            "actual_model_epoch": 12,
+            "actual_model_revision": "694c4a1824c6ad109e689fbfb713bc66f2ab7a853b357f9050a1e4d10de894c9",
+            "historical_model_epoch": 12,
+            "historical_model_revision": "694c4a1824c6ad109e689fbfb713bc66f2ab7a853b357f9050a1e4d10de894c9",
+            "historical_package_sha256": "e706ac713bd5f2f1784b12f5f5eb25484631677a95013abf1cc08bfd70abe127",
+            "package_sha256": "26d89e2a3352a4d96e60e24eed511486f58170badb762c1d486c7ed22051d15b",
+            "terminal_event_sha256": null,
+            "terminal_journal_sha256": "86a455ec8c084971fc7c9d932056a83b37c390807d8209c16ffa23cc2b62303a"
+          },
+          "training_outcome": "invalid_observation"
+        }
+      },
+      "observed_UTC": "2026-12-03T18:48:57.271713+00:00"
+    },
+    "Branch-Ns-Gen-off": {
+      "control": {
+        "control_commit": "53f14311df4f7ccbab1303da5924881c4d3dea4a",
+        "request_sha256": "9aeb26d67d46b510d77da9b952916f5b4a72e493ca2ffbafd8233d8f8b4ff7ed",
+        "unit": "tl-M40-inhibition-Branch-Ns-Gen-off-20261203-r1",
+        "state": "MainPID=2116017\nActiveState=active\nSubState=running\nInvocationID=f0e8da6c69ae46a49720cfa00f9a5f8c\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "all_Native_groups_closed": true,
+          "execution": "completed",
+          "full_history_audit_complete": false,
+          "operation": "train",
+          "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Ns-Gen-off-20261203-r1",
+          "primary_publication_complete": false,
+          "recognition_complete": false,
+          "result": {
+            "Native_execution": "completed",
+            "case_id": "Branch-Ns-Gen-off",
+            "native_calls": 2,
+            "physical_snapshot_audit": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Ns-Gen-off-20261203-r1/physical-snapshots.json",
+              "sha256": "4710eaeeb7c2bd143a719c6fb0554aec9e1558e1f41c6cfb9745af18ac412548",
+              "size": 1263
+            },
+            "physical_snapshots": 1
+          },
+          "scientific_verdict": null,
+          "validity": "valid"
+        },
+        "progress.json": {
+          "elapsed_seconds": 4.1395829720422626,
+          "phase": "train-Branch-Ns-Gen-off"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 2116017,
+          "start_ticks": "539438710",
+          "unit": "tl-M40-inhibition-Branch-Ns-Gen-off-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+        "Native_training_execution": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+          "terminal_boundary": {
+            "actual_model_epoch": 11,
+            "actual_model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+            "historical_model_epoch": 11,
+            "historical_model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+            "historical_package_sha256": "fb53692d0635ebe9f8089a417114b5013cdec134d0cb2143371f2a5b1c6a0f4f",
+            "package_sha256": "70aa32addb7e8f37b4feb929fe96af90081d579746ba23d568164434d8f19433",
+            "terminal_event_sha256": null,
+            "terminal_journal_sha256": "86a455ec8c084971fc7c9d932056a83b37c390807d8209c16ffa23cc2b62303a"
+          },
+          "training_outcome": "invalid_observation"
+        }
+      },
+      "observed_UTC": "2026-12-03T18:48:57.677580+00:00"
+    },
+    "Branch-Rs-Gen-off": {
+      "control": {
+        "control_commit": "b7cf5c65909b62c166332a40467ebac7d8a6582a",
+        "request_sha256": "b70326a98139f33d098881bea255041cbf1de3b2f404fa291fe35243e428d2a0",
+        "unit": "tl-M40-inhibition-Branch-Rs-Gen-off-20261203-r1",
+        "state": "MainPID=2246987\nActiveState=active\nSubState=running\nInvocationID=72546163984347e3a33500059a00dcae\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "all_Native_groups_closed": true,
+          "execution": "completed",
+          "full_history_audit_complete": false,
+          "operation": "train",
+          "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Rs-Gen-off-20261203-r1",
+          "primary_publication_complete": false,
+          "recognition_complete": false,
+          "result": {
+            "Native_execution": "completed",
+            "case_id": "Branch-Rs-Gen-off",
+            "native_calls": 2,
+            "physical_snapshot_audit": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Branch-Rs-Gen-off-20261203-r1/physical-snapshots.json",
+              "sha256": "400a2bb23fac6a5ff774ceecda7beeb9daf60f17569b80be27be8726e8f97aa0",
+              "size": 1262
+            },
+            "physical_snapshots": 1
+          },
+          "scientific_verdict": null,
+          "validity": "valid"
+        },
+        "progress.json": {
+          "elapsed_seconds": 4.627597193233669,
+          "phase": "train-Branch-Rs-Gen-off"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 2246987,
+          "start_ticks": "539758589",
+          "unit": "tl-M40-inhibition-Branch-Rs-Gen-off-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+        "Native_training_execution": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+          "terminal_boundary": {
+            "actual_model_epoch": 24,
+            "actual_model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+            "historical_model_epoch": 24,
+            "historical_model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+            "historical_package_sha256": "c0872b395bbf1ecd2abfa64dddfe1d356ff8cafc6bbba240d66b7dc368c4cdd1",
+            "package_sha256": "81b18cb0dfd87e7d1ea96490ebd202bf8581583838cee80f5104bdb513b8ebb4",
+            "terminal_event_sha256": "5a95ccbfe53713326b9e2116c95b08da1a4eb9d1be16bf95683ff06bbcd7e81f",
+            "terminal_journal_sha256": "28b3d21d2c24542c05f7fae24b64cd47e1052febe850f0040fe4066a1084f957"
+          },
+          "training_outcome": "budget_exhausted"
+        }
+      },
+      "observed_UTC": "2026-12-03T18:48:57.677580+00:00"
+    }
+  },
+  "new_full_Train_audits": {
+    "Classic-Rs-Preinh2_5-both": {
+      "job_id": "Elder-inhibition-ClassicRs-Preinh-retained-full-audit-20261203-r1",
+      "control": {
+        "control_commit": "b4ca5408562265b3f9656865ea8a34672b0764e4",
+        "request_sha256": "65db75fd02e6e6efb950d04e9d241138ef2db9a173738ecfd5b5408a20cfb3ae",
+        "unit": "tl-Elder-inhibition-ClassicRs-Preinh-retained-full-audit-20261203-r1",
+        "state": "MainPID=339593\nActiveState=active\nSubState=running\nInvocationID=1bb76ff6b3134e5182e59d814b7fa915\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "external_primary_publication_complete": false,
+          "full_native_Train_audit_passed": true,
+          "full_primary_audit": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicRs-Preinh-retained-full-audit-20261203-r1/full-primary-audit.json",
+            "sha256": "71d952af24d0b5adb07a350b9e2798b3e983d444d98aa0b0d5cc8944aa679d0a",
+            "size": 37872
+          },
+          "new_Native_model_calls": 0,
+          "new_Train": false,
+          "original_group_not_reinspected_on_this_other_host": true,
+          "original_source_execution_not_reclassified": true,
+          "physical_snapshots": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicRs-Preinh-retained-full-audit-20261203-r1/physical-snapshots.json",
+            "sha256": "98ddbd94c994a605e6145e58082e04d1bd1b179676db051a4a9f843aa0a821aa",
+            "size": 5968
+          },
+          "recognition_complete": false,
+          "scientific_verdict": null,
+          "source_group_reobserved_on_original_host": true,
+          "training_outcome": "invalid_observation",
+          "validity": "valid_source_primary",
+          "wall_seconds": 176.22445991728455
+        },
+        "owner.json": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "pid": 339593,
+          "start_ticks": "589234401",
+          "unit": "tl-Elder-inhibition-ClassicRs-Preinh-retained-full-audit-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      }
+    },
+    "Branch-Ns-Gen-off": {
+      "job_id": "Elder-inhibition-BranchNs-Off-retained-full-audit-20261203-r1",
+      "control": {
+        "control_commit": "c2aae4e80404aafbbe8b854a13debc0ce4f073b8",
+        "request_sha256": "7b5d9479f94355c4f0798707c1e36eb3e2c4621363bf261f87d45b4808c142d7",
+        "unit": "tl-Elder-inhibition-BranchNs-Off-retained-full-audit-20261203-r1",
+        "state": "MainPID=343896\nActiveState=active\nSubState=running\nInvocationID=a6ad5bfcd251425db4d386238b50c2b2\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "external_primary_publication_complete": false,
+          "full_native_Train_audit_passed": true,
+          "full_primary_audit": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-BranchNs-Off-retained-full-audit-20261203-r1/full-primary-audit.json",
+            "sha256": "ad9dcf3e88ff686e856063ec2226a17148f0e624c4a8eeb8bb51be8d83bbd9c9",
+            "size": 37437
+          },
+          "new_Native_model_calls": 0,
+          "new_Train": false,
+          "original_group_not_reinspected_on_this_other_host": true,
+          "original_source_execution_not_reclassified": true,
+          "physical_snapshots": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-BranchNs-Off-retained-full-audit-20261203-r1/physical-snapshots.json",
+            "sha256": "477c90ff3374ecd384869f08caea16da90f3a4e27e7405548192cc1d7920f17b",
+            "size": 5874
+          },
+          "recognition_complete": false,
+          "scientific_verdict": null,
+          "source_group_reobserved_on_original_host": true,
+          "training_outcome": "invalid_observation",
+          "validity": "valid_source_primary",
+          "wall_seconds": 126.47117583360523
+        },
+        "owner.json": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "pid": 343896,
+          "start_ticks": "589271808",
+          "unit": "tl-Elder-inhibition-BranchNs-Off-retained-full-audit-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      }
+    },
+    "Classic-Ns-Gen-off": {
+      "job_id": "Elder-inhibition-ClassicNs-Off-retained-full-audit-20261203-r1",
+      "control": {
+        "control_commit": "dfcbe8d17601e023e7a2a9af71b587ea130e7329",
+        "request_sha256": "43e91984ff2e7d99b58207fbb7cc9b534e587a45e56ed047f346f8239d84d949",
+        "unit": "tl-Elder-inhibition-ClassicNs-Off-retained-full-audit-20261203-r1",
+        "state": "MainPID=347422\nActiveState=active\nSubState=running\nInvocationID=37c847f690504c178825492a9bd9c553\n"
+      },
+      "actual_closed_readback": {
+        "terminal.json": {
+          "completed_boundary": false,
+          "execution": "completed",
+          "external_primary_publication_complete": false,
+          "full_native_Train_audit_passed": true,
+          "full_primary_audit": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicNs-Off-retained-full-audit-20261203-r1/full-primary-audit.json",
+            "sha256": "a1986c6718f0389870912cbe2793ea14872cc9a004215a51636ad9735b54c590",
+            "size": 66368
+          },
+          "new_Native_model_calls": 0,
+          "new_Train": false,
+          "original_group_not_reinspected_on_this_other_host": true,
+          "original_source_execution_not_reclassified": true,
+          "physical_snapshots": {
+            "path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-ClassicNs-Off-retained-full-audit-20261203-r1/physical-snapshots.json",
+            "sha256": "5a2a746f4c8df84c0ece989dd08c5b15c62437aba65fa26d8cdf4bd2279c8eb4",
+            "size": 5860
+          },
+          "recognition_complete": false,
+          "scientific_verdict": null,
+          "source_group_reobserved_on_original_host": true,
+          "training_outcome": "budget_exhausted",
+          "validity": "valid_source_primary",
+          "wall_seconds": 293.4572542896494
+        },
+        "owner.json": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "pid": 347422,
+          "start_ticks": "589301812",
+          "unit": "tl-Elder-inhibition-ClassicNs-Off-retained-full-audit-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      }
+    }
+  },
+  "new_independent_readers": {
+    "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1": {
+      "actual_closed_readback": {
+        "terminal.json": {
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+          "cache_files": 186,
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 6481,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/51/51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+            "schema_version": 2,
+            "sha256": "51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "complete_observations": 16,
+          "execution": "completed",
+          "figure_sets": 32,
+          "new_Native_calls": 0,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2051,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/6a/6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+              "schema_version": 2,
+              "sha256": "6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 16468,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/9a/9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+              "schema_version": 2,
+              "sha256": "9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "restored_members": 154,
+          "scientific_verdict": null,
+          "validity": "valid",
+          "visual_review_complete": false
+        },
+        "progress.json": {
+          "observations": 16,
+          "phase": "render-lt_potential"
+        },
+        "cache-readback.json": {
+          "bytes": 44680048,
+          "files": 186,
+          "two_complete_stable_readbacks": true
+        },
+        "owner.json": {
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+          "pid": 2791592,
+          "start_ticks": "331699252",
+          "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      },
+      "control": {
+        "control_commit": "f65e9726294d622e83a609c0092a82c71f157692",
+        "request_sha256": "4347142da361b89b0fbaff06f51981e14bce5975ea10eef028be1d406eaecbca",
+        "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "state": "MainPID=2791592\nActiveState=active\nSubState=running\nInvocationID=e2b5993211f341e3966cb65ed97f5804\n"
+      },
+      "selected_visual_QA": [
+        {
+          "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+          "case": "classic-ns-gen-both-frozen-test",
+          "channel": "lt_potential",
+          "response": "FN",
+          "relative_stimulus_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/lt_potential/classic-ns-gen-both-frozen-test-0-positive-full.png",
+              "size": 108290,
+              "sha256": "c0eb48421d1ff4c324d13870038095299bf6dd2939141529f9f724c848a22827"
+            }
+          ]
+        },
+        {
+          "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+          "case": "classic-ns-gen-both-frozen-test",
+          "channel": "soma",
+          "response": "FN",
+          "relative_stimulus_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/soma/classic-ns-gen-both-frozen-test-0-positive-full.png",
+              "size": 183843,
+              "sha256": "86129a954fb8ac5645eac3a01ac4f365542b07276b963cff4ca9a91948d8eb88"
+            }
+          ]
+        }
+      ]
+    },
+    "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2": {
+      "actual_closed_readback": {
+        "terminal.json": {
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+          "cache_files": 275,
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 5392,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/3b/3bc39e9d1ba5f10d37f6ce4ff9feea2ff6564367ae6caf85cc813358aa2b344f",
+            "schema_version": 2,
+            "sha256": "3bc39e9d1ba5f10d37f6ce4ff9feea2ff6564367ae6caf85cc813358aa2b344f",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "complete_observations": 24,
+          "execution": "completed",
+          "figure_sets": 48,
+          "new_Native_calls": 0,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2048,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/57/57966c2be2b52dd630d490ebdaf7a2f066af586ca9d18f3ab788036696128a4d",
+              "schema_version": 2,
+              "sha256": "57966c2be2b52dd630d490ebdaf7a2f066af586ca9d18f3ab788036696128a4d",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 21880,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/55/55f097024aead68048e621fb15ff24dd0153c9cbb662a66369738929a98b1fdd",
+              "schema_version": 2,
+              "sha256": "55f097024aead68048e621fb15ff24dd0153c9cbb662a66369738929a98b1fdd",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "restored_members": 948,
+          "scientific_verdict": null,
+          "validity": "valid",
+          "visual_review_complete": false
+        },
+        "progress.json": {
+          "observations": 24,
+          "phase": "render-lt_potential"
+        },
+        "cache-readback.json": {
+          "bytes": 67133134,
+          "files": 275,
+          "two_complete_stable_readbacks": true
+        },
+        "owner.json": {
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+          "pid": 2813640,
+          "start_ticks": "331979913",
+          "unit": "tl-Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      },
+      "control": {
+        "control_commit": "313a478e3d0fdf3169eb7f8ebe3e7d86e757bb9e",
+        "request_sha256": "aeb0936e7a6bc9b2600f61698876593f3abfb7e340930e844b92cc66ba5858c4",
+        "unit": "tl-Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+        "state": "MainPID=2813640\nActiveState=active\nSubState=running\nInvocationID=3ea5048932df4200b5c8fdd5b139ba20\n"
+      },
+      "selected_visual_QA": [
+        {
+          "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+          "case": "classic-rs-gen-segment-ei-test",
+          "channel": "lt_potential",
+          "response": "TP",
+          "relative_stimulus_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.49449999999999994
+          ],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-0-positive-full.png",
+              "size": 110537,
+              "sha256": "6645fb583e5038183354c948eac23f2d5a5914c7abfe779e0864383946974b28"
+            },
+            {
+              "view": "native_event_detail",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-0-native-detail.png",
+              "size": 107515,
+              "sha256": "1527b6b4335b97e562a9f9647f18181bdabb186cf86f0df94bbbfe8fcd667eec"
+            }
+          ]
+        },
+        {
+          "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+          "case": "classic-rs-gen-segment-ei-test",
+          "channel": "soma",
+          "response": "TP",
+          "relative_stimulus_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [
+            0.49449999999999994
+          ],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/soma/classic-rs-gen-segment-ei-test-0-positive-full.png",
+              "size": 189815,
+              "sha256": "437d599bec629e2aba13ac142e76c6139b88a58ea996929206d37a94607a4adc"
+            }
+          ]
+        },
+        {
+          "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+          "case": "classic-rs-gen-segment-ei-test",
+          "channel": "lt_potential",
+          "response": "FP",
+          "relative_stimulus_times": [
+            0.0,
+            0.019999999999999574,
+            0.2400000000000002,
+            0.4800000000000004
+          ],
+          "relative_spike_times": [
+            0.022499999999999076
+          ],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-4-positive-full.png",
+              "size": 109359,
+              "sha256": "3b772c80a430539f965c5b60ac84c608fabea0991dad7413cda883353782cf22"
+            }
+          ]
+        },
+        {
+          "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+          "case": "classic-rs-gen-segment-ei-test",
+          "channel": "lt_potential",
+          "response": "TN",
+          "relative_stimulus_times": [
+            0.0,
+            0.2400000000000002,
+            0.3999999999999999,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-1-positive-full.png",
+              "size": 109168,
+              "sha256": "c18705cd7c3261fe93cc8f297e4a0eef89392f1075321e8fc8c5253c97f5bdbc"
+            }
+          ]
+        }
+      ]
+    },
+    "Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1": {
+      "actual_closed_readback": {
+        "terminal.json": {
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1",
+          "cache_files": 186,
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 4609,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/c4/c44fe50a0aa4e5c6041f04d7df29d15997185df782b927839f0ba8c9d5d48dc4",
+            "schema_version": 2,
+            "sha256": "c44fe50a0aa4e5c6041f04d7df29d15997185df782b927839f0ba8c9d5d48dc4",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "complete_observations": 16,
+          "execution": "completed",
+          "figure_sets": 32,
+          "new_Native_calls": 0,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2044,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/13/13f983103a466f08acd8597cbe864b691341913358a1bfe47c2f9b82007183db",
+              "schema_version": 2,
+              "sha256": "13f983103a466f08acd8597cbe864b691341913358a1bfe47c2f9b82007183db",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 16168,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/1f/1f598e41f5a3c0ca4e22b355c31ffa7930e24b24b7d9439cabae69900b7387cd",
+              "schema_version": 2,
+              "sha256": "1f598e41f5a3c0ca4e22b355c31ffa7930e24b24b7d9439cabae69900b7387cd",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "restored_members": 947,
+          "scientific_verdict": null,
+          "validity": "valid",
+          "visual_review_complete": false
+        },
+        "progress.json": {
+          "observations": 16,
+          "phase": "render-lt_potential"
+        },
+        "cache-readback.json": {
+          "bytes": 31527526,
+          "files": 186,
+          "two_complete_stable_readbacks": true
+        },
+        "owner.json": {
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+          "pid": 2815983,
+          "start_ticks": "332006767",
+          "unit": "tl-Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      },
+      "control": {
+        "control_commit": "609d4cc8dd472edf4bd130b5c287019ec7f9ea97",
+        "request_sha256": "75e6107f40677785493039d2df05a38ead032f3c8b57339b57ddb0229d5a4e9a",
+        "unit": "tl-Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1",
+        "state": "MainPID=2815983\nActiveState=active\nSubState=running\nInvocationID=a07b98ab25394f7d9038c91cd401ed69\n"
+      },
+      "selected_visual_QA": []
+    },
+    "Worker4-BranchRs-Preinh-correct-labels32-20261203-r1": {
+      "actual_closed_readback": {
+        "terminal.json": {
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+          "cache_files": 185,
+          "complete_observations": 16,
+          "execution": "completed",
+          "figure_sets": 32,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 1462,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/5b/5ba55b44c0631d2c5de9a795320e0965539971944dec4d079eda87e12b2eb581",
+              "schema_version": 2,
+              "sha256": "5ba55b44c0631d2c5de9a795320e0965539971944dec4d079eda87e12b2eb581",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 14620,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/4b/4bd1e496a210577649b32aec838e983e2fceb564d450b094180af90b2760a97e",
+              "schema_version": 2,
+              "sha256": "4bd1e496a210577649b32aec838e983e2fceb564d450b094180af90b2760a97e",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "only_titles_changed": true,
+          "scientific_verdict": null,
+          "source_independent_reader": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1/independent-reader.json",
+            "sha256": "c8132ae5e7412398558ed5c78bec4d706db539b9d96d1d1a840af5686f5ba5e6",
+            "size": 3235
+          },
+          "source_record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1/report/prepared/sources.json",
+            "sha256": "369a3704b71f00503aa6e9637201f702e2fa40bfc87f3ed9fd4f70a8c2a63a67",
+            "size": 23651
+          },
+          "two_complete_stable_cache_readbacks": true,
+          "validity": "valid_corrected_labels",
+          "visual_review_complete": false
+        },
+        "cache-readback.json": {
+          "bytes": 31856971,
+          "files": 185,
+          "two_complete_stable_readbacks": true
+        },
+        "owner.json": {
+          "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+          "pid": 2820402,
+          "start_ticks": "332052936",
+          "unit": "tl-Worker4-BranchRs-Preinh-correct-labels32-20261203-r1"
+        },
+        "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+      },
+      "control": {
+        "control_commit": "12488c0f269f38245c4054c8fadda0e88afc39e1",
+        "request_sha256": "57418612e88fd8705caaf5f24957e416bf473d9b38adad9f045d6e9b7578f2cf",
+        "unit": "tl-Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+        "state": "MainPID=2820402\nActiveState=active\nSubState=running\nInvocationID=81ce1a940c0f4b378015af03a0927e5c\n"
+      },
+      "selected_visual_QA": [
+        {
+          "job": "Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+          "case": "branch-rs-preinh2-5-both-test",
+          "channel": "lt_potential",
+          "response": "FN",
+          "relative_stimulus_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "relative_spike_times": [],
+          "selected": [
+            {
+              "view": "positive_full_view",
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-correct-labels32-20261203-r1/lt_potential/branch-rs-preinh2-5-both-test-0-positive-full.png",
+              "size": 111425,
+              "sha256": "b8c20a10d94df8ee75033e4806bd48d60b07b6578f4684e29be1ce179e5df7bf"
+            }
+          ]
+        }
+      ],
+      "supersedes_presentation_only": "Worker4-BranchRs-Preinh-independent16-gallery32-20261203-r1: inherited Gen/SegEI title; all source observations and metrics preserved"
+    }
+  },
+  "selected_visual_QA": {
+    "selections": [
+      {
+        "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+        "case": "classic-rs-gen-segment-ei-test",
+        "channel": "lt_potential",
+        "response": "TP",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.49449999999999994
+        ],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-0-positive-full.png",
+            "size": 110537,
+            "sha256": "6645fb583e5038183354c948eac23f2d5a5914c7abfe779e0864383946974b28"
+          },
+          {
+            "view": "native_event_detail",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-0-native-detail.png",
+            "size": 107515,
+            "sha256": "1527b6b4335b97e562a9f9647f18181bdabb186cf86f0df94bbbfe8fcd667eec"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+        "case": "classic-rs-gen-segment-ei-test",
+        "channel": "soma",
+        "response": "TP",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.49449999999999994
+        ],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/soma/classic-rs-gen-segment-ei-test-0-positive-full.png",
+            "size": 189815,
+            "sha256": "437d599bec629e2aba13ac142e76c6139b88a58ea996929206d37a94607a4adc"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+        "case": "classic-rs-gen-segment-ei-test",
+        "channel": "lt_potential",
+        "response": "FP",
+        "relative_stimulus_times": [
+          0.0,
+          0.019999999999999574,
+          0.2400000000000002,
+          0.4800000000000004
+        ],
+        "relative_spike_times": [
+          0.022499999999999076
+        ],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-4-positive-full.png",
+            "size": 109359,
+            "sha256": "3b772c80a430539f965c5b60ac84c608fabea0991dad7413cda883353782cf22"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2",
+        "case": "classic-rs-gen-segment-ei-test",
+        "channel": "lt_potential",
+        "response": "TN",
+        "relative_stimulus_times": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicRs-SegEI-independent24-gallery48-20261203-r2/lt_potential/classic-rs-gen-segment-ei-test-1-positive-full.png",
+            "size": 109168,
+            "sha256": "c18705cd7c3261fe93cc8f297e4a0eef89392f1075321e8fc8c5253c97f5bdbc"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/lt_potential/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 108290,
+            "sha256": "c0eb48421d1ff4c324d13870038095299bf6dd2939141529f9f724c848a22827"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "soma",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/soma/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 183843,
+            "sha256": "86129a954fb8ac5645eac3a01ac4f365542b07276b963cff4ca9a91948d8eb88"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+        "case": "branch-ns-preinh2-5-both-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-ns-preinh2-5-both-test-0-positive-full.png",
+            "size": 112524,
+            "sha256": "2a5b33adb166e29af77a688a9816604233812325dca671579a3703c588893c29"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+        "case": "branch-rs-gen-segment-ei-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-rs-gen-segment-ei-test-0-positive-full.png",
+            "size": 113928,
+            "sha256": "079c8933c3178aaa7f71ac8ef209040aa27f1057d3b7d2ca06f64db6aeaf7126"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-BranchRs-Preinh-correct-labels32-20261203-r1",
+        "case": "branch-rs-preinh2-5-both-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-Preinh-correct-labels32-20261203-r1/lt_potential/branch-rs-preinh2-5-both-test-0-positive-full.png",
+            "size": 111425,
+            "sha256": "b8c20a10d94df8ee75033e4806bd48d60b07b6578f4684e29be1ce179e5df7bf"
+          }
+        ]
+      }
+    ],
+    "pending": []
+  },
+  "selected_correct_images_actually_viewed": 10,
+  "all_images_reviewed": false,
+  "new_actual_recognition_sequences": {
+    "Classic-Rs-Preinh2_5-both": {
+      "control": {
+        "control_commit": "afbde1c00e18abde568e001396403e83fc2f4a13",
+        "request_sha256": "bd05ee0d608eccfa09823df8ba7e61da4b36dbcf2c19b943f7fc7c4564aa4f30",
+        "unit": "tl-Jump12-inhibition-ClassicRs-Preinh-retained-recognition-20261203-r1",
+        "state": "MainPID=2204799\nActiveState=active\nSubState=running\nInvocationID=37640bbbebbc435fb73b69132da3c7b0\n"
+      },
+      "last_verified_readback": {
+        "progress.json": {
+          "phase": "baseline",
+          "wall_seconds": 14.146594136953354
+        },
+        "owner.json": {
+          "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+          "pid": 2204799,
+          "start_ticks": "695926795",
+          "unit": "tl-Jump12-inhibition-ClassicRs-Preinh-retained-recognition-20261203-r1"
+        },
+        "unit": "MainPID=2204799\nActiveState=active\nSubState=running\n"
+      }
+    },
+    "Branch-Ns-Gen-off": {
+      "control": {
+        "control_commit": "edda6427d902cb5720ab8582b1d237e152c279c3",
+        "request_sha256": "4e062e9a048ba820898f735ac37ed3281a93fe606ac3192b42cc1bbf14c66e33",
+        "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1",
+        "state": "MainPID=2296080\nActiveState=active\nSubState=running\nInvocationID=ad9f736f9952426898de5a7e5e955a1d\n"
+      },
+      "last_verified_readback": {
+        "progress.json": {
+          "phase": "baseline",
+          "wall_seconds": 21.618847938254476
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 2296080,
+          "start_ticks": "539886400",
+          "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1"
+        },
+        "unit": "MainPID=2296080\nActiveState=active\nSubState=running\n"
+      }
+    }
+  },
+  "source_outcomes_not_reclassified": true,
+  "new_Train_repetitions": 0,
+  "whole_plan_complete": false,
+  "whole_scientific_matrix_complete": false,
+  "scientific_verdict": null
+}

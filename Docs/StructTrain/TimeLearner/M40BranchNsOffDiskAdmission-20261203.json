@@ -1,0 +1,36 @@
+{
+  "kind": "timelearner_retained_baseline_phase_boundary_disk_refusal",
+  "schema_version": 1,
+  "UTC": "2026-12-03T19:12:17.023733+00:00",
+  "actual_stopped_readback": {
+    "failure.json": {
+      "new_Train": false,
+      "no_automatic_Native_retry": true,
+      "reason": "EvidenceError('physical_export_disk_admission')",
+      "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 53, in <module>\n    if proposal['status']=='candidate':M=edit('threshold',M,proposal['threshold']);confirmation=evaluate('confirmation',M)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 37, in edit\n    write(phase+'-controls.json',dict(commit=git(CC,'rev-parse','HEAD').decode().strip(),specification=file_record(CC/'specification.json')));groups.append(P/'process/contained');native_edit(CC);term=json.loads((P/'terminal.json').read_bytes());req(term['physical_roundtrip_verified']and not term['calibration_confirmed']and inspect(P/'process/contained')['all_processes_closed'],'actual_native_import_or_threshold_not_verified');guard();return P/'native/model.json'\n                                                                                                                                                                                   ^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/prepared_physical_export.py\", line 308, in run\n    require(shutil.disk_usage(base).free >= sum(disk.values()), 'physical_export_disk_admission')\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: physical_export_disk_admission\n"
+    },
+    "progress.json": {
+      "phase": "baseline",
+      "wall_seconds": 21.618847938254476
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2296080,
+      "start_ticks": "539886400",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1"
+    },
+    "unit": "MainPID=0\nActiveState=failed\nSubState=failed\n"
+  },
+  "cache_offload_dispatch": {
+    "control_commit": "7c7488a64f5963586ab3ed1ab5bc84ac7ee35c0c",
+    "request_sha256": "07505e3be8c690ef9c634e0150c1773c38a1d00065685e611f8783ba8081de08",
+    "unit": "tl-M40-offload-closed-ClassicRs-fr1110-cache-20261203-r1",
+    "state": "MainPID=2338178\nActiveState=active\nSubState=running\nInvocationID=c0d68fd1f3f74f5284e180fa0a22ceca\n"
+  },
+  "completed_baseline_not_repeated": true,
+  "source_Train_not_repeated": true,
+  "threshold_model_edit_not_accepted": true,
+  "Test_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
