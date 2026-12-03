@@ -112,7 +112,11 @@ template<class Learner> void TrainMatchedRole(int normalization,bool native,cons
     // The common comparison envelope is declared from these values, not from
     // a guessed parent Rm or a fictitious universal 1..86 Mohm interval.
     const auto minima=owner->ResistanceMinByInput.GetData(),maxima=owner->ResistanceMaxByInput.GetData();
-    if(normalization)RequireMatched(minima.size()==4 && maxima.size()==4,"matched_training_missing_native_legacy_Rs_bounds");
+    WriteMatched(output,"legacy-resistance-envelope.json",QJsonObject{{"minimum",Numbers(minima)},
+        {"maximum",Numbers(maxima)},{"mutable_input_count",3},{"fixed_reference_input",3}});
+    // The legacy contract stores only M-1 tunable banks. The reference bank
+    // has no R-tune interval and is added below as a fixed86 Mohm constraint.
+    if(normalization)RequireMatched(minima.size()==3 && maxima.size()==3,"matched_training_missing_native_legacy_Rs_bounds");
     if(native) {
         const auto adopted=owner->AdoptNativeModel(declaration);
         RequireMatched(adopted.status==NativeModelBuildStatus::Adopted &&
