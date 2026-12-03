@@ -7813,14 +7813,33 @@
     "source_records_declared": 400,
     "prior_362_server_acceptance": "ScriptMigration362ServerAcceptance-20261202.json",
     "new_source_review": true,
-    "server400_acceptance_pending": true,
+    "server400_acceptance_pending": false,
     "whole_migration_attested": false,
-    "native_models_executed": false
+    "native_models_executed": false,
+    "source_root": "cb1e6e8118310d38a340e7744692396874d7fd76",
+    "source_records_verified": 400,
+    "server_acceptance": "ScriptMigration400ServerAcceptance-20261203.json",
+    "restored_one_path_rejected": true,
+    "git_metadata_unchanged": true,
+    "source_record_set_sha256": "53010ba3d0d9d8e3848f8de17b8a77736ff0af26ef649f0a14334af26753e80a",
+    "source_records_unchanged_after_verification": true,
+    "archive_catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "bytes": 3535,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    }
   },
   "not_completed": [
     "Remaining Bin TimeLearner analysis/calibration helpers outside the38-file closure require applicability/source review.",
     "Remaining dependency/generated-launcher and documentation-link review; the333-case matrix stays data for its own snapshot, not an automatic new campaign.",
-    "Production400-source/absence and restored-path negative controls; current runner/queue/publisher finite fault acceptance and final integration."
+    "Current runner/queue/publisher finite fault acceptance, remaining migration scope and final integration; no pending source-retrieval gate for these400 records."
   ],
   "last_batch": {
     "id": "AsymRm11-and-recursive-matrix-caller-closure-20261203",
@@ -7831,7 +7850,10 @@
     "source_review": "AsymRm38DependencyRetirement-20261203.ru.md",
     "records_declared": 400,
     "whole_migration_attested": false,
-    "scientific_verdict": null
+    "scientific_verdict": null,
+    "state": "source_gate_and_external_archive_complete",
+    "records_verified": 400,
+    "verification": "ScriptMigration400ServerAcceptance-20261203.json"
   },
   "moved_files": [
     {
@@ -7935,10 +7957,10 @@
       "Elder_evidence": "f2fa0b68ac0b8747befed77d8e50c13f03cd8f42"
     }
   ],
-  "status": "Partial migration:400 records (396 retired,4 moved). Existing362-record server acceptance retained. New38-file closure source/caller review completed; production400 and negative control pending. Full stage9/integration incomplete.",
+  "status": "Partial migration:400 records (396 retired,4 moved). Production400-source/absence and restored-one-path negative passed on Worker4; Git metadata unchanged. Complete selected primary archived externally and byte-verified from M40. Full stage9/integration incomplete; complete=false.",
   "pending_batch": {
     "id": "AsymRm11-and-recursive-matrix-caller-closure-20261203",
-    "state": "400 historical source/absence checks and restored-one-path negative require server acceptance"
+    "state": "No pending source gate for this38-file batch; other tools and full migration remain incomplete"
   },
   "historical_status_fields_before_20261123": {
     "verification": {
