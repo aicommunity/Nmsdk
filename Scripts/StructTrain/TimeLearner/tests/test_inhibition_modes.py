@@ -19,6 +19,20 @@ def factor(mode='both', branch=False, delta=8, alpha=1.):
 
 
 class InhibitionModeDeclarationTest(unittest.TestCase):
+    def test_scientific_condition_uses_production_codec_without_attempt_identity(self):
+        from ..linux_inhibition_scientific import condition_record
+        root = Path(__file__).resolve().parents[1]/'specs/structural-inhibition-m4'
+        source = json.loads((root/'Classic-Gen-Rs-source.json').read_bytes())
+        initial = dict(identity=dict(sha256='a'*64))
+        runtime = dict(source_closure=dict(root=dict(head='b'*40, status='')))
+        limits = dict(native_memory_bytes=8*1024**3, native_wall_seconds=36000)
+        left = condition_record(source, initial, runtime, limits)
+        moved = deepcopy(source);moved['configuration']['run_id'] = 'another-attempt'
+        moved['configuration']['sample_id'] = 'another-label'
+        self.assertEqual(left, condition_record(moved, initial, runtime, limits))
+        moved['configuration']['search']['tolerances']['sync'] = .01
+        self.assertNotEqual(left['fingerprint'], condition_record(moved, initial, runtime, limits)['fingerprint'])
+
     def test_scientific_population_and_signed_jobs_match_the_frozen_declaration(self):
         root = Path(__file__).resolve().parents[1]/'specs/structural-inhibition-m4'
         plan = json.loads((root/'matrix.json').read_bytes())
