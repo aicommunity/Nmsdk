@@ -1,0 +1,366 @@
+{
+  "kind": "timelearner_existing_eight_profile_cold_pairs_credit",
+  "schema_version": 1,
+  "UTC": "2026-12-03T10:38:06.333145+00:00",
+  "original_results_date": "2026-12-01",
+  "credit_does_not_mean_new_scientific_measurement": true,
+  "existing_cold_Trains": 8,
+  "cases": [
+    {
+      "topology": "Classic",
+      "normalization": "Ns",
+      "profile": "asymrm_c1nf",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.004670512112939243,
+      "model_revision": "45002146a477958c080e27704a4a60c6baf4449dfb2d7243b8a7b15d17d5bc9d",
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1,
+        "accuracy": 0.625,
+        "foil_response_rate": 0.42857142857142855,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "evidence": "Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "independent_primary_reader": "completed",
+      "figures": "96 Soma/LT sets across two profiles / three phases, 542 published files; 10 selected TP/FP/TN/Soma/detail PNGs visually reviewed across the pair; not all images manually reviewed",
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Ns",
+      "profile": "tau_h0_cquarter",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.013793543688814955,
+      "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "evidence": "Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "independent_primary_reader": "completed",
+      "figures": "96 Soma/LT sets across two profiles / three phases, 542 published files; 10 selected TP/FP/TN/Soma/detail PNGs visually reviewed across the pair; not all images manually reviewed",
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Rs",
+      "profile": "asymrm_c1nf",
+      "source_training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "threshold": 0.0036835830753733367,
+      "model_revision": "957ca5629eb75f2dea77ac7a64f74becd7a9901947aae2a76d6126ffdb28ab3c",
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1,
+        "accuracy": 0.5,
+        "foil_response_rate": 0.5714285714285714,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "source_Test": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2/asymrm_c1nf/frozen-test-result.json",
+        "size": 1146,
+        "sha256": "5de7c93e04a6152bf4b64dc0334281e4e05b8939460222a720ac64dedbdee348"
+      },
+      "evidence": "M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "independent_primary_reader": "recognition publication lookup remains; source Train full audit already passed",
+      "figures": "recognition publication lookup pending",
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Rs",
+      "profile": "tau_h0_cquarter",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.018309197125642718,
+      "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "evidence": "M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
+      "independent_primary_reader": "2258 members / 24 complete observations already verified on Jump12",
+      "figures": "published; selected visual QA already recorded",
+      "original_confirmation_process_error_preserved": true,
+      "target_latency_from_last_input_ms": 2.5,
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Ns",
+      "profile": "asymrm_c1nf",
+      "source_training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "threshold": 0.00672292430274829,
+      "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.625,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.42857142857142855
+      },
+      "source_terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\terminal.json",
+        "size": 22711,
+        "sha256": "dd84e41fef0563473da79a5e245f63880e95f7964083c4c40e9025a7ff250466"
+      },
+      "evidence": "branch-ns-cpair-recognition-win8-20261201-r2",
+      "independent_primary_reader": "existing primary being collected externally; independent restore pending",
+      "figures": "pending; no new model calculation required",
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Ns",
+      "profile": "tau_h0_cquarter",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.035582060398696325,
+      "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.75,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.2857142857142857
+      },
+      "source_terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-cpair-recognition-win8-20261201-r2\\terminal.json",
+        "size": 22711,
+        "sha256": "dd84e41fef0563473da79a5e245f63880e95f7964083c4c40e9025a7ff250466"
+      },
+      "evidence": "branch-ns-cpair-recognition-win8-20261201-r2",
+      "independent_primary_reader": "existing primary being collected externally; independent restore pending",
+      "figures": "pending; no new model calculation required",
+      "working_example_by_user_criterion": true,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Rs",
+      "profile": "asymrm_c1nf",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.0045962528697015,
+      "model_revision": "4128244b22b4f4b5bdca42b3dc8546af18e79be1656f27957ca7ea8a0cb07767",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "evidence": "BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201.json",
+      "independent_primary_reader": "48 observations already passed across both profiles",
+      "figures": "48 paired observations rendered; selected visual QA pending",
+      "working_example_by_user_criterion": false,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Rs",
+      "profile": "tau_h0_cquarter",
+      "source_training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "threshold": 0.018420122389249116,
+      "model_revision": "ad12d61abee3ec0c863f4106d78c35001b55742618171339bf367a59705d2a96",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "evidence": "BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201.json",
+      "independent_primary_reader": "48 observations already passed across both profiles",
+      "figures": "48 paired observations rendered; selected visual QA pending",
+      "working_example_by_user_criterion": false,
+      "protocol": "historical_same_matrix",
+      "new_Train_required_for_credit": false,
+      "Exact_claimed": false
+    }
+  ],
+  "new_Trains_started_for_this_credit": 0,
+  "all_profiles_No_extra_LT_membrane": "original declared profiles; read each actual graph for any causality statement",
+  "profile_and_capacity_effect_not_separately_established": true,
+  "historical_same_matrix_not_independent_holdout": true,
+  "source_training_outcomes_preserved": true,
+  "read_named_catalogues": [
+    {
+      "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+        "size": 8944,
+        "sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1"
+      }
+    },
+    {
+      "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/ClassicRs-COn-actual-frozen-Test-20261201.json",
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/ClassicRs-COn-actual-frozen-Test-20261201.json",
+        "size": 2138,
+        "sha256": "9995809605ffa667d4dca0411015e92e165e4eb897885c6e9ddd9c38edcc1bf1"
+      }
+    },
+    {
+      "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-AsymRm-Cpair-full-primary-audit-20261201.json",
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-AsymRm-Cpair-full-primary-audit-20261201.json",
+        "size": 7679,
+        "sha256": "251a6674a5d280fd97f285f85c042cd700ca1e394afa02160c5c13c7a71f46b0"
+      }
+    },
+    {
+      "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+        "size": 7729,
+        "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60"
+      }
+    },
+    {
+      "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-COn-24-independent-primary-reader-20261201-r5.json",
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-COn-24-independent-primary-reader-20261201-r5.json",
+        "size": 2920,
+        "sha256": "78c3d0fbd70d257958437c11902efff542518ebdbf542ea89c834fcc2f39e771"
+      }
+    }
+  ],
+  "Classic_Ns_new_independent_reader_and_gallery": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Cpair-independent48-gallery96-20261203-r1",
+    "cache_files": 542,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 6364,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/07/078ff05d951d22a2a17e1dbc1838645b61e4ac14f0efd4c891cf80764fa8117c",
+      "schema_version": 2,
+      "sha256": "078ff05d951d22a2a17e1dbc1838645b61e4ac14f0efd4c891cf80764fa8117c",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "complete_observations": 48,
+    "execution": "completed",
+    "figure_sets": 96,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2041,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/45/45690cd039f1d167f4d08b4c5e18449a885a02959bb77b313901bc6a38b4f015",
+        "schema_version": 2,
+        "sha256": "45690cd039f1d167f4d08b4c5e18449a885a02959bb77b313901bc6a38b4f015",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 35636,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/be/be3911a630daa78cabdecfdb650998d6b0104497e4466c5922fe918639d9874d",
+        "schema_version": 2,
+        "sha256": "be3911a630daa78cabdecfdb650998d6b0104497e4466c5922fe918639d9874d",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "restored_members": 1454,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "visual_review_complete": false,
+    "selected_PNGs_reviewed": 10,
+    "selected_visual_QA_record": "ClassicNsProfilePairSelectedVisualQA-20261203.json"
+  },
+  "further_acceptance_only": [
+    "finish pending primary publication/independent restore, never repeat these eight cold Trains",
+    "review selected readable figures for the new galleries",
+    "reconcile Classic Rs Asym recognition archive and already performed fixed-threshold new-negative panel"
+  ],
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "selected_visual_QA": "ClassicNsProfilePairSelectedVisualQA-20261203.json",
+  "Branch_Ns_existing_primary_collection": {
+    "job_id": "win8-branchns-profile-pair-primary-20261203-r1",
+    "control_commit": "867d9c42c096c4cbddff34e4e00075cc8bc5623f",
+    "state": "completed3895 files /3052152073 expanded bytes /51328428 compressed bytes",
+    "new_Native_calls": 0,
+    "record": "BranchNsProfilePairFullPrimary-20261203.json",
+    "independent_reader_and_gallery": "running on Worker4"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "timelearner_physical_audit_JSON_owner_fix_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-03T10:38:06.333145+00:00",
+  "source_commit": "a95ea782c641c5f39c886106b803f2b7fa33124d",
+  "defect": "Public physical_model_data_evidence audit returned tuple threshold_classes, rejected losslessly by generated_metadata writer after valid Native completion",
+  "fix": "Public audit returns a JSON list; private frozen trial projection converts it to an immutable tuple",
+  "actual_fixture_declaration": {
+    "fixture": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/fixtures/actual-native-physical-audit-json-20261203",
+    "fixture_declaration": {
+      "pattern": "*.json",
+      "files": 4,
+      "fingerprint": "1f3f56fa4a24c3ac7ae563a1a5af0f6f55ca12370208b95c5c649728921fce18"
+    },
+    "package_fingerprint": "fa2e6724fadc3df0f21ea4f01b253e8f23072643c41ece23b71d8cd62cf4d296",
+    "cases": [
+      {
+        "file": "snapshot.json",
+        "sha256": "05710a209fd323fa2728a21fcce554cd391298b05174adf6fcee85abb0fb7665",
+        "schema_version": 4,
+        "frozen": false
+      },
+      {
+        "file": "recognition.json",
+        "sha256": "72f0fe4093424ddb2abd9fb3526a72e2b5139dd2277f23ac265300d3260f56e2",
+        "schema_version": 3,
+        "frozen": true
+      }
+    ],
+    "host": "M40"
+  },
+  "accepted_result": {
+    "execution": "completed",
+    "no_Train_repeated": true,
+    "no_new_Native_calls": true,
+    "original_failures_preserved": true,
+    "result": {
+      "assertion_status": "passed",
+      "errors": [],
+      "executed_tests": 2,
+      "execution": "completed",
+      "expected_test_ids": [
+        "Scripts.StructTrain.TimeLearner.tests.test_physical_audit_generated_metadata.PhysicalAuditGeneratedMetadataTest.test_actual_native_audits_are_lossless_for_the_strict_metadata_writer",
+        "Scripts.StructTrain.TimeLearner.tests.test_physical_audit_generated_metadata.PhysicalAuditGeneratedMetadataTest.test_frozen_trial_projection_keeps_immutable_classes_at_the_reader_boundary"
+      ],
+      "failures": [],
+      "fixtures": {
+        "TIMELEARNER_PHYSICAL_AUDIT_METADATA_DIR": {
+          "files": 4,
+          "fingerprint": "1f3f56fa4a24c3ac7ae563a1a5af0f6f55ca12370208b95c5c649728921fce18",
+          "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/fixtures/actual-native-physical-audit-json-20261203"
+        }
+      },
+      "kind": "timelearner_python_validation_result",
+      "package_fingerprint": "fa2e6724fadc3df0f21ea4f01b253e8f23072643c41ece23b71d8cd62cf4d296",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "skipped": [],
+      "suite_id": "M40-physical-audit-strict-JSON-actual2-20261203-r1"
+    },
+    "scientific_verdict": null,
+    "source_commit": "a95ea782c641c5f39c886106b803f2b7fa33124d",
+    "validity": "valid"
+  },
+  "original_refusals_preserved": true,
+  "new_Train_or_Native_calls": 0,
+  "executor": "M40-physical-audit-strict-JSON-actual2-20261203-r2",
+  "controls_commit": "add44500886b3249cc0cbe0f64e3bd5c708ab7f7",
+  "external_primary_publication": "pending",
+  "scientific_verdict": null
+}

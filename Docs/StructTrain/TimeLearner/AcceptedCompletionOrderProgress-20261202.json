@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_accepted_completion_order_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T07:45:13.330835+00:00",
+  "UTC": "2026-12-03T11:35:17.658789+00:00",
   "accepted_order": [
     "credit_existing_evidence",
     "freeze_finite_gaps",
@@ -46,8 +46,10 @@
       "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
       "last_observation": "2026-12-03T02:40:08.350342+00:00",
       "raw_trials": 510,
-      "execution": "running",
-      "model_revision_pending": true
+      "execution": "source terminated oom-kill; baseline8 complete; threshold candidate applied; actual confirmation/Test16 running",
+      "model_revision_pending": false,
+      "original_source_failure_preserved": true,
+      "current_job": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1"
     },
     "Worker4": {
       "job": "classic-ns-balanced-short16-worker4-20261202-r2",
@@ -109,7 +111,15 @@
     "MixedInhibitionOwnershipGap-20261203.json",
     "MixedInhibitionCrossPlatformChecks-20261203.json",
     "MixedInhibitionWindowsAcceptance-20261203.json",
-    "MixedInhibitionLinuxAcceptance-20261203.json"
+    "MixedInhibitionLinuxAcceptance-20261203.json",
+    "ScientificProfilePairsEvidenceCredit-20261203.json",
+    "PhysicalAuditJSONRegression-20261203.json",
+    "Win8H1ScientificAdmission-20261203.json",
+    "ClassicNsProfilePairSelectedVisualQA-20261203.json",
+    "FirstInhibitionClassicNsFullPrimary-20261203.json",
+    "PublisherCurrent38Primary-20261203.json",
+    "LargeConsoleL8FrozenRecognitionProgress-20261203.json",
+    "BranchNsProfilePairFullPrimary-20261203.json"
   ],
   "new_scientific_conclusion_from_M2_validation": false,
   "whole_plan_complete": false,
@@ -318,7 +328,45 @@
       "M40_all_archive_objects_byte_verified": true,
       "merged_into_develop": false,
       "new_scientific_Train": false
+    },
+    "eight_completed_profile_pairs_credit": {
+      "record": "ScientificProfilePairsEvidenceCredit-20261203.json",
+      "completed_cold_Trains_credited": 8,
+      "new_Trains_for_credit": 0,
+      "source_results_date": "2026-12-01",
+      "new_independent_ClassicNs_observations": 48,
+      "new_Soma_LT_figure_sets": 96,
+      "remaining_publication_and_selected_QA": "Classic Ns selected QA now passed (10 PNGs); other pending publications / reader checks are explicit"
+    },
+    "publisher_current38": {
+      "worker": "Elder",
+      "execution": "completed",
+      "executed_tests": 38,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "tool_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
+      "external_primary_publication": "completed and objects read on Elder",
+      "job_id": "Elder-current-publisher38-20261203-r1",
+      "record": "PublisherCurrent38Primary-20261203.json"
+    },
+    "L8_actual_recognition": {
+      "record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json",
+      "baseline_complete_observations": 8,
+      "native_threshold_candidate_applied": true,
+      "real_confirmation_and_Test": "running",
+      "source_Train_not_repeated": true,
+      "source_failure_preserved": true
+    },
+    "first_inhibition_ClassicNs_full_primary": {
+      "record": "FirstInhibitionClassicNsFullPrimary-20261203.json",
+      "members": 654,
+      "independent_full_Train_primary_audit": "passed on Elder",
+      "original_restore_epoch_refusal_retained": true,
+      "no_new_Native_calls": true,
+      "recognition_complete": false
     }
   },
-  "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json"
+  "existing_independent_negative_evaluation_credit": "FrozenIndependentEvidenceCredit-20261203.json",
+  "accepted_order_current_execution": "FiniteCompletionExecution-20261203.ru.md"
 }

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_frozen_algorithm_lifecycle_acceptance_remainder",
   "schema_version": 1,
-  "UTC": "2026-12-03T07:45:13.330835+00:00",
+  "UTC": "2026-12-03T11:09:42.178511+00:00",
   "scope": "A1-A8/L1-L8 only; full original stages0-12 and scientific matrix retained",
   "existing_coverage": "ReviewedContractCoverage-20261202.json",
   "accepted_contracts": 15,
@@ -33,8 +33,8 @@
         "frozen model and threshold hashes preserved; observed negatives remain results",
         "external complete source/recognition primary archive and independent reader"
       ],
-      "source_state": "running",
-      "latest_readback": {
+      "source_state": "closed_process_error_oom_kill; DATA4 audited/imported; baseline8 complete; threshold candidate natively applied; real confirmation/Test16 running",
+      "last_live_readback_before_terminal": {
         "UTC": "2026-12-03T00:42:47.312223+00:00",
         "unit": "MainPID=862428\nLoadState=loaded\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
         "raw_trials": 471,
@@ -44,7 +44,133 @@
           "phase": "train",
           "wall_seconds": 31.665823976509273
         }
-      }
+      },
+      "terminal_source": {
+        "Native_execution": "process_error",
+        "returncode": -9,
+        "systemd_result": "oom-kill",
+        "memory_max_bytes": 8589934592,
+        "Native_wall_seconds": 62007.77094097808,
+        "all_processes_closed": true,
+        "runtime_provenance": "incomplete_loaded_files",
+        "mapping_error": "cooperative_capture_not_ready",
+        "physical_DATA4_bytes": 20339007,
+        "physical_DATA4_sha256": "c6edddabbe7456321c3dae5a86fbffa4927e7e06311fbe5b7f6ec9f9ff777d72",
+        "training_outcome": "budget_exhausted",
+        "training_reason": "native_training_time_budget_exhausted",
+        "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+        "observed_probes": 645,
+        "completed_boundary": false
+      },
+      "native_import": {
+        "Jump12-L8-actual-DATA4-native-import-executor-20261203-r2": {
+          "terminal.json": {
+            "execution": "completed",
+            "native_terminal": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-native-import-20261203-r1/terminal.json",
+              "sha256": "2519e942ded1700e99c92dacea4e28641e744043f538ac547a3a81d4e3b52811",
+              "size": 1577
+            },
+            "scientific_verdict": null,
+            "source_OOM_and_incomplete_capture_preserved": true,
+            "source_Train_not_repeated": true,
+            "validity": "valid_native_import_only"
+          }
+        },
+        "Jump12-L8-actual-DATA4-native-import-20261203-r1": {
+          "terminal.json": {
+            "native_process_completed": true,
+            "physical_roundtrip_verified": true,
+            "portable_model_audit": {
+              "kind": "physical_model_data_audit",
+              "schema_version": 1,
+              "data_only": true,
+              "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+              "pattern_size": 4,
+              "branch": false,
+              "frequency_hz": 2000.0,
+              "threshold_path": "$.LTZone",
+              "threshold_classes": [
+                "TLAdditionalTauH0C25e11F2000_LTZone"
+              ],
+              "effective_threshold": 100.0,
+              "source_training_evidence_checked": false,
+              "native_import_verified": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "evaluation_verdict": null,
+              "explicit_conversion_data": true,
+              "native_conversion_verified": false
+            },
+            "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+            "model_sha256": "5986311bfd745701e507b9705824f7c17ef6f9406ed54d3927da20b71d5a8eae",
+            "source_package_sha256": "e107b8f6d7bab1842f5b91dfa9e42968985c55151252d695aa434e1f71b3cdec",
+            "source_evidence_included": false,
+            "explicit_conversion": true,
+            "explicit_threshold_candidate": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "original_execution_reclassified": false,
+            "scientific_verdict": null,
+            "resource_reservation": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-native-import-20261203-r1/resource-reservation.json",
+              "sha256": "0d94cdd1f2b5a07bc4d090405afef7fb99cde7b77bde445f573b14487a5129d8",
+              "size": 2171
+            }
+          },
+          "process-result.json": {
+            "kind": "timelearner_process_result",
+            "schema_version": 2,
+            "execution": "completed",
+            "reason": "exit_zero_and_whole_group_closed",
+            "returncode": 0,
+            "wall_seconds": 47.709907131269574,
+            "model_time": null,
+            "runtime_provenance": "loaded_files_captured",
+            "mapping_error": null,
+            "runtime_fingerprint": "6c490a78fdd71aac13e74ee6eb22a14b39b5536e95adbb1b3d5aa91ebf4a8052",
+            "ownership_scope": "bound_cgroup",
+            "all_processes_closed": true,
+            "scientific_verdict": null,
+            "operational_diagnostics": {
+              "kind": "timelearner_operational_diagnostics",
+              "schema_version": 1,
+              "policy": "owned-streams-v1",
+              "status": "clear",
+              "error_records": 0,
+              "warning_records": 0,
+              "unclassified_stderr_chunks": 0,
+              "reasons": [],
+              "examples": [],
+              "streams": [
+                {
+                  "path": "stdout.log",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "path": "stderr.log",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "contained_streams_match": true,
+              "scientific_verdict": null
+            }
+          }
+        }
+      },
+      "new_frozen_baseline_job": "Jump12-L8-actual-DATA4-baseline8-20261203-r1",
+      "same_large_Train_must_not_be_repeated": true,
+      "remaining_after_import": [
+        "real eight-pattern baseline and selected-threshold native confirmation",
+        "separate frozen Test8, immutable model/threshold",
+        "complete external retained source/recognition archive and independent reader"
+      ],
+      "new_frozen_baseline_job_state": "completed8 complete observations,high threshold silence",
+      "new_native_threshold_candidate": "completed,not calibrated",
+      "current_confirmation_and_Test_job": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1",
+      "recognition_progress_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json"
     }
   ],
   "new_full_audit_required": false,

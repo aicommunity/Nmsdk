@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_structural_inhibition_scientific_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-03T09:16:37.250263+00:00",
+  "UTC": "2026-12-03T11:39:24.398140+00:00",
   "whole_plan_complete": false,
   "whole_scientific_matrix_complete": false,
   "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
@@ -618,9 +618,12 @@
     "Classic-Ns-Gen-next_segment": {
       "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "launched",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "M40",
+      "execution_job_id": "M40-inhibition-Classic-Ns-Gen-nextseg-20261203-r1",
+      "controls_commit": "95b53524d3ca77dd25191215b04e0b2a1efdda40"
     },
     "Classic-Ns-Gen-segment_ei": {
       "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
@@ -632,9 +635,16 @@
     "Classic-Ns-Gen-both": {
       "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
       "effective_graph_preflight": "passed",
-      "Train": "running",
-      "recognition": "not_started",
-      "scientific_verdict": null
+      "Train": "completed",
+      "recognition": "pending",
+      "scientific_verdict": null,
+      "worker": "M40",
+      "full_primary_audit": "passed on Worker4",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "original_controller_failure_preserved": true,
+      "primary_publication": "completed external654 files / 519942470 expanded bytes / 28823756 XZ bytes",
+      "independent_archive_reader": "all654 members and full production Train audit confirmed on Elder; original restore epoch refusal retained"
     },
     "Classic-Ns-Preinh2_5-both": {
       "job_sha256": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
@@ -667,9 +677,17 @@
     "Classic-Rs-Gen-both": {
       "job_sha256": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "completed",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "M40",
+      "full_primary_audit": "not_started",
+      "execution_job_id": "M40-inhibition-Classic-Rs-Gen-both-20261203-r1",
+      "controls_commit": "87ffff8abe194e490ae5bf20882b8d40d61ac531",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "physical_DATA4_audit": "passed",
+      "model_revision": "e3e96d2afec8fce7f8e6c5c057174cd470d8d89cc3dd0dd9cd09b370b1e92dd5"
     },
     "Classic-Rs-Preinh2_5-both": {
       "job_sha256": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8",
@@ -688,9 +706,17 @@
     "Branch-Ns-Gen-next_segment": {
       "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "completed",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "Win14",
+      "full_primary_audit": "not_started",
+      "execution_job_id": "Win14-inhibition-Branch-Ns-Gen-nextseg-20261203-r1",
+      "controls_commit": "b35e59404f8cab3bc41fc859d9e310ed443efa3a",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "physical_DATA4_audit": "passed",
+      "model_revision": "6ef6b33d44f03816ccfe4c422a745c52eba2a8d492c223cb4ba2cf00fab6b80e"
     },
     "Branch-Ns-Gen-segment_ei": {
       "job_sha256": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
@@ -702,9 +728,14 @@
     "Branch-Ns-Gen-both": {
       "job_sha256": "f2039811761f5d1a389480988122393742b7089d7172b90d9ccf3f68a44a2130",
       "effective_graph_preflight": "passed",
-      "Train": "running",
-      "recognition": "not_started",
-      "scientific_verdict": null
+      "Train": "completed",
+      "recognition": "pending",
+      "scientific_verdict": null,
+      "worker": "Win14",
+      "full_primary_audit": "passed on Win14",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "original_controller_failure_preserved": true
     },
     "Branch-Ns-Preinh2_5-both": {
       "job_sha256": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
@@ -737,9 +768,17 @@
     "Branch-Rs-Gen-both": {
       "job_sha256": "bef082540ae252e6b2a1912cd39c2d465a67d312c9ad43f1f0a9d2bbbc206df1",
       "effective_graph_preflight": "passed",
-      "Train": "not_started",
+      "Train": "completed",
       "recognition": "not_started",
-      "scientific_verdict": null
+      "scientific_verdict": null,
+      "worker": "Win8",
+      "full_primary_audit": "not_started",
+      "execution_job_id": "win8-inhibition-branch-rs-gen-both-20261203-r1",
+      "controls_commit": "d4f233f92baa5d764ec30e4b764e75203cfdb35b",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "physical_DATA4_audit": "passed",
+      "model_revision": "f860da3bb6f8c49243f45b7a34a46d6c05d04c977b09bf60d0ebe8c2f6c93f3a"
     },
     "Branch-Rs-Preinh2_5-both": {
       "job_sha256": "f29e5c444689b7bd333dcdb30844cbf925b874f12763984cea785f94a34d4d83",
@@ -977,5 +1016,103 @@
     "validity": "valid"
   },
   "auxiliary_reader_loaded_map": "unknown; reader consistency is not a new native runtime attestation",
-  "gate_native_call_count_scope": "60 principal preflight/probe operations; auxiliary --help capability checks are separate"
+  "gate_native_call_count_scope": "60 principal preflight/probe operations; auxiliary --help capability checks are separate",
+  "latest_tool_commit": "a95ea782c641c5f39c886106b803f2b7fa33124d",
+  "physical_audit_JSON_defect": "PhysicalAuditJSONRegression-20261203.json",
+  "current_distinct_cases": [
+    {
+      "case_id": "Classic-Ns-Gen-both",
+      "worker": "M40",
+      "Train_Native_execution": "completed",
+      "training_outcome": "invalid_observation",
+      "source_controller": "failed after Native: strict JSON tuple",
+      "full_primary_audit": "passed on Worker4",
+      "primary_publication": "completed external654 files; independent restored audit on Elder passed",
+      "recognition": "pending"
+    },
+    {
+      "case_id": "Branch-Ns-Gen-both",
+      "worker": "Win14",
+      "Train_Native_execution": "completed",
+      "training_outcome": "invalid_observation",
+      "source_controller": "failed after Native: strict JSON tuple",
+      "full_primary_audit": "passed on Win14",
+      "primary_publication": "pending",
+      "recognition": "pending"
+    },
+    {
+      "case_id": "Classic-Rs-Gen-both",
+      "worker": "M40",
+      "job_id": "M40-inhibition-Classic-Rs-Gen-both-20261203-r1",
+      "Train_Native_execution": "completed",
+      "controls_commit": "87ffff8abe194e490ae5bf20882b8d40d61ac531",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "full_primary_audit": "pending",
+      "recognition": "pending",
+      "model_revision": "e3e96d2afec8fce7f8e6c5c057174cd470d8d89cc3dd0dd9cd09b370b1e92dd5"
+    },
+    {
+      "case_id": "Branch-Rs-Gen-both",
+      "worker": "Win8",
+      "job_id": "win8-inhibition-branch-rs-gen-both-20261203-r1",
+      "Train_Native_execution": "completed",
+      "controls_commit": "d4f233f92baa5d764ec30e4b764e75203cfdb35b",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "f860da3bb6f8c49243f45b7a34a46d6c05d04c977b09bf60d0ebe8c2f6c93f3a",
+      "full_primary_audit": "pending",
+      "recognition": "pending"
+    },
+    {
+      "case_id": "Branch-Ns-Gen-next_segment",
+      "worker": "Win14",
+      "job_id": "Win14-inhibition-Branch-Ns-Gen-nextseg-20261203-r1",
+      "Train_Native_execution": "completed",
+      "controls_commit": "b35e59404f8cab3bc41fc859d9e310ed443efa3a",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "6ef6b33d44f03816ccfe4c422a745c52eba2a8d492c223cb4ba2cf00fab6b80e",
+      "full_primary_audit": "pending",
+      "recognition": "pending"
+    },
+    {
+      "case_id": "Classic-Ns-Gen-next_segment",
+      "worker": "M40",
+      "job_id": "M40-inhibition-Classic-Ns-Gen-nextseg-20261203-r1",
+      "Train_Native_execution": "launched",
+      "controls_commit": "95b53524d3ca77dd25191215b04e0b2a1efdda40"
+    }
+  ],
+  "not_started_case_ids": [
+    "Branch-Ns-Gen-off",
+    "Branch-Ns-Gen-segment_ei",
+    "Branch-Ns-Preinh2_5-both",
+    "Branch-Rs-Gen-next_segment",
+    "Branch-Rs-Gen-off",
+    "Branch-Rs-Gen-segment_ei",
+    "Branch-Rs-Preinh2_5-both",
+    "Classic-Ns-Gen-off",
+    "Classic-Ns-Gen-segment_ei",
+    "Classic-Ns-Preinh2_5-both",
+    "Classic-Rs-Gen-next_segment",
+    "Classic-Rs-Gen-off",
+    "Classic-Rs-Gen-segment_ei",
+    "Classic-Rs-Preinh2_5-both"
+  ],
+  "new_runtime_admission": "Win8H1ScientificAdmission-20261203.json",
+  "metadata_correction": {
+    "job_id": "win8-inhibition-branch-rs-gen-both-20261203-r1",
+    "field": "accepted_Windows_build_audit.size",
+    "declared_size": 3051,
+    "actual_size": 3053,
+    "actual_sha256": "642de893b7452023f4515f21fec890dc4e7cd2c8d3465c6c01a4a609ed6c31de",
+    "original_controls_unchanged": true,
+    "admission_bound_by_actual_native12_terminal_and_exact_source_closure": true,
+    "correction_does_not_repeat_or_reclassify_Train": true
+  },
+  "current_state_fields": "scientific_cases and current_distinct_cases; dispatch.state records are historical launch observations",
+  "first_retained_Train_primary_record": "FirstInhibitionClassicNsFullPrimary-20261203.json",
+  "completed_Native_Trains": 5,
+  "scientific_classification_of_these_new_states_complete": false
 }

@@ -1,0 +1,120 @@
+{
+  "kind": "timelearner_current_publisher_report_policy_38_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-03T10:51:24.344444+00:00",
+  "source_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
+  "original_validation": {
+    "kind": "timelearner_python_validation_result",
+    "schema_version": 1,
+    "suite_id": "Elder-current-publisher38-20261203-r1",
+    "package_fingerprint": "d5fead8f6dfb12c3f971388c51119141cf1de9d4012f693b23ef53a9f293177c",
+    "execution": "completed",
+    "assertion_status": "passed",
+    "expected_test_ids": [
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_children_first_and_idempotent",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_gitmodules_uneven_indentation_uses_native_committed_git_parser",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_sparse_selected_ignored_artifact_is_staged_and_published",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_ignored_uncommitted_image_blocks_every_push",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_changed_committed_image_cannot_keep_previous_inventory",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_explicit_same_repository_push_target_does_not_change_remote_config",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_wrong_explicit_push_repository_is_rejected_before_push",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_duplicate_and_traversal_manifest_entries_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_working_symlink_is_rejected_without_staging",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_artifact_verification_uses_original_objects_not_local_replacements",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_child_push_failure_prevents_root_push",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_root_rejection_is_not_published_success",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_missing_or_wrong_child_commit_is_preflight_failure",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_dirty_source_is_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_wrong_child_remote_does_not_claim_checkout_reproducibility",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_real_cli_receipt_and_existing_receipt_guard",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_existing_lock_requires_explicit_recovery",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_legacy_lock_is_not_automatically_recovered",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_linked_worktree_uses_same_live_kernel_guard",
+      "Scripts.StructTrain.TimeLearner.tests.test_publisher.PublisherTest.test_crashed_frontend_cannot_release_live_git_push_and_explicit_recovery_resumes",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_external_reference_requires_available_exact_bytes_before_stage_and_child_push",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_small_text_models_metrics_and_selected_figures_publish",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_compressed_primary_and_binary_models_require_external_archive",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_large_text_or_selected_image_cannot_bypass_size_limit",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_small_full_gallery_figure_is_external_too",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_committed_archive_blocks_child_pushes_before_publication",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_unlisted_archive_cannot_bypass_publication_inventory",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_every_known_script_suffix_is_refused_before_staging",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_unknown_suffix_shebang_and_utf8_bom_are_refused_before_staging",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_casefolded_scope_and_nested_paths_are_refused",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_script_named_inventory_is_refused_before_staging",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_committed_script_suffix_blocks_pending_child_and_root_pushes",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_committed_shebang_without_script_suffix_blocks_all_pushes",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_git_executable_binary_mode_blocks_all_pushes",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_tracked_git_executable_mode_is_refused_before_staging",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_readonly_historical_verification_preserves_old_script_evidence",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_active_project_build_script_outside_report_scope_is_unchanged",
+      "Scripts.StructTrain.TimeLearner.tests.test_report_artifact_policy.ReportArtifactPolicyTest.test_refusal_keeps_callers_existing_staged_changes"
+    ],
+    "executed_tests": 38,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "fixtures": {},
+    "scientific_verdict": null
+  },
+  "original_job": "Elder-current-publisher38-20261203-r1",
+  "validation_control_commit": "79f2fdf1a7fc2f545bc02772727bf37dccbf736b",
+  "publication_control_commit": "aaeed3a348890ac482afb8ee5bbea7f6d6e3e558",
+  "external_primary": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1817,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/0a/0a6f0925decaa03407355b92f548d968e5e22348d35178da0435073257ff8885",
+      "schema_version": 2,
+      "sha256": "0a6f0925decaa03407355b92f548d968e5e22348d35178da0435073257ff8885",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_tests_run": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 7098,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/6a/6adb38874399ad9290490ea901d967342ce44abfaf5a6be1a3cc45e9f7043568",
+        "schema_version": 2,
+        "sha256": "6adb38874399ad9290490ea901d967342ce44abfaf5a6be1a3cc45e9f7043568",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 100276,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/d7/d7e2999aab784f0893d8b79d253e161c74756a48d2761dde2e7df83577402f65",
+        "schema_version": 2,
+        "sha256": "d7e2999aab784f0893d8b79d253e161c74756a48d2761dde2e7df83577402f65",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_primary_byte_and_group_closure"
+  },
+  "collection_owned_result": {
+    "operation_passed": true,
+    "operation": "closed-primary-bundle",
+    "heartbeat_errors": [],
+    "lease_release": "controller only after whole cgroup closure",
+    "selected_validation_scope_requires_source_review": true,
+    "scientific_verdict": null
+  },
+  "tests_repeated_for_archive": 0,
+  "no_new_scientific_evidence": true,
+  "full_stage10_accepted": false,
+  "scientific_verdict": null
+}

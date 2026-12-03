@@ -1,0 +1,155 @@
+{
+  "kind": "timelearner_large_Console_L8_actual_frozen_recognition_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-03T11:09:42.178511+00:00",
+  "original_source_job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+  "original_Train_not_repeated": true,
+  "source_Native_execution": "process_error_oom_kill",
+  "source_runtime_provenance": "incomplete_loaded_files",
+  "source_training_outcome": "budget_exhausted",
+  "physical_identity_import_completed": true,
+  "actual_baseline": {
+    "complete_observations": 8,
+    "counts": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 7,
+      "TP": 0,
+      "accuracy": 0.875,
+      "foil_response_rate": 0.0,
+      "foils": 7,
+      "target_hit_rate": 0.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "execution": "completed",
+    "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+    "no_new_Train": true,
+    "real_threshold_confirmation_pending": true,
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-baseline8-20261203-r1/baseline/run-manifest.json",
+      "sha256": "24560da650dfaa58dae2410dbcaf033272f2fda56f22fe766977b241b72d57ee",
+      "size": 64178
+    },
+    "scientific_verdict": null,
+    "source_Native_execution": "process_error_oom_kill",
+    "source_Native_provenance": "incomplete_loaded_files",
+    "source_failure_preserved": true,
+    "source_training_outcome": "budget_exhausted",
+    "threshold_proposal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-baseline8-20261203-r1/threshold-proposal.json",
+      "sha256": "94aac789ec13dd3b764352be1b5418d35f0069b46c8d5849f0fad029087a1195",
+      "size": 6456
+    },
+    "training_certificate_transferred": false,
+    "validity": "valid_diagnostic_frozen_baseline"
+  },
+  "actual_baseline_process": {
+    "kind": "timelearner_process_result",
+    "schema_version": 2,
+    "execution": "completed",
+    "reason": "exit_zero_and_whole_group_closed",
+    "returncode": 0,
+    "wall_seconds": 2376.4721174240112,
+    "model_time": null,
+    "runtime_provenance": "loaded_files_captured",
+    "mapping_error": null,
+    "runtime_fingerprint": "6c490a78fdd71aac13e74ee6eb22a14b39b5536e95adbb1b3d5aa91ebf4a8052",
+    "ownership_scope": "bound_cgroup",
+    "all_processes_closed": true,
+    "scientific_verdict": null,
+    "operational_diagnostics": {
+      "kind": "timelearner_operational_diagnostics",
+      "schema_version": 1,
+      "policy": "owned-streams-v1",
+      "status": "clear",
+      "error_records": 0,
+      "warning_records": 0,
+      "unclassified_stderr_chunks": 0,
+      "reasons": [],
+      "examples": [],
+      "streams": [
+        {
+          "path": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contained_streams_match": true,
+      "scientific_verdict": null
+    }
+  },
+  "baseline_counts_are_high_threshold_silence_not_working_classifier": true,
+  "threshold_candidate": {
+    "terminal.json": {
+      "calibration_confirmed": false,
+      "execution": "completed",
+      "model": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1-native/native/model.json",
+        "sha256": "c27b5b88b0662429ab9fd8e792675fe3e426db4c4ade89494414f5a2c7fb56dc",
+        "size": 64377438
+      },
+      "native_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1-native/terminal.json",
+        "sha256": "9119a2cc3b3daa1d888e5f07c7525361eda060deb0bf6a36fc86a46870164195",
+        "size": 1696
+      },
+      "new_Train": false,
+      "real_confirmation_and_Test_pending": true,
+      "scientific_verdict": null,
+      "source_Train_failure_preserved": true,
+      "threshold": 0.01763702305304904,
+      "validity": "valid_native_threshold_candidate_not_calibration"
+    },
+    "terminal_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1/terminal.json",
+      "size": 807,
+      "sha256": "d0ee16f950a35a68a583fa4252d9b5c2a11a556fde0fab3831a9858432d1564d"
+    },
+    "model_facts": {
+      "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+      "schema_version": 3,
+      "top_threshold": 0.01763702305304904,
+      "metadata_calibration": {
+        "candidate_record": {
+          "algorithm": "explicit-native-threshold-v2",
+          "calibrated": false,
+          "ltzone_path": "$.LTZone",
+          "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+          "original_threshold": 100,
+          "schema_version": 1,
+          "source_model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+          "source_recognition_sha256": "5986311bfd745701e507b9705824f7c17ef6f9406ed54d3927da20b71d5a8eae",
+          "threshold": 0.01763702305304904
+        },
+        "ltzone_path": "$.LTZone",
+        "protocol": "threshold-candidate-not-calibrated",
+        "source_solo_sha256": "e107b8f6d7bab1842f5b91dfa9e42968985c55151252d695aa434e1f71b3cdec",
+        "status": "fixed",
+        "threshold": 0.01763702305304904
+      }
+    },
+    "original_Train_job_sha256": "a944fdeafefc59b833444108a26e334319812ca24c2fea16864176c464f70b4f"
+  },
+  "actual_confirmation_and_Test": {
+    "job_id": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1",
+    "control_commit": "33185160fe611db36bc8daeea1fff35a1e1d1673",
+    "request_sha256": "49b6dd8083d9f7d4065c518d4f3032736b8d65f1a08b871b12df16fdb6d8041f",
+    "state": "launched; confirmation then separate frozen Test,8 complete observations per phase",
+    "native_wall_seconds": 5400,
+    "controller_memory_bytes": 6442450944,
+    "native_memory_bytes": 8589934592,
+    "combined_reservation_bytes": 15032385536,
+    "disk_floor_bytes": 34359738368,
+    "source_data_bytes": 64377438
+  },
+  "full_external_primary_archive_complete": false,
+  "independent_reader_complete": false,
+  "L8_contract_closed": false,
+  "scientific_verdict": null
+}
