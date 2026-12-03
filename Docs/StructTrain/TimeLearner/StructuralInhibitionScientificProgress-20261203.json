@@ -1,0 +1,981 @@
+{
+  "kind": "timelearner_structural_inhibition_scientific_block_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-03T09:16:37.250263+00:00",
+  "whole_plan_complete": false,
+  "whole_scientific_matrix_complete": false,
+  "source_root_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
+  "native_root_commit": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+  "PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+  "declaration_tests": {
+    "Native_calls": 0,
+    "declaration_tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "testsRun": 9
+    },
+    "execution": "completed",
+    "scientific_verdict": null,
+    "source": {
+      "commit": "8972f55d52b0461684b3611be8f7a0d23296799e",
+      "full_SDK_verified": false,
+      "pack_sha256": "e7489157c2725154c368d6c97f198129bf803993f8ba837e13ddedb90271043a",
+      "selected_bytes": 8431722,
+      "selected_files": 1044
+    },
+    "validity": "valid"
+  },
+  "gate": {
+    "case_job_sha256": {
+      "Branch-Ns-Gen-both": "f2039811761f5d1a389480988122393742b7089d7172b90d9ccf3f68a44a2130",
+      "Branch-Ns-Gen-next_segment": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
+      "Branch-Ns-Gen-off": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
+      "Branch-Ns-Gen-segment_ei": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
+      "Branch-Ns-Preinh2_5-both": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
+      "Branch-Rs-Gen-both": "bef082540ae252e6b2a1912cd39c2d465a67d312c9ad43f1f0a9d2bbbc206df1",
+      "Branch-Rs-Gen-next_segment": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
+      "Branch-Rs-Gen-off": "f3843e5eb2b71763fa357a85fe12ad0e4852dac33ea02688bc1f9d6b4d4a5754",
+      "Branch-Rs-Gen-segment_ei": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
+      "Branch-Rs-Preinh2_5-both": "f29e5c444689b7bd333dcdb30844cbf925b874f12763984cea785f94a34d4d83",
+      "Classic-Ns-Gen-both": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
+      "Classic-Ns-Gen-next_segment": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
+      "Classic-Ns-Gen-off": "52448fb2c288aae698110ed9ae731b88578331c91cd9084801ae0a50595f478c",
+      "Classic-Ns-Gen-segment_ei": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
+      "Classic-Ns-Preinh2_5-both": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
+      "Classic-Rs-Gen-both": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
+      "Classic-Rs-Gen-next_segment": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
+      "Classic-Rs-Gen-off": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
+      "Classic-Rs-Gen-segment_ei": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
+      "Classic-Rs-Preinh2_5-both": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8"
+    },
+    "compiled_source_closure": {
+      "Bin": {
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+        "status": ""
+      }
+    },
+    "effects": {
+      "Branch-Rs-Gen-both": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 2,
+          "enabled_model": "19713d6d3dcf1d818640f96d324e265e47708b0770cf16ebf0c9ddbea77dc451",
+          "scientific_verdict": null,
+          "unwired_model": "a07cab30b976a972a3c56822ba9f3766d3e6fee0963031c8f055f8b3d83b5e77"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-both-enabled-0/native/probe_trial_1.csv",
+            "sha256": "6d6436e99175d13e37cfbca03377a7e2cdac7e0c7a81f8ea42d7bd1e353f4912",
+            "size": 148559
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-both-enabled-1/native/probe_trial_1.csv",
+            "sha256": "6d6436e99175d13e37cfbca03377a7e2cdac7e0c7a81f8ea42d7bd1e353f4912",
+            "size": 148559
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-both-unwired-0/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-both-unwired-1/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.01810461505191352,
+          "numerical_response_difference": true
+        }
+      },
+      "Branch-Rs-Gen-next_segment": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 1,
+          "enabled_model": "ee797576f0efa0f6519da5a5dd8d61b68d46395570ffc55f9dbb26cc16964376",
+          "scientific_verdict": null,
+          "unwired_model": "73512fd6f1f4f58574c86886a63a7dc20b2360e893c2b47f0b3e90c8b6f725b4"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-next_segment-enabled-0/native/probe_trial_1.csv",
+            "sha256": "7b0cf95f991125f5abeedfd0e1476cf65c7616ef28232e3c7d244e9eb05e30c4",
+            "size": 149097
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-next_segment-enabled-1/native/probe_trial_1.csv",
+            "sha256": "7b0cf95f991125f5abeedfd0e1476cf65c7616ef28232e3c7d244e9eb05e30c4",
+            "size": 149097
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-next_segment-unwired-0/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-next_segment-unwired-1/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.012416940021073297,
+          "numerical_response_difference": true
+        }
+      },
+      "Branch-Rs-Gen-segment_ei": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 1,
+          "enabled_model": "8e45558c272b50ed381cc8f883512098c1a3b9f145c2f9003181867b34a76bdf",
+          "scientific_verdict": null,
+          "unwired_model": "a07cab30b976a972a3c56822ba9f3766d3e6fee0963031c8f055f8b3d83b5e77"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-segment_ei-enabled-0/native/probe_trial_1.csv",
+            "sha256": "1f0b19cbc8a8941c69cf960486cc54a3ab86bd25d2271a4c250e0e14163c5dc7",
+            "size": 148233
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-segment_ei-enabled-1/native/probe_trial_1.csv",
+            "sha256": "1f0b19cbc8a8941c69cf960486cc54a3ab86bd25d2271a4c250e0e14163c5dc7",
+            "size": 148233
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-segment_ei-unwired-0/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Gen-segment_ei-unwired-1/native/probe_trial_1.csv",
+            "sha256": "45bc179c233e46e110e7d01ec90478905752ca0f23db09489482836b4856b87b",
+            "size": 145589
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.006970119017898901,
+          "numerical_response_difference": true
+        }
+      },
+      "Branch-Rs-Preinh2_5-both": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 2,
+          "enabled_model": "2754f8f0a652c7aea55f353f7f0e0e394d85e4369606de4be9f838bb33d0d7f0",
+          "scientific_verdict": null,
+          "unwired_model": "07d3fff1cd7a0eb1f3de8e0500a6a419ea94da1a5c689ab80809253f68c1e592"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Preinh2_5-both-enabled-0/native/probe_trial_1.csv",
+            "sha256": "bcf8a2870e7325ae41ab47b9e8b8bf5952dadf3ec516d372670b59270920d607",
+            "size": 147722
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Preinh2_5-both-enabled-1/native/probe_trial_1.csv",
+            "sha256": "bcf8a2870e7325ae41ab47b9e8b8bf5952dadf3ec516d372670b59270920d607",
+            "size": 147722
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Preinh2_5-both-unwired-0/native/probe_trial_1.csv",
+            "sha256": "9990b87f5f424db1eb2d3315f8206a626b184b01afddbc352d7d4b60fefd376e",
+            "size": 145335
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Branch-Rs-Preinh2_5-both-unwired-1/native/probe_trial_1.csv",
+            "sha256": "9990b87f5f424db1eb2d3315f8206a626b184b01afddbc352d7d4b60fefd376e",
+            "size": 145335
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.042639828401487945,
+          "numerical_response_difference": true
+        }
+      },
+      "Classic-Rs-Gen-both": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 8,
+          "enabled_model": "65fc954fa2deb1a013ef29286e772c8b10475fa8690f9439ef3ad5b8037125cf",
+          "scientific_verdict": null,
+          "unwired_model": "67e84497cc6e669d0d612b1411d8c50807d19f6efd225955d8789e72c1bff925"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-both-enabled-0/native/probe_trial_1.csv",
+            "sha256": "b682cde4e0d25f1c6854f0c5f71e24440a6bdeed27d29c3251d2484bec51e411",
+            "size": 402191
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-both-enabled-1/native/probe_trial_1.csv",
+            "sha256": "b682cde4e0d25f1c6854f0c5f71e24440a6bdeed27d29c3251d2484bec51e411",
+            "size": 402191
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-both-unwired-0/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-both-unwired-1/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.01810461505191352,
+          "numerical_response_difference": true
+        }
+      },
+      "Classic-Rs-Gen-next_segment": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 4,
+          "enabled_model": "7b0fe051a935ce5029b90d055d748b83a90986a0f060fce11dd238d8e4508b7e",
+          "scientific_verdict": null,
+          "unwired_model": "a899f7c7e72288d12c10087c60efe494f10fff8abe873de0adcb7ff2c316220e"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-next_segment-enabled-0/native/probe_trial_1.csv",
+            "sha256": "ffa292942c022aa69a725e7f0c1ae8b29418160f89bd43622dc4e6814b886802",
+            "size": 404343
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-next_segment-enabled-1/native/probe_trial_1.csv",
+            "sha256": "ffa292942c022aa69a725e7f0c1ae8b29418160f89bd43622dc4e6814b886802",
+            "size": 404343
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-next_segment-unwired-0/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-next_segment-unwired-1/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.012416940021073297,
+          "numerical_response_difference": true
+        }
+      },
+      "Classic-Rs-Gen-segment_ei": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 4,
+          "enabled_model": "cdeedb514fd5349abb87888186c6d59f34bf4a625804bdded5f5fe23f6adf20c",
+          "scientific_verdict": null,
+          "unwired_model": "67e84497cc6e669d0d612b1411d8c50807d19f6efd225955d8789e72c1bff925"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-segment_ei-enabled-0/native/probe_trial_1.csv",
+            "sha256": "24652577aab63bdc8de4564b04d362c60adb0c116a6ddd08015e8d91d087026f",
+            "size": 400887
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-segment_ei-enabled-1/native/probe_trial_1.csv",
+            "sha256": "24652577aab63bdc8de4564b04d362c60adb0c116a6ddd08015e8d91d087026f",
+            "size": 400887
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-segment_ei-unwired-0/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Gen-segment_ei-unwired-1/native/probe_trial_1.csv",
+            "sha256": "9841159732fec2890b4db18b322fad0fee5a4df00d0437d970712f016dc98fd3",
+            "size": 390311
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.006970119017898901,
+          "numerical_response_difference": true
+        }
+      },
+      "Classic-Rs-Preinh2_5-both": {
+        "active_input": 0,
+        "pair": {
+          "all_other_effective_graph_equal": true,
+          "disabled_connections": 8,
+          "enabled_model": "438570b21053aecc4e0a96ac0bf653653f11da6e7e11a5b442081a5e093115d4",
+          "scientific_verdict": null,
+          "unwired_model": "c63fd7128d61a5132a74c9e62389557ca71d743df1c28a3f9fdbef5f4711895a"
+        },
+        "scope": "whole burst of input0; not convergence or recognition",
+        "traces": {
+          "enabled0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Preinh2_5-both-enabled-0/native/probe_trial_1.csv",
+            "sha256": "5e53176ddcd1dfa3fc08e19a2973ef4dbfb497b4afe417346f0a4eeadb6a4d61",
+            "size": 398843
+          },
+          "enabled1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Preinh2_5-both-enabled-1/native/probe_trial_1.csv",
+            "sha256": "5e53176ddcd1dfa3fc08e19a2973ef4dbfb497b4afe417346f0a4eeadb6a4d61",
+            "size": 398843
+          },
+          "unwired0": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Preinh2_5-both-unwired-0/native/probe_trial_1.csv",
+            "sha256": "405ac3f4e1436635713d59c97c7f015ab49e736b7fa6577fa2c29faed1cac549",
+            "size": 389295
+          },
+          "unwired1": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/response-Classic-Rs-Preinh2_5-both-unwired-1/native/probe_trial_1.csv",
+            "sha256": "405ac3f4e1436635713d59c97c7f015ab49e736b7fa6577fa2c29faed1cac549",
+            "size": 389295
+          }
+        },
+        "waveform": {
+          "comparison_threshold": 1e-12,
+          "maximum_repeat_difference": 0.0,
+          "maximum_soma_difference": 0.042639828401487945,
+          "numerical_response_difference": true
+        }
+      }
+    },
+    "execution": "completed",
+    "native_calls": 60,
+    "preflights": {
+      "Branch-Ns-Gen-both": {
+        "connected_inhibitory_banks": 2,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "19713d6d3dcf1d818640f96d324e265e47708b0770cf16ebf0c9ddbea77dc451",
+        "scientific_verdict": null
+      },
+      "Branch-Ns-Gen-next_segment": {
+        "connected_inhibitory_banks": 1,
+        "effective_graph_readback_verified": true,
+        "membranes": 3,
+        "model_revision": "ee797576f0efa0f6519da5a5dd8d61b68d46395570ffc55f9dbb26cc16964376",
+        "scientific_verdict": null
+      },
+      "Branch-Ns-Gen-off": {
+        "connected_inhibitory_banks": 0,
+        "effective_graph_readback_verified": true,
+        "membranes": 2,
+        "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+        "scientific_verdict": null
+      },
+      "Branch-Ns-Gen-segment_ei": {
+        "connected_inhibitory_banks": 1,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "8e45558c272b50ed381cc8f883512098c1a3b9f145c2f9003181867b34a76bdf",
+        "scientific_verdict": null
+      },
+      "Branch-Ns-Preinh2_5-both": {
+        "connected_inhibitory_banks": 2,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "2754f8f0a652c7aea55f353f7f0e0e394d85e4369606de4be9f838bb33d0d7f0",
+        "scientific_verdict": null
+      },
+      "Branch-Rs-Gen-both": {
+        "connected_inhibitory_banks": 2,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "19713d6d3dcf1d818640f96d324e265e47708b0770cf16ebf0c9ddbea77dc451",
+        "scientific_verdict": null
+      },
+      "Branch-Rs-Gen-next_segment": {
+        "connected_inhibitory_banks": 1,
+        "effective_graph_readback_verified": true,
+        "membranes": 3,
+        "model_revision": "ee797576f0efa0f6519da5a5dd8d61b68d46395570ffc55f9dbb26cc16964376",
+        "scientific_verdict": null
+      },
+      "Branch-Rs-Gen-off": {
+        "connected_inhibitory_banks": 0,
+        "effective_graph_readback_verified": true,
+        "membranes": 2,
+        "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+        "scientific_verdict": null
+      },
+      "Branch-Rs-Gen-segment_ei": {
+        "connected_inhibitory_banks": 1,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "8e45558c272b50ed381cc8f883512098c1a3b9f145c2f9003181867b34a76bdf",
+        "scientific_verdict": null
+      },
+      "Branch-Rs-Preinh2_5-both": {
+        "connected_inhibitory_banks": 2,
+        "effective_graph_readback_verified": true,
+        "membranes": 10,
+        "model_revision": "2754f8f0a652c7aea55f353f7f0e0e394d85e4369606de4be9f838bb33d0d7f0",
+        "scientific_verdict": null
+      },
+      "Classic-Ns-Gen-both": {
+        "connected_inhibitory_banks": 8,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "65fc954fa2deb1a013ef29286e772c8b10475fa8690f9439ef3ad5b8037125cf",
+        "scientific_verdict": null
+      },
+      "Classic-Ns-Gen-next_segment": {
+        "connected_inhibitory_banks": 4,
+        "effective_graph_readback_verified": true,
+        "membranes": 12,
+        "model_revision": "7b0fe051a935ce5029b90d055d748b83a90986a0f060fce11dd238d8e4508b7e",
+        "scientific_verdict": null
+      },
+      "Classic-Ns-Gen-off": {
+        "connected_inhibitory_banks": 0,
+        "effective_graph_readback_verified": true,
+        "membranes": 8,
+        "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+        "scientific_verdict": null
+      },
+      "Classic-Ns-Gen-segment_ei": {
+        "connected_inhibitory_banks": 4,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "cdeedb514fd5349abb87888186c6d59f34bf4a625804bdded5f5fe23f6adf20c",
+        "scientific_verdict": null
+      },
+      "Classic-Ns-Preinh2_5-both": {
+        "connected_inhibitory_banks": 8,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "438570b21053aecc4e0a96ac0bf653653f11da6e7e11a5b442081a5e093115d4",
+        "scientific_verdict": null
+      },
+      "Classic-Rs-Gen-both": {
+        "connected_inhibitory_banks": 8,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "65fc954fa2deb1a013ef29286e772c8b10475fa8690f9439ef3ad5b8037125cf",
+        "scientific_verdict": null
+      },
+      "Classic-Rs-Gen-next_segment": {
+        "connected_inhibitory_banks": 4,
+        "effective_graph_readback_verified": true,
+        "membranes": 12,
+        "model_revision": "7b0fe051a935ce5029b90d055d748b83a90986a0f060fce11dd238d8e4508b7e",
+        "scientific_verdict": null
+      },
+      "Classic-Rs-Gen-off": {
+        "connected_inhibitory_banks": 0,
+        "effective_graph_readback_verified": true,
+        "membranes": 8,
+        "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+        "scientific_verdict": null
+      },
+      "Classic-Rs-Gen-segment_ei": {
+        "connected_inhibitory_banks": 4,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "cdeedb514fd5349abb87888186c6d59f34bf4a625804bdded5f5fe23f6adf20c",
+        "scientific_verdict": null
+      },
+      "Classic-Rs-Preinh2_5-both": {
+        "connected_inhibitory_banks": 8,
+        "effective_graph_readback_verified": true,
+        "membranes": 40,
+        "model_revision": "438570b21053aecc4e0a96ac0bf653653f11da6e7e11a5b442081a5e093115d4",
+        "scientific_verdict": null
+      }
+    },
+    "recognition_assessed": false,
+    "runtime_fingerprint": "8d39dd01439379a0b12caefd6c5875524288012adb3c916ed6f42e49a6b6f0ff",
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "original_gate_terminal": {
+    "all_Native_groups_closed": true,
+    "execution": "completed",
+    "full_history_audit_complete": false,
+    "operation": "gate",
+    "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1",
+    "primary_publication_complete": false,
+    "recognition_complete": false,
+    "result": {
+      "gate": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/accepted-gate.json",
+        "sha256": "de16e0bac868b472bfe987dfb4d978969d1833c3e06b66198aece71e3cf533df",
+        "size": 26678
+      },
+      "native_calls": 60
+    },
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "gate_execution": {
+    "control_commit": "ec9506c8a166571bdb41fcab8b1136b8f140124d",
+    "request_sha256": "4cf949b5b7f535337f8397a837fb69579c04764825d94a827c7ff09bfee32ee3",
+    "unit": "tl-M40-inhibition-graph20-response32-gate-20261203-r1",
+    "state": "MainPID=1142988\nActiveState=active\nSubState=running\nInvocationID=ba5705e51ae14e8388ecf2caefb07cb1\n"
+  },
+  "primary_publication": "DATA2 objects published and independently restored; no primary bytes in root Git",
+  "primary_archive_reader": {
+    "dispatch": {
+      "control_commit": "475c749ad799dc1aaca9fb4d12fece18ff052644",
+      "request_sha256": "dccb7c86e2ad3e4909408258901a7925f188eeb001ba13bc3374922bf3ac0afe",
+      "unit": "tl-Worker4-inhibition60-primary-and-independent-reader-20261203-r1",
+      "state": "MainPID=2549418\nActiveState=active\nSubState=running\nInvocationID=98d067538d074b7ca96c6b1c23d554f2\n"
+    },
+    "request": {
+      "job_id": "Worker4-inhibition60-primary-and-independent-reader-20261203-r1",
+      "unit": "tl-Worker4-inhibition60-primary-and-independent-reader-20261203-r1",
+      "base": "/home/user/Nmsdk-experiments",
+      "actor": "/home/user/Nmsdk-experiments/operators/inhibition-science-8972f55d52b0-20261203",
+      "actor_commit": "8972f55d52b0461684b3611be8f7a0d23296799e",
+      "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+      "primary_source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1",
+      "metadata_source": "/mnt/disk4tb/TimeLearnerRefactor/readbacks/M40-inhibition-graph20-response32-gate-20261203-r1",
+      "accepted_gate": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/accepted-gate.json",
+        "sha256": "de16e0bac868b472bfe987dfb4d978969d1833c3e06b66198aece71e3cf533df",
+        "size": 26678
+      },
+      "worker_sha256": "674c6ea4b27445670351758e969b571c5c9c8f320ec70456f28084416841c7ff",
+      "source_controls": {
+        "gate": "ec9506c8a166571bdb41fcab8b1136b8f140124d",
+        "declaration": "355f0171c39384a555c8e9f42e664357e4c848d4"
+      }
+    }
+  },
+  "scientific_cases": {
+    "Classic-Ns-Gen-off": {
+      "job_sha256": "52448fb2c288aae698110ed9ae731b88578331c91cd9084801ae0a50595f478c",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Ns-Gen-next_segment": {
+      "job_sha256": "4b8033b266e030d65920354c4bab491c4d1324250980ce36a26c52ade78c1ddc",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Ns-Gen-segment_ei": {
+      "job_sha256": "32d41609ef21e0475b549a821cc1ae7d47cd82e04974ab777ddb1c9dfbc1639f",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Ns-Gen-both": {
+      "job_sha256": "47b13af6d8dd08192150f64f5562ac632f5dd345209fcddce053cb308355c162",
+      "effective_graph_preflight": "passed",
+      "Train": "running",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Ns-Preinh2_5-both": {
+      "job_sha256": "8a430fa91d26558e0f3a57143686af73fe34477a102b8b28c61968697af96c63",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Rs-Gen-off": {
+      "job_sha256": "62d734f58351000a6896fabf1aed0f4fd1a33d3a3b03837e7aae5249f447f46f",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Rs-Gen-next_segment": {
+      "job_sha256": "4597c35a0815a380aa13f6a35ea152dd7624797b572b896d996c8fe535032ed9",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Rs-Gen-segment_ei": {
+      "job_sha256": "8ca04b89b707e652400b1932e3b9e2aa922fff75f2b0b3035795eeae35ea1e62",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Rs-Gen-both": {
+      "job_sha256": "b462e14b9872390df7b4dfd765dd002cf1542d5bd07ddfc54bf493f342bbeef1",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Classic-Rs-Preinh2_5-both": {
+      "job_sha256": "e02000f269c360c5121525776b44486cdfdc942e4aa8e80d3c74f15b4977baf8",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Ns-Gen-off": {
+      "job_sha256": "811fb576c3a439b4d938d2cb24e4c7751a3302298813eb7346ba180c6ad72284",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Ns-Gen-next_segment": {
+      "job_sha256": "3731690eb82a9e2c1b75f56e4d5fc0165c440fe30de73afb61dafeecdf79d3e8",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Ns-Gen-segment_ei": {
+      "job_sha256": "fcffc497df78cbd6cdbab3017bb01dd450a98aacd838a8032a703e2e2eddac54",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Ns-Gen-both": {
+      "job_sha256": "f2039811761f5d1a389480988122393742b7089d7172b90d9ccf3f68a44a2130",
+      "effective_graph_preflight": "passed",
+      "Train": "running",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Ns-Preinh2_5-both": {
+      "job_sha256": "b40feac543167edb81fb2485a452eaa659e21832f691028cc2f71686105b4c4a",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Rs-Gen-off": {
+      "job_sha256": "f3843e5eb2b71763fa357a85fe12ad0e4852dac33ea02688bc1f9d6b4d4a5754",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Rs-Gen-next_segment": {
+      "job_sha256": "87fd22495b459f9de74bdd8df2cbb037488d2fa5b5c139e4edb76145391cb085",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Rs-Gen-segment_ei": {
+      "job_sha256": "907b7631590edabe9a360e03f45fc2a543ebd15f72886e2952d358b93a3dddba",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Rs-Gen-both": {
+      "job_sha256": "bef082540ae252e6b2a1912cd39c2d465a67d312c9ad43f1f0a9d2bbbc206df1",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    },
+    "Branch-Rs-Preinh2_5-both": {
+      "job_sha256": "f29e5c444689b7bd333dcdb30844cbf925b874f12763984cea785f94a34d4d83",
+      "effective_graph_preflight": "passed",
+      "Train": "not_started",
+      "recognition": "not_started",
+      "scientific_verdict": null
+    }
+  },
+  "Train_admission": {
+    "M40": {
+      "dispatch": {
+        "control_commit": "33146eab77ad07bcc9c1cbe1bbfe4c8bcf7eb592",
+        "request_sha256": "2f2057065bdf5193e634c427243e72ab771fede528a9b10794a7f20a58e388b5",
+        "unit": "tl-M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+        "state": "MainPID=1162318\nActiveState=active\nSubState=running\nInvocationID=9e9c2e7f6d70498699e92d0ec570d279\n"
+      },
+      "request": {
+        "kind": "timelearner_finite_inhibition_scientific_job",
+        "schema_version": 1,
+        "operation": "train",
+        "job_id": "M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+        "unit": "tl-M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+        "control_root": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2",
+        "registry_root": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-8972f55d52b0-20261203",
+        "actor_commit": "8972f55d52b0461684b3611be8f7a0d23296799e",
+        "sdk_source": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/source",
+        "metadata_output": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+        "primary_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+        "primary_registry": "/media/user/Data/TimeLearnerRefactor/Data2-gallery-volume-20261201.sqlite3",
+        "case_ids": [
+          "Classic-Ns-Gen-both"
+        ],
+        "controller_memory_bytes": 4294967296,
+        "native_memory_bytes": 8589934592,
+        "maximum_primary_bytes": 6442450944,
+        "minimum_primary_free_bytes": 34359738368,
+        "minimum_metadata_free_bytes": 8589934592,
+        "maximum_wall_seconds": 43200,
+        "native_wall_seconds": 36000,
+        "worker_sha256": "d54419e27be3a62a49f0c7f8d9cb3c763d7eb093c52c83c8e95fda189a0a978b",
+        "runtime_manifest": {
+          "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/logs/NeuroModelerConsole-runtime.json",
+          "sha256": "2f70b2f29512dd8358fb475b058ab68e891cb6d28616859f2b7ec2a36b4265f8",
+          "size": 12588
+        },
+        "controller_module": {
+          "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-8972f55d52b0-20261203/Scripts/StructTrain/TimeLearner/linux_inhibition_scientific.py",
+          "sha256": "a0e460d501abda60f581b153ac10da4b3cd7ec0c79713161b2379cbc176af2e4",
+          "size": 17030
+        },
+        "accepted_gate": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/M40-structural-inhibition-20261203/M40-inhibition-graph20-response32-gate-20261203-r1/accepted-gate.json",
+          "sha256": "de16e0bac868b472bfe987dfb4d978969d1833c3e06b66198aece71e3cf533df",
+          "size": 26678
+        },
+        "data_storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "Win14": {
+      "dispatch": {
+        "control_commit": "2211bb4dd5c791591a08f9868f70758e3e55750b",
+        "request_sha256": "4796a2243a0d7ee8015189dc5ae326be8d2132593243cd4b8cd5487715b74966",
+        "launcher": "{\"task_name\":\"TimeLearner-Win14-inhibition-Branch-Ns-Gen-both-20261203-r2\",\"executable\":\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\pythonw.exe\",\"arguments\":\"-B \\\"C:\\\\Projects\\\\TimeLearnerWorker\\\\controls\\\\Win14-inhibition-Branch-Ns-Gen-both-20261203-r2\\\\worker.py\\\"\",\"instance_guid\":\"{D394330D-75CC-491D-B613-D1E8744B6FA5}\",\"controller_console_expected\":false,\"scientific_verdict\":null}\r\n"
+      },
+      "request": {
+        "kind": "timelearner_windows_finite_inhibition_train",
+        "schema_version": 1,
+        "job_id": "Win14-inhibition-Branch-Ns-Gen-both-20261203-r2",
+        "base": "C:/Projects/TimeLearnerWorker",
+        "actor": "C:/Projects/TimeLearnerWorker/source-inhibition-science-fde41fcaf141-20261203",
+        "actor_commit": "fde41fcaf141222e5b364b64ba40fdbf6a9501c8",
+        "case_id": "Branch-Ns-Gen-both",
+        "worker_sha256": "54678caf471f1ae3463dedd8fb50d045c6564a00df56e1c36d99a511484e2639",
+        "controller_module": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\source-inhibition-science-fde41fcaf141-20261203\\Scripts\\StructTrain\\TimeLearner\\windows_inhibition_train.py",
+          "sha256": "ed3e4fc428313ee7c9d4db5ecbf930a52ef9befb6422f143694cd902aa04167a",
+          "size": 11271
+        },
+        "runtime_sha256": "d7560db96b814a05069c9917589cdc21ba6be0572c7f24261dc26c3c375dea7e",
+        "gate_sha256": "de16e0bac868b472bfe987dfb4d978969d1833c3e06b66198aece71e3cf533df",
+        "controller_memory_bytes": 4294967296,
+        "native_memory_bytes": 8589934592,
+        "maximum_output_bytes": 6442450944,
+        "minimum_free_bytes": 34359738368,
+        "native_wall_seconds": 36000,
+        "maximum_wall_seconds": 43200,
+        "accepted_Windows_build_audit": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-h1-inhibition-closed-acceptance-20261203-audit\\audit.json",
+          "sha256": "692a76df2a6efbd652d584015ad4fd16092635ba5b945ec5baa2256c8a96fc22",
+          "size": 3053
+        },
+        "new_cold_Train": true,
+        "old_reference_imported": false,
+        "old_trained_state_imported": false,
+        "previous_attempt": "Win14-inhibition-Branch-Ns-Gen-both-20261203-r1",
+        "previous_Native_calls": 0
+      }
+    }
+  },
+  "Windows_platform_waveform_comparison": {
+    "comparison_threshold": 1e-12,
+    "maximum_repeat_difference": 0.0,
+    "maximum_soma_difference": 0.0,
+    "numerical_response_difference": false,
+    "scope": "cold whole-burst input0 portability; original Train tolerances unchanged",
+    "tolerance": 1e-12
+  },
+  "preserved_preparation_refusals": {
+    "Win14": {
+      "attempt": "Win14-inhibition-Branch-Ns-Gen-both-20261203-r1",
+      "Native_calls": 0,
+      "reason": "same backend bytes at old source path",
+      "reconciliation": "same verified backend bytes at separately declared Python actor path; original refusal retained"
+    },
+    "Win8": {
+      "attempt": "win8-h1-inhibition-sdk-20261203-r1-hidden-launch",
+      "Native_calls": 0,
+      "reason": "Task Scheduler rejected malformed UserId; original request retained; corrected launcher uses whoami"
+    }
+  },
+  "scientific_verdict": null,
+  "primary_archive_terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2055,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/7d/7dabf973a49e6f36f41718384238a851025bfc6c6b939aeb65840746d897aefb",
+      "schema_version": 2,
+      "sha256": "7dabf973a49e6f36f41718384238a851025bfc6c6b939aeb65840746d897aefb",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "compressed_bytes": 5805704,
+    "execution": "completed",
+    "expanded_bytes": 69366509,
+    "independent_reader": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-inhibition60-primary-and-independent-reader-20261203-r1/independent-reader.json",
+      "sha256": "54326cb601b81206eddab3902c9d6d0350f99fae98cfeb9b1be8518c5fb49628",
+      "size": 2067
+    },
+    "members": 1947,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 371623,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/9a/9a677a18f44fec5e405df24f88243e4489ba7f756003e41b1206c3b8a2e11e07",
+        "schema_version": 2,
+        "sha256": "9a677a18f44fec5e405df24f88243e4489ba7f756003e41b1206c3b8a2e11e07",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5805704,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/6f/6f5f157b6a9129c0583e384e70f7de7f3f9fe9ade80e23246448af317b525afc",
+        "schema_version": 2,
+        "sha256": "6f5f157b6a9129c0583e384e70f7de7f3f9fe9ade80e23246448af317b525afc",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "source_files_deleted": false,
+    "validity": "valid"
+  },
+  "independent_reader": {
+    "effective_model_readbacks": 20,
+    "effects": {
+      "Branch-Rs-Gen-both": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.01810461505191352,
+        "numerical_response_difference": true
+      },
+      "Branch-Rs-Gen-next_segment": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.012416940021073297,
+        "numerical_response_difference": true
+      },
+      "Branch-Rs-Gen-segment_ei": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.006970119017898901,
+        "numerical_response_difference": true
+      },
+      "Branch-Rs-Preinh2_5-both": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.042639828401487945,
+        "numerical_response_difference": true
+      },
+      "Classic-Rs-Gen-both": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.01810461505191352,
+        "numerical_response_difference": true
+      },
+      "Classic-Rs-Gen-next_segment": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.012416940021073297,
+        "numerical_response_difference": true
+      },
+      "Classic-Rs-Gen-segment_ei": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.006970119017898901,
+        "numerical_response_difference": true
+      },
+      "Classic-Rs-Preinh2_5-both": {
+        "comparison_threshold": 1e-12,
+        "maximum_repeat_difference": 0.0,
+        "maximum_soma_difference": 0.042639828401487945,
+        "numerical_response_difference": true
+      }
+    },
+    "execution": "completed",
+    "kernel_closure": "original recorded group evidence; not a Worker4 kernel re-observation",
+    "matched_binding_and_waveform_comparisons": 8,
+    "native_artifact_audits": 60,
+    "new_Native_calls": 0,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "auxiliary_reader_loaded_map": "unknown; reader consistency is not a new native runtime attestation",
+  "gate_native_call_count_scope": "60 principal preflight/probe operations; auxiliary --help capability checks are separate"
+}
