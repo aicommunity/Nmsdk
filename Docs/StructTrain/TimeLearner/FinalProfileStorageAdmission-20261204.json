@@ -1,0 +1,164 @@
+{
+  "kind": "timelearner_final_scientific_profile_storage_admission",
+  "schema_version": 1,
+  "UTC": "2026-12-04T14:20:18.263051+00:00",
+  "fixture_root_commit": "7940aa3bbc24af669ed7915d78dc396c3bf84899",
+  "build": {
+    "Native_gate_passed": false,
+    "additional_fixture_Git": {
+      "blob": "d079c2dd7bba0068f9ad29dbd747d1695f3f7209",
+      "commit": "7940aa3bbc24af669ed7915d78dc396c3bf84899",
+      "path": "Tests/Integration/Libraries/Test_PulseLib_AdditionalStorageProfiles.cpp",
+      "repository": "https://github.com/aicommunity/Nmsdk.git",
+      "sha256": "ee862f27a704cb2188ef28ebd70dc507dfd69610b6d5105667b577a5798dcc77"
+    },
+    "executable": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/M40-final-profile-fixture-build-20261204-r2/runtime/Test_PulseLib_AdditionalStorageProfiles",
+      "sha256": "18ea02daf4fd7402c85144b14fa1ba3d39995c8eeeaef07236af021f760de310",
+      "size": 53556280
+    },
+    "execution": "completed",
+    "fixture_compiled": true,
+    "new_Native_calls": 0,
+    "original_SDK_and_runtime_unchanged": true,
+    "runtime_manifest": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-profile-fixture-build-20261204-r2/test-runtime.json",
+      "sha256": "6f8ea766c55b6eb53dedfad61116191ba3a656f64f1ef9fa188cd88ec710a854",
+      "size": 13742
+    },
+    "scientific_verdict": null,
+    "sdk_source_closure": {
+      "Bin": {
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+        "status": ""
+      }
+    },
+    "validity": "isolated_replacement_fixture_built_against_frozen_SDK"
+  },
+  "generation": {
+    "execution": "completed",
+    "validity": "valid",
+    "groups": [
+      {
+        "group": "profiles",
+        "execution": "completed",
+        "assertion_status": "passed",
+        "tests": 3,
+        "result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/result.json",
+          "sha256": "62ce3f63d5fea791184bb25e3350fc784ddeb37aad8fa3f26369d8ec54b050fe",
+          "size": 438
+        },
+        "junit": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/native.xml",
+          "sha256": "0f5a026e6b06c3a5b80388807024897faad882dcf06ddf146d7571c1c6a99f23",
+          "size": 1229
+        },
+        "private_runtime_unchanged": true,
+        "all_native_groups_closed": true
+      }
+    ],
+    "tests": 3,
+    "assertion_status": "passed",
+    "original_runtime_and_sources_unchanged": true,
+    "aggregate_memory_bytes": 5905580032,
+    "all_python_and_native_groups_closed": true,
+    "scientific_training_result": false,
+    "full_plan_matrix_accepted": false
+  },
+  "fresh_import": {
+    "execution": "completed",
+    "validity": "valid",
+    "groups": [
+      {
+        "group": "fresh_import",
+        "execution": "completed",
+        "assertion_status": "passed",
+        "tests": 3,
+        "result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-fresh-import-20261204-r1/fresh_import/gate/result.json",
+          "sha256": "eb232db42ffe41486633c6c2892a85e25b80397b4fb2c40445e6b9a0297fe86c",
+          "size": 2878
+        },
+        "junit": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-fresh-import-20261204-r1/fresh_import/gate/native.xml",
+          "sha256": "db24b53e6009345ae2f1b682e306c3009d02d097b8af292ef9cfd5d125309fea",
+          "size": 1269
+        },
+        "private_runtime_unchanged": true,
+        "all_native_groups_closed": true
+      }
+    ],
+    "tests": 3,
+    "assertion_status": "passed",
+    "original_runtime_and_sources_unchanged": true,
+    "aggregate_memory_bytes": 5905580032,
+    "all_python_and_native_groups_closed": true,
+    "scientific_training_result": false,
+    "full_plan_matrix_accepted": false
+  },
+  "profiles": [
+    {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000.json",
+      "size": 1013215,
+      "sha256": "cb1568e0f437c03f8633df0bab25305068d0cad44a4163fb30868972cfa3bbaa"
+    },
+    {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalSymInhC1e9F2000.json",
+      "size": 836935,
+      "sha256": "4436ff143d31c39de4e79fcb67ce81b6c13a5b3ffb3fabf82a56d8713d7bdb75"
+    },
+    {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalAsymRmD001C1e9F2000.json",
+      "size": 837411,
+      "sha256": "df5d44b47163655115c158b6fac92ca2e1277481438596230c610508770362b8"
+    }
+  ],
+  "exact_Python_operator": {
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/profile-science-7940aa3bbc24-exact-20261204",
+    "actor_commit": "b2d52260cf6a5ca1f2065a961424c8129088e785",
+    "Scripts_tree": "f06bef8219ccd6c63af8ad9f26c1125811226879",
+    "upstream_root_head": "7940aa3bbc24af669ed7915d78dc396c3bf84899",
+    "clean": true,
+    "scientific_Train": false
+  },
+  "new_scientific_Train": 0,
+  "recognition_assessed": false,
+  "full_primary_archive_pending": true,
+  "scope": "Actual AsymRm control, SymInh and explicit additional LT storage child physics, Take/reuse/growth/reset/export and fresh-process hash-staged import. Additional LT remains last-priority scientific condition."
+}

@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T13:44:17.601432+00:00",
+  "UTC": "2026-12-04T14:21:03.676465+00:00",
   "local_status_date": "2026-12-04",
   "local_status_time": "04.12.2026, 15:38 МСК",
   "whole_plan_complete": false,
@@ -2048,7 +2048,7 @@
   },
   "corrected_models_frozen_Test_completed": 2,
   "corrected_models_independent_reader_complete": 2,
-  "legacy_growth_inhibition_independent_acceptance": false,
+  "legacy_growth_inhibition_independent_acceptance": true,
   "legacy_growth_inhibition_independent_gap": "LegacyGrowthInhibitionIndependentReadbackGap-20261204.json",
   "compute_workers": [
     "Elder",
@@ -2068,5 +2068,8 @@
   "remaining_scientific_cold_logical_condition_slots": 10,
   "remaining_retained_model_evaluation_or_equivalence_slots": 2,
   "optional_Rs_COn_prior_scientific_credit": "RsCapacitanceExistingScientificCredit-20261204.json",
-  "active_plan_native_regression_groups": 1
+  "active_plan_native_regression_groups": 0,
+  "legacy_growth_inhibition_independent_acceptance_receipt": "LegacyGrowthFrozenInhibitionAcceptance-20261204.json",
+  "final_profile_storage_admission": "FinalProfileStorageAdmission-20261204.json",
+  "final_profile_native_storage_tests_passed": 6
 }
