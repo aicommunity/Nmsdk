@@ -23,6 +23,31 @@ def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
+def relocated_bundle(native,original_directory,verify_bundle,read,need,record):
+    """Check retained peer paths as provenance; never rewrite them to .15."""
+    bundle=native/'external-inputs.bundle.json';packed=bundle.read_bytes();actual=record(bundle)
+    proof=verify_bundle(bundle,verify_originals=False)
+    need(read(native/'input-bundle-before.json')==read(native/'input-bundle-after.json')==
+        dict(proof,original_sources_rechecked=True),'node_p1_reader_original_bundle_checks_changed')
+    original=str(original_directory/'external-inputs.bundle.json')
+    declaration=dict(name='exact_input_bundle',path=original,bytes=len(packed),sha256=actual['sha256'])
+    need(read(native/'gate-specification.json')['data_inputs']==[declaration],'node_p1_reader_original_bundle_declaration_changed')
+    before=read(native/'native-gate/data-inputs-before.json');after=read(native/'native-gate/data-inputs-after.json')
+    for captured in (before,after):
+        roles=captured['descriptor']['roles']
+        need(captured['source_bytes_unchanged'] is True and captured['staged_bytes_unchanged'] is True and
+            captured['native_execution_attested'] is False and set(roles)=={'input0'},'node_p1_reader_original_input_capture')
+        role=roles['input0']
+        need(role['source_path']==original and role['staged_name']=='exact_input_bundle' and
+            role['bytes']==len(packed) and role['sha256']==actual['sha256'],
+            'node_p1_reader_original_input_role_changed')
+    need(before['descriptor']==after['descriptor'] and
+        (native/'native-gate/native-inputs/exact_input_bundle').read_bytes()==packed,
+        'node_p1_reader_original_staged_bundle_changed')
+    return dict(proof,original_source_path=original,consolidated_bundle=str(bundle),
+        original_paths_rewritten=False,original_before_after_descriptor_equal=True,staged_copy_equal=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group-id',required=True)
     p.add_argument('--analysis-producer-root',help='Explicit auxiliary reader root; native producer remains unchanged')
@@ -51,7 +76,7 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner import conduction_primary_claim as claims
     from Scripts.StructTrain.AxoneTimeLearner import conduction_envelope_audit as audit
     from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
-    from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+    from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify as verify_bundle
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
     c=x.common;seal=load('node_p1_reader_seal',own/'Seal-Server15Attempt.py');seal.root_identity(DATA,x.ARCHIVE)
@@ -75,7 +100,8 @@ def main():
         x.need(execution['kind']=='axone_node_conduction_group_execution' and execution['execution_profile']==x.SCOPE and
             execution['compiled_root_commit']==x.ROOT and execution['producer_root_commit']==group['producer_root_commit'] and
             execution['all_owned_worker_jobs_closed'] is True and execution['archive_drive']['released'] is True and
-            execution['dispatch_document']==group,'node_p1_reader_closed_group_required')
+            execution['dispatch_document']==group and PureWindowsPath(execution['local_staging_root'])==PureWindowsPath(x.local(group)),
+            'node_p1_reader_closed_group_required')
         for r in group['producer_records']:
             raw=(folder/'producer'/Path(r['workspace_path']).name).read_bytes().replace(b'\r\n',b'\n')
             published=subprocess.check_output([str(GIT),'-C',r'C:\Projects\nmsdk-axone-timelearner','show',
@@ -185,7 +211,9 @@ def main():
                 x.need(len(tests)==1 and tests[0].get('classname')+'.'+tests[0].get('name')==config['selected_test_id'] and
                     tests[0].get('status')=='run' and tests[0].get('result')=='completed' and not list(tests[0].iter('failure')) and
                     not list(tests[0].iter('skipped')),'node_p1_reader_exact_test')
-                verify_gate(native);original=config['source_condition'];profile_path=SDK/original['profile_input_record']['workspace_path']
+                bundle_check=relocated_bundle(native,PureWindowsPath(execution['local_staging_root'])/'NativeChecks'/attempt,
+                    verify_bundle,x.read,x.need,x.record)
+                original=config['source_condition'];profile_path=SDK/original['profile_input_record']['workspace_path']
                 profile_input=x.read(profile_path);model,ref=parent.reference(DATA,seal,profile_input,canonical)
                 artifacts=native/'native-gate/native/AxoneBurstDiagnostic'
                 x.need({p.name for p in artifacts.iterdir()}=={case+'.json',case+'.csv'},'node_p1_reader_exact_artifacts')
@@ -200,7 +228,8 @@ def main():
                     profile_input['selected_profile'],model,physics.node_physics)
                 result.update(cold_repeat_group=original['cold_repeat_group'],cold_repeat_index=original['cold_repeat_index'],
                     family=original['family'],execution_node=group['execution_node'],native_pointer=str(pointer),
-                    native_manifest_sha256=np['manifest']['sha256'],csv_sha256=x.record(mp.with_suffix('.csv'))['sha256'])
+                    native_manifest_sha256=np['manifest']['sha256'],csv_sha256=x.record(mp.with_suffix('.csv'))['sha256'],
+                    input_bundle_verification=bundle_check)
                 report['rows'].append(result);intervals[case]=[start,end];native_jobs.add(process['job_name'])
             except Exception:report['failed_cases'].append(dict(case_id=case,attempt_id=attempt,error=traceback.format_exc()))
         x.need(source_closure(SDK)==closure,'node_p1_reader_sdk_changed_after_read')
