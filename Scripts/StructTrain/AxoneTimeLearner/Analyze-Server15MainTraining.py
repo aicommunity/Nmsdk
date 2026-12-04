@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
@@ -40,13 +41,16 @@ def registered_codec(source,contract,declared,producer_root,registration_bin):
     scripts='Scripts/StructTrain/AxoneTimeLearner/'
     path='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/reader-dependency-registration/e050760b-canonical-v1.json'
     git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    need(all(isinstance(v,str) and re.fullmatch('[0-9a-f]{40}',v) for v in (producer_root,registration_bin)),
+        'main_training_auxiliary_exact_commits_required')
     def published(repo,commit,name):return subprocess.check_output([git,'-C',str(repo),'show',commit+':'+name],creationflags=0x08000000)
     need(published(source,producer_root,scripts+Path(__file__).name)==Path(__file__).read_bytes(),
         'main_training_auxiliary_reader_not_published')
     raw=published(source/'Bin',registration_bin,path);registration=json.loads(raw)
     need(registration['compiled_root_commit']==compiled and source.name==compiled[:8] and
         contract['protocol_id']=='P4-main-axone-training-v3' and registration['native_protocol_modified'] is False and
-        registration['original_reader_failure_promoted'] is False,'main_training_wrong_codec_registration')
+        registration['original_reader_failure_promoted'] is False and registration['models_executed_by_registration'] is False and
+        registration['scientific_inputs_changed'] is False,'main_training_wrong_codec_registration')
     dependency=registration['dependency'];name=dependency['workspace_path']
     need(name==scripts+'Analyze-Server15CanonicalStudy.py' and name not in declared,
         'main_training_auxiliary_scope_is_only_the_omitted_codec')

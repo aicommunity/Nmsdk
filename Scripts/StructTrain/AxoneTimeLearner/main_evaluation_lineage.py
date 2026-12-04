@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 from pathlib import Path,PurePosixPath
 import shutil
 import sys
@@ -123,6 +124,8 @@ def verify_auxiliary_analysis(source,parent,result):
         aux.get('workspace_path')==name and aux.get('sha256')==result['producer_sha256'] and
         aux.get('original_native_protocol_modified') is False and aux.get('original_failure_promoted') is False,
         'main_eval_auxiliary_analysis_scope')
+    need(all(isinstance(aux.get(k),str) and re.fullmatch('[0-9a-f]{40}',aux[k]) for k in ('root_commit','registration_bin_commit')),
+        'main_eval_auxiliary_exact_commits_required')
     git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
     import subprocess
     def published(repo,commit,path):return subprocess.check_output([git,'-C',str(repo),'show',commit+':'+path],creationflags=0x08000000)
@@ -134,7 +137,9 @@ def verify_auxiliary_analysis(source,parent,result):
     need(len(raw)==aux['registration_bytes'] and sha(raw)==aux['registration_sha256'] and
         registration['compiled_root_commit']=='e050760b62cd60c53e6b5825ca2ebc2e5ec919af' and
         read(parent['gate']/'runtime.json')['source_closure']['root']['head']==registration['compiled_root_commit'] and
-        registration['dependency']==aux['dependency'],'main_eval_auxiliary_registration_changed')
+        registration['dependency']==aux['dependency'] and registration['native_protocol_modified'] is False and
+        registration['original_reader_failure_promoted'] is False and registration['models_executed_by_registration'] is False and
+        registration['scientific_inputs_changed'] is False,'main_eval_auxiliary_registration_changed')
     dependency=aux['dependency'];codec=SCRIPTS+'Analyze-Server15CanonicalStudy.py'
     need(dependency['workspace_path']==codec and codec not in {r['workspace_path'] for r in parent['protocol']['source_records']},
         'main_eval_auxiliary_unexpected_missing_dependency')
