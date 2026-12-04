@@ -61,7 +61,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--producer-root',required=True)
     p.add_argument('--attempt-id',required=True);a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','capture_backend_control_server15')
-    need(a.attempt_id=='capture-backend-m4-single-191-01','capture_backend_control_finite_single_case')
+    need(a.attempt_id in ('capture-backend-m4-single-191-01','capture-backend-m4-single-191-02'),
+        'capture_backend_control_finite_single_case')
     sys.dont_write_bytecode=True;source=Path(__file__).resolve().parents[3]
     os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
     registration=registered_python(source,a.producer_root)
