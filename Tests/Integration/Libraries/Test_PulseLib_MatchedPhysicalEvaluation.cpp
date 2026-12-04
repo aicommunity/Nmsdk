@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <set>
@@ -60,6 +61,7 @@ void EvaluatePhysicalArchive(const QString& base)
     UEPtr<UContainer> d=dataset,n=neuron;
     RequireFrozen(model->AddComponent(d)!=ForbiddenId && model->AddComponent(n)!=ForbiddenId,"frozen_attach_graph");
     model->SetGlobalTimeStep(2000);model->Init();model->Reset();
+    auto net=dynamic_cast<UNet*>(model.Get());RequireFrozen(bool(net),"frozen_owner_not_net");
     const auto imported=NmsdkTools::IdentifyModel(neuron,ports);
     RequireFrozen(imported==archive["graph"].toObject()["identity"].toObject(),"frozen_full_graph_roundtrip_mismatch");
     const auto output=base+"/matched-physical-evaluation";WriteFrozen(output,"imported-neuron-identity.json",imported);
@@ -76,7 +78,7 @@ void EvaluatePhysicalArchive(const QString& base)
             const auto synapse=membrane->GetComponentL<NPulseSynapseCommon>("ExcSynapse"+std::to_string(i),true);
             RequireFrozen(bool(synapse),"frozen_missing_bank_member");const auto path=synapse->GetLongName(neuron.Get());
             if(!paths.insert(path).second)continue;
-            RequireFrozen(model->CreateLink("DatasetMatrix.Generator1","Output","Neuron."+path,"Input",-1,true),"frozen_enable_bank");
+            RequireFrozen(net->CreateLink("DatasetMatrix.Generator1","Output","Neuron."+path,"Input",-1,true),"frozen_enable_bank");
             activated.append(QString::fromStdString("$."+path));
         }
     }
@@ -111,6 +113,9 @@ void EvaluatePhysicalArchive(const QString& base)
         const auto trial=item.toObject();const auto values=trial["pattern_isi"].toArray();
         RequireFrozen(values.size()==4,"frozen_pattern_size");NativeRecognitionTrialRequest probe;
         probe.runId=request["run_id"].toString().toStdString();probe.sampleId=trial["sample_id"].toString().toStdString();
+        RequireFrozen(!probe.sampleId.empty() && probe.sampleId.size()<=64 && std::all_of(probe.sampleId.begin(),probe.sampleId.end(),
+            [](unsigned char ch){return (ch>='a' && ch<='z') || (ch>='A' && ch<='Z') || (ch>='0' && ch<='9') || ch=='-' || ch=='_';}),
+            "frozen_unsafe_sample_id");
         probe.trialId=probe.runId+"/"+probe.sampleId;probe.label=trial["label"].toString().toStdString();
         probe.patternHash=NmsdkTools::CanonicalModelDataSha256(values).toStdString();probe.pattern.Assign(4,1,0.);
         RequireFrozen(ids.insert(probe.sampleId).second && ((probe.label=="target")==bool(values==target)),"frozen_trial_identity");
