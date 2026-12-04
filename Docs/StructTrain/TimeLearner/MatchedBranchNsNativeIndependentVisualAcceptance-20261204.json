@@ -1,0 +1,692 @@
+{
+  "kind": "timelearner_matched_primary_independent_and_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T11:13:41.136309+00:00",
+  "job": "Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1",
+  "unit_at_readback": "MainPID=0\nActiveState=inactive\n",
+  "terminal": {
+    "execution": "completed",
+    "figures": 48,
+    "new_Native_calls": 0,
+    "observations": 24,
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 20533,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/93/93f6bf737f8e34ae5da82ce998faabc6b0b726a826a8c8aedac332ce872c943d",
+      "schema_version": 2,
+      "sha256": "93f6bf737f8e34ae5da82ce998faabc6b0b726a826a8c8aedac332ce872c943d",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "complete_independent_primary_reader_and_figures",
+    "visually_reviewed": false
+  },
+  "independent_receipt": {
+    "all_primary_bytes_restored": true,
+    "bundle_members": 458,
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1",
+    "cache_files": 269,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 26717,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/bf/bf5c0f001794da0e1999b1793a62af157caffc4413da884547bb05b7d76b58f6",
+      "schema_version": 1,
+      "sha256": "bf5c0f001794da0e1999b1793a62af157caffc4413da884547bb05b7d76b58f6"
+    },
+    "expanded_bytes": 333758395,
+    "figure_sets": 48,
+    "kind": "timelearner_matched_primary_independent_reader_and_figures",
+    "metrics": {
+      "Test": {
+        "by_reset_policy": {
+          "reset_per_trial": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "criterion_assessed": true,
+            "criterion_satisfied": false,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          }
+        },
+        "calibration": {
+          "ltzone_path": "$.LTZone",
+          "protocol": "matched-real-probe-fixed-threshold",
+          "status": "fixed",
+          "threshold": 0.02039434616444269
+        },
+        "calibration_confirmed": false,
+        "calibration_evidence_checked": false,
+        "coverage_policy": "per_trial_windows",
+        "criterion": {
+          "anchor": "onset",
+          "begin_offset": 0.0,
+          "end_offset": null,
+          "id": "post_anchor_target_whole_window_foil_v1",
+          "reject_target_outside_window": true
+        },
+        "data_only": true,
+        "declared_training_outcome": null,
+        "effective_threshold": 0.02039434616444269,
+        "evaluation_spec_digest": "2f5f5b36f47f97fb9278fd3992b3b6dec1871fc56c485b832068e67aee37b263",
+        "evaluation_verdict": null,
+        "invalid_trial_ids": [],
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "native_execution_verified": false,
+        "pooled_counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "reason": "complete_declared_evaluation",
+        "run_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test",
+        "schema_version": 1,
+        "source_boundary": {
+          "archive_sha256": "60b339902932b1744fb4acb43affef4ce243e4d4fa2dcacc848360ea911b8c0b",
+          "kind": "matched_closed_physical_model",
+          "model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+          "schema_version": 1
+        },
+        "source_training_evidence_checked": false,
+        "training_certificate_present": false,
+        "training_completed": null,
+        "trials": [
+          {
+            "classification": "TP",
+            "early_spikes": [],
+            "label": "target",
+            "late_spikes": [],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 0.01,
+            "response_end": 2.0,
+            "sample_id": "phasea-row-0",
+            "spike_count": 1,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-0",
+            "window_spikes": [
+              0.2625
+            ]
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 1,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 2.0105,
+            "response_end": 4.000500000000001,
+            "sample_id": "phasea-row-1",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-1",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 2,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.011,
+            "response_end": 6.001,
+            "sample_id": "phasea-row-2",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-2",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 3,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 6.0115,
+            "response_end": 8.0015,
+            "sample_id": "phasea-row-3",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-3",
+            "window_spikes": []
+          },
+          {
+            "classification": "FP",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 4,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 8.012,
+            "response_end": 10.002,
+            "sample_id": "phasea-row-4",
+            "spike_count": 2,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-4",
+            "window_spikes": [
+              8.038,
+              8.261
+            ]
+          },
+          {
+            "classification": "FP",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 10.0125,
+            "response_end": 12.0025,
+            "sample_id": "phasea-row-5",
+            "spike_count": 1,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-5",
+            "window_spikes": [
+              10.4955
+            ]
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 6,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 12.013,
+            "response_end": 14.003,
+            "sample_id": "phasea-row-6",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-6",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 14.0135,
+            "response_end": 16.003500000000003,
+            "sample_id": "phasea-row-7",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/Test/phasea-row-7",
+            "window_spikes": []
+          }
+        ],
+        "validity": "valid"
+      },
+      "baseline": {
+        "by_reset_policy": {
+          "reset_per_trial": {
+            "FN": 1,
+            "FP": 0,
+            "TN": 7,
+            "TP": 0,
+            "accuracy": 0.875,
+            "criterion_assessed": true,
+            "criterion_satisfied": false,
+            "foil_response_rate": 0.0,
+            "foils": 7,
+            "target_hit_rate": 0.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          }
+        },
+        "calibration": {
+          "ltzone_path": "$.LTZone",
+          "protocol": "matched-real-probe-fixed-threshold",
+          "status": "fixed",
+          "threshold": 100
+        },
+        "calibration_confirmed": false,
+        "calibration_evidence_checked": false,
+        "coverage_policy": "per_trial_windows",
+        "criterion": {
+          "anchor": "onset",
+          "begin_offset": 0.0,
+          "end_offset": null,
+          "id": "post_anchor_target_whole_window_foil_v1",
+          "reject_target_outside_window": true
+        },
+        "data_only": true,
+        "declared_training_outcome": null,
+        "effective_threshold": 100.0,
+        "evaluation_spec_digest": "5d7025268c5133617bea735506733b961ceca601b6ca2065d89779544f0fde2c",
+        "evaluation_verdict": null,
+        "invalid_trial_ids": [],
+        "model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+        "native_execution_verified": false,
+        "pooled_counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "reason": "complete_declared_evaluation",
+        "run_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline",
+        "schema_version": 1,
+        "source_boundary": {
+          "archive_sha256": "60b339902932b1744fb4acb43affef4ce243e4d4fa2dcacc848360ea911b8c0b",
+          "kind": "matched_closed_physical_model",
+          "model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+          "schema_version": 1
+        },
+        "source_training_evidence_checked": false,
+        "training_certificate_present": false,
+        "training_completed": null,
+        "trials": [
+          {
+            "classification": "FN",
+            "early_spikes": [],
+            "label": "target",
+            "late_spikes": [],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 0.01,
+            "response_end": 2.0,
+            "sample_id": "phasea-row-0",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-0",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 1,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 2.0105,
+            "response_end": 4.000500000000001,
+            "sample_id": "phasea-row-1",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-1",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 2,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.011,
+            "response_end": 6.001,
+            "sample_id": "phasea-row-2",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-2",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 3,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 6.0115,
+            "response_end": 8.0015,
+            "sample_id": "phasea-row-3",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-3",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 4,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 8.012,
+            "response_end": 10.002,
+            "sample_id": "phasea-row-4",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-4",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 10.0125,
+            "response_end": 12.0025,
+            "sample_id": "phasea-row-5",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-5",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 6,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 12.013,
+            "response_end": 14.003,
+            "sample_id": "phasea-row-6",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-6",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 14.0135,
+            "response_end": 16.003500000000003,
+            "sample_id": "phasea-row-7",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/baseline/phasea-row-7",
+            "window_spikes": []
+          }
+        ],
+        "validity": "valid"
+      },
+      "confirmation": {
+        "by_reset_policy": {
+          "reset_per_trial": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "criterion_assessed": true,
+            "criterion_satisfied": false,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          }
+        },
+        "calibration": {
+          "ltzone_path": "$.LTZone",
+          "protocol": "matched-real-probe-fixed-threshold",
+          "status": "fixed",
+          "threshold": 0.02039434616444269
+        },
+        "calibration_confirmed": false,
+        "calibration_evidence_checked": false,
+        "coverage_policy": "per_trial_windows",
+        "criterion": {
+          "anchor": "onset",
+          "begin_offset": 0.0,
+          "end_offset": null,
+          "id": "post_anchor_target_whole_window_foil_v1",
+          "reject_target_outside_window": true
+        },
+        "data_only": true,
+        "declared_training_outcome": null,
+        "effective_threshold": 0.02039434616444269,
+        "evaluation_spec_digest": "9edd01db7aa381b2de81163469a1abb23e50bdf124c59224413c0b9a203f9c9d",
+        "evaluation_verdict": null,
+        "invalid_trial_ids": [],
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "native_execution_verified": false,
+        "pooled_counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "reason": "complete_declared_evaluation",
+        "run_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation",
+        "schema_version": 1,
+        "source_boundary": {
+          "archive_sha256": "60b339902932b1744fb4acb43affef4ce243e4d4fa2dcacc848360ea911b8c0b",
+          "kind": "matched_closed_physical_model",
+          "model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+          "schema_version": 1
+        },
+        "source_training_evidence_checked": false,
+        "training_certificate_present": false,
+        "training_completed": null,
+        "trials": [
+          {
+            "classification": "TP",
+            "early_spikes": [],
+            "label": "target",
+            "late_spikes": [],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 0.01,
+            "response_end": 2.0,
+            "sample_id": "phasea-row-0",
+            "spike_count": 1,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-0",
+            "window_spikes": [
+              0.2625
+            ]
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 1,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 2.0105,
+            "response_end": 4.000500000000001,
+            "sample_id": "phasea-row-1",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-1",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 2,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.011,
+            "response_end": 6.001,
+            "sample_id": "phasea-row-2",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-2",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 3,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 6.0115,
+            "response_end": 8.0015,
+            "sample_id": "phasea-row-3",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-3",
+            "window_spikes": []
+          },
+          {
+            "classification": "FP",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 4,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 8.012,
+            "response_end": 10.002,
+            "sample_id": "phasea-row-4",
+            "spike_count": 2,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-4",
+            "window_spikes": [
+              8.038,
+              8.261
+            ]
+          },
+          {
+            "classification": "FP",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 10.0125,
+            "response_end": 12.0025,
+            "sample_id": "phasea-row-5",
+            "spike_count": 1,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-5",
+            "window_spikes": [
+              10.4955
+            ]
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 6,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 12.013,
+            "response_end": 14.003,
+            "sample_id": "phasea-row-6",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-6",
+            "window_spikes": []
+          },
+          {
+            "classification": "TN",
+            "early_spikes": [],
+            "label": "foil",
+            "late_spikes": [],
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 14.0135,
+            "response_end": 16.003500000000003,
+            "sample_id": "phasea-row-7",
+            "spike_count": 0,
+            "trial_id": "Jump12-matched-BranchNs-native-frozen8-20261204-r1/confirmation/phasea-row-7",
+            "window_spikes": []
+          }
+        ],
+        "validity": "valid"
+      }
+    },
+    "metrics_recomputed_equal": true,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "observations": 24,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_training_evidence_checked": false,
+    "training_role_and_physical_source_bound": {
+      "controller_version_property": 1,
+      "declaration_archive_member": "training-output/BranchNsNative/native/matched-training/Branch-Ns/native/declaration.json",
+      "final_training_result_available": true,
+      "model_archive_member": "training-output/BranchNsNative/native/matched-training/Branch-Ns/native/physical-model-archive.json",
+      "result_archive_member": "training-output/BranchNsNative/native/matched-training/Branch-Ns/native/result.json",
+      "role": "native_service",
+      "source_model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef"
+    },
+    "visually_reviewed": false
+  },
+  "selected_visual_QA": {
+    "selected": [
+      {
+        "channel": "soma",
+        "id": "test-phasea-row-0",
+        "response": "TP",
+        "view": "positive_full_view",
+        "source_file": {
+          "name": "test-phasea-row-0-positive-full.png",
+          "bytes": 102091,
+          "sha256": "a7939c4449cb80eea9cbdb1569b650806271329ebb04d8cf18b63995100de270"
+        },
+        "local": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\tl-Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1-selected-QA\\soma-test-phasea-row-0-positive-full.png",
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "threshold": null
+      },
+      {
+        "channel": "lt",
+        "id": "test-phasea-row-0",
+        "response": "TP",
+        "view": "positive_full_view",
+        "source_file": {
+          "name": "test-phasea-row-0-positive-full.png",
+          "bytes": 105152,
+          "sha256": "adb784710bd14e3fcd22c7862ae8607b4b79206ca68bd61453909273a5747b36"
+        },
+        "local": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\tl-Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1-selected-QA\\lt-test-phasea-row-0-positive-full.png",
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "threshold": 0.02039434616444269
+      },
+      {
+        "channel": "lt",
+        "id": "test-phasea-row-1",
+        "response": "TN",
+        "view": "positive_full_view",
+        "source_file": {
+          "name": "test-phasea-row-1-positive-full.png",
+          "bytes": 100451,
+          "sha256": "110c4c40a39feca2508ca8300a440cb53824964eb4bc78ce84ea0d04ae8a92d6"
+        },
+        "local": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\tl-Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1-selected-QA\\lt-test-phasea-row-1-positive-full.png",
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "threshold": 0.02039434616444269
+      },
+      {
+        "channel": "lt",
+        "id": "test-phasea-row-4",
+        "response": "FP",
+        "view": "native_event_detail",
+        "source_file": {
+          "name": "test-phasea-row-4-native-detail.png",
+          "bytes": 111270,
+          "sha256": "c056775f9f30279a37f584503016c0f0867f0202bb1db1fc1ae91fb4de0e3660"
+        },
+        "local": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\tl-Elder-matched-BranchNs-native-independent24-gallery48-20261204-r1-selected-QA\\lt-test-phasea-row-4-native-detail.png",
+        "model_revision": "05b365721a3d284609436574e24dc74bd9a75f35c53357e78c742e3f022a17a9",
+        "threshold": 0.02039434616444269
+      }
+    ],
+    "images_viewed": 4,
+    "all_images_viewed": false,
+    "notes": [
+      "Actual Branch topology has one soma panel; native role label and Ns are correct.",
+      "Target output before the last stimulus is explicitly labelled premature; not complete-pattern detection.",
+      "TP/TN full windows and early FP actual-sample zoom have readable axes, stimulus overlays and threshold."
+    ]
+  },
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "source_training_scope_expanded": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,406 @@
+{
+  "kind": "timelearner_targeted_legacy_growth_inhibition_followup",
+  "schema_version": 1,
+  "UTC": "2026-12-04T11:39:14.256916+00:00",
+  "declaration": "LegacyGrowthRoutingInhibitionFollowup-20261204.ru.md",
+  "build": {
+    "job": "M40-growth-routing-inhibition-fixture-build-20261204-r1",
+    "unit": "MainPID=0\nActiveState=inactive\n",
+    "terminal.json": {
+      "Native_gate_passed": false,
+      "additional_fixture_Git": {
+        "blob": "be5324583bbcda47d6c6f4827c4d6511e9290539",
+        "commit": "8a5f1db97947c73ba9261472950280e6f297b9c8",
+        "path": "Tests/Integration/Libraries/Test_PulseLib_LegacyGrowthRouting.cpp",
+        "repository": "https://github.com/aicommunity/Nmsdk.git",
+        "sha256": "cbab097318e85e31edebaffb05cb154b8341cf3bbd95614cb0738d5c447e03e9"
+      },
+      "executable": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-inhibition-fixture-build-20261204-r1/runtime/Test_PulseLib_LegacyGrowthRouting",
+        "sha256": "398c36a4e550238af2e33dd44c32cb792271bc7c1332c96f350ec06f38af19ff",
+        "size": 53583056
+      },
+      "execution": "completed",
+      "fixture_compiled": true,
+      "new_Native_calls": 0,
+      "original_SDK_and_runtime_unchanged": true,
+      "runtime_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-inhibition-fixture-build-20261204-r1/test-runtime.json",
+        "sha256": "b7f3a71ea8f74de6be620f614b5aaf2b5b6ad4df837b9f86469527af06114cbd",
+        "size": 13760
+      },
+      "scientific_verdict": null,
+      "sdk_source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+          "status": ""
+        }
+      },
+      "validity": "isolated_replacement_fixture_built_against_frozen_SDK"
+    },
+    "compile-result.json": {
+      "log": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-inhibition-fixture-build-20261204-r1/compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "returncode": 0
+    }
+  },
+  "build_launch": {
+    "control_commit": "d1b5f768078ffee747996896cd51a7c440b74b74",
+    "request_sha256": "b7a7ddf4f0507a95f1b6348157a1ba3b07e0626e9c1fb7c14134875f5073d1f7",
+    "unit": "tl-M40-growth-routing-inhibition-fixture-build-20261204-r1",
+    "state": "MainPID=3920124\nActiveState=active\nSubState=running\nInvocationID=ee8835856d224cd48bc5cc792e7c9b5d\n"
+  },
+  "build_volume_admission": {
+    "runtime_copy_bytes": 92024124,
+    "runtime_files": 8,
+    "home_free_bytes": 37811863552,
+    "additional_runtime_budget": 536870912,
+    "other_frozen_evaluation_reserved_maximum": 2147483648
+  },
+  "old_Off_reader_compatibility": {
+    "unit": "MainPID=0\nActiveState=inactive\n",
+    "terminal": {
+      "all_processes_closed": true,
+      "cases": [
+        {
+          "normalization": "Ns",
+          "result": {
+            "checkpoints": 6,
+            "external_listener_preserved": true,
+            "final_model_time": 11.195,
+            "following_burst_observed": true,
+            "following_burst_onsets": [
+              10.215,
+              10.295,
+              10.455,
+              10.695
+            ],
+            "foreign_input_preserved": true,
+            "kind": "actual_legacy_growth_routing_regression",
+            "new_scientific_Train_credit": false,
+            "normalization": "Ns",
+            "ordinary_scheduler": true,
+            "schema_version": 2,
+            "scientific_verdict": null,
+            "second_tip_move_model_time": 8.704,
+            "source_positive_samples": 48,
+            "two_tip_moves_observed": true
+          },
+          "result_file": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/result.json",
+            "sha256": "ab41b70551ad6fa3d6d6752b615300e375852cc600943f0bcf7137ec271075cd",
+            "size": 600
+          },
+          "witnesses": [
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+              "model_time": 0.0005,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-0.json",
+                "sha256": "926994c579f54f77e8b4df030744c08f5bb69e68bb21fc05231fe691dc3ac423",
+                "size": 221782
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+              "model_time": 2.581,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-1.json",
+                "sha256": "bfeba61b7364a8fe3566607b53cddd5a89e9d2c5e2e1fd09065513e30e8b9863",
+                "size": 418561
+              }
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "extra": [],
+              "missing": [],
+              "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+              "model_time": 4.622,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-2.json",
+                "sha256": "d6afb76b99fc5519b487ec0982a16364440acf2adbe84511c7a4b2d40c587b33",
+                "size": 620836
+              }
+            },
+            {
+              "actual": 7,
+              "expected": 7,
+              "extra": [],
+              "missing": [],
+              "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+              "model_time": 6.663,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-3.json",
+                "sha256": "e5cacf94a1117984d8bcfbdd9a34a6ab12b75b554a2a4de2e5fc7d4a8455f89e",
+                "size": 828946
+              }
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "extra": [],
+              "missing": [],
+              "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+              "model_time": 8.704,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-4.json",
+                "sha256": "f0ab40607b755eea78ec930e8c13329c78e0e5779b344a7d2e8a32178401e620",
+                "size": 1043092
+              }
+            },
+            {
+              "actual": 13,
+              "expected": 13,
+              "extra": [],
+              "missing": [],
+              "model_revision": "4bdbfb8e6783ffb7b47485877f7ac783475e03fdf49f216c3d925ac02035af58",
+              "model_time": 10.7455,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-5.json",
+                "sha256": "c7b119bc83959e16eac0d80be8f4f7a1c440805c5a8ffbb0e2373d3c17ef4c5b",
+                "size": 1257247
+              }
+            }
+          ]
+        },
+        {
+          "normalization": "Rs",
+          "result": {
+            "checkpoints": 6,
+            "external_listener_preserved": true,
+            "final_model_time": 11.195,
+            "following_burst_observed": true,
+            "following_burst_onsets": [
+              10.215,
+              10.295,
+              10.455,
+              10.695
+            ],
+            "foreign_input_preserved": true,
+            "kind": "actual_legacy_growth_routing_regression",
+            "new_scientific_Train_credit": false,
+            "normalization": "Rs",
+            "ordinary_scheduler": true,
+            "schema_version": 2,
+            "scientific_verdict": null,
+            "second_tip_move_model_time": 8.704,
+            "source_positive_samples": 48,
+            "two_tip_moves_observed": true
+          },
+          "result_file": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/result.json",
+            "sha256": "78be9acf8a93dd6d910149a6563fa63cbc221d6e085baca4f01c7ad2d8c41e85",
+            "size": 600
+          },
+          "witnesses": [
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+              "model_time": 0.0005,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-0.json",
+                "sha256": "1a02662a1a67dad7029493958faf61b347138a3699b69fc1377fbb21b21c60f7",
+                "size": 221782
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+              "model_time": 2.581,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-1.json",
+                "sha256": "677a5ced18066ec9670a6dada2ae50cc4387c3209d15bb2d2f0cdf3c2af78a1f",
+                "size": 418561
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+              "model_time": 4.622,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-2.json",
+                "sha256": "3626535ede1ec0811c79dae7b88d61edd8989883fef2237cb1a316e98dcf05c2",
+                "size": 615001
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+              "model_time": 6.663,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-3.json",
+                "sha256": "803840cb518284202210ef2ecd4e910b9f3f07c14fb40eefc79419ebf681d11c",
+                "size": 811441
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+              "model_time": 8.704,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-4.json",
+                "sha256": "5356cd3b001e5e93b5d74806103c26ce47b0f0151ba80d2ec1b55e409a3a108a",
+                "size": 1008061
+              }
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "extra": [],
+              "missing": [],
+              "model_revision": "ea2be5638118ffd82e381b047e8f667c7c75ca8880c4295ce55a945bf0921029",
+              "model_time": 10.7455,
+              "record": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-5.json",
+                "sha256": "8cfd9c2648f9805d135103661d886babb24fa30ce9c2ca5db0f41ce6a89ab234",
+                "size": 1204683
+              }
+            }
+          ]
+        }
+      ],
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "new_scientific_Train_credit": false,
+      "scientific_verdict": null,
+      "validity": "accepted_corrected_legacy_growth_routing"
+    },
+    "final_closure": {
+      "all_processes_closed": true,
+      "groups": [
+        {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/process/contained",
+          "state": {
+            "all_processes_closed": true,
+            "binding": {
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-175dad34-b971-4045-9ae7-860b25565d13.service",
+              "initial_main_pid": 3349869,
+              "initial_start_ticks": "544619179",
+              "invocation_id": "5a01576e5c12445bae25be47f29a2bf4",
+              "kind": "timelearner_contained_binding",
+              "request_sha256": "bfbb9df5a89b28c67b77b4f76532842b3d7a3176edaaebff2e7d1baf453c4bd7",
+              "schema_version": 1,
+              "sha256": "3d792416dad36e1749625b0cba17335fcf3dd54ff9da92fd4230ebda29410c5e",
+              "unit": "timelearner-175dad34-b971-4045-9ae7-860b25565d13.service"
+            },
+            "execution": "unknown",
+            "reason": "bound_unit_and_group_absent",
+            "scientific_verdict": null,
+            "state": {
+              "ActiveState": "inactive",
+              "ControlGroup": "",
+              "Description": "timelearner-175dad34-b971-4045-9ae7-860b25565d13.service",
+              "ExecMainCode": "0",
+              "ExecMainStatus": "0",
+              "InvocationID": "",
+              "KillMode": "control-group",
+              "LoadState": "not-found",
+              "MainPID": "0",
+              "MemoryMax": "infinity",
+              "RemainAfterExit": "no",
+              "Restart": "no",
+              "Result": "success",
+              "SubState": "dead",
+              "TasksMax": "52862",
+              "Type": ""
+            }
+          }
+        }
+      ]
+    },
+    "home_free_bytes": 37660585984
+  },
+  "NextSeg_launch": {
+    "control_commit": "a70d6ca9dd8d6c4b3495a352473aec33fe8fe7f3",
+    "request_sha256": "e93962a70b1a3e94e7b0cc209d0e672fece19ac4539ff187057dc54fe94b469a",
+    "unit": "tl-M40-growth-routing-nextseg-acceptance-20261204-r1",
+    "state": "MainPID=3933596\nActiveState=active\nSubState=running\nInvocationID=03dd17ad8ecf4bacb949455edb3fa1ae\n"
+  },
+  "prepared_native": [
+    {
+      "job": "M40-growth-routing-nextseg-acceptance-20261204-r1",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "controls": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\M40-growth-routing-nextseg-acceptance-20261204-r1-controls"
+    },
+    {
+      "job": "M40-growth-routing-segei-acceptance-20261204-r1",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "controls": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\M40-growth-routing-segei-acceptance-20261204-r1-controls"
+    },
+    {
+      "job": "M40-growth-routing-bothdistinct-acceptance-20261204-r1",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "controls": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\M40-growth-routing-bothdistinct-acceptance-20261204-r1-controls"
+    },
+    {
+      "job": "M40-growth-routing-bothcoincident-acceptance-20261204-r1",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "controls": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\M40-growth-routing-bothcoincident-acceptance-20261204-r1-controls"
+    }
+  ],
+  "new_native_followup_outcomes_not_yet_accepted": true,
+  "original_A_L_audit_reopened": false,
+  "new_scientific_Train_credit": false
+}
