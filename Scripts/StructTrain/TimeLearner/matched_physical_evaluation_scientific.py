@@ -14,6 +14,68 @@ import time
 import traceback
 
 
+def evaluation_source(request):
+    """Read the actual archived graph; DATA4 never becomes a learned state."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+    layout = request.get('source_layout', 'four_archived_components')
+    if layout == 'four_archived_components':
+        names = ('model_archive', 'dataset', 'configuration', 'raw_final_state')
+        sources = {key: Path(request['source'][key]['path']) for key in names}
+        require(all(file_record(p) == request['source'][key] for key, p in sources.items()),
+                'matched_evaluation_source_changed')
+        archive, dataset, configuration, final = (load(sources[key]) for key in names)
+        return sources, archive, dataset, configuration, final['lengths'], None
+    require(layout == 'native_physical_DATA4', 'matched_evaluation_unknown_source_layout')
+    from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    names = ('physical_DATA', 'training_job', 'training_execution', 'training_process', 'training_audit')
+    require(set(request['source']) == set(names), 'matched_evaluation_DATA4_source_roles')
+    sources = {key: Path(request['source'][key]['path']) for key in names}
+    require(all(file_record(p) == request['source'][key] for key, p in sources.items()),
+            'matched_evaluation_DATA4_source_bytes_changed')
+    data, job, execution, process, reader = (load(sources[key]) for key in names)
+    physical = audit_physical_model_data(data, frozen=False)
+    require(data['schema_version'] == 4 and
+            data['source_boundary']['kind'] == 'timelearner_closed_physical_snapshot' and
+            job['sha256'] == digest({k: v for k, v in job.items() if k != 'sha256'}) and
+            execution['sha256'] == digest({k: v for k, v in execution.items() if k != 'sha256'}) and
+            execution['job_sha256'] == job['sha256'] and execution['execution'] == 'completed' and
+            process['execution'] == 'completed' and process['all_processes_closed'] is True and
+            process['runtime_provenance'] == 'loaded_files_captured',
+            'matched_evaluation_DATA4_native_source_scope')
+    require(reader['kind'] == 'timelearner_closed_training_audit_result' and reader['schema_version'] == 2 and
+            reader['execution'] == 'completed' and reader['source_and_primary_unchanged'] is True and
+            reader['new_Train'] is False and reader['new_Native_calls'] == 0 and
+            Path(reader['source_case']) == sources['physical_DATA'].parent.parent and
+            reader['execution_file_sha256'] == request['source']['training_execution']['sha256'],
+            'matched_evaluation_DATA4_full_history_reader_binding')
+    audited = reader['production_audit']
+    require(audited['training_outcome'] == execution['training_outcome'] and
+            audited['completed_boundary'] == execution['completed_boundary'] and
+            audited['training_audit']['model_revision'] == execution['model_revision'] ==
+                data['model_revision'] == request['source_model_revision'] and
+            data['configuration'] == job['configuration'],
+            'matched_evaluation_DATA4_history_or_model_changed')
+    record = request['source']['physical_DATA']
+    matches = [r for r in execution['artifacts'] if r['path'] == sources['physical_DATA'].name]
+    require(len(matches) == 1 and matches[0]['bytes'] == record['size'] and
+            matches[0]['sha256'] == record['sha256'], 'matched_evaluation_DATA4_not_original_native_artifact')
+    packages = [r for r in execution['artifacts'] if r['path'] == execution['package_path']]
+    require(len(packages) == 1 and packages[0]['sha256'] == reader['package_file_sha256'],
+            'matched_evaluation_DATA4_original_training_package_mismatch')
+    positions = [item['length'] for item in data['parameters']]
+    require(len(positions) == len(data['configuration']['model']['inputs']) == 4,
+            'matched_evaluation_DATA4_attachment_dimensions')
+    proof = dict(kind='timelearner_native_DATA4_frozen_evaluation_source_binding', schema_version=1,
+        source=request['source'], model_revision=data['model_revision'], physical_audit=physical,
+        original_training_outcome=execution['training_outcome'], completed_boundary=execution['completed_boundary'],
+        attachment_positions=positions, native_artifact_bound_to_execution=True,
+        full_history_audit_bound=True, training_certificate_transferred=False,
+        source_process_ownership_reattested=False, scientific_verdict=None)
+    return sources, data['neuron'], data['dataset'], data['configuration'], positions, proof
+
+
 def run(request):
     C = Path(request).resolve(strict=True).parent
     q = json.loads((C/'request.json').read_bytes())
@@ -75,9 +137,7 @@ def run(request):
             require(False, 'matched_evaluation_runtime_scope')
         source_before = _source_snapshot(S, q['sdk_root_commit'])
         actor_before = _source_snapshot(A, q['actor_commit'])
-        sources = {key: Path(q['source'][key]['path']) for key in ('model_archive', 'dataset', 'configuration', 'raw_final_state')}
-        require(all(file_record(sources[key]) == q['source'][key] for key in sources), 'matched_evaluation_source_changed')
-        source_archive, snapshot, configuration, final = (load(sources[key]) for key in sources)
+        sources, source_archive, snapshot, configuration, positions, source_binding = evaluation_source(q)
         require(source_archive['graph']['identity']['sha256'] == q['source_model_revision'] and
                 len(q['trials']) == 8 and len({t['sample_id'] for t in q['trials']}) == 8 and
                 sum(t['label'] == 'target' for t in q['trials']) == 1, 'matched_evaluation_source_or_design')
@@ -98,6 +158,13 @@ def run(request):
         write('reservations.json', dict(main=lease, primary=dl))
         write('owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(') ', 1)[1].split()[19],
             boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), unit=q['unit']))
+        if source_binding is not None:
+            write('actual-native-source-binding.json', source_binding)
+            archive_input = W/'source-model-archive.json'; dataset_input = W/'source-dataset-snapshot.json'
+            write_json_record(archive_input, source_archive, output_root=W)
+            write_json_record(dataset_input, snapshot, output_root=W)
+        else:
+            archive_input, dataset_input = sources['model_archive'], sources['dataset']
 
         def watch():
             while not stop.wait(10):
@@ -115,10 +182,10 @@ def run(request):
             guard(); run_id = q['job_id']+'/'+name
             design = dict(kind='matched_full_physical_archive_evaluation', schema_version=1, run_id=run_id,
                 source_model_revision=q['source_model_revision'], configuration=configuration,
-                attachment_positions=final['lengths'], trials=q['trials'], duration=2., threshold=threshold)
+                attachment_positions=positions, trials=q['trials'], duration=2., threshold=threshold)
             design_path = W/(name+'-input.json'); write_json_record(design_path, design, output_root=W)
             inputs = [('matched-physical-evaluation-input.json', design_path),
-                      ('source-model-archive.json', sources['model_archive']), ('source-dataset-snapshot.json', sources['dataset'])]
+                      ('source-model-archive.json', archive_input), ('source-dataset-snapshot.json', dataset_input)]
             spec = dict(kind='timelearner_native_test_gate', schema_version=6, runtime_manifest=str(runtime_path),
                 source_root=str(S), expected_test_ids=['TimeLearnerMatchedPhysicalEvaluation.FrozenMatrix'],
                 maximum_wall_seconds=2160, asan_options='', cooperative_runtime_capture=True,
@@ -172,7 +239,8 @@ def run(request):
         guard()
         write('terminal.json', dict(execution='completed', validity='complete_actual_frozen_evaluation', phases=phases,
             protocol='historical_same_matrix', threshold=threshold, threshold_proposal_status=proposal['status'],
-            threshold_really_confirmed='confirmation' in phases, new_Train=False, source_training_evidence_checked=False,
+            threshold_really_confirmed='confirmation' in phases, new_Train=False,
+            source_training_evidence_checked=source_binding is not None,
             training_certificate_transferred=False, independent_holdout=False, independent_restoration_complete=False,
             scientific_verdict=None))
     except BaseException as error:
