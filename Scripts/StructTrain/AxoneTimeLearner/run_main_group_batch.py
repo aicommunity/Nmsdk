@@ -39,6 +39,14 @@ def partitions(recovered_ids=(),*,canonical_complete=False):
     return result
 
 
+def initial_context_arguments(a):
+    # Validate the frozen SDK through a canonical sample. The separately
+    # supplied phase is admitted in run() before any heterogeneous dispatch.
+    values=vars(a).copy()
+    values.update(condition_id=serial.ordered(phase.canonical_ids())[0],canonical_phase_pointer=None)
+    return SimpleNamespace(**values)
+
+
 def run_child(command,stem,c,output,progress,save):
     h.need(case.tree_bytes([output])<case.META_BYTES-case.STOP_MARGIN,'main_group_batch_metadata_preflight')
     with (output/(stem+'.stdout.log')).open('ab') as stdout,(output/(stem+'.stderr.log')).open('ab') as stderr:
@@ -175,11 +183,7 @@ def main():
     p.add_argument('--canonical-phase-pointer',type=Path,
         help='Fully verified retained sixty-case phase; execute only the 200 heterogeneous conditions.')
     a=p.parse_args()
-    excluded=set()
-    if a.recovery_analysis_pointer is not None:
-        from Scripts.StructTrain.AxoneTimeLearner.main_physical_recovery import IDS
-        excluded=set(IDS)
-    c=case.context(SimpleNamespace(**vars(a),condition_id=serial.ordered(phase.canonical_ids()-excluded)[0],canonical_phase_pointer=None))
+    c=case.context(initial_context_arguments(a))
     output=a.output.resolve();h.need(output.is_relative_to(c.data/'Experiments') and (a.resume or not output.exists()),'main_group_batch_owned_output')
     output.mkdir(parents=True,exist_ok=a.resume)
     with case.exclusive_dispatch(case.CONTROL/('main-matrix-batch-'+a.root_commit+'.lock')):return run(a,c,output)

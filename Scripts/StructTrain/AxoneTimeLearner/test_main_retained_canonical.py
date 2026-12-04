@@ -9,6 +9,7 @@ import socket
 import sys
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -116,6 +117,27 @@ class RetainedCanonical(unittest.TestCase):
         with patch.object(phase,'admit',side_effect=AssertionError('admission_should_not_run')):
             with self.assertRaisesRegex(RuntimeError,'requires_real_canonical_phase'):
                 phase.require_phase(self.source,phase.CANONICAL_ROOT,self.data,selected,None,self.seal)
+
+    def test_cli_phase_is_not_duplicated_in_the_initial_context(self):
+        path=self.data/'Seals/not-an-admitted-phase/pointer.archive.json'
+        args=SimpleNamespace(canonical_phase_pointer=path,root_commit=phase.CANONICAL_ROOT)
+        sample=batch.initial_context_arguments(args)
+        self.assertIsNone(sample.canonical_phase_pointer)
+        self.assertIn(sample.condition_id,phase.canonical_ids())
+        self.assertEqual(args.canonical_phase_pointer,path)
+
+    def test_unverified_phase_stops_before_batch_output_or_reservation(self):
+        path=self.data/'Seals/not-an-admitted-phase/pointer.archive.json'
+        args=SimpleNamespace(canonical_phase_pointer=path,root_commit=phase.CANONICAL_ROOT)
+        context=SimpleNamespace(source=self.source,data=self.data,seal=self.seal)
+        with patch.object(phase,'admit',side_effect=RuntimeError('actual_phase_admission_failed')) as check:
+            with self.assertRaisesRegex(RuntimeError,'actual_phase_admission_failed'):
+                batch.run(args,context,None)
+            check.assert_called_once_with(self.source,phase.CANONICAL_ROOT,self.data,path,self.seal)
+
+    def test_overlapping_recovery_and_full_phase_inputs_are_refused(self):
+        args=SimpleNamespace(canonical_phase_pointer=Path('phase'),recovery_analysis_pointer=Path('recovery'))
+        with self.assertRaisesRegex(RuntimeError,'conflicting_retained_inputs'):batch.run(args,None,None)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
