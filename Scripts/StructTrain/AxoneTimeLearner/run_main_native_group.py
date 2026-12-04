@@ -67,6 +67,12 @@ def run(a):
     base=dict(vars(a));base['canonical_phase_pointer']=a.canonical_phase_pointer
     contexts={i:case.context(SimpleNamespace(**{**base,'condition_id':i})) for i in a.condition_ids}
     c=contexts[a.condition_ids[0]];out=a.output.resolve()
+    profile=getattr(a,'registered_supervision_profile',None)
+    if profile is not None:
+        import registered_capture_supervision as registered
+        for selected in a.condition_ids:
+            registered.admit(profile,source=c.source,protocol=c.source/(h.BASE+'protocols/P4-main-axone-training-v3.json'),
+                selected_test_id='P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+selected,data=c.data,seal=c.seal)
     h.need(out.is_relative_to(c.data/'Experiments') and not out.exists(),'main_native_group_fresh_primary_output')
     out.mkdir()
     state={'kind':KIND,'schema_version':1,'analysis_complete':False,'native_group_complete':False,
@@ -74,6 +80,11 @@ def run(a):
         'classification_evaluated':False,'scientific_matrix_complete':False,'root_commit':a.root_commit,
         'producer_sha256':h.sha(Path(__file__).read_bytes()),'cases':{},'finished':False,
         'controller_process_closure_captured':False,'metadata_reservation_automatically_released':False}
+    if profile is not None:
+        state['auxiliary_group_producer']=dict(root_commit=registered.read(profile)['actor_root_commit'],
+            workspace_path=h.SCRIPTS+'run_main_native_group.py',**case.record(Path(__file__)),
+            registered_supervision_profile=dict(path=str(profile.resolve(strict=True)),**case.record(profile)),
+            original_compiled_source_changed=False)
     registry=None;registry_acquired=False
     def save():write(out/'result.json',state,replace=True)
     try:
@@ -144,8 +155,10 @@ def run(a):
                     '--data-root',str(c.data),'--root-commit',a.root_commit,'--condition-id',selected,
                     '--capacity-reservation',str(tickets[item.attempt]),'--native-group-ticket','../native-'+str(ordinal)+'.json']
                 if a.canonical_phase_pointer is not None:arguments+=['--canonical-phase-pointer',str(a.canonical_phase_pointer.resolve(strict=True))]
+                if profile is not None:arguments+=['--registered-supervision-profile',str(profile.resolve(strict=True))]
                 workers.append(dict(case_id=selected,python=str(Path(sys.executable).resolve()),
-                    entry=str(c.source/(h.SCRIPTS+'run_main_axone_case.py')),arguments=arguments,memory_bytes=5*GIB//4,
+                    entry=str(Path(__file__).parent/'run_main_axone_case.py' if profile is not None else c.source/(h.SCRIPTS+'run_main_axone_case.py')),
+                    arguments=arguments,memory_bytes=5*GIB//4,
                     maximum_processes=8,maximum_wall_seconds=limits['maximum_wall_seconds']+600))
                 state['cases'][selected]={'attempt_id':item.attempt,'claim_record':record(claim),
                     'capacity_ticket':record(tickets[item.attempt]),'runtime_directory':str(runtime)}
@@ -208,7 +221,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','runtime','cache','data-root','output'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-ids',nargs=10,required=True)
-    p.add_argument('--canonical-phase-pointer',type=Path);a=p.parse_args();value=run(a)
+    p.add_argument('--canonical-phase-pointer',type=Path)
+    p.add_argument('--registered-supervision-profile',type=Path);a=p.parse_args();value=run(a)
     print(json.dumps({k:value.get(k) for k in ('analysis_complete','native_group_complete','all_ten_native_processes_overlapped','error')}))
     return 0 if value['native_group_complete'] else 1
 if __name__=='__main__':raise SystemExit(main())

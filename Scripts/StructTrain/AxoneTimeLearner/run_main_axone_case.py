@@ -42,6 +42,7 @@ def main(canonical_only=False):
     p.add_argument('--root-commit', required=True); p.add_argument('--condition-id', required=True)
     p.add_argument('--canonical-phase-pointer',type=Path)
     p.add_argument('--native-group-ticket',type=Path)
+    p.add_argument('--registered-supervision-profile',type=Path)
     p.add_argument('--capacity-reservation',type=Path,help='Preallocated group ticket; never allocate a second native reservation.')
     a = p.parse_args()
     need((a.native_group_ticket is None)==(a.capacity_reservation is None),'main_case_group_requires_preallocated_capacity')
@@ -90,7 +91,9 @@ def main(canonical_only=False):
         ticket = read(ticket_path); state['disk_reservation'] = {'path': str(ticket_path), **record(ticket_path)}
         environment = dict(os.environ)
         environment['PATH'] = str(Path(GIT).parent)+os.pathsep+environment.get('PATH', '')
-        arguments = [sys.executable, '-I', '-S', '-B', str(source/SCRIPTS/'Run-Server15NativeGate.py'),
+        gate_entry=(Path(__file__).parent/'Run-Server15NativeGate.py' if a.registered_supervision_profile is not None
+            else source/SCRIPTS/'Run-Server15NativeGate.py')
+        arguments = [sys.executable, '-I', '-S', '-B', str(gate_entry),
             '--source-root', str(source), '--runtime', str(runtime), '--cache', str(cache),
             '--protocol', str(source/BASE/'protocols/P4-main-axone-training-v3.json'),
             '--data-root', str(data), '--output', str(attempt), '--archive-id', config['archive_id'],
@@ -103,6 +106,8 @@ def main(canonical_only=False):
         if a.native_group_ticket is not None:
             arguments+=['--native-group-ticket',str(a.native_group_ticket.resolve(strict=True))]
             state['native_group_ticket']={'path':str(a.native_group_ticket.resolve(strict=True)),**record(a.native_group_ticket)}
+        if a.registered_supervision_profile is not None:
+            arguments+=['--registered-supervision-profile',str(a.registered_supervision_profile.resolve(strict=True))]
         (control/'request.json').write_text(json.dumps({'arguments': arguments, 'limits': limits}, indent=2)+'\n', encoding='utf-8')
         state['native_controller_started'] = True
         (control/'state.json').write_text(json.dumps(state, indent=2)+'\n', encoding='utf-8')

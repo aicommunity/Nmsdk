@@ -25,8 +25,22 @@ def verify(data,pointer_path,seal,root_commit,source,case_id=None):
     pointer_path=private(pointer_path).resolve(strict=True);source=private(source).resolve(strict=True)
     pointer=h.verified_pointer(data,pointer_path,seal,False);folder=h.member(data,pointer['attempt_relative'])
     value=h.read(folder/'result.json');checked_inventory(value)
-    h.need(value['root_commit']==root_commit and value['producer_sha256']==h.sha((source/(h.SCRIPTS+'run_main_native_group.py')).read_bytes()),
-        'main_native_group_root_or_producer_changed')
+    h.need(value['root_commit']==root_commit,'main_native_group_root_changed')
+    auxiliary=value.get('auxiliary_group_producer')
+    if auxiliary is None:
+        h.need(value['producer_sha256']==h.sha((source/(h.SCRIPTS+'run_main_native_group.py')).read_bytes()),
+            'main_native_group_root_or_producer_changed')
+    else:
+        from . import registered_capture_supervision as registered
+        name=h.SCRIPTS+'run_main_native_group.py'
+        raw=registered.published(auxiliary['root_commit'],name)
+        profile=auxiliary['registered_supervision_profile'];profile_path=private(profile['path']).resolve(strict=True)
+        h.need(auxiliary['workspace_path']==name and auxiliary['bytes']==len(raw) and
+            auxiliary['sha256']==h.sha(raw)==value['producer_sha256'] and
+            auxiliary['original_compiled_source_changed'] is False and record(profile_path)==profile,
+            'main_native_group_auxiliary_producer_changed')
+        registered.admit(profile_path,source=source,protocol=source/(h.BASE+'protocols/P4-main-axone-training-v3.json'),
+            selected_test_id='P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+next(iter(value['cases'])),data=data,seal=seal)
     h.need(case_id is None or case_id in value['cases'],'main_native_group_case_missing')
     capture=h.read(folder/'group-capture.json');registry=private(capture['directory']).resolve(strict=True)
     h.need(registry.is_relative_to(data/'GroupWorkers'),'main_native_group_registry_scope')
@@ -45,6 +59,13 @@ def verify(data,pointer_path,seal,root_commit,source,case_id=None):
         native=h.native_case(data,path,seal,'training',selected);gate=native['gate']
         runtime=h.read(gate/'runtime.json')
         h.need(runtime['source_closure']['root']['head']==root_commit,'main_native_group_native_source_changed')
+        if auxiliary is not None:
+            supervision_before=h.read(gate/'registered-supervision-admission-before.json')
+            h.need(supervision_before==h.read(gate/'registered-supervision-admission-after.json') and
+                supervision_before['actor_root_commit']==auxiliary['root_commit'] and
+                supervision_before['profile_record']=={k:profile[k] for k in ('bytes','sha256')} and
+                runtime['auxiliary_supervision']==supervision_before and runtime['windows_backend']['sha256']==registered.BACKEND,
+                'main_native_group_registered_supervision_not_rechecked')
         before=h.read(gate/'native-group-admission-before.json');after=h.read(gate/'native-group-admission-after.json')
         h.need(before==after and before['execution_scope']==admission.SCOPE and before['group_id']==value['group_id'] and
             before['case_id']==selected and before['scientific_condition_admitted'] is True and

@@ -217,6 +217,21 @@ def run(args) -> dict:
         from Scripts.StructTrain.TimeLearner.native_gate import run_native_gate
         import Scripts.StructTrain.TimeLearner.windows_process as backend
 
+        supervision = None
+        supervision_profile = getattr(args, 'registered_supervision_profile', None)
+        if supervision_profile is not None:
+            # Only the explicitly qualified supervision package changes. All
+            # source/protocol/condition checks below still use the frozen SDK.
+            import registered_capture_supervision as registered
+            import importlib.util
+            adapter_path=source/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py'
+            adapter_spec=importlib.util.spec_from_file_location('registered_gate_archive',adapter_path)
+            adapter=importlib.util.module_from_spec(adapter_spec);adapter_spec.loader.exec_module(adapter)
+            supervision=registered.admit(supervision_profile,source=source,protocol=protocol,
+                selected_test_id=args.case_id,data=data,seal=adapter)
+            run_native_gate=supervision.run_native_gate;backend=supervision.backend
+            write_new(output/'registered-supervision-admission-before.json',supervision.registration)
+
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
@@ -356,6 +371,7 @@ def run(args) -> dict:
         compiler, compiler_info = compiler_record(cache, file_record)
         backend_record = file_record(Path(backend.__file__))
         flags = build_flags(cache)
+        compiled_origin_flags = dict(flags)
         flags.update({"role": "axon_engineering_native_gate",
                       "windows_backend_sha256": backend_record["sha256"],
                       "resolved_compiler_info_sha256": compiler_info["sha256"],
@@ -371,6 +387,9 @@ def run(args) -> dict:
             "loader_environment": {name: os.environ.get(name) for name in
                                    ("PATH", "QT_PLUGIN_PATH", "QT_QPA_PLATFORM")},
         }
+        if supervision is not None:
+            manifest.update(compiled_origin_build_flags=compiled_origin_flags,
+                auxiliary_supervision=supervision.registration)
         manifest["runtime_identity"] = runtime_content_identity(manifest)
         manifest["runtime_fingerprint"] = digest_json(manifest["runtime_identity"])
         write_new(output / "runtime.json", manifest)
@@ -468,6 +487,9 @@ def run(args) -> dict:
         require(sha(producer) == producer_before["sha256"], "native_gate_producer_changed")
         require(file_record(protocol) == protocol_before, "protocol_changed")
         require(not git("status", "--porcelain", "--untracked-files=all"), "native_gate_changed_sdk_files")
+        if supervision is not None:
+            supervision.recheck()
+            write_new(output/'registered-supervision-admission-after.json',supervision.registration)
         result.update(complete=True, expected_cases=len(expected), gate=gate,
                       runtime_fingerprint=manifest["runtime_fingerprint"],
                       native_checks_passed=gate.get("validity") == "valid" and gate.get("assertion_status") == "passed")
@@ -499,6 +521,8 @@ def main() -> int:
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
     parser.add_argument('--native-group-ticket',type=Path,
         help='Live owned slot: M4 qualification, or separately admitted P4 with full ten-worker parity and binding.')
+    parser.add_argument('--registered-supervision-profile',type=Path,
+        help='Explicit qualified Python supervisor, separate from the unchanged compiled SDK.')
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,
