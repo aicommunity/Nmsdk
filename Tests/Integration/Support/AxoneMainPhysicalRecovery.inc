@@ -44,10 +44,10 @@ TEST_P(AxoneMainPhysicalRecovery,ReconstructsObservedPhysicsWithoutTraining){
         const auto observed=Json(RecoveryPayload(recovery["observed_identities"].toObject()));
         const auto initial=Json(RecoveryPayload(recovery["original_initial_model"].toObject()));
         const auto trainingRaw=RecoveryPayload(recovery["original_training_report"].toObject());const auto report=Json(trainingRaw);
-        Need(Sha(trainingRaw)==recovery["training_report_sha256"] && report["run_id"]==QString::fromStdString(id) &&
+        Need(Sha(trainingRaw)==recovery["training_report_sha256"].toString() && report["run_id"]==QString::fromStdString(id) &&
             report["state"]==recovery["original_training_state"] && report["actual_presentations"]==recovery["original_presentations"],"recovery_original_report");
         const auto reference=RecoveryPayload(recovery["receiver_archive"].toObject());
-        Need(Sha(reference)==plan.receiverReference["archive_sha256"],"recovery_receiver_reference");
+        Need(Sha(reference)==plan.receiverReference["archive_sha256"].toString(),"recovery_receiver_reference");
         NmsdkTools::PrepareModelArchive(Json(reference),storage,env,"axone-common-receiver-kernel-v1");
         auto node=dynamic_pointer_cast<NPulseLTZone>(storage->TakeObject("NPLTZone"));Need(bool(node),"recovery_node_factory");
         node->SetEnvironment(env);node->SetGlobalTimeStep(Frequency);node->Threshold=.02;node->ThresholdOff=0.;
@@ -77,8 +77,8 @@ TEST_P(AxoneMainPhysicalRecovery,ReconstructsObservedPhysicsWithoutTraining){
         Need(InspectAxoneNativeModel(b)==expected,"recovery_final_physical_identity_differs");
         NmsdkTools::ModelBoundarySources treePorts{{&source->Output,"source"}},receiverPorts;
         for(const auto& path:b.paths)receiverPorts.emplace(&b.tree->GetPortComponent(path.port)->Output,QString::fromStdString(path.id));
-        Need(NmsdkTools::IdentifyModel(b.tree.Get(),treePorts)==observed["final_tree"] &&
-            NmsdkTools::IdentifyModel(b.receiver.Get(),receiverPorts)==observed["final_receiver"],"recovery_full_typed_identity_differs");
+        Need(NmsdkTools::IdentifyModel(b.tree.Get(),treePorts)==observed["final_tree"].toObject() &&
+            NmsdkTools::IdentifyModel(b.receiver.Get(),receiverPorts)==observed["final_receiver"].toObject(),"recovery_full_typed_identity_differs");
         auto lineage=NmsdkTests::AxoneTrainingLineage(QString::fromStdString(id),Sha(trainingRaw),input["input_fingerprint_sha256"]);
         lineage["source_archive_manifest_sha256"]=recovery["readback_archive_manifest_sha256"];
         const auto archive=NmsdkTools::ExportAxoneNetworkArchive(b,lineage);files.Json("reconstructed-archive.json",archive);
