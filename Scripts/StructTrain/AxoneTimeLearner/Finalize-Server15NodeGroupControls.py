@@ -30,6 +30,15 @@ def load(path,name):
 def files(root):return {p.relative_to(root).as_posix():record(p)for p in sorted(root.rglob('*'))if p.is_file()}
 
 
+def applied_limits_unchanged(before,after,memory_bytes):
+    keys={'flags','memory_bytes','maximum_processes','peak_job_memory_bytes'}
+    if type(before)is not dict or type(after)is not dict or set(before)!=keys or set(after)!=keys:return False
+    if not all(type(v)is int for value in (before,after)for v in value.values()):return False
+    expected=dict(flags=8712,memory_bytes=memory_bytes,maximum_processes=8)
+    return (all(value[key]==requested for value in (before,after)for key,requested in expected.items()) and
+        0<=before['peak_job_memory_bytes']<=after['peak_job_memory_bytes']<=memory_bytes)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--node',choices=('n08','n14'),required=True)
     for name in ('data-root','output','archive-adapter'):p.add_argument('--'+name,required=True,type=Path)
@@ -110,8 +119,8 @@ def main():
             registration=read(directory/('registration-'+str(i)+'.json'));binding=registration['binding'];worker=manifest['workers'][i]
             inner_before=read(native/'native-gate/process/limits-before-exec.json');inner_after=read(native/'native-gate/process/limits-after.json')
             outer_before=read(directory/('w'+str(i))/'limits-before-exec.json');outer_after=read(directory/('w'+str(i))/'limits-after.json')
-            need(inner_before==inner_after and inner_before['memory_bytes']==1024**3 and inner_before['maximum_processes']==8 and
-                outer_before==outer_after and outer_before['memory_bytes']==1280*1024**2 and outer_before['maximum_processes']==8 and
+            need(applied_limits_unchanged(inner_before,inner_after,1024**3) and
+                applied_limits_unchanged(outer_before,outer_after,1280*1024**2) and
                 worker['memory_bytes']==1280*1024**2 and worker['maximum_processes']==8,
                 'node_group_applied_inner_or_outer_limits_changed')
             before=read(native/'native-group-admission-before.json');after=read(native/'native-group-admission-after.json')
