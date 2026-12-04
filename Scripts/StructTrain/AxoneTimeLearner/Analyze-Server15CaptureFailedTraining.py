@@ -36,13 +36,36 @@ def load(name,path):
     spec.loader.exec_module(module);return module
 
 
+def retained_input_bundle(gate,verify):
+    # The original inner post-process snapshot does not exist after this
+    # failure. Re-read what is present; never manufacture that missing record.
+    bundle=gate/'external-inputs.bundle.json';packed=bundle.read_bytes()
+    proof=verify(bundle,verify_originals=False)
+    need(read(gate/'input-bundle-before.json')==read(gate/'input-bundle-after.json')==
+        dict(proof,original_sources_rechecked=True),'capture_failed_reader_wrapper_bundle_checks_changed')
+    declaration=dict(name='exact_input_bundle',path=str(bundle),bytes=len(packed),sha256=sha(bundle))
+    need(read(gate/'gate-specification.json')['data_inputs']==[declaration],'capture_failed_reader_bundle_declaration_changed')
+    capture=read(gate/'native-gate/data-inputs-before.json');roles=capture['descriptor']['roles']
+    need(capture['source_bytes_unchanged'] is True and capture['staged_bytes_unchanged'] is True and
+        capture['native_execution_attested'] is False and set(roles)=={'input0'},'capture_failed_reader_pre_input_snapshot')
+    role=roles['input0']
+    need(role['source_path']==str(bundle) and role['staged_name']=='exact_input_bundle' and
+        role['bytes']==len(packed) and role['sha256']==sha(bundle) and
+        (gate/'native-gate/native-inputs/exact_input_bundle').read_bytes()==packed,
+        'capture_failed_reader_saved_staged_input_changed')
+    need(not (gate/'native-gate/data-inputs-after.json').exists(),'capture_failed_reader_missing_post_snapshot_scope_changed')
+    return dict(proof,saved_staged_copy_equal=True,original_wrapper_before_after_equal=True,
+        original_inner_before_present=True,original_inner_after_present=False,
+        full_original_inner_input_capture_verified=False)
+
+
 def run(a):
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','capture_failed_reader_server15')
     sys.dont_write_bytecode=True;sys.path[:0]=[str(SDK),str(SDK/SCRIPTS)]
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
     from Scripts.StructTrain.TimeLearner import native_evidence
-    from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+    from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify as verify_bundle
     from Scripts.StructTrain.AxoneTimeLearner.main_canonical_phase import require_phase
     seal=load('capture_failed_reader_seal',SDK/(SCRIPTS+'Seal-Server15Attempt.py'))
     data,_,_=seal.root_identity(DATA,ARCHIVE);pointer=data/'Seals'/a.attempt/'pointer.archive.json'
@@ -88,7 +111,7 @@ def run(a):
             declared[name]=r
         for name in ('main_training_audit.py','Analyze-Server15CanonicalStudy.py'):
             need(SCRIPTS+name in declared,'capture_failed_reader_helper_undeclared')
-        result['input_bundle']=verify_gate(gate)
+        result['input_bundle']=retained_input_bundle(gate,verify_bundle)
         audit=load('capture_failed_training_audit',SDK/(SCRIPTS+'main_training_audit.py'))
         payloads=load('capture_failed_training_payloads',SDK/(SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
         folder=gate/'native-gate/native/AxoneMainTraining'/case_id;study=read(folder/'study.json')

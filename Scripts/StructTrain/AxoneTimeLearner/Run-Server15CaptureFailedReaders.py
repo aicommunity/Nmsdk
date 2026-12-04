@@ -35,7 +35,9 @@ def load(name,path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path,required=True)
-    p.add_argument('--producer-root',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--producer-root',required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--analysis-number',type=int,default=1);a=p.parse_args()
+    need(1<=a.analysis_number<=99,'capture_failed_dispatch_analysis_number')
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','capture_failed_dispatch_server15')
     sys.dont_write_bytecode=True;sys.path[:0]=[str(SDK),str(SDK/SCRIPTS)]
     from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
@@ -60,7 +62,7 @@ def main():
         original_native_failure_promoted=False,cases=[],plan=before)
     write(out/'initial.json',state)
     for attempt in plan['attempt_ids']:
-        label=attempt+'-payload-analysis-01';output=data/'Experiments'/label
+        label=attempt+'-payload-analysis-'+str(a.analysis_number).zfill(2);output=data/'Experiments'/label
         need(not output.exists() and not (data/'Seals'/label).exists(),'capture_failed_dispatch_no_reader_overwrite')
         need(shutil.disk_usage(data).free>=128*GIB,'capture_failed_dispatch_disk_preflight')
         case_id=reader.CASES[attempt]
