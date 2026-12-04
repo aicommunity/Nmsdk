@@ -16,6 +16,7 @@
 #include <iomanip>
 #include <iterator>
 #include <locale>
+#include <map>
 #include <set>
 #include <stdexcept>
 
@@ -38,9 +39,13 @@ void WriteRouting(const QString& directory,const QString& name,const QJsonObject
 QJsonArray Strings(const std::set<std::string>& values)
 {QJsonArray result;for(const auto& value:values)result.append(QString::fromStdString(value));return result;}
 
+struct InhibitionRoutingCase {
+    bool next=false,segment=false;int delta=1;const char* name="Off";
+};
+
 // Run actual legacy Calculate/growth; setting public lengths followed by a full
 // learner Build recreates the neuron and cannot reproduce the retained-tip bug.
-void CheckLegacyGrowthRouting(int normalization,const QString& output)
+void CheckLegacyGrowthRouting(int normalization,const QString& output,InhibitionRoutingCase inhibition={})
 {
     constexpr unsigned frequency=2000;
     const auto& core=NmsdkTests::InitEngineForPulseLibTests();
@@ -52,7 +57,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
         UEPtr<UEnvironment> environment;UEPtr<UNet> model;
         ~Cleanup(){model->BreakLinks();environment->DestroyModel();}
     } cleanup{core.environment,net};
-    FeedbackStorageProfileSpec profile;profile.name="LegacyGrowthRoutingGen_"+std::to_string(normalization);
+    FeedbackStorageProfileSpec profile;profile.name="LegacyGrowthRoutingGen_"+std::to_string(normalization)+inhibition.name;
     profile.frequencyHz=frequency;profile.neuronBaseClass="NSPNeuronGen";
     const auto images=RegisterFeedbackStorageProfile(core.storage,core.environment,profile);
     auto owner=dynamic_pointer_cast<NNeuronTimeLearner>(core.storage->TakeObject("NNeuronTimeLearner"));
@@ -64,7 +69,8 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
     owner->TipSynapseResistance=std::vector<double>(4,86e6);
     owner->CalculateMode=0;owner->ExperimentMode=false;owner->EnablePostTrainTuning=false;
     owner->AutoCalibrateFixedLTZThreshold=false;owner->SyncCapacitanceTrim=0.;
-    owner->EnableNextSegmentInhibition=false;owner->EnableSegExcInh=false;
+    owner->EnableNextSegmentInhibition=inhibition.next;owner->EnableSegExcInh=inhibition.segment;
+    owner->SegExcInhDelta=inhibition.delta;owner->SegExcInhAlpha=.1;
     owner->TrainingLTZThreshold=100.;owner->FixedLTZThreshold=100.;
     owner->ResetNeuronBeforeTrainBurst=true;owner->SyncTolerance=.02;
     MDMatrix<double> pattern;pattern.Assign(4,1,0.);
@@ -89,6 +95,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
     unsigned checkpoints=0,sourcePulses=0;double secondMoveTime=-1.;bool foreignAttached=false;
     double previousSource=0.;std::vector<double> followingOnsets;
     NPulseSynapseCommon* protectedSynapse=nullptr;
+    std::map<std::string,double> inhibitoryRest,inhibitoryExcursion;
     const double begun=core.environment->GetTime().GetDoubleTime(),wall=NativeTrainingWallTime();
     double lastObservedTime=begun;
     while(core.environment->GetTime().GetDoubleTime()-begun<25. && NativeTrainingWallTime()-wall<600.) {
@@ -133,6 +140,34 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
         }
         trace<<'\n';
         lastObservedTime=time;
+        std::set<std::string> expectedInhibitory,actualInhibitory;
+        for(unsigned i=0;i<4;++i) {
+            const auto prefix="Dendrite"+std::to_string(i+1)+"_";
+            if(inhibition.next)expectedInhibitory.insert(prefix+std::to_string(lengths[i]+1)+".InhSynapse1");
+            if(inhibition.segment)expectedInhibitory.insert(prefix+std::to_string(lengths[i]+inhibition.delta)+".InhSynapse1");
+        }
+        // Inspect every inhibitory bank, including former attachment points.
+        // A shared NextSeg/SegEI destination is one physical bank, not two.
+        std::vector<NameT> inhibitoryMembranes;neuron->GetComponentsList(inhibitoryMembranes);
+        for(const auto& name:inhibitoryMembranes) {
+            if(name.rfind("Dendrite",0)!=0)continue;
+            auto membrane=neuron->GetComponentL<NPulseMembrane>(name,true);if(!membrane)continue;
+            std::vector<NameT> children;membrane->GetComponentsList(children);
+            for(const auto& child:children)if(child.rfind("InhSynapse",0)==0) {
+                auto synapse=membrane->GetComponentL<NPulseSynapseCommon>(child,true);if(!synapse)continue;
+                const auto sources=synapse->Input.GetDataSources();
+                if(std::find(sources.begin(),sources.end(),&source->Output)==sources.end())continue;
+                const std::string path=name+"."+child;actualInhibitory.insert(path);
+                RequireRouting(sources.size()==1 && synapse->Input.GetData().GetSize()==1 &&
+                    synapse->Input(0,0)==stimulus,"growth_routing_inhibitory_input");
+                RequireRouting(synapse->Output.GetData().GetSize()==1 && std::isfinite(synapse->Output(0,0)),
+                    "growth_routing_inhibitory_output");
+                if(!inhibitoryRest.count(path))inhibitoryRest[path]=synapse->Output(0,0);
+                inhibitoryExcursion[path]=std::max(inhibitoryExcursion[path],
+                    std::fabs(synapse->Output(0,0)-inhibitoryRest[path]));
+            }
+        }
+        RequireRouting(actualInhibitory==expectedInhibitory,"growth_routing_stale_or_missing_inhibitory_input");
         if(lengths!=previous || counts!=previousCounts || checkpoints==0) {
             std::set<std::string> expected,actual,extra,missing;
             for(unsigned i=0;i<4;++i)for(int k=1;k<=(normalization?1:counts[i]);++k)
@@ -157,6 +192,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
                 :NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"}});
             WriteRouting(output,"routing-"+QString::number(checkpoints++)+".json",QJsonObject{{"model_time",time},
                 {"expected",Strings(expected)},{"actual",Strings(actual)},{"extra",Strings(extra)},{"missing",Strings(missing)},
+                {"inhibitory_expected",Strings(expectedInhibitory)},{"inhibitory_actual",Strings(actualInhibitory)},
                 {"foreign_control_attached",foreignAttached},{"identity",identity}});
             RequireRouting(identity["valid"].toBool(),"growth_routing_invalid_actual_graph");
             RequireRouting(extra.empty() && missing.empty(),"growth_routing_stale_or_missing_generator_input");
@@ -173,8 +209,16 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
     for(unsigned i=1;i<4;++i)RequireRouting(std::fabs(followingOnsets[i]-followingOnsets[i-1]-expectedIsi[i-1])<=1./frequency+1e-12,
         "growth_routing_following_burst_pattern_mismatch");
     QJsonArray onsets;for(double value:followingOnsets)onsets.append(value);
-    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",2},
+    QJsonObject excursions;for(const auto& value:inhibitoryExcursion)excursions[QString::fromStdString(value.first)]=value.second;
+    if(inhibition.next || inhibition.segment) {
+        RequireRouting(!inhibitoryExcursion.empty(),"growth_routing_no_inhibitory_bank_observed");
+        RequireRouting(std::all_of(inhibitoryExcursion.begin(),inhibitoryExcursion.end(),
+            [](const auto& value){return value.second>1e-12;}),"growth_routing_inhibitory_bank_never_responded");
+    }
+    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",3},
         {"normalization",normalization?"Rs":"Ns"},{"ordinary_scheduler",true},{"two_tip_moves_observed",true},
+        {"inhibition_case",inhibition.name},{"next_segment_inhibition",inhibition.next},
+        {"segment_ei",inhibition.segment},{"segment_ei_delta",inhibition.delta},{"inhibitory_output_excursions",excursions},
         {"checkpoints",int(checkpoints)},{"source_positive_samples",int(sourcePulses)},
         {"external_listener_preserved",true},{"foreign_input_preserved",true},
         {"second_tip_move_model_time",secondMoveTime},{"following_burst_onsets",onsets},
@@ -182,14 +226,23 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
         {"new_scientific_Train_credit",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)}});
 }
 
-void RunLegacyGrowthRouting(int normalization)
+void RunLegacyGrowthRouting(int normalization,InhibitionRoutingCase inhibition={})
 {
     const auto root=std::getenv("TIMELEARNER_EXECUTION_OUTPUT");
     if(!root)GTEST_SKIP()<<"Explicit bounded legacy routing regression through native scheduler";
-    try {CheckLegacyGrowthRouting(normalization,QString::fromLocal8Bit(root)+"/legacy-growth-routing/"+(normalization?"Rs":"Ns"));}
+    const auto suffix=inhibition.next || inhibition.segment?QString("-")+inhibition.name:QString();
+    try {CheckLegacyGrowthRouting(normalization,QString::fromLocal8Bit(root)+"/legacy-growth-routing/"+(normalization?"Rs":"Ns")+suffix,inhibition);}
     catch(const UException& error){FAIL()<<error.what();}
     catch(const std::exception& error){FAIL()<<error.what();}
 }
 TEST(TimeLearnerLegacyGrowthRouting,ClassicNs){RunLegacyGrowthRouting(0);}
 TEST(TimeLearnerLegacyGrowthRouting,ClassicRs){RunLegacyGrowthRouting(1);}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicNsNextSeg){RunLegacyGrowthRouting(0,{true,false,1,"NextSeg"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicRsNextSeg){RunLegacyGrowthRouting(1,{true,false,1,"NextSeg"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicNsSegEI){RunLegacyGrowthRouting(0,{false,true,2,"SegEI"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicRsSegEI){RunLegacyGrowthRouting(1,{false,true,2,"SegEI"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicNsBothDistinct){RunLegacyGrowthRouting(0,{true,true,2,"BothDistinct"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicRsBothDistinct){RunLegacyGrowthRouting(1,{true,true,2,"BothDistinct"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicNsBothCoincident){RunLegacyGrowthRouting(0,{true,true,1,"BothCoincident"});}
+TEST(TimeLearnerLegacyGrowthRouting,ClassicRsBothCoincident){RunLegacyGrowthRouting(1,{true,true,1,"BothCoincident"});}
 }
