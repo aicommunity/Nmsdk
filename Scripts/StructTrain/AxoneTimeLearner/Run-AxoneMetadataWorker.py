@@ -48,7 +48,9 @@ def verify_shared_volume(data):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--contract',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--contract',type=Path,required=True)
+    p.add_argument('--attempt-number',type=int,default=1);a=p.parse_args()
+    need(type(a.attempt_number) is int and 1<=a.attempt_number<=99,'metadata_worker_attempt_number')
     sys.dont_write_bytecode=True;node=socket.gethostname().upper()
     need(os.name=='nt' and node in NODES,'metadata_worker_declared_windows_node')
     need(sys.version_info[:3]==(3,13,17) and
@@ -72,6 +74,8 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
     import generate_main_axone_evaluation_source as generator
     closure=source_closure(source);need(closure==contract['compiled_source_closure'],'metadata_worker_exact_source_closure')
+    backend=file_record(source/'Scripts/StructTrain/TimeLearner/windows_process.py')
+    need(contract['build_flags'].get('windows_backend_sha256')==backend['sha256'],'metadata_worker_preregistered_backend_hash')
     protocol_path=source/(BASE+'protocols/P6-main-axone-evaluation-admission-v4.json')
     protocol=read(protocol_path);expected=['P6MainPlan.'+name for name in generator.PLAN_TESTS]
     need(protocol['kind']=='axone_main_evaluation_admission_v4_contract' and
@@ -95,21 +99,22 @@ def main():
         reference.parent.mkdir(parents=True,exist_ok=False);shutil.copy2(compiler_transport_path.parent/'cl.exe',reference)
     need(sha(reference)==compiler_transport['compiler_origin']['sha256'] and
         reference.stat().st_size==compiler_transport['compiler_origin']['size'],'metadata_worker_compiler_reference_changed')
-    label='main-evaluation-admission-full-2afbe214-'+NODES[node]+'-01'
-    output=data/'NativeChecks'/label;runtime=base.parent/('metadata-'+NODES[node]+'-2afbe214-01')
+    number=f'{a.attempt_number:02d}'
+    label='main-evaluation-admission-full-2afbe214-'+NODES[node]+'-'+number
+    output=data/'NativeChecks'/label;runtime=base.parent/('metadata-'+NODES[node]+'-2afbe214-'+number)
     need(not output.exists() and not runtime.exists(),'metadata_worker_fresh_output_and_runtime')
     shutil.copytree(base,runtime);before=inventory(runtime);need(before==transport['files'],'metadata_worker_runtime_copy_changed')
     output.mkdir()
     result=dict(kind='axone_cpp_metadata_native_gate',schema_version=1,execution_scope='cpp_metadata_only',execution_node=node,
         complete=False,native_checks_passed=False,expected_cases=17,selected_test_id=None,models_executed=False,
-        scientific_verdict=None,compiled_root_commit=ROOT)
+        scientific_verdict=None,compiled_root_commit=ROOT,metadata_attempt_number=a.attempt_number)
     try:
         manifest=dict(schema_version=2,windows_source_root=str(source),source_closure=closure,
             executable=file_record(runtime/'Test_PulseLib_StorageComponents.exe'),app_ini=file_record(runtime/'NeuroModelerConsole.ini'),
             compiler=file_record(reference),compiler_origin=compiler_transport['compiler_origin'],compiler_executed_on_this_node=False,
             compiled_on='AQUA3060',execution_node=node,build_flags=contract['build_flags'],
             resolved_libraries=[file_record(runtime/name)for name in before if name.lower().endswith('.dll')],
-            loaded_process_files=None,windows_backend=file_record(source/'Scripts/StructTrain/TimeLearner/windows_process.py'),
+            loaded_process_files=None,windows_backend=backend,
             loader_environment=dict(PATH=str(runtime)+os.pathsep+r'C:\Windows\System32',QT_PLUGIN_PATH=None,QT_QPA_PLATFORM='offscreen'))
         manifest['runtime_identity']=runtime_content_identity(manifest);manifest['runtime_fingerprint']=digest_json(manifest['runtime_identity'])
         write(output/'runtime.json',manifest);write(output/'source-protocol.json',protocol);shutil.copy2(contract_path,output/'contract.json')
