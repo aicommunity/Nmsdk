@@ -1,10 +1,10 @@
 {
   "kind": "timelearner_final_scientific_finite_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-04T20:36:35.857193+00:00",
+  "UTC": "2026-12-04T21:17:06.575841+00:00",
   "composition": "FinalScientificMatrixComposition-20261204.json",
   "cold_logical_conditions": 10,
-  "launched_cold_logical_conditions": 9,
+  "launched_cold_logical_conditions": 10,
   "SymInh_cases": [
     {
       "job": "M40-final-Classic-Ns-SymInh-cold-20261204-r1",
@@ -145,7 +145,7 @@
       "job_sha256": "cdc8ef506f93a134b1c3011c68d03557b1e294ec38c1655f8e1a3c6be5c78012"
     }
   ],
-  "unstarted_conditions": "One fixed additional-LT condition:Branch/Rs. Third LT Classic/Ns is assigned to the newly freed Jump12 capacity.",
+  "unstarted_conditions": "None: all ten finite cold conditions started. Remaining actual Trains, Test/calibration, primary closure, reports and original stage acceptance are still open.",
   "first_full_history_acceptance": "FinalSymInhClassicRsFullHistoryAccepted-20261204.json",
   "retained_Fast3_evaluation_credit": "RetainedFast3EvaluationAndVisualCredit-20261204.json",
   "released_compute_workers": [
@@ -207,11 +207,10 @@
     "no_new_Train": true
   },
   "latest_LT_followup": "FinalAdditionalLTSecondHistoryAndThirdLaunch-20261204.json",
-  "assigned_cold_logical_conditions": 9,
+  "assigned_cold_logical_conditions": 10,
   "closed_native_cold_conditions": 6,
-  "remaining_unstarted_LT_conditions": [
-    "Branch/Rs/additional-LT"
-  ],
+  "remaining_unstarted_LT_conditions": [],
   "second_LT_full_history_acceptance": "FinalAdditionalLTSecondHistoryAcceptance-20261204.json",
-  "full_cold_histories_accepted": 6
+  "full_cold_histories_accepted": 6,
+  "latest_finite_scientific_assignment": "FinalScientificTenthColdNativeAdmission-20261205.json"
 }

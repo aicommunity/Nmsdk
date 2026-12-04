@@ -1,0 +1,546 @@
+{
+  "kind": "timelearner_tenth_finite_cold_condition_own_worker_native_admission",
+  "schema_version": 1,
+  "UTC": "2026-12-04T21:17:06.575841+00:00",
+  "condition_id": "S-Branch-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+  "job_id": "Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1",
+  "dispatch": {
+    "control_commit": "b35f0d9f63c1cfa60ff8077ca66923d2aaacc13a",
+    "request_sha256": "0d7ac7659fc477bff2cc8a94120e7e77cea14b2ac29112e6321052918edcf3d7",
+    "unit": "tl-Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1",
+    "state": "MainPID=1401549\nActiveState=active\nSubState=running\nInvocationID=021f5118f1314e33980c8b92d5236ed4\n"
+  },
+  "kernel_state": "MainPID=1401549\nActiveState=active\nSubState=running\nInvocationID=021f5118f1314e33980c8b92d5236ed4\n",
+  "native_gates": [
+    {
+      "name": "cold-state",
+      "result": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 3.3478367887437344,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      }
+    },
+    {
+      "name": "reference-readiness-0",
+      "result": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 4.356802983209491,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      }
+    },
+    {
+      "name": "reference-readiness-1",
+      "result": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 4.217812600545585,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      }
+    },
+    {
+      "name": "reference-readiness-2",
+      "result": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 4.280726998113096,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      }
+    },
+    {
+      "name": "reference-readiness-3",
+      "result": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 4.343581657856703,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      }
+    }
+  ],
+  "actual_cold_state": {
+    "physics": {
+      "additional_LT_membrane": true,
+      "channels_checked": [
+        "$.Dendrite1_1.ExcChannel",
+        "$.Dendrite1_1.InhChannel",
+        "$.Soma1.ExcChannel",
+        "$.Soma1.InhChannel",
+        "$.LTMembrane.ExcChannel",
+        "$.LTMembrane.InhChannel"
+      ],
+      "membranes_checked": [
+        "$.Dendrite1_1",
+        "$.Soma1",
+        "$.LTMembrane"
+      ],
+      "model_revision": "4df3fa5e99a7175f6631f7be82d5bb659f8b9a70494a5f64192554688eb3c647",
+      "synapses_checked": [
+        "$.Dendrite1_1.ExcSynapse1",
+        "$.Dendrite1_1.InhSynapse1",
+        "$.Soma1.ExcSynapse1",
+        "$.Soma1.InhSynapse1",
+        "$.LTMembrane.ExcSynapse1",
+        "$.LTMembrane.InhSynapse1"
+      ]
+    },
+    "Ns2_control": null,
+    "amplitude_references_imported": false,
+    "condition": {
+      "algorithm": "375cb5744e8fca0e4ac35f248c6941af45580cccf5c03ad2b523a4e9a738cfc3",
+      "amplitude_goal": "captured_per_input",
+      "calibration_spec": "bdedb01dbb2f2d95396719e69ad14c2971d9338a15a5e78dae1a108557992089",
+      "controller_version": 2,
+      "evaluation_spec": "8ff68acc31d5cd6d6d6af58d57633935c6b4a6eae52063d1389bb86281c859b0",
+      "execution_policy": "ba3171041e70b52fc3cd6a18754d9c5bcc479abdc618c9e87eb061d88b903748",
+      "initial_state": "a96f8645a0c7c3606da5d05ec67b0348d9780ad6532c887708b327a0e5dd50f8",
+      "input_data": "be886909be2a4d71e5febf23b2f247154a9f56844bed300588a214706af3514d",
+      "kind": "timelearner_condition",
+      "model_spec": "45a06b079e86a22c1ffc846a706ed9e9747a51c492be194dfffd5878102c73b3",
+      "presentation_protocol": "efcd8cfee726f175513ff75f74e42576d98c4e843519e660e2859a33acb6dacc",
+      "randomness_spec": "8dd98ad3d87e2b3803a8300ebafc702b7fc4dff25faf2a40d9f57cf432374d8f",
+      "schema_version": 1,
+      "storage_profiles": "23539a0323ac475d29cd4ddbbaa962a9c20779b20bd4f3f066f32394ff549aa9",
+      "training_plan": "4ca2b0a6ca8af23ebcfadd4ae2b78214a98763b78d6b2d5e8e339147f2770659"
+    },
+    "artifact_hashes": {
+      "algorithm": "375cb5744e8fca0e4ac35f248c6941af45580cccf5c03ad2b523a4e9a738cfc3",
+      "calibration_spec": "bdedb01dbb2f2d95396719e69ad14c2971d9338a15a5e78dae1a108557992089",
+      "evaluation_spec": "8ff68acc31d5cd6d6d6af58d57633935c6b4a6eae52063d1389bb86281c859b0",
+      "execution_policy": "ba3171041e70b52fc3cd6a18754d9c5bcc479abdc618c9e87eb061d88b903748",
+      "initial_state": "a96f8645a0c7c3606da5d05ec67b0348d9780ad6532c887708b327a0e5dd50f8",
+      "input_data": "be886909be2a4d71e5febf23b2f247154a9f56844bed300588a214706af3514d",
+      "model_spec": "45a06b079e86a22c1ffc846a706ed9e9747a51c492be194dfffd5878102c73b3",
+      "presentation_protocol": "efcd8cfee726f175513ff75f74e42576d98c4e843519e660e2859a33acb6dacc",
+      "randomness_spec": "8dd98ad3d87e2b3803a8300ebafc702b7fc4dff25faf2a40d9f57cf432374d8f",
+      "storage_profiles": "23539a0323ac475d29cd4ddbbaa962a9c20779b20bd4f3f066f32394ff549aa9",
+      "training_plan": "4ca2b0a6ca8af23ebcfadd4ae2b78214a98763b78d6b2d5e8e339147f2770659"
+    },
+    "full_condition_artifacts_embedded": false,
+    "full_condition_source_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/cold-start-accepted.json"
+  },
+  "separate_resource_binding": {
+    "root": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/portable-native-runtimes/Elder-H1-Console-only-portability-preparation-20261204-r2/resources/Bin",
+    "git_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "sha256": "00d8506870b8336982d85fd3cbd0d2ff4410fb94ad18b13ee9396cecf32615b3",
+    "helper": {
+      "path": "/home/user/timelearner-refactor/requests/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/runtime-resources.py",
+      "size": 11869,
+      "sha256": "2b1b215668c3425f81f644cf79b040c8f59d0d97f23fc3038361723c353119e9"
+    },
+    "helper_Git": {
+      "commit": "fa608851496678e45923604a9a9c79aa8f533866",
+      "path": "Scripts/StructTrain/TimeLearner/native_runtime_archive.py",
+      "blob": "899349012db6bf9f5a707e2718101b7bb92e3614"
+    }
+  },
+  "controller_Git": {
+    "commit": "fa608851496678e45923604a9a9c79aa8f533866",
+    "path": "Scripts/StructTrain/TimeLearner/profile_cold_scientific.py",
+    "blob": "1a58a3f00be5fb75bfae46366f24df1be4b22a2a"
+  },
+  "original_Console_executable_SHA": "7623cf38e80f7a341037971003b2ad2971f99252fdf167fa8d250cf42c72214c",
+  "runtime": {
+    "path": "/home/user/timelearner-refactor/requests/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/console-runtime.json",
+    "size": 65660,
+    "sha256": "532e762ce759c7a43615e01f2be85ce994ae53170ccaeffe1ad3176f672ce888"
+  },
+  "runtime_export_archive": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 159010,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/82/8280de6768c55cf5df594e6eb8c8de306d050b3f30141d89842282fd55e0db60",
+    "schema_version": 1,
+    "sha256": "8280de6768c55cf5df594e6eb8c8de306d050b3f30141d89842282fd55e0db60"
+  },
+  "eight_compiled_and_one_resource_Git_projections": [
+    {
+      "commit": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/root.pack",
+        "sha256": "dd3741d2e34ff65de2ba585a6c08a1e0fa44ca451eb137d3c236093d6e3c75eb",
+        "size": 6726598
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/root-projection.json",
+        "sha256": "5304a34c393c4e9282c542b1080d97462fb262024044ffd635e6e0f475583556",
+        "size": 747930
+      },
+      "relative_path": "",
+      "role": "compiled",
+      "selected_bytes": 13419439,
+      "selected_files": 1967
+    },
+    {
+      "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Bin.pack",
+        "sha256": "a2996851adcb87262784c545258cff3cb18a44a1e5b5258094cf192f92cca44b",
+        "size": 686711
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Bin-projection.json",
+        "sha256": "5307b885a5ca7d7c64be79ef61591610a7f7beb056d59a0f3819e5b9020a64e8",
+        "size": 87661
+      },
+      "relative_path": "Bin",
+      "role": "compiled",
+      "selected_bytes": 3639175,
+      "selected_files": 277
+    },
+    {
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Nmsdk-MotionControlLib.pack",
+        "sha256": "b744d92cb16429ed5a25b062e2268a160ce572295e8763a1039b78ddfccecd1b",
+        "size": 178031
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Nmsdk-MotionControlLib-projection.json",
+        "sha256": "14630d4e934812544e76ff295a34bd9109ea5522ec370947c0d7b3bbf1d8557d",
+        "size": 26355
+      },
+      "relative_path": "Libraries/Nmsdk-MotionControlLib",
+      "role": "compiled",
+      "selected_bytes": 847583,
+      "selected_files": 93
+    },
+    {
+      "commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Nmsdk-PulseLib.pack",
+        "sha256": "c1bc20f8f4ed1c8511aae44a497e84ef6bc4bad9446af8b57353bece33371c88",
+        "size": 2095887
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Nmsdk-PulseLib-projection.json",
+        "sha256": "f0903ff91793e645a2002147ac1e78639ccde115bfa5933015c601c5651072ca",
+        "size": 211519
+      },
+      "relative_path": "Libraries/Nmsdk-PulseLib",
+      "role": "compiled",
+      "selected_bytes": 8577309,
+      "selected_files": 722
+    },
+    {
+      "commit": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-BasicLib.pack",
+        "sha256": "072a94062df0db8737c91373c101202aa38046d8dee91702352df395cab79e82",
+        "size": 30454
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-BasicLib-projection.json",
+        "sha256": "dfa5de21e03d13894532f2b00dfdff49dca21e36e16b75107ce2fe56a64de4f6",
+        "size": 11699
+      },
+      "relative_path": "Libraries/Rdk-BasicLib",
+      "role": "compiled",
+      "selected_bytes": 118967,
+      "selected_files": 43
+    },
+    {
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-CvBasicLib.pack",
+        "sha256": "312acde87b35a3dbb887bd4eb0a4b30fa1634a798d15270ffac59da8d20ff376",
+        "size": 183185
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-CvBasicLib-projection.json",
+        "sha256": "bef3ef0fd0fec069bf59c63a0140efd401486d3888b1bc13c06edc992546fe14",
+        "size": 35283
+      },
+      "relative_path": "Libraries/Rdk-CvBasicLib",
+      "role": "compiled",
+      "selected_bytes": 740620,
+      "selected_files": 132
+    },
+    {
+      "commit": "de40b008e990105856726e01230dde19f42a90a9",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-HardwareLib.pack",
+        "sha256": "68be75384611ea46b05fdc100b0f498afc434bc0d7b50ca9e68c8e59bbf709e3",
+        "size": 1974703
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Libraries_Rdk-HardwareLib-projection.json",
+        "sha256": "1dbf38bf355ff5b10054df60a3a04ef347d30b7fe27bd928f46788481417ca7f",
+        "size": 102770
+      },
+      "relative_path": "Libraries/Rdk-HardwareLib",
+      "role": "compiled",
+      "selected_bytes": 3532296,
+      "selected_files": 348
+    },
+    {
+      "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Rdk.pack",
+        "sha256": "8115530e5e40ce060a76fd042f86454787f1d264190bfb6a47e4b154cbf3cc6a",
+        "size": 12361739
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/Rdk-projection.json",
+        "sha256": "e47a23c2e23432a80fe9846581798a563afeff6a6c2bb0077c78ed22fdf02b0d",
+        "size": 525689
+      },
+      "relative_path": "Rdk",
+      "role": "compiled",
+      "selected_bytes": 22377308,
+      "selected_files": 1783
+    },
+    {
+      "commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "pack": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/resources_Bin.pack",
+        "sha256": "326af83b15464c45fc588a3d86a8ea67bc0fc16ecce56b5120fe7667fc82b854",
+        "size": 691898
+      },
+      "projection": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/Jump12-H1-runtime-and-source-port-archive-20261204-r5/resources_Bin-projection.json",
+        "sha256": "798dead08f156f0bffd5992ebd329003837a9bae8f3df68f2b6858834c9e4676",
+        "size": 87671
+      },
+      "relative_path": "Bin",
+      "role": "resources",
+      "selected_bytes": 3639175,
+      "selected_files": 277
+    }
+  ],
+  "source_export_unchanged": true,
+  "restored_source_closure": {
+    "Bin": {
+      "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "status": ""
+    },
+    "root": {
+      "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+      "status": ""
+    }
+  },
+  "portable_runtime_local_bytes": 76111872,
+  "preparation_negative_controls": {
+    "missing_console": "runtime_deployment_executable_selection",
+    "wrong_resource_tree": "runtime_deployment_resource_source_changed"
+  },
+  "home_free_at_native_readback": 1730965504,
+  "home_floor": 1610612736,
+  "source_and_resources_on_shared_disk": true,
+  "new_compilation": false,
+  "cold_Train_actually_started": true,
+  "cold_Train_completed": false,
+  "fixed_new_cold_conditions": 10,
+  "assigned_and_started_new_cold_conditions": 10,
+  "closed_native_cold_conditions": 6,
+  "full_histories_accepted": 6,
+  "new_Cartesian_campaign": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "immutable_profile_source": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000.json",
+    "size": 1013215,
+    "sha256": "cb1568e0f437c03f8633df0bab25305068d0cad44a4163fb30868972cfa3bbaa"
+  }
+}

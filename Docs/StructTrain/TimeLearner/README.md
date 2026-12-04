@@ -1,3 +1,8 @@
+05.12: [запущены все10 конечных условий;6 полных историй приняты](PlanStatus-20261205.ru.md).
+Четыре Train и один Test продолжаются. Elder прошёл пять нативных проверок
+перенесённого Console; код и фактические ресурсы зафиксированы отдельно.
+Полный план0–12 остаётся открытым.
+
 04.12, дополнение: [два новых полных архива,24+24 наблюдения и выбранные временные графики](FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.ru.md).
 Classic Ns1TP/3FP/4TN с ранним выходом; Branch Rs1TP/6FP/1TN.
 [Просмотр прежних Branch Rs AsymRm/Tau](BranchRsProfilePairSelectedVisualQA-20261204.json)
