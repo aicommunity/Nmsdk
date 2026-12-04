@@ -55,4 +55,3 @@
 :::figure soma-7
 
 :::figure lt-7
-

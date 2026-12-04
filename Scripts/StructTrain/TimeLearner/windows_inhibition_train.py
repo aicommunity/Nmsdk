@@ -175,4 +175,3 @@ def run(request):
         if whole is not None and groups_closed:
             write(O/'outer-group-final.json', dict(limits=api.limits(whole), controller_exiting=True,
                   Native_groups_closed=True))
-

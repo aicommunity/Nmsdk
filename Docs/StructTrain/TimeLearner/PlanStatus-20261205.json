@@ -1,26 +1,33 @@
 {
   "kind": "timelearner_scientific_progress_followup",
   "schema_version": 1,
-  "UTC": "2026-12-04T21:17:06.575841+00:00",
+  "UTC": "2026-12-04T22:12:16.850576+00:00",
   "original_stages": "0-12; full objective active",
   "fixed_new_cold_conditions": 10,
   "started_new_cold_conditions": 10,
-  "closed_native_cold_conditions": 6,
-  "full_histories_accepted": 6,
+  "closed_native_cold_conditions": 8,
+  "full_histories_accepted": 8,
   "latest_last_condition": "FinalScientificTenthColdNativeAdmission-20261205.json",
-  "four_Trains_last_confirmed": [
-    "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
-    "M40-final-Branch-Ns-Fast3-cold-20261204-r1",
-    "Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1",
-    "Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1"
-  ],
-  "one_actual_frozen_evaluation_last_confirmed": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2",
+  "one_actual_frozen_evaluation_last_confirmed": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1",
   "whole_plan_complete": false,
   "remaining": [
-    "Finish four actual Trains and full histories; retain honest negative outcomes.",
-    "Finish fourth SymInh evaluation and actual-model evaluations of remaining final conditions.",
+    "Finish two actual Trains and full histories; retain honest negative outcomes.",
+    "Complete actual-model LT/Fast3 evaluations; independently restore fourth SymInh evaluation and build/read all-pattern figures.",
     "Close complete external primary/runtime/source archives, independent metrics and readable all-pattern temporal figures.",
     "Finish accepted finite algorithm/lifecycle documentation, pending parameter evidence and script migration integration.",
     "Update and inspect both scientific DOCX reports; integrate accepted changes child-before-root using no-ff and synchronize four allocated workers."
-  ]
+  ],
+  "latest_two_histories": "FinalTwoColdHistoriesAccepted-20261205.json",
+  "last_SymInh_actual_recognition": "FinalSymInhBranchNsActualRecognition-20261205.json",
+  "active_Trains_last_confirmed": [
+    "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+    "Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1"
+  ],
+  "first_LT_evaluation_launch": {
+    "control_commit": "bc4a3ac223d98e035153be5a068ba8e597fdbd96",
+    "request_sha256": "da18ae500a5bc25fee4274ae68f5b4d24ac9b1ad6f294913e8637b8240a9641b",
+    "unit": "tl-Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1",
+    "state": "MainPID=3123681\nActiveState=active\nSubState=running\nInvocationID=f6f4f0476e9a4a9a96d437850f836323\n"
+  },
+  "accepted_child_integration": "AcceptedChildIntegration-20261205.json"
 }
