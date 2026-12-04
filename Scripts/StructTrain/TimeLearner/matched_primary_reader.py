@@ -127,6 +127,28 @@ def archived_training_source(restored, catalogue):
                 controller_version_property=declaration['controller_version_property'])
 
 
+def stable_archived_training_source(restored, catalogue):
+    """Require matching strict reads of this job's closed restored copies."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import require
+    previous = None; attempts = []
+    for attempt in range(5):
+        try:
+            value = archived_training_source(restored, catalogue)
+        except RuntimeError as error:
+            if not str(error).startswith('file changed during provenance capture: '):
+                raise
+            attempts.append(dict(attempt=attempt+1, strict_capture_error=repr(error)))
+        else:
+            attempts.append(dict(attempt=attempt+1, strict_capture_complete=True))
+            if previous is not None:
+                require(value == previous, 'matched_reader_restored_training_source_changed')
+                return value, attempts
+            previous = value
+        if attempt < 4:
+            time.sleep(1)
+    raise RuntimeError('matched_reader_restored_source_stability_unresolved:'+json.dumps(attempts))
+
+
 def run(request):
     C = Path(request).resolve(strict=True).parent; q = json.loads((C/'request.json').read_bytes())
     B, A, D, AR = map(Path, (q[k] for k in ('base', 'actor', 'data', 'archive')))
@@ -181,9 +203,33 @@ def run(request):
         objects = catalogue['objects']; source = W/'source'; source.mkdir()
         for name in ('bundle.json', 'primary.tar.xz'): materialize(objects[name], source/name, AR, data_root=D)
         bundle = load(source/'bundle.json'); restored = W/'restored'
-        restored_result = restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
+        prior = q.get('reuse_closed_restoration')
+        if prior is None:
+            restored_result = restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
+        else:
+            import subprocess
+            from Scripts.StructTrain.TimeLearner.closed_native_collection import verify_closed_namespace
+            require(type(prior) is str and PurePosixPath(prior).name == prior and prior not in ('.', '..'),
+                    'matched_reader_reuse_job_name')
+            old = load(B/'requests'/prior/'request.json')
+            require(old['catalogue'] == q['catalogue'] and
+                    old['base'] == str(B) and prior != q['job_id'], 'matched_reader_reuse_source_identity')
+            state = subprocess.check_output(['systemctl', '--user', 'show', 'tl-'+prior+'.service',
+                                             '-p', 'MainPID', '-p', 'ActiveState'], text=True)
+            require('MainPID=0\n' in state and 'ActiveState=active\n' not in state,
+                    'matched_reader_reuse_producer_live')
+            restored = D/'workspaces/matched-independent-reader'/prior/'restored'
+            require(restored.resolve(strict=True) == restored and not restored.is_symlink(),
+                    'matched_reader_reuse_restoration_alias')
+            declarations = [dict(root=str(restored), relative_path=n, expected_bytes=r['bytes'],
+                                 expected_sha256=r['sha256']) for n, r in bundle['members'].items()]
+            verify_closed_namespace(restored, declarations, {})
+            restored_result = dict(kind='complete_existing_restoration_rehashed',
+                archive_members_verified=len(declarations), restored=str(restored),
+                source_archive_modified=False, restoration_repeated=False, scientific_verdict=None)
         require(len(bundle['members']) == catalogue['members'] and bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'matched_reader_inventory_mismatch')
-        training_source = archived_training_source(restored, catalogue)
+        training_source, source_reads = stable_archived_training_source(restored, catalogue)
+        write('restoration-and-source-readback.json', dict(restoration=restored_result, strict_reads=source_reads))
         require(q.get('expected_training_role', training_source['role']) == training_source['role'], 'matched_reader_expected_role')
         role_slug, role_title = {'ordinary_legacy_dispatch':('legacy', 'legacy'),
                                 'native_service':('native', 'общий контроллер')}[training_source['role']]
