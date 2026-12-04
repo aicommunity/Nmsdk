@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T12:38:05.900551+00:00",
+  "UTC": "2026-12-04T12:41:35.907494+00:00",
   "local_status_date": "2026-12-04",
   "local_status_time": "04.12.2026, 15:38 МСК",
   "whole_plan_complete": false,
@@ -1891,7 +1891,7 @@
   "all_six_hosts_reachable": true,
   "active_plan_Native_Trains": 0,
   "active_plan_builds": 0,
-  "polled_analysis_jobs_all_closed": false,
+  "polled_analysis_jobs_all_closed": true,
   "remaining_in_order": [
     {
       "work": "Fix concrete Classic legacy stale generator input links after growth; verify only affected routing",
@@ -1969,7 +1969,7 @@
   "corrected_legacy_routing_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
   "corrected_legacy_scientific_Train_launch": "CorrectedClassicLegacyTrainLaunch-20261204.json",
   "original_Classic_Rs_frozen_evaluation": "MatchedClassicRsLegacyFrozenResults-20261204.json",
-  "other_work_observed": "All six hosts reachable in fresh read-only fleet sample; zero recognized Native/build processes. Inhibition archive independent reader launched afterward on Elder. Elder home free about1.7GiB; .12 free61.3GiB.",
+  "other_work_observed": "All six hosts reachable in fresh sample; zero recognized Native/build processes. Inhibition independent reader subsequently exited with explicit unresolved evidence gap; no new Train.",
   "latest_readback_local_time": "04.12.2026, 15:38 МСК",
   "original_Classic_Rs_independent_primary_reader": "MatchedClassicRsLegacyIndependentReader-20261204.json",
   "corrected_Classic_Ns_completed_Train_actual_graph": "CorrectedClassicNsTrainIntermediate-20261204.json",
@@ -2002,7 +2002,7 @@
     "original_BranchRs_legacy_independent_reader": "closed_selected4_visually_accepted",
     "original_BranchRs_native_independent_reader": "closed_selected4_visually_accepted",
     "corrected_ClassicNs_primary": "closed_359_members_independently_restored_24_observations_48_figure_sets_selected4_visually_accepted",
-    "legacy_growth_inhibition": "all_8_Native_cases_closed_accepted_283_members_published_independent_reader_launched",
+    "legacy_growth_inhibition": "all_8_original_Native_JUnit_passed_archive283_published_independent_reader_failed_final_new_inhibitory_targets_not_measured",
     "original_ClassicNs_native_primary": "closed_360_members_published",
     "original_ClassicNs_native_independent_reader": "closed_24_observations_48_figure_sets_selected_visual_QA_pending",
     "corrected_ClassicRs_primary": "closed_359_members_published_independent_reader_pending",
@@ -2048,5 +2048,7 @@
     }
   },
   "corrected_models_frozen_Test_completed": 2,
-  "corrected_models_independent_reader_complete": 1
+  "corrected_models_independent_reader_complete": 1,
+  "legacy_growth_inhibition_independent_acceptance": false,
+  "legacy_growth_inhibition_independent_gap": "LegacyGrowthInhibitionIndependentReadbackGap-20261204.json"
 }
