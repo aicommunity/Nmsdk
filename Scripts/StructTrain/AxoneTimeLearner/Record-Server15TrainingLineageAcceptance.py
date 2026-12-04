@@ -41,6 +41,7 @@ def main(output):
         all(t.get('status')=='run' and t.get('result')=='completed' and not list(t.iter('failure'))
             and not list(t.iter('skipped')) for t in tests),'exact_two_engineering_cases_required')
     sys.path.insert(0,str(SDK))
+    os.environ['PATH']=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+os.environ.get('PATH','')
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
     runtime=read(gate/'runtime.json')
     need(source_closure(SDK)==runtime['source_closure'] and
