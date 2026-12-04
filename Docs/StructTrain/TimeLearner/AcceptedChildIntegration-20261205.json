@@ -1,0 +1,68 @@
+{
+  "kind": "timelearner_accepted_child_integration",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:03:52.726497+00:00",
+  "PulseLib": {
+    "repository": "PulseLib",
+    "worktree": "E:\\Science-Repo\\pulselib-capacitance-acceptance",
+    "previous_develop": "de113071f18f9be9321a14dc4e1a8fa2537a19f9",
+    "source": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+    "merge": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+    "parents": [
+      "de113071f18f9be9321a14dc4e1a8fa2537a19f9",
+      "0d5b55f94c74cc952d93a796c633671ae7a39fc5"
+    ],
+    "tree": "fc2db7580849f62bdb6b7adbbc64219bfcf7a4b2",
+    "tested_source_tree_equal": true,
+    "remote_heads": "025652b1fbe94094edd2a44328c46ed02aeac9b9\trefs/heads/dendr_timelearner\n025652b1fbe94094edd2a44328c46ed02aeac9b9\trefs/heads/develop",
+    "merge_output": "Merge made by the 'ort' strategy.\n Core/NNeuronTimeLearner.cpp                        |  77 ++++++---\n Core/NNeuronTimeLearnerBranch.cpp                  |  18 +-\n Core/TimeLearner/BoundedTraining.cpp               |  20 ++-\n .../CandidateWindowContractValidation.cpp          |   8 +-\n Core/TimeLearner/CandidateWindowPolicy.cpp         |  13 +-\n Core/TimeLearner/CandidateWindowPolicy.h           |  16 ++\n Core/TimeLearner/CandidateWindowProposalReplay.cpp |   9 +-\n .../CandidateWindowTrainingDeclarations.cpp        |   8 +-\n Core/TimeLearner/ConfiguredNativeTraining.cpp      |  36 +++-\n Core/TimeLearner/ConfiguredNativeTraining.h        |   3 +\n Core/TimeLearner/LegacyClassicRouting.md           |  30 ++++\n Core/TimeLearner/ModelArchive.cpp                  |   6 +-\n Core/TimeLearner/NativeModelBuilder.cpp            |  39 ++++-\n Core/TimeLearner/NativeModelBuilder.h              |   3 +\n Core/TimeLearner/NativeModelEditor.cpp             |  21 ++-\n Core/TimeLearner/NativeModelEditor.h               |  12 +-\n Core/TimeLearner/NativeModelOwner.h                |  33 +++-\n Core/TimeLearner/NativePhysicalModelData.cpp       | 191 +++++++++++++++++++--\n Core/TimeLearner/NativePhysicalModelData.h         |  12 +-\n Core/TimeLearner/NativeRecognitionState.cpp        |   3 +-\n Core/TimeLearner/ProbeEvidenceJson.cpp             |   7 +-\n Core/TimeLearner/ResistanceDomain.h                |   1 +\n Docs/TimeLearner/DeclaredEnvelopeWindow-v2.ru.md   |  37 ++++\n .../InhibitionResistanceOwnership.ru.md            |  68 ++++++++\n Docs/TimeLearner/PhysicalModelData.ru.md           |  38 ++++\n 25 files changed, 626 insertions(+), 83 deletions(-)\n create mode 100644 Core/TimeLearner/LegacyClassicRouting.md\n create mode 100644 Docs/TimeLearner/DeclaredEnvelopeWindow-v2.ru.md\n create mode 100644 Docs/TimeLearner/InhibitionResistanceOwnership.ru.md",
+    "push_output": "To https://github.com/aicommunity/Nmsdk-PulseLib.git\n   de11307..025652b  develop -> dendr_timelearner\n   de11307..025652b  develop -> develop",
+    "scientific_runtimes_changed": false
+  },
+  "Bin": {
+    "repository": "Bin",
+    "worktree": "E:\\Science-Repo\\nmsdk-bin-integrate-20261205",
+    "previous_develop": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "source": "dadb31d49800ce6684a432b0e031b649e7f409b5",
+    "merge": "20c044f86286f101f344d3c42b78b6558f105508",
+    "parents": [
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "dadb31d49800ce6684a432b0e031b649e7f409b5"
+    ],
+    "tree": "a5c662814c06343fd52b33c1582a3551ccd542d3",
+    "tested_source_tree_equal": true,
+    "scientific_runtimes_changed": false,
+    "preparation_note": "New no-checkout worktree initially had empty index; populated HEAD through read-tree -mu under declared sparse paths before merge; no user tree touched.",
+    "push_output": "To https://github.com/aicommunity/Nmsdk-Bin.git\n   402867ff..20c044f8  develop -> dendr_timelearner\n   402867ff..20c044f8  develop -> develop",
+    "remote_heads": "20c044f86286f101f344d3c42b78b6558f105508\trefs/heads/dendr_timelearner\n20c044f86286f101f344d3c42b78b6558f105508\trefs/heads/develop"
+  },
+  "Rdk": {
+    "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+    "already_integrated": true,
+    "new_merge_needed": false
+  },
+  "root_migration_merge": {
+    "commit": "5f6995ef088149500d8cf9ac0d17b18a6e4629b2",
+    "parents": [
+      "bd89ed0d32caef6e8e3e4c9c56eac78b6c33fc7a",
+      "3d1ab39f1c093673a8fb25e76aacc8311c7e7da8"
+    ],
+    "tree": "3007364477d8b7848ab20e5bfce90a2c27b99927",
+    "historical_deletion_not_staged": true,
+    "working_view_note": "Merge retained Pulse gitlink0d; Git created its missing empty placeholder. Bin physical view remains at its prior revision and is not updated."
+  },
+  "acceptance": {
+    "algorithm_lifecycle": "ReviewedContractCoverage-20261202.ru.md; finite A1-A8/L1-L8 and MixedInhibitionAccepted-20261203.ru.md; preserve scopes",
+    "Classic_routing": "LegacyGrowthFrozenInhibitionAcceptance-20261204.json",
+    "migration": "ScriptMigration400ServerAcceptance-20261203.json",
+    "external_migration_archive": "ScriptMigration400PrimaryArchive-20261203.json",
+    "new_noff_merge_changes_no_tested_source_bytes": true,
+    "whole_plan_complete": false,
+    "whole_stage9_complete": false
+  },
+  "user_tree_untouched": "E:/Science-Repo/nmsdk-git",
+  "unrelated_axone_branches_untouched": true,
+  "Windows8_14_compute_released": true,
+  "live_runtime_source_changed": false,
+  "root_develop_publication": "pending separate remote closure check"
+}
