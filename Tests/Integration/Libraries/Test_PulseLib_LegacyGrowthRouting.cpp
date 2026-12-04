@@ -283,8 +283,8 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
         RequireRouting(controlStopped && probeStimulated && probeExcursion.size()==frozenInhibitoryTargets.size() &&
             std::all_of(probeExcursion.begin(),probeExcursion.end(),[](const auto& value){return value.second>1e-12;}),
             "growth_routing_frozen_probe_inhibitory_bank_never_responded");
-        const auto neuron=owner->GetComponentL<NPulseNeuron>("Neuron",true);
-        finalIdentity=NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
+        auto finalNeuron=owner->GetComponentL<NPulseNeuron>("Neuron",true);
+        finalIdentity=NmsdkTools::IdentifyModel(finalNeuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
         RequireRouting(finalIdentity["valid"].toBool() && finalIdentity["sha256"].toString()==frozenIdentity["sha256"].toString(),
             "growth_routing_final_model_changed");
         WriteRouting(output,"final-graph.json",QJsonObject{{"model_time",lastObservedTime},{"identity",finalIdentity}});
