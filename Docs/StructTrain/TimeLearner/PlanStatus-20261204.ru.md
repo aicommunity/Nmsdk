@@ -165,3 +165,13 @@ Git-комплектами и объявленными runtime-байтами. �
 остаётся внешний полный комплект Classic/Ns native из уже сохранённых
 источников двух машин. На Elder запущено независимое чтение исправленной
 Classic/Ns. [Итог пяти новых чтений](MatchedPrimaryReadbackCloseout-20261204.ru.md).
+
+
+Исправленная Classic/Ns независимо принята:359 файлов,24 заново вычисленных
+наблюдения,48 наборов рисунков,4 просмотренных PNG. Test остаётся1 TP/3 FP/4 TN;
+исходный Train остаётся legacy_uncertified/Need=true.
+Исправленная Rs закончила baseline8 и настоящее подтверждение порога8,
+затем начала отдельный frozen Test; его группа подтверждена живой.
+NextSeg-регрессии роста прошли2/2, выполняется SegEI; совмещённые пары
+ещё ожидают. [Ns](CorrectedClassicNsIndependentVisualAcceptance-20261204.json),
+[NextSeg](LegacyGrowthRoutingNextSegAccepted-20261204.json).
