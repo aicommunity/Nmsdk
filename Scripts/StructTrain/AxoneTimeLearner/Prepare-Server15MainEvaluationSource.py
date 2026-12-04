@@ -55,7 +55,8 @@ def main():
             SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
         names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py',
             'main_physical_recovery.py','bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py',
-            'test_main_recovered_evaluation.py','run_main_evaluation_pipeline.py'))
+            'test_main_recovered_evaluation.py','run_main_evaluation_pipeline.py','main_evaluation_group_admission.py',
+            'main_evaluation_group_state.py','run_main_evaluation_native_group.py'))
         names.update('Tests/Integration/Support/'+n for n in ('AxoneMainRecoveredEvaluation.h',
             'AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
         names.add(BASE+'P6/recovered-parent-fixture-v1.json')

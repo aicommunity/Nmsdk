@@ -190,8 +190,17 @@ def checked_reader_job(job):
         'main_eval_pipeline_reader_failed_without_native_replay')
 
 
+def reader_mode(a):
+    analysis_number(a.analysis_only,a.analysis_number)
+    preexecuted=getattr(a,'native_preexecuted',False)
+    h.need(type(preexecuted) is bool and (not preexecuted or (not a.analysis_only and a.analysis_number==1 and
+        getattr(a,'native_group_pointer',None) is not None)),'main_eval_pipeline_first_group_reader_mode')
+    h.need(preexecuted or getattr(a,'native_group_pointer',None) is None,'main_eval_pipeline_unused_group_pointer')
+    return preexecuted
+
+
 def run(a):
-    analysis_number(a.analysis_only,a.analysis_number);c=context(a)
+    preexecuted=reader_mode(a);c=context(a)
     number=a.analysis_number;analysis_id=c.attempt+f'-analysis-{number:02d}'
     analysis=c.data/'Experiments'/analysis_id;native_path=c.data/'Seals'/c.attempt/'pointer.archive.json'
     output=c.data/'Experiments'/('pipeline-'+c.attempt+('' if not a.analysis_only else f'-audit-{number:02d}'))
@@ -199,14 +208,18 @@ def run(a):
         'main_eval_pipeline_fresh_output')
     with exclusive_dispatch(CONTROL/'local-evaluation-admission-worker.lock'):
         h.need(not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_eval_pipeline_unresolved_native_group')
-        native_bytes=0 if a.analysis_only else c.config['execution_limits']['maximum_primary_bytes']+GIB
+        native_bytes=0 if (a.analysis_only or preexecuted) else c.config['execution_limits']['maximum_primary_bytes']+GIB
         minimum=c.config['execution_limits']['minimum_free_bytes']
         with c.pool.transaction() as db:q=c.pool.quantities(db)
         h.need(q['capacity_bytes']-q['reserved_bytes']-q['committed_bytes']>=native_bytes+2*META and
             shutil.disk_usage(c.data).free>=minimum+native_bytes+2*META,'main_eval_pipeline_aggregate_storage')
-        if a.analysis_only:
+        group_admission=None
+        if a.analysis_only or preexecuted:
             require_closed_readers(c.data,c.attempt);verified_native(c,native_path,a.root_commit,a.condition_id)
             claims.existing(CLAIMS,a.condition_id,c.config['training_binding'],a.root_commit,c.attempt)
+            if preexecuted:
+                from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_state import verify
+                group_admission=verify(c.data,a.native_group_pointer,c.seal,a.root_commit,c.source,a.condition_id)
         else:
             key,_=claims.primary_identity(a.condition_id,c.config['training_binding'])
             h.need(not (CLAIMS/key).exists() and not (c.data/'NativeChecks'/c.attempt).exists() and
@@ -215,6 +228,7 @@ def run(a):
         output.mkdir()
         state=dict(kind='axone_main_evaluation_pipeline',schema_version=1,condition_id=a.condition_id,
             root_commit=a.root_commit,attempt_id=c.attempt,analysis_id=analysis_id,analysis_only=a.analysis_only,
+            native_preexecuted=preexecuted,group_admission=group_admission,
             analysis_complete=False,native_controller_started=False,native_process_closure_verified=False,
             independent_evaluation_audit_complete=False,classification_evaluated=False,finished=False,
             training_executed_by_pipeline=False,metadata_reservation_automatically_released=False)
@@ -226,7 +240,7 @@ def run(a):
             ticket=h.read(ticket_path)
             state.update(metadata_ticket={'path':str(meta),**record(meta)},analysis_ticket={'path':str(ticket_path),**record(ticket_path)})
             save()
-            if not a.analysis_only:
+            if not a.analysis_only and not preexecuted:
                 args=[sys.executable,'-I','-S','-B',str(c.source/(h.SCRIPTS+'run_main_axone_evaluation_case.py')),
                     '--source-root',str(c.source),'--data-root',str(c.data),'--runtime',str(a.runtime.resolve(strict=True)),
                     '--cache',str(a.cache.resolve(strict=True)),'--root-commit',a.root_commit,'--condition-id',a.condition_id]
@@ -291,8 +305,9 @@ def main():
     for name in ('source-root','data-root'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('runtime','cache'):p.add_argument('--'+name,type=Path)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-id',required=True)
+    p.add_argument('--native-preexecuted',action='store_true');p.add_argument('--native-group-pointer',type=Path)
     p.add_argument('--analysis-only',action='store_true');p.add_argument('--analysis-number',type=int,default=1);a=p.parse_args()
-    h.need(a.analysis_only or (a.runtime is not None and a.cache is not None),'main_eval_pipeline_runtime_required')
+    h.need(a.analysis_only or a.native_preexecuted or (a.runtime is not None and a.cache is not None),'main_eval_pipeline_runtime_required')
     state=run(a);print(json.dumps({k:state.get(k) for k in ('condition_id','analysis_complete','error')}))
     return 0 if state['analysis_complete'] else 1
 

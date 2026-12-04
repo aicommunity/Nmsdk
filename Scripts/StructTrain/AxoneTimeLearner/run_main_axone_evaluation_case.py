@@ -20,7 +20,7 @@ import main_evaluation_lineage as h
 import bind_main_axone_evaluation as binder
 import generate_main_axone_evaluation_source as generator
 from main_capacity import DiskCapacity,record
-from main_evaluation_claim import acquire
+from main_evaluation_claim import acquire,existing
 from main_execution_budget import GIB,validate_limits
 
 GIT=binder.GIT
@@ -36,7 +36,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','runtime','cache','data-root'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-id',required=True)
+    p.add_argument('--capacity-reservation',type=Path);p.add_argument('--native-group-ticket',type=Path)
     a=p.parse_args();sys.dont_write_bytecode=True
+    grouped=a.native_group_ticket is not None
+    h.need(grouped==(a.capacity_reservation is not None),'main_eval_dispatch_group_ticket_and_capacity_required_together')
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),'main_eval_dispatch_server_and_source')
     source=a.source_root.resolve(strict=True);runtime=a.runtime.resolve(strict=True);cache=a.cache.resolve(strict=True)
     h.need(binder.git(source,'rev-parse','HEAD')==a.root_commit,'main_eval_dispatch_frozen_source')
@@ -47,6 +50,11 @@ def main():
     config_record=index['configurations'][a.condition_id];config=document(source,config_record)
     condition=document(source,config['source_condition_record']);corpus=document(source,config['corpus_record'])
     generator.validate(config,condition,corpus);limits=config['execution_limits'];validate_limits(limits)
+    if grouped:
+        from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_group_admission as group
+        group.condition_valid(h.read(source/binder.PROTOCOL),config,group.PREFIX+a.condition_id,
+            limits['maximum_memory_bytes'],limits['maximum_wall_seconds'])
+    else:h.need('group_resource_profile' not in config,'main_eval_dispatch_group_profile_requires_slot')
     seal=h.load('main_eval_dispatch_archive',source/(h.SCRIPTS+'Seal-Server15Attempt.py'))
     data,marker,_=seal.root_identity(a.data_root,h.ARCHIVE)
     h.need(config['archive_id']==h.ARCHIVE and Path(config['data_root']).resolve(strict=True)==data,'main_eval_dispatch_data_root')
@@ -64,7 +72,7 @@ def main():
     h.need(not attempt.exists() and not control.exists() and not (data/'Seals'/attempt_id).exists(),'main_eval_dispatch_attempt_exists_no_retry')
     h.need(Path(config['dispatch_claim_directory'])==CLAIMS,'main_eval_dispatch_claim_registry_changed')
     CLAIMS.mkdir(exist_ok=True)
-    claim=acquire(CLAIMS,a.condition_id,binding,a.root_commit,attempt_id)
+    claim=(existing if grouped else acquire)(CLAIMS,a.condition_id,binding,a.root_commit,attempt_id)
     control.mkdir(parents=True)
     state={'kind':'axone_main_evaluation_dispatch','schema_version':1,'condition_id':a.condition_id,
            'root_commit':a.root_commit,'attempt_id':attempt_id,'primary_claim':{'path':str(claim),**record(claim)},
@@ -77,7 +85,12 @@ def main():
         h.need(record(pool.directory/'capability.json')==config['capacity_policy']['capability_record'] and
                pool.capability['storage_id']==h.ARCHIVE and pool.capability['volume_serial']==marker['volume_serial'] and
                Path(pool.capability['disk_root']).resolve(strict=True)==data,'main_eval_dispatch_quantity_capability_changed')
-        ticket_path=pool.reserve(attempt_id,a.condition_id,a.root_commit,limits['maximum_primary_bytes']+GIB,str(uuid.uuid4()))
+        if grouped:
+            ticket_path=a.capacity_reservation.resolve(strict=True)
+            admitted=pool.admit(ticket_path,case_id=a.condition_id,root_commit=a.root_commit,storage_id=h.ARCHIVE,
+                minimum_bytes=limits['maximum_primary_bytes']+GIB)
+            h.need(admitted['ticket']['attempt_id']==attempt_id,'main_eval_dispatch_preallocated_attempt_disagrees')
+        else:ticket_path=pool.reserve(attempt_id,a.condition_id,a.root_commit,limits['maximum_primary_bytes']+GIB,str(uuid.uuid4()))
         ticket=h.read(ticket_path);state['disk_reservation']={'path':str(ticket_path),**record(ticket_path)}
         environment=dict(os.environ);environment['PATH']=str(Path(GIT).parent)+os.pathsep+environment.get('PATH','')
         environment.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',
@@ -90,6 +103,9 @@ def main():
             '--case-id','P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'+a.condition_id,
             '--wall-seconds',str(limits['maximum_wall_seconds']),'--memory-bytes',str(limits['maximum_memory_bytes']),
             '--main-condition',str(source/config_record['workspace_path']),'--capacity-reservation',str(ticket_path)]
+        if grouped:
+            path=a.native_group_ticket.resolve(strict=True);arguments+=['--native-group-ticket',str(path)]
+            state['native_group_ticket']={'path':str(path),**record(path)}
         (control/'request.json').write_text(json.dumps({'arguments':arguments,'limits':limits},indent=2)+'\n',encoding='utf-8')
         state['native_controller_started']=True
         (control/'state.json').write_text(json.dumps(state,indent=2)+'\n',encoding='utf-8')

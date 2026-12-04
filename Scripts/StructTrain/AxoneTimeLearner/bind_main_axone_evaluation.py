@@ -115,7 +115,8 @@ def bound_parent(source,data,case_id,binding,seal):
     return actual
 
 
-def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,output,*,recovery_analysis_pointer=None):
+def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,output,*,recovery_analysis_pointer=None,
+         group_control_pointer=None):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',commit),'main_eval_binding_server_and_source')
     count=len(pairs)+(10 if recovery_analysis_pointer is not None else 0)
     h.need(not output.exists() and 1<=count<=260,'main_eval_binding_new_namespace_and_batch')
@@ -133,6 +134,10 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
             h.need(case_id not in resolved,'main_eval_binding_duplicate_parent_case');resolved[case_id]=item
     cost=h.load('main_eval_binding_cost',source/(SCRIPTS+'bind_main_axone_training.py'))
     basis=cost.cost_basis(seal,data);limits=evaluation_resource_limits(basis)
+    group_admission=None
+    if group_control_pointer is not None:
+        from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as group_control
+        group_admission=group_control.verify_control(data,source,commit,seal,group_control_pointer)
     pool=DiskCapacity(capacity_directory)
     h.need(pool.capability['storage_id']==h.ARCHIVE and pool.capability['volume_serial']==marker['volume_serial'] and
         Path(pool.capability['disk_root']).resolve(strict=True)==data,'main_eval_binding_capacity_volume')
@@ -168,6 +173,9 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
             resource_forecast_basis=basis,capacity_policy={'registry_directory':str(pool.directory),
                 'capability_record':record(pool.directory/'capability.json'),'pool_id':pool.capability['pool_id'],
                 'capacity_bytes':pool.capability['capacity_bytes']},dispatch_claim_directory=r'C:\Projects\nmsdk-axone-control\main-evaluation-claims-v1')
+        if group_admission is not None:
+            from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_admission import apply_resource_profile
+            value=apply_resource_profile(value,group_admission)
         generator.validate(value,condition,corpus)
         paths=[('archive_marker',data/'archive.root.json'),('declaration_admission',admission_path),
             ('training_native_pointer',entry['parent']['pointer_path']),('training_analysis_pointer',entry['analysis']['pointer_path']),
@@ -187,7 +195,8 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_evaluation_claim.py','main_execution_budget.py',
         'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py',
         'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py',
-        'run_main_evaluation_pipeline.py'))
+        'run_main_evaluation_pipeline.py','main_evaluation_group_admission.py','main_evaluation_group_state.py',
+        'run_main_evaluation_native_group.py'))
     names.add('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h')
     names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]
@@ -199,7 +208,10 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
         'expected_test_ids':['P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'+k for k in sorted(originals)],
         'bound_condition_ids':bound,'one_guarded_condition_per_process_required':True,'maximum_evaluation_windows':317,
         'admission_evidence':admission_evidence,'admission_manifest_sha256':admitted['manifest']['sha256'],
-        'full_matrix_execution_allowed':False,'models_executed_by_binder':False,'scientific_result':None})
+        'full_matrix_execution_allowed':False,'group_execution_allowed':group_admission is not None,
+        'maximum_native_workers':10 if group_admission is not None else 1,
+        'group_resource_profile':group_admission and 'main-evaluation-ten-native-1GiB-v1',
+        'models_executed_by_binder':False,'scientific_result':None})
     return {'kind':'main_axone_evaluation_binding','bound_conditions':len(bound),'unbound_conditions':260-len(bound),
             'generated_files':len(bound)+2,'models_executed':False,'resource_limits':limits}
 
@@ -210,11 +222,12 @@ def main():
         p.add_argument('--'+name,required=True,type=Path)
     p.add_argument('--root-commit',required=True);p.add_argument('--training-native-pointer',type=Path,action='append',default=[])
     p.add_argument('--training-analysis-pointer',type=Path,action='append',default=[])
-    p.add_argument('--recovery-analysis-pointer',type=Path);a=p.parse_args()
+    p.add_argument('--recovery-analysis-pointer',type=Path);p.add_argument('--group-control-pointer',type=Path);a=p.parse_args()
     h.need(len(a.training_native_pointer)==len(a.training_analysis_pointer),'main_eval_binding_parent_pair_count')
     print(json.dumps(bind(a.source_root.resolve(),a.objects_root.resolve(),a.root_commit,a.data_root.resolve(),
         a.admission_pointer.resolve(),list(zip(a.training_native_pointer,a.training_analysis_pointer)),
-        a.capacity_directory.resolve(),a.output_root.resolve(),recovery_analysis_pointer=a.recovery_analysis_pointer)))
+        a.capacity_directory.resolve(),a.output_root.resolve(),recovery_analysis_pointer=a.recovery_analysis_pointer,
+        group_control_pointer=a.group_control_pointer)))
 
 
 if __name__=='__main__':main()

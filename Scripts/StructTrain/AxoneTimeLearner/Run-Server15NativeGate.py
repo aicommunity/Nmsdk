@@ -409,6 +409,12 @@ def run(args) -> dict:
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py'
                             for r in recipe['source_records']), 'main_group_verifier_not_declared')
                 group_arguments.update(main_condition=condition_path,canonical_phase=phase_path)
+            elif main_condition is not None and recipe.get('kind')=='axone_main_evaluation_contract':
+                from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_admission import admit as admit_group
+                require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_evaluation_group_admission.py'
+                            for r in recipe['source_records']),'main_eval_group_verifier_not_declared')
+                require(phase_path is None,'main_eval_group_cannot_borrow_canonical_training_phase')
+                group_arguments.update(main_condition=condition_path)
             elif main_condition is not None and recipe.get('kind')=='axone_conduction_operating_envelope_runtime_contract':
                 from Scripts.StructTrain.AxoneTimeLearner.conduction_group_admission import admit as admit_group
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/conduction_group_admission.py'
