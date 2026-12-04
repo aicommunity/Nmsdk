@@ -1,10 +1,10 @@
 {
   "kind": "timelearner_final_scientific_finite_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-04T17:21:36.839516+00:00",
+  "UTC": "2026-12-04T18:08:58.205093+00:00",
   "composition": "FinalScientificMatrixComposition-20261204.json",
   "cold_logical_conditions": 10,
-  "launched_cold_logical_conditions": 6,
+  "launched_cold_logical_conditions": 7,
   "SymInh_cases": [
     {
       "job": "M40-final-Classic-Ns-SymInh-cold-20261204-r1",
@@ -104,9 +104,21 @@
     },
     {
       "job": "Jump12-final-Branch-Ns-SymInh-cold-20261204-r1",
-      "state": "MainPID=1468400\nResult=success\nActiveState=active\n",
+      "state": "Native completed/captured/closed; original controller failed during post-Native SMB strict metadata capture",
       "terminal": null,
-      "failure": null
+      "failure": {
+        "reason": "file changed during provenance capture after Native completed",
+        "source": "Original controller failure retained; new full history audit accepted without repeated Train"
+      },
+      "native_execution": {
+        "native_process_execution": "completed",
+        "native_provenance": "loaded_files_captured",
+        "all_Native_processes_closed": true,
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "234c00196bcdc2ec9c78ba1f047b864fbc49759fdbc84d853c658905b1a68025"
+      },
+      "full_history_acceptance": "FinalSymInhFullHistoryAcceptance-20261204.json"
     }
   ],
   "Fast3_Ns_launches": [
@@ -133,7 +145,7 @@
       "job_sha256": "cdc8ef506f93a134b1c3011c68d03557b1e294ec38c1655f8e1a3c6be5c78012"
     }
   ],
-  "unstarted_conditions": "Four explicit additional-LT conditions; last priority after no-extra-LT controls.",
+  "unstarted_conditions": "Three explicit additional-LT conditions; first Classic/Rs LT admitted and running after six non-LT cases were assigned.",
   "first_full_history_acceptance": "FinalSymInhClassicRsFullHistoryAccepted-20261204.json",
   "retained_Fast3_evaluation_credit": "RetainedFast3EvaluationAndVisualCredit-20261204.json",
   "released_compute_workers": [
@@ -141,5 +153,21 @@
     "Win8"
   ],
   "remaining": "Complete actual Native jobs and full history/data audits; actual-model calibration/frozen tests; source archives; readable temporal reports and selected QA; final documentation/no-ff integration. Whole original plan remains active.",
-  "whole_plan_complete": false
+  "whole_plan_complete": false,
+  "all_four_SymInh_full_history_acceptance": "FinalSymInhFullHistoryAcceptance-20261204.json",
+  "retained_Fast3_baseline_visual_credit": "RetainedFast3BaselineVisualCredit-20261204.json",
+  "additional_LT_launch": "FinalAdditionalLTColdLaunch-20261204.json",
+  "new_SymInh_frozen_evaluation": {
+    "job": "Jump12-final-ClassicRs-SymInh-DATA4-frozen8-20261204-r2",
+    "launch": {
+      "control_commit": "9208bbe987540d658063e24158987e45236aa144",
+      "request_sha256": "3886a097a8db01685bdd3ef6e176bc85843f65a39f5e9fea8d9198d4f08404d1",
+      "unit": "tl-Jump12-final-ClassicRs-SymInh-DATA4-frozen8-20261204-r2",
+      "state": "MainPID=1758361\nActiveState=active\nSubState=running\nInvocationID=42b90523c08348b59965121013333171\n"
+    },
+    "status": "baseline8 complete; actual threshold confirmation running at last owned Native readback",
+    "source_model_revision": "c119243d2714cb5176ae8742689070e6c296a1babbc7334a1047d62f3ca93140",
+    "source_training_outcome": "invalid_observation",
+    "new_Train": false
+  }
 }

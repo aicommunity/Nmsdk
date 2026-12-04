@@ -1,0 +1,89 @@
+{
+  "kind": "timelearner_retained_Fast3_all_baseline_galleries_and_selected_review",
+  "schema_version": 1,
+  "UTC": "2026-12-04T18:08:58.205093+00:00",
+  "original_independent_all48_observation_reader": "RetainedFast3OriginalIndependentReader-20261204.json",
+  "recognition": "RetainedFast3EvaluationAndVisualCredit-20261204.json",
+  "baselines": {
+    "Classic": {
+      "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-baseline-cache-20261204-r1",
+      "receipt": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-baseline-cache-20261204-r1/cache.json",
+        "sha256": "1b40aa5c9f8acb3583d1137034d0c63101774bf5421a7476603efdca18a92644",
+        "size": 37960
+      },
+      "source_terminal": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-retained-Fast3-ClassicRs-8-baseline-figures-20261204-r1/terminal.json",
+        "sha256": "d838be26805dfe2452459d520910520c6eaf01179dee285218ce420a078dd4d1",
+        "size": 1712
+      },
+      "observations": 8,
+      "channels": [
+        "soma",
+        "lt_potential"
+      ],
+      "production_link_closure_checked": true,
+      "two_complete_stable_destination_reads": true
+    },
+    "Branch": {
+      "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-baseline-cache-20261204-r1",
+      "receipt": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-baseline-cache-20261204-r1/cache.json",
+        "sha256": "8b470416e7d506736d6139cba7198037c1a4af191c4e8d13cb4899fb6d34eebb",
+        "size": 37621
+      },
+      "source_terminal": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-retained-Fast3-BranchRs-8-baseline-figures-20261204-r1/terminal.json",
+        "sha256": "9396bbd83213ff7d909aa13cda0e6f0f6e2c103ab11575d06a28961839de9b6f",
+        "size": 1709
+      },
+      "observations": 8,
+      "channels": [
+        "soma",
+        "lt_potential"
+      ],
+      "production_link_closure_checked": true,
+      "two_complete_stable_destination_reads": true
+    }
+  },
+  "selected_images": [
+    {
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-fast3-retained-classic-baseline-selected-qa-a1\\soma-classic-rs-2000hz-baseline-0-positive-full.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-baseline-cache-20261204-r1/soma/classic-rs-2000hz-baseline-0-positive-full.png",
+      "size": 174238,
+      "sha256": "5d772b854dbc922dc4256f1906a3c8d6a3194cee80f2090dc8672b363ab214ee"
+    },
+    {
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-fast3-retained-classic-baseline-selected-qa-a1\\lt_potential-classic-rs-2000hz-baseline-0-native-detail.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-baseline-cache-20261204-r1/lt_potential/classic-rs-2000hz-baseline-0-native-detail.png",
+      "size": 111286,
+      "sha256": "9b1e35332f596658af60d7873e03f822e521c55935b5d8fd1dd56eb2eb7fb982"
+    },
+    {
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-fast3-retained-branch-baseline-selected-qa-a1\\soma-branch-rs-2000hz-baseline-0-positive-full.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-baseline-cache-20261204-r1/soma/branch-rs-2000hz-baseline-0-positive-full.png",
+      "size": 84839,
+      "sha256": "40e5072da9fa0f95a0cdcc5a136f3164ec2f0d3efd4b801fba59aa1e94728664"
+    },
+    {
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-fast3-retained-branch-baseline-selected-qa-a1\\lt_potential-branch-rs-2000hz-baseline-0-native-detail.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-baseline-cache-20261204-r1/lt_potential/branch-rs-2000hz-baseline-0-native-detail.png",
+      "size": 111182,
+      "sha256": "0298cd29e5852f65e7098af96b9d4bbfc32346bf40f8ace78942f2428117cbbd"
+    }
+  ],
+  "selected_images_viewed": 4,
+  "all_images_manually_viewed": false,
+  "review": {
+    "legible_axes": true,
+    "whole_2s_windows": true,
+    "actual_inputs_overlaid": true,
+    "recorded_samples_visible": true,
+    "threshold100_outside_positive_scale_explicit": true,
+    "Classic_soma_and_decision_distinguished": true,
+    "Branch_early_maximum_visible": true
+  },
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "baseline_silence_is_not_success": true
+}
