@@ -5,7 +5,10 @@ A later central dispatcher must attach a real permanent claim, disk ticket
 and live owned-group admission to each published binding.
 """
 from __future__ import annotations
+import argparse
+import contextlib
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -70,7 +73,16 @@ def prepare(source,data,output,producer_root,seal):
         value=h.verified_pointer(data,pointer,seal,False);folder=h.member(data,value['attempt_relative'])
         report=read(folder/'result.json');qualified_node(report,tag)
         group_pointer=Path(report['group_pointer']).resolve(strict=True)
-        group=h.verified_pointer(data,group_pointer,seal,False);execution=read(h.member(data,group['attempt_relative'])/'result.json')
+        need(group_pointer.is_relative_to(data/'Seals'),'group_pointer_outside_archive')
+        with contextlib.redirect_stdout(io.StringIO()):
+            seal.verify(argparse.Namespace(data_root=data,archive_id=h.ARCHIVE,verify_pointer=group_pointer,
+                maximum_bytes=64*GIB,maximum_files=1000000))
+        group=read(group_pointer)
+        # This is the closed execution package, not its independent analysis.
+        # The separate sealed report above must have analysis_complete=true.
+        need(group['status']['role']=='analysis' and group['status']['analysis_complete'] is False,
+            'execution_package_role_changed')
+        execution=read(h.member(data,group['attempt_relative'])/'result.json')
         need(execution['kind']=='axone_windows_node_group_control_execution' and execution['execution_node']==NODES[tag] and
             execution['compiled_root_commit']==ROOT and execution['execution_profile']=='windows_node_parallel_m4_v1' and
             execution['complete'] is True and execution['all_owned_worker_jobs_closed'] is True and

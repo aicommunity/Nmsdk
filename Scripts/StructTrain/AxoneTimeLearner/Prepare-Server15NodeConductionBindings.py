@@ -44,6 +44,12 @@ def main():
         def test_actual_node_qualifications(self):
             for tag,value in actual.items():binding.qualified_node(value,tag)
 
+        def test_closed_execution_is_distinct_from_completed_analysis(self):
+            for value in actual.values():
+                group=binding.read(Path(value['group_pointer']))
+                self.assertIs(group['status']['analysis_complete'],False)
+                self.assertIs(value['analysis_complete'],True)
+
         def test_mutated_actual_node_qualification_is_refused(self):
             for tag,value in actual.items():
                 for key,bad in (('analysis_complete',False),('schema_version',True),('parallel_workers',9),
