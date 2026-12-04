@@ -44,7 +44,8 @@ def run(controls):
     sys.dont_write_bytecode = True
     controls = Path(controls).resolve(strict=True)
     q = load(controls/'request.json')
-    assert q['kind'] == 'timelearner_closed_training_audit' and q['schema_version'] == 1
+    version = q.get('schema_version')
+    assert q['kind'] == 'timelearner_closed_training_audit' and type(version) is int and version in (1, 2)
     base, actor, source, out = (Path(q[k]) for k in ('worker_root', 'actor', 'source_case', 'output'))
     assert controls.parent == base/'requests' and out.parent == base/'readbacks' and not out.exists()
     assert source.is_absolute() and source.resolve(strict=True) == source and not source.is_symlink()
@@ -59,18 +60,30 @@ def run(controls):
     sys.path.insert(0, str(actor))
     from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution, _artifact_records
     from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
-    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations, coalesce_resource_requests
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
     from Scripts.StructTrain.TimeLearner.candidate_window_contract import calculate_window
     from Scripts.StructTrain.TimeLearner.candidate_window_binding_evidence import reference_seed
     lease = monitor = None
     stop = threading.Event()
     failures = []
-    io = Reservations.open_existing(base/'report-reservations.sqlite3')
     pool = Reservations.open_existing(base/'resource-reservations.sqlite3')
+    io = pool if version == 2 else Reservations.open_existing(base/'report-reservations.sqlite3')
+    if version == 2:
+        assert file_record(Path(__file__))['sha256'] == q['worker_sha256']
+        group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[-1].lstrip('/')
+        assert (group/'memory.max').read_text().strip() == str(q['memory_bytes'])
+        assert (group/'memory.swap.max').read_text().strip() == '0'
+        assert available_memory() >= q['memory_bytes']+1024**3
+        job_path = Path(q['source_job']['path'])
+        assert job_path.parent == source.parent and file_record(job_path) == q['source_job']
+    else:
+        job_path = source/'job.json'
 
     def check_resources():
         state = pool.inspect()
-        assert state['available']['memory_bytes'] >= q['memory_bytes']
+        if version == 1:
+            assert state['available']['memory_bytes'] >= q['memory_bytes']
         assert available_memory() >= q['minimum_available_memory_bytes']
         assert shutil.disk_usage(base).free >= q['minimum_free_bytes']
         assert _allocated_output_bytes(out) <= q['maximum_output_bytes']
@@ -80,8 +93,15 @@ def run(controls):
         before = _source_snapshot(actor, q['actor_commit'])
         write(out/'source-before.json', before)
         check_resources()
-        lease = io.reserve(q['job_id'], [dict(path=str(p), access=a) for p, a in
-            [(actor, 'read'), (controls, 'read'), (source, 'read'), (out, 'write'), (base/'bounded-primary-io', 'write')]], ttl_seconds=600)
+        resources = [dict(path=str(p), access=a) for p, a in
+            [(actor, 'read'), (controls, 'read'), (source, 'read'), (out, 'write')]]
+        if version == 2:
+            resources.append(dict(path=str(job_path.parent), access='read'))
+            lease = io.reserve(q['job_id'], coalesce_resource_requests(resources), ttl_seconds=600,
+                demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=q['maximum_output_bytes']))
+        else:
+            resources.append(dict(path=str(base/'bounded-primary-io'), access='write'))
+            lease = io.reserve(q['job_id'], resources, ttl_seconds=600)
         write(out/'reservation.json', lease)
 
         def heartbeat():
@@ -97,7 +117,7 @@ def run(controls):
         monitor = threading.Thread(target=heartbeat, daemon=True)
         monitor.start()
         native = source/'native'
-        job = load(source/'job.json')
+        job = load(job_path)
         execution = load(native/'execution.json')
         assert execution['execution'] == 'completed'
         package_path = native/execution['package_path']
@@ -107,6 +127,22 @@ def run(controls):
         write(out/'progress.json', dict(stage='full-production-native-training-audit', source_case=str(source)))
         audit = audit_execution('train', native, job)
         write(out/'production-training-audit.json', audit)
+        if version == 2:
+            # The old arithmetic diagnostic describes a zero-edit seed stall.
+            # Edited completed histories use the full production auditor above;
+            # they cannot be reconstructed from their final parameters as seeds.
+            assert digest(native/'execution.json') == execution_hash and digest(package_path) == package_hash
+            assert file_record(job_path) == q['source_job']
+            assert _source_snapshot(actor, q['actor_commit']) == before and not failures
+            final_artifacts = _artifact_records(native, execution)
+            write(out/'terminal.json', dict(kind='timelearner_closed_training_audit_result', schema_version=2,
+                execution='completed', UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                source_case=str(source), execution_file_sha256=execution_hash, package_file_sha256=package_hash,
+                production_audit=audit, source_and_primary_unchanged=True,
+                final_artifacts_rehashed=len(final_artifacts), reference_only_arithmetic_diagnostics_applicable=False,
+                original_process_ownership_reattested=False, new_Train=False, new_Native_calls=0,
+                scientific_verdict=None))
+            return
         summary = load(native/('train_learned_summary.json' if execution['completed_boundary'] else 'train_stopped_summary.json'))
         history = summary.get('historical_summary', summary)
         # Reconstruct seeds from the ACTUAL source binding only AFTER the
