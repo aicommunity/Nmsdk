@@ -113,6 +113,8 @@ def condition_record(job, initial, runtime, request):
         execution_policy={k: request[k] for k in
             ('native_memory_bytes', 'native_wall_seconds', 'maximum_primary_bytes')},
         randomness_spec=dict(declared_random_factors=[], cold_runs_per_condition=1))
+    if request.get('resource_source_binding') is not None:
+        payloads['algorithm']['runtime_resource_source'] = request['resource_source_binding']['identity']['sha256']
     records = {role: artifact(role, payloads[role]) for role in CONDITION_ROLES}
     condition = ConditionSpec(controller_version=2, amplitude_goal='captured_per_input',
                              **{k: v['sha256'] for k, v in records.items()})
@@ -152,6 +154,25 @@ def run(request):
     require(file_record(runtime_path) == q['runtime'], 'profile_cold_runtime_record')
     verify_runtime(runtime); closure = source_closure(S)
     require(closure == runtime['source_closure'], 'profile_cold_runtime_sources')
+    binding = q.get('resource_source_binding')
+    resource_check = None
+    if binding is not None:
+        import importlib.util
+        helper = C/'runtime-resources.py'
+        require(file_record(helper) == binding['helper'] and
+                runtime.get('deployment', {}).get('actual_resource_root') == binding['root'] and
+                runtime['deployment']['archived_resource_source'] == binding['identity'],
+                'profile_cold_runtime_resource_declaration')
+        spec = importlib.util.spec_from_file_location(
+            'Scripts.StructTrain.TimeLearner.native_runtime_archive', helper)
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        def resource_check():
+            require(module.resource_source(binding['root']) == binding['identity'],
+                    'profile_cold_runtime_resources_changed')
+        resource_check()
+    else:
+        require(runtime.get('deployment', {}).get('archived_resource_source') is None,
+                'profile_cold_bound_deployment_requires_resource_binding')
     before = _source_snapshot(A, q['actor_commit'])
     cgroup = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[-1].lstrip('/')
     require((cgroup/'memory.max').read_text().strip() == str(q['controller_memory_bytes']) and
@@ -191,9 +212,12 @@ def run(request):
                 inspect(groups[-1])['all_processes_closed'], 'profile_cold_gate:' + name)
         return out
     try:
-        lease = main.reserve(q['job_id'], coalesce_resource_requests([
+        resources = [
             dict(path=str(p), access=a) for p, a in
-            ((A,'read'), (C,'read'), (S,'read'), (Path(runtime['executable']['path']).parent,'read'), (O,'write'))]),
+            ((A,'read'), (C,'read'), (S,'read'), (Path(runtime['executable']['path']).parent,'read'), (O,'write'))]
+        if binding is not None:
+            resources.append(dict(path=binding['root'], access='read'))
+        lease = main.reserve(q['job_id'], coalesce_resource_requests(resources),
             ttl_seconds=1200, demands=dict(slots=1, memory_bytes=q['controller_memory_bytes']+
                 q['native_memory_bytes'], disk_bytes=32*1024**2))
         volume = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
@@ -217,6 +241,9 @@ def run(request):
             controls = file_record(p/'native/initial-state.json')
         write(W/'cold-start-accepted.json', dict(physics=physics, Ns2_control=controls,
             amplitude_references_imported=False, condition=condition_record(job, initial, runtime, q)))
+        if binding is not None:
+            write(W/'runtime-resource-source.json', dict(root=binding['root'],
+                identity=binding['identity'], strictly_checked_before_Native=True))
         for i in range(4):
             probe = prepare_job(job, i, q['job_id']+'/readiness/'+str(i), maximum_wall_seconds=180)
             p = checked('probe', probe, 'reference-readiness-'+str(i))
@@ -245,9 +272,12 @@ def run(request):
                 file_record(runtime_path) == q['runtime'] and
                 file_record(Path(__file__).resolve()) == q['controller_record'] and
                 file_record(C/'job.json') == q['job_record'], 'profile_cold_immutable_sources_changed')
+        if resource_check is not None:
+            resource_check()
         write(O/'terminal.json', dict(execution='completed', Native_execution=result['execution'],
             runtime_provenance=result.get('runtime_provenance'), new_Train=1, condition_id=q['condition_id'],
             physical_snapshots=len(snapshots), all_Native_groups_closed=True,
+            separate_runtime_resources_verified=binding is not None,
             full_history_audit_complete=False, recognition_complete=False, scientific_verdict=None))
     except BaseException as error:
         write(O/'failure.json', dict(reason=repr(error), traceback=traceback.format_exc(),
