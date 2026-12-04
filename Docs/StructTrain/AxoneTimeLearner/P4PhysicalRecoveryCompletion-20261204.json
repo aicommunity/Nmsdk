@@ -1,0 +1,330 @@
+{
+  "kind": "axone_p4_physical_recovery_completion_receipt",
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "compiled_root_commit": "a11f0976b1cb67f5eb0fd626b1f8313591a9de86",
+  "auxiliary_producer_root_commit": "9091a0fa2e047a1934c9d50245f14a7e1dba936f",
+  "auxiliary_protocol_bin_commit": "7622285a53f5dcb6189bb9dcc3b9444234f67c61",
+  "original_training_root_commit": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+  "recovered_cases": 10,
+  "original_exact_cases": 6,
+  "original_invalid_observation_cases": 4,
+  "new_training": false,
+  "original_native_failure_promoted": false,
+  "new_p6_complete": false,
+  "full_p4_complete": false,
+  "analysis_record": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\physical-recovery-a11f0976-analysis-01\\result.json",
+    "bytes": 14680,
+    "sha256": "f22b70a09c1e9a64443f95a4247d1222ab77ee0a47035c6496e3f52d6f64408a"
+  },
+  "seals": {
+    "physical-recovery-a11f0976-analysis-01": {
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\physical-recovery-a11f0976-analysis-01\\pointer.archive.json",
+        "bytes": 817,
+        "sha256": "1338b44a28001aa8a6ebf3a473cf9f31dc26666779aab8dbc5064958d1d3aca4"
+      },
+      "content": {
+        "kind": "axone_server15_archive_pointer",
+        "schema_version": 1,
+        "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "computer": "AQUA3060",
+        "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "volume_serial": "CC129017",
+        "attempt_relative": "Experiments/physical-recovery-a11f0976-analysis-01",
+        "manifest_relative": "Seals/physical-recovery-a11f0976-analysis-01/manifest.json",
+        "manifest": {
+          "bytes": 1008,
+          "sha256": "248a64bb0dfc8ab9f18a475fae7e31a45ffb617db1af579de8cf68da83dca0d2"
+        },
+        "file_count": 1,
+        "total_bytes": 14680,
+        "integrity": "two_equal_full_inventories",
+        "status": {
+          "role": "analysis",
+          "analysis_complete": true,
+          "process_closure": "not_captured_for_auxiliary_analysis_process",
+          "scientific_verdict": null
+        },
+        "scientific_verdict": null
+      }
+    },
+    "prepare-a11f0976-01": {
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\prepare-a11f0976-01\\pointer.archive.json",
+        "bytes": 763,
+        "sha256": "c91b1acc8cbfcf0dbf12871082a73bf0f56d3885d9188de2ff6d4766c7331ba9"
+      },
+      "content": {
+        "kind": "axone_server15_archive_pointer",
+        "schema_version": 1,
+        "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "computer": "AQUA3060",
+        "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "volume_serial": "CC129017",
+        "attempt_relative": "Setup/prepare-a11f0976-01",
+        "manifest_relative": "Seals/prepare-a11f0976-01/manifest.json",
+        "manifest": {
+          "bytes": 982,
+          "sha256": "29d3eb5f906232852a782b250dc2051c43526b7b2742f1b6356c4e9deb3bfb9b"
+        },
+        "file_count": 1,
+        "total_bytes": 28096,
+        "integrity": "two_equal_full_inventories",
+        "status": {
+          "role": "setup",
+          "entrypoint_completed": true,
+          "process_closure": "not_captured_by_native_job_backend",
+          "scientific_verdict": null
+        },
+        "scientific_verdict": null
+      }
+    },
+    "build-a11f0976-01": {
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\build-a11f0976-01\\pointer.archive.json",
+        "bytes": 834,
+        "sha256": "0b81a51df05c5172aa3edb965a1c0d0dbb1deda2e5eb0d54576ee6a1dddf7614"
+      },
+      "content": {
+        "kind": "axone_server15_archive_pointer",
+        "schema_version": 1,
+        "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "computer": "AQUA3060",
+        "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "volume_serial": "CC129017",
+        "attempt_relative": "Builds/build-a11f0976-01",
+        "manifest_relative": "Seals/build-a11f0976-01/manifest.json",
+        "manifest": {
+          "bytes": 1864,
+          "sha256": "a5ccc2ac300964ff190b1ce87c65b2248cd425d0e77152fd5fa0c9a22ef0b87e"
+        },
+        "file_count": 7,
+        "total_bytes": 233554,
+        "integrity": "two_equal_full_inventories",
+        "status": {
+          "role": "build",
+          "entrypoint_completed": true,
+          "configure_exit": 0,
+          "build_exit": 0,
+          "deployment_exit": 0,
+          "process_closure": "not_captured_by_native_job_backend",
+          "scientific_verdict": null
+        },
+        "scientific_verdict": null
+      }
+    },
+    "physical-recovery-a11f0976-01": {
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\physical-recovery-a11f0976-01\\pointer.archive.json",
+        "bytes": 1032,
+        "sha256": "2379528e755c6554ef143c1507844d9598bd55a1188bcec1409853c9173471dc"
+      },
+      "content": {
+        "kind": "axone_server15_archive_pointer",
+        "schema_version": 1,
+        "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "computer": "AQUA3060",
+        "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "volume_serial": "CC129017",
+        "attempt_relative": "NativeChecks/physical-recovery-a11f0976-01",
+        "manifest_relative": "Seals/physical-recovery-a11f0976-01/manifest.json",
+        "manifest": {
+          "bytes": 2226,
+          "sha256": "94c86d4fe46e75f26bbd88ee94d1b0f0c4564fba172bcf9ee25b18f57b9818f1"
+        },
+        "file_count": 8,
+        "total_bytes": 42957,
+        "integrity": "two_equal_full_inventories",
+        "status": {
+          "role": "native",
+          "process_closure": "not_started",
+          "process_evidence": {
+            "execution": "not_started",
+            "validity": "not_assessed",
+            "runtime_provenance": "not_started",
+            "cooperative_capture": "not_started"
+          },
+          "complete": false,
+          "validity": null,
+          "assertion_status": null,
+          "native_checks_passed": false,
+          "scientific_verdict": null
+        },
+        "scientific_verdict": null
+      }
+    },
+    "physical-recovery-a11f0976-02": {
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\physical-recovery-a11f0976-02\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "decf3b67d72eb3f93ebcb298dc79c3a72d3fd8b4c9d5d5b117c50d1755542cc5"
+      },
+      "content": {
+        "kind": "axone_server15_archive_pointer",
+        "schema_version": 1,
+        "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "computer": "AQUA3060",
+        "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "volume_serial": "CC129017",
+        "attempt_relative": "NativeChecks/physical-recovery-a11f0976-02",
+        "manifest_relative": "Seals/physical-recovery-a11f0976-02/manifest.json",
+        "manifest": {
+          "bytes": 18442,
+          "sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b"
+        },
+        "file_count": 88,
+        "total_bytes": 13293891,
+        "integrity": "two_equal_full_inventories",
+        "status": {
+          "role": "native",
+          "process_closure": "bound_windows_job_closed",
+          "process_evidence": {
+            "execution": "completed",
+            "validity": "valid",
+            "runtime_provenance": "loaded_files_captured",
+            "cooperative_capture": "completed"
+          },
+          "complete": true,
+          "validity": "valid",
+          "assertion_status": "passed",
+          "native_checks_passed": true,
+          "scientific_verdict": null
+        },
+        "scientific_verdict": null
+      }
+    }
+  },
+  "workers": {
+    "p4-physical-recovery-auxiliary-177-job-01": {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-physical-recovery-auxiliary-177-job-01\\result.json",
+        "bytes": 809,
+        "sha256": "ae39eab31d0f746e25e12929e65940fd9e04d740ec1fb2276c5961be04053c2f"
+      },
+      "result": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-1719127a-b6ed-4705-9a89-4970f80f5755",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408447159440959",
+          "exit_filetime": "134408447627394348",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "1093750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 46.849189100030344
+      }
+    },
+    "p4-physical-recovery-analysis-177-job-01": {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-physical-recovery-analysis-177-job-01\\result.json",
+        "bytes": 809,
+        "sha256": "031d37b2cb1f9d4f8429ccfa201564a635461f7ce087325a727e9d3d0efc6656"
+      },
+      "result": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-3d20135e-5cec-45bf-8136-9e20d33d5888",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408448230207930",
+          "exit_filetime": "134408448294407913",
+          "kernel_time_100ns": "5781250",
+          "user_time_100ns": "22656250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 6.464760400005616
+      }
+    }
+  },
+  "capacity_rows": [
+    {
+      "attempt_id": "physical-recovery-a11f0976-02",
+      "state": "committed",
+      "requested": 1610612736,
+      "actual": 13293891,
+      "root_commit": "a11f0976b1cb67f5eb0fd626b1f8313591a9de86"
+    },
+    {
+      "attempt_id": "physical-recovery-a11f0976-analysis-01",
+      "state": "committed",
+      "requested": 536870912,
+      "actual": 14680,
+      "root_commit": "9091a0fa2e047a1934c9d50245f14a7e1dba936f"
+    }
+  ],
+  "failed_first_dispatch": {
+    "kind": "axone_physical_recovery_sdk_acceptance",
+    "schema_version": 1,
+    "root_commit": "a11f0976b1cb67f5eb0fd626b1f8313591a9de86",
+    "started_utc": "2026-12-04T07:38:20.8690860Z",
+    "process_id": 5616,
+    "producer_sha256": "2d86195b204efe5dfc18a7537a04585cd61461cecf27cc6174777a6e136fba56",
+    "finished": true,
+    "complete": false,
+    "full_sdk_compiled": true,
+    "physical_recovery_native_started": true,
+    "primary_M4_training_started": false,
+    "classification_evaluated": false,
+    "phase": "reconstructing_ten_observed_models_without_training",
+    "error": "Physical reconstruction failed; no automatic retry",
+    "finished_utc": "2026-12-04T07:53:24.9416493Z"
+  },
+  "successful_second_dispatch": {
+    "kind": "axone_main_physical_recovery_dispatch",
+    "schema_version": 1,
+    "root_commit": "a11f0976b1cb67f5eb0fd626b1f8313591a9de86",
+    "native_started": true,
+    "finished": true,
+    "complete": true,
+    "new_training": false,
+    "original_claims_released": false,
+    "independent_physical_audit_complete": false,
+    "classification_evaluated": false,
+    "scientific_verdict": null,
+    "capacity_ticket": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\physical-recovery-a11f0976-02.json",
+      "bytes": 724,
+      "sha256": "933240e65f1d785df595f73c7d635d3ee1e916472cebbfbc6c3098aac83e15fd"
+    },
+    "native_gate_returncode": 0,
+    "native_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\physical-recovery-a11f0976-02\\pointer.archive.json",
+      "bytes": 1054,
+      "sha256": "decf3b67d72eb3f93ebcb298dc79c3a72d3fd8b4c9d5d5b117c50d1755542cc5"
+    },
+    "quantity_commit": {
+      "reserved_bytes": 51808043008,
+      "committed_bytes": 9465459515,
+      "capacity_bytes": 1500000000000,
+      "exceeded_reservation": false,
+      "over_capacity": false
+    },
+    "native_checks_passed": true
+  }
+}

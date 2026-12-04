@@ -22,6 +22,7 @@
 #include <QDir>
 #include <QtEndian>
 #include <cmath>
+#include <cstring>
 #include <iomanip>
 #include <locale>
 #include <limits>
@@ -891,4 +892,5 @@ INSTANTIATE_TEST_SUITE_P(P4Main,AxoneMainStudy,::testing::ValuesIn(MainAxoneIds(
 }
 
 #include "../Support/AxoneMainEvaluation.inc"
+#include "../Support/AxoneMainPhysicalRecovery.inc"
 #include "../Support/AxoneTrainedArborTransfer.inc"
