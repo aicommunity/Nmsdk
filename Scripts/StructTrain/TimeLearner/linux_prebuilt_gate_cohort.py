@@ -53,7 +53,8 @@ def runtime_files(root):
 
 def context(request):
     request = Path(request).resolve(strict=True); q = load(request); B = Path(q['base']); C = request.parent
-    require(sys.platform == 'linux' and B == Path('/home/user/Nmsdk-experiments') and
+    require(sys.platform == 'linux' and B in (Path('/home/user/Nmsdk-experiments'),
+        Path('/media/user/Data/TimeLearnerRefactor')) and
         B.resolve(strict=True) == B and C == B/'requests'/q['job_id'] and
         re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,150}', q['job_id']) and
         q['kind'] == 'timelearner_prebuilt_native_gate_cohort' and type(q['schema_version']) is int and q['schema_version'] == 1,
@@ -65,10 +66,14 @@ def context(request):
     names = []
     for group in q['groups'].values():
         gtest_full_names.validate_names(group['expected_test_ids']); names.extend(group['expected_test_ids'])
+        if group.get('data_inputs'):
+            from .native_gate_inputs import valid_declarations
+            require(valid_declarations(group['data_inputs']), 'prebuilt_gate_declared_inputs')
     gtest_full_names.validate_names(names)
     total = aggregate_memory(q['concurrency'], q['controller_memory_bytes'], q['worker_memory_bytes'], q['native_memory_bytes'])
     require(type(q['maximum_output_bytes']) is int and 0 < q['maximum_output_bytes'] <= 16*1024**3 and
-        type(q['minimum_free_bytes']) is int and q['minimum_free_bytes'] >= 32*1024**3 and
+        type(q['minimum_free_bytes']) is int and q['minimum_free_bytes'] >=
+        (32 if B==Path('/home/user/Nmsdk-experiments') else 8)*1024**3 and
         all(type(q[k]) is int and 1 <= q[k] <= 86400 for k in ('native_wall_seconds', 'maximum_campaign_seconds')),
         'prebuilt_gate_limits')
     return q, B, C, B/'readbacks'/q['job_id'], total
@@ -100,6 +105,10 @@ def run(request):
     require(file_record(Path(q['runtime']['path'])) == q['runtime'] and
         file_record(Path(q['cmake_cache'])) == q['cmake_cache_record'] and source_closure(S) == original['source_closure'],
         'prebuilt_gate_input_changed')
+    if 'additional_fixture_Git' in original:
+        require(file_record(Path(original['additional_fixture_source']['path'])) == original['additional_fixture_source'] and
+                original['additional_fixture_source']['sha256']==original['additional_fixture_Git']['sha256'],
+                'prebuilt_gate_additional_fixture_source_changed')
     group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
     require((group/'memory.max').read_text().strip() == str(q['controller_memory_bytes']) and
         (group/'memory.swap.max').read_text().strip() == '0', 'prebuilt_gate_controller_kernel_limit')
@@ -126,6 +135,8 @@ def run(request):
         resources = [dict(path=str(p), access=a) for p, a in
             ((A, 'read'), (S, 'read'), (C, 'read'), (original_root, 'read'),
              (Path(q['runtime']['path']).parent, 'read'), (Path(q['cmake_cache']).parent, 'read'), (O, 'write'))]
+        resources.extend(dict(path=str(Path(row['path']).parent),access='read')
+                         for group in q['groups'].values() for row in group.get('data_inputs',[]))
         lease = pool.reserve(q['job_id'], coalesce_resource_requests(resources),
             demands=dict(slots=1, memory_bytes=memory, disk_bytes=q['maximum_output_bytes']), ttl_seconds=1200)
         write(O/'reservation.json', lease)
@@ -137,6 +148,9 @@ def run(request):
             with _environment(environment):
                 manifest = snapshot(S, rt/Path(original['executable']['path']).name,
                     rt/Path(original['app_ini']['path']).name, Path(q['cmake_cache']))
+            for key in ('additional_fixture_Git','additional_fixture_source','fixture_link_mode','replaced_fixture_Git'):
+                if key in original:
+                    manifest[key]=original[key]
             require(manifest['executable']['sha256'] == original['executable']['sha256'] and
                 manifest['app_ini']['sha256'] == original['app_ini']['sha256'], 'prebuilt_gate_runtime_bytes_changed')
             for library in manifest['resolved_libraries']:
@@ -146,7 +160,7 @@ def run(request):
             spec = dict(kind='timelearner_native_test_gate', schema_version=6, runtime_manifest=str(P/'runtime.json'),
                 source_root=str(S), expected_test_ids=row['expected_test_ids'], maximum_wall_seconds=q['native_wall_seconds'],
                 asan_options='', cooperative_runtime_capture=True,
-                process_limits=dict(memory_bytes=q['native_memory_bytes'], tasks=64), data_inputs=[],
+                process_limits=dict(memory_bytes=q['native_memory_bytes'], tasks=64), data_inputs=row.get('data_inputs',[]),
                 artifact_directories={key:'artifact-'+str(i) for i, key in enumerate(sorted(ARTIFACT_ENVIRONMENT))})
             write(P/'specification.json', spec)
         py = dict(schema_version=2, source_closure=dict(kind='timelearner_prebuilt_gate_controller', actor=q['actor_commit']),
