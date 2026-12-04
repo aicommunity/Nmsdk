@@ -1,0 +1,51 @@
+{
+  "kind": "axone_node_serial_physical_parity",
+  "schema_version": 1,
+  "execution_node": "RYZEN7-5825U",
+  "native_checks_passed": true,
+  "analysis_complete": true,
+  "windows": 9,
+  "samples_per_window": 30001,
+  "error": null,
+  "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\node-control-2afbe214-n14-02\\pointer.archive.json",
+  "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\node-control-2afbe214-n14-02-analysis-02\\pointer.archive.json",
+  "reader_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-eda5bca8-5161-4338-9b9f-25ee2be8a7dd",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134408783238943885",
+      "exit_filetime": "134408783438650700",
+      "kernel_time_100ns": "6406250",
+      "user_time_100ns": "9531250"
+    },
+    "job_pids_after_main_signal": [
+      13776
+    ],
+    "descendants_at_main_exit": [
+      13776
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 20.06923080002889
+  },
+  "analysis_capacity": {
+    "reserved_bytes": 3221225472,
+    "committed_bytes": 5665531,
+    "capacity_bytes": 17179869184,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "temporary_archive_drive_released": true,
+  "scientific_matrix_executed": false
+}
