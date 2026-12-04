@@ -230,6 +230,40 @@ class Reservations:
     def capacity(self):
         return dict(self._capacity) if self._capacity is not None else None
 
+    def resize_idle_capacity(self, expected_capacity, capacity, *, reason):
+        """Change an idle schema2 ledger atomically, retaining its identity.
+
+        Every held lease blocks the change, including expired/dead owners.
+        Callers must also verify closure of their recorded process groups.
+        Existing clients with the former policy fail closed on their next
+        transaction; open_existing clients read the new policy unchanged.
+        No lease, deadline, resource path or recovery rule is modified.
+        """
+        _require(self.schema == '2', 'reservation_capacity_resize_requires_schema2')
+        expected = _quantities(expected_capacity, capacity=True)
+        updated = _quantities(capacity, capacity=True)
+        _require(expected == self.capacity, 'reservation_capacity_resize_expected_mismatch')
+        _require(updated != expected, 'reservation_capacity_resize_no_change')
+        _require(type(reason) is str and 1 <= len(reason) <= 4096 and
+                 not any(ord(c) < 32 for c in reason), 'reservation_capacity_resize_reason')
+        record = dict(kind='timelearner_idle_capacity_change', schema_version=1,
+                      before=expected, after=updated, reason=reason,
+                      owner=_identity(), recorded=time.time(),
+                      held_leases=0, scientific_verdict=None)
+        encoded = _json(updated)
+        with self._transaction() as connection:
+            _require(connection.execute("SELECT 1 FROM leases WHERE state='held' LIMIT 1").fetchone() is None,
+                     'reservation_capacity_resize_requires_idle')
+            connection.execute('CREATE TABLE IF NOT EXISTS capacity_changes ('
+                               'sequence INTEGER PRIMARY KEY, record TEXT NOT NULL)')
+            connection.execute('INSERT INTO capacity_changes(record) VALUES (?)', (_json(record),))
+            cursor = connection.execute('UPDATE metadata SET value=? WHERE key=? AND value=?',
+                                        (encoded, 'capacity', _json(expected)))
+            _require(cursor.rowcount == 1, 'reservation_capacity_resize_expected_mismatch')
+        self._capacity = updated
+        self.metadata['capacity'] = encoded
+        return record
+
     def __init__(self, database, *, capacity=None, managed_units=False, disk_root=None):
         _identity()  # Reject unsupported workers before creating any ledger files.
         self._set_policy(database, capacity=capacity, managed_units=managed_units, disk_root=disk_root)
