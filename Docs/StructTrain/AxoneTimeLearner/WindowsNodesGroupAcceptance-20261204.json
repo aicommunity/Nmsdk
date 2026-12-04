@@ -1,0 +1,39 @@
+{
+  "kind": "axone_windows_node_group_control_acceptance",
+  "schema_version": 1,
+  "complete": true,
+  "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+  "native_producer_root_commit": "364a22d531e9e17fb5ab6723b47c082cba0f2056",
+  "analysis_producer_root_commit": "bf366712e7a01ccd53d305898771097cf5d9f312",
+  "nodes": [
+    {
+      "node": "n08",
+      "accepted": true,
+      "parallel_workers": 10,
+      "parallel_windows": 90,
+      "total_qualification_windows": 99,
+      "samples_per_window": 30001,
+      "common_native_overlap_seconds": 920.7850385,
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\node-group-2afbe214-n08-01-analysis-01\\pointer.archive.json",
+      "archive_drive_released": true
+    },
+    {
+      "node": "n14",
+      "accepted": true,
+      "parallel_workers": 10,
+      "parallel_windows": 90,
+      "total_qualification_windows": 99,
+      "samples_per_window": 30001,
+      "common_native_overlap_seconds": 774.6230381,
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\node-group-2afbe214-n14-01-analysis-02\\pointer.archive.json",
+      "archive_drive_released": true
+    }
+  ],
+  "capacity": {
+    "reserved_bytes": 0,
+    "committed_bytes": 75881103,
+    "capacity_bytes": 8589934592
+  },
+  "scientific_matrix_executed": false,
+  "all_original_failures_retained": true
+}
