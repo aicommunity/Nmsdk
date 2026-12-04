@@ -14,6 +14,38 @@ import time
 import traceback
 
 
+def audit_native_comparison_history(directory, result):
+    """Audit the actual explicit-service export, including summary9 envelopes."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+    from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    from Scripts.StructTrain.TimeLearner.candidate_window_archive_evidence import audit_candidate_window_recovery_archive
+    directory = Path(directory)
+    physical = audit_physical_model_data(load(directory/'native-physical-data.json'))
+    summary = load(directory/'native-summary.json')
+    require(summary['actual_model_revision'] == result['physical_model_revision'] and
+            summary['outcome'] == result['training_status'], 'matched_training_summary_result_mismatch')
+    history = summary
+    if summary['schema_version'] == 9:
+        require(summary['sha256'] == digest({k:v for k,v in summary.items() if k != 'sha256'}) and
+                summary['closed_boundary'] is True and summary['controller_checkpoint'] is False and
+                summary['restored_live_authority'] is False and summary['terminal_event'] is None and
+                summary['terminal_journal'] == [], 'matched_training_terminal_summary_scope')
+        history = summary['historical_summary']
+        require(history['actual_model_revision'] == summary['actual_model_revision'] and
+                history['model_epoch'] == summary['model_epoch'] == summary['transcript_model_epoch'],
+                'matched_training_terminal_transition_requires_separate_audit')
+    archive = load(directory/'native-measurement-archive.json')
+    audit = audit_candidate_window_recovery_archive(archive, load(directory/'configuration.json'),
+        runtime_plan=history['runtime_plan'], external_resolver=lambda relative: (directory/relative).read_bytes())
+    scope = load(directory/'native-export-scope.json')
+    require(scope['controller_version_property'] == result['controller_version_property'] == 1 and
+            scope['configured_V2_execution'] is False and scope['portable_learned_state'] is False and
+            scope['native_service_measurement_archive'] is True and scope['controller_checkpoint'] is False,
+            'matched_training_export_scope_mismatch')
+    return dict(physical_DATA_audit=physical, native_history_audit=audit, native_summary_schema=summary['schema_version'])
+
+
 def run(request):
     request = Path(request).resolve(strict=True)
     C = request.parent
@@ -166,19 +198,7 @@ def run(request):
             row = dict(test_id=test_id, native_gate=file_record(O/(case+'-native-result.json')),
                 result_file=file_record(report_path), result=result, all_processes_closed=True)
             if native_role:
-                row['physical_DATA_audit'] = audit_physical_model_data(load(report_path.parent/'native-physical-data.json'))
-                summary = load(report_path.parent/'native-summary.json')
-                archive = load(report_path.parent/'native-measurement-archive.json')
-                row['native_history_audit'] = audit_candidate_window_recovery_archive(archive,
-                    load(report_path.parent/'configuration.json'), runtime_plan=summary['runtime_plan'],
-                    external_resolver=lambda relative: (report_path.parent/relative).read_bytes())
-                require(summary['actual_model_revision'] == result['physical_model_revision'] and
-                        summary['outcome'] == result['training_status'], 'matched_training_summary_result_mismatch')
-                scope = load(report_path.parent/'native-export-scope.json')
-                require(scope['controller_version_property'] == result['controller_version_property'] == 1 and
-                        scope['configured_V2_execution'] is False and scope['portable_learned_state'] is False and
-                        scope['native_service_measurement_archive'] is True and scope['controller_checkpoint'] is False,
-                        'matched_training_export_scope_mismatch')
+                row.update(audit_native_comparison_history(report_path.parent, result))
             row['scientific_Train'] = not regression
             results.append(row)
             write(case+('-accepted-closed-export-regression.json' if regression else '-accepted-Train-observations.json'), row)
