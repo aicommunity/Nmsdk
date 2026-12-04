@@ -1,0 +1,872 @@
+{
+  "kind": "timelearner_corrected_Classic_Ns_frozen_evaluation_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-04T10:55:46.077594+00:00",
+  "job": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1",
+  "terminal": {
+    "execution": "completed",
+    "independent_holdout": false,
+    "independent_restoration_complete": false,
+    "new_Train": false,
+    "phases": {
+      "Test": {
+        "early_target_spike_count": 0,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 0.010084768133265809
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 0.010084768133265809,
+          "evaluation_spec_digest": "f5e8dbc27bc140478f64b89ebe604ed114db4ccff9ce35b6ae8f3ff4b8072849",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "57d9621ed54d5b975e57d68174da4e59878e354736299caa0f0f830580816a25",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 0,
+            "FP": 3,
+            "TN": 4,
+            "TP": 1,
+            "accuracy": 0.625,
+            "foil_response_rate": 0.42857142857142855,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "b9264b1c2e5600acad716c4e9fd11abf6e388773f9c21fa16ca99f2cfe03e124",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "TP",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 1,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-0",
+              "window_spikes": [
+                0.505
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-1",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-2",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 1,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-4",
+              "window_spikes": [
+                8.4985
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-5",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 3,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-6",
+              "window_spikes": [
+                12.4975,
+                12.5485,
+                12.6
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 3,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/phasea-row-7",
+              "window_spikes": [
+                14.9175,
+                14.968,
+                15.0305
+              ]
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test-native-result.json",
+          "sha256": "9ee5d9565414b840c19e7290c5094bd3aa5105edc013feed8af4c55e186be6d5",
+          "size": 2704
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "3cd2fdea7b31dc9631ddc14be69b523968d1c32dbb2212f2e93c114ee9c5818e",
+          "size": 17224431
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/native/matched-physical-evaluation",
+        "source_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+        "target_spike_lags_from_last_input": [
+          0.015000000000000013
+        ]
+      },
+      "baseline": {
+        "early_target_spike_count": 0,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 1,
+              "FP": 0,
+              "TN": 7,
+              "TP": 0,
+              "accuracy": 0.875,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.0,
+              "foils": 7,
+              "target_hit_rate": 0.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 100
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 100.0,
+          "evaluation_spec_digest": "9d28833ed1e0da2943e717ddf21a17bc0c83558b9761e2af1ec6eeeae660278d",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 1,
+            "FP": 0,
+            "TN": 7,
+            "TP": 0,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.0,
+            "foils": 7,
+            "target_hit_rate": 0.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "b9264b1c2e5600acad716c4e9fd11abf6e388773f9c21fa16ca99f2cfe03e124",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "FN",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-0",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-1",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-2",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-4",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-5",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-6",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-7",
+              "window_spikes": []
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline-native-result.json",
+          "sha256": "5bd97eef53bfc6bb6c54d2ff1f8319b568431ce3c4b3e338a98077126006341c",
+          "size": 2712
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "e8e6c69f7b540c6d913e70c9889717fad25f0fa866f7bf121d71822080645f6b",
+          "size": 17224380
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/native/matched-physical-evaluation",
+        "source_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+        "target_spike_lags_from_last_input": []
+      },
+      "confirmation": {
+        "early_target_spike_count": 0,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 0.010084768133265809
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 0.010084768133265809,
+          "evaluation_spec_digest": "804fcdcc7aa874ec5293ac60108464af01f6ff98d592f0d4356f2bb435b64977",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "57d9621ed54d5b975e57d68174da4e59878e354736299caa0f0f830580816a25",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 0,
+            "FP": 3,
+            "TN": 4,
+            "TP": 1,
+            "accuracy": 0.625,
+            "foil_response_rate": 0.42857142857142855,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "b9264b1c2e5600acad716c4e9fd11abf6e388773f9c21fa16ca99f2cfe03e124",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "TP",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 1,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-0",
+              "window_spikes": [
+                0.505
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-1",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-2",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 1,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-4",
+              "window_spikes": [
+                8.4985
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 0,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-5",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 3,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-6",
+              "window_spikes": [
+                12.4975,
+                12.5485,
+                12.6
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 3,
+              "trial_id": "M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-7",
+              "window_spikes": [
+                14.9175,
+                14.968,
+                15.0305
+              ]
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation-native-result.json",
+          "sha256": "c55e10490df22591a14052f9e262a8b5f1bd62fb92b236db5e64b275ba9178a7",
+          "size": 2720
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "3cd2fdea7b31dc9631ddc14be69b523968d1c32dbb2212f2e93c114ee9c5818e",
+          "size": 17224431
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation",
+        "source_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+        "target_spike_lags_from_last_input": [
+          0.015000000000000013
+        ]
+      }
+    },
+    "protocol": "historical_same_matrix",
+    "scientific_verdict": null,
+    "source_training_evidence_checked": false,
+    "threshold": 0.010084768133265809,
+    "threshold_proposal_status": "candidate",
+    "threshold_really_confirmed": true,
+    "training_certificate_transferred": false,
+    "validity": "complete_actual_frozen_evaluation"
+  },
+  "final_closure": {
+    "all_processes_closed": true,
+    "groups": [
+      {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/baseline/process/contained",
+        "state": {
+          "all_processes_closed": true,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service",
+            "initial_main_pid": 3559556,
+            "initial_start_ticks": "545076338",
+            "invocation_id": "e45114ec1d6c425b994aba87c2a860f2",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "de11a6efce538a118b2e059a667e1ebe4c66eca558b45d0e71c04a1f9ae41aae",
+            "schema_version": 1,
+            "sha256": "0ffc202c13e3bfa24aff664cdbf14c4dd89633b02c5a12f39705096aee392723",
+            "unit": "timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service"
+          },
+          "execution": "unknown",
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "inactive",
+            "ControlGroup": "",
+            "Description": "timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "",
+            "KillMode": "control-group",
+            "LoadState": "not-found",
+            "MainPID": "0",
+            "MemoryMax": "infinity",
+            "RemainAfterExit": "no",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "dead",
+            "TasksMax": "52862",
+            "Type": ""
+          }
+        }
+      },
+      {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/confirmation/process/contained",
+        "state": {
+          "all_processes_closed": true,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service",
+            "initial_main_pid": 3634374,
+            "initial_start_ticks": "545222344",
+            "invocation_id": "578b2f738e64486191eb2628c67865b3",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "05eb15bc2381d00faab732cad7f036e3ca76953d47a2f03cf43816f621f80140",
+            "schema_version": 1,
+            "sha256": "e76b3af2881f3629731d765af378d52c2085fb5d106f6349a473848adddd79e9",
+            "unit": "timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service"
+          },
+          "execution": "unknown",
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "inactive",
+            "ControlGroup": "",
+            "Description": "timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "",
+            "KillMode": "control-group",
+            "LoadState": "not-found",
+            "MainPID": "0",
+            "MemoryMax": "infinity",
+            "RemainAfterExit": "no",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "dead",
+            "TasksMax": "52862",
+            "Type": ""
+          }
+        }
+      },
+      {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-legacy-frozen8-20261204-r1/Test/process/contained",
+        "state": {
+          "all_processes_closed": true,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service",
+            "initial_main_pid": 3708489,
+            "initial_start_ticks": "545368521",
+            "invocation_id": "796adc3daf3343d0a186460d83db151f",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "f76b3a4ee2a28ae0d4467bbe223fb3306f741a9cbb71a849d123adbf2404f7b8",
+            "schema_version": 1,
+            "sha256": "60211f23bc09e3592bd2d560be650a8b9ba45da08224571334a6ff351c5956a7",
+            "unit": "timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service"
+          },
+          "execution": "unknown",
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "inactive",
+            "ControlGroup": "",
+            "Description": "timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "",
+            "KillMode": "control-group",
+            "LoadState": "not-found",
+            "MainPID": "0",
+            "MemoryMax": "infinity",
+            "RemainAfterExit": "no",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "dead",
+            "TasksMax": "52862",
+            "Type": ""
+          }
+        }
+      }
+    ]
+  },
+  "fresh_groups": {
+    "baseline": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "de11a6efce538a118b2e059a667e1ebe4c66eca558b45d0e71c04a1f9ae41aae",
+        "unit": "timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service",
+        "invocation_id": "e45114ec1d6c425b994aba87c2a860f2",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service",
+        "initial_main_pid": 3559556,
+        "initial_start_ticks": "545076338",
+        "sha256": "0ffc202c13e3bfa24aff664cdbf14c4dd89633b02c5a12f39705096aee392723"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-efdcd7e8-0edf-4b3c-b2fb-6c30d7291c25.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "confirmation": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "05eb15bc2381d00faab732cad7f036e3ca76953d47a2f03cf43816f621f80140",
+        "unit": "timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service",
+        "invocation_id": "578b2f738e64486191eb2628c67865b3",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service",
+        "initial_main_pid": 3634374,
+        "initial_start_ticks": "545222344",
+        "sha256": "e76b3af2881f3629731d765af378d52c2085fb5d106f6349a473848adddd79e9"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-c07ac3c6-3527-47c8-a483-e0ed9b072e4e.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "Test": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "f76b3a4ee2a28ae0d4467bbe223fb3306f741a9cbb71a849d123adbf2404f7b8",
+        "unit": "timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service",
+        "invocation_id": "796adc3daf3343d0a186460d83db151f",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service",
+        "initial_main_pid": 3708489,
+        "initial_start_ticks": "545368521",
+        "sha256": "60211f23bc09e3592bd2d560be650a8b9ba45da08224571334a6ff351c5956a7"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-88019e65-8683-43c8-9b0c-79a0011db579.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    }
+  },
+  "source_training_outcome": "legacy_uncertified",
+  "source_Train_closed": "CorrectedClassicLegacyTrainClosed-20261204.json",
+  "independent_primary_reader_complete": false,
+  "selected_image_QA_complete": false,
+  "certified_convergence_inferred": false
+}

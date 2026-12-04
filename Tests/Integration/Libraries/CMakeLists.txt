@@ -185,10 +185,17 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_ModelRoundtrip.cpp
     Test_PulseLib_ClassImages.cpp
     Test_PulseLib_StorageProfiles.cpp
+    Test_PulseLib_AdditionalStorageProfiles.cpp
     Test_PulseLib_ModelIdentity.cpp
+    Test_PulseLib_NativeObserverCost.cpp
     Test_PulseLib_ModelArchive.cpp
+    Test_PulseLib_RecordedExportCost.cpp
     Test_PulseLib_NativeLoadHistory.cpp
     Test_PulseLib_ControllerCompatibility.cpp
+    Test_PulseLib_ColdComparison.cpp
+    Test_PulseLib_MatchedTraining.cpp
+    Test_PulseLib_MatchedPhysicalEvaluation.cpp
+    Test_PulseLib_LegacyGrowthRouting.cpp
     Test_PulseLib_LegacyController.cpp
     Test_PulseLib_ProbeObservation.cpp
     Test_PulseLib_NativeProbe.cpp

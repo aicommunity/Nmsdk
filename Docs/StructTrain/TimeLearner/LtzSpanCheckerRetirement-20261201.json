@@ -1,0 +1,99 @@
+{
+  "kind": "timelearner_Ltz_span_checker_retirement_source_review",
+  "schema_version": 1,
+  "UTC": "2026-12-01T02:06:15.389812+00:00",
+  "root_source_revision": "ba6cdc2b049c8c8432f00fcc353e77b2aed4c02b",
+  "Bin_before": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+  "Bin_candidate": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+  "retired_file": {
+    "repository": "Bin",
+    "old_path": "Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py",
+    "action": "retired_historical",
+    "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "last_change_commit": "521d8577b8b7af53d4c671bf2df74a958bbf0be1",
+    "blob_sha1": "be634953c9c194aa8ff013b6c23b0780a60d068c",
+    "content_sha256": "e93f0019e3ae4daca8b155281c09a8cd6b0aafecbe756968fbf0e7fe6968814a",
+    "bytes": 3890,
+    "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py",
+    "retrieval_command": [
+      "git",
+      "-C",
+      "Bin",
+      "show",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py"
+    ],
+    "replacement": null,
+    "reason": "Historical M=4 campaign span checker; byte-identical to retired FastSpan/AsymRm copies. No executable caller in reviewed committed Root/Bin scopes. Missing metadata is skipped and finite/completeness checks are not a current experiment gate. Current root native preflight/observation contracts supersede its role; archived script is not executed.",
+    "source_review": "LtzSpanCheckerRetirement-20261201.ru.md"
+  },
+  "identical_already_retired_files": [
+    {
+      "old_path": "Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/verify_pattern_span.py",
+      "archive_commit": "500764df8ae41604e03bdecdfd5531c7bc16f49b",
+      "blob_sha1": "be634953c9c194aa8ff013b6c23b0780a60d068c",
+      "content_sha256": "e93f0019e3ae4daca8b155281c09a8cd6b0aafecbe756968fbf0e7fe6968814a"
+    },
+    {
+      "old_path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/verify_pattern_span.py",
+      "archive_commit": "8cb6dba07b30432272984c8ce3136b48ad06f064",
+      "blob_sha1": "be634953c9c194aa8ff013b6c23b0780a60d068c",
+      "content_sha256": "e93f0019e3ae4daca8b155281c09a8cd6b0aafecbe756968fbf0e7fe6968814a"
+    }
+  ],
+  "caller_searches": [
+    {
+      "repository": "Bin",
+      "revision": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "scope": [
+        "*.py",
+        "*.sh",
+        "*.ps1",
+        "*.bat",
+        "*.cmd",
+        "*.ini",
+        "*.xml"
+      ],
+      "literal": "verify_pattern_span",
+      "returncode": 1,
+      "matches": 0,
+      "does_not_exclude_computed_or_external_callers": true
+    },
+    {
+      "repository": "root",
+      "revision": "ba6cdc2b049c8c8432f00fcc353e77b2aed4c02b",
+      "scope": [
+        "Scripts",
+        "Tests",
+        "App",
+        ".github",
+        "CMakeLists.txt"
+      ],
+      "literal": "verify_pattern_span",
+      "returncode": 1,
+      "matches": 0,
+      "does_not_exclude_computed_or_external_callers": true
+    }
+  ],
+  "historical_document_mentions": [
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/NeuralElements/JOURNAL_timing_elements.md:26:Идемпотентный `patch_pattern_scale.py`, fresh `copy_config` в `setup_fastspan.sh`, `verify_pattern_span.py`.",
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityFastSpan/JOURNAL.md:14:- `setup_fastspan.sh`: `copy_config` → cold_patch → scale → `verify_pattern_span.py`; re-patch Watch (16 Interface)",
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityFastSpan/REPORT.md:28:| Verify | `verify_pattern_span.py` (16/16 PASS), `verify_element_params.py` (D/C) |",
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityFastSpan/REPORT.md:78:python3 scripts/verify_pattern_span.py --meta grid_cells.tsv EXP_*/Train/Parameters_00.xml EXP_*/Test/Parameters_00.xml",
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/ANALYSIS_structural_learning.md:419:│   ├── verify_pattern_span.py",
+    "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/README.md:19:`done_fingerprint.py`, `verify_pattern_span.py`, `verify_element_params.py`."
+  ],
+  "exact_Bin_changes": [
+    "M\tConfigs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/ANALYSIS_structural_learning.md",
+    "M\tConfigs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/README.md",
+    "D\tConfigs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py"
+  ],
+  "archived_script_executed": false,
+  "new_wrapper_or_copy": false,
+  "Native_calculations_started": false,
+  "source_only_review": true,
+  "production_verification_362_pending": false,
+  "whole_migration_attested": false,
+  "scientific_verdict": null,
+  "local_production_verification": "LtzSpanCheckerRetirement-20261201.verification.json",
+  "server_production362_acceptance_pending": true
+}

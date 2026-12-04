@@ -1,0 +1,1563 @@
+{
+  "UTC": "2026-12-01T20:26:02.286361+00:00",
+  "code_review_pulse_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "dispatch": {
+    "control_commit": "9b1a7b42750fe0820116428b77020fc33a2ebe96",
+    "request_sha256": "c4b954ccc3ad3fd58712819a7b944b3beafbe49607fd9c184f1f6a36d60c11cf",
+    "state": "MainPID=2101091\nActiveState=active\nSubState=running\nInvocationID=e38dc7afe6d9489b8fdba48b11a0ee7f\n",
+    "unit": "timelearner-M40-ClassicRs-quarter-effective-domain-read-20261201"
+  },
+  "earlier_full_primary_publication": {
+    "catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60",
+      "size": 7729
+    },
+    "execution": "completed",
+    "file": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2/terminal.json",
+      "sha256": "adc96c3cb616b87b9188478d26d55c7f8ce105dbbf11adc64b7a62fec37007c4",
+      "size": 8523
+    }
+  },
+  "fresh_final_certificate": false,
+  "full_training_reaudit": false,
+  "kind": "timelearner_Classic_Rs_effective_domain_verified_read",
+  "new_Native_calls": 0,
+  "readback": {
+    "UTC": "2026-12-01T20:26:02.286361+00:00",
+    "files": {
+      "domain-diagnostic.json": {
+        "record": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-quarter-effective-domain-read-20261201/domain-diagnostic.json",
+          "sha256": "49771a0fd8d18941ba27ec78d15c0840ed4ef098d73529bc86050600bc333984",
+          "size": 45372
+        },
+        "value": {
+          "domains": [
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+                "schema_version": 2
+              },
+              "base_model_revision": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_1.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 0,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "2e76c31d32c160e30cffb4016b43996379739b886ceac1f5daebe8b00fb0ac49",
+                "schema_version": 2
+              },
+              "base_model_revision": "84a2dd0dc69bc6a03d7aedcf66cbb8ecd81cd6a4d562a2a9464e1a781b8c0042",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_2.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 2,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 1,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "2e76c31d32c160e30cffb4016b43996379739b886ceac1f5daebe8b00fb0ac49",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "0b59418c315e4aba8e5ab519c3e109e3ffb96ff2338520f5ea5ea33ee07cc17a",
+                "schema_version": 2
+              },
+              "base_model_revision": "2e76c31d32c160e30cffb4016b43996379739b886ceac1f5daebe8b00fb0ac49",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_3.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 3,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 2,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "0b59418c315e4aba8e5ab519c3e109e3ffb96ff2338520f5ea5ea33ee07cc17a",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+                "schema_version": 2
+              },
+              "base_model_revision": "0b59418c315e4aba8e5ab519c3e109e3ffb96ff2338520f5ea5ea33ee07cc17a",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_241.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 3,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+                "schema_version": 2
+              },
+              "base_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_241.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 4,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+                "schema_version": 2
+              },
+              "base_model_revision": "5530d378735b6f9f4808bd878288343eecd2bb314686071fbb48554307b601c0",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_241.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 5,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "6836ff522b3c7353f363086dcba7ad7d06c4fa20586939c03808ce028168f0e8",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "e3437b4122ca84efaaebeac0e48a785e50a8fdea208a6366f9ee82770a2b0d1f",
+                "schema_version": 2
+              },
+              "base_model_revision": "09868d1eca9035388479103f31c8f5a3006d6e9ec0b25730ac9718d2337d744d",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite1_240.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 240,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 6,
+              "input_index": 0,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "e3437b4122ca84efaaebeac0e48a785e50a8fdea208a6366f9ee82770a2b0d1f",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+                "schema_version": 2
+              },
+              "base_model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_1.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 7,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "33eab89a296b444cac3e3b55c59cdd02668652726f57415cdf25abea1845f78b",
+                "schema_version": 2
+              },
+              "base_model_revision": "067fbbb13fc738de0c44fa81e4cdb9f183ffab67a322e09c73a3f12f930ef0a9",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_2.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 2,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 8,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "33eab89a296b444cac3e3b55c59cdd02668652726f57415cdf25abea1845f78b",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "bf616dc1ad64750adaef58dd2974f4e68f2666c8c402f940aef9e0b248ff951e",
+                "schema_version": 2
+              },
+              "base_model_revision": "33eab89a296b444cac3e3b55c59cdd02668652726f57415cdf25abea1845f78b",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_3.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 3,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 9,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "bf616dc1ad64750adaef58dd2974f4e68f2666c8c402f940aef9e0b248ff951e",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+                "schema_version": 2
+              },
+              "base_model_revision": "bf616dc1ad64750adaef58dd2974f4e68f2666c8c402f940aef9e0b248ff951e",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_201.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 10,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+                "schema_version": 2
+              },
+              "base_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_201.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 11,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+                "schema_version": 2
+              },
+              "base_model_revision": "4ee1313978bd6368609dc3fb5cf7c38b683b4fe7a583eaf38b8dd8391e1ecf6c",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_201.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 12,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "e862c210e668fbc408e016634adac0b4b1cd13d32a5ed10a6dbf5c3494b7e973",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "8c2fc2d6d44f1963f640d1c9b564f3370093a9884b763e16a9256495eaf54376",
+                "schema_version": 2
+              },
+              "base_model_revision": "6a9c3a45cc38dfe3253f93a62add52d2842e556a0eedc6020377f5f258fac890",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite2_200.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 200,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 13,
+              "input_index": 1,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "8c2fc2d6d44f1963f640d1c9b564f3370093a9884b763e16a9256495eaf54376",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+                "schema_version": 2
+              },
+              "base_model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_1.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 14,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "22663d67e27919bc1103b19bf1cc0ea594580aa64735364b56b98719f5cacefb",
+                "schema_version": 2
+              },
+              "base_model_revision": "dd999e79bb161523931fb0e62fe3c6a040198836f64e260b6ae9788f3aaf7855",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_2.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 2,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 15,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "22663d67e27919bc1103b19bf1cc0ea594580aa64735364b56b98719f5cacefb",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "ace7570b1d137cec8b15a57583ad04111d8cd4372be246c0b434c03b16025ae7",
+                "schema_version": 2
+              },
+              "base_model_revision": "22663d67e27919bc1103b19bf1cc0ea594580aa64735364b56b98719f5cacefb",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_3.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 3,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 16,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "ace7570b1d137cec8b15a57583ad04111d8cd4372be246c0b434c03b16025ae7",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+                "schema_version": 2
+              },
+              "base_model_revision": "ace7570b1d137cec8b15a57583ad04111d8cd4372be246c0b434c03b16025ae7",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_121.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 121,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 17,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+                "schema_version": 2
+              },
+              "base_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_121.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 121,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 18,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+                "schema_version": 2
+              },
+              "base_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_121.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 121,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 19,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            },
+            {
+              "audit": {
+                "auditor_version": 1,
+                "controlled_channels": 1,
+                "evaluation_verdict": null,
+                "maximum_resistance": 10000000000.0,
+                "minimum_resistance": 8090169.943749473,
+                "physics_verified": true,
+                "preview_model_revision": "03e01760aa044d70f63c1eee4cea9b6c86578a0d10b3eb88bd3e94d87e34d152",
+                "schema_version": 2
+              },
+              "base_model_revision": "060253055a986bc97fd798dce1731eeff856342156fbb077296b4291a0eb2e2d",
+              "channels": [
+                {
+                  "capacity_F": 2.5e-10,
+                  "fixed_conductance": 0,
+                  "frequency_hz": 2000,
+                  "minimum_resistance": 8090169.943749473,
+                  "path": "Dendrite3_120.ExcChannel",
+                  "resistance_ohms": {
+                    "FBResistance": 10000000.0,
+                    "Resistance": 10000000.0,
+                    "RestingResistance": 10000000.0
+                  },
+                  "variable_coefficient": 1
+                }
+              ],
+              "declared_maximum_resistance": 86000000,
+              "declared_minimum_resistance": 1000000,
+              "effective_maximum_resistance": 86000000.0,
+              "effective_minimum_resistance": 8090169.943749473,
+              "geometry": [
+                {
+                  "length": 241,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 201,
+                  "resistance": 8090169.943749473,
+                  "synapses": 1
+                },
+                {
+                  "length": 120,
+                  "resistance": 86000000,
+                  "synapses": 1
+                },
+                {
+                  "length": 1,
+                  "resistance": 86000000,
+                  "synapses": 1
+                }
+              ],
+              "index": 20,
+              "input_index": 2,
+              "policy": {
+                "configured_minimum_resistance": 0,
+                "equations": "explicit_npulsechannel_npulsesynapse_v1",
+                "maximum_resistance_ratio": 1000
+              },
+              "preview_model_revision": "03e01760aa044d70f63c1eee4cea9b6c86578a0d10b3eb88bd3e94d87e34d152",
+              "reason": "native_no_crossing_domain_v1",
+              "source_amplitude": 1,
+              "status": "available"
+            }
+          ],
+          "fresh_final_verification_performed": false,
+          "kind": "timelearner_retained_resistance_search_domain_diagnostic",
+          "mathematical_training_outcome_unchanged": true,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "physical_infeasibility_proved": false,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "selected_local_restores": [
+            {
+              "amplitude_residual": -0.0020423047234119363,
+              "association_scope": "same full input geometry and unchanged declared capacitance profile; not a fresh final certificate",
+              "at_declared_minimum": false,
+              "at_effective_minimum": true,
+              "geometry_matching_domain_indices": [
+                3,
+                4,
+                5
+              ],
+              "geometry_matching_effective_intervals": [
+                [
+                  8090169.943749473,
+                  86000000.0
+                ]
+              ],
+              "input_index": 0,
+              "model_epoch": 8,
+              "model_revision": "26fd8e03b0d0e2facc06fd0187fdcf947216894fdeeef2d451937eecf4951054",
+              "parameters": {
+                "length": 241,
+                "resistance": 8090169.943749473,
+                "synapses": 1
+              },
+              "timing_high": 0.007999999999981355,
+              "timing_low": 0.007999999999981355,
+              "within_amplitude": false,
+              "within_timing": true
+            },
+            {
+              "amplitude_residual": -0.0004874730381076997,
+              "association_scope": "same full input geometry and unchanged declared capacitance profile; not a fresh final certificate",
+              "at_declared_minimum": false,
+              "at_effective_minimum": true,
+              "geometry_matching_domain_indices": [
+                10,
+                11,
+                12
+              ],
+              "geometry_matching_effective_intervals": [
+                [
+                  8090169.943749473,
+                  86000000.0
+                ]
+              ],
+              "input_index": 1,
+              "model_epoch": 16,
+              "model_revision": "a4331a1ca0772e9e6e647101c360df7efdd07154311c209396663c12a2efaad9",
+              "parameters": {
+                "length": 201,
+                "resistance": 8090169.943749473,
+                "synapses": 1
+              },
+              "timing_high": -0.0055000000000404725,
+              "timing_low": -0.0055000000000404725,
+              "within_amplitude": false,
+              "within_timing": true
+            },
+            {
+              "amplitude_residual": 0.0032097295387384372,
+              "association_scope": "same full input geometry and unchanged declared capacitance profile; not a fresh final certificate",
+              "at_declared_minimum": false,
+              "at_effective_minimum": true,
+              "geometry_matching_domain_indices": [
+                17,
+                18,
+                19
+              ],
+              "geometry_matching_effective_intervals": [
+                [
+                  8090169.943749473,
+                  86000000.0
+                ]
+              ],
+              "input_index": 2,
+              "model_epoch": 24,
+              "model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+              "parameters": {
+                "length": 121,
+                "resistance": 8090169.943749473,
+                "synapses": 1
+              },
+              "timing_high": -0.0004999999999881766,
+              "timing_low": -0.0004999999999881766,
+              "within_amplitude": false,
+              "within_timing": true
+            }
+          ],
+          "source_reason": "maximum_sweeps_exhausted",
+          "source_training_outcome": "budget_exhausted"
+        }
+      },
+      "terminal.json": {
+        "record": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-quarter-effective-domain-read-20261201/terminal.json",
+          "sha256": "981132c957991712abe88187749c70fccdaff232625b0f9b063ff5831e22970c",
+          "size": 816
+        },
+        "value": {
+          "UTC": "2026-12-01T20:24:48.323605+00:00",
+          "diagnostic": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-quarter-effective-domain-read-20261201/domain-diagnostic.json",
+            "sha256": "49771a0fd8d18941ba27ec78d15c0840ed4ef098d73529bc86050600bc333984",
+            "size": 45372
+          },
+          "domains": 21,
+          "execution": "completed",
+          "fresh_final_certificate": false,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "scientific_verdict": null,
+          "source": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_summary.json",
+            "sha256": "8e719bbe9e04458592c8c2696ccf6f9271fb7e168818df1cb216b7a0e9323f85",
+            "size": 280931239
+          },
+          "source_unchanged": true,
+          "verified_domains": 21
+        }
+      }
+    },
+    "kernel": null,
+    "state": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    }
+  },
+  "request": {
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "job_id": "M40-ClassicRs-quarter-effective-domain-read-20261201",
+    "kind": "timelearner_retained_Rs_effective_domain_read",
+    "maximum_local_bytes": 33554432,
+    "memory_bytes": 4294967296,
+    "module_sha256": "d6a6da74142d0d6e20b156ec07bda4c57965482798759e05889740a1d74c815e",
+    "schema_version": 1,
+    "source": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_summary.json",
+      "sha256": "8e719bbe9e04458592c8c2696ccf6f9271fb7e168818df1cb216b7a0e9323f85",
+      "size": 280931239
+    },
+    "source_root_commit": "31bca8ac23e71e47d85e7f393e10408c8c9fc065",
+    "unit": "timelearner-M40-ClassicRs-quarter-effective-domain-read-20261201",
+    "worker_sha256": "9c045e1c542d1692d7823204c91eb735ca89978bcfb06a35ab5f55df54d2bb36"
+  },
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_bytes_unchanged": true
+}

@@ -52,7 +52,8 @@ def midgap_from_rows(rows):
                              TN=sum(v < threshold for v in foils)))
 
 
-def propose_physical_same_matrix_threshold(directory, job, model):
+def propose_physical_same_matrix_threshold(directory, job, model, *,
+                                          maximum_observation_bytes=64*1024**2):
     """Audit the actual full baseline before proposing one native candidate.
 
     Callers must separately verify the owned process and publish provenance.
@@ -62,6 +63,9 @@ def propose_physical_same_matrix_threshold(directory, job, model):
     """
     from .native_pipeline_worker import audit_execution, _artifact_records
 
+    require(type(maximum_observation_bytes) is int and
+            0 < maximum_observation_bytes <= 128*1024**2,
+            'physical_threshold_observation_byte_budget')
     directory = Path(directory).resolve(strict=True)
     before = file_record(directory/'execution.json')
     audited = audit_execution('physical-model-evaluate', directory, job, (model,))
@@ -75,10 +79,10 @@ def propose_physical_same_matrix_threshold(directory, job, model):
     require(execution['execution'] == 'completed', 'physical_threshold_baseline_incomplete')
     records = {r['path']: r for r in execution['artifacts']}
 
-    def bound(name):
+    def bound(name, maximum_bytes=16*1024**2):
         require(type(name) is str and name in records and Path(name).name == name,
                 'physical_threshold_primary_path')
-        raw, record = _frozen(directory/name, 16*1024**2)
+        raw, record = _frozen(directory/name, maximum_bytes)
         require(all(record[k] == records[name][k] for k in ('bytes', 'sha256')),
                 'physical_threshold_primary_changed')
         return parse_json_bytes(raw)
@@ -88,7 +92,7 @@ def propose_physical_same_matrix_threshold(directory, job, model):
             and len(spec['trials']) == 8, 'physical_threshold_original_eight_onset_protocol_required')
     rows = []
     for trial in spec['trials']:
-        observation = bound(trial['observation'])
+        observation = bound(trial['observation'], maximum_observation_bytes)
         require(observation['schema_version'] == 2 and observation['complete'] is True
             and observation['valid'] is True and observation['censored'] is False
             and observation['spike_count'] == 0 and observation['spike_times'] == []
@@ -114,6 +118,7 @@ def propose_physical_same_matrix_threshold(directory, job, model):
         rule=RULE, source_execution=before, source_model_revision=model['model_revision'],
         source_model_data_sha256=model['sha256'], source_boundary=model['source_boundary'],
         rows=rows, **proposal, protocol='historical_same_matrix',
+        maximum_observation_bytes=maximum_observation_bytes,
         all_baseline_primary_bytes_verified=True, frozen_model_verified=True,
         source_training_evidence_checked=False, training_certificate_transferred=False,
         calibrated=False, classification_assessed=False, actual_native_confirmation_required=True,

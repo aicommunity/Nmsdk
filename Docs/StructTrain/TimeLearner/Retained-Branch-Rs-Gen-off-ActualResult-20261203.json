@@ -1,0 +1,366 @@
+{
+  "kind": "timelearner_actual_retained_Linux_recognition_result",
+  "schema_version": 1,
+  "UTC": "2026-12-03T20:12:14.097057+00:00",
+  "case_id": "Branch-Rs-Gen-off",
+  "control": {
+    "control_commit": "afe1030c6df349f8d162cc5a0d7f73cd3606feb4",
+    "request_sha256": "e15950acd8141c0e74d33154aaad7b2580a360e151279e29cc28c555929064f2",
+    "unit": "tl-Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1",
+    "state": "MainPID=2458462\nActiveState=active\nSubState=running\nInvocationID=8b30ef9f7ce546729c3ef88190139d7c\n"
+  },
+  "actual_closed_readback": {
+    "terminal.json": {
+      "Test": {
+        "complete_observations": 8,
+        "condition_fingerprint": "fe6bcf68cb28015ac6a0f68627a0698f8d5961ec0b399b6a5f63e942c2090b11",
+        "counts": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1,
+          "accuracy": 0.25,
+          "foil_response_rate": 0.8571428571428571,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.015805019498043027,
+        "frozen_model_verified": true,
+        "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+        "phase": "frozen-test",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/frozen-test/run-manifest.json",
+          "sha256": "2dd75fc9b2f91a451b7777e086f08334f197769ac19cc5fe8e11b7ec6d3dd1a4",
+          "size": 65367
+        },
+        "scientific_verdict": null
+      },
+      "all_owned_Native_groups_closed": true,
+      "baseline": {
+        "complete_observations": 8,
+        "condition_fingerprint": "e5f144de39c1461a60518fb13a847511c0447f8c6105442ac729568c27df9b35",
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 100.0,
+        "frozen_model_verified": true,
+        "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+        "phase": "baseline",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/baseline/run-manifest.json",
+          "sha256": "dc48312a2d0429a67935c6bd3edfccb542ced6a594d146dcbd1794849874ee45",
+          "size": 64479
+        },
+        "scientific_verdict": null
+      },
+      "case_id": "Branch-Rs-Gen-off",
+      "completed_training_boundary": false,
+      "confirmation": {
+        "complete_observations": 8,
+        "condition_fingerprint": "fe6bcf68cb28015ac6a0f68627a0698f8d5961ec0b399b6a5f63e942c2090b11",
+        "counts": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1,
+          "accuracy": 0.25,
+          "foil_response_rate": 0.8571428571428571,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.015805019498043027,
+        "frozen_model_verified": true,
+        "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+        "phase": "confirmation",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/confirmation/run-manifest.json",
+          "sha256": "f81c17bdecc4c7322d11a3efe54bf1f6b11783c16fc5f0f71b3806763ce519d7",
+          "size": 65376
+        },
+        "scientific_verdict": null
+      },
+      "execution": "completed",
+      "figures_pending": true,
+      "independent_holdout": false,
+      "new_Train": false,
+      "primary_publication_pending": true,
+      "proposal": {
+        "actual_native_confirmation_required": true,
+        "all_baseline_primary_bytes_verified": true,
+        "calibrated": false,
+        "classification_assessed": false,
+        "frozen_model_verified": true,
+        "full_matrix_peak_margin": -0.0071151025798465994,
+        "kind": "physical_DATA_same_matrix_threshold_proposal",
+        "lower_peak": 0.015781466589882887,
+        "maximum_observation_bytes": 67108864,
+        "native_execution_attested": false,
+        "nonspiking_proxy": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1
+        },
+        "protocol": "historical_same_matrix",
+        "reason": "",
+        "rows": [
+          {
+            "first_maximum_frame": 209,
+            "label": "target",
+            "lt_maximum": 0.015828572406203167,
+            "maximum_time": 0.1045,
+            "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "sample_id": "phasea-row-0",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-0"
+          },
+          {
+            "first_maximum_frame": 1009,
+            "label": "foil",
+            "lt_maximum": 0.015828572415962028,
+            "maximum_time": 2.505,
+            "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "sample_id": "phasea-row-1",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-1"
+          },
+          {
+            "first_maximum_frame": 529,
+            "label": "foil",
+            "lt_maximum": 0.015828572415962028,
+            "maximum_time": 4.2655,
+            "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "sample_id": "phasea-row-2",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-2"
+          },
+          {
+            "first_maximum_frame": 689,
+            "label": "foil",
+            "lt_maximum": 0.015781466589882887,
+            "maximum_time": 6.346,
+            "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "sample_id": "phasea-row-3",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-3"
+          },
+          {
+            "first_maximum_frame": 83,
+            "label": "foil",
+            "lt_maximum": 0.022943674972590755,
+            "maximum_time": 8.0435,
+            "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "sample_id": "phasea-row-4",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-4"
+          },
+          {
+            "first_maximum_frame": 1003,
+            "label": "foil",
+            "lt_maximum": 0.022943674986049767,
+            "maximum_time": 10.504,
+            "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "sample_id": "phasea-row-5",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-5"
+          },
+          {
+            "first_maximum_frame": 207,
+            "label": "foil",
+            "lt_maximum": 0.017378727688036277,
+            "maximum_time": 12.1065,
+            "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "sample_id": "phasea-row-6",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-6"
+          },
+          {
+            "first_maximum_frame": 1007,
+            "label": "foil",
+            "lt_maximum": 0.017378727688036277,
+            "maximum_time": 14.507,
+            "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+            "sample_id": "phasea-row-7",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-baseline-7"
+          }
+        ],
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "source_boundary": {
+          "kind": "timelearner_closed_physical_snapshot",
+          "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+          "schema_version": 1,
+          "sha256": "c82a0b0a2e1cdd9374899b844aab940afb3061caa4cd92831c54688192e20956",
+          "state_kind": "diagnostic"
+        },
+        "source_execution": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/baseline/native/execution.json",
+          "sha256": "209df8f7f2523d0ccb31a6710b9037a939e62011dda7b77789b5c14b59baefdc",
+          "size": 3375
+        },
+        "source_model_data_sha256": "db675de138b73b7aecc0ddcd9801e2f692b7e6519160b6db6219250e200bd882",
+        "source_model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+        "source_training_evidence_checked": false,
+        "status": "candidate",
+        "threshold": 0.015805019498043027,
+        "training_certificate_transferred": false,
+        "upper_peak": 0.015828572406203167
+      },
+      "protocol": "historical_same_matrix",
+      "scientific_verdict": null,
+      "source_controller_JSON_failure_retained": false,
+      "source_training_outcome": "budget_exhausted",
+      "training_certificate_transferred": false,
+      "validity": "valid_diagnostic_recognition"
+    },
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 67.90044747944921
+    },
+    "owner.json": {
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+      "pid": 2458462,
+      "start_ticks": "696400646",
+      "unit": "tl-Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+  },
+  "actual_target_timing": {
+    "trial_files": 8,
+    "targets": [
+      {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1/frozen-test/native/trial-0.json",
+          "size": 1387299,
+          "sha256": "e1adc4ea1e80a163f9092439bae80abf918d8b299c65de8649014b738a7ee863"
+        },
+        "trial": {
+          "armed": true,
+          "begin": 0,
+          "censored": false,
+          "closed_at": 2,
+          "complete": true,
+          "end": 2,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "target",
+          "maximum_samples": 4005,
+          "model_after": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+          "model_before": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+          "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+          "pattern_isi": [
+            0.01,
+            0.08,
+            0.16,
+            0.24
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [
+            0.0945
+          ],
+          "relative_stimulus_times": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "reset_policy": "reset_per_trial",
+          "run_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-frozen-test",
+          "sample_id": "phasea-row-0",
+          "schema_version": 2,
+          "spike_count": 1,
+          "spike_times": [
+            0.1045
+          ],
+          "stimulus_onset": 0.01,
+          "stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "threshold_potential_source": {
+            "class": "NPulseLTZoneThreshold",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Jump12-inhibition-BranchRs-Off-retained-recognition-20261203-r1-frozen-test-0",
+          "valid": true
+        }
+      }
+    ]
+  },
+  "early_target_spike_count": 1,
+  "source_status_unchanged": true,
+  "new_Train": false,
+  "primary_publication_complete": false,
+  "independent_reader_complete": false,
+  "figures_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "timelearner_original_Classic_Rs_legacy_frozen_evaluation_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-04T08:15:50.904899+00:00",
+  "execution": "completed",
+  "protocol": "historical_same_matrix",
+  "threshold": 0.19893294417035473,
+  "threshold_really_confirmed": true,
+  "source_training_certificate": false,
+  "independent_holdout": false,
+  "new_Train": false,
+  "all_processes_closed": true,
+  "phases": {
+    "Test": {
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1,
+        "accuracy": 0.5,
+        "foil_response_rate": 0.5714285714285714,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "model_revision": "f1cbdb9d3bdb16b6b8d5d2495f02fc43134285e646a4048aa2e5058fb819d71c",
+      "target_spike_lags_from_last_input": [
+        -0.05199999999999999
+      ],
+      "early_target_spike_count": 1
+    },
+    "baseline": {
+      "counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "model_revision": "cb3cb0340c55990d306b452b965936c247083c3af0de96f5d841c1168b098745",
+      "target_spike_lags_from_last_input": [],
+      "early_target_spike_count": 0
+    },
+    "confirmation": {
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1,
+        "accuracy": 0.5,
+        "foil_response_rate": 0.5714285714285714,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "model_revision": "f1cbdb9d3bdb16b6b8d5d2495f02fc43134285e646a4048aa2e5058fb819d71c",
+      "target_spike_lags_from_last_input": [
+        -0.05199999999999999
+      ],
+      "early_target_spike_count": 1
+    }
+  },
+  "nominal_source_routing_validity": "invalid_nominal_tip_only_routing",
+  "scientific_verdict": null,
+  "primary_archive_published": false,
+  "actual_final_binding_audit": {
+    "model_revision": "cb3cb0340c55990d306b452b965936c247083c3af0de96f5d841c1168b098745",
+    "expected": 4,
+    "actual": 18,
+    "extra": [
+      "$.Dendrite1_17.ExcSynapse1:Input",
+      "$.Dendrite1_25.ExcSynapse1:Input",
+      "$.Dendrite1_33.ExcSynapse1:Input",
+      "$.Dendrite1_41.ExcSynapse1:Input",
+      "$.Dendrite1_9.ExcSynapse1:Input",
+      "$.Dendrite2_17.ExcSynapse1:Input",
+      "$.Dendrite2_25.ExcSynapse1:Input",
+      "$.Dendrite2_33.ExcSynapse1:Input",
+      "$.Dendrite2_41.ExcSynapse1:Input",
+      "$.Dendrite2_9.ExcSynapse1:Input",
+      "$.Dendrite3_17.ExcSynapse1:Input",
+      "$.Dendrite3_25.ExcSynapse1:Input",
+      "$.Dendrite3_33.ExcSynapse1:Input",
+      "$.Dendrite3_9.ExcSynapse1:Input"
+    ],
+    "missing": [],
+    "nominal_tip_only_routing_valid": false,
+    "source": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/final-neuron-identity.json",
+      "sha256": "0a2d4f447c5de61e8544256e8f806fdb0ba0926468ce194e6a6a54a278c97cfb",
+      "size": 3212065
+    }
+  }
+}

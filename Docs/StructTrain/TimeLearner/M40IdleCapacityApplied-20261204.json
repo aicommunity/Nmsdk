@@ -1,0 +1,63 @@
+{
+  "kind": "timelearner_idle_capacity_actual_transition",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "launch": {
+    "control_commit": "7e457f212c504437cd551cf2b7eb8c2d2ccfc283",
+    "request_sha256": "122a7a45440a8a3e5ea477710d4a0c23331f124f09bd588f954ed00f4c4f1c02",
+    "unit": "tl-M40-idle-parallel-evaluation-admission-20261204-r1",
+    "state": "MainPID=0\nActiveState=inactive\nSubState=dead\nInvocationID=\n"
+  },
+  "result": {
+    "execution": "completed",
+    "validity": "verified_idle_capacity_change",
+    "change": {
+      "kind": "timelearner_idle_capacity_change",
+      "schema_version": 1,
+      "before": {
+        "disk_bytes": 34359738368,
+        "memory_bytes": 34359738368,
+        "slots": 1
+      },
+      "after": {
+        "disk_bytes": 34359738368,
+        "memory_bytes": 34359738368,
+        "slots": 2
+      },
+      "reason": "Closed corrected Classic Train; admit one frozen evaluation plus independently bounded primary archival. Home floor32GiB permits one2GiB evaluation, not two concurrent evaluations.",
+      "owner": {
+        "pid": 3558393,
+        "start_ticks": "545070543",
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.12"
+      },
+      "recorded": 1796375507.862242,
+      "held_leases": 0,
+      "scientific_verdict": null
+    },
+    "old_production_actor_reopens_new_policy": true,
+    "actual_capacity": {
+      "disk_bytes": 34359738368,
+      "memory_bytes": 34359738368,
+      "slots": 2
+    },
+    "old_schema2_retained": true,
+    "old_controller_closed": "MainPID=0\n",
+    "all_source_groups_closed": true,
+    "source_terminal": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/terminal.json",
+      "sha256": "da1ac3b3917c4fe707bdeda9ab270f0e01712d45a7d233998b334e83a5431bf0",
+      "size": 4848
+    },
+    "production_Git": {
+      "commit": "8e2f469ec40e2480326cb60a9463d3699e08e3f2",
+      "path": "Scripts/StructTrain/TimeLearner/resource_reservations.py",
+      "sha256": "99427a11db5c6b02cc92fb5fcf90dfb5ff5efd21055998b0249ebd0935fad333"
+    },
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "memory_and_disk_capacity_not_increased": true,
+  "old_SDK_and_actor_files_not_changed": true
+}

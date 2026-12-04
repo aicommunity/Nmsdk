@@ -1,0 +1,4862 @@
+{
+  "kind": "timelearner_closed_cadence_COn_and_fourth_progress",
+  "schema_version": 1,
+  "UTC": "2026-11-30T16:32:27.085350+00:00",
+  "goal_complete": false,
+  "accepted_stages": [
+    0
+  ],
+  "stages_1_to_12": "partial; acceptance requirements unchanged",
+  "recorded_by_root_commit": "59349b9979553a09a68694ebbe2c7e39e48a6802",
+  "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "Bin": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+  "heavy_data_policy": "External M40 archive; disk2tb for declared retained data/cache. No primary binaries or figures added to Git.",
+  "frozen_33_condition_matrices": {
+    "8": {
+      "model": {
+        "model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
+        "parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 28,
+            "resistance": 86000000,
+            "synapses": 4
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "threshold": 0.015612446233191926,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 8,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "normalization": "N0"
+      },
+      "counts_by_phase": {
+        "cadence-long-r0-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r0-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r1-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r1-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r2-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r2-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r3-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r3-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r4-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r4-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r5-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r5-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r6-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r6-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r7-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-long-r7-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r0-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r0-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r1-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r1-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r2-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r2-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r3-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r3-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r4-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r4-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r5-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r5-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r6-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r6-preserve": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r7-reset": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "cadence-short-r7-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        }
+      },
+      "new_foils": {
+        "TP": 1,
+        "FP": 19,
+        "FN": 0,
+        "TN": 7,
+        "targets": 1,
+        "foils": 26,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.2962962962962963,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.7307692307692307
+      },
+      "all16_first_trials_preserved": true,
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\ClassicNsGen-32-cadence-and-new-foils-Win8-primary-20261130.json",
+        "sha256": "a55f56c0cb7890e450900111c0f1d7acbcfaad339a7cf6959a2ae88c4c0b547c",
+        "size": 1317
+      },
+      "receipt": {
+        "kind": "timelearner_frozen_Classic_Ns_Gen_33_conditions_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e3/e37e9f20d961401e52d7aa66001ac6e67db633654c75f92ae0996cb1e08eecc6",
+          "sha256": "e37e9f20d961401e52d7aa66001ac6e67db633654c75f92ae0996cb1e08eecc6",
+          "bytes": 1581876
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/be/beed894c3bc9447a5b5e5e94e87e14a37ac825bdba038dd6a6cf5c6496e454b5",
+          "sha256": "beed894c3bc9447a5b5e5e94e87e14a37ac825bdba038dd6a6cf5c6496e454b5",
+          "bytes": 52961916
+        },
+        "members": 8225,
+        "expanded_bytes": 1282214186,
+        "cadence_conditions": 32,
+        "new_foil_conditions": 1,
+        "paired_same_cadence_first_trials": 16,
+        "all_primary_Native_owned_groups_closed": true,
+        "actual_loaded_bytes_retained": true,
+        "source_training_certificate_transferred": false,
+        "original_Train_history_not_reaudited": true,
+        "independent_restore_and_full_case_audits_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "independent_positive_holdout": false,
+      "training_completion_claimed": false,
+      "figure_job": {
+        "id": "classic-nsgen-all33-Soma-LT-gallery-win8-20261130-r2",
+        "intended_observations": 283,
+        "execution": "new batched attempt dispatched; awaiting terminal",
+        "source_primary_not_changed": true,
+        "batch_observation_counts": [
+          256,
+          27
+        ],
+        "previous_attempt_failure": "283 observations exceed renderer maximum256; no model recalculated",
+        "latest_observed_progress": {
+          "controller_live": true,
+          "full_soma_trials": 283,
+          "LT_completed_conditions": 2,
+          "LT_declared_conditions": 33,
+          "source_unchanged": true
+        }
+      }
+    },
+    "14": {
+      "model": {
+        "model_revision": "b6739683cbb5be38081afaadbe71645e2a448aec4ef355cd4782c71c70b056ca",
+        "parameters": [
+          {
+            "length": 45,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "threshold": 0.012765548843211696,
+        "search": {
+          "bounds": [
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 256,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 128,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            },
+            {
+              "maximum_length": 1,
+              "maximum_resistance": 86000000,
+              "maximum_synapses": 1,
+              "minimum_length": 1,
+              "minimum_resistance": 86000000,
+              "minimum_synapses": 1
+            }
+          ],
+          "maximum_candidates_per_input": 32,
+          "maximum_edits": 1280,
+          "maximum_invalid_observations": 4,
+          "maximum_probes": 160,
+          "maximum_sweeps": 1,
+          "resistance_subdivision_depth": 8,
+          "tolerances": {
+            "amplitude_absolute": 1e-05,
+            "amplitude_relative": 0,
+            "sync": 0.02
+          }
+        },
+        "normalization": "N0"
+      },
+      "counts_by_phase": {
+        "cadence-long-r0-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r0-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r1-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r1-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r2-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r2-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r3-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r3-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r4-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r4-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r5-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r5-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r6-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r6-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r7-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-long-r7-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r0-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r0-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r1-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r1-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r2-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r2-preserve": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r3-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r3-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r4-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r4-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r5-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r5-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r6-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r6-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        },
+        "cadence-short-r7-reset": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3
+        },
+        "cadence-short-r7-preserve": {
+          "TP": 1,
+          "FP": 5,
+          "FN": 0,
+          "TN": 2
+        }
+      },
+      "new_foils": {
+        "TP": 1,
+        "FP": 14,
+        "FN": 0,
+        "TN": 12,
+        "targets": 1,
+        "foils": 26,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.48148148148148145,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.5384615384615384
+      },
+      "all16_first_trials_preserved": true,
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\ClassicNsGen-cap32-32-cadence-and-new-foils-Win14-primary-20261130.json",
+        "sha256": "0e041bb1bc5ee3fcac9f41fc916bd80f8b549c7a39689d3ffd74fe5d39f41683",
+        "size": 1370
+      },
+      "receipt": {
+        "kind": "timelearner_frozen_Classic_Ns_Gen_33_conditions_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/48/481b207ac7408ab8767ae559724bf0adacacb7c2137993022f2c718126871ce4",
+          "sha256": "481b207ac7408ab8767ae559724bf0adacacb7c2137993022f2c718126871ce4",
+          "bytes": 1420318
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/5a/5af350a5b48b59453d1c9decebd01df56587b58e81924eb70d3345002f570fba",
+          "sha256": "5af350a5b48b59453d1c9decebd01df56587b58e81924eb70d3345002f570fba",
+          "bytes": 52361632
+        },
+        "members": 7495,
+        "expanded_bytes": 1484502068,
+        "cadence_conditions": 32,
+        "new_foil_conditions": 1,
+        "paired_same_cadence_first_trials": 16,
+        "all_primary_Native_owned_groups_closed": true,
+        "actual_loaded_bytes_retained": true,
+        "source_training_certificate_transferred": false,
+        "original_Train_history_not_reaudited": true,
+        "per_case_and_repeat_Git_bundles_retained": true,
+        "independent_restore_and_full_case_audits_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "independent_positive_holdout": false,
+      "training_completion_claimed": false,
+      "independent_reader": {
+        "execution": "completed",
+        "catalogue": {
+          "relative": "experiments/2026-11-30/Win14-NsGen-cap32-33conditions-independent-reader4-20261130-r2.json",
+          "sha256": "c481616a5edbde9ab64af1f48ce64087065e5c89db3ad82cf92a4b83c3098501",
+          "size": 1390
+        },
+        "observations": 283,
+        "conditions": 33,
+        "paired_first_trials": 16,
+        "full_control_Git_bundles_verified": 36,
+        "archive_members_verified": 7495,
+        "prior_failed_reader_and_source_primary_preserved": true
+      }
+    }
+  },
+  "C_On": {
+    "12": {
+      "original_Train_job": "classic-nsgen-con-jump12-20261130-r2",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "final_membrane_scales": {
+        "Dendrite1_1": 1,
+        "Dendrite2_1": 1,
+        "Dendrite3_1": 1,
+        "Dendrite4_1": 1
+      },
+      "final_dormant_membrane_scales": {
+        "Dendrite1_2": 1,
+        "Dendrite1_3": 1,
+        "Dendrite2_2": 1,
+        "Dendrite2_3": 1
+      },
+      "full_primary_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/COn-full-primary-audit-12-20261130/full-primary-audit.json",
+        "sha256": "345a7946a9299a3a4e7ff773552d3601dfe5a4d79d163d7ce8fa2c0588fd7718",
+        "size": 71653
+      },
+      "source_stopped_package": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/classic-nsgen-con-jump12-20261130-r2/train/native/train_stopped_state.json",
+        "size": 516903839,
+        "sha256": "8dd7063e0715c79035fd025a21f4ec6a4f57688b00decd7e265ef64b75c77951"
+      },
+      "retained_C_map_inventory": {
+        "source": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/classic-nsgen-con-jump12-20261130-r2/train/native/train_stopped_state.json",
+          "size": 516903839,
+          "sha256": "8dd7063e0715c79035fd025a21f4ec6a4f57688b00decd7e265ef64b75c77951"
+        },
+        "containers": 1053341,
+        "scale_map_counts": {
+          "scale_maps": 434,
+          "maps_with_nonunit": 180,
+          "scale_1": 434,
+          "scale_0.75": 108,
+          "scale_1.25": 72
+        },
+        "nonunit_examples": [
+          {
+            "path": "historical_state/measurement_archive/records/55/window_proposal/candidate/capacitance",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/55/capacitance_witnesses/00a8641e8496284066cd2b65933485c25ce36bc69d6b915af30a345907b17eb7/native_state",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/55/capacitance_witnesses/00a8641e8496284066cd2b65933485c25ce36bc69d6b915af30a345907b17eb7/controller_parameters",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/55/candidate_binding/physical_readback/capacitance",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/55/candidate_binding/optional_C0_witness/native_state",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/55/candidate_binding/optional_C0_witness/controller_parameters",
+            "scales": {
+              "Dendrite3_1": 0.75,
+              "Dendrite3_2": 0.75,
+              "Dendrite3_3": 0.75
+            }
+          }
+        ],
+        "final_scales": {
+          "Dendrite1_1": 1,
+          "Dendrite2_1": 1,
+          "Dendrite3_1": 1,
+          "Dendrite4_1": 1
+        },
+        "native_calls": 0,
+        "scope": "retained structured capacitance maps in original stopped package, not inferred from C-On declaration"
+      },
+      "scale_map_occurrences_are_not_independent_interventions": true,
+      "recognition": {
+        "phases": [
+          {
+            "phase": "baseline",
+            "execution": "completed",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+            "threshold": 100.0,
+            "proposal": {
+              "kind": "physical_DATA_same_matrix_threshold_proposal",
+              "schema_version": 1,
+              "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+              "source_execution": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/COn-same-matrix-recognition-12-20261130-primary/baseline/native/execution.json",
+                "sha256": "194135e1ce0a8f5c04f7c84abfbbceb9f2dd58cfd2da6f11232ed7e3d7099fc2",
+                "size": 3340
+              },
+              "source_model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+              "source_model_data_sha256": "b2d6a908276b47606e2b48afb2635885948234929b51ecec13019e2a9805eaf5",
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+                "schema_version": 8,
+                "sha256": "76f166dc8d890ebeb4527330e71ec8d16b1ba78b39ee947e550fd5db6f637de1",
+                "state_kind": "diagnostic"
+              },
+              "rows": [
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-0",
+                  "sample_id": "phasea-row-0",
+                  "label": "target",
+                  "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+                  "lt_maximum": 0.015828572406203167,
+                  "first_maximum_frame": 209,
+                  "maximum_time": 0.1045,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-1",
+                  "sample_id": "phasea-row-1",
+                  "label": "foil",
+                  "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+                  "lt_maximum": 0.015828572415962028,
+                  "first_maximum_frame": 1009,
+                  "maximum_time": 2.505,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-2",
+                  "sample_id": "phasea-row-2",
+                  "label": "foil",
+                  "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+                  "lt_maximum": 0.015828572415962028,
+                  "first_maximum_frame": 529,
+                  "maximum_time": 4.2655,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-3",
+                  "sample_id": "phasea-row-3",
+                  "label": "foil",
+                  "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+                  "lt_maximum": 0.015781466589882887,
+                  "first_maximum_frame": 689,
+                  "maximum_time": 6.346,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-4",
+                  "sample_id": "phasea-row-4",
+                  "label": "foil",
+                  "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+                  "lt_maximum": 0.022943674972590755,
+                  "first_maximum_frame": 83,
+                  "maximum_time": 8.0435,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-5",
+                  "sample_id": "phasea-row-5",
+                  "label": "foil",
+                  "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+                  "lt_maximum": 0.022943674986049767,
+                  "first_maximum_frame": 1003,
+                  "maximum_time": 10.504,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-6",
+                  "sample_id": "phasea-row-6",
+                  "label": "foil",
+                  "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+                  "lt_maximum": 0.017378727688036277,
+                  "first_maximum_frame": 207,
+                  "maximum_time": 12.1065,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-12-20261130-baseline-7",
+                  "sample_id": "phasea-row-7",
+                  "label": "foil",
+                  "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+                  "lt_maximum": 0.017378727688036277,
+                  "first_maximum_frame": 1007,
+                  "maximum_time": 14.507,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                }
+              ],
+              "status": "candidate",
+              "reason": "",
+              "threshold": 0.015805019498043027,
+              "lower_peak": 0.015781466589882887,
+              "upper_peak": 0.015828572406203167,
+              "full_matrix_peak_margin": -0.0071151025798465994,
+              "nonspiking_proxy": {
+                "TP": 1,
+                "FN": 0,
+                "FP": 6,
+                "TN": 1
+              },
+              "protocol": "historical_same_matrix",
+              "maximum_observation_bytes": 67108864,
+              "all_baseline_primary_bytes_verified": true,
+              "frozen_model_verified": true,
+              "source_training_evidence_checked": false,
+              "training_certificate_transferred": false,
+              "calibrated": false,
+              "classification_assessed": false,
+              "actual_native_confirmation_required": true,
+              "native_execution_attested": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "threshold"
+          },
+          {
+            "phase": "confirmation",
+            "execution": "completed",
+            "counts": {
+              "TP": 1,
+              "FP": 6,
+              "FN": 0,
+              "TN": 1,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.25,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.8571428571428571
+            },
+            "model_revision": "d934fc34560c38ae85fd68e3efb6c9f471348903a5bef4d946786d884d78b476",
+            "threshold": 0.015805019498043027
+          },
+          {
+            "phase": "frozen-test",
+            "execution": "completed",
+            "counts": {
+              "TP": 1,
+              "FP": 6,
+              "FN": 0,
+              "TN": 1,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.25,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.8571428571428571
+            },
+            "model_revision": "d934fc34560c38ae85fd68e3efb6c9f471348903a5bef4d946786d884d78b476",
+            "threshold": 0.015805019498043027
+          }
+        ],
+        "protocol": "historical_same_matrix"
+      },
+      "recognition_terminal": {
+        "execution": "completed",
+        "result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/COn-same-matrix-recognition-12-20261130/result.json",
+          "sha256": "39067334dc8c7dff79d90d1613b73674257cc25bb18d34d61115f9ef97e6df65",
+          "size": 12799
+        },
+        "original_training_outcome": "budget_exhausted",
+        "same_matrix": true,
+        "independent_holdout": false,
+        "new_Train": false,
+        "UTC": "2026-11-30T15:41:37.013829+00:00"
+      },
+      "actual_native_conversion": "completed; physical roundtrip verified",
+      "original_high_threshold_is_not_a_silent_success": true,
+      "independent_holdout": false,
+      "complete_original_Train_and_actual_Test_primary": {
+        "relative": "experiments/2026-11-30/COn-Train-actual-Test-complete-primary-12-20261130-r2.json",
+        "sha256": "b52fa8bff333555c4fe777724ce4e54e2a6ccdb117b25f4ae59d8031668b7f45",
+        "size": 3318,
+        "SDK_and_runtime_bytes_included": true,
+        "independent_restore_pending": true
+      },
+      "figures": {
+        "execution": "completed;8 full Soma/input figures and8 LT trials rendered and archived",
+        "catalogue": {
+          "relative": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+          "sha256": "79fdf341b6c2b1e51feabd8373451a63933b461ddfbf43454f883dbd73d134dc",
+          "size": 1837
+        },
+        "figures_rerun_for_metadata_failure": false,
+        "new_native_calls": 0,
+        "complete_visual_QA": false,
+        "shared_cache": null
+      }
+    },
+    "17": {
+      "original_Train_job": "branch-nsgen-con-m40-20261130-r2",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "final_membrane_scales": {
+        "Dendrite1_1": 1
+      },
+      "final_dormant_membrane_scales": {
+        "Dendrite1_2": 1,
+        "Dendrite1_3": 1,
+        "Dendrite1_4": 1,
+        "Dendrite1_5": 1,
+        "Dendrite1_6": 1
+      },
+      "full_primary_audit": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/COn-full-primary-audit-17-20261130/full-primary-audit.json",
+        "sha256": "50de495c264d5460ec3e433e04f09d38543bc714d724794e7d4670357d0165b4",
+        "size": 72314
+      },
+      "source_stopped_package": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/branch-nsgen-con-m40-20261130-r2/train/native/train_stopped_state.json",
+        "size": 334480534,
+        "sha256": "b97c280c0d439b24df465ed763deae0d3b418fcb2ae6df222054a5352c592fca"
+      },
+      "retained_C_map_inventory": {
+        "source": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/branch-nsgen-con-m40-20261130-r2/train/native/train_stopped_state.json",
+          "size": 334480534,
+          "sha256": "b97c280c0d439b24df465ed763deae0d3b418fcb2ae6df222054a5352c592fca"
+        },
+        "containers": 805815,
+        "scale_map_counts": {
+          "scale_maps": 435,
+          "maps_with_nonunit": 144,
+          "scale_1": 435,
+          "scale_1.25": 72,
+          "scale_0.75": 72
+        },
+        "nonunit_examples": [
+          {
+            "path": "historical_state/measurement_archive/records/53/window_proposal/candidate/capacitance",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/53/capacitance_witnesses/3f11a6877cb06c917ab9a0fcde0616f1ac0122758230a9816da0fb95b15a1cc5/native_state",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/53/capacitance_witnesses/3f11a6877cb06c917ab9a0fcde0616f1ac0122758230a9816da0fb95b15a1cc5/controller_parameters",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/53/candidate_binding/physical_readback/capacitance",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/53/candidate_binding/optional_C0_witness/native_state",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          },
+          {
+            "path": "historical_state/measurement_archive/records/53/candidate_binding/optional_C0_witness/controller_parameters",
+            "scales": {
+              "Dendrite1_2": 1.25,
+              "Dendrite1_3": 1.25
+            }
+          }
+        ],
+        "final_scales": {
+          "Dendrite1_1": 1
+        },
+        "native_calls": 0,
+        "scope": "retained structured capacitance maps in original stopped package, not inferred from C-On declaration"
+      },
+      "scale_map_occurrences_are_not_independent_interventions": true,
+      "recognition": {
+        "phases": [
+          {
+            "phase": "baseline",
+            "execution": "completed",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+            "threshold": 100.0,
+            "proposal": {
+              "kind": "physical_DATA_same_matrix_threshold_proposal",
+              "schema_version": 1,
+              "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+              "source_execution": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/COn-same-matrix-recognition-17-20261130-primary/baseline/native/execution.json",
+                "sha256": "e5d968f119eda195bc2649e13f536ee394c13c2ac36851de5c4e10c84adb96bf",
+                "size": 3340
+              },
+              "source_model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+              "source_model_data_sha256": "702f24774141bc2435c62e03f261e482c2696e55fa4c4d01211ce26d6439883e",
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+                "schema_version": 8,
+                "sha256": "34731bbb63699d9abeec8b48f5af9af16b872c2a581f1a34cc60f73a997316fe",
+                "state_kind": "diagnostic"
+              },
+              "rows": [
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-0",
+                  "sample_id": "phasea-row-0",
+                  "label": "target",
+                  "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+                  "lt_maximum": 0.015828572406203167,
+                  "first_maximum_frame": 209,
+                  "maximum_time": 0.1045,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-1",
+                  "sample_id": "phasea-row-1",
+                  "label": "foil",
+                  "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+                  "lt_maximum": 0.015828572415962028,
+                  "first_maximum_frame": 1009,
+                  "maximum_time": 2.505,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-2",
+                  "sample_id": "phasea-row-2",
+                  "label": "foil",
+                  "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+                  "lt_maximum": 0.015828572415962028,
+                  "first_maximum_frame": 529,
+                  "maximum_time": 4.2655,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-3",
+                  "sample_id": "phasea-row-3",
+                  "label": "foil",
+                  "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+                  "lt_maximum": 0.015781466589882887,
+                  "first_maximum_frame": 689,
+                  "maximum_time": 6.346,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-4",
+                  "sample_id": "phasea-row-4",
+                  "label": "foil",
+                  "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+                  "lt_maximum": 0.022943674972590755,
+                  "first_maximum_frame": 83,
+                  "maximum_time": 8.0435,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-5",
+                  "sample_id": "phasea-row-5",
+                  "label": "foil",
+                  "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+                  "lt_maximum": 0.022943674986049767,
+                  "first_maximum_frame": 1003,
+                  "maximum_time": 10.504,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-6",
+                  "sample_id": "phasea-row-6",
+                  "label": "foil",
+                  "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+                  "lt_maximum": 0.017378727688036277,
+                  "first_maximum_frame": 207,
+                  "maximum_time": 12.1065,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                },
+                {
+                  "trial_id": "COn-same-matrix-recognition-17-20261130-baseline-7",
+                  "sample_id": "phasea-row-7",
+                  "label": "foil",
+                  "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+                  "lt_maximum": 0.017378727688036277,
+                  "first_maximum_frame": 1007,
+                  "maximum_time": 14.507,
+                  "samples": 4001,
+                  "threshold_potential_source": {
+                    "class": "NPulseLTZoneThreshold",
+                    "path": "$.LTZone.Potential",
+                    "sample_phase": "native_after_children",
+                    "units": "model_units_SI_unverified"
+                  }
+                }
+              ],
+              "status": "candidate",
+              "reason": "",
+              "threshold": 0.015805019498043027,
+              "lower_peak": 0.015781466589882887,
+              "upper_peak": 0.015828572406203167,
+              "full_matrix_peak_margin": -0.0071151025798465994,
+              "nonspiking_proxy": {
+                "TP": 1,
+                "FN": 0,
+                "FP": 6,
+                "TN": 1
+              },
+              "protocol": "historical_same_matrix",
+              "maximum_observation_bytes": 67108864,
+              "all_baseline_primary_bytes_verified": true,
+              "frozen_model_verified": true,
+              "source_training_evidence_checked": false,
+              "training_certificate_transferred": false,
+              "calibrated": false,
+              "classification_assessed": false,
+              "actual_native_confirmation_required": true,
+              "native_execution_attested": false,
+              "scientific_verdict": null
+            }
+          },
+          {
+            "phase": "threshold"
+          },
+          {
+            "phase": "confirmation",
+            "execution": "completed",
+            "counts": {
+              "TP": 1,
+              "FP": 6,
+              "FN": 0,
+              "TN": 1,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.25,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.8571428571428571
+            },
+            "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+            "threshold": 0.015805019498043027
+          },
+          {
+            "phase": "frozen-test",
+            "execution": "completed",
+            "counts": {
+              "TP": 1,
+              "FP": 6,
+              "FN": 0,
+              "TN": 1,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.25,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.8571428571428571
+            },
+            "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+            "threshold": 0.015805019498043027
+          }
+        ],
+        "protocol": "historical_same_matrix"
+      },
+      "recognition_terminal": {
+        "execution": "completed",
+        "result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/COn-same-matrix-recognition-17-20261130/result.json",
+          "sha256": "491c1d82c634d2eedf7e15414258ea2b4eb3942efe6c2d359610e40915ed6bfd",
+          "size": 12862
+        },
+        "original_training_outcome": "budget_exhausted",
+        "same_matrix": true,
+        "independent_holdout": false,
+        "new_Train": false,
+        "UTC": "2026-11-30T15:39:48.906969+00:00"
+      },
+      "actual_native_conversion": "completed; physical roundtrip verified",
+      "original_high_threshold_is_not_a_silent_success": true,
+      "independent_holdout": false,
+      "complete_original_Train_and_actual_Test_primary": {
+        "relative": "experiments/2026-11-30/COn-Train-actual-Test-complete-primary-17-20261130-r2.json",
+        "sha256": "c6b97a7fceef62f5518002a7343d87bf5e1e6864675974015ff96f7d1b9d0d47",
+        "size": 3493,
+        "SDK_and_runtime_bytes_included": true,
+        "independent_restore_pending": true
+      },
+      "figures": {
+        "execution": "completed;8 full Soma/input figures and8 LT trials rendered and archived",
+        "catalogue": {
+          "relative": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+          "sha256": "2b2dcf06e2758a93b06fcd02fb6db95e1446c8678eeac14a6bef380ba05d894d",
+          "size": 1870
+        },
+        "figures_rerun_for_metadata_failure": false,
+        "new_native_calls": 0,
+        "complete_visual_QA": false,
+        "shared_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/COn-closed-figure-publication-17-20261130/index.html",
+        "manual_QA": [
+          {
+            "image": "con-17-0.png",
+            "bytes": 116002,
+            "sha256": "55335d66619475cdd6ca5803cc1d7ee573d6908e0c545154cee131e2ae2f35c1",
+            "scope": "Only first Soma figure inspected; readable full window and positive response scale, input impulses and LT event visible. Remaining Soma and LT figures still pending.",
+            "visually_checked": true
+          }
+        ]
+      }
+    }
+  },
+  "fourth_history": {
+    "8": {
+      "native_conditions": 14,
+      "reused_960_tick_references": 2,
+      "completed_native": true,
+      "all14_common_five_histories_and_pre_fourth_prefixes_preserved": true,
+      "catalogue": {
+        "relative": "experiments/2026-11-30/ClassicNsGen-fourth-history-14-native-conditions-Win8-primary-20261130.json",
+        "size": 1214,
+        "sha256": "540732e7c89dcda131377dc135923fb962e583ee46b1a93b2eaec0bd1ea362fe"
+      },
+      "original_33_case_Git_bundles_supplemented": true,
+      "independent_reader_pending": true,
+      "probe_rows": [
+        {
+          "name": "fourth-560-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-560-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-560",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-560-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.7425
+          ],
+          "actual_probe_spike_times": [
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-560-reset\\native\\execution.json",
+            "sha256": "7d809d9cee8c067d8586987eea7170a84552149f266924bebe0e6b2710765115",
+            "size": 3344
+          }
+        },
+        {
+          "name": "fourth-560-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-560-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-560",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 3,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-560-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.7425
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-560-preserve\\native\\execution.json",
+            "sha256": "3b93680193634e950aab87388c9fdde422ada4a0081de308529305ad4387b917",
+            "size": 3347
+          }
+        },
+        {
+          "name": "fourth-640-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-640-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-640",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 2,
+            "window_spikes": [
+              3.716,
+              3.792
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-640-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.7825
+          ],
+          "actual_probe_spike_times": [
+            3.716,
+            3.792
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-640-reset\\native\\execution.json",
+            "sha256": "ff0ab263717f18f7abdc77ccf0f511d06a73a860bc0cef24e50c3b0fd51d9a58",
+            "size": 3344
+          }
+        },
+        {
+          "name": "fourth-640-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-640-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-640",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 4,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716,
+              3.792
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-640-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.7825
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716,
+            3.792
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-640-preserve\\native\\execution.json",
+            "sha256": "5ac16e4c2fc8b5acac587d1227ca7a709b1d9ee38b7a0b93951e7b0302c9b333",
+            "size": 3347
+          }
+        },
+        {
+          "name": "fourth-720-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-720-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-720",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 2,
+            "window_spikes": [
+              3.716,
+              3.8345
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-720-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.8225
+          ],
+          "actual_probe_spike_times": [
+            3.716,
+            3.8345
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-720-reset\\native\\execution.json",
+            "sha256": "76f48e6d810b5dfc0e38d5c13e30be9db8cb9edacc335d06a60c7071875381d8",
+            "size": 3344
+          }
+        },
+        {
+          "name": "fourth-720-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-720-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-720",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 4,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716,
+              3.8345
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-720-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.8225
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716,
+            3.8345
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-720-preserve\\native\\execution.json",
+            "sha256": "773ca65eba017d0dfb51595ffa375524ab0935c1b5da8f203a47e85377cf8495",
+            "size": 3347
+          }
+        },
+        {
+          "name": "fourth-800-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-800-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-800",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-800-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.8625
+          ],
+          "actual_probe_spike_times": [
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-800-reset\\native\\execution.json",
+            "sha256": "39e8b64a9e319ce6b51970a7e4a87395f26565d435fbf6cdf1df73247b8f0d45",
+            "size": 3344
+          }
+        },
+        {
+          "name": "fourth-800-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-800-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-800",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 3,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-800-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.8625
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-800-preserve\\native\\execution.json",
+            "sha256": "d7280a6fe41dce0336cbccf9475c0357dade9ae422a7c67f4144aafcfef1d266",
+            "size": 3347
+          }
+        },
+        {
+          "name": "fourth-880-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-880-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-880",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-880-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.9025
+          ],
+          "actual_probe_spike_times": [
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-880-reset\\native\\execution.json",
+            "sha256": "3f2590d17eddda4363c60fe650870ee2760c594be4666b69b934cf9be32bb26e",
+            "size": 3344
+          }
+        },
+        {
+          "name": "fourth-880-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-880-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-880",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 3,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-880-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.9025
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-880-preserve\\native\\execution.json",
+            "sha256": "9b8add7b491f3ce6901b08163268fa13c4f64bb872cc02f2abce1e4fe4775a7f",
+            "size": 3347
+          }
+        },
+        {
+          "name": "fourth-1040-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1040-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1040",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1040-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.9825
+          ],
+          "actual_probe_spike_times": [
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-1040-reset\\native\\execution.json",
+            "sha256": "427561a58fc0ea52b6b9a478735e71a30e419c976c1264ad3483dd3a0e6e95ea",
+            "size": 3345
+          }
+        },
+        {
+          "name": "fourth-1040-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1040-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1040",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 3,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1040-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            3.9825
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-1040-preserve\\native\\execution.json",
+            "sha256": "9862a7fb42b43b11a1e752172b628dd97a7b658af1cc4147c9d354267ae3d655",
+            "size": 3348
+          }
+        },
+        {
+          "name": "fourth-1120-reset",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1120-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1120",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1120-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 0,
+            "TN": 4,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.625,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.42857142857142855
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            4.0225
+          ],
+          "actual_probe_spike_times": [
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-1120-reset\\native\\execution.json",
+            "sha256": "4d0780251a95edb7a78c73df1f187fa5d08085b361cb528b2acb76e67b550a6e",
+            "size": 3345
+          }
+        },
+        {
+          "name": "fourth-1120-preserve",
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1120-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1120",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 3,
+            "window_spikes": [
+              3.4685,
+              3.552,
+              3.716
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win8-20261130-fourth-1120-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 2,
+            "window_spikes": [
+              4.853,
+              5.097
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "actual_probe_stimulus_times": [
+            3.4625,
+            3.5425,
+            3.7025,
+            4.0225
+          ],
+          "actual_probe_spike_times": [
+            3.4685,
+            3.552,
+            3.716
+          ],
+          "source_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-fourth-history-win8-20261130-fourth-1120-preserve\\native\\execution.json",
+            "sha256": "b1af7b0aa6138bf8cb0c45684d176e2cf8041698c6cdb2dd3a02b93b94944dc4",
+            "size": 3348
+          }
+        }
+      ],
+      "all14_changed_probes_FP": true,
+      "all14_final_positive_controls_TP": true
+    },
+    "14": {
+      "native_conditions": 14,
+      "reused_960_tick_references": 2,
+      "completed_native": true,
+      "completed_UTC": "2026-11-30T15:42:37.079316+00:00",
+      "common_history_analysis": "completed; all14 preserved",
+      "job": "classic-nsgen-cap32-win14-fourth-analysis-primary-20261130",
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\ClassicNsGen-cap32-fourth-history-14-native-conditions-Win14-primary-20261130.json",
+        "sha256": "f918b46322f661971af4bebb8f416ea53cfbf2b471489a926ac9a37ee184a2e0",
+        "size": 1214
+      },
+      "rows": [
+        {
+          "tick": 560,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-560",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.754
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.28000000000000025
+            ],
+            "cutoff_relative_seconds": 0.28000000000000025,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 580,
+            "observed_prefix_samples": 580,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 560,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-560",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.715
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-560-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.28000000000000025
+            ],
+            "cutoff_relative_seconds": 0.28000000000000025,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 580,
+            "observed_prefix_samples": 580,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 640,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-640",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 0,
+            "window_spikes": [],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TN"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3200000000000003
+            ],
+            "cutoff_relative_seconds": 0.3200000000000003,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 660,
+            "observed_prefix_samples": 660,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 640,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 0,
+            "TN": 1,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.25,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.8571428571428571
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-640",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.715
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-640-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3200000000000003
+            ],
+            "cutoff_relative_seconds": 0.3200000000000003,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 660,
+            "observed_prefix_samples": 660,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 720,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-720",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 0,
+            "window_spikes": [],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TN"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3599999999999999
+            ],
+            "cutoff_relative_seconds": 0.3599999999999999,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 740,
+            "observed_prefix_samples": 740,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 720,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-720",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.715
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-720-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3599999999999999
+            ],
+            "cutoff_relative_seconds": 0.3599999999999999,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 740,
+            "observed_prefix_samples": 740,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 800,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-800",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 0,
+            "window_spikes": [],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TN"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3999999999999999
+            ],
+            "cutoff_relative_seconds": 0.3999999999999999,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 820,
+            "observed_prefix_samples": 820,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 800,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-800",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.715
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-800-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.3999999999999999
+            ],
+            "cutoff_relative_seconds": 0.3999999999999999,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 820,
+            "observed_prefix_samples": 820,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 880,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-880",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.9155
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.43999999999999995
+            ],
+            "cutoff_relative_seconds": 0.43999999999999995,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 900,
+            "observed_prefix_samples": 900,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 880,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-880",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 2,
+            "window_spikes": [
+              3.715,
+              3.9155
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-880-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.43999999999999995
+            ],
+            "cutoff_relative_seconds": 0.43999999999999995,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 900,
+            "observed_prefix_samples": 900,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 1040,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1040",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.9965
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.52
+            ],
+            "cutoff_relative_seconds": 0.48,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 980,
+            "observed_prefix_samples": 980,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 1040,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1040",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 2,
+            "window_spikes": [
+              3.715,
+              3.9965
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1040-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.52
+            ],
+            "cutoff_relative_seconds": 0.48,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 980,
+            "observed_prefix_samples": 980,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 1120,
+          "reset_policy": "reset_per_trial",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-reset/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1120",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 0,
+            "window_spikes": [],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TN"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-reset/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "reset_per_trial",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.3365
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-reset/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-reset/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.56
+            ],
+            "cutoff_relative_seconds": 0.48,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 980,
+            "observed_prefix_samples": 980,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [],
+            "observed_spikes_before_cutoff": [],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "tick": 1120,
+          "reset_policy": "preserve_neuron_dynamics",
+          "comparable": true,
+          "counts": {
+            "TP": 1,
+            "FP": 5,
+            "FN": 0,
+            "TN": 2,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.375,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.7142857142857143
+          },
+          "probe": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-preserve/rotation-3/position-5",
+            "sample_id": "fourth-history-tick-1120",
+            "label": "foil",
+            "presentation_index": 5,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 3.4625,
+            "response_end": 4.1425,
+            "spike_count": 1,
+            "window_spikes": [
+              3.715
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "FP"
+          },
+          "positive_control": {
+            "trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-preserve/rotation-3/position-7",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 7,
+            "reset_policy": "preserve_neuron_dynamics",
+            "response_begin": 4.8435,
+            "response_end": 7.324,
+            "spike_count": 1,
+            "window_spikes": [
+              5.336
+            ],
+            "early_spikes": [],
+            "late_spikes": [],
+            "classification": "TP"
+          },
+          "prefix": {
+            "kind": "timelearner_fourth_probe_prefix_comparison",
+            "schema_version": 1,
+            "source_trial_id": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-short-r3-preserve/rotation-3/position-5",
+            "observed_trial_id": "classic-nsgen-fourth-history-win14-20261130-fourth-1120-preserve/rotation-3/position-5",
+            "actual_fourth_relative_seconds": [
+              0.48,
+              0.56
+            ],
+            "cutoff_relative_seconds": 0.48,
+            "cutoff_sample_excluded": true,
+            "source_prefix_samples": 980,
+            "observed_prefix_samples": 980,
+            "absolute_tolerance": 1e-12,
+            "maximum_absolute_differences": {
+              "signals": 0.0,
+              "sample_times": 0.0,
+              "recorded_histories": 0.0,
+              "spike_times": 0.0
+            },
+            "recorded_signal_and_event_prefix_preserved": true,
+            "difference_reasons": [],
+            "source_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "observed_spikes_before_cutoff": [
+              0.25249999999999995
+            ],
+            "full_observations_retained": true,
+            "pre_window_recorded_history_compared": true,
+            "hidden_state_equality_claimed": false,
+            "classification_recomputed_from_prefix": false,
+            "scientific_verdict": null
+          }
+        }
+      ],
+      "independent_reader_pending": true
+    }
+  },
+  "windows_hidden_controller": {
+    "14": {
+      "result": {
+        "windowless_launcher": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "own_console_window_before": 0,
+        "no_native_model_calls": true,
+        "target": {
+          "pid": 25540,
+          "creation_filetime": "134405201331457938",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "was_visible": true,
+          "window_hidden": true,
+          "process_still_running": true,
+          "no_process_terminated": true
+        },
+        "own_console_window_after": 0
+      },
+      "log": "",
+      "progress.json": {
+        "UTC": "2026-11-30T14:21:21.127080+00:00",
+        "running_study": "classic-nsgen-cap32-robustness-win14-20261130-r3-cadence-long-r6-reset",
+        "case_index": 13,
+        "declared_cases": 33
+      }
+    },
+    "8": {
+      "result": {
+        "windowless_launcher": "C:\\Python313\\pythonw.exe",
+        "own_console_window_before": 0,
+        "no_native_model_calls": true,
+        "own_console_window_after": 0
+      },
+      "log": ""
+    }
+  },
+  "pending": [
+    "Independent read of both fourth-history archives; full per-probe classifications and final positive controls.",
+    "Determine measured C contexts and residuals per logical group; final selected C0 is not evidence of absent C interventions.",
+    "Remainder of visual QA and DOCX revision6; no claim that current caches are publication ready.",
+    "Remaining plan stages1–12 and full mode/physics matrix; N1/Rs C-On science not yet run.",
+    "Independent restore of both now published C-On complete primary bundles; complete visual review of the now rendered figures.",
+    "Actual per-context search allocation analysis before any broader statement about C-trim; explore explicit candidate-budget control without changing captured references or tolerances."
+  ],
+  "mechanism_Ns_1_to_32": {
+    "native_probes_reaudited": 12,
+    "numerical_refusals_at_64": 2,
+    "refusals_are_not_physical_infeasibility": true,
+    "measured_Ns": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "actual_input_and_time_samples_equal": true,
+    "single_factor_jobs_verified": true,
+    "closed_figure_cache": "Y:/Nmsdk-StructTrainExpData/cache/timelearner/Gen-Ns-one-to32-independent-analysis4-20261130/index.html",
+    "png": 14,
+    "svg": 14,
+    "manually_inspected_png": [
+      "classic-one-to32-normalized.png",
+      "branch-one-to32-normalized.png",
+      "classic-Ns32.png",
+      "branch-Ns32.png"
+    ],
+    "visual_acceptance_complete": false,
+    "catalogue": {
+      "relative": "experiments/2026-11-30/Gen-Ns1-to32-independent-analysis4-20261130.json",
+      "size": 1603,
+      "sha256": "1bb52d1f1e5075608f59f86d103b39e581fd870e13084c192344f17f5df7d430"
+    },
+    "peak_assignment_validity_not_promoted": true
+  },
+  "disk2tb_offload": {
+    "completed": true,
+    "job": "M40-closed-ClassicNs-geometry2-to-Data2-20261130-r2",
+    "source_removed_only_after_byte_verified_archive_and_restore": true,
+    "source_bytes": 862069126,
+    "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/retained/timelearner/M40-ClassicNsGen-geometry2-20261130/bundle",
+    "canonical_archive_unchanged": true,
+    "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+    "resource_ledger_capacity_not_bypassed": true
+  },
+  "fleet": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-11-30T16:01:01.683647+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "native_computation",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 1,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:01:04.364430+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 20.91020910209102,
+            "used_logical_cores": 1.6728167281672817,
+            "sample_seconds": 1.0013898629695177,
+            "load_average": [
+              1.92919921875,
+              1.7822265625,
+              1.7451171875
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 28651622400
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 3470700544,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [
+            {
+              "pid": 1811017,
+              "name": "NeuroModelerConsole",
+              "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+              "role": "native",
+              "start_identity": "562150477",
+              "cpu_seconds": 2825.93,
+              "resident_bytes": 436518912,
+              "single_core_percent": 105.85287900325109
+            }
+          ],
+          "live_recorded_controllers": [
+            {
+              "directory": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4",
+              "pid": 1094542,
+              "progress": null
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.3967331999992894
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:01:03.134342+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 8.861788617886178,
+            "used_logical_cores": 1.0634146341463415,
+            "sample_seconds": 1.0002189874649048,
+            "load_average": [
+              1.1484375,
+              1.0849609375,
+              1.0927734375
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45069217792
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 19448696832,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.3524871000008716
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:00:59.463873+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 9.062170706006322,
+            "used_logical_cores": 1.4499473129610114,
+            "sample_seconds": 1.8495186001528054,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 17610280960
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 872065925120,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.1340173999997205
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:01:03.454220+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 11.512134411947729,
+            "used_logical_cores": 1.8419415059116366,
+            "sample_seconds": 1.2739581998903304,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 23898562560
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 459478204416,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.9567319999987376
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:01:02.745621+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 10.7696726019529,
+            "used_logical_cores": 3.446295232624928,
+            "sample_seconds": 1.0014856224879622,
+            "load_average": [
+              1.6611328125,
+              2.16015625,
+              2.46826171875
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 35943665664
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 123413950464,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.8880589000000327
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:01:03.177827+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 15.960099750623442,
+            "used_logical_cores": 0.6384039900249376,
+            "sample_seconds": 1.0014736070297658,
+            "load_average": [
+              0.7587890625,
+              1.01708984375,
+              1.09423828125
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 17139015680
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 168294846464,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.3775989999994636
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
+  },
+  "failed_attempts_preserved": [
+    {
+      "scope": "C-On conversion metadata controller",
+      "reason": "held sole resource slot before Native runner reservation",
+      "resolution": "fresh r2 attempt releases metadata reservation before production Native reservation; no Train repeated"
+    },
+    {
+      "scope": "C-On complete primary archive declaration",
+      "reason": "duplicate read reservation for Python source also included in archive roots",
+      "resolution": "fresh r2 uses production coalesce_resource_requests; no model run repeated"
+    },
+    {
+      "scope": "Win14 matrix independent reader4 first attempt",
+      "reason": "watchdog interruption; original condition not retained, not a proven primary-data or Git mismatch",
+      "resolution": "fresh r2 reuses closed restore with full byte verification and explicit watchdog diagnostics"
+    },
+    {
+      "scope": "C-On figure publication12",
+      "reason": "Worker had no declared disk2tb reservation database; figure rendering completed.",
+      "resolution": "Published existing complete figures in M40 archive without creating or bypassing a volume ledger."
+    },
+    {
+      "scope": "C-On figure publication17",
+      "reason": "Immediate metadata identity read of a newly copied CIFS cache file was unstable.",
+      "resolution": "New publication checked already rendered image hashes, archived them and verified new cache copies against known source SHA through bounded settled reads. No Native or figure rerun."
+    },
+    {
+      "scope": "Win8 full33-condition gallery",
+      "reason": "283 exceeds production renderer limit256.",
+      "resolution": "Fresh attempt predeclares two batches256 cadence observations and27 new-foil observations; full condition set retained."
+    }
+  ],
+  "Elder_saved_Classic_Rs_pair": {
+    "execution": "completed",
+    "same_matrix": true,
+    "new_cold_Train_claimed": false,
+    "training_outcome_not_reclassified": true,
+    "recognition": {
+      "terminal.json": {
+        "execution": "completed",
+        "cases": 2,
+        "result": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/result.json",
+          "sha256": "9b3479643c3e1dedf1a3325a10456b28691070be43d1aa5552f178baf4c983d6",
+          "size": 44664
+        },
+        "external_primaries": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4",
+        "UTC": "2026-11-30T16:06:15.519663+00:00",
+        "scientific_verdict": null
+      },
+      "cases": [
+        {
+          "case": "candidate-Classic-Rs",
+          "original_training_outcome": "budget_exhausted",
+          "phases": [
+            {
+              "phase": "baseline",
+              "execution": "completed",
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 1,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 0.0,
+                "foil_response_rate": 0.0
+              },
+              "model_revision": "b1257b5e423d6654dec2af0a22ad953fc8f37f2c6db8c96a26c461c7eaca2a7e",
+              "threshold": 100.0,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-baseline/native/execution.json",
+                "sha256": "33d8df624f7d8a46cbd87a09b8317aabc9b50ba2532cbb41cd97f8c8d9df99fd",
+                "size": 3383
+              }
+            },
+            {
+              "phase": "threshold"
+            },
+            {
+              "phase": "confirmation",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+              "threshold": 0.025281886382090682,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-confirmation/native/execution.json",
+                "sha256": "db1547a03afd6a7177e297d5d765f164a3cc524e40593eaa4273919c95470e27",
+                "size": 3387
+              }
+            },
+            {
+              "phase": "frozen-test",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+              "threshold": 0.025281886382090682,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test/native/execution.json",
+                "sha256": "726e981ef394ad0fc56b08556d16e091d16d99d91879ace3c3a86d436c315b24",
+                "size": 3386
+              }
+            }
+          ]
+        },
+        {
+          "case": "baseline-Classic-Rs",
+          "original_training_outcome": "budget_exhausted",
+          "phases": [
+            {
+              "phase": "baseline",
+              "execution": "completed",
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 1,
+                "TN": 7,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 0.0,
+                "foil_response_rate": 0.0
+              },
+              "model_revision": "826375db0c9213096da360081ac25359d9aea241a210f886ac9310efd442b1ad",
+              "threshold": 100.0,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-baseline/native/execution.json",
+                "sha256": "50838fb7c39c9952cc87722ff378991105850517b373e7cad8b70f3b98ac1fb3",
+                "size": 3382
+              }
+            },
+            {
+              "phase": "threshold"
+            },
+            {
+              "phase": "confirmation",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+              "threshold": 0.014648689129358891,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-confirmation/native/execution.json",
+                "sha256": "0469606aa3f4a81aae7cea86b5d5e2bfbacf53a3b918608f5f41e90b7c28c763",
+                "size": 3386
+              }
+            },
+            {
+              "phase": "frozen-test",
+              "execution": "completed",
+              "counts": {
+                "TP": 1,
+                "FP": 1,
+                "FN": 0,
+                "TN": 6,
+                "targets": 1,
+                "foils": 7,
+                "target_trials_with_outside_spikes": 0,
+                "accuracy": 0.875,
+                "target_hit_rate": 1.0,
+                "foil_response_rate": 0.14285714285714285
+              },
+              "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+              "threshold": 0.014648689129358891,
+              "native_execution": {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test/native/execution.json",
+                "sha256": "df0ce7c68b33b3d8c69e6744a80838661499b25b3b9a5400eeba7d5a7648da34",
+                "size": 3385
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "actual_physics_and_timing": {
+      "cases": [
+        {
+          "case": "candidate-Classic-Rs",
+          "parameters": [
+            {
+              "length": 241,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            {
+              "length": 201,
+              "resistance": 8090169.943749473,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+          "threshold": 0.025281886382090682,
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "target_stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "target_spike_times": [
+            0.493
+          ],
+          "target_first_event_minus_last_input": 0.0030000000000000027,
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test",
+            "source_model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.493
+                ],
+                "spike_times_from_last_input": [
+                  0.0030000000000000027
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  0.493
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.4945
+                ],
+                "spike_times_from_last_input": [
+                  0.0015000000000000568
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  12.4945
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_with_at_or_after_last_output": [
+              "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-candidate-Classic-Rs-frozen-test-0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "source_execution": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/candidate-Classic-Rs-frozen-test/native/execution.json",
+            "sha256": "726e981ef394ad0fc56b08556d16e091d16d99d91879ace3c3a86d436c315b24",
+            "size": 3386
+          }
+        },
+        {
+          "case": "baseline-Classic-Rs",
+          "parameters": [
+            {
+              "length": 238,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 198,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            },
+            {
+              "length": 1,
+              "resistance": 86000000,
+              "synapses": 1
+            }
+          ],
+          "model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+          "threshold": 0.014648689129358891,
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "target_stimulus_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "target_spike_times": [
+            0.4935
+          ],
+          "target_first_event_minus_last_input": 0.003500000000000003,
+          "timing": {
+            "kind": "timelearner_actual_trial_event_timing",
+            "schema_version": 1,
+            "source_run_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test",
+            "source_model_revision": "2312e042a75c7eb13b047d9d224948472ac2e6cbc923a0066e92db3e7a6dea92",
+            "declared_criterion": {
+              "anchor": "onset",
+              "begin_offset": 0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "declared_counts": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 0,
+              "TN": 6,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.14285714285714285
+            },
+            "source_classifications_unchanged": true,
+            "full_declared_trial_set": true,
+            "trials": [
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TP",
+                "first_actual_input": 0.01,
+                "last_actual_input": 0.49,
+                "native_spike_times": [
+                  0.4935
+                ],
+                "spike_times_from_last_input": [
+                  0.003500000000000003
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  0.4935
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 2.0105,
+                "last_actual_input": 2.4905,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 4.011,
+                "last_actual_input": 4.491,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 6.0115,
+                "last_actual_input": 6.4915,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 8.012,
+                "last_actual_input": 8.492,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 10.0125,
+                "last_actual_input": 10.4925,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "FP",
+                "first_actual_input": 12.013,
+                "last_actual_input": 12.493,
+                "native_spike_times": [
+                  12.496
+                ],
+                "spike_times_from_last_input": [
+                  0.0030000000000001137
+                ],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [
+                  12.496
+                ],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 1,
+                "timing_verdict": null
+              },
+              {
+                "trial_id": "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "declared_classification": "TN",
+                "first_actual_input": 14.0135,
+                "last_actual_input": 14.4935,
+                "native_spike_times": [],
+                "spike_times_from_last_input": [],
+                "spikes_before_last_input": [],
+                "spikes_at_or_after_last_input": [],
+                "before_last_input_count": 0,
+                "at_or_after_last_input_count": 0,
+                "timing_verdict": null
+              }
+            ],
+            "target_trials_with_before_last_output": [],
+            "target_trials_with_at_or_after_last_output": [
+              "Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4-baseline-Classic-Rs-frozen-test-0"
+            ],
+            "target_trials_without_output": [],
+            "timing_scope": "actual_events_relative_to_last_recorded_input; necessary condition only, no inferred latency limit",
+            "native_execution_attested": false,
+            "new_response_criterion": false,
+            "scientific_verdict": null
+          },
+          "source_execution": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/baseline-Classic-Rs-frozen-test/native/execution.json",
+            "sha256": "df0ce7c68b33b3d8c69e6744a80838661499b25b3b9a5400eeba7d5a7648da34",
+            "size": 3385
+          }
+        }
+      ],
+      "new_Native_calls": 0,
+      "source_request": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4/request.json",
+        "sha256": "9ad53844a5234f831c0de0a19e56ebeb0a46f02414a1c4917c58b3277f05085c",
+        "size": 1395
+      },
+      "runtime": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
+      "runtime_sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f",
+      "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
+      "source_Train_evidence_not_reclassified": true
+    },
+    "full_Test_primary_archive": {
+      "job": "Elder-ClassicRs-pair-actual-Test-primary-20261130",
+      "state": "published; independent restore pending",
+      "catalogue": {
+        "relative": "experiments/2026-11-30/Elder-ClassicRs-pair-actual-Test-primary-20261130.json",
+        "sha256": "b5a37572fdfbbcf28d89ca5432de42b8eb36c6ec55b06fa205065698addeff57",
+        "size": 3481
+      },
+      "original_Train_primary_closure_not_claimed": true
+    },
+    "causal_necessity_of_fourth_pulse_not_proved": true,
+    "order_ITI_robustness_not_proved": true,
+    "all_patterns_Soma_LT_gallery_pending": true,
+    "figure_job": {
+      "job": "Elder-ClassicRs-pair-Soma-LT-report-20261130",
+      "state": "dispatched",
+      "observations": 16,
+      "source_primary_member_prefix": "source-2",
+      "matplotlib_preflight": "3.10.9 / Agg / Python3.10.12; actual Elder environment verified",
+      "new_native_calls": 0
+    }
+  },
+  "latest_fleet": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-11-30T16:18:12.187675+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:14.122037+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 8.69033047735618,
+            "used_logical_cores": 0.6952264381884945,
+            "sample_seconds": 1.0012304363772273,
+            "load_average": [
+              1.30810546875,
+              1.11083984375,
+              1.27587890625
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 29395132416
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 3470516224,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.3971015000024636
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:13.026517+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 8.868999186330349,
+            "used_logical_cores": 1.0642799023596419,
+            "sample_seconds": 1.0002095587551594,
+            "load_average": [
+              1.14111328125,
+              1.0908203125,
+              1.0751953125
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45076619264
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 19429789696,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.4856666999985464
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:09.930675+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 12.098930481283423,
+            "used_logical_cores": 1.9358288770053478,
+            "sample_seconds": 1.846022800076753,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 17067151360
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 872036392960,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 4.902601599998889
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "live_controller_or_analysis",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:13.905697+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 18.04123711340206,
+            "used_logical_cores": 2.88659793814433,
+            "sample_seconds": 1.302493799943477,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 23298387968
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 458507739136,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [
+            {
+              "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-nsgen-all33-Soma-LT-gallery-win8-20261130-r2",
+              "pid": 10628,
+              "progress": {
+                "phase": "LT-figures",
+                "completed_conditions": 3,
+                "declared_conditions": 33,
+                "full_soma_trials": 283
+              }
+            }
+          ],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 3.6888795999984723
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:12.576508+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 7.288965715932008,
+            "used_logical_cores": 2.3324690290982426,
+            "sample_seconds": 1.0009424732998013,
+            "load_average": [
+              3.70849609375,
+              2.541015625,
+              2.38818359375
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 36032241664
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 123401400320,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.9735952000010002
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-11-30T16:18:12.936043+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 17.456359102244388,
+            "used_logical_cores": 0.6982543640897755,
+            "sample_seconds": 1.000800035893917,
+            "load_average": [
+              0.90380859375,
+              0.86279296875,
+              0.9521484375
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 17142972416
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 168294793216,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.39361640000061
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
+  },
+  "next_scientific_priority": "Saved Classic/Rs models with1FP: validate role of fourth impulse and order/ITI with frozen thresholds; distinguish replay from new cold learning. Complete current primary publication and plots without recalculating finished observations."
+}

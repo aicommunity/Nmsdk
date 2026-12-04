@@ -1,0 +1,216 @@
+{
+  "kind": "timelearner_final_scientific_finite_block_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-04T21:17:06.575841+00:00",
+  "composition": "FinalScientificMatrixComposition-20261204.json",
+  "cold_logical_conditions": 10,
+  "launched_cold_logical_conditions": 10,
+  "SymInh_cases": [
+    {
+      "job": "M40-final-Classic-Ns-SymInh-cold-20261204-r1",
+      "state": "MainPID=0\nResult=success\nActiveState=inactive\n",
+      "terminal": {
+        "Native_execution": "completed",
+        "all_Native_groups_closed": true,
+        "condition_id": "S-Classic-Ns-SymInhC1e9-M4-2000",
+        "execution": "completed",
+        "full_history_audit_complete": false,
+        "new_Train": 1,
+        "physical_snapshots": 1,
+        "recognition_complete": false,
+        "runtime_provenance": "loaded_files_captured",
+        "scientific_verdict": null
+      },
+      "failure": null,
+      "native_execution": {
+        "execution": "completed",
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false,
+        "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+        "model_time_begin": 0,
+        "model_time_end": 1166.7905,
+        "model_ticks": 2333581,
+        "package_path": "train_stopped_state.json"
+      },
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-SymInh-cold-20261204-r1/train/native/execution.json",
+        "size": 407652,
+        "sha256": "ad69f8ea9b5b19ada7c5bd00d04169742d03ee7a8a68d297c731f4f7d58ec37a"
+      }
+    },
+    {
+      "job": "M40-final-Classic-Rs-SymInh-cold-20261204-r1",
+      "state": "MainPID=0\nResult=success\nActiveState=inactive\n",
+      "terminal": {
+        "Native_execution": "completed",
+        "all_Native_groups_closed": true,
+        "condition_id": "S-Classic-Rs-SymInhC1e9-M4-2000",
+        "execution": "completed",
+        "full_history_audit_complete": false,
+        "new_Train": 1,
+        "physical_snapshots": 1,
+        "recognition_complete": false,
+        "runtime_provenance": "loaded_files_captured",
+        "scientific_verdict": null
+      },
+      "failure": null,
+      "native_execution": {
+        "execution": "completed",
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "c119243d2714cb5176ae8742689070e6c296a1babbc7334a1047d62f3ca93140",
+        "model_time_begin": 0,
+        "model_time_end": 345.7235,
+        "model_ticks": 691447,
+        "package_path": "train_stopped_state.json"
+      },
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Rs-SymInh-cold-20261204-r1/train/native/execution.json",
+        "size": 123320,
+        "sha256": "028b0ae8b597751c85db1aa18a3f5d60d26b48c453bf9d21074f629b8302a774"
+      }
+    },
+    {
+      "job": "M40-final-Branch-Rs-SymInh-cold-20261204-r1",
+      "state": "MainPID=0\nResult=success\nActiveState=inactive\n",
+      "terminal": {
+        "Native_execution": "completed",
+        "all_Native_groups_closed": true,
+        "condition_id": "S-Branch-Rs-SymInhC1e9-M4-2000",
+        "execution": "completed",
+        "full_history_audit_complete": false,
+        "new_Train": 1,
+        "physical_snapshots": 1,
+        "recognition_complete": false,
+        "runtime_provenance": "loaded_files_captured",
+        "scientific_verdict": null
+      },
+      "failure": null,
+      "native_execution": {
+        "execution": "completed",
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false,
+        "model_revision": "24b90f441aa5e47437ee88ed86b867729be94b414e280734f4c15efb6735aef4",
+        "model_time_begin": 0,
+        "model_time_end": 669.8415,
+        "model_ticks": 1339683,
+        "package_path": "train_stopped_state.json"
+      },
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Rs-SymInh-cold-20261204-r1/train/native/execution.json",
+        "size": 235571,
+        "sha256": "4fe6935ef90a6d0126678913f112f584b3d2a45287dc8824560712e04ad50915"
+      }
+    },
+    {
+      "job": "Jump12-final-Branch-Ns-SymInh-cold-20261204-r1",
+      "state": "Native completed/captured/closed; original controller failed during post-Native SMB strict metadata capture",
+      "terminal": null,
+      "failure": {
+        "reason": "file changed during provenance capture after Native completed",
+        "source": "Original controller failure retained; new full history audit accepted without repeated Train"
+      },
+      "native_execution": {
+        "native_process_execution": "completed",
+        "native_provenance": "loaded_files_captured",
+        "all_Native_processes_closed": true,
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "234c00196bcdc2ec9c78ba1f047b864fbc49759fdbc84d853c658905b1a68025"
+      },
+      "full_history_acceptance": "FinalSymInhFullHistoryAcceptance-20261204.json"
+    }
+  ],
+  "Fast3_Ns_launches": [
+    {
+      "job": "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+      "condition": "S-Classic-Ns-Fast3-M4-2000",
+      "launch": {
+        "control_commit": "bf3a3ce144293994acbcf635d5b54cf971dd2abd",
+        "request_sha256": "8d620ccf10a0e6f9f660c214917240e42ef9eb2c40c846605c1fdb256131dd8f",
+        "unit": "tl-M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+        "state": "MainPID=374861\nActiveState=active\nSubState=running\nInvocationID=c6b0d9467c344d91b4124756c6bcc8a8\n"
+      },
+      "job_sha256": "5a9dce2dc49bb54eaafdd48872c53dae655ca26d9f37e0df5b45b23bd2825bdd"
+    },
+    {
+      "job": "M40-final-Branch-Ns-Fast3-cold-20261204-r1",
+      "condition": "S-Branch-Ns-Fast3-M4-2000",
+      "launch": {
+        "control_commit": "e8978685ec80441af3f64bcab915e9dfebda1ab4",
+        "request_sha256": "3116ddb14b868b39d2b364a65a23c54d15e12594ed78808b3aa4530614b2e798",
+        "unit": "tl-M40-final-Branch-Ns-Fast3-cold-20261204-r1",
+        "state": "MainPID=375091\nActiveState=active\nSubState=running\nInvocationID=2cc9d5d4f5ff4d53ab8a24deccab2d4c\n"
+      },
+      "job_sha256": "cdc8ef506f93a134b1c3011c68d03557b1e294ec38c1655f8e1a3c6be5c78012"
+    }
+  ],
+  "unstarted_conditions": "None: all ten finite cold conditions started. Remaining actual Trains, Test/calibration, primary closure, reports and original stage acceptance are still open.",
+  "first_full_history_acceptance": "FinalSymInhClassicRsFullHistoryAccepted-20261204.json",
+  "retained_Fast3_evaluation_credit": "RetainedFast3EvaluationAndVisualCredit-20261204.json",
+  "released_compute_workers": [
+    "Win14",
+    "Win8"
+  ],
+  "remaining": "Complete actual Native jobs and full history/data audits; actual-model calibration/frozen tests; source archives; readable temporal reports and selected QA; final documentation/no-ff integration. Whole original plan remains active.",
+  "whole_plan_complete": false,
+  "all_four_SymInh_full_history_acceptance": "FinalSymInhFullHistoryAcceptance-20261204.json",
+  "retained_Fast3_baseline_visual_credit": "RetainedFast3BaselineVisualCredit-20261204.json",
+  "additional_LT_launch": "FinalAdditionalLTColdLaunch-20261204.json",
+  "new_SymInh_frozen_evaluation": {
+    "job": "Jump12-final-ClassicRs-SymInh-DATA4-frozen8-20261204-r2",
+    "launch": {
+      "control_commit": "9208bbe987540d658063e24158987e45236aa144",
+      "request_sha256": "3886a097a8db01685bdd3ef6e176bc85843f65a39f5e9fea8d9198d4f08404d1",
+      "unit": "tl-Jump12-final-ClassicRs-SymInh-DATA4-frozen8-20261204-r2",
+      "state": "MainPID=1758361\nActiveState=active\nSubState=running\nInvocationID=42b90523c08348b59965121013333171\n"
+    },
+    "status": "completed actual baseline8+confirmation8+Test8,1TP/4FP/0FN/3TN, one target event13ms after last input; full source/history bound; archive and independent reader pending",
+    "source_model_revision": "c119243d2714cb5176ae8742689070e6c296a1babbc7334a1047d62f3ca93140",
+    "source_training_outcome": "invalid_observation",
+    "new_Train": false,
+    "result": "FinalSymInhRsActualRecognition-20261204.json"
+  },
+  "new_SymInh_Rs_actual_recognition": "FinalSymInhRsActualRecognition-20261204.json",
+  "next_evaluation_launch": {
+    "control_commit": "0a6514faa9e348d6af74b9cd2db8330bf7a29270",
+    "request_sha256": "492d6e1f2cf90506235ef00b6835952a35de6a387c6860fcc00236c0695e2de2",
+    "unit": "tl-Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1",
+    "state": "MainPID=1987660\nActiveState=active\nSubState=running\nInvocationID=302eaba7b0724c68864bf786f7efd672\n"
+  },
+  "first_new_evaluation_primary_launch": {
+    "control_commit": "3cf6c2a328092e98c053c48c374ed1d0c5b14a37",
+    "request_sha256": "51bef0ab1f714ce458a9eba0e3ac03cd0a1c8aab5d68bfadae095394ae42807a",
+    "unit": "tl-Jump12-final-ClassicRs-SymInh-DATA4-primary-20261204-r1",
+    "state": "MainPID=1973930\nActiveState=active\nSubState=running\nInvocationID=fcacd2fd5ced49ec9064078f648b8ca7\n"
+  },
+  "followup_actual_state": "FinalScientificFollowupQueues-20261204.json",
+  "first_new_evaluation_independent_visual_acceptance": "FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+  "new_SymInh_ClassicNs_and_BranchRs_independent_visual_acceptance": "FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+  "last_SymInh_BranchNs_evaluation_followup": {
+    "previous_attempt": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r1",
+    "previous_execution": "timeout",
+    "previous_complete_observation_files": 6,
+    "previous_runtime_provenance": "incomplete_loaded_files",
+    "previous_verdict": null,
+    "all_previous_Native_processes_closed": true,
+    "next_attempt": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2",
+    "dispatch": {
+      "control_commit": "e91fab333565b5ca92a531a3c3c53995b969ab13",
+      "request_sha256": "9027cfc7195d08fff639a3ce138e61b66e33f373a177acfbef7be2f4c9137809",
+      "unit": "tl-Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2",
+      "state": "MainPID=2428249\nActiveState=active\nSubState=running\nInvocationID=e04c089e685a4cb9810c4d99e629e309\n"
+    },
+    "maximum_phase_wall_seconds": 3600,
+    "maximum_controller_wall_seconds": 12000,
+    "unchanged_scientific_model_and_protocol": true,
+    "no_new_Train": true
+  },
+  "latest_LT_followup": "FinalAdditionalLTSecondHistoryAndThirdLaunch-20261204.json",
+  "assigned_cold_logical_conditions": 10,
+  "closed_native_cold_conditions": 6,
+  "remaining_unstarted_LT_conditions": [],
+  "second_LT_full_history_acceptance": "FinalAdditionalLTSecondHistoryAcceptance-20261204.json",
+  "full_cold_histories_accepted": 6,
+  "latest_finite_scientific_assignment": "FinalScientificTenthColdNativeAdmission-20261205.json"
+}

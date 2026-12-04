@@ -1,0 +1,37 @@
+{
+  "kind": "timelearner_native_test_gate",
+  "schema_version": 6,
+  "cooperative_runtime_capture": true,
+  "runtime_manifest": "REPLACE_WITH_ACTUAL_RUNTIME_MANIFEST.json",
+  "source_root": "REPLACE_WITH_ACTUAL_SOURCE_ROOT",
+  "expected_test_ids": [
+    "NativeInhibitionOwnership.ClassicRsBoth2000",
+    "NativeInhibitionOwnership.BranchRsBothFixedOverride2000",
+    "NativeInhibitionOwnership.BranchRsBothDefault2000",
+    "NativeInhibitionOwnership.BranchNsBoth2000",
+    "NativeInhibitionOwnership.BranchRsBoth20000",
+    "NativeInhibitionOwnership.BranchRsDelta1Priority2000",
+    "NativeInhibitionOwnership.BranchSharedBankConflictingPolicy",
+    "NativeInhibitionOwnership.MixedPolicyRoundtrip",
+    "NativeResistanceDomains.ClassicScaledInhibitionDomain",
+    "NativeResistanceDomains.BranchScaledInhibitionDomain",
+    "NativeModelBuilder.ClassicColdDeclaredInhibition",
+    "NativeModelBuilder.BranchColdDeclaredInhibition"
+  ],
+  "maximum_wall_seconds": 3600,
+  "asan_options": "",
+  "process_limits": {
+    "memory_bytes": 2147483648,
+    "tasks": 64
+  },
+  "data_inputs": [],
+  "artifact_directories": {
+    "TIMELEARNER_ARCHIVE_TEST_DIR": "artifact-0",
+    "TIMELEARNER_COMPAT_OUTPUT": "artifact-1",
+    "TIMELEARNER_IDENTITY_TEST_DIR": "artifact-2",
+    "TIMELEARNER_PROBE_OUTPUT": "artifact-3",
+    "TIMELEARNER_PROFILE_TEST_DIR": "artifact-4",
+    "TL_HOT_READOUT_DIR": "artifact-5",
+    "TL_LOADED_READOUT_DIR": "artifact-6"
+  }
+}

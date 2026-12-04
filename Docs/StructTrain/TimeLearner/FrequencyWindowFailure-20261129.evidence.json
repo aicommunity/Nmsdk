@@ -1,0 +1,161 @@
+{
+  "kind": "timelearner_frequency_window_failure_evidence",
+  "schema_version": 1,
+  "original_training_outcome": "invalid_model",
+  "interpreted_failure": "invalid_candidate_window_declaration_for_actual_reference_grid",
+  "original_execution": "completed",
+  "edits": 0,
+  "search_probes": 0,
+  "reference_complete": true,
+  "model_revision": "3535751ce51411472b103de86554cf184fb22520bd6c596311e45d313775e1cf",
+  "package": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-frequency-Classic-Branch-Rs-fr1516/candidate-Classic-Rs-20000Hz/native/train_stopped_state.json",
+    "bytes": 131576741,
+    "sha256": "2f5ebbfbbdc62367a407d9f39bf67066703cf00a01856b02028842411fcc65eb"
+  },
+  "full_production_data_audit": {
+    "completed": true,
+    "groups": 4,
+    "native_probes": 24,
+    "sampled_frames": 864024,
+    "all_geometries_valid": true,
+    "actual_reference_seeds_reconstructed": true,
+    "native_execution_reattested_by_data_auditor": false,
+    "new_Train": false,
+    "reference": {
+      "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-audit-status-fr1554.json",
+      "bytes": 9667,
+      "sha256": "14ca4bdebb0c587c678b124fecd4e36142db55feee56efb84142e1453fb66d93"
+    }
+  },
+  "arithmetic_diagnostics": [
+    {
+      "group": "group-000001.json",
+      "input_index": 0,
+      "measured_first_frame": 298,
+      "measured_last_frame": 298,
+      "proposed_first": 28,
+      "proposed_last": 36028,
+      "hard_first": 0,
+      "hard_last": 36000,
+      "diagnostic_only": true,
+      "reference_seed_from_verified_primary": true,
+      "native_seed_replay_attested": false,
+      "rejection": "candidate_window_outside_declared_envelope"
+    },
+    {
+      "group": "group-000002.json",
+      "input_index": 1,
+      "measured_first_frame": 1898,
+      "measured_last_frame": 1898,
+      "proposed_first": 28,
+      "proposed_last": 36028,
+      "hard_first": 0,
+      "hard_last": 36000,
+      "diagnostic_only": true,
+      "reference_seed_from_verified_primary": true,
+      "native_seed_replay_attested": false,
+      "rejection": "candidate_window_outside_declared_envelope"
+    },
+    {
+      "group": "group-000003.json",
+      "input_index": 2,
+      "measured_first_frame": 5098,
+      "measured_last_frame": 5098,
+      "proposed_first": 28,
+      "proposed_last": 36028,
+      "hard_first": 0,
+      "hard_last": 36000,
+      "diagnostic_only": true,
+      "reference_seed_from_verified_primary": true,
+      "native_seed_replay_attested": false,
+      "rejection": "candidate_window_outside_declared_envelope"
+    },
+    {
+      "group": "group-000004.json",
+      "input_index": 3,
+      "measured_first_frame": 9898,
+      "measured_last_frame": 9898,
+      "proposed_first": 28,
+      "proposed_last": 36028,
+      "hard_first": 0,
+      "hard_last": 36000,
+      "diagnostic_only": true,
+      "reference_seed_from_verified_primary": true,
+      "native_seed_replay_attested": false,
+      "rejection": "candidate_window_outside_declared_envelope"
+    }
+  ],
+  "new_policy": {
+    "id": "declared-native-envelope-window-v2",
+    "schema_version": 2,
+    "peak_selection_unchanged": true,
+    "original_v1_preserved": true,
+    "Pulse_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "SDK_source_root_commit": "b9778a948627173a8ac88a29e18f4041ae10a139",
+    "Windows_tests": {
+      "testsRun": 13,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "full_transport_tests": 7,
+      "arithmetic_tests": 6,
+      "reference": {
+        "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-win8-gates-status-fr1563.json",
+        "bytes": 6794,
+        "sha256": "8a78f9f7329ad6f13cf726e60dfc2a2a883e3e15a2311f55d9c17eaad2902d38"
+      }
+    },
+    "exact_source_files": 5278,
+    "source_proof": {
+      "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-win8-declared-source-status-fr1566.json",
+      "bytes": 3170,
+      "sha256": "95ec1fd6cea81b203b3e66b2f1c1e27039f1393f398725fe674578cf35528761"
+    },
+    "SDK_build": {
+      "attempt": 1569,
+      "compiler": "MSVC14.44.35207",
+      "VS": "2022 Community",
+      "actual_kernel_live_at_readback": true,
+      "reference": {
+        "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-win8-build-status-fr1571.json",
+        "bytes": 7563,
+        "sha256": "5b66e13688a23c83754579a08389497182deb8f25df6b8465c00673eca60c617"
+      },
+      "accepted": false
+    },
+    "native_Cpp_tests_complete": false,
+    "new_cold_training_complete": false,
+    "scientific_fix_verified": false
+  },
+  "source_window_1_job_unchanged": true,
+  "current_other_Trains_not_restarted": true,
+  "full_plan_accepted": false,
+  "scientific_verdict": null,
+  "final_execution_artifacts_check": {
+    "all_original_execution_artifact_names_and_bytes_verified": true,
+    "artifacts": 81,
+    "reference": {
+      "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-20k-final-artifact-check-fr1577.json",
+      "bytes": 3359,
+      "sha256": "36ec7aeefa26336e660858f977518f0900bb8038aada0b0d932b86cab494ae60"
+    }
+  },
+  "frequency_feature_budget": {
+    "graph_budget_independent_of_frequency": true,
+    "original_fr1516_scaled_capacity": [
+      4096,
+      40960
+    ],
+    "actual_no_C0_feature_terms": 12,
+    "new_constant_capacity": 4096,
+    "metadata_preparation_cases": 2,
+    "exact_metadata_roundtrip": true,
+    "native_or_numeric_tests": false,
+    "reference": {
+      "relative_path": "operations/timelearner/goal-progress-fr1575/timelearner-frequency-feature-budget-check-fr1579.json",
+      "bytes": 4144,
+      "sha256": "12ffe78cd841d80f857ec3dd03aeb3c70a5acb5b81779f9d88017b459501b6e2"
+    }
+  }
+}

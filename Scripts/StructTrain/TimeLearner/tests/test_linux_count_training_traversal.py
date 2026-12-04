@@ -10,6 +10,7 @@ from ..native_evidence import EvidenceError
 from ..native_pipeline_worker import validate_job
 from ..prepared_count_training import matched_count_job, factor_control_job
 from .test_candidate_window_training_job import cold7, job
+from .test_capacitance_training import factor as capacitance_factor
 
 
 def original_job(*, branch=False):
@@ -91,9 +92,43 @@ class LinuxCountTrainingTraversalTest(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, 'requires_classic'):
             declared_count_job(original_job(branch=True), request())
 
+    def test_explicit_C_search_preserves_the_count_source_and_native_control(self):
+        from ..capacitance_training import declare_job
+        for branch in (False, True):
+            original = original_job(branch=branch)
+            before = deepcopy(original)
+            spec = dict(schema_version=4, run_id='measured-count-C-on',
+                        maximum_synapses=128, capacitance_factor=capacitance_factor())
+            actual = declared_count_job(original, spec)
+            expected = declare_job(matched_count_job(original, spec['run_id']),
+                                   spec['run_id'], spec['capacitance_factor'])
+            self.assertEqual(actual, expected)
+            self.assertEqual(original, before)
+            control = factor_control_job(actual)
+            validate_job('preflight', control)
+            self.assertEqual(control['configuration']['capacitance_search'],
+                             actual['configuration']['capacitance_search'])
+
+    def test_C_off_and_rejected_request_factors_cannot_change_the_baseline(self):
+        original = original_job()
+        spec = dict(schema_version=4, run_id='explicit-count-C-off', maximum_synapses=128,
+                    capacitance_factor=capacitance_factor(False))
+        self.assertEqual(declared_count_job(original, spec),
+                         matched_count_job(original, spec['run_id']))
+        for version in (1, 2, 3):
+            invalid = request(version)
+            invalid['capacitance_factor'] = capacitance_factor()
+            with self.assertRaisesRegex(EvidenceError, 'factor_version'):
+                declared_count_job(original, invalid)
+        for key in ('input_traversal', 'maximum_n0_length_proposals'):
+            invalid = deepcopy(spec)
+            invalid[key] = 0
+            with self.assertRaisesRegex(EvidenceError, 'factor_version'):
+                declared_count_job(original, invalid)
+
     def test_request_version_must_be_supported_and_integral(self):
         original = original_job()
-        for version in (0, 4, True, 1.0):
+        for version in (0, 5, True, 1.0):
             spec = request()
             spec['schema_version'] = version
             with self.subTest(version=version), self.assertRaisesRegex(EvidenceError, 'request_version'):

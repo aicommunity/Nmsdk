@@ -1,0 +1,340 @@
+{
+  "kind": "timelearner_goal_progress",
+  "schema_version": 1,
+  "UTC": "2026-11-30T03:53:00+00:00",
+  "previous_checkpoint": "GoalProgress-20261130-SixColdCases-ClassicPSI10-SearchBudgets.json",
+  "full_goal_active": true,
+  "full_goal_complete": false,
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "user_worktree_untouched": true,
+  "Cpp_algorithm_changed_or_redeployed_this_turn": false,
+  "six_case_Gen_PSI_block": {
+    "cold_Train_terminal": 6,
+    "independent_full_audits": 6,
+    "actual_threshold_confirmation8": 6,
+    "separate_frozen_Test8": 6,
+    "Classic_Rs_each": {
+      "TP": 1,
+      "FP": 4,
+      "FN": 0,
+      "TN": 3,
+      "Train": "invalid_observation"
+    },
+    "Branch_Rs_each": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1,
+      "Train": "budget_exhausted"
+    },
+    "Exact_certificates": 0,
+    "calibration": "historical_same_matrix",
+    "independent_holdout": false,
+    "all_complete_archives_and_visual_QA_accepted": false
+  },
+  "new_actual_frozen_results": {
+    "Classic_Gen": {
+      "owner": {
+        "pid": 15704,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134404823262506884"
+      },
+      "controller_kernel_live": false,
+      "confirmation-closed.json": {
+        "phase": "confirmation",
+        "job_id": "classicgen-jump12-win8-diagnostic-recognition-20261130-confirmation",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+          "source_model_data_sha256": "ed01a607e8da6f882c2c72cc3f6f077ed465183b50a4514872f42d9be461d4b2",
+          "threshold": 0.012752965830522836,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicgen-jump12-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+            "sha256": "eb3649d776d1bddd71bcd4b3750f1301e57f88906fd3bf6f9f21384fb777ed85",
+            "size": 3359
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "frozen-test-closed.json": {
+        "phase": "frozen-test",
+        "job_id": "classicgen-jump12-win8-diagnostic-recognition-20261130-frozen-test",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "40d95efda3734b9394ccce7b9ede2af5240dbb38894eb2d8769ad7139e0e2a43",
+          "source_model_data_sha256": "ed01a607e8da6f882c2c72cc3f6f077ed465183b50a4514872f42d9be461d4b2",
+          "threshold": 0.012752965830522836,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicgen-jump12-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+            "sha256": "74cc6d42fd32194bdcd13393c0d10b178c3cc2028aadf5d677a926949b3f8432",
+            "size": 3358
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "controller_terminal": {
+        "execution": "completed",
+        "proposal_status": "candidate",
+        "source_Train_outcome": "invalid_observation",
+        "source_completed_boundary": false,
+        "new_Train": false,
+        "calibration_protocol": "historical_same_matrix",
+        "evaluation_role": "diagnostic_stopped_Train",
+        "independent_holdout": false,
+        "training_certificate_transferred": false,
+        "complete_primary_archival_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T03:25:58.884141+00:00"
+      },
+      "local_readback_sha256": "33e0e2ab49a2cef7968a2387d5373ee1a0fffb4055a0d3b86c3646f0f8e13dba"
+    },
+    "Classic_PSI25": {
+      "owner": {
+        "pid": 1948,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134404816791477201"
+      },
+      "controller_kernel_live": false,
+      "confirmation-closed.json": {
+        "phase": "confirmation",
+        "job_id": "classicpsi25-m40-win8-diagnostic-recognition-20261130-confirmation",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "6708cb0a1de684c20765ced1735ecf88674aec8691d655ecc28c0133251ea574",
+          "source_model_data_sha256": "cf6f9181deddb606454ee4e87799fda24f700d011faf46bbe19d5b84efce4ca8",
+          "threshold": 0.029831878086607727,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi25-m40-win8-diagnostic-recognition-20261130-confirmation\\native\\execution.json",
+            "sha256": "dbd9ce072f150b00353400eb81f3eda91e3a2660a8f6e54bbd2b07f1c11861de",
+            "size": 3358
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "frozen-test-closed.json": {
+        "phase": "frozen-test",
+        "job_id": "classicpsi25-m40-win8-diagnostic-recognition-20261130-frozen-test",
+        "terminal": {
+          "kind": "timelearner_initial_windows_physical_evaluation",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "native_execution_verified": true,
+          "frozen_model_verified": true,
+          "replay_equality_claimed": false,
+          "model_revision": "6708cb0a1de684c20765ced1735ecf88674aec8691d655ecc28c0133251ea574",
+          "source_model_data_sha256": "cf6f9181deddb606454ee4e87799fda24f700d011faf46bbe19d5b84efce4ca8",
+          "threshold": 0.029831878086607727,
+          "counts": {
+            "TP": 1,
+            "FP": 4,
+            "FN": 0,
+            "TN": 3,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.5,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.5714285714285714
+          },
+          "complete_observations": 8,
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classicpsi25-m40-win8-diagnostic-recognition-20261130-frozen-test\\native\\execution.json",
+            "sha256": "43366468d6a6701c4594a1e4546f5c0b5191bd3ee2153743165291e888eb274d",
+            "size": 3357
+          },
+          "source_training_outcome_unchanged": true,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        }
+      },
+      "controller_terminal": {
+        "execution": "completed",
+        "proposal_status": "candidate",
+        "source_Train_outcome": "invalid_observation",
+        "source_completed_boundary": false,
+        "new_Train": false,
+        "calibration_protocol": "historical_same_matrix",
+        "evaluation_role": "diagnostic_stopped_Train",
+        "independent_holdout": false,
+        "training_certificate_transferred": false,
+        "complete_primary_archival_pending": true,
+        "scientific_verdict": null,
+        "UTC": "2026-11-30T03:15:39.662546+00:00"
+      },
+      "local_readback_sha256": "9f08dee3843c81cbeb21ddfaedc59af5446bc0178b9b0ae520e982acfd70542d"
+    }
+  },
+  "two_one_factor_Train_terminals": {
+    "ClassicPSI25-Recovery16-M40-Train-20261130": {
+      "execution": "completed",
+      "validity": "pending_full_primary_audit",
+      "admitted_case": "Classic-Rs-Preinh2_5-2000Hz",
+      "initial_graph_verified": true,
+      "native_training_outcome": "budget_exhausted",
+      "native_execution_counts": {
+        "native_trials": 372,
+        "sampled_frames": 1339572
+      },
+      "process_result": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/ClassicPSI25-Recovery16-M40-Train-20261130/process/result.json",
+        "sha256": "da204697ec16795901e0042eef726dded957a8deef63121b5bfe30edd480313e",
+        "size": 1177
+      },
+      "native_execution": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/ClassicPSI25-Recovery16-M40-Train-20261130/native/execution.json",
+        "sha256": "10c009777aec94c8b6206a5171a4df82a4d282c220c01ca9e73a00fb0a504fde",
+        "size": 235402
+      },
+      "full_primary_audit_complete": false,
+      "external_archival_pending": true,
+      "calibration_run": false,
+      "Test_run": false,
+      "training_certificate_verified": false,
+      "resources_retained_for_explicit_closed_worker_recovery": true,
+      "scientific_verdict": null
+    },
+    "BranchPSI25-Candidates32-M40-Train-20261130": {
+      "execution": "completed",
+      "validity": "pending_full_primary_audit",
+      "admitted_case": "Branch-Rs-Preinh2_5-2000Hz",
+      "initial_graph_verified": true,
+      "native_training_outcome": "invalid_observation",
+      "native_execution_counts": {
+        "native_trials": 480,
+        "sampled_frames": 1728480
+      },
+      "process_result": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/BranchPSI25-Candidates32-M40-Train-20261130/process/result.json",
+        "sha256": "3a1e1c31e6e994874948ccb8a3d410649989bcf0b4e6c2ee298a9249202e490f",
+        "size": 1176
+      },
+      "native_execution": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/BranchPSI25-Candidates32-M40-Train-20261130/native/execution.json",
+        "sha256": "157f0db2790f3a8bfee1ea73109f22fd1ceb21b6a854d1e0637cd9d59f2d43af",
+        "size": 302642
+      },
+      "full_primary_audit_complete": false,
+      "external_archival_pending": true,
+      "calibration_run": false,
+      "Test_run": false,
+      "training_certificate_verified": false,
+      "resources_retained_for_explicit_closed_worker_recovery": true,
+      "scientific_verdict": null
+    }
+  },
+  "fresh_M40_kernel_check": {
+    "UTC": "2026-11-30T03:53:00.302952+00:00",
+    "previous_parent_native_PIDs_absent": [
+      329910,
+      330678,
+      362661,
+      364156
+    ],
+    "full_primary_audit_pending": true,
+    "effective_factor_readback_pending": true,
+    "new_native_Test_run": false
+  },
+  "Jump12_complete_Train_archiver": {
+    "job_id": "Jump12-ClassicGen-complete-primary-archive-20261130",
+    "state": "failed",
+    "exit_code": 1,
+    "reason": "KeyError: native_gate in archive input selection",
+    "original_sources_retained": true,
+    "new_native_model_calls": 0,
+    "no_model_retry": true,
+    "root_free_bytes": 129072779264,
+    "full_complete_archive_accepted": false
+  },
+  "remaining_full_goal_requirements_reference": "PlanRemainingWork-20261123.ru.md",
+  "next_steps": [
+    "Full audit and effective factor readback of both closed one-factor Train studies, then actual model transfer and frozen diagnostic evaluation",
+    "Continue ready independent mode blocks without waiting for Exact or 8/8",
+    "Finish missing complete archives, independent restores and all required temporal visual QA",
+    "Close remaining stages1-12 acceptance requirements and update both scientific DOCX; experiments retain priority",
+    "Explicit no-ff child-then-root integration of accepted stages"
+  ]
+}

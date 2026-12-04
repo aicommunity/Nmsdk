@@ -145,6 +145,9 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
         if cooperative_capture and mappings is None and mapping_error is None:
             mapping_error = 'cooperative_capture_not_ready'
     except Exception as error:
+        import traceback
+        _write(output/'observer-error.json', {'type': type(error).__name__, 'reason': str(error),
+               'traceback': traceback.format_exc(), 'scientific_verdict': None})
         outcome, reason, provenance = 'process_error', str(error), 'invalid_or_incomplete_runtime'
     finally:
         if (output/'contained/request.json').exists():

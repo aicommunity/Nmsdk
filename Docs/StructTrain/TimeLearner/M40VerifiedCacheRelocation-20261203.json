@@ -1,0 +1,81 @@
+{
+  "kind": "timelearner_verified_old_derived_cache_relocation_receipt",
+  "schema_version": 1,
+  "UTC": "2026-12-03T19:29:55.934285+00:00",
+  "control": {
+    "control_commit": "7c7488a64f5963586ab3ed1ab5bc84ac7ee35c0c",
+    "request_sha256": "07505e3be8c690ef9c634e0150c1773c38a1d00065685e611f8783ba8081de08",
+    "unit": "tl-M40-offload-closed-ClassicRs-fr1110-cache-20261203-r1",
+    "state": "MainPID=2338178\nActiveState=active\nSubState=running\nInvocationID=c0d68fd1f3f74f5284e180fa0a22ceca\n"
+  },
+  "actual_closed_readback": {
+    "terminal.json": {
+      "bytes": 1574901460,
+      "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/m40-offloaded-20261203/Classic-Rs-gallery-recovery-fr1110",
+      "execution": "completed",
+      "files": 14624,
+      "free_bytes_after": 10260381696,
+      "free_bytes_before": 8660606976,
+      "metadata_objects": {
+        "destination-inventory.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 5233836,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/2e/2ec23a16da235001ad8e88c8a012973b408cbd657603a311bc5e2147562a0cda",
+          "schema_version": 2,
+          "sha256": "2ec23a16da235001ad8e88c8a012973b408cbd657603a311bc5e2147562a0cda",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source-inventory.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 4999819,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/1c/1c9d09570082f643784922884dc587064c980664e75fe3d11ff17d0e2d3411e4",
+          "schema_version": 2,
+          "sha256": "1c9d09570082f643784922884dc587064c980664e75fe3d11ff17d0e2d3411e4",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "verified-before-retirement.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 999,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a0/a02abdb5f914eadf2ac078b332617507c6f30207fc48372c29cae1fe6c7a2255",
+          "schema_version": 2,
+          "sha256": "a02abdb5f914eadf2ac078b332617507c6f30207fc48372c29cae1fe6c7a2255",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "old_cache_retired_after_verification": true,
+      "old_path_contains_explicit_relocation_marker": true,
+      "primary_archive_objects_changed": false,
+      "scientific_verdict": null,
+      "source": "/media/user/Data/Nmsdk-StructTrainExpArchive/cache/timelearner/Classic-Rs-gallery-recovery-fr1110",
+      "two_complete_stable_readbacks": true,
+      "validity": "valid_verified_cache_relocation"
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2338178,
+      "start_ticks": "540007902",
+      "unit": "tl-M40-offload-closed-ClassicRs-fr1110-cache-20261203-r1"
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+  },
+  "new_Windows_cache": "//10.245.1.15/E/Nmsdk-StructTrainExpData/cache/timelearner/m40-offloaded-20261203/Classic-Rs-gallery-recovery-fr1110",
+  "old_path_contains_explicit_relocation_marker": true,
+  "all_cache_bytes_retained_on_Data2": true,
+  "primary_archive_objects_changed": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

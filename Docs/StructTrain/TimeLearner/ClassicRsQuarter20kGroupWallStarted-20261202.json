@@ -1,0 +1,161 @@
+{
+  "UTC": "2026-12-02T01:05:23.118938+00:00",
+  "actual_readback": {
+    "group_wall_seconds": 18000,
+    "job_sha256": "f694c90bc74e14f3d958f330de9221eb47c15df8f9b501ab7ca83ebcf79202b7",
+    "native": {
+      "creation_filetime": "134406467129247339",
+      "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+      "job_name": "Local\\TimeLearner-4a4bb9b4-f208-467b-88a1-4d7219e981d2",
+      "pid": 7488,
+      "runtime_fingerprint": "bcbdb35533da0216bfd64e1e7c29d96a682c1c402cf323f46bdd2863469f94c6",
+      "suspended_until_limits_applied": true
+    },
+    "native_live": true,
+    "parent": {
+      "creation_filetime": "134406465949231411",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "pid": 2240
+    },
+    "parent_live": true,
+    "readiness": {
+      "0": {
+        "evaluation_verdict": null,
+        "execution": "completed",
+        "model_unchanged": true,
+        "observation_complete": true,
+        "observation_valid": true,
+        "primary_evidence_checked": true,
+        "runtime_provenance_checked": false,
+        "training_started": false
+      },
+      "1": {
+        "evaluation_verdict": null,
+        "execution": "completed",
+        "model_unchanged": true,
+        "observation_complete": true,
+        "observation_valid": true,
+        "primary_evidence_checked": true,
+        "runtime_provenance_checked": false,
+        "training_started": false
+      },
+      "2": {
+        "evaluation_verdict": null,
+        "execution": "completed",
+        "model_unchanged": true,
+        "observation_complete": true,
+        "observation_valid": true,
+        "primary_evidence_checked": true,
+        "runtime_provenance_checked": false,
+        "training_started": false
+      },
+      "3": {
+        "evaluation_verdict": null,
+        "execution": "completed",
+        "model_unchanged": true,
+        "observation_complete": true,
+        "observation_valid": true,
+        "primary_evidence_checked": true,
+        "runtime_provenance_checked": false,
+        "training_started": false
+      }
+    },
+    "records": {
+      "admission.json": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter20k-group18000-cold-win8-20261202\\admission.json",
+        "sha256": "af9e8e8e5388dd6fe4108e92d6f8a183cfb8b640aa06b139581443b26df4c8ab",
+        "size": 504
+      },
+      "cold-start-accepted.json": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter20k-group18000-cold-win8-20261202\\cold-start-accepted.json",
+        "sha256": "dea8ccb5c50e20200f17d81509fd448ab08f1eda5dbefde69592008c55c32a6c",
+        "size": 599
+      },
+      "declaration-tests.json": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter20k-group18000-cold-win8-20261202\\declaration-tests.json",
+        "sha256": "6634f960f071e647ec13fadecf8986366e01a7a9278124b874ada7d8638371c1",
+        "size": 2398
+      }
+    },
+    "same_clock_only_group_wall_and_attempt_identity_changed": true,
+    "task": {
+      "instances": 0,
+      "last_result": 267009,
+      "state": 4
+    }
+  },
+  "completed": false,
+  "declaration_tests": {
+    "Native_calls": 0,
+    "errors": 0,
+    "failures": 0,
+    "log": "test_insufficient_or_unbounded_budgets_are_refused (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceBudgetDeclaration.test_insufficient_or_unbounded_budgets_are_refused) ... ok\ntest_only_declared_operational_fields_change (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceBudgetDeclaration.test_only_declared_operational_fields_change) ... ok\ntest_other_learning_family_cannot_enter_as_same_control (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceBudgetDeclaration.test_other_learning_family_cannot_enter_as_same_control) ... ok\ntest_physics_targets_tolerances_and_algorithm_policy_are_preserved (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceBudgetDeclaration.test_physics_targets_tolerances_and_algorithm_policy_are_preserved) ... ok\ntest_clock_change_preserves_physics_goals_and_search_budgets (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceFrequencyDeclaration.test_clock_change_preserves_physics_goals_and_search_budgets) ... ok\ntest_roundtrip_restores_the_entire_actual_job (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceFrequencyDeclaration.test_roundtrip_restores_the_entire_actual_job) ... ok\ntest_unknown_clocks_and_inconsistent_sampling_contract_are_refused (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceFrequencyDeclaration.test_unknown_clocks_and_inconsistent_sampling_contract_are_refused) ... ok\ntest_legacy_schema_cannot_silently_change_group_time (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceGroupWallBudgetDeclaration.test_legacy_schema_cannot_silently_change_group_time) ... ok\ntest_noop_shorter_unbounded_or_global_budget_exceeding_group_is_rejected (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceGroupWallBudgetDeclaration.test_noop_shorter_unbounded_or_global_budget_exceeding_group_is_rejected) ... ok\ntest_only_the_explicit_group_wall_allowance_changes_at_the_same_clock (Scripts.StructTrain.TimeLearner.tests.test_rs_search_budget.ResistanceGroupWallBudgetDeclaration.test_only_the_explicit_group_wall_allowance_changes_at_the_same_clock) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.410s\n\nOK\n",
+    "skipped": 0,
+    "tests": 10
+  },
+  "kind": "timelearner_started_ClassicRs_20k_group_wall_control",
+  "launch": {
+    "control_commit": "62c848544d6568bd3ad6847663932e2d572d5a01",
+    "request_sha256": "9a208d1ca33300a701c25cd1aea7512590c71f0573c8a79fa8a3b04195828f47",
+    "task": {
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter20k-group18000-cold-win8-20261202\\worker.py\"",
+      "controller_console_expected": false,
+      "executable": "C:\\Python313\\pythonw.exe",
+      "instance_guid": "{842E6051-681C-4831-B69D-1FCD4024C5C8}",
+      "scientific_verdict": null,
+      "task_name": "TimeLearner-classic-rs-quarter20k-group18000-cold-win8-20261202"
+    }
+  },
+  "request": {
+    "actor": "D:/Projects/TimeLearnerWorker/source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "assets": {
+      "clock-declaration.json": "331683e3cf92b133703e2a07a846a0326eba8a4e69dd8f9cc7a62af43bec96e7",
+      "factor.json": "19772058550c741974c9f42fea47d703a2342b5567447053124f9df3fef2dba3",
+      "frequency_comparison.py": "004e48c751c42c7d07dddb6f72af662882c45995664cdd2df8f966c685b40850",
+      "implementation.py": "c9556a85b161268dcdc3845b74f8ae9122d1204407733f7a614331b7d408d1f6",
+      "prior-20k-job.json": "612d28e84c78dc6dbeda8b481ac5a050efeedf2b35afa0bbbe3344dec3d1d980",
+      "rs_search_budget.py": "5a03ed445e01576d89be6d0c4b38743660631d3db26674a1539c8a50b5cc1792",
+      "source-initial.json": "115a914ec6ce2bf5f9b404aad356a8226b93eb351fbc6c83840bd3260e6115ac",
+      "source-job.json": "2c73c2657d5735b9015b8641001300a84087b2c5af7aae0908803dc06a63d908",
+      "source-provenance.json": "74f6e23d41c998631e5ceb46259de13596e1277401364bea6658367cc01dbf0a",
+      "test_rs_search_budget.py": "e667b728f78d8e2a8a15f37ee503008d501bc318417fb6605ba38be58c63ae4f",
+      "train-job.json": "834235ed0f9e03d6e8d54fb5fce048d7e2e32f2bd2925adb3537ede19415fab7"
+    },
+    "base": "D:/Projects/TimeLearnerWorker",
+    "expected_initial_model_revision": "d91babeb3a18cb1505f37a24c5f92b703bab59ada5a132d13fc4598b897fe9ec",
+    "frequency_hz": 20000,
+    "job_id": "classic-rs-quarter20k-group18000-cold-win8-20261202",
+    "kind": "timelearner_windows_cold_Rs_budget_search",
+    "maximum_output_bytes": 51539607552,
+    "maximum_wall_seconds": 82800,
+    "measurement_group_wall_seconds": 18000,
+    "memory_bytes": 15032385536,
+    "minimum_free_bytes": 34359738368,
+    "native_memory_bytes": 8589934592,
+    "native_wall_seconds": 64800,
+    "predecessor": {
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\owner.json",
+        "sha256": "e17ba18e97e1cc9d18d0822d65b9c18ed7a47e606ad37ab266189a4ba990ec79",
+        "size": 110
+      },
+      "task": "TimeLearner-classic-rs-quarter-budget32-20k-cold-win8-20261202",
+      "terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\classic-rs-quarter-budget32-20k-cold-win8-20261202\\terminal.json",
+        "sha256": "4cd4bd475776f971600b6daee19f532ed2d4e26dda80de8842a693af84a5f456",
+        "size": 889
+      }
+    },
+    "runtime": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\branch-ns-asymrm-C1nF-Cquarter-cold-pair-win8-20261201\\native-runtime.json",
+      "sha256": "c0186e8c82cf5043d4d5d477e9781e65f942e8afa916f6a5d38cbbfe39073e42",
+      "size": 22120
+    },
+    "schema_version": 3,
+    "source_root_commit": "c785ecde8f12c89932ec8687d9949c8d6bd0a6e6",
+    "worker_sha256": "86bdd0fad2b592c8ba40605a78bf75ff27bb0f36be702b010323b5ea1ca20ec9"
+  },
+  "schema_version": 1,
+  "scientific_verdict": null
+}

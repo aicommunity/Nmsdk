@@ -1,0 +1,258 @@
+{
+  "kind": "timelearner_local_gallery_volume_followup",
+  "schema_version": 1,
+  "UTC": "2026-12-02T16:15:40.932059+00:00",
+  "declaration": {
+    "request": {
+      "kind": "timelearner_Data2_closed32_independent_gallery",
+      "schema_version": 4,
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "job_id": "M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3",
+      "unit": "timelearner-M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3",
+      "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "memory_bytes": 4294967296,
+      "maximum_local_bytes": 33554432,
+      "maximum_cache_bytes": 17179869184,
+      "maximum_gallery_bytes": 4294967296,
+      "output_root": "/home/user/TimeLearnerCadenceOutputs",
+      "output_registry": "resource-reservations-cadence-os.sqlite3",
+      "maximum_output_bytes": 17179869184,
+      "controller_disk_bytes": 33554432,
+      "minimum_controller_free_bytes": 8589934592,
+      "minimum_output_free_bytes": 34359738368,
+      "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "catalogue": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/08/085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89",
+        "sha256": "085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89",
+        "bytes": 43140
+      },
+      "catalogue_relative_path": "experiments/2026-12-02/Worker4-ClassicNs-cadence32-primary-Data2-20261202.json",
+      "restoration_compatibility": "retain-regular-glog-aliases-v1",
+      "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+      "new_Native_calls": 0,
+      "worker_sha256": "98b228fd2fe464e25c563a600dd392df65bb3f2b57eff9520a6eba67a57ca865",
+      "gallery_module_sha256": "62b4b2dddb8abe2081db48d6ff836e6b47403cfd7bc288f5cc5715eec62d993d",
+      "gallery_source_commit": "e9587bbb8b267e0414ca592a5deaa0f05db2839d"
+    },
+    "launch": {
+      "control_commit": "c0466e4d377ee5017bcfc2bc0eed9245010884d9",
+      "request_sha256": "acd671e57813a9af1756faa2b37e037daf97be3975866a4bed19b1fac671156b",
+      "unit": "timelearner-M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3",
+      "state": "MainPID=354812\nActiveState=active\nSubState=running\nInvocationID=a9aa9bed38414effba6965f2845452a2\n"
+    }
+  },
+  "last_live_readback": {
+    "state": "MainPID=354812\nActiveState=active\nInvocationID=a9aa9bed38414effba6965f2845452a2\n",
+    "local_cache_exists": true,
+    "data_free_bytes": 8643706880
+  },
+  "previous_checks_and_failure": [
+    {
+      "worker": "M40",
+      "value": {
+        "state": "MainPID=0\nActiveState=failed\nInvocationID=3d038cf8704f4791937e3ea8e92b1b2a\n",
+        "readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r2/failure.json": {
+          "reason": "ValueError('parallel_outputs_disk_admission')"
+        },
+        "readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r2-prepare/tests.json": {
+          "testsRun": 13,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r2-prepare/plotting-preflight.json": {
+          "matplotlib_version": "3.9.4",
+          "backend": "Agg"
+        }
+      }
+    },
+    {
+      "worker": "Win14",
+      "value": {
+        "win14-physical-snapshot-r6-sdk-20261202-r2/progress.json": {
+          "stage": "owned-native-SDK-build"
+        },
+        "win14-physical-snapshot-r6-sdk-20261202-r2/files": [
+          "build-stderr.log",
+          "build-stdout.log",
+          "materialization-Bin.json",
+          "materialization-Libraries-Nmsdk-MotionControlLib.json",
+          "materialization-Libraries-Rdk-BasicLib.json",
+          "materialization-Libraries-Rdk-CvBasicLib.json",
+          "materialization-Libraries-Rdk-HardwareLib.json",
+          "materialization-Pulse.json",
+          "materialization-Rdk.json",
+          "materialization-root.json",
+          "old-SDK-after.json",
+          "old-SDK-before.json",
+          "owner.json",
+          "prepared-controls.json",
+          "progress.json",
+          "projection-Bin.json",
+          "projection-Libraries-Nmsdk-MotionControlLib.json",
+          "projection-Libraries-Rdk-BasicLib.json",
+          "projection-Libraries-Rdk-CvBasicLib.json",
+          "projection-Libraries-Rdk-HardwareLib.json",
+          "projection-Pulse.json",
+          "projection-Rdk.json",
+          "projection-root.json",
+          "source-closure.json"
+        ],
+        "sdk-ps-r6-build-20261202-r2/files": [
+          "build-runtime.json",
+          "build.cmd",
+          "commands.json",
+          "dependencies-before.json.gz",
+          "producer.py",
+          "source-before.json",
+          "specification.json",
+          "tools-before.json",
+          "vcvars.log"
+        ]
+      }
+    }
+  ],
+  "retired_code_projections": {
+    "retired": [
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/operators/local-gallery-e34598db547f-20261202",
+        "commit": "e34598db547fae3d832415ef3afbcdc8ccd795f0",
+        "deleted": true
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/operators/local-gallery-e9587bbb8b26-20261202",
+        "commit": "e9587bbb8b267e0414ca592a5deaa0f05db2839d",
+        "deleted": true
+      }
+    ],
+    "data_free_bytes": 8643940352,
+    "source_packets_and_failed_job_evidence_retained": true
+  },
+  "new_Native_calls": 0,
+  "figures_complete": false,
+  "visual_review_complete": false,
+  "scientific_verdict": null,
+  "completion_20261202_1640UTC": {
+    "render": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3/terminal.json",
+        "size": 879,
+        "sha256": "f28a20e336d657da81b652208d7830d7b9bdcfb04d8cd1e571deacc21842ebb7"
+      },
+      "value": {
+        "LT_figures": 256,
+        "all32_counts_match": true,
+        "all_declared_counts_match": true,
+        "cache": "/home/user/TimeLearnerCadenceOutputs/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 43140,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/08/085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89",
+          "schema_version": 1,
+          "sha256": "085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89"
+        },
+        "execution": "completed",
+        "independent_primary_readback": true,
+        "new_Native_calls": 0,
+        "observations": 256,
+        "original_training_outcome": "budget_exhausted",
+        "restoration_compatibility": "retain-regular-glog-aliases-v1",
+        "scientific_verdict": null,
+        "soma_figures": 256,
+        "visually_reviewed": false
+      }
+    },
+    "publication": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs32-SomaLT-report-cache-20261202/terminal.json",
+        "size": 1305,
+        "sha256": "27f1e3339bf5af45464f245e23c8caaee77d89dd8b589e2eeb00073f70802eff"
+      },
+      "value": {
+        "execution": "completed",
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3/terminal.json",
+          "sha256": "f28a20e336d657da81b652208d7830d7b9bdcfb04d8cd1e571deacc21842ebb7",
+          "size": 879
+        },
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs32-SomaLT-20261202/cache.json",
+          "sha256": "e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "size": 1049715
+        },
+        "cache_manifest_object": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/e3/e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "sha256": "e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "bytes": 1049715,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_figure_count": {
+          "soma": 256,
+          "LT": 256
+        },
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs32-SomaLT-20261202",
+        "visually_reviewed": false,
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "next_Rs_long16_gallery": {
+      "request": {
+        "kind": "timelearner_Data2_closed_orders_independent_gallery",
+        "schema_version": 4,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "job_id": "M40-ClassicRs-long16-local-SomaLT-gallery-20261202",
+        "unit": "timelearner-M40-ClassicRs-long16-local-SomaLT-gallery-20261202",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "memory_bytes": 4294967296,
+        "maximum_local_bytes": 33554432,
+        "maximum_cache_bytes": 17179869184,
+        "maximum_gallery_bytes": 4294967296,
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "maximum_output_bytes": 17179869184,
+        "controller_disk_bytes": 33554432,
+        "minimum_controller_free_bytes": 8589934592,
+        "minimum_output_free_bytes": 34359738368,
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 177377,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/20/20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+          "schema_version": 1,
+          "sha256": "20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f"
+        },
+        "catalogue_relative_path": "experiments/2026-12-02/M40-ClassicRs-balanced-long16-primary-Data2-20261202-r3.json",
+        "restoration_compatibility": "retain-regular-glog-aliases-v1",
+        "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+        "new_Native_calls": 0,
+        "worker_sha256": "98b228fd2fe464e25c563a600dd392df65bb3f2b57eff9520a6eba67a57ca865",
+        "gallery_module_sha256": "62b4b2dddb8abe2081db48d6ff836e6b47403cfd7bc288f5cc5715eec62d993d",
+        "gallery_source_commit": "e9587bbb8b267e0414ca592a5deaa0f05db2839d"
+      },
+      "launch": {
+        "control_commit": "33c531e4614d4be645b8747f7738a66b0fa6cf20",
+        "request_sha256": "b1c0fc635038705d3bf654c25fa730c293ad8da2902132fe3140f8da720606b7",
+        "unit": "timelearner-M40-ClassicRs-long16-local-SomaLT-gallery-20261202",
+        "state": "MainPID=377151\nActiveState=active\nSubState=running\nInvocationID=91c64585f1f1426eb611e3448cb8d564\n"
+      }
+    },
+    "visually_reviewed": false,
+    "new_Native_calls": 0
+  }
+}

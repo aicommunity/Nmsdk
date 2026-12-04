@@ -1,0 +1,74 @@
+{
+  "kind": "timelearner_idle_capacity_resize_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:01:57.275434+00:00",
+  "worker": "10.245.1.4",
+  "launch": {
+    "control_commit": "810b0ec6c3985404696d2652df976a6941c8a0c9",
+    "request_sha256": "6b13017370910305d3f20952b46a5bbdaa98f4f2a7470595d25c307f7d655993",
+    "unit": "tl-Worker4-idle-capacity-resize-contracts-20261204-r1",
+    "state": "MainPID=0\nActiveState=inactive\nSubState=dead\nInvocationID=\n"
+  },
+  "result": {
+    "execution": "completed",
+    "testsRun": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_root_commit": "8e2f469ec40e2480326cb60a9463d3699e08e3f2",
+    "source_files": [
+      {
+        "path": "source/Scripts/StructTrain/TimeLearner/resource_reservations.py",
+        "bytes": 37709,
+        "sha256": "99427a11db5c6b02cc92fb5fcf90dfb5ff5efd21055998b0249ebd0935fad333",
+        "blob": "715aa6402521e93d5e663ffc7a583c8ea8eb72ac"
+      },
+      {
+        "path": "source/Scripts/StructTrain/TimeLearner/tests/test_idle_capacity_resize.py",
+        "bytes": 5375,
+        "sha256": "4e9f7ab4fba3d588501b5f05d4eab26d544426a8f290802d76c5bfa0255ff227",
+        "blob": "652af846d2325041efdd1d333105f66f27829699"
+      }
+    ],
+    "new_Native_calls": 0,
+    "production_worker_capacities_changed": false,
+    "scientific_verdict": null,
+    "validity": "valid_idle_capacity_resize_contracts"
+  },
+  "actual_parent_closed": "MainPID=0\nActiveState=inactive\n",
+  "checks": [
+    "Idle change retains wire schema2, all prior leases and exactly four metadata keys",
+    "Any held lease blocks resizing, including expired deadline",
+    "Client with cached old policy fails closed; reopened client enforces new limit",
+    "Expected policy and reason required",
+    "Real two-process reserve-vs-resize race has exactly one accepted transition"
+  ],
+  "production_worker_capacities_changed": false,
+  "Jump12_planned_admission": {
+    "old": {
+      "slots": 1,
+      "memory_bytes": 17179869184,
+      "disk_bytes": 17179869184
+    },
+    "new": {
+      "slots": 3,
+      "memory_bytes": 17179869184,
+      "disk_bytes": 17179869184
+    },
+    "one_evaluation": {
+      "slots": 1,
+      "memory_bytes": 5368709120,
+      "disk_bytes": 2181038080
+    },
+    "three_evaluations": {
+      "slots": 3,
+      "memory_bytes": 16106127360,
+      "disk_bytes": 6543114240
+    },
+    "requires_all_current_parent_and_owned_groups_closed": true,
+    "minimum_OS_free_bytes": 34359738368,
+    "requires_new_OS_capacity_readback": true,
+    "applied": false
+  },
+  "scientific_verdict": null
+}

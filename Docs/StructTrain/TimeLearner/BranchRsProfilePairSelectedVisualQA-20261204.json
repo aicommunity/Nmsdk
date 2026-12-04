@@ -1,0 +1,185 @@
+{
+  "kind": "timelearner_retained_Branch_Rs_profile_pair_selected_temporal_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T20:13:09.235918+00:00",
+  "source_independent_catalogue": {
+    "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201.json",
+    "size": 6130,
+    "sha256": "19933b1b6ddc85384db5a50d6e7d4c8c9f81930fbc337a7f4388527a3a341e30"
+  },
+  "existing_full_readback": {
+    "restored_members": {
+      "Train": 2535,
+      "recognition": 1470
+    },
+    "observations": 48,
+    "cache_files": 798,
+    "two_complete_stable_cache_readbacks": true,
+    "all48_observations_audited_and_rendered": true
+  },
+  "source_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201",
+  "cases": [
+    {
+      "profile": "asymrm_c1nf",
+      "model_revision": "4128244b22b4f4b5bdca42b3dc8546af18e79be1656f27957ca7ea8a0cb07767",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "threshold": 0.0045962528697015,
+      "target_native_spike_times": [
+        0.1
+      ],
+      "target_latency_from_last_input_ms": [
+        -390.0
+      ],
+      "user_minimum_TP1_TN2": false,
+      "scientific_scope": "Historical Same-Matrix, frozen reset-per-trial. Native output precedes completion of target pattern; no Exact or complete-pattern detection proof."
+    },
+    {
+      "profile": "tau_h0_cquarter",
+      "model_revision": "ad12d61abee3ec0c863f4106d78c35001b55742618171339bf367a59705d2a96",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "threshold": 0.018420122389249116,
+      "target_native_spike_times": [
+        0.0925
+      ],
+      "target_latency_from_last_input_ms": [
+        -397.49999999999994
+      ],
+      "user_minimum_TP1_TN2": false,
+      "scientific_scope": "Historical Same-Matrix, frozen reset-per-trial. Native output precedes completion of target pattern; no Exact or complete-pattern detection proof."
+    }
+  ],
+  "selected_PNGs": [
+    {
+      "label": "asymrm-c1nf-soma-TP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-0-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-0-positive-full.png",
+        "sha256": "d04c6b6a4d5f530e0b8020cba15c11fa029d2eb079cd55e254126c73afdff9d1",
+        "size": 94259
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\asymrm-c1nf-soma-TP.png"
+    },
+    {
+      "label": "asymrm-c1nf-soma-FP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-1-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-1-positive-full.png",
+        "sha256": "bee2bc8c15feb840530f85f958199a361fe288e7939800813e381e9f006c7860",
+        "size": 100190
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\asymrm-c1nf-soma-FP.png"
+    },
+    {
+      "label": "asymrm-c1nf-soma-TN",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-3-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/asymrm-c1nf-frozen-test-3-positive-full.png",
+        "sha256": "e59a62b336dbf9b86a1e08f7faaeec6800fb3731bcfcd7895eaa7d9c4a11e039",
+        "size": 97260
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\asymrm-c1nf-soma-TN.png"
+    },
+    {
+      "label": "asymrm-c1nf-lt-TP-overview",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/asymrm-c1nf-frozen-test/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/asymrm-c1nf-frozen-test/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+        "sha256": "0c374e0b5896db6e107eedc83486170f07f28569ff0a64798df869d2dd158154",
+        "size": 171412
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\asymrm-c1nf-lt-TP-overview.png"
+    },
+    {
+      "label": "asymrm-c1nf-lt-TP-detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/asymrm-c1nf-frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00200-detail.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/asymrm-c1nf-frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00200-detail.png",
+        "sha256": "699c07e5853daa7bf9ce8600ad6f46dcaa4d5472ccb19f639bb17df24cd55f32",
+        "size": 171200
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\asymrm-c1nf-lt-TP-detail.png"
+    },
+    {
+      "label": "tau-h0-cquarter-soma-TP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-0-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-0-positive-full.png",
+        "sha256": "ea7874629d99f9cca60c177d1b0f1a706e17bc41f995910229598fcbd17818e8",
+        "size": 97619
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\tau-h0-cquarter-soma-TP.png"
+    },
+    {
+      "label": "tau-h0-cquarter-soma-FP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-1-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-1-positive-full.png",
+        "sha256": "2131b9321445459142209ac76545628c977ea0f3054a3886f3376bc6539ff371",
+        "size": 97648
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\tau-h0-cquarter-soma-FP.png"
+    },
+    {
+      "label": "tau-h0-cquarter-soma-TN",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-3-positive-full.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/figures/tau-h0-cquarter-frozen-test-3-positive-full.png",
+        "sha256": "8f35565ef79d5ef10adcb55e835923473e918debbd6bb04f651f277d0f4f7735",
+        "size": 94513
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\tau-h0-cquarter-soma-TN.png"
+    },
+    {
+      "label": "tau-h0-cquarter-lt-TP-overview",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/tau-h0-cquarter-frozen-test/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/tau-h0-cquarter-frozen-test/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+        "sha256": "f023720cf16a3b29343eefd18509b28c6e010e43cef43e33d2e00d46510f4a6f",
+        "size": 165400
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\tau-h0-cquarter-lt-TP-overview.png"
+    },
+    {
+      "label": "tau-h0-cquarter-lt-TP-detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/tau-h0-cquarter-frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00185-detail.png",
+      "file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201/tau-h0-cquarter-frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00185-detail.png",
+        "sha256": "1e187387ed5b34dc7c6f308136146cd34729ad4a2dda625df2ab457e11f72b74",
+        "size": 170247
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-profile-pair-selected-qa-a1\\tau-h0-cquarter-lt-TP-detail.png"
+    }
+  ],
+  "selected_PNGs_actually_viewed": 10,
+  "all_selected_files_strictly_read_twice": true,
+  "scale_inputs_and_native_events_readable": true,
+  "previous_technical_gallery_headings_preserved": true,
+  "interpretation_correction": "Old caption Правильное обнаружение denotes the coarse whole-window criterion only; both target outputs are premature. New scientific text must state this and use Russian explanatory labels. Existing historical figures are retained.",
+  "all_gallery_images_manually_viewed": false,
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

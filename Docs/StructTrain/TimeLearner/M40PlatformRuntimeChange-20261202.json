@@ -1,0 +1,662 @@
+{
+  "kind": "timelearner_M40_platform_change_and_control",
+  "schema_version": 1,
+  "UTC": "2026-12-02T04:21:06.557883+00:00",
+  "original_source_and_cohort_status": {
+    "UTC": "2026-12-02T03:16:07.697062+00:00",
+    "rows": [
+      {
+        "job": "M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+        "state": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "ActiveState": "failed"
+        },
+        "progress.json": {
+          "phase": "waiting-for-existing-Main-lease",
+          "new_Native_calls": 0
+        },
+        "failure.json": {
+          "reason": "AssertionError({'kind': 'timelearner_process_result', 'schema_version': 2, 'execution': 'process_error', 'reason': \"[Errno 2] No such file or directory: '/usr/bin/python3.12 (deleted)'\", 'returncode': None, 'wall_seconds': 872.5219491850585, 'model_time': None, 'runtime_provenance': 'invalid_or_incomplete_runtime', 'mapping_error': None, 'runtime_fingerprint': '72736c62c1a0904087732a3ef1b0a66ccb81701d516afb3d55cad3da89c5da3b', 'ownership_scope': 'bound_cgroup', 'all_processes_closed': True, 'scientific_verdict': None, 'operational_diagnostics': {'kind': 'timelearner_operational_diagnostics', 'schema_version': 1, 'policy': 'owned-streams-v1', 'status': 'needs_review', 'error_records': 0, 'warning_records': 0, 'unclassified_stderr_chunks': 30, 'reasons': [], 'examples': [{'stream': 'stderr.log', 'chunk': 1, 'severity': 'unclassified', 'excerpt': 'test_one_real_batch_lease_excludes_legacy_and_records_total_memory (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderActualLedgerTest.test_one_real_batch_lease_excludes_legacy_and_records_total_memory) ... ok'}, {'stream': 'stderr.log', 'chunk': 2, 'severity': 'unclassified', 'excerpt': 'test_oversized_parallel_batch_is_refused_without_partial_admission (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderActualLedgerTest.test_oversized_parallel_batch_is_refused_without_partial_admission) ... ok'}, {'stream': 'stderr.log', 'chunk': 3, 'severity': 'unclassified', 'excerpt': 'test_changed_limits_invocation_membership_and_missing_proof_are_rejected (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_changed_limits_invocation_membership_and_missing_proof_are_rejected) ... ok'}, {'stream': 'stderr.log', 'chunk': 4, 'severity': 'unclassified', 'excerpt': 'test_closed_collected_unit_uses_its_bound_actual_kernel_readback (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_closed_collected_unit_uses_its_bound_actual_kernel_readback) ... ok'}, {'stream': 'stderr.log', 'chunk': 5, 'severity': 'unclassified', 'excerpt': 'test_controller_and_case_CLI_use_the_same_real_parser (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_controller_and_case_CLI_use_the_same_real_parser) ... ok'}, {'stream': 'stderr.log', 'chunk': 6, 'severity': 'unclassified', 'excerpt': 'test_expansion_starts_after_a_complete_pair_without_repeating_cases (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_expansion_starts_after_a_complete_pair_without_repeating_cases) ... ok'}, {'stream': 'stderr.log', 'chunk': 7, 'severity': 'unclassified', 'excerpt': 'test_explicit_cadence_preserves_historical_requests_and_rejects_silent_override (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_explicit_cadence_preserves_historical_requests_and_rejects_silent_overr'}, {'stream': 'stderr.log', 'chunk': 8, 'severity': 'unclassified', 'excerpt': 'test_live_or_different_observed_limit_cannot_use_collected_unit_recovery (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_live_or_different_observed_limit_cannot_use_collected_unit_recovery) ... ok'}, {'stream': 'stderr.log', 'chunk': 9, 'severity': 'unclassified', 'excerpt': 'test_sibling_Native_and_worker_limits_are_both_charged (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_sibling_Native_and_worker_limits_are_both_charged) ... ok'}, {'stream': 'stderr.log', 'chunk': 10, 'severity': 'unclassified', 'excerpt': 'test_unbounded_and_bool_limits_are_refused (Scripts.StructTrain.TimeLearner.tests.test_linux_parallel_frozen_orders.ParallelOrderAdmissionTest.test_unbounded_and_bool_limits_are_refused) ... ok'}, {'stream': 'stderr.log', 'chunk': 11, 'severity': 'unclassified', 'excerpt': 'test_disk_policy_does_not_admit_cpu_quantities_or_implicit_managed_units (Scripts.StructTrain.TimeLearner.tests.test_external_disk_reservations.ExternalDiskReservationsTest.test_disk_policy_does_not_admit_cpu_quantities_or_implicit_managed_units) ... ok'}, {'stream': 'stderr.log', 'chunk': 12, 'severity': 'unclassified', 'excerpt': 'test_existing_local_worker_is_not_migrated_and_still_rejects_external_write (Scripts.StructTrain.TimeLearner.tests.test_external_disk_reservations.ExternalDiskReservationsTest.test_existing_local_worker_is_not_migrated_and_still_rejects_external_write) ...'}, {'stream': 'stderr.log', 'chunk': 13, 'severity': 'unclassified', 'excerpt': 'test_other_filesystem_write_is_refused_but_read_can_be_declared (Scripts.StructTrain.TimeLearner.tests.test_external_disk_reservations.ExternalDiskReservationsTest.test_other_filesystem_write_is_refused_but_read_can_be_declared) ... ok'}, {'stream': 'stderr.log', 'chunk': 14, 'severity': 'unclassified', 'excerpt': 'test_volume_alias_and_mutated_device_fail_without_rebinding (Scripts.StructTrain.TimeLearner.tests.test_external_disk_reservations.ExternalDiskReservationsTest.test_volume_alias_and_mutated_device_fail_without_rebinding) ... ok'}, {'stream': 'stderr.log', 'chunk': 15, 'severity': 'unclassified', 'excerpt': 'test_volume_writes_are_charged_to_its_budget_and_database_stays_local (Scripts.StructTrain.TimeLearner.tests.test_external_disk_reservations.ExternalDiskReservationsTest.test_volume_writes_are_charged_to_its_budget_and_database_stays_local) ... ok'}, {'stream': 'stderr.log', 'chunk': 16, 'severity': 'unclassified', 'excerpt': 'test_each_filesystem_floor_and_full_queue_reserve_are_checked (Scripts.StructTrain.TimeLearner.tests.test_parallel_output_budget.ParallelOutputBudgetTest.test_each_filesystem_floor_and_full_queue_reserve_are_checked) ... ok'}], 'streams': [{'path': 'stdout.log', 'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'path': 'stderr.log', 'bytes': 7093, 'sha256': '742958097dd7801c99c780e56debfecacb3ef01a139cc710cd8efe6176b585ac'}], 'contained_streams_match': True, 'scientific_verdict': None}})"
+        },
+        "parent_group_processes": []
+      },
+      {
+        "job": "classic-rs-balanced-short16-parallel4-m40-20261202",
+        "state": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "ActiveState": "failed"
+        },
+        "parent_group_processes": []
+      }
+    ]
+  },
+  "current_host_recheck": {
+    "UTC": "2026-12-02T03:19:21.105623+00:00",
+    "sys_executable": "/usr/bin/python3",
+    "proc_exe": "/usr/bin/python3.12",
+    "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "validation_error": "EvidenceError('runtime_content_changed:/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0')",
+    "reserved": {
+      "disk_bytes": 268435456,
+      "memory_bytes": 8589934592,
+      "slots": 1
+    }
+  },
+  "closed_lease_recovery": {
+    "UTC": "2026-12-02T03:26:57.559807+00:00",
+    "state": {
+      "MainPID": "0",
+      "ActiveState": "failed",
+      "InvocationID": "7a56da6cff504066abcd943dd455ee02"
+    },
+    "closure": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "c2944cd43e03d86ac2188a3248cba6057ec085971648e7045e36eb47a462dc6d",
+        "unit": "timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+        "invocation_id": "96458623d9b0480fac09795eaf193a0f",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+        "initial_main_pid": 3244230,
+        "initial_start_ticks": "525555796",
+        "sha256": "377af8f4ff493f78edec8b47095e6233b3f6923c72fef5c408a996ebcb01ba11"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "recovery": {
+      "kind": "timelearner_closed_external_controller_recovery",
+      "schema_version": 1,
+      "token": "1d7ef472-53a2-48c9-9bca-c2d1b8fbf72b",
+      "job_id": "M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+      "recorded_unix": 1796182017.5125194,
+      "administrator": {
+        "pid": 3293810,
+        "start_ticks": "525721501",
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.12"
+      },
+      "owner": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "executable": "/usr/bin/python3.12",
+        "pid": 2715049,
+        "start_ticks": "524450751",
+        "uid": 1000
+      },
+      "owner_status": "missing",
+      "groups": [
+        {
+          "directory": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-balanced-parallel4-source-gate30-20261202/process/contained",
+          "closure": {
+            "execution": "unknown",
+            "all_processes_closed": true,
+            "reason": "bound_unit_and_group_absent",
+            "scientific_verdict": null,
+            "binding": {
+              "kind": "timelearner_contained_binding",
+              "schema_version": 1,
+              "request_sha256": "c2944cd43e03d86ac2188a3248cba6057ec085971648e7045e36eb47a462dc6d",
+              "unit": "timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+              "invocation_id": "96458623d9b0480fac09795eaf193a0f",
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+              "initial_main_pid": 3244230,
+              "initial_start_ticks": "525555796",
+              "sha256": "377af8f4ff493f78edec8b47095e6233b3f6923c72fef5c408a996ebcb01ba11"
+            },
+            "state": {
+              "Type": "",
+              "Restart": "no",
+              "RemainAfterExit": "no",
+              "MainPID": "0",
+              "Result": "success",
+              "ExecMainCode": "0",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryMax": "infinity",
+              "TasksMax": "52862",
+              "KillMode": "control-group",
+              "Description": "timelearner-1d9b820a-865f-4111-a521-961222a448f6.service",
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead",
+              "InvocationID": ""
+            }
+          }
+        }
+      ],
+      "note": "Source-gate Main and its sole contained Python group are confirmed closed after a platform-runtime capture failure. No Native call was issued. Keep the failed attempt; do not attest tests or scientific success.",
+      "resources": [
+        {
+          "access": "write",
+          "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202",
+          "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202"
+        },
+        {
+          "access": "write",
+          "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+          "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-balanced-parallel4-source-gate30-20261202"
+        },
+        {
+          "access": "read",
+          "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/M40-ClassicRs-balanced-parallel4-source-gate30-20261202",
+          "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/M40-ClassicRs-balanced-parallel4-source-gate30-20261202"
+        }
+      ],
+      "complete_child_inventory_is_callers_obligation": true,
+      "successful_execution_attested": false,
+      "scientific_verdict": null
+    },
+    "reserved_after": {
+      "disk_bytes": 0,
+      "memory_bytes": 0,
+      "slots": 0
+    },
+    "stderr_tail": "pts.StructTrain.TimeLearner.tests.test_parallel_output_budget.ParallelOutputBudgetTest.test_wrong_volume_alias_and_missing_or_cpu_registry_are_refused) ... ok\ntest_exact_positions_and_all_directed_pairs_without_cyclic_boundary (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.BalancedOrderCombinatoricsTest.test_exact_positions_and_all_directed_pairs_without_cyclic_boundary) ... ok\ntest_invalid_ids_are_rejected (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.BalancedOrderCombinatoricsTest.test_invalid_ids_are_rejected) ... ok\ntest_all_orders_preserve_real_model_pattern_labels_and_native_tick_windows (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_all_orders_preserve_real_model_pattern_labels_and_native_tick_windows) ... ok\ntest_bad_order_index_is_rejected (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_bad_order_index_is_rejected) ... ok\ntest_completed_source_tail_is_not_reassigned_as_an_early_long_window (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_completed_source_tail_is_not_reassigned_as_an_early_long_window) ... ok\ntest_identity_ignores_attempt_and_binary_location_but_observes_order (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_identity_ignores_attempt_and_binary_location_but_observes_order) ... ok\ntest_long_step_changes_observation_schedule_without_changing_the_frozen_task (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_long_step_changes_observation_schedule_without_changing_the_frozen_task) ... ok\ntest_reset_pair_changes_only_reset_policy_and_condition (Scripts.StructTrain.TimeLearner.tests.test_frozen_physical_order_design.FrozenPhysicalOrderDesignTest.test_reset_pair_changes_only_reset_policy_and_condition) ... ",
+    "successful_execution_attested": false
+  },
+  "new_declaration": {
+    "request": {
+      "kind": "timelearner_platform_runtime_baseline_and_design_gate",
+      "schema_version": 4,
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "job_id": "M40-platform-refresh-ClassicRs-baseline8-design30-20261202",
+      "unit": "timelearner-M40-platform-refresh-ClassicRs-baseline8-design30-20261202",
+      "actor": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202",
+      "actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+      "worker_sha256": "2a0cf3d29ea57568f0c6b5fe4d922a47bd39faa885f74afdb432cf2374940afc",
+      "old_runtime": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+        "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+        "size": 12633
+      },
+      "source_job": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/job.json",
+        "sha256": "867290b9f5d6a5f282deebaf1f8a1805cdb4eeca9331d007e1b0223b6a9bc2e5",
+        "size": 86330283
+      },
+      "source_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/run-manifest.json",
+        "sha256": "a57b4d3bd46c2c9b89a1ffb4519ee5207f5aa68a7e2c0d43144e600ec10d633b",
+        "size": 60521
+      },
+      "source_model": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+        "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3",
+        "size": 82046400
+      },
+      "sdk_source": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+      "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+      "threshold": 0.018309197125642718,
+      "controller_memory_bytes": 6442450944,
+      "native_memory_bytes": 2147483648,
+      "controller_disk_bytes": 16777216,
+      "maximum_output_bytes": 2147483648,
+      "minimum_controller_free_bytes": 8589934592,
+      "minimum_output_free_bytes": 34359738368,
+      "output_root": "/home/user/TimeLearnerCadenceOutputs",
+      "output_registry": "resource-reservations-cadence-os.sqlite3",
+      "maximum_wall_seconds": 10800,
+      "native_wall_seconds": 7200,
+      "test_modules": [
+        "test_linux_parallel_frozen_orders",
+        "test_external_disk_reservations",
+        "test_parallel_output_budget",
+        "test_frozen_physical_order_design"
+      ],
+      "new_scientific_Train": false,
+      "new_threshold_selection": false,
+      "old_failed_attempt_retained": true,
+      "baseline_is_scoped_to_original_eight_patterns": true
+    },
+    "launch": {
+      "control_commit": "b52fa315d20237655c6652839fe11b58cf2e9cb7",
+      "request_sha256": "bee0e399d3bab0f81f7a446e7fa3beb25de7e9a1a3ff92f31414df78b6ae9d34",
+      "unit": "timelearner-M40-platform-refresh-ClassicRs-baseline8-design30-20261202",
+      "state": "MainPID=3297499\nActiveState=active\nSubState=running\nInvocationID=46cf0f9f313b4a8abe590d490d51cf7a\n"
+    }
+  },
+  "first_readback": {
+    "name": "M40-platform-refresh",
+    "result": {
+      "UTC": "2026-12-02T03:32:21.640095+00:00",
+      "state": {
+        "MainPID": "3297499",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-platform-refresh-ClassicRs-baseline8-design30-20261202.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "46cf0f9f313b4a8abe590d490d51cf7a"
+      },
+      "kernel": {
+        "memory.current": "627699712",
+        "memory.peak": "884936704",
+        "memory.max": "6442450944",
+        "cpu.max": "200000 100000"
+      },
+      "files": {
+        "platform-change.json": {
+          "changed_libraries": [
+            {
+              "name": "libboost_filesystem.so.1.83.0",
+              "before_sha256": "2c137b29a3740fb6d12a4c18823bc2b15215646c3ba3bb208b89782df28559f0",
+              "after_sha256": "d79627f7f00157521dde40d70481a871a7eb053d865679f3087f1dce1e220ca2"
+            },
+            {
+              "name": "libboost_program_options.so.1.83.0",
+              "before_sha256": "15f34bcb75dfb0fa30af13cf2b82fb7a9a8e0fbbadf7cabcd397dd65bde552f3",
+              "after_sha256": "3c11c01a8ef1e32f0956414f9e81c8c5127cdb24ad018f9397c24fefa4a743db"
+            },
+            {
+              "name": "libboost_thread.so.1.83.0",
+              "before_sha256": "dfb8b2e4e5d5d945a9ebdd6645816e2297d535cd6a7e529bd66a2f6332142270",
+              "after_sha256": "184c5caf6f03bf13352648c110975229e4c14e3ffb5f52d1d0ed720770bb41f2"
+            },
+            {
+              "name": "libicudata.so.74.2",
+              "before_sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e",
+              "after_sha256": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed"
+            },
+            {
+              "name": "libicui18n.so.74.2",
+              "before_sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b",
+              "after_sha256": "87074a0be82f1b6f72495cbd405bd10c8a8cc68030b43ec647f238ebabc5a08f"
+            },
+            {
+              "name": "libicuuc.so.74.2",
+              "before_sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901",
+              "after_sha256": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d"
+            }
+          ],
+          "project_binary_resources_and_compiler_unchanged": true,
+          "old_runtime": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+            "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+            "size": 12633
+          },
+          "new_runtime": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/runtime.json",
+            "sha256": "ba1b8c90908f462b572a6ae0f0a686c05bcfb0f7fe358276b63702e0a72c31f7",
+            "size": 12633
+          },
+          "old_runtime_not_modified": true,
+          "scientific_equivalence_not_yet_attested": true,
+          "record": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/platform-change.json",
+            "size": 6040,
+            "sha256": "6df1b3f0ed7c7595040cd8ac803ea5e97a122ea58ab3ef6715eec299ae8ad967"
+          }
+        }
+      },
+      "groups": [],
+      "reserved": {
+        "disk_bytes": 16777216,
+        "memory_bytes": 8589934592,
+        "slots": 1
+      }
+    }
+  },
+  "progress": {
+    "name": "M40-platform-refresh",
+    "result": {
+      "UTC": "2026-12-02T04:00:57.834329+00:00",
+      "state": "MainPID=3297499\nActiveState=active\nInvocationID=46cf0f9f313b4a8abe590d490d51cf7a\n",
+      "files": {},
+      "native": {
+        "closed": false,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "576981bcdd3e87e19c46c967fef1858cd03ad16331d21effe333c58b581ef8a9",
+          "unit": "timelearner-5ff3a30c-3715-4620-8398-a2f24e8fbca0.service",
+          "invocation_id": "948ff650a7be4295bfbffdb5794f22db",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5ff3a30c-3715-4620-8398-a2f24e8fbca0.service",
+          "initial_main_pid": 3298396,
+          "initial_start_ticks": "525755249",
+          "sha256": "cc0b816a67c9bae8df73c2188d6f10b6ba02d1a52d4e2d2550cbc989c6d64ce6"
+        }
+      }
+    }
+  },
+  "runtime_environment_equivalence_accepted": false,
+  "new_scientific_Train": false,
+  "new_threshold_selection": false,
+  "old_runtime_and_scientific_jobs_changed": false,
+  "closed_baseline_postprocess_recovery": {
+    "declaration": {
+      "request": {
+        "kind": "timelearner_platform_baseline_closed_postprocess_recovery",
+        "schema_version": 4,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "job_id": "M40-platform-baseline8-closed-recovery-design30-20261202",
+        "unit": "timelearner-M40-platform-baseline8-closed-recovery-design30-20261202",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/parallel-output-volume-89d8b4febec9-20261202",
+        "actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+        "worker_sha256": "8823758c4007a3d47c9209f0e21a98cb38aa21ac4a154293941ad95f4548baef",
+        "old_runtime": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+          "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+          "size": 12633
+        },
+        "source_job": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/job.json",
+          "sha256": "867290b9f5d6a5f282deebaf1f8a1805cdb4eeca9331d007e1b0223b6a9bc2e5",
+          "size": 86330283
+        },
+        "source_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/run-manifest.json",
+          "sha256": "a57b4d3bd46c2c9b89a1ffb4519ee5207f5aa68a7e2c0d43144e600ec10d633b",
+          "size": 60521
+        },
+        "source_model": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+          "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3",
+          "size": 82046400
+        },
+        "sdk_source": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+        "threshold": 0.018309197125642718,
+        "controller_memory_bytes": 6442450944,
+        "native_memory_bytes": 0,
+        "controller_disk_bytes": 16777216,
+        "maximum_output_bytes": 2147483648,
+        "minimum_controller_free_bytes": 8589934592,
+        "minimum_output_free_bytes": 34359738368,
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "maximum_wall_seconds": 7200,
+        "native_wall_seconds": 7200,
+        "test_modules": [
+          "test_linux_parallel_frozen_orders",
+          "test_external_disk_reservations",
+          "test_parallel_output_budget",
+          "test_frozen_physical_order_design"
+        ],
+        "new_scientific_Train": false,
+        "new_threshold_selection": false,
+        "old_failed_attempt_retained": true,
+        "baseline_is_scoped_to_original_eight_patterns": true,
+        "new_Native_calls": 0,
+        "original_failed_controller_not_relabelled": true,
+        "completed_baseline": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline",
+        "completed_manifest": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/run-manifest.json",
+          "sha256": "3bf4609a497f90eae70edf0e7afcde3a1c30fae98c4607e5484f29bd027b378c",
+          "size": 63089
+        },
+        "new_runtime": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/runtime.json",
+          "sha256": "ba1b8c90908f462b572a6ae0f0a686c05bcfb0f7fe358276b63702e0a72c31f7",
+          "size": 12633
+        },
+        "original_failure": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/failure.json",
+          "sha256": "822db8e5e2bb9ff6db9f49f63be58d3092e6a4ee206e72939485b6a01f3baa19",
+          "size": 1196
+        },
+        "platform_change": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/platform-change.json",
+          "sha256": "6df1b3f0ed7c7595040cd8ac803ea5e97a122ea58ab3ef6715eec299ae8ad967",
+          "size": 6040
+        }
+      },
+      "launch": {
+        "control_commit": "b98bc3b5f9b2e844f8fb60c951466cc22f0d3bf7",
+        "request_sha256": "1bccd05d8de2c2c761b282f903636b76aa1841b9c859b28ddfd3582ce5062de6",
+        "unit": "timelearner-M40-platform-baseline8-closed-recovery-design30-20261202",
+        "state": "MainPID=3396672\nActiveState=active\nSubState=running\nInvocationID=b882dd58b1e642b5a46f7ef7dffe1c59\n"
+      }
+    },
+    "readback": {
+      "UTC": "2026-12-02T04:38:17.914760+00:00",
+      "recovery": {
+        "baseline-comparison.json": {
+          "file": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/baseline-comparison.json",
+            "size": 6354,
+            "sha256": "cff568b875e038a71684367b7746ff3cb9074a6940992c4f553f0d801f2dac5b"
+          },
+          "value": {
+            "files": [
+              {
+                "name": "trial-0.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-0.json",
+                  "sha256": "c0788501304ab32c5f1903c96b81ae113358bd889ea2c04e9bf336b99864c326",
+                  "size": 1815842
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-0.json",
+                  "sha256": "c0788501304ab32c5f1903c96b81ae113358bd889ea2c04e9bf336b99864c326",
+                  "size": 1815842
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-1.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-1.json",
+                  "sha256": "50d360611a92c8a6baf37bb0186464f923d1c76e55744317ffdc370dc90ea7af",
+                  "size": 1745175
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-1.json",
+                  "sha256": "50d360611a92c8a6baf37bb0186464f923d1c76e55744317ffdc370dc90ea7af",
+                  "size": 1745175
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-2.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-2.json",
+                  "sha256": "2352b78983d01db5bfc70a63d29aef83809ba7b63d45a379e8fd4c072f1955ba",
+                  "size": 1745160
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-2.json",
+                  "sha256": "2352b78983d01db5bfc70a63d29aef83809ba7b63d45a379e8fd4c072f1955ba",
+                  "size": 1745160
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-3.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-3.json",
+                  "sha256": "239ac5458faecd148f9f99462b1519f0025e8d0e3257b6647a9606f30a851fc8",
+                  "size": 1744723
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-3.json",
+                  "sha256": "239ac5458faecd148f9f99462b1519f0025e8d0e3257b6647a9606f30a851fc8",
+                  "size": 1744723
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-4.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-4.json",
+                  "sha256": "18ab70c8554a78acbc1ff768d7ff169a8eeb62825ccb57ffe4e625ace0d421d0",
+                  "size": 1745682
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-4.json",
+                  "sha256": "18ab70c8554a78acbc1ff768d7ff169a8eeb62825ccb57ffe4e625ace0d421d0",
+                  "size": 1745682
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-5.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-5.json",
+                  "sha256": "49bf07c3187602f4dd2a711281d3767e5f9dd3348d242deaad0de1e4fdac0ddc",
+                  "size": 1749682
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-5.json",
+                  "sha256": "49bf07c3187602f4dd2a711281d3767e5f9dd3348d242deaad0de1e4fdac0ddc",
+                  "size": 1749682
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-6.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-6.json",
+                  "sha256": "cec0947a79e24fb099cfcf20d47f4fed884bfe376d1a934389e12b295817e3c6",
+                  "size": 1750263
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-6.json",
+                  "sha256": "cec0947a79e24fb099cfcf20d47f4fed884bfe376d1a934389e12b295817e3c6",
+                  "size": 1750263
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              },
+              {
+                "name": "trial-7.json",
+                "original": {
+                  "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/trial-7.json",
+                  "sha256": "7dcb2cbd33c370d8578973a2c26b2b6742c1c414b24544f54d4bf175af90ad79",
+                  "size": 1750334
+                },
+                "current": {
+                  "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/native/trial-7.json",
+                  "sha256": "7dcb2cbd33c370d8578973a2c26b2b6742c1c414b24544f54d4bf175af90ad79",
+                  "size": 1750334
+                },
+                "equal_bytes": true,
+                "complete_time_series_in_JSON": true
+              }
+            ],
+            "all8_equal": true,
+            "counts": {
+              "TP": 1,
+              "FP": 0,
+              "FN": 0,
+              "TN": 7
+            },
+            "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+            "threshold": 0.018309197125642718,
+            "baseline_manifest": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/baseline/run-manifest.json",
+              "sha256": "3bf4609a497f90eae70edf0e7afcde3a1c30fae98c4607e5484f29bd027b378c",
+              "size": 63089
+            },
+            "new_Train": false,
+            "new_threshold_selection": false,
+            "new_Native_calls": 0,
+            "original_failed_controller_not_relabelled": true,
+            "scope": "complete JSON observations include all recorded time-series channels; no separate CSV is produced by this recognition mode"
+          }
+        },
+        "unit": "MainPID=3396672\nActiveState=active\nInvocationID=b882dd58b1e642b5a46f7ef7dffe1c59\n"
+      }
+    },
+    "separate_CSV_assumption_was_incorrect": true,
+    "all8_full_JSON_identical": true,
+    "source_files_unchanged": true,
+    "design_tests_30_still_pending": false,
+    "completed_acceptance": {
+      "UTC": "2026-12-02T04:48:05.247346+00:00",
+      "terminal": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/terminal.json",
+        "sha256": "2f15fe12ff1c5047529da768d8525c9dfb2d51d145285225b95bbcfdeb3bc29d",
+        "size": 1409
+      },
+      "terminal_value": {
+        "execution": "completed",
+        "validity": "valid",
+        "original_runtime_unchanged": true,
+        "runtime": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/runtime.json",
+          "sha256": "ba1b8c90908f462b572a6ae0f0a686c05bcfb0f7fe358276b63702e0a72c31f7",
+          "size": 12633
+        },
+        "platform_change": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-refresh-ClassicRs-baseline8-design30-20261202/platform-change.json",
+          "sha256": "6df1b3f0ed7c7595040cd8ac803ea5e97a122ea58ab3ef6715eec299ae8ad967",
+          "size": 6040
+        },
+        "tests": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/tests.json",
+          "sha256": "8317a45d4200e9d497b406d2b85ffe898c1e4cc5870054f129cd92829ad05e26",
+          "size": 134
+        },
+        "exact_eight_pattern_comparison": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/baseline-comparison.json",
+          "sha256": "cff568b875e038a71684367b7746ff3cb9074a6940992c4f553f0d801f2dac5b",
+          "size": 6354
+        },
+        "all_native_groups_closed": true,
+        "all8_baseline_observations_identical": true,
+        "new_Native_calls": 0,
+        "original_failed_controller_not_relabelled": true,
+        "new_scientific_Train": false,
+        "whole_plan_matrix_accepted": false,
+        "scientific_verdict": null
+      },
+      "tests": {
+        "testsRun": 30,
+        "expected_tests": 30,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "new_Native_calls_in_design_tests": 0
+      },
+      "comparison_file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-platform-baseline8-closed-recovery-design30-20261202/baseline-comparison.json",
+        "sha256": "cff568b875e038a71684367b7746ff3cb9074a6940992c4f553f0d801f2dac5b",
+        "size": 6354
+      },
+      "eight_complete_JSON_observations_rehashed": true,
+      "baseline_manifest_reaudited": true,
+      "current_runtime_reverified": true,
+      "baseline_native_closed": true,
+      "Native_kernel_2GiB_limits_verified": true,
+      "old_files_unchanged": true,
+      "source_actor_commit": "89d8b4febec9945a71b0f477b8f8f1ee2517173a",
+      "source_snapshot_verified": true,
+      "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+      "Main_reserved": {
+        "disk_bytes": 0,
+        "memory_bytes": 0,
+        "slots": 0
+      },
+      "new_Native_calls_in_recovery": 0,
+      "universal_platform_equivalence": false
+    }
+  }
+}

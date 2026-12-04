@@ -1,0 +1,195 @@
+{
+  "kind": "timelearner_retained_fast3_two_recognition_primary_predeclaration",
+  "schema_version": 1,
+  "worker_origin_commit": "9798c5c464af881601887e0fcfd26c51f9526c22",
+  "job_id": "win8-fast3-retained2-recognition-primary-20261203",
+  "source_cases": [
+    "Classic-Rs-2000Hz",
+    "Branch-Rs-2000Hz"
+  ],
+  "source_files": 389,
+  "source_bytes": 1411450452,
+  "source_roots": 10,
+  "closed_Native_identities": 15,
+  "request": {
+    "kind": "timelearner_windows_closed_primary_archive",
+    "schema_version": 1,
+    "job_id": "win8-fast3-retained2-recognition-primary-20261203",
+    "worker_root": "D:\\Projects\\TimeLearnerWorker",
+    "actor": "D:\\Projects\\TimeLearnerWorker\\source-report-cache-timing-4188fa7749db-20261201",
+    "actor_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+    "output_root": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-primary-20261203",
+    "worker_sha256": "bb5eff219f65f4f9cafe94f75432bb0df485b9890c8e4d298ecf639fe946f05b",
+    "inventory": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-primary-20261203\\source-inventory.json",
+      "size": 170188,
+      "sha256": "2d470ac5f74e71881e0822c498dfff8574099ace1499dcf76ccff3926bde590c"
+    },
+    "archive_root": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive",
+    "archive_marker": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\archive.root.json",
+      "size": 339,
+      "sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189"
+    },
+    "data2_root": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData",
+    "data2_marker": {
+      "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\data.root.json",
+      "size": 446,
+      "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b"
+    },
+    "catalogue_relative_path": "experiments/2026-12-03/Win8-Fast3-retained2-recognition-full-primary-20261203.json",
+    "memory_bytes": 2147483648,
+    "maximum_output_bytes": 1073741824,
+    "maximum_archive_bytes": 536870912,
+    "maximum_source_bytes": 4294967296,
+    "minimum_free_bytes": 34359738368,
+    "minimum_archive_free_bytes": 8589934592,
+    "minimum_data2_free_bytes": 34359738368,
+    "maximum_wall_seconds": 7200,
+    "archive_policy": {
+      "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-primary-20261203\\external_archive_selected.py",
+      "size": 16475,
+      "sha256": "59a204f5dbff13a5b4670eeb438b1e4152c528bc0741d4f594ad7b39eba25c6c"
+    }
+  },
+  "control_commit": "20cef3ffe261a13d1713e2b030e72b2b7d9c70aa",
+  "request_sha256": "615fe6820025cd621b8941364173b099dcdf40504a5071be05a83605b4e9b3fe",
+  "state": "published_and_M40_bytes_verified",
+  "new_Native_calls": 0,
+  "source_Train_outcomes_preserved": true,
+  "full_global_multirole_admission": false,
+  "whole_plan_complete": false,
+  "dispatch": {
+    "control_commit": "20cef3ffe261a13d1713e2b030e72b2b7d9c70aa",
+    "request_sha256": "615fe6820025cd621b8941364173b099dcdf40504a5071be05a83605b4e9b3fe",
+    "task": {
+      "task_name": "TimeLearner-win8-fast3-retained2-recognition-primary-20261203",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "arguments": "-B \"D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-primary-20261203\\bootstrap.py\"",
+      "instance_guid": "{EE80EA21-1168-4807-B523-3B6DDD774200}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "actual_archive_readback": {
+    "UTC": "2026-12-03T01:34:44.318614+00:00",
+    "task": {
+      "last_result": 0,
+      "instances": 0,
+      "state": 3
+    },
+    "records": {
+      "declaration_tests": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-fast3-retained2-recognition-primary-20261203\\declaration-tests.json",
+        "sha256": "e45f98769f0d835cfbbadf16f93915fc949c304199df239da458469adf92c355",
+        "size": 141
+      },
+      "owner": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-primary-20261203\\owner.json",
+        "sha256": "7fad139fb52af62f699ce0b7828f4a0c7f1947f207e6cbb737c3ccc38f78d06c",
+        "size": 110
+      },
+      "limits": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-primary-20261203\\limits-readback.json",
+        "sha256": "95d0beb3ad593721277ea5e62e6b3f5a7626bdb1f0c0b4c2f1067e857da25d74",
+        "size": 114
+      },
+      "terminal": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-primary-20261203\\terminal.json",
+        "sha256": "4084fd2459fe82848b10a58eca4aa43bfc90ab89707128648a1ff24961fb6be6",
+        "size": 1965
+      },
+      "progress": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-primary-20261203\\progress.json",
+        "sha256": "18b398276ebd9d585cfa4dc8e4c4bf17509d573ea8f24fea552e21f9ef7665f4",
+        "size": 64
+      }
+    },
+    "declaration_tests": {
+      "testsRun": 9,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "wall_seconds": 0.015491999918594956,
+      "new_Native_calls": 0
+    },
+    "owner": {
+      "creation_filetime": "134407351958914838",
+      "executable": "C:\\Python313\\pythonw.exe",
+      "pid": 16432
+    },
+    "limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 2147483648,
+      "peak_job_memory_bytes": 20144128
+    },
+    "terminal": {
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win8-Fast3-retained2-recognition-full-primary-20261203.json",
+        "sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+        "size": 13782
+      },
+      "catalogue_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 13782,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/a8/a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+        "schema_version": 1,
+        "sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e"
+      },
+      "compressed_bytes": 3704260,
+      "execution": "completed",
+      "expanded_bytes": 1411654138,
+      "members": 393,
+      "new_Native_calls": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 85945,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/05/054e77ffeab1f98d1c51569b0a42c32985b9d75ac31e8cbf60c99d1ba0ce5145",
+          "schema_version": 2,
+          "sha256": "054e77ffeab1f98d1c51569b0a42c32985b9d75ac31e8cbf60c99d1ba0ce5145",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 3704260,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/74/74950cb4f927b1030e40b3917f1a184745dba5d54a777ebda2d2868eb9b8e7b2",
+          "schema_version": 2,
+          "sha256": "74950cb4f927b1030e40b3917f1a184745dba5d54a777ebda2d2868eb9b8e7b2",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "sources_deleted": false,
+      "validity": "valid"
+    },
+    "progress": {
+      "phase": "lossless-primary-bundle",
+      "source_files": 389
+    },
+    "owner_identity_live": false,
+    "retained_recognition_main_live": false
+  },
+  "M40_verified_objects": {
+    "bundle.json": {
+      "size": 85945,
+      "sha256": "054e77ffeab1f98d1c51569b0a42c32985b9d75ac31e8cbf60c99d1ba0ce5145"
+    },
+    "primary.tar.xz": {
+      "size": 3704260,
+      "sha256": "74950cb4f927b1030e40b3917f1a184745dba5d54a777ebda2d2868eb9b8e7b2"
+    }
+  },
+  "named_catalogue_byte_equal": true,
+  "independent_reader_and_figures_pending": true
+}

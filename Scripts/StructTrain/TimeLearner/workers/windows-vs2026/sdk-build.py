@@ -103,6 +103,23 @@ def compressed_inventory(path, value):
             stream.write((json.dumps(value, sort_keys=True, separators=(',', ':'))+'\n').encode())
 
 
+def apply_declared_cache_profile(configure, definitions):
+    """Carry explicit flags from a working cache without reusing its outputs."""
+    require(type(definitions) is dict and len(definitions)<=64, 'invalid_additional_cache_definitions')
+    existing=dict(value[2:].split('=',1) for value in configure if value.startswith('-D') and '=' in value)
+    additional=[]
+    for key,value in sorted(definitions.items()):
+        require(type(key) is str and re.fullmatch(r'(?:(?:RDK|NMSDK|NO|QT)_[A-Z0-9_]+|BUILD_TESTING|CMAKE_(?:C|CXX)_FLAGS(?:_RELEASE)?)',key)
+                and key not in ('NMSDK_DEPLOY_ROOT','NMSDK_RESOURCE_ROOT'), 'unsupported_cache_profile_key')
+        require(type(value) is str and value and len(value)<=1024 and
+                not any(c in value for c in '%&|<>^!\r\n\x00"'), 'unsupported_cache_profile_value')
+        if key in existing:
+            require(value==existing[key], 'cache_profile_conflicts_with_managed_definition:'+key)
+        else:
+            additional.append('-D'+key+'='+value)
+    return [*configure,*additional]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--specification', required=True, type=Path)
@@ -111,9 +128,10 @@ def main():
     require(os.name == 'nt' and __debug__, 'requires_normal_windows_python')
     spec_path, spec = read_specification(args.specification, args.worker_root)
     require(spec['kind'] == 'timelearner_private_windows_build' and
-            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2), 'unsupported_build_spec')
-    require((spec['schema_version'] == 2) == ('dependency_layout' in spec),
+            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2, 3), 'unsupported_build_spec')
+    require((spec['schema_version'] >= 2) == ('dependency_layout' in spec),
             'build_dependency_layout_version_mismatch')
+    require((spec['schema_version'] == 3) == ('additional_cache_definitions' in spec), 'build_cache_profile_version_mismatch')
     source = private_path(spec['source_root'], existing=True)
     dependencies = installed_dependencies(spec['installed_dependencies'],
                                          spec.get('dependency_layout', 'worker_private'))
@@ -180,8 +198,13 @@ def main():
             '-DRDK_USE_PYTHON=OFF', '-DRDK_USE_ODESOLVER=OFF', '-DBUILD_TESTING=ON',
             '-DRDK_BUILD_LEGACY_ENGINE_UNIT_TESTS=OFF', '-DNMSDK_BUILD_PARALLEL_JOBS=1',
             '-DNMSDK_DEPLOY_ROOT='+str(runtime), '-DNMSDK_RESOURCE_ROOT='+str(source/'Bin')]
+        if spec['schema_version']==3:
+            configure=apply_declared_cache_profile(configure,spec['additional_cache_definitions'])
         compile_command = [str(cmake), '--build', str(build), '--target', 'NeuroModelerConsole',
                            'Test_PulseLib_StorageComponents', '--parallel', '1']
+        if spec['schema_version']==3:
+            compile_command[compile_command.index('--parallel'):compile_command.index('--parallel')]=[
+                'Test_PulseLib_CandidateWindowPolicy']
         write(output/'commands.json', {'configure': configure, 'build': compile_command,
                                       'dependency_install_disabled': True, 'compiler_jobs': 1})
         batch = output/'build.cmd'

@@ -1,0 +1,62 @@
+{
+  "kind": "timelearner_corrected_Classic_Rs_complete_primary",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:29:55.829681+00:00",
+  "readback": {
+    "job": "M40-corrected-ClassicRs-complete-primary-20261204-r1",
+    "unit": "MainPID=0\nActiveState=inactive\n",
+    "terminal.json": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 27109,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/6b/6b913c65b92e4ac09bf6a94df0508b69df7a7ce5451b978c45656a2668f643f5",
+        "schema_version": 1,
+        "sha256": "6b913c65b92e4ac09bf6a94df0508b69df7a7ce5451b978c45656a2668f643f5"
+      },
+      "compressed_bytes": 51616900,
+      "execution": "completed",
+      "expanded_bytes": 400679602,
+      "independent_restoration_complete": false,
+      "members": 359,
+      "named_catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/M40-corrected-ClassicRs-complete-primary-20261204.json",
+        "sha256": "6b913c65b92e4ac09bf6a94df0508b69df7a7ce5451b978c45656a2668f643f5",
+        "size": 27109
+      },
+      "new_Train": false,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 67922,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/6f/6f6eb1f7ea5e321a60886d9ae092304df06d855104ad9327b5d9d8900ce8288c",
+          "schema_version": 2,
+          "sha256": "6f6eb1f7ea5e321a60886d9ae092304df06d855104ad9327b5d9d8900ce8288c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51616900,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/1e/1e2dbf8be870298310c16784f3ca312c1968ec2b00a6c064ca4cf6f170ae2019",
+          "schema_version": 2,
+          "sha256": "1e2dbf8be870298310c16784f3ca312c1968ec2b00a6c064ca4cf6f170ae2019",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "validity": "valid_complete_matched_physical_primary"
+    }
+  },
+  "independent_reader_complete": false,
+  "source_training_scope": "legacy_uncertified/Need=true, no joint tolerance certificate; actual tip-only4/4 graph preserved",
+  "Test": "CorrectedClassicRsFrozenResults-20261204.json",
+  "new_Native_calls": 0
+}

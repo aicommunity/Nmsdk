@@ -1,0 +1,133 @@
+{
+  "kind": "timelearner_ClassicRs_native_complete_primary",
+  "schema_version": 1,
+  "UTC": "2026-12-04T10:47:47.559116+00:00",
+  "terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 26955,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/01/01307f3c9608cc05854d049dd6eccf13c814ea23962b389be5d369c88413d2ba",
+      "schema_version": 1,
+      "sha256": "01307f3c9608cc05854d049dd6eccf13c814ea23962b389be5d369c88413d2ba"
+    },
+    "compressed_bytes": 53050600,
+    "execution": "completed",
+    "expanded_bytes": 652660094,
+    "independent_restoration_complete": false,
+    "members": 384,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/Jump12-matched-ClassicRs-native-complete-primary-20261204.json",
+      "sha256": "01307f3c9608cc05854d049dd6eccf13c814ea23962b389be5d369c88413d2ba",
+      "size": 26955
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 72315,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/52/52a2692f2069917328937ca022911c6ab64360f3e63c585b08f20c06b9a4a88b",
+        "schema_version": 2,
+        "sha256": "52a2692f2069917328937ca022911c6ab64360f3e63c585b08f20c06b9a4a88b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 53050600,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/f1/f13449b0ca5bc21dc377a955c07f408079e7b324aae162e2a693296111fa4048",
+        "schema_version": 2,
+        "sha256": "f13449b0ca5bc21dc377a955c07f408079e7b324aae162e2a693296111fa4048",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_matched_physical_primary"
+  },
+  "independent_reader_launch": {
+    "control_commit": "7f18bb2b0a15931a0f8d20ac2113c852bbc410a2",
+    "request_sha256": "571cede240ab9104b2d53df4398058509561605e2f18b47a258ef6fb9bd15395",
+    "unit": "tl-Elder-matched-ClassicRs-native-independent24-gallery48-20261204-r2",
+    "state": "MainPID=981634\nActiveState=active\nSubState=running\nInvocationID=14c79d287ae24849ae45f247581e52c4\n"
+  },
+  "original_reader_failure": {
+    "parent": "MainPID=0\nActiveState=failed\n",
+    "failure.json": {
+      "new_Native_calls": 0,
+      "no_automatic_Native_retry": true,
+      "reason": "FileNotFoundError(2, 'No such file or directory')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-matched-ClassicRs-native-independent24-gallery48-20261204-r1/worker.py\", line 108, in run\n    training_source = archived_training_source(restored, catalogue)\n  File \"/home/user/timelearner-refactor/requests/Elder-matched-ClassicRs-native-independent24-gallery48-20261204-r1/worker.py\", line 44, in archived_training_source\n    result_path = archive_path.parent/'result.json'; result = load(result_path)\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 99, in load\n    result = load_json(path)\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 89, in load_json\n    raw = physical.read_bytes()\n  File \"/usr/lib/python3.10/pathlib.py\", line 1126, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/usr/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-independent-reader/Elder-matched-ClassicRs-native-independent24-gallery48-20261204-r1/restored/training-output/ClassicRsNative/native/matched-training/Classic-Rs/native/result.json'\n"
+    }
+  },
+  "source_role_declaration": {
+    "Rs_bounds_source": "effective_per_input_legacy_component_before_adoption",
+    "adoption_performed": true,
+    "amplitude_goal": "captured_per_input",
+    "calculate_mode": 0,
+    "configured_V2_execution": false,
+    "controller_version_property": 1,
+    "maximum_model_seconds": 160,
+    "maximum_wall_seconds": 1800,
+    "native_training_started": false,
+    "role": "native_service",
+    "source_pulse_counter": 0,
+    "stimulus_emitted_before_declaration": false
+  },
+  "legacy_role_compatibility_corpus": {
+    "kind": "actual_archived_training_role_compatibility_corpus",
+    "producer": {
+      "commit": "cbf2f07e76f1d85dc70e999c28b2c4c5c40e7844",
+      "path": "Scripts/StructTrain/TimeLearner/matched_primary_reader.py",
+      "blob": "1b77bc2019c1e9150730d229848a7984a8a4323d"
+    },
+    "testsRun": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rows": [
+      {
+        "case": "Ns-legacy",
+        "result": {
+          "role": "ordinary_legacy_dispatch",
+          "source_model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+          "result_archive_member": "training-output/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/result.json",
+          "model_archive_member": "training-output/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/physical-model-archive.json",
+          "controller_version_property": 1
+        }
+      },
+      {
+        "case": "Rs-legacy",
+        "result": {
+          "role": "ordinary_legacy_dispatch",
+          "source_model_revision": "cb3cb0340c55990d306b452b965936c247083c3af0de96f5d841c1168b098745",
+          "result_archive_member": "training-output/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/result.json",
+          "model_archive_member": "training-output/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/physical-model-archive.json",
+          "controller_version_property": 1
+        }
+      }
+    ],
+    "new_Native_calls": 0,
+    "legacy_images_rerendered": false
+  },
+  "local_duplicate_retirement": {
+    "kind": "verified_derived_local_cache_duplicate_retirement",
+    "job": "Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1",
+    "removed": "/home/user/TimeLearnerCadenceOutputs/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1",
+    "retained": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1",
+    "files": 269,
+    "bytes": 67584284,
+    "full_bytes_equal_before": true,
+    "retained_full_inventory_equal_after": true,
+    "source_primary_untouched": true,
+    "free_before": 1865543680,
+    "free_after": 1933684736
+  },
+  "new_Native_calls": 0
+}

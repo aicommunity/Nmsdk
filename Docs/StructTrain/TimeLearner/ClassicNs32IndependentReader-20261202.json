@@ -1,0 +1,1354 @@
+{
+  "kind": "timelearner_closed_Ns32_independent_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-02T15:39:18.809115+00:00",
+  "source_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 43140,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/08/085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89",
+    "schema_version": 1,
+    "sha256": "085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89"
+  },
+  "reader_control_commit": "c8b9a60d908737b68a9e3e74f0885385c0967245",
+  "reader_objects": {
+    "independent-reader.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/4a/4afe77acef8972329184ea570d58c6a49c9cd030efa0d9b8bf06d31ae43d5da8",
+      "sha256": "4afe77acef8972329184ea570d58c6a49c9cd030efa0d9b8bf06d31ae43d5da8",
+      "bytes": 263402,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "terminal.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/ff/ff59e5e461217819474b8ff5127a383050077544e6d6f5c8543bc286c10fb94e",
+      "sha256": "ff59e5e461217819474b8ff5127a383050077544e6d6f5c8543bc286c10fb94e",
+      "bytes": 1200,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "prepared/preparation.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/bd/bd12dc5be5b451b5035402a28fc8624cceffa53c2c5bc3fe497c098630fba564",
+      "sha256": "bd12dc5be5b451b5035402a28fc8624cceffa53c2c5bc3fe497c098630fba564",
+      "bytes": 24381,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    }
+  },
+  "original_training_outcome": "budget_exhausted",
+  "complete_conditions": 32,
+  "complete_observations": 256,
+  "all_original_classifications_match": true,
+  "actual_event_timing_checked": true,
+  "new_Native_calls": 0,
+  "source_native_process_ownership_reattested": false,
+  "figures_rendered": true,
+  "visual_review_complete": false,
+  "rows": [
+    {
+      "phase": "long-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "2d141725d8fcc5de7d7e7df14d831a725342902d34450d6174e6c3c3ba4528cd",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 0,
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "573fd32c776491fe1d09ffd7a1e551fce2f4fdc8cede15ffc941b1a36dc6978c",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 0,
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "f0d638cd8112c89f04df8344e944f2148bdae9ca7d3b3eacc391f200f4d19887",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 7,
+          "spike_times_from_last_input": [
+            0.002500000000001279
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "b295b3bb0fbec68249f459fee285f0d2edec0396aa1acfcc8fd429165c6fac8e",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 7,
+          "spike_times_from_last_input": [
+            0.002500000000001279
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r2-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "ec155f74e179d002e9da543d567959fece542c26ccc5f207740c0331047bc246",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 6,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0014999999999982805
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r2-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "ee6255ed5b73f54ed04c484d9bbf886b840bd08764c185e6c4f2cb8f35255101",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 6,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0014999999999982805
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r3-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "8994a8d7156aa8fda425bee211c6edf820d833143842d01ea527b8c3c6f44352",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 5,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r3-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "37bc8f4422abb20b2c7f896422a285d182c866ca0fe1ce6ab61a6925133d9de3",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 5,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r4-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "bec9b45283a4b467f853393e88af0003bcb013852798c8125eeb98cc70e0d892",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 4,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000000009
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r4-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "299aa9a7d7f15f234bd3a7503f7a817a717dfe87e3c30cb75748f9f031435d63",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 4,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000000009
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r5-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "1d9fa45520d9874e6f1999a9340da41b977738c9ae434262100915cac3882599",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 3,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000012221
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r5-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "51fe6a9454ce47f4e8b9f12ffcdedca531ff64ff34de810d5770325732d03219",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 3,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000012221
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r6-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "e0d0043193f3c4a3f76b1061baabea887a77a41de42aa698196fca53fb420140",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 2,
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000013
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r6-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "7a759861092c6f640f4831bc356985566fcc1d1bd2ffc71336cdca25b9d53917",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 2,
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000013
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r7-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "7002603e466cd9994af1e155c7c6ef69aa3971cd53d0fec1faf857a30ae5dee8",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 1,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "long-r7-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "bebb5d5c086b72bdb96ebcce60e0315eba22cefb3e8289146fe46e22dbf50dd0",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 1,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "291a570997bb9961781b549a81a1abfb8f5cdffa76a61833b6aca0d11c2a9c6c",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 0,
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "d8a702f46f634fa431b11a7dd594d8c5ee72093a51629a200b17f9621eb6f522",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 0,
+          "spike_times_from_last_input": [
+            0.0025000000000000022
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23750000000000004
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000004
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "6bc484ceb8e9c4e3104b355c01e4c1e3e987f312672dff751fb891e86aed23d8",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 7,
+          "spike_times_from_last_input": [
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "b593bcb1e259383758265fb72de8e01c15e023989c1b0926859eae307e113189",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 7,
+          "spike_times_from_last_input": [
+            -0.23899999999999988,
+            0.0024999999999995026
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23750000000000016
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000004
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r2-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "2e2ec263fbdf162e7a0ff8eba511685be954c3cefbdb8a694a6041a2a750f376",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 6,
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000112
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r2-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "condition_fingerprint": "25503d3debdc4c432081006f813ce17b1e48662a476fc6013ae4b27497ed6b50",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 6,
+          "spike_times_from_last_input": [
+            -0.23899999999999988,
+            0.002500000000000391
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000015
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000112
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r3-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "62f81c5f5c8953447957e54d84131e9bc60e84b9886323ae164a998c7e9faf31",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 5,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r3-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "condition_fingerprint": "355fa06d45fee4ce13afe4b4bf7a18d2a6552b6d477d4f2dc7161b59f38463fd",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 5,
+          "spike_times_from_last_input": [
+            -0.23899999999999988,
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        },
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23749999999999982
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r4-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "c2ad227f7a568c7bb1808f07b78f1d04091e57b7e56c38c800fa2da1498a2a04",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 4,
+          "spike_times_from_last_input": [
+            0.002500000000000391
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000000009
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r4-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "155f903675ab5c5f78ed15bb5958a41ab8da62d0d5e88771f4a205707489f5c7",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 4,
+          "spike_times_from_last_input": [
+            -0.23899999999999988,
+            0.002500000000000391
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0010000000000000009
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        },
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23749999999999982
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000004
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r5-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "05b69c7661e254558c6aa6a94bff09da7415735dc3ebba5dea7c310cc34810fd",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 3,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0014999999999998348
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r5-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "35350decf49b3d371349ed4a5cb343192701a188d4edd664a00a0f335e07fd94",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 3,
+          "spike_times_from_last_input": [
+            -0.23900000000000032,
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0014999999999998348
+          ]
+        },
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23749999999999982
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000004
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999994458
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r6-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "6cb359187d2f6d32c82357bddf52a47f80937104b8c1e4ae5479914c4b672669",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 2,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000013
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r6-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "6da4953f3e9d4bfcc7f9233da548cd0e3d8cbb637d236c30684f084c3d6e0f35",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 2,
+          "spike_times_from_last_input": [
+            -0.2390000000000001,
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000013
+          ]
+        },
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23749999999999982
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.47750000000000004
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.001000000000000334
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r7-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "condition_fingerprint": "b8b3ee10f4cf2d0ffae470ffbbe0b7f70c3e442440f5a3d4341b9c17691cbd9c",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 1,
+          "spike_times_from_last_input": [
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 0,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "short-r7-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "condition_fingerprint": "34a86bf4d743fe4e9d04330708f41f9e8d7682a84f04b24d17040ce78db30c57",
+      "target": [
+        {
+          "sample_id": "phasea-row-0",
+          "presentation_index": 1,
+          "spike_times_from_last_input": [
+            -0.2390000000000001,
+            0.0024999999999999467
+          ],
+          "before_last_input_count": 1,
+          "at_or_after_last_input_count": 1
+        }
+      ],
+      "foil_responders": [
+        {
+          "sample_id": "phasea-row-2",
+          "spikes_from_last_input": [
+            -0.23750000000000027
+          ]
+        },
+        {
+          "sample_id": "phasea-row-3",
+          "spikes_from_last_input": [
+            -0.4774999999999996
+          ]
+        },
+        {
+          "sample_id": "phasea-row-4",
+          "spikes_from_last_input": [
+            0.0009999999999998899
+          ]
+        },
+        {
+          "sample_id": "phasea-row-6",
+          "spikes_from_last_input": [
+            0.0015000000000000568
+          ]
+        }
+      ]
+    }
+  ],
+  "source_reader_terminal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-cadence32-independent-reader-20261202/terminal.json",
+    "size": 1200,
+    "sha256": "ff59e5e461217819474b8ff5127a383050077544e6d6f5c8543bc286c10fb94e"
+  },
+  "scientific_verdict": null,
+  "gallery_completion_20261202_1640UTC": {
+    "render": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3/terminal.json",
+        "size": 879,
+        "sha256": "f28a20e336d657da81b652208d7830d7b9bdcfb04d8cd1e571deacc21842ebb7"
+      },
+      "value": {
+        "LT_figures": 256,
+        "all32_counts_match": true,
+        "all_declared_counts_match": true,
+        "cache": "/home/user/TimeLearnerCadenceOutputs/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 43140,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/08/085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89",
+          "schema_version": 1,
+          "sha256": "085c2ad84355dc24d2d9c13ee07df73e03f189e3d307df8e5b0bb58cc8de6f89"
+        },
+        "execution": "completed",
+        "independent_primary_readback": true,
+        "new_Native_calls": 0,
+        "observations": 256,
+        "original_training_outcome": "budget_exhausted",
+        "restoration_compatibility": "retain-regular-glog-aliases-v1",
+        "scientific_verdict": null,
+        "soma_figures": 256,
+        "visually_reviewed": false
+      }
+    },
+    "publication": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs32-SomaLT-report-cache-20261202/terminal.json",
+        "size": 1305,
+        "sha256": "27f1e3339bf5af45464f245e23c8caaee77d89dd8b589e2eeb00073f70802eff"
+      },
+      "value": {
+        "execution": "completed",
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicNs-cadence32-local-SomaLT-gallery-20261202-r3/terminal.json",
+          "sha256": "f28a20e336d657da81b652208d7830d7b9bdcfb04d8cd1e571deacc21842ebb7",
+          "size": 879
+        },
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs32-SomaLT-20261202/cache.json",
+          "sha256": "e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "size": 1049715
+        },
+        "cache_manifest_object": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/e3/e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "sha256": "e3275f546f99860dcf84c562b6b7823fb4ac7d30975aeeedb613fa2656ebce4b",
+          "bytes": 1049715,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_figure_count": {
+          "soma": 256,
+          "LT": 256
+        },
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNs32-SomaLT-20261202",
+        "visually_reviewed": false,
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "visually_reviewed": false,
+    "new_Native_calls": 0
+  }
+}

@@ -1,0 +1,865 @@
+{
+  "kind": "timelearner_full_goal_continuation_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-11-29T21:11:52.180182+00:00",
+  "Moscow_date": "2026-11-30",
+  "full_goal_active": true,
+  "previous_checkpoint": "Docs/StructTrain/TimeLearner/GoalProgress-20261129-ElderResume.json",
+  "remaining_full_plan": "Docs/StructTrain/TimeLearner/PlanRemainingWork-20261123.ru.md",
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "full_goal_complete": false,
+  "previous_turn_classification": "progress: main Classic32 completed; specific live experiment handles verified",
+  "current_turn_progress": [
+    "Continuous controller resource ownership implemented and69 tests passed on .12.",
+    "Real threshold confirmation of actual stopped Elder model completed with1TP1FP6TN; separate frozen Test running.",
+    "Independent Gen54 primary restore and all54 native-data audits completed on .4.",
+    "New isolated Ubuntu22 SDK with all3 new CPP fixture files physically present configured and compiling."
+  ],
+  "Classic_main32": {
+    "observed_UTC": "2026-11-29T20:38:58.296387+00:00",
+    "summary": {
+      "declared_conditions": 32,
+      "accepted_conditions": 32,
+      "all_declared_conditions_valid": true,
+      "missing_phases": [],
+      "rejected_phases": {},
+      "extra_control_count": 0,
+      "counts_by_phase": {
+        "long-r0-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r0-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r1-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r0-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r0-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r1-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r1-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r2-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r2-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r3-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r3-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r2-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r2-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r3-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r3-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r4-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r4-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r5-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r5-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r4-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r4-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r5-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r5-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r6-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r6-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r7-preserve": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "long-r7-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r6-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r6-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "short-r7-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r7-reset": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        }
+      },
+      "imperfect_conditions": {
+        "short-r0-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r1-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r2-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r3-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r5-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r6-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        },
+        "short-r7-preserve": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 6
+        }
+      },
+      "perfect_conditions": 25,
+      "all_accepted_conditions_perfect": false,
+      "scientific_verdict": null
+    },
+    "new_Train": false,
+    "extra_Windows_platform_rows_added_to_main": false,
+    "independent_full_archive_and_all_figures_review_not_implied": true,
+    "models_evaluated": 1,
+    "cold_retrainings_in_this_matrix": 0
+  },
+  "Elder_confirmation": {
+    "observed_UTC": "2026-11-29T20:53:02.674874+00:00",
+    "manifest": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/run-manifest.json",
+      "sha256": "bf9ede86e3a2de51a0b588d9c7ecfb733bc843049634ea2f4ae215cb8f5cdf73",
+      "size": 59799
+    },
+    "counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.875,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.14285714285714285
+    },
+    "actual_threshold": 0.025281886382090682,
+    "model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+    "training_outcome": "budget_exhausted",
+    "completed_training_boundary": false,
+    "training_certificate_transferred": false,
+    "protocol": "historical_same_matrix",
+    "all8_observations_complete": true,
+    "frozen_model_verified": true,
+    "independent_production_manifest_audit": {
+      "UTC": "2026-11-29T21:10:19.096213+00:00",
+      "manifest": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/run-manifest.json",
+        "sha256": "bf9ede86e3a2de51a0b588d9c7ecfb733bc843049634ea2f4ae215cb8f5cdf73",
+        "size": 59799
+      },
+      "runtime": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+        "size": 12633,
+        "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6"
+      },
+      "audit": {
+        "run_evidence_consistent": true,
+        "operation": "physical-model-evaluate",
+        "native_execution_verified": false,
+        "independent_partition_verified": false,
+        "evaluation_verdict": null
+      },
+      "process_policy_proof": {
+        "arguments": [
+          "--app-ini",
+          "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole.ini",
+          "--timelearner-physical-model-evaluate",
+          "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/input/native-job-source.json",
+          "--timelearner-output",
+          "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/native",
+          "--timelearner-capture-directory",
+          "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/process"
+        ],
+        "working_directory": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129",
+        "maximum_wall_seconds": 3600,
+        "cancel_file": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/process/cancel.request",
+        "memory_bytes": 8589934592,
+        "tasks": 128,
+        "cooperative_capture": true,
+        "model_time": null
+      },
+      "original_manifest_rewritten": false,
+      "new_model_calls": 0
+    },
+    "calibration_confirmed": false,
+    "original_scientific_verdict_not_promoted": true,
+    "full_workflow_complete": false,
+    "configured_zero_FP_criterion_satisfied": false,
+    "user_TP_at_least1_TN_at_least2_example_requirement_satisfied": true
+  },
+  "Elder_current_handles": {
+    "observed_UTC": "2026-11-29T21:03:15.820457+00:00",
+    "native": {
+      "confirmation": {
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "bound_unit_and_group_absent",
+        "scientific_verdict": null,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "8344814e244b1c312d8f0104c2241eed30aa1a4e18d0c24cb5d2952c799cf97f",
+          "unit": "timelearner-e0debcb7-45a1-417f-af5c-fc73d45ccbbb.service",
+          "invocation_id": "8fe8cede9de7442cab3f0ca4e10b32c1",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e0debcb7-45a1-417f-af5c-fc73d45ccbbb.service",
+          "initial_main_pid": 3429187,
+          "initial_start_ticks": "505805695",
+          "sha256": "a1699995928e52373653b330a8f4ecae49087f12335e2e0e8d3fb7098bcdb7cc"
+        },
+        "state": {
+          "Type": "",
+          "Restart": "no",
+          "RemainAfterExit": "no",
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "",
+          "MemoryMax": "infinity",
+          "TasksMax": "52862",
+          "KillMode": "control-group",
+          "Description": "timelearner-e0debcb7-45a1-417f-af5c-fc73d45ccbbb.service",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "InvocationID": ""
+        }
+      },
+      "frozen-test": {
+        "execution": "running",
+        "all_processes_closed": false,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "efa241b49e70ccedf4c2616618702fd3ea11a952113cdb924805e1bec6fd8105",
+          "unit": "timelearner-aa2283a8-f3ca-4716-8cba-22e3c0ebeb85.service",
+          "invocation_id": "d97fa2755e8c488d8e9a03eb7e286d6a",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-aa2283a8-f3ca-4716-8cba-22e3c0ebeb85.service",
+          "initial_main_pid": 3604451,
+          "initial_start_ticks": "506020376",
+          "sha256": "2fa507ff36b1fd19c06e2f6091546a84420bb23fb3c809b90759785ef1b3e532"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "3604451",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-aa2283a8-f3ca-4716-8cba-22e3c0ebeb85.service",
+          "MemoryMax": "8589934592",
+          "TasksMax": "128",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt aa2283a8-f3ca-4716-8cba-22e3c0ebeb85",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "InvocationID": "d97fa2755e8c488d8e9a03eb7e286d6a"
+        },
+        "memory_max": 8589934592,
+        "tasks_max": 128,
+        "scientific_verdict": null,
+        "kernel_stat": "3604451 (NeuroModelerCon) R 3389 3604451 3604451 0 -1 4194304 224163 0 0 0 121305 1550 0 0 20 0 7 0 506020376 571564032 108129 18446744073709551615 102759627251712 102759642654517 140724885848448 0 0 0 0 16781312 17640 0 0 0 17 8 0 0 0 0 0 102759645775680 102759646840704 102760465801216 140724885849957 140724885850648 140724885850648 140724885852052 0\n"
+      }
+    },
+    "original_workflow_job": "Elder-ClassicRs-DATA-resume-20261129-r2",
+    "action": "Follow exact current frozen-test handle; never repeat existing Train/conversion/baseline/confirmation."
+  },
+  "Gen54_independent_reader": {
+    "host": "10.245.1.4",
+    "control_commit": "1e75cdfe32d7da681441899ebdbc71582df4a7e3",
+    "input_primary_catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/be/be092c7746dbe40ff9229bfe93717c3f811fafebe5f1a92a4f9288a2d6a54434",
+      "sha256": "be092c7746dbe40ff9229bfe93717c3f811fafebe5f1a92a4f9288a2d6a54434",
+      "bytes": 2034226
+    },
+    "input_root_catalogues": [
+      {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 58790,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/e8/e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be",
+        "schema_version": 1,
+        "sha256": "e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be"
+      },
+      {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 130780,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6",
+        "schema_version": 1,
+        "sha256": "27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6"
+      }
+    ],
+    "records": {
+      "terminal.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/terminal.json",
+        "sha256": "e6df740ae1323daac13a68cf7fe4dbf2d7d7c8c935bb1b238562bbba94955f1f",
+        "size": 546
+      },
+      "owner.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/owner.json",
+        "sha256": "92074ced22697dc57827d0891cb3e32ed3cf10c8eef2175c2059054ef041ccb3",
+        "size": 327
+      },
+      "reservation.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/reservation.json",
+        "sha256": "6d9c850b4513c9a96104062df54e2f56fe245dabd2329e72b09d47a3efb3147d",
+        "size": 1370
+      },
+      "source-before.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/source-before.json",
+        "sha256": "d40658bb588fd43c3ffc9463ad5a055a9b8a65a5c15a9db951d5145543172c84",
+        "size": 429709
+      },
+      "source-after.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/source-after.json",
+        "sha256": "d40658bb588fd43c3ffc9463ad5a055a9b8a65a5c15a9db951d5145543172c84",
+        "size": 429709
+      },
+      "restored-files.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/restored-files.json",
+        "sha256": "98129630ed2854a2afb9b29979a51c4cb86e882b122b06632036232a71906d12",
+        "size": 1729503
+      },
+      "native-data-audits.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Gen54-independent-primary-reader4-20261129/native-data-audits.json",
+        "sha256": "6668000293e477cc29f66261efe320d5e1c16410ee8091f36769712f886907c7",
+        "size": 17305
+      }
+    },
+    "terminal": {
+      "execution": "completed",
+      "validity": "independent_primary_bytes_and_native_data_checked",
+      "restored_files": 2089,
+      "restored_bytes": 40376280,
+      "unique_archive_objects": 1167,
+      "preflight_data_audits": 6,
+      "probe_data_audits": 48,
+      "all_declared_primary_files_restored": true,
+      "source_unchanged": true,
+      "original_paths_or_manifests_rewritten": false,
+      "original_native_ownership_reattested": false,
+      "full_runtime_source_archival_confirmed": false,
+      "new_Train": false,
+      "new_model_calls": 0,
+      "scientific_verdict": null
+    },
+    "lease_state": "released",
+    "owner_state": "missing",
+    "original_cgroup_exists": false,
+    "all_primary_bytes_and54_data_audits_checked": true,
+    "full_runtime_source_archival_still_pending": true,
+    "temporal_figures_pending": true,
+    "reader_proof_archive_publication_pending": true
+  },
+  "GenPsi_controller_ownership": {
+    "source_commit": "18b7ef226faf4601f02fdfcc1d25176e180a1ead",
+    "policy": "whole_controller_pool_v2",
+    "legacy_unchanged": true,
+    "controller16GiB_native8GiB_edit9GiB": true,
+    "minimum_case_pool_memory_bytes": 26843545600,
+    "minimum_case_pool_slots": 2,
+    "continuous_controller_until_external_closed_owner_recovery": true,
+    "tests": {
+      "testsRun": 69,
+      "expected": [
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_different_controller_demand_cannot_cover_retained_history",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_live_or_unknown_native_group_keeps_both_quantities",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_missing_or_released_controller_cannot_authorize_child_release",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_opt_in_is_explicit_and_cannot_change_a_legacy_admission_request",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_retained_python_RSS_stays_covered_across_train_edit_and_Test",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_eight_pattern_array_is_read_from_exact_file_bytes",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_patterns_reject_an_object_instead_of_the_declared_array",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_patterns_reject_duplicate_keys_NaN_bad_hash_and_changed_bytes",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_eight_rows_keep_exact_target_and_hashes_without_synthetic_waveform",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_partial_duplicate_relabelled_and_nonfinite_patterns_fail",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_atomic_capacity_race_retries_the_reservation_without_a_native_run",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_atomic_reserve_failure_through_execute_run_case_native_leaves_cell_unexecuted",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_postprocessing_callback_failure_clears_deadline_and_charges_elapsed_time",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_preparation_error_stops_party_but_keeps_the_cell_selectable",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_DATA_file_is_reserved_as_parent_reader_and_never_as_local_writer",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_admission_reserves_nine_GiB_and_rejects_smaller_actual_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_parent_and_admission_root_claims_share_one_unchanged_volume_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_root_claim_matches_actual_pool_capacity_and_declares_every_edit_directory",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_scope_specific_floors_and_small_archive_party_are_explicit",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_whole_retained_output_must_fit_volume_capacity_not_just_stage_size",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_actual_handoff_includes_late_terminal_and_has_no_later_private_write",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_archive_failure_preserves_real_root_quantity_claim",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_private_byte_change_during_archive_blocks_release",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_release_ack_failure_does_not_write_an_extra_private_receipt",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_run_exception_after_unknown_release_commit_does_not_create_root_failure_file",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_bad_receipt_or_callback_exception_is_not_relabelled_as_completed",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_default_batch_selects_only_the_next_unexecuted_case",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_each_case_receipt_is_closed_before_next_callback",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_live_or_unknown_case_prevents_any_later_case_callback",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_prior_failed_Train_is_not_automatically_repeated",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_selected_threshold_requires_confirmation_before_Test",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_valid_negative_calibration_keeps_Test_without_invented_confirmation",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_budget_and_unresolved_boundary_tokens_do_not_claim_learning",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_completion_filename_is_checked_instead_of_guessing_a_source",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_explicit_model_tick_stop_can_remain_diagnostic_without_Exact",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_invalid_or_cancelled_Train_and_missing_full_audit_have_no_transfer",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_admission_is_a_separate_attempt_and_cannot_also_run_Train",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_case_subset_may_be_omitted_for_the_single_next_case_default",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_existing_pool_filename_is_direct_narrow_and_not_a_volume_role",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_explicit_complete_request_is_preserved_without_execution_claim",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_floors_quantities_and_boolean_limits_are_not_relaxed",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_full_admission_worst_budget_is_counted_without_clipping_controls",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_gate_roles_and_bound_source_files_cannot_be_substituted",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_legacy_conversion_worker_does_not_silently_use_managed_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_original_sixteen_GiB_admission_and_cases_remain_valid",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_paths_aliases_windows_drives_and_foreign_marker_are_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_shared_matrix_identity_keeps_controller_and_pool_administrative",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_six_case_population_and_order_are_exact",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_small_admission_controller_does_not_relax_full_history_cases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_small_admission_root_budget_does_not_relax_full_history_cases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_unknown_fields_and_schema_cannot_select_an_alternate_framework",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_volume_database_is_local_and_new_party_identity_is_explicit",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_whole_attempt_accounts_for_all_admission_Train_and_Test_phases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_changing_physics_family_at_source_is_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_controls_have_distinct_signed_jobs_and_no_search_or_import_fields",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_duplicate_source_key_is_rejected_before_json_projection",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_pair_cannot_differ_in_an_unannounced_protocol_factor",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_profile_family_change_cannot_be_implicit_or_mislabeled",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_raw_source_change_cannot_hide_behind_original_semantic_hash",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_six_exact_cases_preserve_source_bytes_and_explicit_family_intervention",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_unsupported_schema_or_legacy_window_is_not_repaired",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_fixture_comparison_remains_data_consistency_without_native_authority",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_hash_consistent_psi_corruption_is_not_a_negative_scientific_result",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_missing_dormant_role_duplicate_path_and_wrong_clock_fail",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_true_parent_defaults_are_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_unrelated_feedback_or_binding_change_cannot_be_normalized_away",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_public_dynamic_acceptance_requires_manifest_population_not_samples",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_repeat_noise_input_change_and_nonfinite_samples_cannot_prove_effect",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_synthetic_numeric_difference_has_no_physics_or_classification_claim"
+      ],
+      "passed": [
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_different_controller_demand_cannot_cover_retained_history",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_live_or_unknown_native_group_keeps_both_quantities",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_a_missing_or_released_controller_cannot_authorize_child_release",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_opt_in_is_explicit_and_cannot_change_a_legacy_admission_request",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ContinuousControllerOwnership.test_retained_python_RSS_stays_covered_across_train_edit_and_Test",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_eight_pattern_array_is_read_from_exact_file_bytes",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_patterns_reject_an_object_instead_of_the_declared_array",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_bound_patterns_reject_duplicate_keys_NaN_bad_hash_and_changed_bytes",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_eight_rows_keep_exact_target_and_hashes_without_synthetic_waveform",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.DeclaredPatternProtocol.test_partial_duplicate_relabelled_and_nonfinite_patterns_fail",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_atomic_capacity_race_retries_the_reservation_without_a_native_run",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_atomic_reserve_failure_through_execute_run_case_native_leaves_cell_unexecuted",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_postprocessing_callback_failure_clears_deadline_and_charges_elapsed_time",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ReservationFailureControlFlow.test_preparation_error_stops_party_but_keeps_the_cell_selectable",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_DATA_file_is_reserved_as_parent_reader_and_never_as_local_writer",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_admission_reserves_nine_GiB_and_rejects_smaller_actual_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_parent_and_admission_root_claims_share_one_unchanged_volume_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_root_claim_matches_actual_pool_capacity_and_declares_every_edit_directory",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_scope_specific_floors_and_small_archive_party_are_explicit",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.ResourceScopes.test_whole_retained_output_must_fit_volume_capacity_not_just_stage_size",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_actual_handoff_includes_late_terminal_and_has_no_later_private_write",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_archive_failure_preserves_real_root_quantity_claim",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_private_byte_change_during_archive_blocks_release",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_release_ack_failure_does_not_write_an_extra_private_receipt",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.RootDiskOwnership.test_run_exception_after_unknown_release_commit_does_not_create_root_failure_file",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_bad_receipt_or_callback_exception_is_not_relabelled_as_completed",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_default_batch_selects_only_the_next_unexecuted_case",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_each_case_receipt_is_closed_before_next_callback",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_live_or_unknown_case_prevents_any_later_case_callback",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_prior_failed_Train_is_not_automatically_repeated",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_selected_threshold_requires_confirmation_before_Test",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.SerialControlFlow.test_valid_negative_calibration_keeps_Test_without_invented_confirmation",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_budget_and_unresolved_boundary_tokens_do_not_claim_learning",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_completion_filename_is_checked_instead_of_guessing_a_source",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_explicit_model_tick_stop_can_remain_diagnostic_without_Exact",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrainingBoundaryEligibility.test_invalid_or_cancelled_Train_and_missing_full_audit_have_no_transfer",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_admission_is_a_separate_attempt_and_cannot_also_run_Train",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_case_subset_may_be_omitted_for_the_single_next_case_default",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_existing_pool_filename_is_direct_narrow_and_not_a_volume_role",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_explicit_complete_request_is_preserved_without_execution_claim",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_floors_quantities_and_boolean_limits_are_not_relaxed",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_full_admission_worst_budget_is_counted_without_clipping_controls",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_gate_roles_and_bound_source_files_cannot_be_substituted",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_legacy_conversion_worker_does_not_silently_use_managed_pool",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_original_sixteen_GiB_admission_and_cases_remain_valid",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_paths_aliases_windows_drives_and_foreign_marker_are_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_shared_matrix_identity_keeps_controller_and_pool_administrative",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_six_case_population_and_order_are_exact",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_small_admission_controller_does_not_relax_full_history_cases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_small_admission_root_budget_does_not_relax_full_history_cases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_unknown_fields_and_schema_cannot_select_an_alternate_framework",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_volume_database_is_local_and_new_party_identity_is_explicit",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_coordinator.TrustedRequest.test_whole_attempt_accounts_for_all_admission_Train_and_Test_phases",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_changing_physics_family_at_source_is_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_controls_have_distinct_signed_jobs_and_no_search_or_import_fields",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_duplicate_source_key_is_rejected_before_json_projection",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_pair_cannot_differ_in_an_unannounced_protocol_factor",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_profile_family_change_cannot_be_implicit_or_mislabeled",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_raw_source_change_cannot_hide_behind_original_semantic_hash",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_six_exact_cases_preserve_source_bytes_and_explicit_family_intervention",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiDeclaration.test_unsupported_schema_or_legacy_window_is_not_repaired",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_fixture_comparison_remains_data_consistency_without_native_authority",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_hash_consistent_psi_corruption_is_not_a_negative_scientific_result",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_missing_dormant_role_duplicate_path_and_wrong_clock_fail",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_true_parent_defaults_are_rejected",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiReadback.test_unrelated_feedback_or_binding_change_cannot_be_normalized_away",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_public_dynamic_acceptance_requires_manifest_population_not_samples",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_repeat_noise_input_change_and_nonfinite_samples_cannot_prove_effect",
+        "Scripts.StructTrain.TimeLearner.tests.test_stock_gen_psi_matrix.StockPsiWaveformContract.test_synthetic_numeric_difference_has_no_physics_or_classification_claim"
+      ],
+      "errors": [],
+      "failures": [],
+      "skipped": [],
+      "records": {
+        "coordinator-contracts.log": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/coordinator-contracts.log",
+          "sha256": "1c76b8bee6bba6fdfccb9563d0caa551b626a5ef670ff7b24045bf2692537902",
+          "size": 11310
+        },
+        "coordinator-contracts-result.json": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/coordinator-contracts-result.json",
+          "sha256": "25b341ba382532aa8648cf287234c1825824a6f7574328bb5e3b72561ae25b83",
+          "size": 59
+        },
+        "owner.json": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/owner.json",
+          "sha256": "50daffb8e687309ead89552cabc8d53356eb341ee33eabc2805180c5eaf6722a",
+          "size": 310
+        },
+        "reservation.json": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/reservation.json",
+          "sha256": "92e723684eecfecec562ab87e0caf125fc9aa4ca5d999991280dd99046dd0482",
+          "size": 2364
+        },
+        "source-before.json": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/source-before.json",
+          "sha256": "3932cb2e6fe40ae006ada336051a16398a77e56523dc9be83d660e43f6541d2e",
+          "size": 1304
+        },
+        "source-inventory.json": {
+          "path": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129/source-inventory.json",
+          "sha256": "493f34676c26efb55174b6c3076091eb8a85c83abaf808bc8152ec1e2b044a17",
+          "size": 899514
+        }
+      }
+    },
+    "actual_cases_execution_pending": true,
+    "scientific_conditions_changed": false
+  },
+  "Jump12_SDK": {
+    "dispatch": {
+      "control_commit": "0188970acf0e24c6ddd0048ba26d3013fd9666db",
+      "request_sha256": "c1d58fbf7753732f923311b2e538ea06da9d69dd47cbf8f1b518a4d51832cac8",
+      "unit": "timelearner-Jump12-observer-profiles-sdk-20261129",
+      "kernel": {
+        "MainPID": "2683229",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-observer-profiles-sdk-20261129.service",
+        "MemoryMax": "8589934592",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "90299199420e4e7787f2efb4ad947947",
+        "start_ticks": "662116058"
+      },
+      "root": "18b7ef226faf4601f02fdfcc1d25176e180a1ead",
+      "pulse": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "new_Train": false,
+      "native_tests_executed": false,
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=timelearner-Jump12-observer-profiles-sdk-20261129",
+        "--service-type=exec",
+        "--property=MemoryMax=8589934592",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=96",
+        "--property=CPUQuota=200%",
+        "--property=Nice=10",
+        "--property=IOSchedulingClass=best-effort",
+        "--property=IOSchedulingPriority=7",
+        "--property=KillMode=control-group",
+        "--property=RuntimeMaxSec=21600",
+        "--property=TimeoutStopSec=20",
+        "--setenv=PYTHONDONTWRITEBYTECODE=1",
+        "--setenv=GIT_NO_LAZY_FETCH=1",
+        "--setenv=GIT_OPTIONAL_LOCKS=0",
+        "/usr/bin/python3",
+        "-B",
+        "/home/user/timelearner-refactor/requests/Jump12-observer-profiles-sdk-20261129/worker.py",
+        "/home/user/timelearner-refactor/requests/Jump12-observer-profiles-sdk-20261129/request.json"
+      ]
+    },
+    "last_observation_UTC": "2026-11-29T21:07:26.465467+00:00",
+    "last_unit_state": "MainPID=2683229\nActiveState=active\nSubState=running\nInvocationID=90299199420e4e7787f2efb4ad947947\n",
+    "compiled": false,
+    "native_CPP_tests_executed": false,
+    "required_sources": {
+      "Tests/Integration/Libraries/Test_PulseLib_RecordedExportCost.cpp": "62b430380ad20b7bf9be3db37c59568f4ffae16d",
+      "Tests/Integration/Libraries/Test_PulseLib_NativeObserverCost.cpp": "ba30919c9547b6ad3a9d17de0b4f0fc01a4d5260",
+      "Tests/Integration/Libraries/Test_PulseLib_AdditionalStorageProfiles.cpp": "0898335878129b6707f9a0fb4c1b3d2602d64821"
+    },
+    "source": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261129",
+    "build": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261129/build",
+    "runtime": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261129/runtime",
+    "output": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261129",
+    "inherited_existing_working_cache": true,
+    "full_history_clone_created": false,
+    "limits": {
+      "memory_bytes": 8589934592,
+      "maximum_new_bytes": 6442450944,
+      "minimum_free_bytes": 34359738368,
+      "maximum_wall_seconds": 21600,
+      "tasks": 96
+    },
+    "configure_options": {
+      "BUILD_GMOCK": "ON",
+      "BUILD_TESTING": "ON",
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+      "CMAKE_MAKE_PROGRAM": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/cmake/nmsdk-make.sh",
+      "NMSDK_BUILD_PARALLEL_JOBS": "2",
+      "NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS": "ON",
+      "NMSDK_DEPLOY_ROOT": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261129/runtime",
+      "NMSDK_ENABLE_INTERACTIVE_GUI_TESTS": "OFF",
+      "NMSDK_FORCE_QT_FROM_VCPKG": "OFF",
+      "NMSDK_MOTIONCONTROLLIB_BUILD_CORE_ONLY": "OFF",
+      "NMSDK_PULSELIB_BUILD_CORE_ONLY": "OFF",
+      "NMSDK_REAL_MAKE_PROGRAM": "/usr/bin/gmake",
+      "NMSDK_RESOURCE_ROOT": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261129/Bin",
+      "NMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN": "OFF",
+      "NO_MOTION_CONTROL": "ON",
+      "Qt6_DIR": "/usr/lib/x86_64-linux-gnu/cmake/Qt6",
+      "RDK_BUILD_LEGACY_ENGINE_UNIT_TESTS": "OFF",
+      "RDK_LLM_BUILD_EMBEDDED": "OFF",
+      "RDK_UNICODE_RUN": "OFF",
+      "RDK_USE_CUDA": "OFF",
+      "RDK_USE_DARKNET": "OFF",
+      "RDK_USE_LLM": "OFF",
+      "RDK_USE_MATLAB": "OFF",
+      "RDK_USE_ODESOLVER": "OFF",
+      "RDK_USE_OPENCV": "OFF",
+      "RDK_USE_PYTHON": "OFF",
+      "RDK_USE_SQL": "OFF",
+      "RDK_USE_TENSORFLOW": "OFF",
+      "QT_MAJOR": "6",
+      "FETCHCONTENT_SOURCE_DIR_GOOGLETEST": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src",
+      "FETCHCONTENT_FULLY_DISCONNECTED": "ON"
+    },
+    "old_provided_working_tree_unchanged": true
+  },
+  "worker4_plotting_environment": {
+    "dispatch": {
+      "control_commit": "3b6824aeacf27bae488ac095c7a2a904c57cd3ab",
+      "worker_sha256": "e445717fc666c0506846a6420086fa215fc6955f0c2677ed04fa1102133dd198",
+      "unit": "timelearner-Plotting-environment-worker4-20261130",
+      "state": {
+        "MainPID": "2659535",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Plotting-environment-worker4-20261130.service",
+        "ActiveState": "active",
+        "InvocationID": "91c2604c7883428a91eceb4a69ccd560",
+        "start_ticks": "298347815"
+      },
+      "new_model_calls": 0
+    },
+    "last_status": {
+      "unit": "MainPID=2659535\nActiveState=active\nSubState=running\nInvocationID=91c2604c7883428a91eceb4a69ccd560\n",
+      "download_tail": "-3.0.0-py2.py3-none-any.whl (94 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 KB 386.7 kB/s eta 0:00:00\nCollecting numpy>=1.23\n  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 463.6 kB/s eta 0:00:00\nCollecting fonttools>=4.22.0\n  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)\n"
+    },
+    "source": "isolated wheels and site-packages, no system/user Python replacement",
+    "figures_rendered": false,
+    "scientific_model_calls": 0
+  },
+  "Pulse_observer_optimization": {
+    "status": "uncommitted_uncompiled_unmeasured_not_deployed",
+    "local_path": "E:/Science-Repo/pulselib-export-memory/Core/TimeLearner/ModelIdentity.cpp",
+    "Rdk33_actual_indexed_order_read": true,
+    "scope": "Remove temporary child-name vector; keep named lookup and all physical validation.",
+    "required_next": "Measure baseline/new SDK observer and complete-probe parity before claiming speedup."
+  },
+  "next_actions": [
+    "Collect exact .12 build closure and source namespace before native testing; no live runtime edits.",
+    "Build/test the isolated CandidateWindowPolicy target; execute native151 plus observer24 and storage3 with real artifacts.",
+    "Execute5 export-cost phases separately against the full bound recorded Elder package.",
+    "Prepare proper25GiB+/2-slot cases quantity ownership and run the independent Gen/PSI training block; controls for the actual new runtime are separate.",
+    "After exact frozen Test closes, audit all8 trials, complete original workflow archive and render all-pattern soma/input figures.",
+    "Publish compact closed-reader proof and bind Gen54 full SDK/runtime archival; preserve pending flags until proved.",
+    "Continue all remaining algorithms, modes, physical profiles, exports, migration, queues, scientific controls and DOCX of stages1–12."
+  ]
+}

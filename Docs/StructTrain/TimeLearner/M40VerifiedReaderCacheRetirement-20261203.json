@@ -1,0 +1,39 @@
+{
+  "kind": "timelearner_exact_duplicate_reader_cache_retirement",
+  "schema_version": 1,
+  "UTC": "2026-12-03T13:02:20.418740+00:00",
+  "controls_commit": "6c2d2ddbf1ea7717d8a81152d1a2eb77ebb08ca3",
+  "request_sha256": "7ca0c203f6413cdc2cce9acbd9ee25120149dd3088aac90a1cb3df349df28d2b",
+  "result": {
+    "canonical_bundle": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/07/0717cc3fd6488b5a665f97bbd6e5c84fa3f12881ad0d43c8043bca854b8caaca",
+      "sha256": "0717cc3fd6488b5a665f97bbd6e5c84fa3f12881ad0d43c8043bca854b8caaca",
+      "size": 275846
+    },
+    "canonical_primary": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/b5/b5476a62699d95e6b5e237e88fb0b8ba920bbe33da1c76465cda71f1cbd67d76",
+      "sha256": "b5476a62699d95e6b5e237e88fb0b8ba920bbe33da1c76465cda71f1cbd67d76",
+      "size": 23339908
+    },
+    "deleted_targets": [
+      "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-COn-24-independent-primary-reader-20261201-r4/restored",
+      "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-COn-24-independent-primary-reader-20261201-r5/restored"
+    ],
+    "execution": "completed",
+    "free_after": 8921600000,
+    "free_before": 8600973312,
+    "logical_bytes_removed": 313188386,
+    "logical_files_removed": 2840,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "observed_freed_bytes": 320626688,
+    "old_reader_reports_and_controls_retained": true,
+    "scientific_verdict": null,
+    "source_archives_retained": true,
+    "validity": "verified_duplicate_cache_only"
+  },
+  "two_complete_SHA_reads_per_target": true,
+  "canonical_archives_reports_and_controls_retained": true,
+  "Native_jobs_restarted": false,
+  "scientific_verdict": null
+}

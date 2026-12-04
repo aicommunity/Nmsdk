@@ -1,0 +1,76 @@
+{
+  "kind": "timelearner_four_final_SymInh_full_history_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T18:08:58.205093+00:00",
+  "prior_ClassicRs": "FinalSymInhClassicRsFullHistoryAccepted-20261204.json",
+  "new_completed_readers": [
+    {
+      "case": "ClassicNs",
+      "reader_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-SymInh-full-history-audit-20261204-r1/terminal.json",
+        "size": 115951,
+        "sha256": "c874ccd3959076c67ff5cc57e3c4283783086e561eb9b7cc92ae2988faaea1d3"
+      },
+      "closed_reader_unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-SymInh-cold-20261204-r1/train",
+      "execution_file_sha256": "ad69f8ea9b5b19ada7c5bd00d04169742d03ee7a8a68d297c731f4f7d58ec37a",
+      "package_file_sha256": "b8b25395ae72c18371cec4506a96316efc6e2bf2fdb99d22cad4860c530c7e13",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+      "logical_groups": 108,
+      "native_probes": 648,
+      "sampled_frames": 2333448,
+      "final_artifacts_rehashed": 2058,
+      "all_primary_unchanged": true,
+      "source_Train_repeated": false
+    },
+    {
+      "case": "BranchRs",
+      "reader_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchRs-SymInh-full-history-audit-20261204-r1/terminal.json",
+        "size": 80037,
+        "sha256": "62461421e5dede22ed6f45004763a58c5a2d04cd0cbda4a25e79c1281a3617d2"
+      },
+      "closed_reader_unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Rs-SymInh-cold-20261204-r1/train",
+      "execution_file_sha256": "4fe6935ef90a6d0126678913f112f584b3d2a45287dc8824560712e04ad50915",
+      "package_file_sha256": "4b2b1c8066bd734dfca7a62132afad985060566d5c263b61012d7950a8267d25",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "24b90f441aa5e47437ee88ed86b867729be94b414e280734f4c15efb6735aef4",
+      "logical_groups": 62,
+      "native_probes": 372,
+      "sampled_frames": 1339572,
+      "final_artifacts_rehashed": 1184,
+      "all_primary_unchanged": true,
+      "source_Train_repeated": false
+    },
+    {
+      "case": "BranchNs",
+      "reader_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchNs-SymInh-full-history-audit-20261204-r1/terminal.json",
+        "size": 58053,
+        "sha256": "26201556b14c502c3cd3fc9a57ea4a2bd3ba50be948f9f391327d3b0325a7c92"
+      },
+      "closed_reader_unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-SymInh-cold-20261204-r1/train",
+      "execution_file_sha256": "d43132ebb75954087be1950a111fd4ed2f65125fe31cc94b42931deb6ee473e8",
+      "package_file_sha256": "4f1fa5b7e97d6cdbe212acc41a6622184dd302fad15ef0846b009725c74532c0",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "model_revision": "234c00196bcdc2ec9c78ba1f047b864fbc49759fdbc84d853c658905b1a68025",
+      "logical_groups": 50,
+      "native_probes": 300,
+      "sampled_frames": 1080300,
+      "final_artifacts_rehashed": 956,
+      "all_primary_unchanged": true,
+      "source_Train_repeated": false
+    }
+  ],
+  "all_four_full_histories_accepted": true,
+  "source_canonical_archive_publication_complete": false,
+  "all_exact": false,
+  "recognition_complete": false,
+  "scientific_verdict": null
+}

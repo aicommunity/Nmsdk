@@ -49,17 +49,19 @@ def validate_policy(value, maximum_wall_seconds=None):
     return copy.deepcopy(value)
 
 
-def execute_native(manifest, arguments, cwd, output, maximum_wall_seconds, policy):
+def execute_native(manifest, arguments, cwd, output, maximum_wall_seconds, policy, *, monitor=None):
     """Explicit production policy; no fallback after a contained launch failure."""
     policy = validate_policy(policy, maximum_wall_seconds)
     require(policy is not None, "native_process_policy_required")
+    require(monitor is None or callable(monitor), 'native_process_monitor_not_callable')
     from .contained_runner import execute
     managed, lease = None, None
     if policy["schema_version"] == 2:
         managed, lease = _open_reservation(policy)
+    options = {} if monitor is None else {'monitor': monitor}
     result = execute(manifest, arguments, cwd, output, maximum_wall_seconds,
                      memory_bytes=policy["memory_bytes"], tasks=policy["tasks"], cooperative_capture=True,
-                     managed_reservation=managed)
+                     managed_reservation=managed, **options)
     if managed is not None:
         registry, token = managed
         target = str((Path(output).resolve()/"contained").resolve())

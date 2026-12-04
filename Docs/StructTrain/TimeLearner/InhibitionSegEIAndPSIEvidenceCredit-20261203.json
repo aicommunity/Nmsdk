@@ -1,0 +1,906 @@
+{
+  "kind": "timelearner_closed_SegEI_PSI_evidence_credit",
+  "schema_version": 1,
+  "UTC": "2026-12-03T16:14:14.245041+00:00",
+  "protocol": "historical_same_matrix; reset_per_trial; complete2s windows",
+  "scientific_cases": [
+    {
+      "case_id": "Branch-Ns-Preinh2_5-both",
+      "prepared": {
+        "controls": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1",
+        "commit": "fa12ff622bc4e303072ae071b4154d9058bd2d40",
+        "request": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1\\request.json",
+          "sha256": "1123a63cf369b30ffc052f5491116ae1026a71655ab69f6d6fd21f0186dbabeb",
+          "size": 3177
+        },
+        "runtime": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1\\console-runtime.json",
+          "sha256": "66e059e6a285acf43eec8ca60c0f63f6724c26493c81109e6a6bc4a1a7f9f611",
+          "size": 21522
+        },
+        "audit_result": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1-audit\\Branch-Ns-Preinh2_5-both\\result.json",
+          "sha256": "2ea3d317a8d34906c465084296f5f6b3aed4e7b6528af1a64d4586b29bffe23a",
+          "size": 675
+        },
+        "new_Train": false
+      },
+      "terminal": {
+        "execution": "completed",
+        "baselines": {
+          "Branch-Ns-Preinh2_5-both": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+            "effective_threshold": 100.0,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1\\Branch-Ns-Preinh2_5-both-baseline\\native\\execution.json",
+              "sha256": "b479b84da9e6e94298cc0c9a2832a22ba7acaa88c3b44b1d597afc9ebdcb9f6f",
+              "size": 3387
+            },
+            "source_DATA": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1-Branch-Ns-Preinh2_5-both-conversion\\native\\model.json",
+              "sha256": "4d4ee1758b221bd1dbc5e11468440a51cc57e32f8135924f095a31951cdf9d4e",
+              "size": 2406598
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          }
+        },
+        "proposals": {
+          "Branch-Ns-Preinh2_5-both": {
+            "kind": "physical_DATA_same_matrix_threshold_proposal",
+            "schema_version": 1,
+            "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+            "source_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1\\Branch-Ns-Preinh2_5-both-baseline\\native\\execution.json",
+              "sha256": "b479b84da9e6e94298cc0c9a2832a22ba7acaa88c3b44b1d597afc9ebdcb9f6f",
+              "size": 3387
+            },
+            "source_model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+            "source_model_data_sha256": "48c84b4507af19eb2752cc4665bf12b39d3171bf3839f16d5aaf6b52921b143a",
+            "source_boundary": {
+              "kind": "timelearner_stopped_state",
+              "model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+              "schema_version": 8,
+              "sha256": "4743103d086145efb058e1ca32b73b89e0f7387fa8a76fc120d4bb72dc474661",
+              "state_kind": "diagnostic"
+            },
+            "rows": [
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 0.027,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 2.0275,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 4.028,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 6.0285,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 8.029,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 10.0295,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 12.03,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win14-inhibition-branchns-preinh-both-recognition-20261203-r1/Branch-Ns-Preinh2_5-both/baseline/7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+                "lt_maximum": 0.02868782867383113,
+                "first_maximum_frame": 54,
+                "maximum_time": 14.0305,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              }
+            ],
+            "status": "nonseparable",
+            "reason": "no_strictly_lower_foil_maximum",
+            "threshold": null,
+            "lower_peak": null,
+            "upper_peak": 0.02868782867383113,
+            "full_matrix_peak_margin": 0.0,
+            "nonspiking_proxy": null,
+            "protocol": "historical_same_matrix",
+            "maximum_observation_bytes": 67108864,
+            "all_baseline_primary_bytes_verified": true,
+            "frozen_model_verified": true,
+            "source_training_evidence_checked": false,
+            "training_certificate_transferred": false,
+            "calibrated": false,
+            "classification_assessed": false,
+            "actual_native_confirmation_required": true,
+            "native_execution_attested": false,
+            "scientific_verdict": null
+          }
+        },
+        "confirmations": {},
+        "tests": {
+          "Branch-Ns-Preinh2_5-both": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "5c42d931cf295b3a2b6b65a4599e01065379927303f4c8e2b9cb5817930de0bc",
+            "effective_threshold": 100.0,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1\\Branch-Ns-Preinh2_5-both-Test\\native\\execution.json",
+              "sha256": "99261ef846a4c26733847b7fdf6dd215d3c71b198e3d458d0dc2c40a62c00a15",
+              "size": 3383
+            },
+            "source_DATA": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-preinh-both-recognition-20261203-r1-Branch-Ns-Preinh2_5-both-conversion\\native\\model.json",
+              "sha256": "4d4ee1758b221bd1dbc5e11468440a51cc57e32f8135924f095a31951cdf9d4e",
+              "size": 2406598
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          }
+        },
+        "all_native_groups_closed": true,
+        "new_Train": false,
+        "source_training_outcomes_unchanged": true,
+        "protocol": "Historical Same-Matrix; reset per trial",
+        "independent_holdout": false,
+        "primary_publication_pending": true,
+        "figures_pending": true,
+        "scientific_verdict": null
+      },
+      "external_primary": {
+        "catalogue": {
+          "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win14-inhibition-BranchNs-PreinhBoth-complete-primary-20261203.json",
+          "sha256": "749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3",
+          "size": 15752
+        },
+        "catalogue_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 15752,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/74/749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3",
+          "schema_version": 1,
+          "sha256": "749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3"
+        },
+        "compressed_bytes": 11640304,
+        "execution": "completed",
+        "expanded_bytes": 293758729,
+        "members": 757,
+        "new_Native_calls": 0,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 154506,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/8f/8f819cbb176e5bd7fd5f8534efdb302ce369b750070fe4ff6965b93cbcf66dfe",
+            "schema_version": 2,
+            "sha256": "8f819cbb176e5bd7fd5f8534efdb302ce369b750070fe4ff6965b93cbcf66dfe",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 11640304,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/6e/6eea5714d32f6a640d7ee1a9200a6dab545bf284636e2c86540a48614af80690",
+            "schema_version": 2,
+            "sha256": "6eea5714d32f6a640d7ee1a9200a6dab545bf284636e2c86540a48614af80690",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "scientific_verdict": null,
+        "sources_deleted": false,
+        "validity": "valid"
+      }
+    },
+    {
+      "case_id": "Branch-Rs-Gen-segment_ei",
+      "prepared": {
+        "controls": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-inhibition-branchrs-segei-recognition-20261203-r1",
+        "commit": "2719d96be4fd699675e88a3299747922980d228b",
+        "request": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-inhibition-branchrs-segei-recognition-20261203-r1\\request.json",
+          "sha256": "9e9257f70843cfa3b43aebc81b33206b418c2c1c28f86dfd0b73643f7c280086",
+          "size": 3085
+        },
+        "runtime": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\controls\\win8-inhibition-branchrs-segei-recognition-20261203-r1\\console-runtime.json",
+          "sha256": "a5a25d0c73f1fd1786d750ec7c4870153ccd5884b2e0750923fe297772d4627a",
+          "size": 21785
+        },
+        "audit_result": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1-audit\\Branch-Rs-Gen-segment_ei\\result.json",
+          "sha256": "22673d332e8106c91bbdeae5744a984468774f5cbd537a84276d3dc3a669e634",
+          "size": 668
+        },
+        "new_Train": false
+      },
+      "terminal": {
+        "execution": "completed",
+        "baselines": {
+          "Branch-Rs-Gen-segment_ei": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+            "effective_threshold": 100.0,
+            "native_execution": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1\\Branch-Rs-Gen-segment_ei-baseline\\native\\execution.json",
+              "sha256": "1c7a14cab003659e83f238eb15a5fbba307c5f707f9739d3b97aa880a4cc7996",
+              "size": 3380
+            },
+            "source_DATA": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1-Branch-Rs-Gen-segment_ei-conversion\\native\\model.json",
+              "sha256": "0943841b540d59df8813ebeaf607ce6bda01afa25fc8fa7b18c3318c439f3b5f",
+              "size": 3636992
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          }
+        },
+        "proposals": {
+          "Branch-Rs-Gen-segment_ei": {
+            "kind": "physical_DATA_same_matrix_threshold_proposal",
+            "schema_version": 1,
+            "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+            "source_execution": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1\\Branch-Rs-Gen-segment_ei-baseline\\native\\execution.json",
+              "sha256": "1c7a14cab003659e83f238eb15a5fbba307c5f707f9739d3b97aa880a4cc7996",
+              "size": 3380
+            },
+            "source_model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+            "source_model_data_sha256": "88da105c1ec727dec59b21bf1dcc6eebb8cf4a2d98a27a041f0601221c3a3dcd",
+            "source_boundary": {
+              "kind": "timelearner_stopped_state",
+              "model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+              "schema_version": 8,
+              "sha256": "8c8709a97849e75b11857e98da77a1ae075fc030735f1a480610e105eb948165",
+              "state_kind": "diagnostic"
+            },
+            "rows": [
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/0",
+                "sample_id": "phasea-row-0",
+                "label": "target",
+                "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+                "lt_maximum": 0.07974219878062594,
+                "first_maximum_frame": 1309,
+                "maximum_time": 0.6545,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/1",
+                "sample_id": "phasea-row-1",
+                "label": "foil",
+                "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+                "lt_maximum": 0.09135017107695642,
+                "first_maximum_frame": 842,
+                "maximum_time": 2.4215,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/2",
+                "sample_id": "phasea-row-2",
+                "label": "foil",
+                "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+                "lt_maximum": 0.09329206146599855,
+                "first_maximum_frame": 361,
+                "maximum_time": 4.1815,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/3",
+                "sample_id": "phasea-row-3",
+                "label": "foil",
+                "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+                "lt_maximum": 0.09329206146599855,
+                "first_maximum_frame": 361,
+                "maximum_time": 6.182,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/4",
+                "sample_id": "phasea-row-4",
+                "label": "foil",
+                "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+                "lt_maximum": 0.1420855723572464,
+                "first_maximum_frame": 365,
+                "maximum_time": 8.1845,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/5",
+                "sample_id": "phasea-row-5",
+                "label": "foil",
+                "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+                "lt_maximum": 0.13825794831326232,
+                "first_maximum_frame": 1287,
+                "maximum_time": 10.646,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/6",
+                "sample_id": "phasea-row-6",
+                "label": "foil",
+                "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+                "lt_maximum": 0.14464470011924657,
+                "first_maximum_frame": 409,
+                "maximum_time": 12.2075,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              },
+              {
+                "trial_id": "win8-inhibition-branchrs-segei-recognition-20261203-r1/Branch-Rs-Gen-segment_ei/baseline/7",
+                "sample_id": "phasea-row-7",
+                "label": "foil",
+                "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+                "lt_maximum": 0.14464452058157107,
+                "first_maximum_frame": 1209,
+                "maximum_time": 14.608,
+                "samples": 4001,
+                "threshold_potential_source": {
+                  "class": "NPulseLTZoneThreshold",
+                  "path": "$.LTZone.Potential",
+                  "sample_phase": "native_after_children",
+                  "units": "model_units_SI_unverified"
+                }
+              }
+            ],
+            "status": "nonseparable",
+            "reason": "no_strictly_lower_foil_maximum",
+            "threshold": null,
+            "lower_peak": null,
+            "upper_peak": 0.07974219878062594,
+            "full_matrix_peak_margin": -0.06490250133862063,
+            "nonspiking_proxy": null,
+            "protocol": "historical_same_matrix",
+            "maximum_observation_bytes": 67108864,
+            "all_baseline_primary_bytes_verified": true,
+            "frozen_model_verified": true,
+            "source_training_evidence_checked": false,
+            "training_certificate_transferred": false,
+            "calibrated": false,
+            "classification_assessed": false,
+            "actual_native_confirmation_required": true,
+            "native_execution_attested": false,
+            "scientific_verdict": null
+          }
+        },
+        "confirmations": {},
+        "tests": {
+          "Branch-Rs-Gen-segment_ei": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "1f4383d426c701873a28240440eaaf93ce76f50bd448cda5b387a943851b0589",
+            "effective_threshold": 100.0,
+            "native_execution": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1\\Branch-Rs-Gen-segment_ei-Test\\native\\execution.json",
+              "sha256": "9721432faddd649f4801b62def199e9d4f5c3d9a218efeecc53278a8445191c9",
+              "size": 3376
+            },
+            "source_DATA": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-inhibition-branchrs-segei-recognition-20261203-r1-Branch-Rs-Gen-segment_ei-conversion\\native\\model.json",
+              "sha256": "0943841b540d59df8813ebeaf607ce6bda01afa25fc8fa7b18c3318c439f3b5f",
+              "size": 3636992
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          }
+        },
+        "all_native_groups_closed": true,
+        "new_Train": false,
+        "source_training_outcomes_unchanged": true,
+        "protocol": "Historical Same-Matrix; reset per trial",
+        "independent_holdout": false,
+        "primary_publication_pending": true,
+        "figures_pending": true,
+        "scientific_verdict": null
+      },
+      "external_primary": {
+        "catalogue": {
+          "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win8-inhibition-BranchRs-SegEI-complete-primary-20261203.json",
+          "sha256": "05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86",
+          "size": 15583
+        },
+        "catalogue_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 15583,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/05/05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86",
+          "schema_version": 1,
+          "sha256": "05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86"
+        },
+        "compressed_bytes": 24281600,
+        "execution": "completed",
+        "expanded_bytes": 429522841,
+        "members": 1327,
+        "new_Native_calls": 0,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 272944,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/ff/ff271e310937b9266ca441955bec346c1f5c465ce14b88835f0fbc210d251fb5",
+            "schema_version": 2,
+            "sha256": "ff271e310937b9266ca441955bec346c1f5c465ce14b88835f0fbc210d251fb5",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 24281600,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/e3/e3fcc4972c9dbe123b29044887282b155fa671343fab5de6eba8d6fd8f9e6373",
+            "schema_version": 2,
+            "sha256": "e3fcc4972c9dbe123b29044887282b155fa671343fab5de6eba8d6fd8f9e6373",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "scientific_verdict": null,
+        "sources_deleted": false,
+        "validity": "valid"
+      }
+    }
+  ],
+  "Branch_Ns_SegEI": {
+    "source_binding": {
+      "controls_commit": "d25e6ceeb080ff682f0bac138ffcc492172bea20",
+      "request": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-inhibition-branchns-segei-recognition-20261203-r1\\request.json",
+        "sha256": "823b76687a66577f2a23235b6fde353bb10c5a4919141b5d3841a30b3a0bbc2b",
+        "size": 3134
+      },
+      "terminal": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\terminal.json",
+        "sha256": "3d78f75460a1f286a703fe461b86bb578ce6deb8258a779027b0d111fb9ad239",
+        "size": 11809
+      },
+      "controller_live": false,
+      "phases": {
+        "baseline": {
+          "result": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "model_revision": "af6ab5b14103bddf8d38b18a6b473f2d8b88f24e6fa41b4aff30925608b9b1c3",
+            "effective_threshold": 100.0,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-baseline\\native\\execution.json",
+              "sha256": "79b6bf8b5a02eb060cb47aac966ab2b9924df239f4ec6312b3ca8b13d1e6eea6",
+              "size": 3384
+            },
+            "source_DATA": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1-Branch-Ns-Gen-segment_ei-conversion\\native\\model.json",
+              "sha256": "e1c8687e4c556a1795104a03cc43554d0875cc7c92533de1f3a065dde2f339a7",
+              "size": 20183534
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          },
+          "target_trial": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-baseline\\native\\trial-0.json",
+            "sha256": "6a6c7f1f6d63bb5534b06e1c3b4f25261e3b1f156a9394fd978d820d59adb094",
+            "size": 1297012
+          },
+          "target_relative_spikes": [],
+          "target_relative_stimuli": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ]
+        },
+        "confirmation": {
+          "result": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 1,
+              "FP": 2,
+              "FN": 0,
+              "TN": 5,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.75,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.2857142857142857
+            },
+            "model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+            "effective_threshold": 0.022450026750671204,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-confirmation\\native\\execution.json",
+              "sha256": "30b5073d189dc7e331bc6cf9b4fb53ba1162b7cfff4366f66b627e13a9cdd8f1",
+              "size": 3388
+            },
+            "source_DATA": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1-Branch-Ns-Gen-segment_ei-threshold\\native\\model.json",
+              "sha256": "ce0ddbf397aacf8563d03096cabc6aab7e5b51a6797199f82981c1d78746d2d1",
+              "size": 31088256
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          },
+          "target_trial": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-confirmation\\native\\trial-0.json",
+            "sha256": "25127305df42ee46b86648b1177bd77edb129b528783dceddf0fe6d3915a6b66",
+            "size": 1373704
+          },
+          "target_relative_spikes": [
+            0.253
+          ],
+          "target_relative_stimuli": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ]
+        },
+        "Test": {
+          "result": {
+            "execution": "completed",
+            "validity": "valid",
+            "counts": {
+              "TP": 1,
+              "FP": 2,
+              "FN": 0,
+              "TN": 5,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.75,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.2857142857142857
+            },
+            "model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+            "effective_threshold": 0.022450026750671204,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-Test\\native\\execution.json",
+              "sha256": "4901d26d8aca15a7304beaa1e623e2ba16416b3ee94ea8b090e097aeb54691e0",
+              "size": 3380
+            },
+            "source_DATA": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1-Branch-Ns-Gen-segment_ei-threshold\\native\\model.json",
+              "sha256": "ce0ddbf397aacf8563d03096cabc6aab7e5b51a6797199f82981c1d78746d2d1",
+              "size": 31088256
+            },
+            "source_training_outcome": "invalid_observation",
+            "frozen_model_verified": true,
+            "native_groups_closed": true,
+            "new_Train": false,
+            "scientific_verdict": null
+          },
+          "target_trial": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-inhibition-branchns-segei-recognition-20261203-r1\\Branch-Ns-Gen-segment_ei-Test\\native\\trial-0.json",
+            "sha256": "37730926ec93b677fa5aaee8246ba43ca4f3e7806f56764d46ae3253e46b9f69",
+            "size": 1373688
+          },
+          "target_relative_spikes": [
+            0.253
+          ],
+          "target_relative_stimuli": [
+            0,
+            0.08,
+            0.24,
+            0.48
+          ]
+        }
+      }
+    },
+    "terminal_summary": {
+      "execution": "completed",
+      "all_native_groups_closed": true,
+      "new_Train": false,
+      "source_training_outcomes_unchanged": true,
+      "protocol": "Historical Same-Matrix; reset per trial",
+      "independent_holdout": false,
+      "primary_publication_pending": true,
+      "figures_pending": true,
+      "scientific_verdict": null,
+      "tests": {
+        "Branch-Ns-Gen-segment_ei": {
+          "counts": {
+            "TP": 1,
+            "FP": 2,
+            "FN": 0,
+            "TN": 5,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.75,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.2857142857142857
+          },
+          "effective_threshold": 0.022450026750671204,
+          "model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+          "frozen_model_verified": true
+        }
+      },
+      "calibration": {
+        "Branch-Ns-Gen-segment_ei": "candidate"
+      }
+    },
+    "external_primary": {
+      "catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-03\\Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+        "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5",
+        "size": 18448
+      },
+      "catalogue_object": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 18448,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/87/87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5",
+        "schema_version": 1,
+        "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5"
+      },
+      "compressed_bytes": 17713804,
+      "execution": "completed",
+      "expanded_bytes": 887093330,
+      "members": 998,
+      "new_Native_calls": 0,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 206170,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/e6/e6b0f3f6357be713747a1817a4ef4f70aae97a7481231b15b4cbd42c220557ba",
+          "schema_version": 2,
+          "sha256": "e6b0f3f6357be713747a1817a4ef4f70aae97a7481231b15b4cbd42c220557ba",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 17713804,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/32/32f774f57e88c49786515891969478f501df366ac25f9d64d681cb1fbf16b844",
+          "schema_version": 2,
+          "sha256": "32f774f57e88c49786515891969478f501df366ac25f9d64d681cb1fbf16b844",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "sources_deleted": false,
+      "validity": "valid"
+    },
+    "target_response_timing": "single target event253ms precedes final480ms input"
+  },
+  "new_Train_repetitions": 0,
+  "original_Train_statuses_preserved": true,
+  "all_primary_bytes_outside_Git": true,
+  "independent_holdout": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

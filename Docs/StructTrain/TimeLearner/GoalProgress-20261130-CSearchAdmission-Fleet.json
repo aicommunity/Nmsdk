@@ -1,0 +1,161 @@
+{
+  "kind": "timelearner_goal_progress_C_admission_and_fleet_status",
+  "schema_version": 1,
+  "UTC": "2026-11-30T13:37:22.015596+00:00",
+  "goal_complete": false,
+  "accepted_plan_stages": [
+    0
+  ],
+  "partially_implemented_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "source_commit": "00a75c54a2f7d6c37c3df85e81598a25f9eca6bc",
+  "C_search_admission": {
+    "terminal.json": {
+      "execution": "completed",
+      "declaration_tests": 6,
+      "native_preflights": 4,
+      "initial_graphs_equal_to_C_Off": true,
+      "result": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Ctrim-four-native-preflights-M40-20261130-r4/result.json",
+        "sha256": "7be4a90c8902df9a0cf9fd253bf60c1d5544960439f085eddb01e59daae2231d",
+        "size": 5659
+      },
+      "new_Train": false,
+      "scientific_verdict": null,
+      "UTC": "2026-11-30T13:35:05.558402+00:00"
+    },
+    "declaration-tests-result.json": {
+      "returncode": 0,
+      "source_commit": "00a75c54a2f7d6c37c3df85e81598a25f9eca6bc",
+      "tests_declared": 6,
+      "expected_skips": 0
+    },
+    "native_manifests": {
+      "classic-N0-COn/run-manifest.json": {
+        "execution": "completed",
+        "validity": "valid"
+      },
+      "branch-N1-COn/run-manifest.json": {
+        "execution": "completed",
+        "validity": "valid"
+      },
+      "classic-N1-COn/run-manifest.json": {
+        "execution": "completed",
+        "validity": "valid"
+      },
+      "branch-N0-COn/run-manifest.json": {
+        "execution": "completed",
+        "validity": "valid"
+      }
+    },
+    "stderr": {},
+    "unit": "MainPID=0\nActiveState=inactive\n"
+  },
+  "actual_C_edits_and_cold_Train_pending": true,
+  "Win14_fixed_model_33_condition_dispatch": {
+    "control_commit": "8125865765e25aec89a019cf94f7cbbd395d792a",
+    "request_sha256": "8d794842941b54136dc7bb22524b51bffc3d915b758e91af1bee4e50cf58fc5e",
+    "Task": "TimeLearner-classic-nsgen-cap32-robustness-win14-20261130-r2",
+    "Task_mode": "InteractiveToken=3/Highest=1",
+    "Task_registration_output": "4",
+    "new_Train": false,
+    "frozen_native_studies_scheduled": 33
+  },
+  "fleet": {
+    "UTC": "2026-11-30T13:36:09.649678+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 21.568627450980394,
+        "available_memory_bytes": 28443484160,
+        "available_disk_bytes": 3676565504
+      },
+      {
+        "name": "M40",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 8.787632221318145,
+        "available_memory_bytes": 45100916736,
+        "available_disk_bytes": 20070404096
+      },
+      {
+        "name": "Win14",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 15.565246561556524,
+        "available_memory_bytes": 16643563520,
+        "available_disk_bytes": 877034569728
+      },
+      {
+        "name": "Win8",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 20.823798627002287,
+        "available_memory_bytes": 23710232576,
+        "available_disk_bytes": 460749672448
+      },
+      {
+        "name": "Jump12",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 7.120478496154941,
+        "available_memory_bytes": 36026765312,
+        "available_disk_bytes": 125269905408
+      },
+      {
+        "name": "Worker4",
+        "access": "ok",
+        "activity": "live_controller_or_analysis",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 41.42156862745098,
+        "available_memory_bytes": 16577396736,
+        "available_disk_bytes": 171166679040
+      }
+    ]
+  },
+  "fleet_polling_policy": {
+    "period_seconds": 600,
+    "read_only": true,
+    "finite_monitor": true,
+    "no_duplicate_Train_for_load": true
+  },
+  "source_replay": {
+    "worker": "Worker4",
+    "job": "Jump12-Train-Test-SDK-independent-replay4-20261130",
+    "control_commit": "ee6cd36af4f44694bd111d6d9d097bdac26de2cc",
+    "last_observed_running": true,
+    "independent_verification_completed": false
+  },
+  "remaining": {
+    "algorithm": "C search Train and effective edit evidence; measured residuals and missing/merged assigned waves; graph reconstruction difference",
+    "coverage": "Remaining physics, frequencies, inhibition, control, PostTune/calibration and lifecycle/transfer matrix",
+    "data": "Independent verification, archives, complete readable Soma/LT/input galleries and manual QA",
+    "delivery": "Migration remainder, fault matrix, DOCXv6, documentation and accepted child-first no-ff integration"
+  },
+  "scientific_verdict": null
+}

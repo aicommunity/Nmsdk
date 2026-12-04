@@ -1,6 +1,170 @@
+Актуализация03.12: [приняты все16 конечных контрактов алгоритмов и lifecycle](AlgorithmLifecycleAccepted-20261203.ru.md).
+L8 закрыт реальным импортом, baseline8, confirmation8, Test8 и независимым
+чтением1749 файлов; исходные OOM и неполный capture остаются отрицательными.
+Приняты также160 наборов временных рисунков для80 реакций; адресная правка
+масштаба LT не меняла модель, порог или классификацию.
+[Точные данные и визуальная проверка](Actual80IndependentReadersAndFigures-20261203.json).
+Зачтены десять настоящих оценок нового блока торможения. Последний
+положительный Branch/Ns/SegEI даёт1 TP/2 FP/5 TN с ранним целевым выходом
+253мс; новые Branch/Rs/SegEI и Branch/Ns/PSI/Both остаются NonSeparable.
+[Результаты и ограничения](InhibitionSegEIAndPSIProgress-20261203.ru.md).
+На .12 отдельно завершён Test сохранённой Classic/Rs/Both-модели:
+NonSeparable,0 TP/0 FP/1 FN/7 TN. [Квитанция](Jump12ClassicRsBothRecognition-20261203.json).
+Следующий Classic/Rs/NextSeg дал1 TP/2 FP/5 TN с единственным целевым
+выходом через9,5мс после последнего импульса. [Результат](ClassicRsNextSegScientificResult-20261203.ru.md).
+Полный план0–12 не закрыт. [Поддерживаемая ведомость остатка](FiniteCompletionExecution-20261203.ru.md)
+отделяет научную матрицу, реестр, скрипты, DOCX и интеграцию от принятой
+проверки механизмов. Ниже сохранены датированные срезы; их прежние слова
+«работает», «ожидается» и «L8 открыт» относятся к моменту соответствующей записи.
+
 # Карта реализации TimeLearner
 
-Актуальная сводка: [26 ноября2026](CurrentStatus-20261126.ru.md).
+02.12 пользователь принял [конечный порядок приёмки](CompletionBoundaryProposal-20261202.ru.md):
+сначала зачёт существующих доказательств, затем точный список пробелов,
+адресные исправления/проверки, итоговая научная матрица, отчёты и интеграция.
+Все требования исходного плана сохранены. Новые задачи должны иметь
+конкретный незакрытый контракт, наблюдаемый дефект или значимое изменение.
+
+Предметная сверка02.12: [15 механизмов зачтены по118 записям assertions
+110 различных cases; приняты15 адресных проверок, остаётся установленный
+DATA4 fault-пробел](ReviewedContractCoverage-20261202.ru.md).
+Длинный Classic/Rs16 имеет опубликованную галерею256 рисунков;
+Ns balanced-short16 на .4 допущен после36/36 проверок источника.
+Общие этапы и цель этим не объявляются завершёнными.
+
+Текущий terminal .8: [20k Train завершился с bad allocation](ClassicRs20kAllocationFailure-20261202.json),
+без конечной модели;156 проб сохранены, классификация не выполнена.
+Это прежний SDK без DATA4 physical-first; автоматического повтора нет.
+Новый DATA4 Train на .12 и Ns balanced-short16 на .4 продолжаются.
+
+На .8 адресный набор роста/переноса/clipping/retarget завершён15/15,
+на .14 закрытая сборка R6 независимо проверена и прошла18/18 Native
+и5/5 Python corpus cases. Исходные отказы подготовки сохранены.
+Новые первичные комплекты пока ждут внешней архивации.
+[Конечная декларация и фактический результат](FiniteRemainingNativeChecks-20261202.ru.md).
+
+Сводка02.12,вечер: [весь план по этапам, принятые результаты и семь
+конкретных следующих действий](PlanStatus-20261202-evening.ru.md).
+В том срезе продолжались два Train; последующий отказ .8 указан выше.
+Ns32-галерея512 рисунков опубликована, длинный Classic/Rs16 независимо
+проверен. Первоначальная Windows R6 сборка не была принята из-за
+`descendants_remaining`, несмотря на returncode0; последующая отдельная
+приёмка приведена выше.
+Этап0 принят, полные этапы1–12 остаются частичными.
+
+Последующее подтверждение02.12: DATA4 R6 прошёл18/18 Native cases и5/5
+Python-проверок реального корпуса; [область адресной приёмки](PhysicalSnapshotBeforeHistory-20261202.ru.md).
+Независимый читатель длинного Rs-блока также подтвердил все128 наблюдений.
+Архивы и компактные ссылки опубликованы; [научная сводка](ScientificProgress-20261202-afternoon.ru.md).
+Большой Console/Live fault-путь и полная режимная матрица остаются открытыми.
+Прежние датированные срезы ниже сохраняются; исходные этапы1–12 ещё частичны.
+
+Актуализация02.12,17:55 МСК: [независимо подтверждены256 наблюдений
+Classic/Ns и ранние целевые выходы короткого потока](ClassicNs32IndependentReader-20261202.ru.md).
+Закрыт и архивирован длинный16-блок Classic/Rs; его независимый читатель
+работает отдельно. В DATA4 Native-проверке16/18 cases прошли, два C0
+отказали на неверно подготовленной границе редактирования; исправление
+фикстуры ещё проверяется. Этап0 остаётся единственным полностью принятым,
+этапы1–12 частичны. [Текущая научная сводка](ScientificProgress-20261202-afternoon.ru.md).
+
+Актуализация02.12,16:15 МСК: новая Classic/Ns-модель после403 проб
+и полного аудита дала1 TP/2 FP/0 FN/5 TN при подтверждённом пороге и
+в отдельном frozen Test. Исход Train —`budget_exhausted`; Same-Matrix
+не является independent holdout. Primary-архив, независимый читатель и
+графики этой новой серии ещё ожидаются.
+[Научный результат и ограничения](ScientificProgress-20261202-afternoon.ru.md).
+
+В рамках этапа5 реализовано отдельное сохранение физической DATA до
+дорогого экспорта истории для обоих learner и Console/Live. На .12
+компилятор проверил пять настоящих translation units; полная сборка и
+10 Native cases ещё не завершены. Само сохранение DATA не выдаёт
+сертификат, checkpoint или завершённый execution.
+[Реализация и текущая серверная приёмка](PhysicalSnapshotBeforeHistory-20261202.ru.md).
+Полностью принятым остаётся этап0; этапы1–12 частичны.
+Дополнения ниже описывают свои датированные снимки, включая прежние
+состояния процессов; они не заменяют эту актуализацию.
+
+Уточнение01.12, около20:16 МСК: [все шесть машин снова заняты научными
+опытами; семь Console и новые проверенные входы](GoalProgress-20261201-WindowsScientificCohorts.json).
+На .14 работает холодный Rs cap32 с прежними физикой/целью/допусками;
+реальный начальный граф равен прежнему Linux-графу,4/4 декларационных
+проверки и четыре Native-пробы готовы. На .8 два реально импортированных
+Branch/Ns-состояния параллельно проходят Same-Matrix baseline, за ним
+предусмотрены подтверждение и отдельный Test. Исходные Train не повторялись.
+Это ещё выполняемые опыты, не приёмка всех осей и исходных этапов1–12.
+Срез Rs-матриц около19:51: Classic7/32, Branch22/32; у Branch в двух
+коротких непрерывных случаях обнаружен ранний выход до последнего импульса,
+хотя foil FP=0. [Текущие результаты и временное ограничение](CurrentStatus-20261201.ru.md).
+Числа ниже относятся к более ранним срезам.
+
+Проверка общего статуса01.12: [готовые части, остатки всех этапов и прогноз](PlanProgressReview-20261201.ru.md).
+Последние завершённые условия: Classic/Rs4/32, Branch/Rs10/32,
+Classic/Ns1/32; сводки проверяют каждую строку и фактические времена
+выходов. На всех шести машинах подтверждены живые Native-процессы.
+Формальная приёмка этапов1–12 остаётся частичной; отдельный положительный
+Test не закрывает алгоритмическую, режимную и общую интеграционную матрицы.
+
+Срез 01.12, около 12:48 UTC: [новые результаты и действующие расчёты](CurrentStatus-20261201.ru.md).
+Новые Classic/Rs и Branch/Rs дали по 1 TP / 0 FP / 0 FN / 7 TN
+на исходной матрице и на семи дополнительных отрицательных паттернах
+с повторной целью. У Classic все 24 исходные реакции независимо
+восстановлены и пересчитаны; у Branch все 24 реакции тоже повторно проверены,
+графики готовы.
+Его исходный Train остаётся неизвестным после внешнего timeout.
+Дополнительные наборы опубликованы; все 16 реакций повторно проанализированы,
+набор Branch независимо восстановлен, графики готовы. Полный визуальный
+контроль ещё открыт. Для каждой Rs-модели назначены 32 условия порядка,
+интервала и сброса; [проверки контроллера и точные источники](GoalProgress-20261201-FrozenCadence32.json).
+Старые отрицательные результаты сохраняются. На .8 продолжается
+второй Branch/Ns после invalid_observation первого. На Elder выполняются
+сбалансированные порядки. Это не приёмка всех этапов1–12.
+Завершён отдельный Test Classic/Ns C=0,25 нФ: 1 TP, 2 FP, 0 FN и 5 TN;
+целевая реакция через 2,5 мс после последнего входа, ранних выходов нет.
+Все 48 наблюдений двух Ns-профилей опубликованы; независимый читатель
+и полная галерея ещё нужны. [Первичные ссылки и серверная проверка
+генератора LT-графиков 5/5](GoalProgress-20261201-ClassicNs-And-LT.json).
+Сохранённые ниже дополнения описывают свои моменты проверки.
+
+Дополнение01.12,01:41UTC: для двух сохранённых Classic/Rs-состояний
+[закрыт прямой просмотр Soma/LT всех16 Test-проб](ElderClassicRsSavedPairRecognition-20261130.ru.md).
+Проверены эффективные дочерние параметры и фактическое правило
+предложения порога; подготовлен общий для будущих описаний
+[математический исходник](AlgorithmDescriptions/ScientificResultsUpdate-20261201.ru.md).
+Исправлена только ещё не начавшаяся подготовка сбалансированного опыта:
+полный68,46МБ fixture вынесен в отдельный резерв disk2tb; Native runtime
+и текущие опыты не менялись. [Подробности](GoalProgress-20261201-VisualReview-BalancedPreparation.json).
+Этап0 принят; этапы1–12 остаются частичными, gate нового протокола ожидается.
+
+Дополнение01.12, около00:52UTC: [Classic/Rs:32 новых наблюдения и явное разделение позиции/предшественника](ClassicRsPositionsAndBalancedPredecessors-20261201.ru.md).
+Первый новый reset-контроль завершён; остальные выполняются. Объявлены
+полный архив88 наблюдений и фактические диагностические Test после аудитов
+двух Classic-пар. Новый балансирующий модуль пока ожидает серверной проверки.
+Это не завершение матрицы и не новый выпуск DOCX.
+
+Дополнение01.12: [две ёмкости Branch/Rs и полная проверка архивов](BranchRsCapacityPairAndMetadataRecovery-20261201.ru.md)
+и [причина остановки Classic/Rs, сопоставимые сбросы](ClassicRsStopAndMatchedResetFollowup-20261201.ru.md).
+Сохранены диагностические отрицательные результаты, запущен расширенный
+поиск Branch/Rs; прежние расчёты продолжаются. Полностью принят этап0,
+этапы1–12 остаются частичными. Следующий абзац описывает срез30.11.
+
+Актуальная сводка: [30 ноября 2026](CurrentStatus-20261130.ru.md).
+Последний дополнительный блок: [Classic/Rs: четвёртый импульс](ClassicRsFourthResetResults-20261130.ru.md)
+проверен у двух моделей в обоих порядках; [новые холодные сравнения](RsSearchBudgetAndColdFollowup-20261130.ru.md)
+обходов и C-On/C-Off выполняются на .14, .8 и .12. Это отдельные условия,
+они не изменяют число случаев исторического снимка ближайшего блока ниже.
+В указанном блоке из 12 условий завершены 12 обучений, 12 полных аудитов
+и подтверждения порога с отдельным Test всех 12 фактически перенесённых
+моделей. Это диагностические результаты остановленных состояний;
+выполнение всех допусков обучения ими не доказано. Новые сравнения
+обхода и C-On/C-Off учитываются отдельно от этих 12 условий.
+[Ведомость условий](MatchedNormalizationMatrix-20261130.ru.md) сохраняет
+отрицательные исходы и ещё не выполненные случаи. Classic Ns/Gen дал
+1 TP / 3 FP / 4 TN, но целевой выход досрочен на 226,5 мс.
+Принят дополнительный блок PostTune: 4/4 нативных проверки и независимый
+анализ 48 транзакций на другом компьютере; [граница приёмки](PostTuneNativeModeAcceptance-20261130.ru.md).
+Полностью принят этап 0; этапы 1–12 остаются частичными.
+
+Историческая сводка [26 ноября 2026](CurrentStatus-20261126.ru.md):
 Новая сетка Classic cap24 принята с TP1/FP1/TN25 и54 просмотренными PNG.
 При цели последней длинная пара со сбросом и без него дала TP1/FP1/TN6;
 все8 полных откликов совпали в пределах10⁻¹². Исправленный циклический
@@ -122,18 +286,18 @@ Source SDK root74e5d206d4b619fcf81f77f11b54ebec7b8f0f6e/Pulse7c6c94785af0c83104d
 | Этап | Подтверждено в ограниченной области | Что ещё требуется для полного этапа |
 |---|---|---|
 |0. Начальное объединение|Исходные merge commits/develop/gitlinks согласованы.|Новые этапы объединяются children-first через --no-ff после своей полной приёмки; текущая feature не объявлена завершённым develop-релизом.|
-|1. Доказательства и параметры|Исторические anchors,217 property declarations и source review, реестры дефектов и режимов.|Обновить семантику изменившихся consumers/helpers и inherited Rdk properties; закрыть audit unknowns и runtime/effective-factor matrix.|
+|1. Доказательства и параметры|Исторические anchors, реестры дефектов и режимов. [Текущий source-каталог](PropertySourceRefresh-20261201.ru.md):217 собственных деклараций и9 общих Rdk properties; из85 зарегистрированных setters83 прежние, два Delay уже рассмотрены.132 декларации не регистрируют setter.|Полная семантическая таблица всех свойств, aliases и owners; оставшиеся helpers/consumers и runtime/effective-factor matrix. Совпадение source slices не является runtime-приёмкой.|
 |2. Сборки/runtime|Изолированные source/build/runtime, manifests, owned processes, сохранение и восстановление primary.|Полная build/resource/fault matrix и доступная Git closure всех принятых результатов. [Полный Elder publication7 corpus сохранён](ValidationPlans/ElderPublicationReceipt7PrimaryA1-20261113/RESULT.ru.md):498 members/1.83MB XZ. [Независимый M40 semantic replay принят1/1](ValidationPlans/M40Publication7SemanticReplayA3-20261114/RESULT.ru.md): все498 archived members, четыре package exports/оба wire bases/pre-source scopes, foreign-ledger и corrupted external CSV refusal; нового Console execution нет.|
 |3. Наблюдения/scorer|Strict ID/completeness/finite checks, arbitrary dimensions, реальные frozen observations и versioned metrics.|Все применимые исторические adapters/режимы/профили, единый verdict по полной области; распространить единый verdict на оставшиеся режимы; large-model primary прошёл independent Elder replay1/1.|
 |4. Lifecycle/storage|Реальные native fixtures, readback графа/порядка/динамики и boundary checks.|Полная fresh/reuse/Copy/Load/Build/growth/heterogeneous physics и compatibility matrix. Не считать Alloc/Copy checkpoint динамики.|
 |5. Export/import|Completed/stopped state, storage/graph archive, boundary continuation, fresh destination controls.|Остальные варианты физики/связей, сохранность индивидуальных Rs/C и independent corpus replay. Mid-probe resume не обещается.|
 |6. Общий контроллер|Общий native service, configured controller, Classic/Branch adapters.|Оставшийся общий срез, legacy/V2 A/B, дублирующиеся hooks и отдельная multirate verification.|
-|7. Алгоритмы|Measured bounded L/Ns/Rs search, N0 repeats, final verification, explicit invalid/budget outcomes.|Полная bounds/quantization/nonmonotonicity/invalid-probe/physics/reset matrix, приёмка bounded C-search, полный разбор stock measurement/search. C-trim по умолчанию Off.|
+|7. Алгоритмы|Measured bounded L/Ns/Rs search, N0 repeats, final verification, explicit invalid/budget outcomes. [Причины остановки Rs](ClassicRsSearchLimits-20261201.ru.md) и [Ns](ClassicNsSearchLimits-20261201.ru.md) сопоставлены с реальными остатками и ревизиями.|Полная bounds/quantization/nonmonotonicity/invalid-probe/physics/reset matrix, приёмка bounded C-search, оставшийся разбор stock measurement/search. Расширенный Rs-поиск ещё не выполнен. C-trim по умолчанию Off.|
 |8. Recognition/PostTune/calibration|Versioned solo/recognition, transactions, measured threshold confirmation и scoped frozen controls.|Все реализованные PostTune/inhibition/reset modes, commit/rollback/interruption, independent frozen evaluation. Старый Exact не переносится после преобразования.|
-|9. Скрипты|Корневой пакет и CLI; manifest357=353 retired+4 moved, complete=false. [Production357 и restored-last-path negative приняты на M40 и Elder](Migration357CliVerification.ru.md); positive receipts побайтово равны.|Оставшиеся Bin analysis/matrix/shared tools и callers; общий scope review и фактическая полнота миграции. Не оставлять wrappers/копии на старых местах.|
+|9. Скрипты|Корневой пакет и CLI; текущий manifest362=358 retired+4 moved, complete=false. [Production357 и restored-last-path negative приняты на M40 и Elder](Migration357CliVerification.ru.md); прежние приёмки сохранены. [Последняя LTZ-копия удалена и локально проверена](LtzSpanCheckerRetirement-20261201.ru.md).|Серверная приёмка362; оставшиеся Bin analysis/matrix/shared tools и callers; общий scope review и фактическая полнота миграции. Не оставлять wrappers/копии на старых местах.|
 |10. Запуск/provenance/publish|Owned groups, leases/budgets, fail-closed publisher, coordinator/ConditionSpec controls.|Полная effective-factor attestation и scheduler/cancel/recovery/publication fault matrix; declared binding не равен effective execution.|
-|11. Научные проверки|Исторические replay/cold results; реальные современные отрицательные Train и diagnostic; читаемые временные отчёты прежних снимков.|Продолжить разбор измеренного stock поиска после принятого полного N4 опыта; legacy/V2 A/B, target в каждой позиции, order/ITI/reset, физические профили и independent frozen matrix.8/8 не обязательно.|
-|12. Документация|Текущие сводки отделены от истории, исходные наблюдения сохраняются.|Сквозная сверка root/PulseLib/Bin/config/ClDesc/defaults и ссылок после завершения миграции.|
+|11. Научные проверки|Исторические replay/cold results; [12 условий нормализации/физики](MatchedNormalizationMatrix-20261130.ru.md); новые Rs-модели с1TP/0FP/0FN/7TN на исходной и дополнительной отрицательной восьмёрках. [Текущая проверка](CurrentStatus-20261201.ru.md) порядка/интервала/сброса ещё выполняется.|Завершить текущие серии и их primary/temporal приёмку; legacy/V2 A/B, оставшиеся сочетания режимов и физики, independent frozen matrix и полная карта отрицательных результатов.8/8 не обязательно.|
+|12. Документация|Текущие сводки отделены от истории, исходные наблюдения сохраняются. Выпущена v5; воспроизведён датированный черновик v6. [V7](AlgorithmDescriptions/revision7/edition-inputs.json) находится в подготовке и DOCX ещё не собран.|Актуальная пара Classic/Branch с новыми результатами и полным просмотром страниц; сквозная сверка root/PulseLib/Bin/config/ClDesc/defaults, ссылок и интеграция принятых этапов.|
 
 
 ## Следующий научный шаг и ограничения
@@ -147,3 +311,12 @@ Same-budget cold Branch N4/N1 завершён: один measured jointly-ready 
 Build/Calculate/Reset возвращают true; ошибки имеют специализированное состояние. Общая физика задаётся storage-образами и native lifecycle. C-trim Off по умолчанию. SeriesD не возобновляется автоматически. [Готовность и читаемые научные отчёты](ExperimentReadiness.ru.md).
 
 Предыдущая сводка сохранена в Git commit87283983db82aa4df63306af5212a347076cc4f1 по тому же пути. Более ранние записи: [история до publication Train](ImplementationStatus-History-through-20261113-before-publication-train.ru.md). Старые слова «сейчас» относятся к своим снимкам, измерения и исходные outcomes не переписаны.
+
+
+Дополнение30.11: [создание, перенос и рост дополнительных профилей](AdditionalStorageNativeAcceptance-20261130.ru.md)
+проверены тремя экспортами, тремя импортами в свежие процессы и восемью
+построениями Classic/Branch; независимое восстановление529 файлов прошло.
+Это адресная приёмка хранения образов, без заявления полной сборки нового
+SDK, исторической эквивалентности реакций или обучения новых профилей.
+Обе Branch/Rs C-On/C-Off завершены по бюджету; для C-On объявлены перенос
+и настоящий Same-Matrix Test после полного аудита. Этапы1–12 частичны.

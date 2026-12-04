@@ -1,0 +1,328 @@
+{
+  "kind": "timelearner_growth_inhibition_independent_reader_unresolved",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:41:35.907494+00:00",
+  "worker_commit": "1045359eb26c48f9e85e00d016488475ccbd6c30",
+  "job": "Elder-growth-inhibition-eight-independent-primary-20261204-r1",
+  "execution": "process_error",
+  "independent_acceptance": false,
+  "original_Native_JUnit_passed": 8,
+  "new_Native_calls": 0,
+  "scientific_Train_repeated": false,
+  "failure": {
+    "no_Native_retry": true,
+    "reason": "EvidenceError('inhibition_reader_following_burst_window_or_response')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-growth-inhibition-eight-independent-primary-20261204-r1/worker.py\", line 215, in run\n    cases=audit_inhibition_groups(restored,guard)\n  File \"/home/user/timelearner-refactor/requests/Elder-growth-inhibition-eight-independent-primary-20261204-r1/worker.py\", line 95, in audit_inhibition_groups\n    require(len(following)==len(result['following_burst_onsets'])==4 and\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: inhibition_reader_following_burst_window_or_response\n"
+  },
+  "predicate_diagnostic": [
+    {
+      "case": "Ns-NextSeg",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Rs-NextSeg",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Ns-SegEI",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Rs-SegEI",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Ns-BothDistinct",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Rs-BothDistinct",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Ns-BothCoincident",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    },
+    {
+      "case": "Rs-BothCoincident",
+      "edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "declared_edges": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "final": [
+        11.195,
+        11.195
+      ],
+      "positive": [
+        48,
+        48
+      ],
+      "nonpositive_or_small_excursions": {},
+      "window_tail": 0.5
+    }
+  ],
+  "final_inhibitory_targets_missing_recorded_excursion": [
+    {
+      "case": "Ns-NextSeg",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Rs-NextSeg",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Ns-SegEI",
+      "missing_excursion_targets": [
+        "Dendrite2_19.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_19.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Rs-SegEI",
+      "missing_excursion_targets": [
+        "Dendrite2_19.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_19.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Ns-BothDistinct",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite2_19.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite2_19.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_2.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Rs-BothDistinct",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite2_19.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite2_19.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_2.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Ns-BothCoincident",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ]
+    },
+    {
+      "case": "Rs-BothCoincident",
+      "missing_excursion_targets": [
+        "Dendrite2_18.InhSynapse1"
+      ],
+      "all_final_inhibitory_targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_18.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ]
+    }
+  ],
+  "interpretation": "All eight original Native cases passed. Independent acceptance remains unresolved because final graph includes later new Dendrite2 inhibitory targets absent from excursion records. This does not yet distinguish fixture time-scope mismatch from a production response defect. Source archive remains unchanged; do not weaken checks or infer measured response for missing targets."
+}

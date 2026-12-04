@@ -1,0 +1,357 @@
+{
+  "kind": "timelearner_Classic_Ns48_independent_reader_status",
+  "schema_version": 1,
+  "UTC": "2026-12-02T06:36:30.982786+00:00",
+  "reader": {
+    "request": {
+      "kind": "timelearner_Classic_Ns_archived_pair48_independent_reader",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Jump12-ClassicNs-pair48-independent-reader-20261202",
+      "unit": "timelearner-Jump12-ClassicNs-pair48-independent-reader-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202",
+      "actor_commit": "adadefa6c12528aa49e271435c392a5db3d4ede6",
+      "memory_bytes": 6442450944,
+      "maximum_output_bytes": 4294967296,
+      "maximum_wall_seconds": 10800,
+      "worker_sha256": "67383203c335edcd25a11a04a8ee0f260710c9b6f88b67c8a81e9598b7896660",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+        "sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "size": 8944
+      },
+      "bundle": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/f5/f5a3e0dee8e7f9c137817a123ce40328305bbecf1d17bbe90ef808249ae9c67e",
+        "sha256": "f5a3e0dee8e7f9c137817a123ce40328305bbecf1d17bbe90ef808249ae9c67e",
+        "size": 290022
+      },
+      "primary": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/51/5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "size": 38624188
+      },
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "source_corpus_complete_observations": 48,
+      "figure_scope": "all16 frozen Test observations; Soma compartments and actual LT decision signal; baseline and confirmation also independently rescored"
+    },
+    "launch": {
+      "control_commit": "2f0af12d88cf39204b93e96c03dc90e9b58df3b6",
+      "request_sha256": "6cd43fc0ff785a541afafbf6149cc5c8992385e03dc5b8856f3ff8907ae54e90",
+      "unit": "timelearner-Jump12-ClassicNs-pair48-independent-reader-20261202",
+      "state": "MainPID=3645866\nActiveState=active\nSubState=running\nInvocationID=09df35850d2040cc85b558d0bd47e8f0\n"
+    }
+  },
+  "reader_closed_status": {
+    "UTC": "2026-12-02T06:32:41.688283+00:00",
+    "terminal.json": {
+      "execution": "completed",
+      "validity": "valid_data_analysis",
+      "source_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+        "sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+        "size": 8944
+      },
+      "source_bundle": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/f5/f5a3e0dee8e7f9c137817a123ce40328305bbecf1d17bbe90ef808249ae9c67e",
+        "sha256": "f5a3e0dee8e7f9c137817a123ce40328305bbecf1d17bbe90ef808249ae9c67e",
+        "size": 290022
+      },
+      "source_primary": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/objects/sha256/51/5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "sha256": "5176dcc246ef1cce48696c97f8463bfe0b73749b86ca68e8df172d75135266f1",
+        "size": 38624188
+      },
+      "members_verified": 1454,
+      "complete_observations": 48,
+      "restoration": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/restoration.json",
+        "sha256": "642d6378325ac70c396980bbc1de1300900470237a7bf4de68ab8d8ed26da72e",
+        "size": 427
+      },
+      "analysis": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/analysis-completed.json",
+        "sha256": "47f2bff046bccc864a531e40687a3d8761f45b3334844e895d0aef09c4d9aba3",
+        "size": 51286
+      },
+      "figures": {},
+      "all_requested_figures_built": false,
+      "all_figures_visually_reviewed": false,
+      "external_report_cache_publication_pending": true,
+      "source_files_unchanged": true,
+      "original_runtime_not_reattested": true,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "new_threshold_selection": false,
+      "whole_plan_matrix_accepted": false,
+      "scientific_verdict": null
+    },
+    "analysis-completed.json": {
+      "execution": "completed",
+      "validity": "valid_data_analysis",
+      "complete_observations": 48,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "new_threshold_selection": false,
+      "original_runtime_not_reattested": true,
+      "scientific_verdict": null
+    },
+    "figures-failure.json": {
+      "reason": "EvidenceError('unique_safe_figure_id_required')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-ClassicNs-pair48-independent-reader-20261202/worker.py\", line 63, in <module>\n    output=O/('figures-'+source);v=render(O/'figure-sources.json',output,channel_source=source,decision_thresholds=thresholds if source=='lt_potential'else None);charts[source]=dict(figures=len(v['figures']),manifest=file_record(output/'manifest.json'),visually_reviewed=False);guard()\n  File \"/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202/Scripts/StructTrain/TimeLearner/publications/plot_algorithm_trials.py\", line 196, in render\n    identity=row['id'];require(type(identity) is str and identity and\n  File \"/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: unique_safe_figure_id_required\n",
+      "primary_audit_already_completed": true,
+      "new_Native_retry": false
+    },
+    "analysis_rows": 6,
+    "plots": {},
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "figure_recovery": {
+    "request": {
+      "kind": "timelearner_Classic_Ns_pair16_figure_only_recovery",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Jump12-ClassicNs16-SomaLT-figure-recovery-20261202",
+      "unit": "timelearner-Jump12-ClassicNs16-SomaLT-figure-recovery-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202",
+      "actor_commit": "adadefa6c12528aa49e271435c392a5db3d4ede6",
+      "memory_bytes": 3221225472,
+      "maximum_output_bytes": 536870912,
+      "maximum_wall_seconds": 7200,
+      "worker_sha256": "6ca5934df87b05966e4ea0af17c2a15608773e1c34d7901a74d3a3602fd910d2",
+      "inputs": {
+        "terminal.json": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/terminal.json",
+          "sha256": "e57b415fa766ddaaf2e64b241ce5cfe52f1fdfd41fa058b3a2a10133aa5c73d3",
+          "size": 1804
+        },
+        "analysis-completed.json": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/analysis-completed.json",
+          "sha256": "47f2bff046bccc864a531e40687a3d8761f45b3334844e895d0aef09c4d9aba3",
+          "size": 51286
+        },
+        "figure-sources.json": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/figure-sources.json",
+          "sha256": "10188239c06f46c4165752bd765e493c491a6abebddba41ce9a3280ac24f1f08",
+          "size": 20219
+        },
+        "decision-thresholds.json": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/decision-thresholds.json",
+          "sha256": "6ae9a04bd761b37729a866087c69fc788241e4b8531c071737c6b53e8b412d4e",
+          "size": 107
+        },
+        "figures-failure.json": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/figures-failure.json",
+          "sha256": "20003cfa93b1f6a108965e53835e2ddc2cf11c9ae9a0838d886c2cb20b4a79a8",
+          "size": 1174
+        }
+      },
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "old_failed_attempt_retained": true
+    },
+    "launch": {
+      "control_commit": "d9107c8092917e20009adb4f78f6b5c0fd71ea7f",
+      "request_sha256": "24884a74deb5e9832bc175195a372bde75b8755104ba043efc6291bfe778fe49",
+      "unit": "timelearner-Jump12-ClassicNs16-SomaLT-figure-recovery-20261202",
+      "state": "MainPID=3658553\nActiveState=active\nSubState=running\nInvocationID=2d7502be6cae4082b631cc475d65f4a4\n"
+    }
+  },
+  "new_Native_calls": 0,
+  "source_runtime_not_reattested": true,
+  "figures_not_yet_visually_accepted": true,
+  "figure_recovery_completed": {
+    "UTC": "2026-12-02T06:37:11.241580+00:00",
+    "terminal.json": {
+      "execution": "completed",
+      "validity": "valid_derived_figures",
+      "independent_reader_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-pair48-independent-reader-20261202/terminal.json",
+        "sha256": "e57b415fa766ddaaf2e64b241ce5cfe52f1fdfd41fa058b3a2a10133aa5c73d3",
+        "size": 1804
+      },
+      "sources": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/sources.json",
+        "sha256": "5f008fa271637fe5c435b2e2fb75585493d53b4c1c8f107541f037e540264af7",
+        "size": 19867
+      },
+      "id_adapter": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/id-adapter.json",
+        "sha256": "2f787c7cb12b5be7afd549dec181cd0935b99d857b143e6b596195f9cee260b4",
+        "size": 1887
+      },
+      "figures": {
+        "soma": {
+          "figures": 16,
+          "manifest": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/figures-soma/manifest.json",
+            "sha256": "51b76912ed24353e54780ddd92eaed664315779949c9753255920491ca9d5d52",
+            "size": 56731
+          },
+          "visually_reviewed": false
+        },
+        "lt_potential": {
+          "figures": 16,
+          "manifest": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/figures-lt_potential/manifest.json",
+            "sha256": "5b68a6a25af281ad0494708846273d2a96c76ef1945c913bd34d93745f1788f0",
+            "size": 95388
+          },
+          "visually_reviewed": false
+        }
+      },
+      "all16_patterns_per_channel_source": true,
+      "all_pages_visually_reviewed": false,
+      "external_report_cache_publication_pending": true,
+      "old_failed_figure_attempt_retained": true,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "new_threshold_selection": false,
+      "classification_changed": false,
+      "scientific_verdict": null
+    },
+    "plots": {
+      "figures-lt_potential": 48,
+      "figures-soma": 32
+    },
+    "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "cache_publication": {
+    "declaration": {
+      "request": {
+        "kind": "timelearner_Classic_Ns16_derived_report_cache_publication",
+        "schema_version": 1,
+        "base": "/home/user/Nmsdk-experiments",
+        "job_id": "Jump12-ClassicNs16-SomaLT-DATA2-cache-20261202",
+        "unit": "timelearner-Jump12-ClassicNs16-SomaLT-DATA2-cache-20261202",
+        "actor": "/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202",
+        "actor_commit": "adadefa6c12528aa49e271435c392a5db3d4ede6",
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "cache_name": "ClassicNsPair48-ScientificFigures-20261202-r2",
+        "source_terminal": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/terminal.json",
+          "sha256": "721fac86f8e9cfec4c3709e28f2ec502114e21516a6cb4141c75a2be7e3d0c4b",
+          "size": 1873
+        },
+        "memory_bytes": 1073741824,
+        "maximum_metadata_bytes": 16777216,
+        "maximum_cache_bytes": 536870912,
+        "maximum_wall_seconds": 7200,
+        "worker_sha256": "a539c7c0ff17a4a9bcbb05157318e8960d512a4db35c8832973d376f44662e98",
+        "new_Native_calls": 0
+      },
+      "launch": {
+        "control_commit": "2590fa852a9b11bca5f0040633feedd5efa74749",
+        "request_sha256": "0969a0acbc8d29ab3ef04eb2c170c57b16f7079236bd15c6a7c6161e1df1aad6",
+        "unit": "timelearner-Jump12-ClassicNs16-SomaLT-DATA2-cache-20261202",
+        "state": "MainPID=3669473\nActiveState=active\nSubState=running\nInvocationID=1c73d791f1af4fc198a448a8d2defaf9\n"
+      }
+    },
+    "closed_status": {
+      "terminal.json": {
+        "execution": "completed",
+        "validity": "valid_derived_report_cache",
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNsPair48-ScientificFigures-20261202-r2",
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicNsPair48-ScientificFigures-20261202-r2/cache.json",
+          "sha256": "1ed6e158a5f8a350c7090c93b9c978394286db5c2a48b7a6d7265a488c8201d0",
+          "size": 75873
+        },
+        "cache_reference": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/1e/1ed6e158a5f8a350c7090c93b9c978394286db5c2a48b7a6d7265a488c8201d0",
+          "sha256": "1ed6e158a5f8a350c7090c93b9c978394286db5c2a48b7a6d7265a488c8201d0",
+          "bytes": 75873,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "publication": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-DATA2-cache-20261202/publication.json",
+          "sha256": "0b083e19294680271c1e797194d1a5511185e977d46262eb1c14ca06057b733d",
+          "size": 226
+        },
+        "source_terminal": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs16-SomaLT-figure-recovery-20261202/terminal.json",
+          "sha256": "721fac86f8e9cfec4c3709e28f2ec502114e21516a6cb4141c75a2be7e3d0c4b",
+          "size": 1873
+        },
+        "figures_visually_reviewed": false,
+        "all16_patterns_per_channel_source": true,
+        "new_Native_calls": 0,
+        "new_Train": false,
+        "source_files_unchanged": true,
+        "scientific_verdict": null
+      },
+      "cache-plan.json": {
+        "files": 184,
+        "bytes": 43105674,
+        "indexes": [
+          "figures-soma/index.html",
+          "figures-lt_potential/index.html"
+        ]
+      },
+      "unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+    }
+  },
+  "selected_visual_QA": [
+    {
+      "case_id": "classic-ns-asymrm-c1nf",
+      "source": "soma",
+      "field": "positive_full_view",
+      "file": {
+        "name": "classic-ns-asymrm-c1nf-0-positive-full.png",
+        "bytes": 166543,
+        "sha256": "72b0e4c74fc26788dfb7c93d3a54a436ca55125f5cef8d9774cb1168ceff586f"
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-ClassicNs-pair-selected-QA\\classic-ns-asymrm-c1nf-soma.png"
+    },
+    {
+      "case_id": "classic-ns-tau-h0-cquarter",
+      "source": "soma",
+      "field": "positive_full_view",
+      "file": {
+        "name": "classic-ns-tau-h0-cquarter-0-positive-full.png",
+        "bytes": 165626,
+        "sha256": "5733e67e52fc8f34e58399d2be872fb0a8b8c3d5ec98e67ac8114d768871135b"
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-ClassicNs-pair-selected-QA\\classic-ns-tau-h0-cquarter-soma.png"
+    },
+    {
+      "case_id": "classic-ns-asymrm-c1nf",
+      "source": "lt_potential",
+      "field": "native_event_detail",
+      "file": {
+        "name": "classic-ns-asymrm-c1nf-0-native-detail.png",
+        "bytes": 110199,
+        "sha256": "e35b26513816ab8bd1d072c08bd9ea9e215527d4ac50cf072a961e14fd41fb0d"
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-ClassicNs-pair-selected-QA\\classic-ns-asymrm-c1nf-lt_potential.png"
+    },
+    {
+      "case_id": "classic-ns-tau-h0-cquarter",
+      "source": "lt_potential",
+      "field": "native_event_detail",
+      "file": {
+        "name": "classic-ns-tau-h0-cquarter-0-native-detail.png",
+        "bytes": 108798,
+        "sha256": "de265dc93dfb287ab14bfa6dc24b96f79709b85c9c4a4a9ae3d22a8906bcb5e5"
+      },
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-ClassicNs-pair-selected-QA\\classic-ns-tau-h0-cquarter-lt_potential.png"
+    }
+  ],
+  "selected_visual_QA_findings": {
+    "images_viewed": 4,
+    "total_PNGs": 80,
+    "all_images_reviewed": false,
+    "readable_full_Soma_windows": true,
+    "actual_input_and_output_markers_present": true,
+    "LT_zoom_original_sample_points_readable": true,
+    "c1_target_only_early_output": true,
+    "cquarter_target_after_final_input": true,
+    "positive_only_panels_do_not_replace_full_recharge_panels": true
+  }
+}

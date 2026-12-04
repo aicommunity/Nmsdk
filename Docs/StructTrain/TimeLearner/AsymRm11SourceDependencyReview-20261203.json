@@ -1,0 +1,623 @@
+{
+  "kind": "timelearner_AsymRm11_static_source_and_dependency_review",
+  "schema_version": 1,
+  "UTC": "2026-12-03T02:50:07.133227+00:00",
+  "source_bin_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+  "files": [
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_peak_sync.py",
+      "bytes": 9425,
+      "lines": 245,
+      "sha256": "5b8d68b8d30b3dc0ac6f91c3149392b50270e2c524d2ae635ddb847fb5b9386b",
+      "functions": [
+        "classify_dend_verdict",
+        "overall_peak_verdict",
+        "analyze_train_dir",
+        "render_markdown",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_DELAY_PER_SEG_DEFAULT, K_NUM_DENDRITES, REF_DENDRITE, all_non_ref_sync_ok, analyze_peak_shape, compute_l_target, compute_needed_delays, delay_len_of, estimate_est_delay_from_l, length_sync_ok, list_statistic_dirs, load_train_params, load_trace_vectors, parse_trace_tail_rows, read_gts_from_ini, resolve_trace_path"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "60d52ae427c7d5ee13c694d13a1a89273a3f8734",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_peak_sync.py",
+      "function_lines": {
+        "classify_dend_verdict": 31,
+        "overall_peak_verdict": 53,
+        "analyze_train_dir": 68,
+        "render_markdown": 165,
+        "main": 207
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_signal_fidelity.py",
+      "bytes": 10773,
+      "lines": 289,
+      "sha256": "83895bb6e66fd6851de02fadf5ac96681707e8ff7a43337844e0470ac86a0929",
+      "functions": [
+        "count_l_oscillations",
+        "count_local_maxima",
+        "tip_r_headroom",
+        "peak_valid_from_console",
+        "analyze_run",
+        "compare_to_reference",
+        "build_reference_from_run",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import re",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_NUM_DENDRITES, REF_DENDRITE, all_non_ref_sync_ok, analyze_peak_shape, compute_needed_delays, delay_len_of, estimate_est_delay_from_l, length_sync_ok, list_statistic_dirs, load_train_params, load_trace_vectors, parse_console_iterations, parse_trace_tail_rows, resolve_trace_path"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "16c4f5fc05d68da13dadb84349aa28c76084f3e5",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_signal_fidelity.py",
+      "function_lines": {
+        "count_l_oscillations": 32,
+        "count_local_maxima": 47,
+        "tip_r_headroom": 57,
+        "peak_valid_from_console": 68,
+        "analyze_run": 79,
+        "compare_to_reference": 169,
+        "build_reference_from_run": 203,
+        "main": 221
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_sync_tolerance.py",
+      "bytes": 10524,
+      "lines": 311,
+      "sha256": "a5c559d375fc120636a2b2a53740624f29c5e478817a6dac2426b1a711d7d49d",
+      "functions": [
+        "tol_min_l_for_sync",
+        "classify_dend",
+        "load_reference_l",
+        "analyze_train_dir",
+        "render_markdown",
+        "resolve_reference",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_DELAY_PER_SEG_DEFAULT, K_NUM_DENDRITES, REF_DENDRITE, compute_l_target, compute_needed_delays, delay_len_of, estimate_est_delay_from_l, length_sync_ok, load_meta_exps, load_train_params, load_trace_vectors"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "9b4fc897452ac503fc6aafa83035fcbaf7e8415a",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_sync_tolerance.py",
+      "function_lines": {
+        "tol_min_l_for_sync": 26,
+        "classify_dend": 57,
+        "load_reference_l": 79,
+        "analyze_train_dir": 86,
+        "render_markdown": 176,
+        "resolve_reference": 241,
+        "main": 258
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_train_stall.py",
+      "bytes": 12100,
+      "lines": 333,
+      "sha256": "075796f45fce7805293ae2ce33c8173fbcd8892c31dd21ca8b1dbfa2de146556",
+      "functions": [
+        "classify_dendrite",
+        "overall_blocker",
+        "detect_length_plateau",
+        "analyze_exp",
+        "analyze_timeline",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import csv",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_NUM_DENDRITES, REF_DENDRITE, all_non_ref_sync_ok, compute_iter_budget, compute_l_target, diagnose_console_log, estimate_est_delay_from_l, length_sync_ok, list_statistic_dirs, load_meta_exps, load_train_params, load_trace_vectors, load_trace_vectors_at, parse_console_iterations, l_vectors_match",
+        "from check_timing_feasibility import analyze_one",
+        "from patch_l_reference import effective_l_target",
+        "from patch_l_reference import get_reference_l"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "699fcf71a1dc38c59a3992db03bf2a50f7db66d9",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/analyze_train_stall.py",
+      "function_lines": {
+        "classify_dendrite": 32,
+        "overall_blocker": 75,
+        "detect_length_plateau": 99,
+        "analyze_exp": 108,
+        "analyze_timeline": 225,
+        "main": 246
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/asymrm_train_common.py",
+      "bytes": 14610,
+      "lines": 452,
+      "sha256": "edfd271e749047f852558a94a0a347197908624f91cef6bbce5d9ead34c98aff",
+      "functions": [
+        "initials_ready",
+        "ref_initial_anomalous",
+        "read_tag",
+        "parse_floats",
+        "parse_ints",
+        "parse_input_pattern",
+        "load_train_params",
+        "compute_needed_delays",
+        "compute_l_target",
+        "estimate_est_delay_from_l",
+        "compute_iter_budget",
+        "effective_iteration_gap_sec",
+        "iter_count_from_train_t",
+        "pattern_span_sec",
+        "find_latest_statistic_dir",
+        "list_statistic_dirs",
+        "parse_trace_last_row",
+        "resolve_trace_path",
+        "parse_trace_tail_rows",
+        "load_trace_vectors",
+        "load_trace_vectors_at",
+        "delay_len_of",
+        "delay_agree_margin",
+        "compute_l_sync_peak",
+        "all_non_ref_sync_ok",
+        "analyze_peak_shape",
+        "parse_console_iterations",
+        "diagnose_console_log",
+        "length_sync_ok",
+        "l_vectors_match",
+        "read_gts_from_ini",
+        "load_meta_exps"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import math",
+        "import re",
+        "from pathlib import Path",
+        "from typing import Any"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "89858c2724ae2c1dd7a8b84ceebcbce008c5e31e",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/asymrm_train_common.py",
+      "function_lines": {
+        "initials_ready": 18,
+        "ref_initial_anomalous": 26,
+        "read_tag": 33,
+        "parse_floats": 38,
+        "parse_ints": 43,
+        "parse_input_pattern": 47,
+        "load_train_params": 55,
+        "compute_needed_delays": 97,
+        "compute_l_target": 104,
+        "estimate_est_delay_from_l": 121,
+        "compute_iter_budget": 136,
+        "effective_iteration_gap_sec": 147,
+        "iter_count_from_train_t": 157,
+        "pattern_span_sec": 167,
+        "find_latest_statistic_dir": 172,
+        "list_statistic_dirs": 177,
+        "parse_trace_last_row": 184,
+        "resolve_trace_path": 228,
+        "parse_trace_tail_rows": 235,
+        "load_trace_vectors": 266,
+        "load_trace_vectors_at": 285,
+        "delay_len_of": 293,
+        "delay_agree_margin": 297,
+        "compute_l_sync_peak": 301,
+        "all_non_ref_sync_ok": 309,
+        "analyze_peak_shape": 326,
+        "parse_console_iterations": 367,
+        "diagnose_console_log": 393,
+        "length_sync_ok": 417,
+        "l_vectors_match": 421,
+        "read_gts_from_ini": 427,
+        "load_meta_exps": 438
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/audit_l_oscillation.py",
+      "bytes": 9062,
+      "lines": 273,
+      "sha256": "cf8e3dd1f5a7516634d61b59db23fc98a87624f6b661ba0d31835d8b63711c26",
+      "functions": [
+        "parse_l_transitions_from_console",
+        "parse_l_transitions_stream",
+        "nearest_console_iter",
+        "enrich_event",
+        "audit_train_dir",
+        "write_markdown_report",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import re",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_NUM_DENDRITES, REF_DENDRITE, compute_needed_delays, delay_len_of, estimate_est_delay_from_l, load_train_params, parse_console_iterations, parse_trace_tail_rows, resolve_trace_path",
+        "from patch_l_reference import get_reference_l"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "c63ece41e42a063b87c92e3c1a9bbf91e1213889",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/audit_l_oscillation.py",
+      "function_lines": {
+        "parse_l_transitions_from_console": 28,
+        "parse_l_transitions_stream": 57,
+        "nearest_console_iter": 98,
+        "enrich_event": 105,
+        "audit_train_dir": 151,
+        "write_markdown_report": 221,
+        "main": 255
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/check_timing_feasibility.py",
+      "bytes": 7715,
+      "lines": 229,
+      "sha256": "f28013f7abb4000d68069a5275d7446213651c0d3c28d9ed41e1d925e064aa28",
+      "functions": [
+        "verdict",
+        "analyze_one",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import csv",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "from asymrm_train_common import K_DELAY_PER_SEG_DEFAULT, K_MAX_LENGTH_STEP, REF_DENDRITE, compute_iter_budget, compute_l_target, estimate_est_delay_from_l, iter_count_from_train_t, load_meta_exps, load_train_params, l_vectors_match, read_gts_from_ini",
+        "from asymrm_train_common import load_trace_vectors",
+        "from patch_l_reference import get_reference_l",
+        "from asymrm_train_common import compute_l_target as clt",
+        "from asymrm_train_common import parse_console_iterations"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "467ec57124adae7101f933d1d65e2be364b3a64b",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/check_timing_feasibility.py",
+      "function_lines": {
+        "verdict": 26,
+        "analyze_one": 68,
+        "main": 162
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/evaluate_selectivity_csv.py",
+      "bytes": 397,
+      "lines": 15,
+      "sha256": "46ff1bb020bc7123e60366efbcd03f78cdb1564828dec9ddb87f1934d20f66fd",
+      "functions": [],
+      "imports": [
+        "from __future__ import annotations",
+        "import sys",
+        "from pathlib import Path",
+        "from selectivity_metrics import main"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "c16682b8ac655f7b728add83ba01ea64c1c29a9d",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/evaluate_selectivity_csv.py",
+      "function_lines": {},
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/patch_l_reference.py",
+      "bytes": 7025,
+      "lines": 201,
+      "sha256": "2e087ccbeb469047523425668236624b465fb48bacb0c5e9ac82fe7a75c6a34a",
+      "functions": [
+        "pack_a_alias",
+        "is_trivial_l",
+        "load_l_from_params",
+        "is_need_to_train",
+        "build_reference_map",
+        "get_reference_l",
+        "effective_l_target",
+        "at_l_reference",
+        "grid_exp_names",
+        "export_reference_json",
+        "patch_params_floor",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import json",
+        "import re",
+        "import sys",
+        "from pathlib import Path",
+        "import argparse"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "940fdd660c6a3488c48f5b1e386e98fdc6029128",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/patch_l_reference.py",
+      "function_lines": {
+        "pack_a_alias": 27,
+        "is_trivial_l": 36,
+        "load_l_from_params": 43,
+        "is_need_to_train": 53,
+        "build_reference_map": 61,
+        "get_reference_l": 85,
+        "effective_l_target": 97,
+        "at_l_reference": 109,
+        "grid_exp_names": 119,
+        "export_reference_json": 135,
+        "patch_params_floor": 149,
+        "main": 174
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py",
+      "bytes": 17967,
+      "lines": 459,
+      "sha256": "edcbf2e69a37d15eed0f20eb5c875a7370a6a1ee7413f7ff76ffe8295bae29f2",
+      "functions": [
+        "set_fixed_thr",
+        "overlay_train_params",
+        "hard_deadline_s",
+        "run_nm",
+        "col_from_csv",
+        "mid_thr",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import csv",
+        "import math",
+        "import os",
+        "import re",
+        "import shutil",
+        "import subprocess",
+        "import sys",
+        "from pathlib import Path",
+        "from repro_cold_lib import enable_pattern_response_trace, ensure_tag_after, get_tag, overlay_neuron, set_tag",
+        "import time",
+        "import shutil",
+        "import time as _time",
+        "import shutil as _shutil"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "6728a64d8eea542b12ea1785c33be758c8294228",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py",
+      "function_lines": {
+        "set_fixed_thr": 34,
+        "overlay_train_params": 56,
+        "hard_deadline_s": 142,
+        "run_nm": 158,
+        "col_from_csv": 207,
+        "mid_thr": 219,
+        "main": 228
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    },
+    {
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/sweep_sync_tolerance_offline.py",
+      "bytes": 6622,
+      "lines": 203,
+      "sha256": "67f72545ef843f8536e4c71f0d68bf29035484e301475d45d2247da600966805",
+      "functions": [
+        "would_sync_at_l",
+        "offline_all_sync_ok",
+        "sweep_one",
+        "main"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import csv",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "from typing import Any",
+        "from asymrm_train_common import K_DELAY_PER_SEG_DEFAULT, K_NUM_DENDRITES, REF_DENDRITE, all_non_ref_sync_ok, compute_needed_delays, delay_len_of, estimate_est_delay_from_l, length_sync_ok, load_meta_exps, load_train_params, load_trace_vectors"
+      ],
+      "repository": "Bin",
+      "archive_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "blob_sha1": "9dc1931ca26a70d85b379a3efdc19eef0fd3fe43",
+      "archive_url": "https://github.com/aicommunity/Nmsdk-Bin/blob/402867ffcf2b9d6fc145bbe5e16f016e15269054/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/sweep_sync_tolerance_offline.py",
+      "function_lines": {
+        "would_sync_at_l": 31,
+        "offline_all_sync_ok": 40,
+        "sweep_one": 63,
+        "main": 152
+      },
+      "review": "full static source review; not imported or executed",
+      "disposition": "historical_retirement_candidate_pending_dependency_group"
+    }
+  ],
+  "findings": [
+    {
+      "id": "historical-defaults",
+      "files": [
+        "asymrm_train_common.py",
+        "analyze_peak_sync.py",
+        "analyze_sync_tolerance.py",
+        "analyze_signal_fidelity.py",
+        "analyze_train_stall.py"
+      ],
+      "finding": "M=4/reference3 are built in; missing timing vectors may become zeros, short vectors may pass min-length loops. No new complete-observation certificate can be inferred."
+    },
+    {
+      "id": "length-surrogate",
+      "files": [
+        "check_timing_feasibility.py",
+        "patch_l_reference.py",
+        "analyze_peak_sync.py",
+        "analyze_sync_tolerance.py",
+        "analyze_train_stall.py",
+        "sweep_sync_tolerance_offline.py"
+      ],
+      "finding": "Analytical/empirical L values, LastAbsDt tail and legacy Need0 may override waveform/measurement readiness. Current v2 acceptance must use measured residuals and model-bound validity; L agreement is not required."
+    },
+    {
+      "id": "signal-fidelity",
+      "files": [
+        "analyze_signal_fidelity.py"
+      ],
+      "finding": "Missing LastAbsDt defaults to zeros; validity may be inferred from sentinel and reference input is marked synchronized. amp_ratio_next indexes adjacent time samples rather than two dendrite maxima. Reference tolerance is reported but not applied to recompute sync_ok."
+    },
+    {
+      "id": "train-stall",
+      "files": [
+        "analyze_train_stall.py"
+      ],
+      "finding": "Missing dt/status/amplitude residuals default to zeros. Need0 plus formula-length match forces DONE independently of local blockers; reference L1 may force DONE. These are historical diagnosis heuristics, not an Exact certificate."
+    },
+    {
+      "id": "oscillation-time",
+      "files": [
+        "audit_l_oscillation.py"
+      ],
+      "finding": "Console iteration number is assigned to sim_t; trace sim_t is actual model time. Enrichment can compare these different clocks and inferred cable delays. Its driver label is not measured causal evidence."
+    },
+    {
+      "id": "phase9-midpoint",
+      "files": [
+        "phase9_preinh_bc_gate.py"
+      ],
+      "finding": "Target is first row; midpoint selects largest foil below target, ignoring stronger foils. Bad numeric fields become zeros. Fallback soma sum is not LT decision potential. Eight CSV rows and process termination do not prove complete observation windows; partial XML overlays do not prove full model transfer."
+    },
+    {
+      "id": "wrapper",
+      "files": [
+        "evaluate_selectivity_csv.py"
+      ],
+      "finding": "Historical wrapper imports Bin selectivity_metrics via sys.path; do not retain this wrapper at the old location."
+    },
+    {
+      "id": "offline-sweep",
+      "files": [
+        "sweep_sync_tolerance_offline.py"
+      ],
+      "finding": "Legacy delay/tail estimates can replace measured synchronization; nominal margin-factor changes do not recompute the waveform/assigned windows. Such an axis must not be presented as an effective new experiment factor."
+    }
+  ],
+  "executable_literal_caller_scan": {
+    "Bin": {
+      "commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "matches": [
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py:100:            from asymrm_train_common import all_non_ref_sync_ok, load_trace_vectors",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py:157:    ap.add_argument(\"--diagnose\", action=\"store_true\", help=\"Run analyze_train_stall on FAIL\")",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py:159:    ap.add_argument(\"--peak-sync\", type=Path, default=None, help=\"JSON from analyze_peak_sync.py\")",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py:160:    ap.add_argument(\"--L-target\", type=Path, default=None, help=\"JSON from check_timing_feasibility\")",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py:161:    ap.add_argument(\"--L-reference\", type=Path, default=None, help=\"JSON from patch_l_reference.py --export\")",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/phase12_wave3.py:38:PHASE9 = ROOT / \"SelectivityAsymRm\" / \"scripts\" / \"phase9_preinh_bc_gate.py\"",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py:79:PHASE9 = ROOT / \"SelectivityAsymRm\" / \"scripts\" / \"phase9_preinh_bc_gate.py\"",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/r0_train_test_ltz_replay.py:27:from phase9_preinh_bc_gate import overlay_train_params  # noqa: E402",
+        "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/repro_cold_harness.py:39:PHASE9 = ROOT / \"SelectivityAsymRm\" / \"scripts\" / \"phase9_preinh_bc_gate.py\""
+      ]
+    },
+    "Root": {
+      "commit": "9a178024b7803526786a68a214de0f000e0e37ca",
+      "matches": []
+    },
+    "PulseLib": {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "matches": []
+    },
+    "Rdk": {
+      "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "matches": []
+    }
+  },
+  "additional_caller_layer": {
+    "commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+    "names": [
+      "verify_train_done",
+      "phase12_wave3",
+      "posttune_verify",
+      "r0_train_test_ltz_replay",
+      "repro_cold_harness"
+    ],
+    "matches": [
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/replay_w_case.py:5:posttune_verify, and records provenance. Learning remains in the C++ trainer.",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/replay_w_case.py:95:    import posttune_verify as pv  # type: ignore[import-not-found]",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/_repro/runs/T3_H3_soft_vs_strip.py:16:import posttune_verify as pv  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/_repro/runs/T3_H4_autoscale.py:11:import posttune_verify as pv  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/apply_softcold_rcs.py:2:\"\"\"Append SoftCold HEAD rows into EXPERIMENTS.md from posttune_verify RCS + latest run bundles.\"\"\"",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/apply_softcold_rcs.py:83:        f\"`posttune_verify --case {case}` |\"",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/build_timelearner_matrix.py:301:    pv_ns = runpy.run_path(str(BASE / \"scripts\" / \"posttune_verify.py\"), run_name=\"timelearner_matrix_builder\")",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/diag_psi01_sync_as_keep.py:15:import posttune_verify as pv  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/patch_phasea_psi_estdelay.py:17:from posttune_verify import CASES  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/phase12_validate.py:40:import phase12_wave3 as w3",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py:42:    \"Bin/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py\",",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py:2542:        \"log\": \"Train/run_posttune_verify.log\",",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py:2795:            train / \"run_posttune_verify.log\",",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py:3012:        train / \"run_posttune_verify.log\",",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/r0_train_test_ltz_replay.py:9:  python3 scripts/r0_train_test_ltz_replay.py \\\\",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/run_timelearner_matrix_queue.py:115:        \"posttune_verify_matrix_fingerprint\", BASE / \"scripts\" / \"posttune_verify.py\"",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/run_timelearner_matrix_queue.py:118:        raise RuntimeError(\"cannot load posttune_verify.py for run provenance\")",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/run_timelearner_matrix_queue.py:132:        (BASE / \"scripts\" / \"posttune_verify.py\").resolve(),",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/softcold_smoke_growth.py:20:import posttune_verify as pv  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/test_timelearner_matrix.py:12:from posttune_verify import compare_run_inputs, snapshot_prelaunch_train_configs",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/tests/test_posttune_verify_unit.py:2:\"\"\"Unit tests for posttune_verify A16 helpers (no NeuroModelerConsole).\"\"\"",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/tests/test_posttune_verify_unit.py:18:import posttune_verify as pv  # noqa: E402",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/timelearner_matrix.py:5:trainer through posttune_verify.py, and summarizes its outputs. Learning logic",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/timelearner_matrix.py:43:PV_PATH = BASE / \"scripts\" / \"posttune_verify.py\"",
+      "402867ffcf2b9d6fc145bbe5e16f016e15269054:Configs/SpikeSamples/StructTrain/scripts/timelearner_matrix.py:70:    spec = importlib.util.spec_from_file_location(\"posttune_verify_matrix\", PV_PATH)"
+    ]
+  },
+  "scan_scope": "Pinned Git text sources: py/sh/bash/ps1/bat/cmd/cmake/cpp/h/c. Literal-name scan only; dynamically formed callers and documentary commands are not declared absent.",
+  "decision": "Do not remove the11 files in isolation: five directly dependent old launchers must be migrated/retired with their dependency group. Root/PulseLib/Rdk had no literal executable callers in the scanned scope. No historical script executed and no old verdict ported to current production.",
+  "direct_external_caller_paths": [
+    "Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_train_done.py",
+    "Configs/SpikeSamples/StructTrain/scripts/phase12_wave3.py",
+    "Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py",
+    "Configs/SpikeSamples/StructTrain/scripts/r0_train_test_ltz_replay.py",
+    "Configs/SpikeSamples/StructTrain/scripts/repro_cold_harness.py"
+  ],
+  "retired_now": 0,
+  "new_Native_calls": 0,
+  "cpp_defect_claimed": false,
+  "historical_measurements_reinterpreted": false,
+  "whole_stage9_complete": false
+}

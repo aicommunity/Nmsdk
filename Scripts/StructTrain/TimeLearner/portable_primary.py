@@ -15,6 +15,7 @@ import tarfile
 
 from .model_identity import canonical_model_sha256
 from .native_evidence import EvidenceError, load, require
+from .generated_metadata import _write_new_encoded_json_record
 
 ALIAS_ADAPTER = "dereferenced-glog-aliases-v1"
 RETAIN_ALIASES = "retain-regular-glog-aliases-v1"
@@ -79,7 +80,11 @@ def create_native_bundle(sources, output, *, dictionary_bytes=128*1024**2,
               'unique_content_bytes': sum(size for _, size in unique)}
     if deduplicate_content:
         bundle['compression']['content_references'] = CONTENT_REFERENCE
-    (output/'bundle.json').write_text(json.dumps(bundle, indent=2)+'\n', encoding='utf-8')
+    # This producer owns these exact new bytes. Settle only this manifest's
+    # fresh metadata before callers capture/publish it; source reads stay strict.
+    # Keep the existing wire serialization and inventory size policy.
+    raw = (json.dumps(bundle, indent=2)+'\n').encode('utf-8')
+    _write_new_encoded_json_record(output/'bundle.json', raw, output_root=output)
     return bundle
 
 

@@ -1,0 +1,783 @@
+{
+  "kind": "timelearner_closed_classic_rs_quarter_cadence32_metadata_audit",
+  "schema_version": 1,
+  "UTC": "2026-12-02T03:07:38.546349+00:00",
+  "request": {
+    "path": "/media/user/Data/TimeLearnerRefactor/requests/classic-rs-tau-cquarter-cadence32-m40-20261201/request.json",
+    "sha256": "8486d54e11a6477714ac12f8442e93e3b37734296fba01bcc680a8e02335e5b8",
+    "size": 795
+  },
+  "terminal": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201/terminal.json",
+    "sha256": "3ca10466f7cef67eab078eda83ab9867fc318c3cafc7d2dac27734e797a56de9",
+    "size": 38177
+  },
+  "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+  "threshold": 0.018309197125642718,
+  "source_training_outcome": "budget_exhausted",
+  "summary": {
+    "declared_conditions": 32,
+    "accepted_conditions": 32,
+    "all_declared_conditions_valid": true,
+    "missing_phases": [],
+    "rejected_phases": {},
+    "extra_control_count": 0,
+    "counts_by_phase": {
+      "long-r0-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r0-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r1-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r1-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r2-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r2-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r3-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r3-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r4-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r4-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r5-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r5-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r6-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r6-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r7-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r7-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r0-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r0-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r1-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r1-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r2-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r2-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r3-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r3-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r4-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r4-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r5-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r5-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r6-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r6-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r7-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r7-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      }
+    },
+    "imperfect_conditions": {},
+    "perfect_conditions": 32,
+    "all_accepted_conditions_perfect": true,
+    "scientific_verdict": null
+  },
+  "conditions": [
+    {
+      "phase": "long-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r0-reset/run/run-manifest.json",
+        "sha256": "4ec1e14d9b3dac367bd1b1b30ebd38c6dfe3ba4e599effb16b8cc9392da135e3",
+        "size": 61276
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "3ccb8f269cc5323d5e0729b6fd9275b71801e9e9558dbfd0d6527d328c602889"
+    },
+    {
+      "phase": "long-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r0-preserve/run/run-manifest.json",
+        "sha256": "3910e9f9d3768ef1902c7afbd7db2600f13a10768d7a5965257c487819d4cca8",
+        "size": 61801
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "4604fdf580efeb1c44d6889bb85166f18fb07ac50e4afdc9f4891bc28af74d47"
+    },
+    {
+      "phase": "long-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r1-reset/run/run-manifest.json",
+        "sha256": "e2171f96f98d69af2b1d89441302e4a94d081474efe230f719596349611abe7a",
+        "size": 61276
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "5b8070fd05224a301d579b783da2629bcd41a0c48c375e9e1c9e338f829d339b"
+    },
+    {
+      "phase": "long-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r1-preserve/run/run-manifest.json",
+        "sha256": "ccf5e3ce03a6a9948c44302bbc1e91085c769287b87220ad196e325bfeecd353",
+        "size": 61799
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "077bb5743b51f3510092cee32919b85fb07dee8932e7723e378343300654f794"
+    },
+    {
+      "phase": "long-r2-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r2-reset/run/run-manifest.json",
+        "sha256": "13f10b1ffde2726e42cbd2c1e0970102e463497019f40940daa4a1dc49f53b18",
+        "size": 61278
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "c98c501c0e8d7292a0a72f31c68cc7b6b25bd7bb733b4eda9d07ed9474c1bd64"
+    },
+    {
+      "phase": "long-r2-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r2-preserve/run/run-manifest.json",
+        "sha256": "457ad042f1406b2944c0902c39e040c61033de1430b084443e9818f390b5870a",
+        "size": 61801
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "2b02a8db07d99c0111f02deb619c950771bf5b15a508ee9bb4d1ae654f045875"
+    },
+    {
+      "phase": "long-r3-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r3-reset/run/run-manifest.json",
+        "sha256": "0803009dce20fd72467d27b71beee8a378894adacc2526b29f35325d5243bcee",
+        "size": 61277
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "58a37e2b8b818ae44384f6f8fb51caf1df219e0a393582f4e5c7efa121dd2f6e"
+    },
+    {
+      "phase": "long-r3-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r3-preserve/run/run-manifest.json",
+        "sha256": "8baf4ac75fd6bdd61866b7f6e24ecb7c6cb719bda337b0bd5851c012f5ee4853",
+        "size": 61800
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "4bcd022a9c0eb7d4cfdb9878dcf10fbccf74c00db97e5cd8b410cd051c0850e9"
+    },
+    {
+      "phase": "long-r4-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r4-reset/run/run-manifest.json",
+        "sha256": "cda5b5f9940d65ba85330a04ba016e8caa9c42055aab51b3eb8ecb115fb6f5d7",
+        "size": 61277
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "f08900d547132cafd2d2aa31b0b39afce94e83dd62e5fc64c9ef3f5feecbe521"
+    },
+    {
+      "phase": "long-r4-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r4-preserve/run/run-manifest.json",
+        "sha256": "ffab420b41e51975b71867b0c751e3df7cec12bb9073443aafe951ab9dd7f906",
+        "size": 61800
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "f8db7448ab211544acf64de408334d8a1ef422f7fa89e6de0e2911cba083eca8"
+    },
+    {
+      "phase": "long-r5-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r5-reset/run/run-manifest.json",
+        "sha256": "181cb6540f04a3f2d4f2d8da94f02adceb9a6ee4ffa0fcea31a43b269b23406e",
+        "size": 61276
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "0d47f930a9dcfb644bed49ed9a74c03604ca6f16e8f1231e89f1d1dc93fcd774"
+    },
+    {
+      "phase": "long-r5-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r5-preserve/run/run-manifest.json",
+        "sha256": "2a870a2735710de81a8500eecff72026626812ff954325bc1759ed6fe11f1af8",
+        "size": 61799
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "b8f0be5687891ebb27cbb026b0daad465ad6d5f4dd1f4c418e92d5a50a79bcc1"
+    },
+    {
+      "phase": "long-r6-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r6-reset/run/run-manifest.json",
+        "sha256": "d631c8822c6b760226b75abd5cbd64dcb870d97f55e14855a78f1cdaaffd8ba8",
+        "size": 61277
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "cb792da84048284b5df4b02cfae0724f25864a06b8ab64d09e794a0886a1a5e8"
+    },
+    {
+      "phase": "long-r6-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r6-preserve/run/run-manifest.json",
+        "sha256": "67c538a0b552f8501146c66c4e7ebfcbee5f616503d7456d844f0270f0dda21c",
+        "size": 61800
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "3cf2c87a74cb6281e0cc9a9f812fc5831521fe6af901c5e4346f3d1d009e095e"
+    },
+    {
+      "phase": "long-r7-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r7-reset/run/run-manifest.json",
+        "sha256": "a22f72e3c9e5840bdd6cef9ede71023a5e45d53aba5309c805e954d3e78b573c",
+        "size": 61276
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "797727c3700b822937dddaf6d28365d5dc7bcd1f8a12fd7e6fd242e1eb94856b"
+    },
+    {
+      "phase": "long-r7-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/long-r7-preserve/run/run-manifest.json",
+        "sha256": "f5b13cb2cdc0e560b3bc9378f27470aa1e3a5b7a0a13eff2ef75339932cfa486",
+        "size": 61799
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "bbcc3a7b863a0315be24c6678c3f1972f3ca84011b696bcc1fbf2dacec1975c9"
+    },
+    {
+      "phase": "short-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r0-reset/run/run-manifest.json",
+        "sha256": "b83521bf15071e6ee1afbf0281a11616115a4b66a0bc0c2faa33f25239a9decf",
+        "size": 61275
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "4545378ce6d6f89ec45c42b7e7837ffad82b77f2bb2989a1a059c4693659c407"
+    },
+    {
+      "phase": "short-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r0-preserve/run/run-manifest.json",
+        "sha256": "83dd907026f27d5bab95a0cb3db1e4374cc22db971deb0869d3eb09e7203918a",
+        "size": 61800
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "a315027a6370938240b04c235bfd21b1290c06532f0b3f62b39d9a2618cfbbf2"
+    },
+    {
+      "phase": "short-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r1-reset/run/run-manifest.json",
+        "sha256": "e0fb9a63e04019d47652ab1ac0010c2906cc109616758ecb1a87b20a7ddd3f2f",
+        "size": 61274
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "59f97150e9f6499e134febe08efa4ba3c9690a83f0258ae543aa87abc40c9d29"
+    },
+    {
+      "phase": "short-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r1-preserve/run/run-manifest.json",
+        "sha256": "c96fc7521739e4b0e02c200606279983b3390298b855b3c6b5e791a6f5d44b20",
+        "size": 61816
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "a07f4b733c6b5dee915d81bc4237a29a8efdbcb083e3752cd42cb17be682a6f0"
+    },
+    {
+      "phase": "short-r2-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r2-reset/run/run-manifest.json",
+        "sha256": "99ecb77800b5dd6c4b2a1ee4a2354ef895de1017af96289ca798ca8927e1d02b",
+        "size": 61275
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "c18768c7ae147af935a1ecf148441e49466a36e9c4aee143db9dc00d42acd76a"
+    },
+    {
+      "phase": "short-r2-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r2-preserve/run/run-manifest.json",
+        "sha256": "1049907e124faaa38a40a74f59778807026c615fe8ee6e6ac397c6b5d6e87525",
+        "size": 61818
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "ef8c0a30328291ed4372d669d81db1f2934439bffe076e18c22ade801d6fae3f"
+    },
+    {
+      "phase": "short-r3-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r3-reset/run/run-manifest.json",
+        "sha256": "79360f9e072adb66c171cfcdba06b37d9e42b90789d36d134bad4c1be8dcea44",
+        "size": 61274
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "cee3199905ec5fe7f04007ee57ec44681740344447f78102a37d8d5772fc691b"
+    },
+    {
+      "phase": "short-r3-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r3-preserve/run/run-manifest.json",
+        "sha256": "4368bb01efeda7f06a0001d404f118fc3f65de8c6a3668377306139ab2e3e332",
+        "size": 61816
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "53e0c1a0d8d94a2418a8df843253079eab04d38c8c7bdab6d93a552f43036f2b"
+    },
+    {
+      "phase": "short-r4-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r4-reset/run/run-manifest.json",
+        "sha256": "d1f721b604712514b15c76e7aaa1a746695048854952ea011c2a557278475369",
+        "size": 61275
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "9dfafd44e0d4f660edf0885b506ecd27aa4416c52ffdfe3047606a81e3a5d2af"
+    },
+    {
+      "phase": "short-r4-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r4-preserve/run/run-manifest.json",
+        "sha256": "5fdc60c100d32d4de03bc1a622ea4a52f034544d2a56c23d1ebb2e3aceb07174",
+        "size": 61818
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "8d6ea90a9db46128c44f7a00525f6474ca6b42bbd235f70d153856c5aef57039"
+    },
+    {
+      "phase": "short-r5-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r5-reset/run/run-manifest.json",
+        "sha256": "89714f429c8c840fbed2b151da6b96ad3483dba42e754e873062c310342d2c9c",
+        "size": 61274
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "6e86cfeac63d859b4ce0bfa9f514e5a145b67c8b5b5599b710f267443ed94b75"
+    },
+    {
+      "phase": "short-r5-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r5-preserve/run/run-manifest.json",
+        "sha256": "2473ab85f29322fd39ed2ef88cc63ab6e29c6f99f5969db822f821299cc5897a",
+        "size": 61816
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "514a76b81731cf8d79b9ef9cbbef0d955995f681d82824779136477864c9034d"
+    },
+    {
+      "phase": "short-r6-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r6-reset/run/run-manifest.json",
+        "sha256": "b41f2bda2ada7f4f70bd6eadb2231ed885a3fe7365c24a261531e427d56f7b67",
+        "size": 61275
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "7a0cc6238155be881f63e9a33fe3cc0bdcc290ebd964859d4c7c47c6bb0e9c45"
+    },
+    {
+      "phase": "short-r6-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r6-preserve/run/run-manifest.json",
+        "sha256": "29377d6f337df445ce5c389d54d91921d93a27ac00eb2597844b0510d52be37a",
+        "size": 61818
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "08991d19e0522cb421d9e693326e91d48a962d333548f9a5ffc9043f43be3453"
+    },
+    {
+      "phase": "short-r7-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r7-reset/run/run-manifest.json",
+        "sha256": "eea8921ff2166c7dd10c044f75094cc4e56bf801a9099969e045725c6f404513",
+        "size": 61274
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "872aa16d1508538a196dc68e99baba1c379591320cab4466054114df3ebf6bc8"
+    },
+    {
+      "phase": "short-r7-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "native_manifest": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201/short-r7-preserve/run/run-manifest.json",
+        "sha256": "ec89bcd88cceaef98c87fa0720ae040974ec94f94fe25b878d987a536dfac975",
+        "size": 61816
+      },
+      "native_group_closed": true,
+      "frozen_model_verified": true,
+      "condition_fingerprint": "13fb18130268fe21b246774632a5250db6dc780733b6a25d82e53768230ba823"
+    }
+  ],
+  "all32_manifest_hashes_verified": true,
+  "all32_counts_match_source_analysis": true,
+  "all32_native_groups_closed": true,
+  "new_Train": false,
+  "new_threshold_selection": false,
+  "new_Native_calls": 0,
+  "full_raw_primary_independent_reread": false,
+  "full_primary_archive_pending": true,
+  "visual_QA_pending": true,
+  "all_orders_checked": false,
+  "predecessors_balanced": false,
+  "full_plan_matrix_accepted": false,
+  "scientific_verdict": null
+}

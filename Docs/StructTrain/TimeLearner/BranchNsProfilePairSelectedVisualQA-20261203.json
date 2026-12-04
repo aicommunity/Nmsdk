@@ -1,0 +1,683 @@
+{
+  "kind": "timelearner_selected_native_plot_visual_QA",
+  "schema_version": 1,
+  "UTC": "2026-12-03T12:04:56.183238+00:00",
+  "source": "BranchNsProfilePairFullPrimary-20261203.json",
+  "independent_reader_job": "Worker4-BranchNs-Cpair-independent48-gallery96-20261203-r1",
+  "reader_result": {
+    "cases": [
+      {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "asymrm-c1nf-baseline",
+        "model_revision": "a75b16a7fefb102505457b1d1ef6e8c50baea9a7cf2b4af939d77c1bd3f93d04",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 4,
+          "TP": 1,
+          "accuracy": 0.625,
+          "foil_response_rate": 0.42857142857142855,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "asymrm-c1nf-confirmation",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 4,
+          "TP": 1,
+          "accuracy": 0.625,
+          "foil_response_rate": 0.42857142857142855,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "asymrm-c1nf-frozen-test",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      },
+      {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "tau-h0-cquarter-baseline",
+        "model_revision": "d8f99bc81cfc58a0e0ed2e5bbb6bdf321d0216f534e59b5eb154a794b1be5d98",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "tau-h0-cquarter-confirmation",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "tau-h0-cquarter-frozen-test",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 16562,
+          "relative_path": "experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+          "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be"
+        }
+      }
+    ],
+    "complete_observations": 48,
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "original_Train_status": {
+      "asymrm_c1nf": "invalid_observation",
+      "tau_h0_cquarter": "budget_exhausted"
+    },
+    "profile_and_capacity_change_together": true,
+    "scientific_verdict": null,
+    "single_capacity_causality_claimed": false,
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win8-BranchNs-profile-pair-full-primary-20261203.json",
+      "sha256": "d508b8d77f5bcf561fc8af4182d55a6de350e49560643259ed2c7a5722b6a4be",
+      "size": 16562
+    },
+    "source_runtime_not_reattested": true,
+    "validity": "valid"
+  },
+  "external_gallery": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchNs-Cpair-independent48-gallery96-20261203-r1",
+    "cache_files": 542,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 6412,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/3d/3d0079e751a061fbfb0bae039032cdb5197d576b4d11b393460f872797ece34f",
+      "schema_version": 2,
+      "sha256": "3d0079e751a061fbfb0bae039032cdb5197d576b4d11b393460f872797ece34f",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "complete_observations": 48,
+    "execution": "completed",
+    "figure_sets": 96,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2191,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/79/7966a44540e05bd866bb4187bf3eccab5bb04e9a378fcd20da02fad39888a2e2",
+        "schema_version": 2,
+        "sha256": "7966a44540e05bd866bb4187bf3eccab5bb04e9a378fcd20da02fad39888a2e2",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 36412,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/12/129840de9ea4c1f6fa6d9f0478660f6530039bab9b0c6920e277d28b274e730e",
+        "schema_version": 2,
+        "sha256": "129840de9ea4c1f6fa6d9f0478660f6530039bab9b0c6920e277d28b274e730e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "restored_members": 3895,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "visual_review_complete": false
+  },
+  "cache_readback": {
+    "bytes": 95219159,
+    "files": 542,
+    "two_complete_stable_readbacks": true
+  },
+  "selected_images_actually_viewed": 10,
+  "all542_images_manually_viewed": false,
+  "scope": "For each profile: LT target/foil FP/foil TN full positive window, LT target native samples detail, soma target. All primary samples/full windows remain in source cache.",
+  "selected": [
+    {
+      "relative": "lt_potential/asymrm-c1nf-frozen-test-0-positive-full.png",
+      "name": "asymrm-c1nf-frozen-test-0-positive-full.png",
+      "bytes": 112414,
+      "sha256": "ce699ab02e49c4551426516af11aaaa857f19dec8ff090e613a22b1f6880c86f",
+      "trial": {
+        "id": "asymrm-c1nf-frozen-test-0",
+        "response": "TP",
+        "sample_id": "phasea-row-0",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "relative_spike_times": [
+          0.2485
+        ],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1378473,
+          "path": "primary/asymrm-c1nf-frozen-test-0.json",
+          "sha256": "d9ed87ee1ddc9dde2d6c8e0f2765b8a8b9c23661680e55ea41bfa995792f0a0d"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/asymrm-c1nf-frozen-test-2-positive-full.png",
+      "name": "asymrm-c1nf-frozen-test-2-positive-full.png",
+      "bytes": 111394,
+      "sha256": "dd72b17463282deba093ed9f873811dff66c1986f6c759e87a3ed549502fb35f",
+      "trial": {
+        "id": "asymrm-c1nf-frozen-test-2",
+        "response": "FP",
+        "sample_id": "phasea-row-2",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "relative_spike_times": [
+          0.48550000000000004
+        ],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1366469,
+          "path": "primary/asymrm-c1nf-frozen-test-2.json",
+          "sha256": "61156c078a311c34699bee24c4be8f2eff8e49ad6325182561eb401928e4bed6"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/asymrm-c1nf-frozen-test-1-positive-full.png",
+      "name": "asymrm-c1nf-frozen-test-1-positive-full.png",
+      "bytes": 116594,
+      "sha256": "cff8829d9f26328801164985050eebbfbab046a907744658a0be8a65c14d0a49",
+      "trial": {
+        "id": "asymrm-c1nf-frozen-test-1",
+        "response": "TN",
+        "sample_id": "phasea-row-1",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "relative_spike_times": [],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1296078,
+          "path": "primary/asymrm-c1nf-frozen-test-1.json",
+          "sha256": "250e41719dbc6fac6db7911817d6d40c7d52647bf09560f86392ca3e7fb73515"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/asymrm-c1nf-frozen-test-0-native-detail.png",
+      "name": "asymrm-c1nf-frozen-test-0-native-detail.png",
+      "bytes": 111300,
+      "sha256": "5057ea8e71422d021853dee09d8aa80cc90e8610925336c26f782f61d8993f88",
+      "trial": {
+        "id": "asymrm-c1nf-frozen-test-0",
+        "response": "TP",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "relative_spike_times": [
+          0.2485
+        ],
+        "detail": {
+          "time_limits": [
+            0.2455,
+            0.2515
+          ],
+          "sample_indices": [
+            511,
+            512,
+            513,
+            514,
+            515,
+            516,
+            517,
+            518,
+            519,
+            520,
+            521,
+            522,
+            523
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.2455,
+              0.006084772435252739,
+              0.0
+            ],
+            [
+              0.246,
+              0.006256196869107944,
+              0.0
+            ],
+            [
+              0.2465,
+              0.006401798454690466,
+              0.0
+            ],
+            [
+              0.247,
+              0.006523724607769843,
+              0.0
+            ],
+            [
+              0.2475,
+              0.0066239854708074475,
+              0.0
+            ],
+            [
+              0.248,
+              0.006704455742674309,
+              0.0
+            ],
+            [
+              0.2485,
+              0.00676687993096059,
+              0.0
+            ],
+            [
+              0.249,
+              0.006812879050120624,
+              0.0
+            ],
+            [
+              0.2495,
+              -0.19315604220788762,
+              0.0
+            ],
+            [
+              0.25,
+              -0.3831384883026113,
+              0.0
+            ],
+            [
+              0.2505,
+              -0.3724081658959596,
+              0.0
+            ],
+            [
+              0.251,
+              -0.3621812522228486,
+              0.0
+            ],
+            [
+              0.2515,
+              -0.3524322394431678,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "asymrm-c1nf-frozen-test-0-native-detail.png",
+              "bytes": 111300,
+              "sha256": "5057ea8e71422d021853dee09d8aa80cc90e8610925336c26f782f61d8993f88"
+            },
+            {
+              "name": "asymrm-c1nf-frozen-test-0-native-detail.svg",
+              "bytes": 24228,
+              "sha256": "fc2e47dbe1dac97e890e340bd4ab86b2a9409f9dfc9b925a8f95be9a74f18cc2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "relative": "soma/asymrm-c1nf-frozen-test-0-positive-full.png",
+      "name": "asymrm-c1nf-frozen-test-0-positive-full.png",
+      "bytes": 109448,
+      "sha256": "188bb5ed7b0132ab5b8233709b5eda65c7299d2b3084b2579ea6ce46f3e96810",
+      "trial": {
+        "id": "asymrm-c1nf-frozen-test-0",
+        "response": "TP",
+        "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+        "soma_count": 1
+      }
+    },
+    {
+      "relative": "lt_potential/tau-h0-cquarter-frozen-test-0-positive-full.png",
+      "name": "tau-h0-cquarter-frozen-test-0-positive-full.png",
+      "bytes": 108801,
+      "sha256": "4566c60e650e12663cb7c0d567ca98cc552c177040ff7a1429756b6e13e82183",
+      "trial": {
+        "id": "tau-h0-cquarter-frozen-test-0",
+        "response": "TP",
+        "sample_id": "phasea-row-0",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "relative_spike_times": [
+          0.4825
+        ],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1360276,
+          "path": "primary/tau-h0-cquarter-frozen-test-0.json",
+          "sha256": "4b904120e66146630a528d0639c432896e9bd00dbdab03ff1d571b6a034ebe7f"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/tau-h0-cquarter-frozen-test-4-positive-full.png",
+      "name": "tau-h0-cquarter-frozen-test-4-positive-full.png",
+      "bytes": 109344,
+      "sha256": "3239fdc8c735aad415c12287e081b8163e131243c914c8367c9e6912a11adaf4",
+      "trial": {
+        "id": "tau-h0-cquarter-frozen-test-4",
+        "response": "FP",
+        "sample_id": "phasea-row-4",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "relative_spike_times": [
+          0.48049999999999926
+        ],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1360509,
+          "path": "primary/tau-h0-cquarter-frozen-test-4.json",
+          "sha256": "c4d4ac16aad86bc436660ac6391db26c0d1b9aa2444dfd3f4b5f5e3f0061b576"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/tau-h0-cquarter-frozen-test-1-positive-full.png",
+      "name": "tau-h0-cquarter-frozen-test-1-positive-full.png",
+      "bytes": 108228,
+      "sha256": "67d228f05ffbc276242f6159078fd78a26ab617892f236a35f5dbe21ed7f17b5",
+      "trial": {
+        "id": "tau-h0-cquarter-frozen-test-1",
+        "response": "TN",
+        "sample_id": "phasea-row-1",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "relative_spike_times": [],
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 51328428,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/61/61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "schema_version": 2,
+          "sha256": "61eb488792479330765b717b7bb763031ae66149305d83cfdab671e46e6d69d8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "observation": {
+          "bytes": 1296113,
+          "path": "primary/tau-h0-cquarter-frozen-test-1.json",
+          "sha256": "8948eff84008d8e33880dc730ab3f7d7f4854a5ecdbfd968797b8ba8fe5755b4"
+        }
+      }
+    },
+    {
+      "relative": "lt_potential/tau-h0-cquarter-frozen-test-0-native-detail.png",
+      "name": "tau-h0-cquarter-frozen-test-0-native-detail.png",
+      "bytes": 109086,
+      "sha256": "e40e6c885d4729cc0df8bd109459abc948dc7211a7017760327fe159d5ff044e",
+      "trial": {
+        "id": "tau-h0-cquarter-frozen-test-0",
+        "response": "TP",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "relative_spike_times": [
+          0.4825
+        ],
+        "detail": {
+          "time_limits": [
+            0.4795,
+            0.4855
+          ],
+          "sample_indices": [
+            979,
+            980,
+            981,
+            982,
+            983,
+            984,
+            985,
+            986,
+            987,
+            988,
+            989,
+            990,
+            991
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.4795,
+              0.017680406847532693,
+              0.0
+            ],
+            [
+              0.48,
+              0.020144509523777887,
+              1.0
+            ],
+            [
+              0.4805,
+              0.02527642592386281,
+              1.0
+            ],
+            [
+              0.481,
+              0.02996265990755964,
+              0.0
+            ],
+            [
+              0.4815,
+              0.03330947217785163,
+              0.0
+            ],
+            [
+              0.482,
+              0.035252613412261824,
+              0.0
+            ],
+            [
+              0.4825,
+              0.03601688447081963,
+              0.0
+            ],
+            [
+              0.483,
+              0.03589503486937673,
+              0.0
+            ],
+            [
+              0.4835,
+              -0.7648396650624864,
+              0.0
+            ],
+            [
+              0.484,
+              -1.4059625376059082,
+              0.0
+            ],
+            [
+              0.4845,
+              -1.248901579742959,
+              0.0
+            ],
+            [
+              0.485,
+              -1.1210197110888949,
+              0.0
+            ],
+            [
+              0.4855,
+              -1.0164643144761736,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "tau-h0-cquarter-frozen-test-0-native-detail.png",
+              "bytes": 109086,
+              "sha256": "e40e6c885d4729cc0df8bd109459abc948dc7211a7017760327fe159d5ff044e"
+            },
+            {
+              "name": "tau-h0-cquarter-frozen-test-0-native-detail.svg",
+              "bytes": 23609,
+              "sha256": "c83e52a896171969303460863e3b433cd6cdfa4300b2f7d833a240f192ec8df3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "relative": "soma/tau-h0-cquarter-frozen-test-0-positive-full.png",
+      "name": "tau-h0-cquarter-frozen-test-0-positive-full.png",
+      "bytes": 105544,
+      "sha256": "c0135209c13a37ca5c369d07415daa8605ca40f691090078713789e63b71dd7b",
+      "trial": {
+        "id": "tau-h0-cquarter-frozen-test-0",
+        "response": "TP",
+        "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+        "soma_count": 1
+      }
+    }
+  ],
+  "observed_findings": [
+    "All ten selected images have legible headings, axes, actual input impulses and actual spike marks; no clipping observed.",
+    "AsymRm target event at 0.2485 s precedes last input at 0.480 s; title explicitly marks early output. It remains a historical full-window TP and is not proof of recognition requiring all four inputs.",
+    "TauH0 target event at 0.4825 s occurs 2.5 ms after last input; real LT threshold is shown.",
+    "Soma and LT are distinct labelled channels. This Branch graph records one soma channel.",
+    "Late positive lobes remain visible; native detail plots show original sample points and complete recharge in the companion full-range panel."
+  ],
+  "classification_is_new_experiment": false,
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "scientific_verdict": null
+}

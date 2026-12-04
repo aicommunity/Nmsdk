@@ -1,0 +1,419 @@
+{
+  "kind": "timelearner_report_cache_and_target_timing_gate",
+  "schema_version": 1,
+  "UTC": "2026-12-01T08:30:41.407708+00:00",
+  "source_root_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+  "source_pack_sha256": "d80906f6734e26572f332bd54c5fe50e5afd46b8d7de041966169e85a17bf40b",
+  "offline_selected_blobs_verified": true,
+  "Python_ASTs": 925,
+  "test_control_commit": "9db7b6665ff66ecf0c07d6d55d37869b6c6d59d8",
+  "test_report": {
+    "bytes": 4390,
+    "sha256": "a5341d615ed291aa3bfd4b80e26a86d3657bb2cd9cd1adec5fcca67d970aedc8",
+    "body": {
+      "testsRun": 20,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "suites": [
+        "Scripts.StructTrain.TimeLearner.tests.test_report_cache",
+        "Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels"
+      ],
+      "log": "test_all_88_actual_observation_links_are_included (Scripts.StructTrain.TimeLearner.tests.test_report_cache.Actual88ReportLinksTest.test_all_88_actual_observation_links_are_included) ... ok\ntest_byte_budget_includes_discovered_sources (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_byte_budget_includes_discovered_sources) ... ok\ntest_escape_and_file_url_are_rejected (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_escape_and_file_url_are_rejected) ... ok\ntest_existing_destination_is_never_adopted (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_existing_destination_is_never_adopted) ... ok\ntest_external_links_are_listed_without_fetching (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_external_links_are_listed_without_fetching) ... ok\ntest_immutable_source_capture_error_is_not_retried (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_immutable_source_capture_error_is_not_retried) ... ok\ntest_linked_observation_is_copied_and_index_bytes_are_unchanged (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_linked_observation_is_copied_and_index_bytes_are_unchanged) ... ok\ntest_missing_observation_fails_before_destination_creation (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_missing_observation_fails_before_destination_creation) ... ok\ntest_mutated_destination_is_rejected_even_on_metadata_error (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_mutated_destination_is_rejected_even_on_metadata_error) ... ok\ntest_new_destination_metadata_can_settle_without_changing_content (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_new_destination_metadata_can_settle_without_changing_content) ... ok\ntest_source_mutation_is_rejected (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_source_mutation_is_rejected) ... ok\ntest_storage_identity_is_checked (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_storage_identity_is_checked) ... ok\ntest_unrelated_destination_capture_error_is_not_retried (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_unrelated_destination_capture_error_is_not_retried) ... ok\ntest_url_encoded_names_nested_html_and_cycles_are_retained (Scripts.StructTrain.TimeLearner.tests.test_report_cache.ReportCacheTest.test_url_encoded_names_nested_html_and_cycles_are_retained) ... ok\ntest_all_actual_88_target_labels_reflect_pre_completion_events (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_all_actual_88_target_labels_reflect_pre_completion_events) ... ok\ntest_early_only_target_is_also_qualified (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_early_only_target_is_also_qualified) ... ok\ntest_foil_classifications_are_preserved (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_foil_classifications_are_preserved) ... ok\ntest_post_last_event_is_described_as_windowed_response (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_post_last_event_is_described_as_windowed_response) ... ok\ntest_recorded_early_and_late_target_events_are_explicit (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_recorded_early_and_late_target_events_are_explicit) ... ok\ntest_rounding_at_last_input_does_not_invent_an_early_event (Scripts.StructTrain.TimeLearner.tests.test_response_figure_labels.ResponseFigureLabelTest.test_rounding_at_last_input_does_not_invent_an_early_event) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 2.155s\n\nOK\n",
+      "source_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+      "Native_calls": 0,
+      "two_actual_targets_rendered": true,
+      "new_figures_manual_QA_pending": true,
+      "source_namespace_unchanged": true,
+      "wall_seconds": 8.220524300122634
+    }
+  },
+  "two_new_PNG_QA": {
+    "files": [
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-target-timing-label-qa-a1\\continuous-rotation4-4-positive-full.png",
+        "sha256": "b4524b738338d673a1c898a267e76027c5f55dd47d2d71abaf14087ceb55816a",
+        "bytes": 179125
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-target-timing-label-qa-a1\\reset-rotation4-4-positive-full.png",
+        "sha256": "52388f32fd5428ef8df62f5de3d9b0041c53a1f8069dfb45d5ed75dd3cde36fe",
+        "bytes": 157079
+      }
+    ],
+    "manual_visual_QA_complete": true,
+    "scope": "two exact PNGs viewed directly; not the entire 88-observation gallery"
+  },
+  "prior_eight_PNG_selected_QA": {
+    "files": [
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\continuous-rotation4-4-positive-full.png",
+        "size": 176348,
+        "sha256": "99a7f55e199c814ee7032c8208d454f709d000896d62941fae9e7af2fab3c897"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\continuous-rotation4-4.png",
+        "size": 207092,
+        "sha256": "e68d6e3a5ab95c1bf306ff208a7a461e36ab4cd6172553bedcd04d935d7873d8"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\continuous-rotation4-2-positive-full.png",
+        "size": 179825,
+        "sha256": "83dd6dca41c5f9f4611569ef58b6d28620857660701d04fe7be1b34ffec976bb"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\continuous-rotation4-target-LT.png",
+        "size": 143167,
+        "sha256": "fcbc4c9ce9c0e63f74838973a12fdd59e4f6eaee760942745e03e0c5a9e56260"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\reset-rotation4-4-positive-full.png",
+        "size": 156845,
+        "sha256": "9c7748a29447d690422bd1890f7643f981041c022c88ab127f9435fb73145444"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\reset-rotation4-4.png",
+        "size": 183281,
+        "sha256": "8138a81c916ce6c208ea02ad979f479ea802e9bac8f66b7020a5ae8d86c38907"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\reset-rotation4-2-positive-full.png",
+        "size": 158224,
+        "sha256": "b24235c4e94cdadb498ddbc4dc60fc3254bde980d1732447b0c4e75d67690328"
+      },
+      {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-01-classic-rs-88-selected-qa-a1\\reset-rotation4-target-LT.png",
+        "size": 136769,
+        "sha256": "cb1b38e3f4b880ef380fa66c173a8843eb621c65b910f70a8dfb4f9601091689"
+      }
+    ],
+    "rows": [
+      {
+        "id": "continuous-rotation4-4",
+        "trial_id": "Elder-ClassicRs-candidate-remaining-short-positions-20261201/rotation4/rotation-4/position-4",
+        "sample_id": "phasea-row-0",
+        "response": "TP",
+        "soma_count": 4,
+        "relative_stimulus_times": [
+          0.0,
+          0.08000000000000007,
+          0.2400000000000002,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.24250000000000016,
+          0.4830000000000001
+        ]
+      },
+      {
+        "id": "continuous-rotation4-2",
+        "trial_id": "Elder-ClassicRs-candidate-remaining-short-positions-20261201/rotation4/rotation-4/position-2",
+        "sample_id": "phasea-row-6",
+        "response": "FP",
+        "soma_count": 4,
+        "relative_stimulus_times": [
+          0.0,
+          0.040000000000000036,
+          0.08000000000000007,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.48150000000000004
+        ]
+      },
+      {
+        "id": "reset-rotation4-4",
+        "trial_id": "Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201/rotation4/rotation-4/position-4",
+        "sample_id": "phasea-row-0",
+        "response": "TP",
+        "soma_count": 4,
+        "relative_stimulus_times": [
+          0.0,
+          0.08000000000000007,
+          0.2400000000000002,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.4830000000000001
+        ]
+      },
+      {
+        "id": "reset-rotation4-2",
+        "trial_id": "Elder-ClassicRs-candidate-seven-short-matched-reset-controls-20261201/rotation4/rotation-4/position-2",
+        "sample_id": "phasea-row-6",
+        "response": "FP",
+        "soma_count": 4,
+        "relative_stimulus_times": [
+          0.0,
+          0.040000000000000036,
+          0.08000000000000007,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.48150000000000004
+        ]
+      }
+    ],
+    "source_cache": {
+      "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3\\cache.json",
+      "sha256": "aeb67155263e71c74d15ceac650fa9868faf8e52b103ea2dcb1b123d86baf576",
+      "size": 306948
+    },
+    "manual_QA_complete": true,
+    "scope": "eight selected PNGs viewed directly: target/FP, continuous/reset, all four soma channels and two LT overviews; whole-gallery QA remains pending"
+  },
+  "source_recognition_scorer_changed": false,
+  "original_user_PNG_and_released_DOCX_unchanged": true,
+  "Native_code_changed": false,
+  "new_Native_model_calls_in_gate": 0,
+  "all_stages_complete": false,
+  "Windows_COn_result": {
+    "primary": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-01\\ClassicRs-COn-actual-frozen-Test-20261201.json",
+      "sha256": "9995809605ffa667d4dca0411015e92e165e4eb897885c6e9ddd9c38edcc1bf1",
+      "size": 2138
+    },
+    "receipt": {
+      "kind": "timelearner_actual_Classic_Rs_COn_diagnostic_frozen_Test_primary",
+      "schema_version": 1,
+      "bundle": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/07/0717cc3fd6488b5a665f97bbd6e5c84fa3f12881ad0d43c8043bca854b8caaca",
+        "sha256": "0717cc3fd6488b5a665f97bbd6e5c84fa3f12881ad0d43c8043bca854b8caaca",
+        "bytes": 275846
+      },
+      "primary": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/b5/b5476a62699d95e6b5e237e88fb0b8ba920bbe33da1c76465cda71f1cbd67d76",
+        "sha256": "b5476a62699d95e6b5e237e88fb0b8ba920bbe33da1c76465cda71f1cbd67d76",
+        "bytes": 23339908
+      },
+      "members": 1420,
+      "expanded_bytes": 156594193,
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.25,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.8571428571428571
+      },
+      "model_revision": "7d53c033006193dcd1867e2eda8e5488ca61156c0f824e1a8da012e295de8515",
+      "threshold": 0.02677621381340528,
+      "source_Train_outcome": "budget_exhausted",
+      "source_actual_model_epoch": null,
+      "evaluation_role": "diagnostic_stopped_Train",
+      "protocol": "historical_same_matrix",
+      "independent_holdout": false,
+      "actual_recognition_and_evaluation_runtime_retained": true,
+      "full_original_Train_primary_archival_pending": false,
+      "SDK_sources_retained_in_source_Train_dependency": true,
+      "confirmation_Test_8_pairs_preserved": true,
+      "source_Train_primary_catalogue": {
+        "relative_path": "experiments/2026-11-30/Win8-ClassicRs-COn-cold-full-primary-20261130.json",
+        "sha256": "fceb24a7c2561c6c0afebb3f3c9e6f1c09276a2d53514de655f259f2c6506605",
+        "size": 1746
+      },
+      "original_Train_source_retained": true,
+      "new_Train": false,
+      "new_native_model_calls": 0,
+      "archive_compression_applied": true,
+      "independent_restore_and_data_audit_pending": true,
+      "scientific_verdict": null
+    },
+    "gallery": {
+      "execution": "completed",
+      "primary_catalogue": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-01\\ClassicRs-COn-actual-frozen-Test-20261201.json",
+        "sha256": "9995809605ffa667d4dca0411015e92e165e4eb897885c6e9ddd9c38edcc1bf1",
+        "size": 2138
+      },
+      "cache": {
+        "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\classic-rs-con-actual-primary-win8-20261201\\cache.json",
+        "sha256": "1eefee905ec97184679f457f051983d8052cdf63ecdd4cc46d4e4d1a7a8bb496",
+        "size": 14848
+      },
+      "shared_viewer": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\classic-rs-con-actual-primary-win8-20261201\\index.html",
+      "Soma_trials": 24,
+      "manual_visual_QA_pending": true,
+      "new_native_calls": 0
+    },
+    "independent_new_evaluation_primary_audit_pending": true,
+    "working_algorithm_criterion_met": false
+  },
+  "link_complete_copy_control_commit": "66157090d4e20837c0b7b622062da9a9d3c553c1",
+  "new_caches_pending": false,
+  "scientific_verdict": null,
+  "new_caches": {
+    "Native_calls": 0,
+    "execution": "completed",
+    "old_caches_preserved": true,
+    "reports": [
+      {
+        "Native_calls": 0,
+        "expanded_bytes": 201466969,
+        "figures_recomputed": false,
+        "files": 1721,
+        "full_destination_read_passes": 2,
+        "indexes": [
+          "figures/index.html",
+          "index.html"
+        ],
+        "new_cache": {
+          "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-88-link-complete-20261201\\cache.json",
+          "sha256": "596bac832fa547117345de91911e72c6773dae56371c219d502c8f91ae82fac8",
+          "size": 421052
+        },
+        "old_cache_failure": {
+          "missing_or_outside_root_source_link_detected": true,
+          "old_cache_descriptor": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3\\cache.json",
+            "sha256": "aeb67155263e71c74d15ceac650fa9868faf8e52b103ea2dcb1b123d86baf576",
+            "size": 306948
+          },
+          "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+        },
+        "report": "classic-rs-88",
+        "source_observations_included": 88,
+        "visual_QA_complete": false
+      },
+      {
+        "Native_calls": 0,
+        "expanded_bytes": 55154297,
+        "figures_recomputed": false,
+        "files": 122,
+        "full_destination_read_passes": 2,
+        "indexes": [
+          "figures/index.html"
+        ],
+        "new_cache": {
+          "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-COn-24-link-complete-20261201\\cache.json",
+          "sha256": "e339134860bd129586f0a057c69a86e0ac11263b0ece5cc24375dd6b8e2677da",
+          "size": 40388
+        },
+        "old_cache_failure": {
+          "missing_or_outside_root_source_link_detected": true,
+          "old_cache_descriptor": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\classic-rs-con-actual-primary-win8-20261201\\cache.json",
+            "sha256": "1eefee905ec97184679f457f051983d8052cdf63ecdd4cc46d4e4d1a7a8bb496",
+            "size": 14848
+          },
+          "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+        },
+        "report": "classic-rs-con24",
+        "source_observations_included": 24,
+        "visual_QA_complete": false
+      }
+    ],
+    "source_namespace_unchanged": true
+  },
+  "copy_controller_kernel_identity_closed": {
+    "creation_filetime": "134405866253900828",
+    "executable": "C:\\Python313\\pythonw.exe",
+    "pid": 16604
+  },
+  "external_proof_archive": {
+    "control_commit": "0eab539e1ae861277e823d445b61e945529243b5",
+    "request_sha256": "b0868c875b8139571fc6622f106b5af5c4612be2cb8793854352eeef79cbc4f8",
+    "catalogue": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-01\\win8-report-cache-timing-proof-archive-20261201.json",
+      "sha256": "7a10765250b7cae4c6510ebecc94d19a15f7a3361970ee7c47b91f2094dbc66b",
+      "size": 3427
+    },
+    "receipt": {
+      "bundle": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5030,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d6/d64fd1df9f83ac0c9bf9359a47dbed1aa7d0269def00f09797a45a1b79b61216",
+        "schema_version": 1,
+        "sha256": "d64fd1df9f83ac0c9bf9359a47dbed1aa7d0269def00f09797a45a1b79b61216"
+      },
+      "errors": 0,
+      "expanded_bytes": 8119252,
+      "failures": 0,
+      "kind": "timelearner_report_cache_and_target_timing_verified_proof",
+      "members": 29,
+      "new_cache_reports": [
+        {
+          "Native_calls": 0,
+          "expanded_bytes": 201466969,
+          "figures_recomputed": false,
+          "files": 1721,
+          "full_destination_read_passes": 2,
+          "indexes": [
+            "figures/index.html",
+            "index.html"
+          ],
+          "new_cache": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-88-link-complete-20261201\\cache.json",
+            "sha256": "596bac832fa547117345de91911e72c6773dae56371c219d502c8f91ae82fac8",
+            "size": 421052
+          },
+          "old_cache_failure": {
+            "missing_or_outside_root_source_link_detected": true,
+            "old_cache_descriptor": {
+              "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\win8-ClassicRs-88-independent-reader-and-temporal-20261201-r3\\cache.json",
+              "sha256": "aeb67155263e71c74d15ceac650fa9868faf8e52b103ea2dcb1b123d86baf576",
+              "size": 306948
+            },
+            "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+          },
+          "report": "classic-rs-88",
+          "source_observations_included": 88,
+          "visual_QA_complete": false
+        },
+        {
+          "Native_calls": 0,
+          "expanded_bytes": 55154297,
+          "figures_recomputed": false,
+          "files": 122,
+          "full_destination_read_passes": 2,
+          "indexes": [
+            "figures/index.html"
+          ],
+          "new_cache": {
+            "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\ClassicRs-COn-24-link-complete-20261201\\cache.json",
+            "sha256": "e339134860bd129586f0a057c69a86e0ac11263b0ece5cc24375dd6b8e2677da",
+            "size": 40388
+          },
+          "old_cache_failure": {
+            "missing_or_outside_root_source_link_detected": true,
+            "old_cache_descriptor": {
+              "path": "\\\\10.245.1.15\\E\\Nmsdk-StructTrainExpData\\cache\\timelearner\\classic-rs-con-actual-primary-win8-20261201\\cache.json",
+              "sha256": "1eefee905ec97184679f457f051983d8052cdf63ecdd4cc46d4e4d1a7a8bb496",
+              "size": 14848
+            },
+            "reason": "FileNotFoundError(2, 'Системе не удается найти указанный путь')"
+          },
+          "report": "classic-rs-con24",
+          "source_observations_included": 24,
+          "visual_QA_complete": false
+        }
+      ],
+      "new_native_model_calls": 0,
+      "primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 6204552,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ff/ffcbc27b453841186a29720c49a1eb2670fa1bfad0c43c804d70778f442990ab",
+        "schema_version": 1,
+        "sha256": "ffcbc27b453841186a29720c49a1eb2670fa1bfad0c43c804d70778f442990ab"
+      },
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "skipped": 0,
+      "source_root_commit": "4188fa7749dbce937ebaa18597cb5c1df4e27d3e",
+      "testsRun": 20,
+      "two_actual_target_figures": true
+    }
+  }
+}

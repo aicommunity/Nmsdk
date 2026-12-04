@@ -17,6 +17,18 @@ from .native_evidence import load, number, require
 from .plotting import figure_title, padded_limits, plotting_runtime
 
 
+def _audited_history(package, summary, resolver):
+    """Keep the actual terminal boundary and its measured history distinct."""
+    if package.get('schema_version') == 8:
+        from .terminal_package_evidence import audit_terminal_package
+        audit = audit_terminal_package(package, summary, {}, {}, external_resolver=resolver)
+        history = package['historical_state']
+        require(history.get('schema_version') in (5, 6, 7),
+                'training_report_terminal_history_not_composite')
+        return audit, history
+    return audit_composite_package(package, summary, external_resolver=resolver), package
+
+
 def render(native, output, group_numbers, *, native_window_zooms=False,
            native_response_zooms=False, allow_incomplete_groups=False):
     native = Path(native).resolve(strict=True)
@@ -38,8 +50,8 @@ def render(native, output, group_numbers, *, native_window_zooms=False,
     raw_package, raw_summary = package_path.read_bytes(), summary_path.read_bytes()
     package, summary = load(package_path), load(summary_path)
     resolver = filesystem_primary_resolver(native)
-    audit = audit_composite_package(package, summary, external_resolver=resolver)
-    records = package['measurement_archive']['records']
+    audit, history = _audited_history(package, summary, resolver)
+    records = history['measurement_archive']['records']
     require(max(group_numbers) <= len(records), 'training_report_group_missing')
     prepared = []
     for ordinal in group_numbers:
@@ -205,6 +217,16 @@ def render(native, output, group_numbers, *, native_window_zooms=False,
             'axis_selection': 'fifty_native_frames_each_side_of_first_recorded_full_trial_global_maximum',
             'minimum_tick_pixels': 8, 'sample_markers': True,
             'diagnostic_axis_only': True, 'peak_assignment_changed': False})
+    if package.get('schema_version') == 8:
+        manifest.update(schema_version=5, terminal_source=dict(
+            package_schema_version=8, actual_model_revision=package['model_revision'],
+            actual_model_epoch=package['model_epoch'],
+            measured_history_revision=history['model_revision'],
+            measured_history_epoch=history['model_epoch'],
+            measurement_source='historical_state.measurement_archive',
+            historical_measurements_rebound_to_actual_epoch=False,
+            actual_terminal_boundary_audited=True,
+            native_execution_verified=False))
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False)+'\n', encoding='utf-8')
     sections = []
     for group in groups:

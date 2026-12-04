@@ -1,0 +1,667 @@
+{
+  "kind": "timelearner_matched_BranchRs_native_actual_frozen_results",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:57:24.585831+00:00",
+  "terminal": {
+    "execution": "completed",
+    "independent_holdout": false,
+    "independent_restoration_complete": false,
+    "new_Train": false,
+    "phases": {
+      "Test": {
+        "early_target_spike_count": 1,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 0,
+              "FP": 6,
+              "TN": 1,
+              "TP": 1,
+              "accuracy": 0.25,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.8571428571428571,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 0.017842021094186644
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 0.017842021094186644,
+          "evaluation_spec_digest": "f241db008b0bb1c9f05eaf86550c5a98eee56245af73865b9953ea0c229c85a5",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "ac5ec1c15274c143c4d2625f59abe8eb403a39e67c059c1418831383bf06c25a",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 0,
+            "FP": 6,
+            "TN": 1,
+            "TP": 1,
+            "accuracy": 0.25,
+            "foil_response_rate": 0.8571428571428571,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "966b7c12df1c11692ce5c08b9b54b42d4b111452f36616b79a751217d562cd9a",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "TP",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-0",
+              "window_spikes": [
+                0.099
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-1",
+              "window_spikes": [
+                2.4995
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-2",
+              "window_spikes": [
+                4.26
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-4",
+              "window_spikes": [
+                8.0355
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-5",
+              "window_spikes": [
+                10.496
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 2,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-6",
+              "window_spikes": [
+                12.059,
+                12.1
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 2,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/phasea-row-7",
+              "window_spikes": [
+                14.4595,
+                14.5005
+              ]
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test-native-result.json",
+          "sha256": "c3e9d8f8e2907e7c38922abbf85d295551ce96ef5d050b715bc907599624ad73",
+          "size": 2711
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "3006bedcd87dd1d90b6885b28f52bf5bb0dfe16c01842bb0573153835e644011",
+          "size": 1931802
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/Test/native/matched-physical-evaluation",
+        "source_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+        "target_spike_lags_from_last_input": [
+          -0.391
+        ]
+      },
+      "baseline": {
+        "early_target_spike_count": 0,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 1,
+              "FP": 0,
+              "TN": 7,
+              "TP": 0,
+              "accuracy": 0.875,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.0,
+              "foils": 7,
+              "target_hit_rate": 0.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 100
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 100.0,
+          "evaluation_spec_digest": "cf778a5fbf67a1ce5b74264906f49d6fd6736dc4aab01a2144b11a3bf04d14ee",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 1,
+            "FP": 0,
+            "TN": 7,
+            "TP": 0,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.0,
+            "foils": 7,
+            "target_hit_rate": 0.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "966b7c12df1c11692ce5c08b9b54b42d4b111452f36616b79a751217d562cd9a",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "FN",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-0",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-1",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-2",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-4",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-5",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-6",
+              "window_spikes": []
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/phasea-row-7",
+              "window_spikes": []
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline-native-result.json",
+          "sha256": "455de186355c23d9c0e9efe82488103137901b73e9a8be862b15abc9924855c8",
+          "size": 2719
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "e29c0cd0a906171b25515cc230576fe1b5bbe4b641e4ba029678a4eee3c07921",
+          "size": 1931751
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/baseline/native/matched-physical-evaluation",
+        "source_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+        "target_spike_lags_from_last_input": []
+      },
+      "confirmation": {
+        "early_target_spike_count": 1,
+        "metrics": {
+          "by_reset_policy": {
+            "reset_per_trial": {
+              "FN": 0,
+              "FP": 6,
+              "TN": 1,
+              "TP": 1,
+              "accuracy": 0.25,
+              "criterion_assessed": true,
+              "criterion_satisfied": false,
+              "foil_response_rate": 0.8571428571428571,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            }
+          },
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "matched-real-probe-fixed-threshold",
+            "status": "fixed",
+            "threshold": 0.017842021094186644
+          },
+          "calibration_confirmed": false,
+          "calibration_evidence_checked": false,
+          "coverage_policy": "per_trial_windows",
+          "criterion": {
+            "anchor": "onset",
+            "begin_offset": 0.0,
+            "end_offset": null,
+            "id": "post_anchor_target_whole_window_foil_v1",
+            "reject_target_outside_window": true
+          },
+          "data_only": true,
+          "declared_training_outcome": null,
+          "effective_threshold": 0.017842021094186644,
+          "evaluation_spec_digest": "e7a2ca1d010a5f1f5227fd462c942ebb9a5d97756a90a6ef6692605628f78d15",
+          "evaluation_verdict": null,
+          "invalid_trial_ids": [],
+          "model_revision": "ac5ec1c15274c143c4d2625f59abe8eb403a39e67c059c1418831383bf06c25a",
+          "native_execution_verified": false,
+          "pooled_counts": {
+            "FN": 0,
+            "FP": 6,
+            "TN": 1,
+            "TP": 1,
+            "accuracy": 0.25,
+            "foil_response_rate": 0.8571428571428571,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "reason": "complete_declared_evaluation",
+          "run_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation",
+          "schema_version": 1,
+          "source_boundary": {
+            "archive_sha256": "966b7c12df1c11692ce5c08b9b54b42d4b111452f36616b79a751217d562cd9a",
+            "kind": "matched_closed_physical_model",
+            "model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+            "schema_version": 1
+          },
+          "source_training_evidence_checked": false,
+          "training_certificate_present": false,
+          "training_completed": null,
+          "trials": [
+            {
+              "classification": "TP",
+              "early_spikes": [],
+              "label": "target",
+              "late_spikes": [],
+              "presentation_index": 0,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 0.01,
+              "response_end": 2.0,
+              "sample_id": "phasea-row-0",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-0",
+              "window_spikes": [
+                0.099
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 1,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 2.0105,
+              "response_end": 4.000500000000001,
+              "sample_id": "phasea-row-1",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-1",
+              "window_spikes": [
+                2.4995
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 2,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 4.011,
+              "response_end": 6.001,
+              "sample_id": "phasea-row-2",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-2",
+              "window_spikes": [
+                4.26
+              ]
+            },
+            {
+              "classification": "TN",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 3,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 6.0115,
+              "response_end": 8.0015,
+              "sample_id": "phasea-row-3",
+              "spike_count": 0,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-3",
+              "window_spikes": []
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 4,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 8.012,
+              "response_end": 10.002,
+              "sample_id": "phasea-row-4",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-4",
+              "window_spikes": [
+                8.0355
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 5,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 10.0125,
+              "response_end": 12.0025,
+              "sample_id": "phasea-row-5",
+              "spike_count": 1,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-5",
+              "window_spikes": [
+                10.496
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 6,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 12.013,
+              "response_end": 14.003,
+              "sample_id": "phasea-row-6",
+              "spike_count": 2,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-6",
+              "window_spikes": [
+                12.059,
+                12.1
+              ]
+            },
+            {
+              "classification": "FP",
+              "early_spikes": [],
+              "label": "foil",
+              "late_spikes": [],
+              "presentation_index": 7,
+              "reset_policy": "reset_per_trial",
+              "response_begin": 14.0135,
+              "response_end": 16.003500000000003,
+              "sample_id": "phasea-row-7",
+              "spike_count": 2,
+              "trial_id": "Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/phasea-row-7",
+              "window_spikes": [
+                14.4595,
+                14.5005
+              ]
+            }
+          ],
+          "validity": "valid"
+        },
+        "native_gate": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation-native-result.json",
+          "sha256": "9bb898c9b841acd9c769b551d4b76b4eb5034414ba2c25032f9fe80506d0ea5b",
+          "size": 2727
+        },
+        "physical_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation/physical-archive-data.json",
+          "sha256": "3006bedcd87dd1d90b6885b28f52bf5bb0dfe16c01842bb0573153835e644011",
+          "size": 1931802
+        },
+        "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-native-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation",
+        "source_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+        "target_spike_lags_from_last_input": [
+          -0.391
+        ]
+      }
+    },
+    "protocol": "historical_same_matrix",
+    "scientific_verdict": null,
+    "source_training_evidence_checked": false,
+    "threshold": 0.017842021094186644,
+    "threshold_proposal_status": "candidate",
+    "threshold_really_confirmed": true,
+    "training_certificate_transferred": false,
+    "validity": "complete_actual_frozen_evaluation"
+  },
+  "all_processes_closed": true,
+  "interpretation": {
+    "Test_counts": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "target_lag_from_last_input_seconds": -0.391,
+    "early_target_output": true,
+    "complete_pattern_recognition_demonstrated": false,
+    "meets_user_TP1_TN2_criterion": false,
+    "valid_negative_recognition_result": true,
+    "implementation_error_inferred_from_FP": false,
+    "protocol": "historical_same_matrix",
+    "independent_holdout": false,
+    "no_training_convergence_inferred": true
+  },
+  "full_primary_publication_and_independent_reader_pending": true
+}

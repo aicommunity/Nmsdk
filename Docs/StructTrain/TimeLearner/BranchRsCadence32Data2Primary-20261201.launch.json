@@ -1,0 +1,66 @@
+{
+  "actual_kernel_observation": {
+    "UTC": "2026-12-01T18:51:53.799897+00:00",
+    "cache_files": [],
+    "collection_manifest_exists": true,
+    "files": {},
+    "kernel": {
+      "Name": "python3",
+      "State": "R (running)",
+      "VmHWM": "32680 kB",
+      "VmRSS": "32680 kB"
+    },
+    "state": {
+      "ActiveState": "active",
+      "MainPID": "2903585",
+      "Result": "success"
+    }
+  },
+  "dispatch": {
+    "control_commit": "f62c8f16e0ed8849d119ea59bea66162d0b37428",
+    "request_sha256": "521d61abf215282eded7bd98bb8ff0f013e19e62d7afe1e146e2d51cbd4449ec",
+    "state": "MainPID=2903585\nActiveState=active\nSubState=running\nInvocationID=ea12411cbe484210aaa567f50f99af0a\n",
+    "unit": "timelearner-Jump12-BranchRs-cadence32-Data2-full-primary-20261201"
+  },
+  "independent_reader_and_figures_pending": true,
+  "kind": "timelearner_closed32_Data2_primary_launch",
+  "new_Native_calls": 0,
+  "primary_collection_completed": false,
+  "request": {
+    "actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+    "actor_commit": "91d2b4f25720f25c21a8e919597b017febb35465",
+    "archive_marker_sha256": "86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189",
+    "archive_root": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+    "assets": {
+      "closed_primary_bundle.py": "2d3874cde8937186e483d7ef2d6cde745150931889b3b963c861a67056f5edb7",
+      "external_archive.py": "81e2c1ede83639052d2afa1df7943c4db5addfb6f38cfa3824af9b5f479a7630",
+      "linux_closed_cadence_data2_archive.py": "3d0c86a18128a8b8f9ee971f9e7d21080e7f040857d070ba5af6b97cfcce82d2"
+    },
+    "base": "/home/user/Nmsdk-experiments",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "job_id": "Jump12-BranchRs-cadence32-Data2-full-primary-20261201",
+    "kind": "timelearner_closed_cadence_Data2_archive",
+    "maximum_archive_bytes": 2147483648,
+    "maximum_data_bytes": 8589934592,
+    "maximum_local_output_bytes": 16777216,
+    "maximum_source_bytes": 17179869184,
+    "memory_bytes": 1610612736,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source": "/home/user/Nmsdk-experiments/readbacks/branch-rs-tau-cquarter-cadence32-jump12-20261201",
+    "source_invocation_id": "5b78d00c0e9a4416812345979739996e",
+    "source_root_commit": "713f4b0f75e2d1fca08f6cf6f597bf6f3434c2b3",
+    "source_terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-tau-cquarter-cadence32-jump12-20261201/terminal.json",
+      "sha256": "e0592092a4b08af331239e03c34e4ab5fee9b871bd41351cd55c0229aa52444d",
+      "size": 38860
+    },
+    "source_unit": "timelearner-branch-rs-tau-cquarter-cadence32-jump12-20261201.service",
+    "unit": "timelearner-Jump12-BranchRs-cadence32-Data2-full-primary-20261201",
+    "worker_sha256": "0b7515b8e68f05165e2e0bed61c7b0c7e592754429ab13748923a4a8fd1c13a0"
+  },
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_conditions": 32,
+  "source_observations": 256
+}

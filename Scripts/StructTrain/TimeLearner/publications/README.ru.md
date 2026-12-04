@@ -1,5 +1,15 @@
 # Подготовка научных документов Word
 
+Для архивного снимка шестой редакции подготовлен отдельный
+`build_algorithm_docx_v6.py --recipe RECIPE --archive-root ACTUAL_ROOT --output FRESH_EXTERNAL_DIR`.
+[Описание и состояние](../../../../Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/ProductionRecipe-20261129.ru.md)
+содержат команду с bundled runtime. `--inspect-only` проверяет только
+компактные источники. Основная сборка разрешает28 точных внешних PNG refs
+и повторно использует существующие OMML/GOST helpers. Она всегда оставляет
+новую visual/editorial/scientific acceptance и release ложными. В рамках
+интеграции recipe новая сборка DOCX и render не выполнялись; историческая
+103-страничная QA относится только к исходной паре fr1675.
+
 Соблюдать [правила отчётов](../../../../Docs/StructTrain/TimeLearner/ScientificReportRules.ru.md)
 и [порядок подготовки](../../../../Docs/StructTrain/TimeLearner/AlgorithmDescriptions/README.ru.md).
 

@@ -1,0 +1,2607 @@
+{
+  "UTC": "2026-12-01T23:05:29.513075+00:00",
+  "actual_graph_scan": {
+    "DAG": true,
+    "LT_parameters": {
+      "PulseAmplitude": 1.0
+    },
+    "UTC": "2026-12-01T22:33:48.956252+00:00",
+    "channel_count": 478,
+    "channel_dependency_edges": 476,
+    "channel_profiles": [
+      {
+        "Capacity": 2.5e-10,
+        "FBResistance": 10000000.0,
+        "Resistance": 10000000.0,
+        "RestingResistance": 10000000.0,
+        "Type": -1.0,
+        "UseAveragePotential": true,
+        "UseAverageSynapsis": false,
+        "count": 239,
+        "frequency_hz": 2000
+      },
+      {
+        "Capacity": 2.5e-10,
+        "FBResistance": 10000000.0,
+        "Resistance": 100000000.0,
+        "RestingResistance": 100000000.0,
+        "Type": 1.0,
+        "UseAveragePotential": true,
+        "UseAverageSynapsis": false,
+        "count": 239,
+        "frequency_hz": 2000
+      }
+    ],
+    "channel_sources_before_targets": true,
+    "external_ChannelInputs": [
+      {
+        "binding": {
+          "kind": "property_pointer",
+          "slot": "0",
+          "source": "$.NegGenerator:Output",
+          "target": "$.Dendrite1_238.ExcChannel:ChannelInputs"
+        },
+        "source_parameters": {
+          "ActionPeriod": {
+            "binding": false,
+            "data": {
+              "type": "unsigned_integer",
+              "value": "0"
+            },
+            "mask": "257"
+          },
+          "Activity": {
+            "binding": false,
+            "data": {
+              "type": "boolean",
+              "value": true
+            },
+            "mask": "257"
+          },
+          "Amplitude": {
+            "binding": false,
+            "data": {
+              "type": "binary64",
+              "value": "bff0000000000000"
+            },
+            "mask": "257"
+          },
+          "MaxCalculationDuration": {
+            "binding": false,
+            "data": {
+              "type": "signed_integer",
+              "value": "-1"
+            },
+            "mask": "257"
+          },
+          "TimeStep": {
+            "binding": false,
+            "data": {
+              "type": "unsigned_integer",
+              "value": "2000"
+            },
+            "mask": "513"
+          }
+        }
+      },
+      {
+        "binding": {
+          "kind": "property_pointer",
+          "slot": "0",
+          "source": "$.PosGenerator:Output",
+          "target": "$.Dendrite1_238.InhChannel:ChannelInputs"
+        },
+        "source_parameters": {
+          "ActionPeriod": {
+            "binding": false,
+            "data": {
+              "type": "unsigned_integer",
+              "value": "0"
+            },
+            "mask": "257"
+          },
+          "Activity": {
+            "binding": false,
+            "data": {
+              "type": "boolean",
+              "value": true
+            },
+            "mask": "257"
+          },
+          "Amplitude": {
+            "binding": false,
+            "data": {
+              "type": "binary64",
+              "value": "3ff0000000000000"
+            },
+            "mask": "257"
+          },
+          "MaxCalculationDuration": {
+            "binding": false,
+            "data": {
+              "type": "signed_integer",
+              "value": "-1"
+            },
+            "mask": "257"
+          },
+          "TimeStep": {
+            "binding": false,
+            "data": {
+              "type": "unsigned_integer",
+              "value": "2000"
+            },
+            "mask": "513"
+          }
+        }
+      }
+    ],
+    "feedback_bindings": [
+      {
+        "kind": "property_pointer",
+        "slot": "0",
+        "source": "$.LTZone:Output",
+        "target": "$.Soma1:InputFeedbackSignal"
+      }
+    ],
+    "graph_node_count": 1181,
+    "membrane_profiles": [
+      {
+        "FeedbackGain": 2.0,
+        "ResetAvailable": true,
+        "count": 239
+      }
+    ],
+    "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "new_Native_calls": 0,
+    "source_file": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-actual-stopped-DATA-recognition-20261201-recovered_actual_model-threshold/native/model.json",
+      "sha256": "4c738340dd9620b931ff4039588a9ec5333c17320524424124c9ce9736f039cd",
+      "size": 35633555
+    },
+    "synapse_profiles": [
+      {
+        "DissociationTC": 0.001,
+        "InhibitionCoeff": 0.0,
+        "PulseAmplitude": 1.0,
+        "Resistance": 8090169.943749473,
+        "SecretionTC": 0.001,
+        "UsePresynapticInhibition": false,
+        "UsePulseSignal": true,
+        "Weight": 1.0,
+        "count": 3,
+        "frequency_hz": 2000
+      },
+      {
+        "DissociationTC": 0.001,
+        "InhibitionCoeff": 0.0,
+        "PulseAmplitude": 1.0,
+        "Resistance": 860000000.0,
+        "SecretionTC": 0.001,
+        "UsePresynapticInhibition": false,
+        "UsePulseSignal": true,
+        "Weight": 1.0,
+        "count": 239,
+        "frequency_hz": 2000
+      },
+      {
+        "DissociationTC": 0.001,
+        "InhibitionCoeff": 0.0,
+        "PulseAmplitude": 1.0,
+        "Resistance": 86000000.0,
+        "SecretionTC": 0.001,
+        "UsePresynapticInhibition": false,
+        "UsePulseSignal": true,
+        "Weight": 1.0,
+        "count": 218,
+        "frequency_hz": 2000
+      }
+    ],
+    "topologically_visited_channels": 478,
+    "transport_edges": [
+      {
+        "source": "$.Dendrite1_238.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_237.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_238.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_237.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_237.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_236.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_237.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_236.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_236.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_235.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_236.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_235.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_235.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_234.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_235.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_234.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_234.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_233.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_234.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_233.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_233.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_232.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_233.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_232.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_232.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_231.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_232.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_231.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_231.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_230.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_231.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_230.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_230.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_229.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_230.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_229.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_229.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_228.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_229.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_228.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_228.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_227.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_228.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_227.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_227.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_226.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_227.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_226.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_226.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_225.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_226.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_225.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_225.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_224.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_225.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_224.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_224.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_223.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_224.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_223.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_223.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_222.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_223.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_222.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_222.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_221.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_222.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_221.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_221.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_220.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_221.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_220.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_220.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_219.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_220.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_219.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_219.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_218.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_219.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_218.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_218.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_217.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_218.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_217.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_217.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_216.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_217.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_216.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_216.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_215.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_216.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_215.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_215.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_214.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_215.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_214.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_214.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_213.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_214.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_213.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_213.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_212.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_213.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_212.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_212.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_211.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_212.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_211.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_211.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_210.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_211.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_210.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_210.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_209.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_210.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_209.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_209.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_208.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_209.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_208.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_208.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_207.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_208.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_207.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_207.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_206.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_207.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_206.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_206.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_205.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_206.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_205.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_205.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_204.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_205.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_204.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_204.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_203.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_204.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_203.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_203.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_202.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_203.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_202.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_202.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_201.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_202.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_201.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_201.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_200.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_201.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_200.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_200.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_199.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_200.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_199.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_199.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_198.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_199.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_198.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_198.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_197.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_198.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_197.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_197.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_196.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_197.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_196.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_196.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_195.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_196.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_195.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_195.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_194.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_195.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_194.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_194.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_193.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_194.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_193.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_193.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_192.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_193.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_192.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_192.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_191.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_192.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_191.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_191.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_190.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_191.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_190.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_190.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_189.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_190.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_189.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_189.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_188.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_189.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_188.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_188.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_187.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_188.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_187.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_187.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_186.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_187.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_186.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_186.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_185.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_186.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_185.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_185.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_184.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_185.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_184.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_184.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_183.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_184.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_183.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_183.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_182.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_183.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_182.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_182.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_181.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_182.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_181.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_181.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_180.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_181.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_180.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_180.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_179.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_180.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_179.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_179.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_178.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_179.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_178.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_178.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_177.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_178.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_177.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_177.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_176.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_177.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_176.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_176.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_175.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_176.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_175.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_175.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_174.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_175.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_174.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_174.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_173.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_174.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_173.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_173.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_172.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_173.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_172.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_172.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_171.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_172.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_171.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_171.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_170.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_171.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_170.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_170.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_169.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_170.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_169.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_169.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_168.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_169.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_168.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_168.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_167.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_168.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_167.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_167.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_166.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_167.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_166.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_166.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_165.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_166.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_165.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_165.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_164.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_165.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_164.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_164.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_163.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_164.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_163.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_163.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_162.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_163.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_162.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_162.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_161.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_162.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_161.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_161.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_160.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_161.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_160.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_160.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_159.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_160.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_159.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_159.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_158.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_159.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_158.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_158.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_157.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_158.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_157.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_157.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_156.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_157.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_156.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_156.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_155.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_156.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_155.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_155.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_154.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_155.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_154.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_154.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_153.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_154.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_153.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_153.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_152.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_153.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_152.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_152.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_151.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_152.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_151.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_151.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_150.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_151.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_150.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_150.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_149.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_150.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_149.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_149.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_148.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_149.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_148.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_148.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_147.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_148.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_147.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_147.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_146.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_147.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_146.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_146.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_145.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_146.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_145.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_145.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_144.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_145.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_144.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_144.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_143.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_144.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_143.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_143.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_142.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_143.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_142.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_142.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_141.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_142.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_141.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_141.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_140.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_141.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_140.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_140.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_139.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_140.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_139.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_139.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_138.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_139.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_138.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_138.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_137.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_138.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_137.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_137.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_136.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_137.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_136.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_136.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_135.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_136.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_135.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_135.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_134.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_135.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_134.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_134.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_133.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_134.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_133.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_133.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_132.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_133.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_132.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_132.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_131.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_132.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_131.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_131.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_130.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_131.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_130.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_130.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_129.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_130.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_129.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_129.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_128.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_129.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_128.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_128.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_127.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_128.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_127.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_127.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_126.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_127.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_126.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_126.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_125.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_126.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_125.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_125.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_124.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_125.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_124.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_124.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_123.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_124.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_123.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_123.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_122.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_123.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_122.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_122.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_121.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_122.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_121.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_121.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_120.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_121.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_120.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_120.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_119.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_120.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_119.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_119.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_118.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_119.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_118.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_118.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_117.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_118.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_117.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_117.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_116.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_117.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_116.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_116.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_115.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_116.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_115.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_115.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_114.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_115.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_114.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_114.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_113.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_114.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_113.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_113.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_112.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_113.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_112.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_112.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_111.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_112.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_111.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_111.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_110.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_111.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_110.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_110.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_109.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_110.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_109.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_109.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_108.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_109.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_108.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_108.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_107.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_108.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_107.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_107.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_106.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_107.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_106.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_106.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_105.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_106.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_105.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_105.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_104.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_105.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_104.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_104.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_103.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_104.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_103.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_103.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_102.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_103.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_102.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_102.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_101.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_102.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_101.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_101.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_100.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_101.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_100.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_100.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_99.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_100.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_99.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_99.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_98.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_99.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_98.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_98.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_97.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_98.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_97.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_97.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_96.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_97.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_96.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_96.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_95.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_96.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_95.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_95.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_94.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_95.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_94.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_94.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_93.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_94.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_93.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_93.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_92.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_93.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_92.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_92.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_91.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_92.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_91.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_91.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_90.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_91.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_90.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_90.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_89.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_90.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_89.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_89.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_88.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_89.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_88.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_88.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_87.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_88.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_87.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_87.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_86.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_87.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_86.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_86.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_85.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_86.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_85.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_85.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_84.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_85.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_84.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_84.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_83.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_84.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_83.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_83.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_82.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_83.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_82.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_82.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_81.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_82.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_81.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_81.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_80.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_81.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_80.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_80.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_79.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_80.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_79.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_79.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_78.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_79.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_78.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_78.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_77.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_78.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_77.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_77.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_76.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_77.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_76.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_76.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_75.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_76.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_75.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_75.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_74.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_75.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_74.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_74.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_73.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_74.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_73.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_73.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_72.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_73.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_72.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_72.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_71.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_72.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_71.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_71.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_70.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_71.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_70.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_70.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_69.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_70.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_69.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_69.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_68.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_69.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_68.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_68.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_67.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_68.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_67.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_67.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_66.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_67.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_66.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_66.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_65.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_66.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_65.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_65.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_64.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_65.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_64.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_64.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_63.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_64.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_63.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_63.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_62.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_63.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_62.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_62.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_61.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_62.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_61.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_61.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_60.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_61.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_60.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_60.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_59.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_60.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_59.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_59.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_58.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_59.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_58.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_58.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_57.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_58.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_57.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_57.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_56.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_57.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_56.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_56.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_55.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_56.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_55.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_55.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_54.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_55.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_54.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_54.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_53.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_54.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_53.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_53.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_52.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_53.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_52.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_52.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_51.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_52.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_51.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_51.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_50.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_51.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_50.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_50.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_49.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_50.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_49.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_49.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_48.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_49.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_48.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_48.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_47.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_48.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_47.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_47.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_46.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_47.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_46.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_46.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_45.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_46.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_45.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_45.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_44.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_45.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_44.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_44.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_43.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_44.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_43.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_43.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_42.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_43.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_42.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_42.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_41.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_42.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_41.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_41.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_40.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_41.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_40.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_40.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_39.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_40.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_39.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_39.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_38.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_39.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_38.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_38.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_37.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_38.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_37.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_37.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_36.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_37.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_36.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_36.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_35.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_36.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_35.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_35.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_34.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_35.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_34.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_34.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_33.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_34.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_33.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_33.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_32.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_33.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_32.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_32.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_31.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_32.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_31.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_31.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_30.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_31.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_30.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_30.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_29.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_30.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_29.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_29.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_28.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_29.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_28.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_28.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_27.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_28.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_27.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_27.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_26.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_27.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_26.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_26.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_25.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_26.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_25.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_25.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_24.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_25.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_24.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_24.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_23.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_24.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_23.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_23.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_22.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_23.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_22.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_22.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_21.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_22.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_21.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_21.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_20.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_21.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_20.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_20.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_19.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_20.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_19.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_19.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_18.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_19.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_18.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_18.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_17.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_18.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_17.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_17.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_16.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_17.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_16.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_16.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_15.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_16.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_15.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_15.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_14.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_15.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_14.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_14.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_13.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_14.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_13.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_13.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_12.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_13.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_12.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_12.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_11.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_12.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_11.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_11.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_10.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_11.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_10.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_10.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_9.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_10.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_9.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_9.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_8.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_9.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_8.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_8.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_7.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_8.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_7.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_7.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_6.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_7.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_6.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_6.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_5.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_6.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_5.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_5.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_4.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_5.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_4.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_4.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_3.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_4.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_3.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_3.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_2.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_3.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_2.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_2.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_1.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_2.InhChannel",
+        "source_before_target": true,
+        "target": "$.Dendrite1_1.InhChannel"
+      },
+      {
+        "source": "$.Dendrite1_1.ExcChannel",
+        "source_before_target": true,
+        "target": "$.Soma1.ExcChannel"
+      },
+      {
+        "source": "$.Dendrite1_1.InhChannel",
+        "source_before_target": true,
+        "target": "$.Soma1.InhChannel"
+      }
+    ]
+  },
+  "archived_equal_semantic_graph": {
+    "catalogue": "experiments/2026-12-01/Jump12-BranchRs-balanced-long16-Data2-full-primary-20261202.json",
+    "catalogue_sha256": "d5abeba3a0e29d5cd130d6e7b2db5b38c13c98b8a2221d7348104308668b68c9",
+    "independent_reader_proof": "BranchRsBalancedLong16IndependentReader-20261202.json",
+    "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "native_member": "cadence/reset-0/run/native/model.json"
+  },
+  "conclusions": {
+    "Ns_and_general_edit_local_stability_gain_limit": 2,
+    "Rs_policy_no_crossing_gain_limit": 1,
+    "current_graph_ChannelInputs_acyclic": true,
+    "current_internal_channel_inputs_read_current_tick": true,
+    "current_proof_does_not_cover_arbitrary_graphs": true,
+    "legacy_policy_changed": false,
+    "mathematical_boundedness_does_not_prove_discrete_accuracy": true,
+    "new_native_lower_Rs_test_performed": false
+  },
+  "kind": "timelearner_actual_channel_transport_and_integrator_review",
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_PulseLib_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "source_Rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+}

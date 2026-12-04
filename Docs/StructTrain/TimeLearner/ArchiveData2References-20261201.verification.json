@@ -1,0 +1,174 @@
+{
+  "Windows_specific_test_not_run": true,
+  "control_commit": "0c0aa56371846d638a722b3de5fded57727a45e3",
+  "kind": "timelearner_archive_data2_actual_server_verification",
+  "new_Native_calls": 0,
+  "producer": {
+    "UTC": "2026-12-01T18:22:59.046346+00:00",
+    "files": {
+      "actual-Data2-roundtrip.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/actual-Data2-roundtrip.json",
+          "sha256": "5388bf7d72a4f74933215cf5e90aa67301a5caf510610102a7130af66862e102",
+          "size": 2455
+        },
+        "value": {
+          "bundle_references": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 529,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a9/a9bb58e3dcd3cb5cb61e36f9cf7fcc03572e5f2b21f59712684c9e45a609ca6f",
+              "schema_version": 2,
+              "sha256": "a9bb58e3dcd3cb5cb61e36f9cf7fcc03572e5f2b21f59712684c9e45a609ca6f",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 476,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/de/def4b35d83638bae34629a2bb466d85993857fb9dc603e0baaaa99d64e3374ec",
+              "schema_version": 2,
+              "sha256": "def4b35d83638bae34629a2bb466d85993857fb9dc603e0baaaa99d64e3374ec",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "marker": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/data.root.json",
+            "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b",
+            "size": 446
+          },
+          "new_Native_calls": 0,
+          "original": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/actual-source.bin",
+            "sha256": "65f98da160e31591cf2d0e2d95c5f6ec59fa16808c0a9acaf77d048ed2214e16",
+            "size": 65582
+          },
+          "real_CIFS_hardlink_and_full_hash_readback": true,
+          "reference": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 65582,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/65/65f98da160e31591cf2d0e2d95c5f6ec59fa16808c0a9acaf77d048ed2214e16",
+            "schema_version": 2,
+            "sha256": "65f98da160e31591cf2d0e2d95c5f6ec59fa16808c0a9acaf77d048ed2214e16",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "restored": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/restored/actual-source.bin",
+            "sha256": "65f98da160e31591cf2d0e2d95c5f6ec59fa16808c0a9acaf77d048ed2214e16",
+            "size": 65582
+          },
+          "scientific_data_deleted": false,
+          "standalone_data_root_without_primary_root": true
+        }
+      },
+      "legacy_primary-tests.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/legacy_primary-tests.json",
+          "sha256": "789a01732325dcbcae126a65362006d5803512f6e488a71f1cc038c88c3ad890",
+          "size": 547
+        },
+        "value": {
+          "errors": 0,
+          "expected_tests": 12,
+          "failures": 0,
+          "log": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/legacy_primary.log",
+            "sha256": "28bc87c5db6f3fc2c0efcaab8545edf5c4185f7f2e46094c9c5967292f3c6f7c",
+            "size": 1959
+          },
+          "skipped": [
+            {
+              "reason": "Windows extended path handling",
+              "test": "Scripts.StructTrain.TimeLearner.tests.test_external_archive.ExternalArchiveTest.test_long_historical_reference_and_native_cache_roundtrip"
+            }
+          ],
+          "testsRun": 12
+        }
+      },
+      "new_data2-tests.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/new_data2-tests.json",
+          "sha256": "337c179dd9bbf59734d4fc4f9062444264bd24d69725190d3be136fd4016ac07",
+          "size": 321
+        },
+        "value": {
+          "errors": 0,
+          "expected_tests": 9,
+          "failures": 0,
+          "log": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/new_data2.log",
+            "sha256": "ab54d2481901ab8456063afae8e46cd25d308cf12af0dc4f887847e24a28e836",
+            "size": 1560
+          },
+          "skipped": [],
+          "testsRun": 9
+        }
+      },
+      "terminal.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/terminal.json",
+          "sha256": "1f96e676fd1a793153be04587eec37245115dab90c0bdb10c1d83b673c92b86e",
+          "size": 1530
+        },
+        "value": {
+          "actual_roundtrip": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/actual-Data2-roundtrip.json",
+            "sha256": "5388bf7d72a4f74933215cf5e90aa67301a5caf510610102a7130af66862e102",
+            "size": 2455
+          },
+          "execution": "completed",
+          "legacy_primary_tests": {
+            "errors": 0,
+            "expected_tests": 12,
+            "failures": 0,
+            "log": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/legacy_primary.log",
+              "sha256": "28bc87c5db6f3fc2c0efcaab8545edf5c4185f7f2e46094c9c5967292f3c6f7c",
+              "size": 1959
+            },
+            "skipped": [
+              {
+                "reason": "Windows extended path handling",
+                "test": "Scripts.StructTrain.TimeLearner.tests.test_external_archive.ExternalArchiveTest.test_long_historical_reference_and_native_cache_roundtrip"
+              }
+            ],
+            "testsRun": 12
+          },
+          "new_Native_calls": 0,
+          "new_data2_tests": {
+            "errors": 0,
+            "expected_tests": 9,
+            "failures": 0,
+            "log": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-Data2-archive-reference-proof-20261201/new_data2.log",
+              "sha256": "ab54d2481901ab8456063afae8e46cd25d308cf12af0dc4f887847e24a28e836",
+              "size": 1560
+            },
+            "skipped": [],
+            "testsRun": 9
+          },
+          "scientific_verdict": null,
+          "source_root_commit": "9a3bd60f55c9534624ed84bdc9f9b5ae5c4d1ddc",
+          "tested_module_sha256": "81e2c1ede83639052d2afa1df7943c4db5addfb6f38cfa3824af9b5f479a7630",
+          "unique_scientific_primary_not_yet_published": true
+        }
+      }
+    },
+    "state": "MainPID=0\nResult=success\nActiveState=inactive\n"
+  },
+  "request_sha256": "66714b966bfa31c4285c05b6460ef16bbf12d5282e4f6f56270ff36b8bb99c86",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "unique_scientific_primary_not_yet_published": true
+}

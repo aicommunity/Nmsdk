@@ -1,0 +1,246 @@
+{
+  "kind": "timelearner_Classic_Ns_Both_complete_recognition_composite_primary_receipt",
+  "schema_version": 1,
+  "UTC": "2026-12-03T18:50:52.620657+00:00",
+  "actual_terminal": {
+    "actual_recognition_observations": 16,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 14296,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/75/75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e",
+      "schema_version": 1,
+      "sha256": "75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e"
+    },
+    "execution": "completed",
+    "independent_reader_complete": false,
+    "members_new": 154,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/M40-ClassicNs-Both-complete-recognition-primary-20261203.json",
+      "sha256": "75c1762c86a4ff5b02db84bbcf8050a217952476349e9ab01c430140c16f5c1e",
+      "size": 14296
+    },
+    "new_Native_calls": 0,
+    "parts": {
+      "recognition": {
+        "expanded_bytes": 89742872,
+        "members": 154,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 25783,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/cf/cfbe13c44441d2671ceada798dc8a3f7081b13efd1b2c76045fd468f540a6361",
+            "schema_version": 2,
+            "sha256": "cfbe13c44441d2671ceada798dc8a3f7081b13efd1b2c76045fd468f540a6361",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1216452,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/4c/4ce84c9a1cf7d5933fc75df090cafc143d7fc70310750691c4f28740f827f5cd",
+            "schema_version": 2,
+            "sha256": "4ce84c9a1cf7d5933fc75df090cafc143d7fc70310750691c4f28740f827f5cd",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        }
+      },
+      "source_Train": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 1929,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/b3/b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+          "schema_version": 2,
+          "sha256": "b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members": 654,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 118559,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/3e/3e01a10982a41d89d522a4a4dd6aec2c1097f536865df3be383a08a5332d58ff",
+            "schema_version": 2,
+            "sha256": "3e01a10982a41d89d522a4a4dd6aec2c1097f536865df3be383a08a5332d58ff",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 28823756,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/60/6040e5241f68e49830f79bf443b341c5667efa3921397cedff653cd1c818e4d2",
+            "schema_version": 2,
+            "sha256": "6040e5241f68e49830f79bf443b341c5667efa3921397cedff653cd1c818e4d2",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "source_Train_members_reused": 654,
+    "source_files_deleted": false,
+    "validity": "valid_closed_composite_primary"
+  },
+  "closed_unit": "MainPID=0\nActiveState=inactive\n",
+  "control": {
+    "control_commit": "394461b71fab4c55742e8a5d10bc8041d39fa545",
+    "request_sha256": "96ce93710600404fa333675e66343fbeb473d50254eecaa99afec54f7e581ca9",
+    "unit": "tl-Elder-inhibition-ClassicNs-Both-complete-recognition-primary-20261203-r4",
+    "state": "MainPID=299873\nActiveState=active\nSubState=running\nInvocationID=c9d0d42fcc4d4eb29c11ec7ac2653a82\n"
+  },
+  "source_Train_members_reused": 654,
+  "new_members": 154,
+  "actual_recognition_observations": 16,
+  "independent_reader_dispatched": {
+    "control_commit": "f65e9726294d622e83a609c0092a82c71f157692",
+    "request_sha256": "4347142da361b89b0fbaff06f51981e14bce5975ea10eef028be1d406eaecbca",
+    "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+    "state": "MainPID=2791592\nActiveState=active\nSubState=running\nInvocationID=e2b5993211f341e3966cb65ed97f5804\n"
+  },
+  "independent_reader_complete": true,
+  "new_Native_calls": 0,
+  "source_files_deleted": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "independent_reader_receipt": {
+    "actual_closed_readback": {
+      "terminal.json": {
+        "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "cache_files": 186,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 6481,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/51/51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+          "schema_version": 2,
+          "sha256": "51574498f9e828c2480b4e5bd0ff468875ed1bd90bdd64a720e1f4063bf25986",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "complete_observations": 16,
+        "execution": "completed",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2051,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/6a/6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+            "schema_version": 2,
+            "sha256": "6ad84d7523d9b93da3cc8552d6fccd1babc15ed0ae6f607419f02ce3f27ac7a2",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 16468,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/9a/9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+            "schema_version": 2,
+            "sha256": "9ac2301c43fd189d086e76a20ff5f0dbe8324492dd2ef25e83e40b8418f0d9d6",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "restored_members": 154,
+        "scientific_verdict": null,
+        "validity": "valid",
+        "visual_review_complete": false
+      },
+      "progress.json": {
+        "observations": 16,
+        "phase": "render-lt_potential"
+      },
+      "cache-readback.json": {
+        "bytes": 44680048,
+        "files": 186,
+        "two_complete_stable_readbacks": true
+      },
+      "owner.json": {
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "pid": 2791592,
+        "start_ticks": "331699252",
+        "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1"
+      },
+      "unit": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+    },
+    "control": {
+      "control_commit": "f65e9726294d622e83a609c0092a82c71f157692",
+      "request_sha256": "4347142da361b89b0fbaff06f51981e14bce5975ea10eef028be1d406eaecbca",
+      "unit": "tl-Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+      "state": "MainPID=2791592\nActiveState=active\nSubState=running\nInvocationID=e2b5993211f341e3966cb65ed97f5804\n"
+    },
+    "selected_visual_QA": [
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "lt_potential",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/lt_potential/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 108290,
+            "sha256": "c0eb48421d1ff4c324d13870038095299bf6dd2939141529f9f724c848a22827"
+          }
+        ]
+      },
+      {
+        "job": "Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1",
+        "case": "classic-ns-gen-both-frozen-test",
+        "channel": "soma",
+        "response": "FN",
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "selected": [
+          {
+            "view": "positive_full_view",
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-ClassicNs-Both-independent16-gallery32-20261203-r1/soma/classic-ns-gen-both-frozen-test-0-positive-full.png",
+            "size": 183843,
+            "sha256": "86129a954fb8ac5645eac3a01ac4f365542b07276b963cff4ca9a91948d8eb88"
+          }
+        ]
+      }
+    ]
+  },
+  "selected_visual_QA_complete": true,
+  "selected_visual_QA_png_count": 2,
+  "all_images_reviewed": false
+}

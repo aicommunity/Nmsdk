@@ -1,0 +1,180 @@
+{
+  "kind": "timelearner_native_legacy_compatibility_and_clock16_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-02T09:41:29.134020+00:00",
+  "declaration": {
+    "request": {
+      "kind": "timelearner_prebuilt_native_gate_cohort",
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "job_id": "Jump12-native-compatibility-clock16-20261202",
+      "unit": "timelearner-Jump12-native-compatibility-clock16-20261202",
+      "actor": "/home/user/Nmsdk-experiments/operators/runtime-transition-policy-adadefa6c125-20261202",
+      "actor_commit": "adadefa6c12528aa49e271435c392a5db3d4ede6",
+      "source_root": "/home/user/Nmsdk-operators/terminal-C0-fixture120-Pulse0d-20261202",
+      "runtime": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/test-runtime.json",
+        "sha256": "e6827c8d6ba024eac72f3a2dd34fe30b4b9b7ce97eb07d6be3e74da962048b09",
+        "size": 12759
+      },
+      "cmake_cache": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+      "cmake_cache_record": {
+        "path": "/home/user/Nmsdk-builds/Jump12-C0-terminal-fixture120-sdk-20261202/fixture/build/CMakeCache.txt",
+        "sha256": "65bb7f7b26475e3c257ac6c3f421af37467b1ba01da40d13dd7fc8491d31fe88",
+        "size": 78421
+      },
+      "concurrency": 4,
+      "controller_memory_bytes": 2147483648,
+      "worker_memory_bytes": 536870912,
+      "native_memory_bytes": 2684354560,
+      "maximum_output_bytes": 4294967296,
+      "minimum_free_bytes": 34359738368,
+      "native_wall_seconds": 7200,
+      "maximum_campaign_seconds": 10800,
+      "worker_sha256": "f56ba72e7227c19b3628925b9dae1333fc3baf3e0ea8f1d4baa44da67e8dc94d",
+      "groups": {
+        "legacy_burst_2000": {
+          "expected_test_ids": [
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/0",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/1",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/2",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/3"
+          ]
+        },
+        "legacy_burst_20000": {
+          "expected_test_ids": [
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/4",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/5",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/6",
+            "TopologiesModesRates/NativeControllerCompatibility.NativeBurstObservationsAndDecisions/7"
+          ]
+        },
+        "live_rebuild": {
+          "expected_test_ids": [
+            "ModesRates/NativeLiveRebuildInitialization.ColdResetReplacementCalculatesRealInput/0",
+            "ModesRates/NativeLiveRebuildInitialization.ColdResetReplacementCalculatesRealInput/1",
+            "ModesRates/NativeLiveRebuildInitialization.ColdResetReplacementCalculatesRealInput/2",
+            "ModesRates/NativeLiveRebuildInitialization.ColdResetReplacementCalculatesRealInput/3"
+          ]
+        },
+        "clock_modes": {
+          "expected_test_ids": [
+            "TopologiesClockModes/NativeLiveRebuildFrequency.EnvironmentModeAppliesToReplacementSubtree/0",
+            "TopologiesClockModes/NativeLiveRebuildFrequency.EnvironmentModeAppliesToReplacementSubtree/1",
+            "TopologiesClockModes/NativeLiveRebuildFrequency.EnvironmentModeAppliesToReplacementSubtree/2",
+            "TopologiesClockModes/NativeLiveRebuildFrequency.EnvironmentModeAppliesToReplacementSubtree/3"
+          ]
+        }
+      },
+      "selected_test_count": 16,
+      "overlap_with_algorithm836": 0,
+      "selection_source_files": {
+        "Tests/Integration/Libraries/Test_PulseLib_ControllerCompatibility.cpp": {
+          "root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "parameterized_definitions": 3
+        }
+      },
+      "excluded_corpus_dependent_PostTune": true,
+      "full_plan_matrix_accepted": false,
+      "new_scientific_Train": false,
+      "source_variant_AB_comparison": false,
+      "legacy_baseline_output_not_supplied": true
+    },
+    "launch": {
+      "control_commit": "6776a6d1ecf17acafa54146442875b2d39bf65c4",
+      "request_sha256": "d23d4b1e19aa95e8cb441317a1b88a32f38b40c69ef0a64631d05e57d53fe86f",
+      "unit": "timelearner-Jump12-native-compatibility-clock16-20261202",
+      "state": "MainPID=3713694\nActiveState=active\nSubState=running\nInvocationID=6f89b7556fa64008a4885bcdd51aab86\n"
+    }
+  },
+  "acceptance": {
+    "UTC": "2026-12-02T09:34:43.470621+00:00",
+    "request": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-native-compatibility-clock16-20261202/request.json",
+      "sha256": "d23d4b1e19aa95e8cb441317a1b88a32f38b40c69ef0a64631d05e57d53fe86f",
+      "size": 3912
+    },
+    "terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-compatibility-clock16-20261202/terminal.json",
+      "sha256": "db4d5a01388bfef94084d428114efd4a5e4f9081cf760ffa76075b4c394bb898",
+      "size": 3328
+    },
+    "tests": 16,
+    "groups": [
+      {
+        "group": "legacy_burst_2000",
+        "junit": {
+          "expected": 4,
+          "observed": 4,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "e929e8d18474c4b2b6c04607aa9189f3ae136945f723f184685c93756d6cfa70"
+        },
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-compatibility-clock16-20261202/legacy_burst_2000/gate/native.xml",
+          "sha256": "e929e8d18474c4b2b6c04607aa9189f3ae136945f723f184685c93756d6cfa70",
+          "size": 2115
+        },
+        "all_groups_closed": true,
+        "bound_kernel_limits_verified": true
+      },
+      {
+        "group": "legacy_burst_20000",
+        "junit": {
+          "expected": 4,
+          "observed": 4,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "87f7ef3ea21fff2be3366c7b93294870e392429e5cf1892de59eb35f754d4089"
+        },
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-compatibility-clock16-20261202/legacy_burst_20000/gate/native.xml",
+          "sha256": "87f7ef3ea21fff2be3366c7b93294870e392429e5cf1892de59eb35f754d4089",
+          "size": 2119
+        },
+        "all_groups_closed": true,
+        "bound_kernel_limits_verified": true
+      },
+      {
+        "group": "clock_modes",
+        "junit": {
+          "expected": 4,
+          "observed": 4,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "9970a983fc214e59700ba858cab11464787ae7e0dccd8bf9f07e413d221fe630"
+        },
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-compatibility-clock16-20261202/clock_modes/gate/native.xml",
+          "sha256": "9970a983fc214e59700ba858cab11464787ae7e0dccd8bf9f07e413d221fe630",
+          "size": 1940
+        },
+        "all_groups_closed": true,
+        "bound_kernel_limits_verified": true
+      },
+      {
+        "group": "live_rebuild",
+        "junit": {
+          "expected": 4,
+          "observed": 4,
+          "failed_test_ids": [],
+          "assertion_status": "passed",
+          "sha256": "382c0de0f7536ccee169ec027f05793afb319fd739dd46d44d1f70ca23a77640"
+        },
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-native-compatibility-clock16-20261202/live_rebuild/gate/native.xml",
+          "sha256": "382c0de0f7536ccee169ec027f05793afb319fd739dd46d44d1f70ca23a77640",
+          "size": 1893
+        },
+        "all_groups_closed": true,
+        "bound_kernel_limits_verified": true
+      }
+    ],
+    "source_variant_AB_comparison": false,
+    "legacy_baseline_output_not_supplied": true,
+    "whole_plan_phase_accepted": false
+  },
+  "source_variant_AB_comparison": false,
+  "legacy_baseline_output_not_supplied": true,
+  "whole_phase6_accepted": false
+}

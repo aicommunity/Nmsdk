@@ -1,0 +1,133 @@
+{
+  "kind": "timelearner_Branch_Rs_COn_existing_report_independent_restoration_and_selected_QA",
+  "schema_version": 1,
+  "UTC": "2026-12-04T18:21:06.090036+00:00",
+  "prior_source": "RsCapacitanceExistingScientificCredit-20261204.json",
+  "closed_reader_unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "reader_launch": {
+    "control_commit": "8e6bbb1d731092d099e5c4f6faa6cafab748b08a",
+    "request_sha256": "e63ea391616928f5ce35eeb59047caf4fb0a68df26af932bfbf4a480c91ba7c2",
+    "unit": "tl-Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2",
+    "state": "MainPID=3479844\nActiveState=active\nSubState=running\nInvocationID=45c50d888cd140fe961df0587e4e3971\n"
+  },
+  "actual_reader": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2",
+    "catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2.json",
+      "sha256": "fe8059304604e1493edc2f7ef0340b681832982e00b6facacf2bffe4f196231c",
+      "size": 1812
+    },
+    "execution": "completed",
+    "figure_manifests": [
+      {
+        "channel": "soma",
+        "figures": 24,
+        "file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r1/restored/report/figures/manifest.json",
+          "sha256": "f67890e62a8fc81f4f9d53594fb61313f319a4b65dda6fd75c1cfefa967b1f2a",
+          "size": 83544
+        }
+      },
+      {
+        "channel": "lt_potential",
+        "figures": 8,
+        "file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r1/restored/report/LT-branch-rs-con-baseline.json",
+          "sha256": "8ab1c58791e3c53766d2b6626a9dadd9ef1665fccfec4da4216b63cda7116957",
+          "size": 26048
+        },
+        "phase": "baseline"
+      },
+      {
+        "channel": "lt_potential",
+        "figures": 8,
+        "file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r1/restored/report/LT-branch-rs-con-confirmation.json",
+          "sha256": "580126405b6653c35f97cabcfeedd79766c51ad40362bba4400fbf6d1abc931b",
+          "size": 43911
+        },
+        "phase": "confirmation"
+      },
+      {
+        "channel": "lt_potential",
+        "figures": 8,
+        "file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r1/restored/report/LT-branch-rs-con-frozen-test.json",
+          "sha256": "1630d6e1f01f649e9ebf5d57aa5affaf7e1d1f30be33ba78f9f11711aeb5c2cd",
+          "size": 43903
+        },
+        "phase": "frozen-test"
+      }
+    ],
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "receipt": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2/cache.json",
+      "sha256": "7cf1d7834f0fa4ab0427eadf2423a4c5481a65785779fe1fd1bea2e6d794e309",
+      "size": 113155
+    },
+    "restoration": {
+      "archive_members_verified": 407,
+      "kind": "independent_closed_restoration_full_rehash",
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "validity": "valid_independent_restored_report_and_complete_cache",
+    "visual_QA_complete": false
+  },
+  "selected_images": [
+    {
+      "response": "TP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2/report/figures/branch-rs-con-frozen-test-0-positive-full.png",
+      "size": 101673,
+      "sha256": "52dde169b601ecde5ff9a9d1391db0388165b480b93dce10e46b3985feba6294",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-con-selected-qa-a1\\TP.png",
+      "copy_matches_verified_cache": true
+    },
+    {
+      "response": "FP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2/report/figures/branch-rs-con-frozen-test-1-positive-full.png",
+      "size": 102082,
+      "sha256": "e4da89004a6ecc153b54e9816ccb799b650e52664f2791c7c7a58d598bd51a2f",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-con-selected-qa-a1\\FP.png",
+      "copy_matches_verified_cache": true
+    },
+    {
+      "response": "TN",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2/report/figures/branch-rs-con-frozen-test-3-positive-full.png",
+      "size": 99105,
+      "sha256": "ab8aaf89d3ef25a532eb783cb82407e4770e1ddb6b6f654f1b366498fd3e126e",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-con-selected-qa-a1\\TN.png",
+      "copy_matches_verified_cache": true
+    },
+    {
+      "response": "TP_LT_detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-BranchRs-COn-407-independent-report-cache-20261204-r2/report/LT-branch-rs-con-frozen-test/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00187-detail.png",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-con-selected-qa-a1\\TP_LT_detail.png",
+      "size": 179934,
+      "sha256": "c0c4a4fc5d353c67060a1d125403b499c380fe74be08773f0937c152fb640ca8",
+      "copy_matches_verified_cache": true
+    }
+  ],
+  "selected_images_viewed": 4,
+  "all_images_manually_viewed": false,
+  "review": {
+    "legible_axes": true,
+    "whole_windows_and_actual_inputs": true,
+    "source_native_LT_threshold_and_events_visible": true,
+    "LT_native_samples_visible": true,
+    "negative_recovery_retained_in_full_views": true,
+    "historical_TP_label_is_coarse_window_classification": true,
+    "target_spike_relative_onset_seconds": 0.0835,
+    "target_spike_before_last_impulse_seconds": 0.3965,
+    "scientific_user_working_criterion_met": false,
+    "reason": "Original1TP/6FP/1TN fails minimum two TN and output is premature for whole-pattern interpretation. Historical titles are retained; future text must state this limitation."
+  },
+  "same_recognition_revision_as_retained_Fast3": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+  "distinct_or_independent_cold_training_not_claimed": true,
+  "preserved_r1_refusal": "All407 archive members were restored; postprocessing incorrectly expected two uniform manifests. Actual historical layout verified as one24-Soma manifest and three8-LT phase documents. R2 reused and rehashed407 files before and after cache publication; no restoration or model run repeated.",
+  "source_Train_SDK_full_publication_reconciliation_still_required": true,
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false
+}

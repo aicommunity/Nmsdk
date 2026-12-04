@@ -1,0 +1,71 @@
+{
+  "kind": "timelearner_corrected_Classic_Rs_frozen_evaluation_launch",
+  "schema_version": 1,
+  "UTC": "2026-12-04T10:55:46.077594+00:00",
+  "job": "M40-corrected-ClassicRs-legacy-frozen8-20261204-r1",
+  "launch": {
+    "control_commit": "f0f679fccda845baa6fb3b576e7e238df768ccf7",
+    "request_sha256": "a91950943cb5fc2e92b599c4d9069c65ddd746c806e3c296cbf2fc76bd38cd63",
+    "unit": "tl-M40-corrected-ClassicRs-legacy-frozen8-20261204-r1",
+    "state": "MainPID=3805894\nActiveState=active\nSubState=running\nInvocationID=876c5935c0a440f7b146567e266dac76\n"
+  },
+  "actual_native_readback": {
+    "UTC": "2026-12-04T10:55:00.259490+00:00",
+    "unit": "MainPID=3805894\nActiveState=active\n",
+    "files": [
+      "owner.json",
+      "reservations.json",
+      "worker.log"
+    ],
+    "groups": {
+      "baseline": {
+        "execution": "running",
+        "all_processes_closed": false,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "7adcd18278bc4276eca1b23874b25ce4b06b1788649534146a4b0031b69480e3",
+          "unit": "timelearner-40d30ed0-c8e4-4ef6-aa1f-64a9ab39e130.service",
+          "invocation_id": "c2bad0b7d8bc49d697a452eb908bb759",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-40d30ed0-c8e4-4ef6-aa1f-64a9ab39e130.service",
+          "initial_main_pid": 3806327,
+          "initial_start_ticks": "545687333",
+          "sha256": "c21ad0315ab1ab11582aa254fef37f766074cb6ff75cef80739af5749e2a1846"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "3806327",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-40d30ed0-c8e4-4ef6-aa1f-64a9ab39e130.service",
+          "MemoryMax": "4294967296",
+          "TasksMax": "64",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt 40d30ed0-c8e4-4ef6-aa1f-64a9ab39e130",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "InvocationID": "c2bad0b7d8bc49d697a452eb908bb759"
+        },
+        "memory_max": 4294967296,
+        "tasks_max": 64,
+        "scientific_verdict": null
+      }
+    }
+  },
+  "declared_phases": [
+    "baseline8",
+    "actual_threshold_confirmation8_if_candidate",
+    "separate_Test8"
+  ],
+  "new_Train": false,
+  "source_training_outcome": "legacy_uncertified",
+  "home_free_bytes_before_launch": 37887176704,
+  "minimum_primary_free_bytes": 34359738368,
+  "maximum_new_primary_bytes": 2147483648,
+  "source": "CorrectedClassicLegacyTrainClosed-20261204.json"
+}

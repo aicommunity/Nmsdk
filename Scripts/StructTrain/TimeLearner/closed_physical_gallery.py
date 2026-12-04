@@ -19,9 +19,9 @@ from .runtime import file_record
 
 
 def _write(path, value):
-    with Path(path).open('x', encoding='utf-8') as stream:
-        json.dump(value, stream, ensure_ascii=False, indent=2, allow_nan=False)
-        stream.write('\n')
+    from .generated_metadata import write_json_record
+    path=Path(path)
+    write_json_record(path,value,output_root=path.parent)
 
 
 def _identifier(value):
@@ -37,9 +37,12 @@ def validate_plan(plan):
     require(type(cases) is list and 0 < len(cases) <= 256, 'closed_gallery_case_count')
     names = set()
     for case in cases:
-        require(type(case) is dict and set(case) == {'id', 'scale_group', 'title_mode',
-                'native_directory', 'bundle', 'primary', 'primary_member_prefix', 'source_catalog'},
+        required={'id', 'scale_group', 'title_mode', 'native_directory', 'bundle', 'primary', 'primary_member_prefix', 'source_catalog'}
+        require(type(case) is dict and set(case) in (required,required|{'context_title'}),
                 'closed_gallery_case_schema')
+        if 'context_title' in case:
+            require(type(case['context_title']) is str and 0<len(case['context_title'])<=240,
+                    'closed_gallery_context_title')
         require(_identifier(case['id']) and case['id'] not in names,
                 'closed_gallery_duplicate_or_invalid_case_id')
         names.add(case['id'])
@@ -130,10 +133,12 @@ def prepare(plan_path, output):
                         'closed_gallery_fourth_title_requires_M4')
                 title = ('Четвёртый импульс '+
                          format(observation['relative_stimulus_times'][3]*1000, '.8g')+' мс · '+title)
+            if 'context_title' in case:
+                title=case['context_title']+'\n'+title
             name = case['id']+'-'+str(index)+'.json'
             target = output/'primary'/name
-            shutil.copyfile(source, target)
-            copied = file_record(target)
+            from .generated_metadata import _write_new_encoded_json_record
+            copied = _write_new_encoded_json_record(target,source.read_bytes(),output_root=target.parent)['file']
             require((copied['size'], copied['sha256']) == (record['size'], record['sha256']),
                     'closed_gallery_observation_copy_changed')
             records.append(dict(id=case['id']+'-'+str(index), case_id=case['scale_group'], title=title,

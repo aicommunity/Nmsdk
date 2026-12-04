@@ -1,0 +1,47 @@
+{
+  "kind": "timelearner_Windows8_14_released_for_other_research",
+  "schema_version": 1,
+  "UTC": "2026-12-04T13:16:23.587628+00:00",
+  "user_instruction": "Windows .8 and .14 are allocated to another parallel study; disks and retained data stay accessible.",
+  "compute_workers": [
+    "Elder",
+    "M40",
+    "Jump12",
+    "Worker4"
+  ],
+  "archive_only_workers": [
+    "Win14",
+    "Win8"
+  ],
+  "release_verified": true,
+  "native_processes": 0,
+  "build_processes": 0,
+  "live_recorded_controllers": 0,
+  "scheduled_task_XML_inventory": [
+    {
+      "ip": "14",
+      "readback": {
+        "tasks": 362,
+        "running": [],
+        "with_triggers": []
+      }
+    },
+    {
+      "ip": "8",
+      "readback": {
+        "tasks": 162,
+        "running": [],
+        "with_triggers": []
+      }
+    }
+  ],
+  "future_or_event_TimeLearner_triggers": 0,
+  "scheduled_tasks_disabled_or_deleted": 0,
+  "processes_terminated": 0,
+  "data_or_sources_modified_on_released_hosts": false,
+  "read_only_fleet_snapshot_UTC": "2026-12-04T13:13:55.192738+00:00",
+  "default_fleet_excludes_released_hosts": true,
+  "new_Train_Test_build_render_audit_on_released_hosts_authorized": false,
+  "data_read_from_remaining_workers_allowed": true,
+  "scientific_verdict": null
+}

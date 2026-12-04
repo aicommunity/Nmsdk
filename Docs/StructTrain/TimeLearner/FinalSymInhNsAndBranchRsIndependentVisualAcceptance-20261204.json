@@ -1,0 +1,535 @@
+{
+  "kind": "timelearner_SymInh_Classic_Ns_and_Branch_Rs_archives_independent_metrics_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T20:03:54.678669+00:00",
+  "cases": [
+    {
+      "case_id": "BranchRs-SymInh",
+      "primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 27034,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/37/37244379219da258c510074ecb91c756df080e3ff0e9fb804aead3531f7935b6",
+          "schema_version": 1,
+          "sha256": "37244379219da258c510074ecb91c756df080e3ff0e9fb804aead3531f7935b6"
+        },
+        "compressed_bytes": 49218364,
+        "execution": "completed",
+        "expanded_bytes": 515554606,
+        "independent_restoration_complete": false,
+        "members": 1597,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/Jump12-final-BranchRs-SymInh-DATA4-recognition-primary-20261204.json",
+          "sha256": "37244379219da258c510074ecb91c756df080e3ff0e9fb804aead3531f7935b6",
+          "size": 27034
+        },
+        "new_Train": false,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 308340,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/4d/4ddafaa19bdfc07c488994a09b303a77c3dab18bc94540bb82cca98bfe8725f1",
+            "schema_version": 2,
+            "sha256": "4ddafaa19bdfc07c488994a09b303a77c3dab18bc94540bb82cca98bfe8725f1",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 49218364,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/27/27ee6cd6f6ac154991da18b54b4e292c8b6cf7f0b00cc9d7314a2ea820b9fcdc",
+            "schema_version": 2,
+            "sha256": "27ee6cd6f6ac154991da18b54b4e292c8b6cf7f0b00cc9d7314a2ea820b9fcdc",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "scientific_verdict": null,
+        "validity": "valid_complete_matched_physical_primary"
+      },
+      "independent_reader_terminal": {
+        "execution": "completed",
+        "figures": 48,
+        "new_Native_calls": 0,
+        "observations": 24,
+        "receipt": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 21930,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/f2/f2915bb9e09cdc67bd067ea89953d366e55f90bdf14a95fbfe57e69a2922f558",
+          "schema_version": 2,
+          "sha256": "f2915bb9e09cdc67bd067ea89953d366e55f90bdf14a95fbfe57e69a2922f558",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "scientific_verdict": null,
+        "validity": "complete_independent_primary_reader_and_figures",
+        "visually_reviewed": false
+      },
+      "independent_receipt": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/receipt.json",
+        "size": 21930,
+        "sha256": "f2915bb9e09cdc67bd067ea89953d366e55f90bdf14a95fbfe57e69a2922f558"
+      },
+      "restored_members": 1597,
+      "restored_expanded_bytes": 515554606,
+      "all_primary_bytes_restored": true,
+      "all_24_observation_metrics_equal": true,
+      "figure_sets": 48,
+      "report_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2",
+      "cache_receipt": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/cache.json",
+        "sha256": "69792c7040c1186ce0f5f6efab23dc9032d7933a101475f8a81d323da6750e28",
+        "size": 95649
+      },
+      "all_report_local_links_checked": true,
+      "training_source_binding": {
+        "completed_boundary": false,
+        "full_training_audit_recomputed_here": false,
+        "model_archive_member": "original-training-output/train/native/train_physical_model_data.json",
+        "original_process_ownership_reattested": false,
+        "original_training_outcome": "budget_exhausted",
+        "physical_audit": {
+          "branch": true,
+          "calibration_confirmed": false,
+          "data_only": true,
+          "effective_threshold": 100.0,
+          "evaluation_verdict": null,
+          "explicit_conversion_data": false,
+          "frequency_hz": 2000.0,
+          "kind": "physical_model_data_audit",
+          "model_revision": "24b90f441aa5e47437ee88ed86b867729be94b414e280734f4c15efb6735aef4",
+          "native_conversion_verified": false,
+          "native_import_verified": false,
+          "pattern_size": 4,
+          "schema_version": 1,
+          "source_training_evidence_checked": false,
+          "threshold_classes": [
+            "TLAdditionalSymInhC1e9F2000_LTZone"
+          ],
+          "threshold_path": "$.LTZone",
+          "training_certificate_transferred": false
+        },
+        "prior_full_training_reader_bytes_bound": true,
+        "role": "native_service",
+        "source_Train_repeated": false,
+        "source_layout": "native_physical_DATA4",
+        "source_model_revision": "24b90f441aa5e47437ee88ed86b867729be94b414e280734f4c15efb6735aef4",
+        "training_certificate_transferred": false
+      },
+      "negative_source_controls": {
+        "checks": {
+          "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+          "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+        },
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "new_Train": false
+      },
+      "closed_restoration_readback": {
+        "restoration": {
+          "archive_members_verified": 1597,
+          "kind": "complete_existing_restoration_rehashed",
+          "restoration_repeated": false,
+          "restored": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-independent-reader/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r1/restored",
+          "scientific_verdict": null,
+          "source_archive_modified": false
+        },
+        "strict_reads": [
+          {
+            "attempt": 1,
+            "strict_capture_complete": true
+          },
+          {
+            "attempt": 2,
+            "strict_capture_complete": true
+          }
+        ]
+      },
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "target_latency_from_last_input_ms": -385.5,
+      "user_minimum_TP1_TN2": false,
+      "whole_pattern_detection_proven": false,
+      "training_convergence_certified": false,
+      "selected_visual_review": [
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-syminh-selected-qa-a1\\soma-TP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/soma/test-phasea-row-0-positive-full.png",
+          "bytes": 98066,
+          "sha256": "a8160e8a58809adf0c302ae62cdc3726c27f36cd46d2cfdcfa47f49964c6cabf",
+          "trial_id": "Jump12-final-BranchRs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-0",
+          "response": "TP",
+          "channel_source": "soma",
+          "relative_spike_times": [
+            0.0945
+          ],
+          "relative_input_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-syminh-selected-qa-a1\\soma-FP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/soma/test-phasea-row-1-positive-full.png",
+          "bytes": 94446,
+          "sha256": "8268a55df12eed1bb27347f84a574e72f67200fbbe4245053616a24833dfb79d",
+          "trial_id": "Jump12-final-BranchRs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-1",
+          "response": "FP",
+          "channel_source": "soma",
+          "relative_spike_times": [
+            0.49449999999999994
+          ],
+          "relative_input_times": [
+            0.0,
+            0.2400000000000002,
+            0.3999999999999999,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-syminh-selected-qa-a1\\soma-TN.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/soma/test-phasea-row-3-positive-full.png",
+          "bytes": 92611,
+          "sha256": "357364bfa3daed4c0fe5da575eb0d19cbba6733b6d67d58ad77c9259bdca4418",
+          "trial_id": "Jump12-final-BranchRs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-3",
+          "response": "TN",
+          "channel_source": "soma",
+          "relative_spike_times": [],
+          "relative_input_times": [
+            0.0,
+            0.16000000000000014,
+            0.3200000000000003,
+            0.4800000000000004
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-branch-rs-syminh-selected-qa-a1\\lt-TP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-final-BranchRs-SymInh-DATA4-independent24-gallery48-20261204-r2/lt/test-phasea-row-0.png",
+          "bytes": 112661,
+          "sha256": "bc6c1dc8e4283d657b416c7730de47d9ecd32abd9ca613209f7c4d07adc614c4",
+          "trial_id": "Jump12-final-BranchRs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-0",
+          "response": "TP",
+          "channel_source": "lt_potential",
+          "relative_spike_times": [
+            0.0945
+          ],
+          "relative_input_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": null
+        }
+      ],
+      "manual_review_of_all_figures": false,
+      "remaining": [
+        "Original M40 Train Console/SDK byte publication remains a separate dependency."
+      ]
+    },
+    {
+      "case_id": "ClassicNs-SymInh",
+      "primary_archive": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 26926,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/f8/f8414ae45d25f4fc07a53cbd643006d43ecdf42d9c6588b7446a7ab6f25e2546",
+          "schema_version": 1,
+          "sha256": "f8414ae45d25f4fc07a53cbd643006d43ecdf42d9c6588b7446a7ab6f25e2546"
+        },
+        "compressed_bytes": 107365808,
+        "execution": "completed",
+        "expanded_bytes": 1665750825,
+        "independent_restoration_complete": false,
+        "members": 2501,
+        "named_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/Jump12-final-ClassicNs-SymInh-DATA4-recognition-primary-20261204.json",
+          "sha256": "f8414ae45d25f4fc07a53cbd643006d43ecdf42d9c6588b7446a7ab6f25e2546",
+          "size": 26926
+        },
+        "new_Train": false,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 484480,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/40/4057007b3a0e51c054704cacb31919c7fa5f7c501d6a88e48a6e9ca40bf6a879",
+            "schema_version": 2,
+            "sha256": "4057007b3a0e51c054704cacb31919c7fa5f7c501d6a88e48a6e9ca40bf6a879",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 107365808,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/bc/bc0b923527e9439db250665b84446cefc6a82b035d22e8c8e9972ebdef283095",
+            "schema_version": 2,
+            "sha256": "bc0b923527e9439db250665b84446cefc6a82b035d22e8c8e9972ebdef283095",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "scientific_verdict": null,
+        "validity": "valid_complete_matched_physical_primary"
+      },
+      "independent_reader_terminal": {
+        "execution": "completed",
+        "figures": 48,
+        "new_Native_calls": 0,
+        "observations": 24,
+        "receipt": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 21833,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/81/81409ded0116b6f0ccaf1954b72d716f5f0b76687c464a71787575cfb5d29e25",
+          "schema_version": 2,
+          "sha256": "81409ded0116b6f0ccaf1954b72d716f5f0b76687c464a71787575cfb5d29e25",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "scientific_verdict": null,
+        "validity": "complete_independent_primary_reader_and_figures",
+        "visually_reviewed": false
+      },
+      "independent_receipt": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/receipt.json",
+        "size": 21833,
+        "sha256": "81409ded0116b6f0ccaf1954b72d716f5f0b76687c464a71787575cfb5d29e25"
+      },
+      "restored_members": 2501,
+      "restored_expanded_bytes": 1665750825,
+      "all_primary_bytes_restored": true,
+      "all_24_observation_metrics_equal": true,
+      "figure_sets": 48,
+      "report_cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1",
+      "cache_receipt": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/cache.json",
+        "sha256": "16cb5b9bfce3cbe805e91890326646de969259d174d6315f956214638f004484",
+        "size": 95691
+      },
+      "all_report_local_links_checked": true,
+      "training_source_binding": {
+        "completed_boundary": false,
+        "full_training_audit_recomputed_here": false,
+        "model_archive_member": "original-training-output/train/native/train_physical_model_data.json",
+        "original_process_ownership_reattested": false,
+        "original_training_outcome": "budget_exhausted",
+        "physical_audit": {
+          "branch": false,
+          "calibration_confirmed": false,
+          "data_only": true,
+          "effective_threshold": 100.0,
+          "evaluation_verdict": null,
+          "explicit_conversion_data": false,
+          "frequency_hz": 2000.0,
+          "kind": "physical_model_data_audit",
+          "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+          "native_conversion_verified": false,
+          "native_import_verified": false,
+          "pattern_size": 4,
+          "schema_version": 1,
+          "source_training_evidence_checked": false,
+          "threshold_classes": [
+            "TLAdditionalSymInhC1e9F2000_LTZone"
+          ],
+          "threshold_path": "$.LTZone",
+          "training_certificate_transferred": false
+        },
+        "prior_full_training_reader_bytes_bound": true,
+        "role": "native_service",
+        "source_Train_repeated": false,
+        "source_layout": "native_physical_DATA4",
+        "source_model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+        "training_certificate_transferred": false
+      },
+      "negative_source_controls": {
+        "checks": {
+          "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+          "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+        },
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "new_Train": false
+      },
+      "closed_restoration_readback": {
+        "restoration": {
+          "archive_members_verified": 2501,
+          "archive_sha256": "bc0b923527e9439db250665b84446cefc6a82b035d22e8c8e9972ebdef283095",
+          "compatibility": "retain-regular-glog-aliases-v1",
+          "kind": "timelearner_native_bundle_restoration",
+          "native_execution_attested": false,
+          "omitted_redundant_aliases": [],
+          "retained_regular_files": 2501,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "source_archive_modified": false
+        },
+        "strict_reads": [
+          {
+            "attempt": 1,
+            "strict_capture_complete": true
+          },
+          {
+            "attempt": 2,
+            "strict_capture_complete": true
+          }
+        ]
+      },
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_latency_from_last_input_ms": -226.5,
+      "user_minimum_TP1_TN2": true,
+      "whole_pattern_detection_proven": false,
+      "training_convergence_certified": false,
+      "selected_visual_review": [
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-classic-ns-syminh-selected-qa-a1\\soma-TP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/soma/test-phasea-row-0-positive-full.png",
+          "bytes": 183727,
+          "sha256": "d44129d18de5ac8db73a286dd12a8a903caffd6ea36996cc0a9e868e8d4c8570",
+          "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-0",
+          "response": "TP",
+          "channel_source": "soma",
+          "relative_spike_times": [
+            0.2535
+          ],
+          "relative_input_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-classic-ns-syminh-selected-qa-a1\\soma-FP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/soma/test-phasea-row-2-positive-full.png",
+          "bytes": 177683,
+          "sha256": "021c429b4ffdada40605edeea9964e7c83b9d76531149fdee0a4c71c83789eae",
+          "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-2",
+          "response": "FP",
+          "channel_source": "soma",
+          "relative_spike_times": [
+            0.4894999999999996
+          ],
+          "relative_input_times": [
+            0.0,
+            0.16000000000000014,
+            0.2400000000000002,
+            0.47999999999999954
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-classic-ns-syminh-selected-qa-a1\\soma-TN.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/soma/test-phasea-row-1-positive-full.png",
+          "bytes": 179220,
+          "sha256": "c84286138e14c111f4a2c62af75d4ce808df405735847afccea7fa06f89da304",
+          "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-1",
+          "response": "TN",
+          "channel_source": "soma",
+          "relative_spike_times": [],
+          "relative_input_times": [
+            0.0,
+            0.2400000000000002,
+            0.3999999999999999,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": true
+        },
+        {
+          "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-04-classic-ns-syminh-selected-qa-a1\\lt-TP.png",
+          "cache_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-SymInh-DATA4-independent24-gallery48-20261204-r1/lt/test-phasea-row-0.png",
+          "bytes": 117915,
+          "sha256": "9c28d3af16de28afc179ae1304850f2ed68016213253fb2e797b6484fbba5359",
+          "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-0",
+          "response": "TP",
+          "channel_source": "lt_potential",
+          "relative_spike_times": [
+            0.2535
+          ],
+          "relative_input_times": [
+            0.0,
+            0.08,
+            0.24,
+            0.48
+          ],
+          "full_observation_window": true,
+          "heading_readable": true,
+          "input_overlay_readable": true,
+          "amplitude_and_time_scale_readable": true,
+          "all_recorded_Soma_channels_shown": null
+        }
+      ],
+      "manual_review_of_all_figures": false,
+      "remaining": [
+        "Original M40 Train Console/SDK byte publication remains a separate dependency."
+      ]
+    }
+  ],
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "all_required_visualizations_generated": true,
+  "selected_PNGs_actually_viewed": 8,
+  "scientific_scope": "Historical Same-Matrix, frozen reset-per-trial,2s windows. Early target events are explicitly retained; no independent holdout or Exact claim.",
+  "whole_plan_complete": false
+}

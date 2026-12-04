@@ -1,0 +1,1155 @@
+{
+  "kind": "timelearner_physical_snapshot_native_gate_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-12-02T13:15:17Z",
+  "source_root_commit": "b53d618765a65cb4b047dc789fc7e3dc9a73712a",
+  "declaration": {
+    "request": {
+      "schema_version": 1,
+      "base": "/home/user/Nmsdk-experiments",
+      "actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+      "actor_commit": "91d2b4f25720f25c21a8e919597b017febb35465",
+      "bound_inputs": [
+        {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561/source-declaration.json",
+          "sha256": "e20c599101c07e321b99983f57626dd03e58e2b5cee20e0541e1499df98f23b8",
+          "size": 2052848
+        },
+        {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/data.root.json",
+          "sha256": "f68a72dd2d02d0b7114ff19d2657f639f4f093669f93c1fdd3ba62dcced2532b",
+          "size": 446
+        },
+        {
+          "path": "/home/user/Nmsdk-build-tools/cmake-3.28.4/cmake/data/bin/cmake",
+          "size": 17933944,
+          "sha256": "0fe8acae3467692e6b43e9fff396c9be4016a980efcb4f3c967cd9f4a6049301"
+        },
+        {
+          "path": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "size": 932680,
+          "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+        },
+        {
+          "path": "/usr/bin/make",
+          "size": 255696,
+          "sha256": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db"
+        },
+        {
+          "path": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/cmake/nmsdk-make.sh",
+          "size": 137,
+          "sha256": "e3eb250e1171b50b93e74525b681469a4ae95dd28c6af70259756cfd6343e92c"
+        }
+      ],
+      "old_packet_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561",
+      "old_declaration": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Declared-envelope-source-packets-fr1561/source-declaration.json",
+        "sha256": "e20c599101c07e321b99983f57626dd03e58e2b5cee20e0541e1499df98f23b8",
+        "size": 2052848
+      },
+      "gtest_source": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src",
+      "cmake": "/home/user/Nmsdk-build-tools/cmake-3.28.4/cmake/data/bin/cmake",
+      "configure_options": {
+        "BUILD_GMOCK": "ON",
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+        "CMAKE_MAKE_PROGRAM": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/cmake/nmsdk-make.sh",
+        "NMSDK_BUILD_PARALLEL_JOBS": "2",
+        "NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS": "ON",
+        "NMSDK_DEPLOY_ROOT": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+        "NMSDK_ENABLE_INTERACTIVE_GUI_TESTS": "OFF",
+        "NMSDK_FORCE_QT_FROM_VCPKG": "OFF",
+        "NMSDK_MOTIONCONTROLLIB_BUILD_CORE_ONLY": "OFF",
+        "NMSDK_PULSELIB_BUILD_CORE_ONLY": "OFF",
+        "NMSDK_REAL_MAKE_PROGRAM": "/usr/bin/gmake",
+        "NMSDK_RESOURCE_ROOT": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Bin",
+        "NMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN": "OFF",
+        "NO_MOTION_CONTROL": "ON",
+        "Qt6_DIR": "/usr/lib/x86_64-linux-gnu/cmake/Qt6",
+        "RDK_BUILD_LEGACY_ENGINE_UNIT_TESTS": "OFF",
+        "RDK_LLM_BUILD_EMBEDDED": "OFF",
+        "RDK_UNICODE_RUN": "OFF",
+        "RDK_USE_CUDA": "OFF",
+        "RDK_USE_DARKNET": "OFF",
+        "RDK_USE_LLM": "OFF",
+        "RDK_USE_MATLAB": "OFF",
+        "RDK_USE_ODESOLVER": "OFF",
+        "RDK_USE_OPENCV": "OFF",
+        "RDK_USE_PYTHON": "OFF",
+        "RDK_USE_SQL": "OFF",
+        "RDK_USE_TENSORFLOW": "OFF",
+        "QT_MAJOR": "6",
+        "FETCHCONTENT_SOURCE_DIR_GOOGLETEST": "/home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src",
+        "FETCHCONTENT_FULLY_DISCONNECTED": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "make_wrapper_sha256": "e3eb250e1171b50b93e74525b681469a4ae95dd28c6af70259756cfd6343e92c",
+      "loader_environment": {},
+      "old_runtime_directory": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+      "minimum_free_bytes": 34359738368,
+      "kind": "timelearner_owned_physical_snapshot_sdk",
+      "job_id": "Jump12-physical-before-history-native10-20261202-r4",
+      "unit": "timelearner-Jump12-physical-before-history-native10-20261202-r4",
+      "predecessor_output": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native10-20261202-r3",
+      "predecessor_unit": "timelearner-Jump12-physical-before-history-native10-20261202-r3.service",
+      "predecessor_invocation_id": "79b59520ea7444e7bcab1ee8076e7bb6",
+      "controller_memory_bytes": 8589934592,
+      "native_memory_bytes": 6442450944,
+      "maximum_wait_seconds": 180000,
+      "maximum_active_seconds": 28800,
+      "maximum_output_bytes": 12884901888,
+      "controller_CPU_quota_percent": 200,
+      "new_Train": false,
+      "variants": {
+        "snapshot": {
+          "source": "/home/user/Nmsdk-operators/physical-before-history-r4-20261202",
+          "build": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native10-20261202-r4/snapshot/build",
+          "runtime": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native10-20261202-r4/snapshot/runtime",
+          "root_commit": "f9921a9fe38fc58aabe2465c4e8d9c2a8032109e",
+          "pulse_commit": "b3f6ca5a4babf0a5db917712e94dadace2bc037f",
+          "root_projection": "root-projection.json",
+          "pulse_projection": "pulse-projection.json"
+        }
+      },
+      "assets": {
+        ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+        "git_source_restore.py": "8d8cbe40a4476dff2391435bfe3c1917c47ebd8695772db8e95322c78334c5bf",
+        "pulse-projection.json": "88fd2c1170ad6a50e2f6cd4249946f3a41f26c21dd9e06554e3e936b600d73eb",
+        "pulse.pack": "542ac45fdea106440d8bcb7c86627b94746f73bd747da792aa11724dc48b0384",
+        "reader.py": "c6d2533caf26c35aca708dabdf788fcfc7fcdb2592143e0fcce2f18f0673e3b6",
+        "root-projection.json": "9386035120e405497417c1bb770fd1b5f57fd2219ea30f4072b129db5a6b3429",
+        "root.pack": "77427c2f020d540969c77697714f7821893aff4daf7bed1d8de75e096ffd3264",
+        "source-plan.json": "a9812abd403c1bca4a9ab5014eb91c41df9e7fb8c8fb9d831373a4c539af2d7f"
+      },
+      "expected_test_ids": [
+        "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+        "NativePhysicalSnapshot.ClassicN0At2000",
+        "NativePhysicalSnapshot.ClassicN1At2000",
+        "NativePhysicalSnapshot.BranchN0At2000",
+        "NativePhysicalSnapshot.BranchN1At2000",
+        "NativePhysicalSnapshot.ClassicN0At20000",
+        "NativePhysicalSnapshot.ClassicN1At20000",
+        "NativePhysicalSnapshot.BranchN0At20000",
+        "NativePhysicalSnapshot.BranchN1At20000"
+      ],
+      "worker_sha256": "8c67c31064afb8df04da299aafb3bd0083cab4257639cfbfc6c8822a6b4ae7bb",
+      "syntax_units": [
+        "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+        "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+        "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp"
+      ]
+    },
+    "launch": {
+      "control_commit": "7ea19c2f07d944382c809cac44cf45c4e10830ac",
+      "request_sha256": "41d5a21dbb56cb4e68afa2266b9c3dd788705990f68139b259f8910288452da2",
+      "unit": "timelearner-Jump12-physical-before-history-native10-20261202-r4",
+      "state": "MainPID=450030\nActiveState=active\nSubState=running\nInvocationID=852db68a27914625a0ec82db7ec5f68b\n"
+    }
+  },
+  "observed": {
+    "reservation.json": {
+      "token": "61bcb5cc-f314-4d73-99e7-5e7797b28272",
+      "job_id": "Jump12-physical-before-history-native10-20261202-r4",
+      "owner": {
+        "pid": 450030,
+        "start_ticks": "685286142",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.10"
+      },
+      "state": "held",
+      "demands": {
+        "slots": 1,
+        "memory_bytes": 15032385536,
+        "disk_bytes": 12884901888
+      },
+      "scientific_verdict": null
+    },
+    "snapshot/configure-result.json": {
+      "returncode": 0,
+      "wall_seconds": 3.5646798703819513
+    },
+    "snapshot/syntax-readback.json": {
+      "translation_units": [
+        "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+        "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+        "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+        "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp"
+      ],
+      "checks": [
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePhysicalModelData.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp",
+          "variant": 0,
+          "returncode": 0
+        },
+        {
+          "source": "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp",
+          "variant": 0,
+          "returncode": 0
+        }
+      ],
+      "full_build_or_native_tests_confirmed": false
+    },
+    "unit": "MainPID=450030\nActiveState=active\nInvocationID=852db68a27914625a0ec82db7ec5f68b\n",
+    "snapshot/compile.log": "[  0%] Built target rdk.static.qt_autogen_timestamp_deps\n[  2%] Automatic MOC and UIC for target rdk.static.qt\n[  2%] Built target rdk.static.qt_autogen\n[  2%] Building CXX object Rdk/CMakeFiles/rdk.static.qt.dir/rdk.static.qt_autogen/mocs_compilation.cpp.o\n[  4%] Building CXX object Rdk/CMakeFiles/rdk.static.qt.dir/Core/Application/Qt/UServerTransportTcpQt.cpp.o\n"
+  },
+  "original_capacity_refusal": {
+    "job_id": "Jump12-physical-before-history-native10-20261202",
+    "owned_unit_stopped": true,
+    "stopped_before_source_materialization": true,
+    "new_Native_calls": 0,
+    "reason": "Declared 20 GiB output exceeds actual 16 GiB Main disk capacity; no runtime or experiment changed.",
+    "before": {
+      "MainPID": "407914",
+      "InvocationID": "cf527a29098042e693e3cafce46ae181"
+    },
+    "after": "MainPID=0\nActiveState=inactive\nInvocationID=\n"
+  },
+  "r2_source_review_cancel": {
+    "job_id": "Jump12-physical-before-history-native10-20261202-r2",
+    "cancel_requested": true,
+    "source_not_modified": true,
+    "scientific_experiment_stopped": false,
+    "reason": "Source review found a mixed auto declaration involving QJsonValueRef; cancel compilation before Native tests. Preserve this SDK; a corrected source gets a fresh attempt."
+  },
+  "r3_real_syntax_diagnostic": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native10-20261202-r3/snapshot/syntax-4-0.log",
+    "tail": "/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In function ‘void {anonymous}::Roundtrip(bool)’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:127:75: error: expected primary-expression before ‘>’ token\n  127 |     auto generator=restored->dataset->GetComponentL<NPulseGeneratorTransit>(\"Generator1\",true);ASSERT_TRUE(generator);\n      |                                                                           ^\nIn file included from /home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src/googletest/include/gtest/gtest.h:67,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:1:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In instantiation of ‘void {anonymous}::Roundtrip(bool) [with Owner = NMSDK::NNeuronTimeLearner]’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:252:31:   required from here\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:128:40: error: invalid initialization of reference of type ‘const ModelBoundarySources&’ {aka ‘const std::map<const RDK::UIProperty*, QString>&’} from expression of type ‘<brace-enclosed initializer list>’\n  128 |     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,\"burst\"}}),fixture.initialIdentity);\n      |               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCompositeTrainingAttempt.h:4,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeTrainingService.h:3,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.h:29,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:2:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h:18:54: note: in passing argument 2 of ‘QJsonObject NmsdkTools::IdentifyModel(RDK::UEPtr<RDK::UContainer>, const ModelBoundarySources&)’\n   18 |                          const ModelBoundarySources& boundarySources = {});\n      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-builds/private-image-Console-fr820/build/_deps/googletest-src/googletest/include/gtest/gtest.h:67,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:1:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp: In instantiation of ‘void {anonymous}::Roundtrip(bool) [with Owner = NMSDK::NNeuronTimeLearnerBranch]’:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:256:37:   required from here\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:128:40: error: invalid initialization of reference of type ‘const ModelBoundarySources&’ {aka ‘const std::map<const RDK::UIProperty*, QString>&’} from expression of type ‘<brace-enclosed initializer list>’\n  128 |     EXPECT_EQ(NmsdkTools::IdentifyModel(restored->neuron,{{&generator->Output,\"burst\"}}),fixture.initialIdentity);\n      |               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCompositeTrainingAttempt.h:4,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeTrainingService.h:3,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.h:29,\n                 from /home/user/Nmsdk-operators/physical-before-history-r3-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:2:\n/home/user/Nmsdk-operators/physical-before-history-r3-20261202/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h:18:54: note: in passing argument 2 of ‘QJsonObject NmsdkTools::IdentifyModel(RDK::UEPtr<RDK::UContainer>, const ModelBoundarySources&)’\n   18 |                          const ModelBoundarySources& boundarySources = {});\n      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "all_five_translation_units_syntax_passed": true,
+  "complete_build_passed": false,
+  "native_tests_passed": false,
+  "python_corpus_tests_passed": false,
+  "large_train_memory_failure_reproduced": false,
+  "phase5_complete": false,
+  "whole_plan_complete": false,
+  "new_scientific_Train": false,
+  "follow_up_native18_r5_and_r6_20261202": {
+    "r5": {
+      "state": "MainPID=0\nActiveState=failed\nInvocationID=dbfcc4c81a864b35bda2d0508bf482be\n",
+      "failure.json": {
+        "reason": "ValueError('terminal_fixture_actual_tests_failed')",
+        "monitor_errors": []
+      },
+      "snapshot/native-gate/result.json": {
+        "reason": "complete_declared_test_inventory",
+        "execution": "process_error",
+        "validity": "valid",
+        "assertion_status": "failed",
+        "inventory": {
+          "expected": 18,
+          "observed": 18,
+          "failed_test_ids": [
+            "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+            "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport"
+          ],
+          "assertion_status": "failed",
+          "sha256": "919f642807de034761b4a97297674a1a4f6141a16c085e71729ccfd206a990eb"
+        }
+      }
+    },
+    "r5_failed_tests": [
+      {
+        "test": "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "message": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary",
+        "text": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary"
+      },
+      {
+        "test": "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+        "message": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary",
+        "text": "/home/user/Nmsdk-operators/physical-before-history-r5-20261202/Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp:133\nExpected equality of these values:\n  edit.status\n    Which is: 4-byte object <01-00 00-00>\n  NativeEditStatus::Applied\n    Which is: 4-byte object <00-00 00-00>\ncapacitance_edit_requires_consumed_probe_boundary"
+      }
+    ],
+    "diagnosed_scope": "Fixture omitted a consumed real probe before a C edit; native production guard correctly rejected it. Not evidence of failed import.",
+    "corrected_fixture_commit": "0569dcd2371e1f2db9f69547218062b274eb4217",
+    "r6": {
+      "control_commit": "78c32c44610558197015ee0abd04eca696384326",
+      "request_sha256": "e4bed5c34e48d753a440590bb371ba6e500e94e9837dbcdf1c2430ef76fb0ee5",
+      "unit": "timelearner-Jump12-physical-before-history-native18-20261202-r6",
+      "state": "MainPID=666571\nActiveState=active\nSubState=running\nInvocationID=1d24dd847b19412fa3c0b0de9e24fd60\n"
+    },
+    "r6_root": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "r6_pulse": "aff4a110f98ed760cedb5aa772f797137981eb60",
+    "r6_passed": true,
+    "whole_stage5_accepted": false
+  },
+  "accepted_r6": {
+    "evidence": {
+      "terminal.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/terminal.json",
+          "size": 11931,
+          "sha256": "ace08288fe57a8eb3ded437e1922f41c8cff6dfea6e8cd9c361bb6f4952e8c70"
+        },
+        "value": {
+          "execution": "completed",
+          "validity": "valid",
+          "variants": {
+            "snapshot": {
+              "source": {
+                "root": {
+                  "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+                  "status": ""
+                },
+                "Bin": {
+                  "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                  "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                  "status": ""
+                },
+                "Libraries/Nmsdk-MotionControlLib": {
+                  "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                  "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                  "status": ""
+                },
+                "Libraries/Nmsdk-PulseLib": {
+                  "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                  "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                  "status": ""
+                },
+                "Libraries/Rdk-BasicLib": {
+                  "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                  "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                  "status": ""
+                },
+                "Libraries/Rdk-CvBasicLib": {
+                  "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                  "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                  "status": ""
+                },
+                "Libraries/Rdk-HardwareLib": {
+                  "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+                  "head": "de40b008e990105856726e01230dde19f42a90a9",
+                  "status": ""
+                },
+                "Rdk": {
+                  "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                  "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                  "status": ""
+                }
+              },
+              "runtime_fingerprint": "2131ed5dad386b71fd7b4249fb766b404bd8c7bbcb17b478e685167fede7b7a1",
+              "native_gate": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/result.json",
+                "size": 440,
+                "sha256": "b27ebd5c3237caecdc795f86c6f7f0951353ae2d3cb4c186fb9ec3190ef44df3"
+              },
+              "junit": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native.xml",
+                "size": 5896,
+                "sha256": "17c9847b8e719ea8fbdcf0ce96e1a45f74c30d6a1dba3804904b9cff7ffd818e"
+              },
+              "proofs": [
+                {
+                  "profile": "physical-snapshot-Classic-2000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-solo.json",
+                      "size": 386062,
+                      "sha256": "c5f0497bad54c97a4f05fa207fb57417cc89fa76860db0abdb6a9e2b10460182"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-recognition.json",
+                      "size": 773020,
+                      "sha256": "8cd74322fc0a8c00c2cf0ff9a0f7d0b20a10ad8966fc4b3c24390c873cd86477"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N0-candidate.json",
+                      "size": 1160806,
+                      "sha256": "ce4623b900b1030d1b04b8f20ec242fb07acb56d7fc9483790aa141bab1751ab"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-2000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-solo.json",
+                      "size": 381166,
+                      "sha256": "e1e8565e54948895f3d5afa3cc94fee68373e2c827c03f047375e62f27e5879e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-recognition.json",
+                      "size": 763228,
+                      "sha256": "da682a2582656c3dfef2e4cb10cdcfa498901fbca900bdf830c6974b9dc6b062"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-2000-N1-candidate.json",
+                      "size": 1146118,
+                      "sha256": "7f9d72a59388c2cafb38326aba50aa8617158d74ae2314660e390180dee88bff"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-20000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-solo.json",
+                      "size": 386163,
+                      "sha256": "803e827d4ccc958c5723fe388a35a31b6b57c9078581de43e952916d27909f84"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-recognition.json",
+                      "size": 773222,
+                      "sha256": "f7b223c0194d4d4fac43ec25c1dd29a4866a29cb422acc9e385add9e1d8cf464"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N0-candidate.json",
+                      "size": 1161109,
+                      "sha256": "15eef06a39b03a9bb4db0c95c8631989e2eb11b71d0eb7dc3f711212dc2d5b81"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Classic-20000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-solo.json",
+                      "size": 381264,
+                      "sha256": "243e0d1d76abc357acdb5a95d2962235de141d660056f875fc56a59ea0fd837e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-recognition.json",
+                      "size": 763424,
+                      "sha256": "5489236746adab22a627a41bcfeaf348c9ba23db65fe82813c68a8cd4cab93bb"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Classic-20000-N1-candidate.json",
+                      "size": 1146412,
+                      "sha256": "ed678761b0c3f77004cbd289c507c5abdfa6940490c4a968c44bc770dc7bb9d1"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-2000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-solo.json",
+                      "size": 341986,
+                      "sha256": "95ec6ecf6b8e140edbc26afc8e6fbf69d70eb6052ebafed2f696d93a7ea9f037"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-recognition.json",
+                      "size": 684870,
+                      "sha256": "a3fadaff0432bba56ec36c4ee2f8a1fe04fc64d70a982725b56c28c6f2c77821"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N0-candidate.json",
+                      "size": 1028582,
+                      "sha256": "c57c2f7f8dcd0f838117f4b9b5e919c41a852c0298e43d046ee061682e5d0e87"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-2000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-solo.json",
+                      "size": 337090,
+                      "sha256": "c869d083f72be1a9257f4082b1cdd34c59bce7dcdc4a8f8b5023fed0ac490311"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-recognition.json",
+                      "size": 675078,
+                      "sha256": "1de9525dd511146cc59d323520a776a363894e7f5c91326c61e577e56927dd52"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-2000-N1-candidate.json",
+                      "size": 1013894,
+                      "sha256": "7ee577cf3e5156f48c9cffbe4e31ef1a65b14676fbabc135916bbc745e707bcb"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-20000-N0",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-solo.json",
+                      "size": 342057,
+                      "sha256": "5c34c04e90085661e1722022038430b19263256cdc966fb0185d5b52de6f89b6"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-recognition.json",
+                      "size": 685012,
+                      "sha256": "ae9938d8def1f5c67d51ec6235fb40bce0cfe8ebe1a3c1f91c6d642fe073d3b5"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N0-candidate.json",
+                      "size": 1028795,
+                      "sha256": "6cc4d0e30081a7b173322f6eebd4a75d0cb573427b38eb01a7bcfd9575c4bab1"
+                    }
+                  }
+                },
+                {
+                  "profile": "physical-snapshot-Branch-20000-N1",
+                  "files": {
+                    "solo": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-solo.json",
+                      "size": 337158,
+                      "sha256": "65d71bb07e5ba934b752fd9f669ecf2a9fcad0d763a637662edf8f9275deac5e"
+                    },
+                    "recognition": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-recognition.json",
+                      "size": 675214,
+                      "sha256": "c193b849281c02f8c5fe2bb9c3a79b376ae8dd78d818bf31e0bfbce3aa7e89f3"
+                    },
+                    "candidate": {
+                      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/native/physical-snapshot-Branch-20000-N1-candidate.json",
+                      "size": 1014098,
+                      "sha256": "3254c82aac683b4f3fdbe7dc111730ae2202e1026788cbf0adf37b4466fcfd49"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "observed_tests": 18,
+          "source_bytes_unchanged": true,
+          "all_native_groups_closed": true,
+          "new_scientific_Train": false,
+          "whole_phase5_or_phase7_accepted": false,
+          "scientific_verdict": null
+        }
+      },
+      "snapshot/terminal.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/terminal.json",
+          "size": 163,
+          "sha256": "02f475f18da1f4f17efdb998d761d86c680113876a3a6ba30cfccd6da4ae85ce"
+        },
+        "value": {
+          "execution": "completed",
+          "validity": "valid",
+          "observed_tests": 18,
+          "source_bytes_unchanged": true,
+          "all_groups_closed": true,
+          "new_Train": false
+        }
+      },
+      "snapshot/native-gate/result.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/native-gate/result.json",
+          "size": 440,
+          "sha256": "b27ebd5c3237caecdc795f86c6f7f0951353ae2d3cb4c186fb9ec3190ef44df3"
+        },
+        "value": {
+          "kind": "timelearner_native_test_gate_result",
+          "schema_version": 1,
+          "execution": "completed",
+          "validity": "valid",
+          "assertion_status": "passed",
+          "reason": "complete_declared_test_inventory",
+          "inventory": {
+            "expected": 18,
+            "observed": 18,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "17c9847b8e719ea8fbdcf0ce96e1a45f74c30d6a1dba3804904b9cff7ffd818e"
+          },
+          "scientific_verdict": null
+        }
+      },
+      "snapshot/python-reader.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/python-reader.json",
+          "size": 102,
+          "sha256": "1492a2c47380bff2628da9b7b06644c4dcb4775bc439a34ab99e7e5cf0dc8af8"
+        },
+        "value": {
+          "testsRun": 5,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "uses_real_native_corpus": true
+        }
+      },
+      "snapshot/test-runtime.json": {
+        "file": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/test-runtime.json",
+          "size": 12795,
+          "sha256": "edafd13cff36097ac784e640b66355fe63a0a793c05905de9c1992a6817fe6bc"
+        },
+        "value": null
+      }
+    },
+    "selected_validation_metadata": {
+      "execution": "completed",
+      "native18_actual_groups_closed": true,
+      "native18_source_root": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+      "Pulse_commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "native18_expected": 18,
+      "native18_passed": 18,
+      "python_checks": 5,
+      "bundle_objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/73/73646aac8e39204aa8a4b494a2206f3c9a271f904a3cb98fc477e3c1c029aefa",
+          "sha256": "73646aac8e39204aa8a4b494a2206f3c9a271f904a3cb98fc477e3c1c029aefa",
+          "bytes": 1854,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/fc/fc99c15e05fb622d59bf8701fb17a4dcaad91125234dd030da9fbeaa7a36be77",
+          "sha256": "fc99c15e05fb622d59bf8701fb17a4dcaad91125234dd030da9fbeaa7a36be77",
+          "bytes": 10108,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "bundle_members": 9,
+      "expanded_bytes": 161567,
+      "long16_reader": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/77/77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+        "sha256": "77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+        "bytes": 127200,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "new_Native_calls": 0,
+      "selected_validation_artifacts_not_full_runtime_backup": true
+    },
+    "actual_physical_corpus": {
+      "execution": "completed",
+      "raw_physical_corpus": true,
+      "members": 52,
+      "expanded_bytes": 35376448,
+      "objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/49/49a35462561064c097812446c63ae6a81233581ab3934f241b7d417ca9e5adde",
+          "sha256": "49a35462561064c097812446c63ae6a81233581ab3934f241b7d417ca9e5adde",
+          "bytes": 9652,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/26/262e127d883e8ccf24bd533fc4ffa3ce9399aba4bbc1aa10cd51dc3de94854a8",
+          "sha256": "262e127d883e8ccf24bd533fc4ffa3ce9399aba4bbc1aa10cd51dc3de94854a8",
+          "bytes": 110456,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "new_Native_calls": 0
+    },
+    "whole_stage5_accepted": false,
+    "large_Console_Train_and_Live_failure_path_accepted": false
+  },
+  "Windows14_build_followup": {
+    "declaration": {
+      "control_commit": "c2eb81e9530134318ca873a6b6d00f13630a293b",
+      "request_sha256": "84b372a0fc007b6e95e00482801edb85320fabf7bdbc0fbe29828b6ad1646ea0",
+      "task": {
+        "hidden": true,
+        "instance": "{B45E5383-8009-4C3E-B67D-C20CAD0AA013}",
+        "task": "TimeLearner-Win14-physical-snapshot-r6-20261202-r2",
+        "interactive_token": true,
+        "state": 4
+      }
+    },
+    "last_progress": {
+      "win14-physical-snapshot-r6-sdk-20261202-r2": [
+        "build-stderr.log",
+        "build-stdout.log",
+        "generated-packets",
+        "materialization-Bin.json",
+        "materialization-Libraries-Nmsdk-MotionControlLib.json",
+        "materialization-Libraries-Rdk-BasicLib.json",
+        "materialization-Libraries-Rdk-CvBasicLib.json",
+        "materialization-Libraries-Rdk-HardwareLib.json",
+        "materialization-Pulse.json",
+        "materialization-Rdk.json",
+        "materialization-root.json",
+        "old-SDK-after.json",
+        "old-SDK-before.json",
+        "owner.json",
+        "prepared-controls.json",
+        "progress.json",
+        "projection-Bin.json",
+        "projection-Libraries-Nmsdk-MotionControlLib.json",
+        "projection-Libraries-Rdk-BasicLib.json",
+        "projection-Libraries-Rdk-CvBasicLib.json",
+        "projection-Libraries-Rdk-HardwareLib.json",
+        "projection-Pulse.json",
+        "projection-Rdk.json",
+        "projection-root.json",
+        "source-closure.json"
+      ],
+      "win14-physical-snapshot-r6-sdk-20261202-r2/progress.json": {
+        "stage": "owned-native-SDK-build",
+        "new_scientific_models": false
+      },
+      "win14-physical-snapshot-r6-sdk-20261202-r2-bootstrap": [
+        "bootstrap.log"
+      ],
+      "sdk-ps-r6-build-20261202-r2": [
+        "producer.py",
+        "source-before.json",
+        "specification.json"
+      ]
+    },
+    "build_accepted": false,
+    "scientific_experiment": false,
+    "closed_failure_20261202": {
+      "jobs": [
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-sdk-20261202-r2",
+          "files": [
+            "build-stderr.log",
+            "build-stdout.log",
+            "failure.json",
+            "materialization-Bin.json",
+            "materialization-Libraries-Nmsdk-MotionControlLib.json",
+            "materialization-Libraries-Rdk-BasicLib.json",
+            "materialization-Libraries-Rdk-CvBasicLib.json",
+            "materialization-Libraries-Rdk-HardwareLib.json",
+            "materialization-Pulse.json",
+            "materialization-Rdk.json",
+            "materialization-root.json",
+            "old-SDK-after.json",
+            "old-SDK-before.json",
+            "owner.json",
+            "prepared-controls.json",
+            "progress.json",
+            "projection-Bin.json",
+            "projection-Libraries-Nmsdk-MotionControlLib.json",
+            "projection-Libraries-Rdk-BasicLib.json",
+            "projection-Libraries-Rdk-CvBasicLib.json",
+            "projection-Libraries-Rdk-HardwareLib.json",
+            "projection-Pulse.json",
+            "projection-Rdk.json",
+            "projection-root.json",
+            "source-closure.json"
+          ],
+          "failure.json": {
+            "reason": "",
+            "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-sdk-20261202-r2\\worker.py\", line 54, in <module>\n    build=load(B/'jobs/sdk-ps-r6-build-20261202-r2/terminal.json');assert z.returncode==0 and build['build_accepted']\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "scientific_models_executed": false,
+            "no_automatic_retry": true
+          },
+          "progress.json": {
+            "stage": "owned-native-SDK-build",
+            "new_scientific_models": false
+          }
+        },
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\sdk-ps-r6-build-20261202-r2",
+          "files": [
+            "build-result.json",
+            "build-runtime.json",
+            "build.cmd",
+            "commands.json",
+            "dependencies-before.json.gz",
+            "exception.json",
+            "producer.py",
+            "source-before.json",
+            "specification.json",
+            "terminal.json",
+            "tools-before.json",
+            "vcvars.log"
+          ],
+          "terminal.json": {
+            "kind": "timelearner_windows_sdk_build",
+            "build_accepted": false,
+            "scientific_models_executed": false,
+            "scientific_worker_admitted": false,
+            "scientific_verdict": null
+          },
+          "build-result.json": {
+            "kind": "timelearner_windows_process_result",
+            "schema_version": 1,
+            "execution": "descendants_remaining",
+            "validity": "valid",
+            "reason": "descendants_remaining",
+            "returncode": 0,
+            "scientific_verdict": null,
+            "thread_limit_enforced": false,
+            "memory_limit_semantics": "job_committed_virtual_memory",
+            "wall_budget_scope": "whole_attempt_including_preparation",
+            "descendants_at_main_exit": [
+              20924
+            ],
+            "all_processes_closed": true,
+            "cooperative_capture": "not_requested",
+            "runtime_provenance": "loaded_files_captured",
+            "observed_module_files": 12,
+            "wall_seconds": 2437.944781599799,
+            "child_resumed": true,
+            "job_name": "Local\\TimeLearner-635564e1-e051-4477-89c0-f02e120b93b3"
+          }
+        },
+        {
+          "directory": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-sdk-20261202-r2-bootstrap",
+          "files": [
+            "bootstrap.log"
+          ],
+          "bootstrap.log": "Traceback (most recent call last):\r\n  File \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-sdk-20261202-r2\\worker.py\", line 54, in <module>\r\n    build=load(B/'jobs/sdk-ps-r6-build-20261202-r2/terminal.json');assert z.returncode==0 and build['build_accepted']\r\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+        }
+      ],
+      "task": "{\"State\":\"Ready\",\"LastTaskResult\":1}\n"
+    },
+    "returncode_zero_does_not_override_descendant_failure": true,
+    "independent_closed_native_acceptance_20261202": {
+      "declaration": {
+        "control_commit": "270fb37f673c12eccf77208abd7eae8ed0048860",
+        "request_sha256": "f45d08e99e556d5d67837dfa51c5d6025f282f83d193eceddde26a0b72779927",
+        "task": {
+          "task_name": "TimeLearner-Win14-physical-r6-native18-20261202-r3",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-native18-20261202-r3\\worker.py\"",
+          "instance_guid": "{4436DA14-AD44-4A62-8993-1789FD2AD569}",
+          "controller_console_expected": false,
+          "scientific_verdict": null
+        }
+      },
+      "audit": "FiniteRemainingNativeChecks-20261202.json",
+      "native": {
+        "UTC": "2026-12-02T19:16:33.081905+00:00",
+        "job": "win14-physical-snapshot-r6-native18-20261202-r3",
+        "request": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-physical-snapshot-r6-native18-20261202-r3\\request.json",
+          "size": 4365,
+          "sha256": "f45d08e99e556d5d67837dfa51c5d6025f282f83d193eceddde26a0b72779927"
+        },
+        "terminal": {
+          "record": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\terminal.json",
+            "size": 2523,
+            "sha256": "9face4ccb6e2358f6c23efa233b6e1fced4322de89a6bf8b162deb6205317a54"
+          },
+          "value": {
+            "actual_native_result": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\result.json",
+              "sha256": "5005ab63b740417bf085b95a1efa295e6c77836f1efcc40d5d97e6917560cc5e",
+              "size": 440
+            },
+            "all_processes_closed": true,
+            "execution": "completed",
+            "junit": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\native.xml",
+              "sha256": "05ed094910f3fefc7fd47e00d1c96d99899fd197c36cb3e18f4327cfb40842ac",
+              "size": 5773
+            },
+            "native_tests": 18,
+            "new_Train": false,
+            "original_failures_preserved": true,
+            "python_corpus_tests": {
+              "errors": 0,
+              "failures": 0,
+              "skipped": 0,
+              "testsRun": 5,
+              "uses_real_native_corpus": true
+            },
+            "runtime": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\runtime.json",
+              "sha256": "3070db1cb7d8e997df361946bcc5c6d6e311443f0189dfe672fd8dda39bea64f",
+              "size": 21089
+            },
+            "scientific_verdict": null,
+            "scientific_worker_admitted": false,
+            "source_closure": {
+              "Bin": {
+                "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+                "status": ""
+              },
+              "Libraries/Nmsdk-MotionControlLib": {
+                "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                "status": ""
+              },
+              "Libraries/Nmsdk-PulseLib": {
+                "head": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                "recorded_gitlink": "aff4a110f98ed760cedb5aa772f797137981eb60",
+                "status": ""
+              },
+              "Libraries/Rdk-BasicLib": {
+                "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                "status": ""
+              },
+              "Libraries/Rdk-CvBasicLib": {
+                "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                "status": ""
+              },
+              "Libraries/Rdk-HardwareLib": {
+                "head": "de40b008e990105856726e01230dde19f42a90a9",
+                "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+                "status": ""
+              },
+              "Rdk": {
+                "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+                "status": ""
+              },
+              "root": {
+                "head": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+                "status": ""
+              }
+            },
+            "validity": "valid"
+          }
+        },
+        "junit": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\native.xml",
+          "size": 5773,
+          "sha256": "05ed094910f3fefc7fd47e00d1c96d99899fd197c36cb3e18f4327cfb40842ac"
+        },
+        "cases": [
+          {
+            "ID": "NativePhysicalSnapshot.ClassicNativeBurstRoundtripWithoutHistoryExport",
+            "seconds": 20.479,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchNativeBurstRoundtripWithoutHistoryExport",
+            "seconds": 12.978,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+            "seconds": 29.802,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchIndividualCapacitanceAndBurstRoundtripWithoutHistoryExport",
+            "seconds": 18.726,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicN0At2000",
+            "seconds": 4.998,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicN1At2000",
+            "seconds": 3.958,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchN0At2000",
+            "seconds": 3.564,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchN1At2000",
+            "seconds": 3.836,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicN0At20000",
+            "seconds": 4.023,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicN1At20000",
+            "seconds": 4.339,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchN0At20000",
+            "seconds": 3.714,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchN1At20000",
+            "seconds": 3.657,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicM1",
+            "seconds": 3.4,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchM1",
+            "seconds": 3.383,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicM4",
+            "seconds": 5.518,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchM4",
+            "seconds": 3.999,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.ClassicM5",
+            "seconds": 6.393,
+            "value_param": null
+          },
+          {
+            "ID": "NativePhysicalSnapshot.BranchM5",
+            "seconds": 4.081,
+            "value_param": null
+          }
+        ],
+        "process": {
+          "record": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\native-gate\\process\\result.json",
+            "size": 675,
+            "sha256": "beb3165ff32dfeeb077152a21dbdbe3331e248bbc443572279602dd42439f557"
+          },
+          "value": {
+            "kind": "timelearner_windows_process_result",
+            "schema_version": 1,
+            "execution": "completed",
+            "validity": "valid",
+            "reason": "exit_zero",
+            "returncode": 0,
+            "scientific_verdict": null,
+            "thread_limit_enforced": false,
+            "memory_limit_semantics": "job_committed_virtual_memory",
+            "wall_budget_scope": "whole_attempt_including_preparation",
+            "descendants_at_main_exit": [],
+            "all_processes_closed": true,
+            "cooperative_capture": "completed",
+            "runtime_provenance": "loaded_files_captured",
+            "observed_module_files": 49,
+            "wall_seconds": 144.68736530002207,
+            "child_resumed": true,
+            "job_name": "Local\\TimeLearner-8db1466d-0cb7-457b-b525-5bbe5ce5afb4"
+          }
+        },
+        "skipped": 0,
+        "failed": 0,
+        "observed": 18,
+        "new_Train": false,
+        "python_reader": {
+          "record": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-snapshot-r6-native18-20261202-r3\\python-reader.json",
+            "size": 108,
+            "sha256": "6fbbaba0a8283d959c8600f33033616d09bf4efe7ab0fa11432eaff7af67e155"
+          },
+          "value": {
+            "testsRun": 5,
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "uses_real_native_corpus": true
+          }
+        }
+      },
+      "original_build_outcome_unchanged": true,
+      "scientific_worker_admitted": false
+    }
+  },
+  "current_scientific_Train_20261202": {
+    "declaration": {
+      "request": {
+        "kind": "timelearner_linux_cold_Rs_budget_search",
+        "schema_version": 1,
+        "base": "/home/user/Nmsdk-experiments",
+        "job_id": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "unit": "timelearner-classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "actor": "/home/user/Nmsdk-experiments/operators/closed-catalogue-reader-69cad669d494-20261202",
+        "actor_commit": "69cad669d4947e07b441c831328dca5c0439c3cf",
+        "controller_module": {
+          "path": "/home/user/Nmsdk-experiments/requests/classic-rs-cold32-snapshot-r6-jump12-20261202/controller-module.py",
+          "size": 10427,
+          "sha256": "f4c54ab150d125a2c001c9a3edc7359dc15e0fbb0ba8d20f1ef44d49217c6e3d"
+        },
+        "controller_source": {
+          "commit": "070a7a3c435e4417ea5ddc73b2696c1eba848c97",
+          "path": "Scripts/StructTrain/TimeLearner/linux_cold_rs_budget.py",
+          "git_blob": "4e200f997227d8960ec07fac8ac3fee6ddc09225"
+        },
+        "sdk_source": "/home/user/Nmsdk-operators/physical-before-history-r6-20261202",
+        "runtime_directory": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/runtime",
+        "build_cache": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/build/CMakeCache.txt",
+        "test_runtime": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-physical-before-history-native18-20261202-r6/snapshot/test-runtime.json",
+          "size": 12795,
+          "sha256": "edafd13cff36097ac784e640b66355fe63a0a793c05905de9c1992a6817fe6bc"
+        },
+        "controller_memory_bytes": 6442450944,
+        "native_memory_bytes": 8589934592,
+        "maximum_output_bytes": 12884901888,
+        "minimum_free_bytes": 34359738368,
+        "native_wall_seconds": 64800,
+        "maximum_wall_seconds": 82800,
+        "old_terminal_attempt": "classic-rs-quarter-budget32-cold-win14-20261201",
+        "old_failure_preserved": "bad allocation during end-state export; no final model",
+        "new_cold_attempt": true,
+        "new_amplitude_target": false,
+        "new_tolerances": false,
+        "full_history_audit_is_separate": true,
+        "assets": {
+          "controller-module.py": "f4c54ab150d125a2c001c9a3edc7359dc15e0fbb0ba8d20f1ef44d49217c6e3d",
+          "factor.json": "22d88c4ed866d357dccae605fbe11ee8daf22cc910e6fab900682cad21cfd43a",
+          "source-initial.json": "115a914ec6ce2bf5f9b404aad356a8226b93eb351fbc6c83840bd3260e6115ac",
+          "source-job.json": "2c73c2657d5735b9015b8641001300a84087b2c5af7aae0908803dc06a63d908",
+          "source-provenance.json": "74f6e23d41c998631e5ceb46259de13596e1277401364bea6658367cc01dbf0a"
+        },
+        "worker_sha256": "72e919e9405256a2804e2abbe54af7daf22a04885231f19ec3c302d9f75926ee"
+      },
+      "launch": {
+        "control_commit": "b8a4a50efb340fa6e02b2817f2bddd7e3e23f813",
+        "request_sha256": "5ce7c8755c2bf0e044ea17e32b50c48ddf7688993fbd39ed2e7c651be9e5b969",
+        "unit": "timelearner-classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "state": "MainPID=862428\nActiveState=active\nSubState=running\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n"
+      }
+    },
+    "latest_owned_readback": [
+      {
+        "job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+        "unit": "MainPID=862428\nActiveState=active\nInvocationID=9954e77123b843e0b39b469b3c8d7afc\n",
+        "progress.json": {
+          "phase": "train",
+          "wall_seconds": 31.665823976509273
+        },
+        "csv_files": 90
+      }
+    ],
+    "result_pending": true,
+    "old_failed_attempt_not_relabelled": true
+  },
+  "historical_top_level_flags_scope": "Original declaration only; accepted_r6 and current_scientific_Train_20261202 describe later attempts."
+}

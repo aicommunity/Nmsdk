@@ -1,0 +1,225 @@
+{
+  "kind": "timelearner_inhibition_launch_assets_regression_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-03T14:09:12.085980+00:00",
+  "source_root_commit": "cd04b86193cd559f45dd337c1e461ed2a0338573",
+  "controls_commit": "6dc2d14bc0a662b375f0c02cf69a2d7d6e3e46dc",
+  "request_sha256": "7d9b48646b77c65dc05358f3ef822b3bc3a077aadd9a097985e6bd13bd4aa2ea",
+  "worker": "Elder",
+  "Native_calls": 0,
+  "actual_corpus_files": 11,
+  "corpus_contains_two_distinct_matched_case_traces": true,
+  "defects": [
+    "Missing matched Linux input0 trace was discovered only after cold preflight",
+    "Linux controller unit could incorrectly use combined controller plus separately contained Native memory"
+  ],
+  "fixes": [
+    "Validate exact wrapper/runtime/gate and case-specific reference trace before Native",
+    "Linux unit memory is controller4GiB; Windows outer Job is nested controller4+Native8GiB"
+  ],
+  "validation": {
+    "kind": "timelearner_python_validation_result",
+    "schema_version": 1,
+    "suite_id": "Elder-inhibition-launch-four-actual-regressions-20261203-r2",
+    "package_fingerprint": "cb6605301757f3ddb3eb01a6cf1d4f77dc4d99aaed1164bf4455694fb5022fcb",
+    "execution": "completed",
+    "assertion_status": "passed",
+    "expected_test_ids": [
+      "Scripts.StructTrain.TimeLearner.tests.test_inhibition_launch_actual_assets.ActualLaunchAssets.test_complete_actual_assets",
+      "Scripts.StructTrain.TimeLearner.tests.test_inhibition_launch_actual_assets.ActualLaunchAssets.test_missing_trace_rejected_before_Native",
+      "Scripts.StructTrain.TimeLearner.tests.test_inhibition_launch_actual_assets.ActualLaunchAssets.test_other_actual_case_trace_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_inhibition_launch_actual_assets.ActualLaunchAssets.test_separate_Linux_and_nested_Windows_memory"
+    ],
+    "executed_tests": 4,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "fixtures": {
+      "TIMELEARNER_INHIBITION_LAUNCH_CORPUS": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-inhibition-launch-four-actual-regressions-20261203-r2/corpus",
+        "files": 11,
+        "fingerprint": "60d2245bbf867112001f7f40596c59580097643a50bff05b18852a16be6f1b2c"
+      }
+    },
+    "scientific_verdict": null
+  },
+  "process": {
+    "kind": "timelearner_process_result",
+    "schema_version": 2,
+    "execution": "completed",
+    "reason": "exit_zero_and_whole_group_closed",
+    "returncode": 0,
+    "wall_seconds": 2.8691705567762256,
+    "model_time": null,
+    "runtime_provenance": "loaded_files_captured",
+    "mapping_error": null,
+    "runtime_fingerprint": "c922eff13e97144af1f3d53cd829da450633c28b607f2ba5387a97d046c3abd6",
+    "ownership_scope": "bound_cgroup",
+    "all_processes_closed": true,
+    "scientific_verdict": null,
+    "operational_diagnostics": {
+      "kind": "timelearner_operational_diagnostics",
+      "schema_version": 1,
+      "policy": "owned-streams-v1",
+      "status": "clear",
+      "error_records": 0,
+      "warning_records": 0,
+      "unclassified_stderr_chunks": 0,
+      "reasons": [],
+      "examples": [],
+      "streams": [
+        {
+          "path": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contained_streams_match": true,
+      "scientific_verdict": null
+    }
+  },
+  "kernel_closure": {
+    "execution": "unknown",
+    "all_processes_closed": true,
+    "reason": "bound_unit_and_group_absent",
+    "scientific_verdict": null,
+    "binding": {
+      "kind": "timelearner_contained_binding",
+      "schema_version": 1,
+      "request_sha256": "f9f495c288071db62e3293d364d326103a79df6f3acf6eae1b8f59a7e26410ff",
+      "unit": "timelearner-55d317ca-f45b-4778-b375-a440d0576e6c.service",
+      "invocation_id": "ffb17387626e4d10ae0d30c5f3ad0065",
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-55d317ca-f45b-4778-b375-a440d0576e6c.service",
+      "initial_main_pid": 153282,
+      "initial_start_ticks": "587553330",
+      "sha256": "ce0418ec352caaf0918f7619ccff5cdeca7e99ee3cba052d69ae428530795035"
+    },
+    "state": {
+      "Type": "",
+      "Restart": "no",
+      "RemainAfterExit": "no",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryMax": "infinity",
+      "TasksMax": "38260",
+      "KillMode": "control-group",
+      "Description": "timelearner-55d317ca-f45b-4778-b375-a440d0576e6c.service",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": ""
+    }
+  },
+  "leases": [
+    {
+      "token": "045e338c-1b86-4368-8f7a-385e52853c20",
+      "job_id": "Elder-inhibition-launch-four-actual-regressions-20261203-r2",
+      "owner": {
+        "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+        "executable": "/usr/bin/python3.10",
+        "pid": 153282,
+        "start_ticks": "587553330",
+        "uid": 1000
+      },
+      "resources": [
+        {
+          "access": "read",
+          "canonical_path": "/home/user/timelearner-refactor/operators/inhibition-launch-cd04b86193cd-20261203",
+          "requested_path": "/home/user/timelearner-refactor/operators/inhibition-launch-cd04b86193cd-20261203"
+        },
+        {
+          "access": "write",
+          "canonical_path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-launch-four-actual-regressions-20261203-r2",
+          "requested_path": "/home/user/timelearner-refactor/readbacks/Elder-inhibition-launch-four-actual-regressions-20261203-r2"
+        },
+        {
+          "access": "read",
+          "canonical_path": "/home/user/timelearner-refactor/requests/Elder-inhibition-launch-four-actual-regressions-20261203-r2",
+          "requested_path": "/home/user/timelearner-refactor/requests/Elder-inhibition-launch-four-actual-regressions-20261203-r2"
+        },
+        {
+          "access": "read",
+          "canonical_path": "/home/user/timelearner-refactor/requests/Elder-inhibition-launch-four-actual-regressions-20261203-r2/corpus",
+          "requested_path": "/home/user/timelearner-refactor/requests/Elder-inhibition-launch-four-actual-regressions-20261203-r2/corpus"
+        }
+      ],
+      "state": "released",
+      "created": 1796305762.673719,
+      "deadline": 1796305882.673719,
+      "updated": 1796305765.3860686,
+      "release_note": "Typed Python job whole cgroup closed; execution/test/maintenance outcome remains separate.",
+      "demands": {
+        "disk_bytes": 67108864,
+        "memory_bytes": 2147483648,
+        "slots": 1
+      },
+      "heartbeat_expired": false,
+      "owner_status": "missing",
+      "inspection_required": false,
+      "scientific_verdict": null
+    }
+  ],
+  "preserved_preparation_refusal": {
+    "job_id": "Elder-inhibition-launch-four-actual-regressions-20261203-r1",
+    "reason": "Local CRLF physical-tree package fingerprint did not match immutable LF Git projection; strict validation refused before tests. Corrected declaration fingerprint computed from exact Git blobs.",
+    "Native_calls": 0,
+    "original_unchanged": true
+  },
+  "external_primary_publication": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2010,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/63/63b3a609194ce570fb97e4ac1905a82ed21f82a2f6eb9d6b199d0c9d6cbb5467",
+      "schema_version": 2,
+      "sha256": "63b3a609194ce570fb97e4ac1905a82ed21f82a2f6eb9d6b199d0c9d6cbb5467",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_tests_run": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 16972,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/98/98a49d3398f12cf1550924ccab6fa9b4ec8937c9376072b2cac7857b1cf4369f",
+        "schema_version": 2,
+        "sha256": "98a49d3398f12cf1550924ccab6fa9b4ec8937c9376072b2cac7857b1cf4369f",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5448620,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/f6/f665da9b2f9e415f1f304d2ba70ec6f5822691579696525daa617cdc546511b3",
+        "schema_version": 2,
+        "sha256": "f665da9b2f9e415f1f304d2ba70ec6f5822691579696525daa617cdc546511b3",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_primary_byte_and_group_closure"
+  },
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "primary_collection_controls_commit": "3f12026944cfb5d87a380e6a7555f0686bb8bcb4",
+  "primary_collection_request_sha256": "695545a469f4decf3531c128726aa823240043a1ce890334e07833c8daec9278"
+}

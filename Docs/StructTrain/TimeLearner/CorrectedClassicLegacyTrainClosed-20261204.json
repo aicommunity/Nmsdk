@@ -1,0 +1,370 @@
+{
+  "kind": "timelearner_corrected_Classic_legacy_Train_pair_closed",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "PulseLib": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "SDK_root": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+  "actual_terminal": {
+    "calibration_assessed": false,
+    "cases": [
+      {
+        "all_processes_closed": true,
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy-native-result.json",
+          "sha256": "d05a6bb79ac9c0215dc5c769dda1097f5a29085a6059bb62d7c0af6bf586640b",
+          "size": 1417
+        },
+        "result": {
+          "case_id": "Classic-Ns",
+          "controller_version_property": 1,
+          "kind": "matched_legacy_native_training_observation",
+          "model_elapsed": 45.441500000000005,
+          "native_service_state": 0,
+          "outer_model_limit": false,
+          "outer_wall_limit": true,
+          "physical_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+          "raw_final_state": {
+            "failure": 0,
+            "lengths": [
+              57,
+              57,
+              49,
+              1
+            ],
+            "maximum_rs": [],
+            "minimum_rs": [],
+            "need": true,
+            "phase": 0,
+            "reported_references": [
+              0.015781441626431136,
+              0.01583076091113289,
+              0.015781466599796845,
+              0.015781441636542715
+            ],
+            "synapses": [
+              21,
+              20,
+              19,
+              1
+            ],
+            "tip_rs": [
+              86000000,
+              86000000,
+              86000000,
+              86000000
+            ]
+          },
+          "recognition_assessed": false,
+          "role": "ordinary_legacy_dispatch",
+          "scheduler_ticks": 90883,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+          "training_status": "legacy_uncertified",
+          "wall_elapsed": 1803.307720334269
+        },
+        "result_file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/result.json",
+          "sha256": "874001eaa566dc4605bb21716b0f8323eea9030a4f7cf597934b199735b6ddc4",
+          "size": 1335
+        },
+        "scientific_Train": true,
+        "test_id": "TimeLearnerMatchedTraining.ClassicNsLegacy"
+      },
+      {
+        "all_processes_closed": true,
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy-native-result.json",
+          "sha256": "bf6781a36d9876d01404c9a7370343d6d160d0fa72e072dbe947549d35919813",
+          "size": 1417
+        },
+        "result": {
+          "case_id": "Classic-Rs",
+          "controller_version_property": 1,
+          "kind": "matched_legacy_native_training_observation",
+          "model_elapsed": 47.042500000000004,
+          "native_service_state": 0,
+          "outer_model_limit": false,
+          "outer_wall_limit": true,
+          "physical_model_revision": "138bcd8b4c2b1721c090430e2b322b7bd49ce349812e696b523432a9774fc3e0",
+          "raw_final_state": {
+            "failure": 0,
+            "lengths": [
+              65,
+              57,
+              49,
+              1
+            ],
+            "maximum_rs": [
+              10000000000,
+              10000000000,
+              10000000000
+            ],
+            "minimum_rs": [
+              2880071.5552629363,
+              2880071.5552629363,
+              2880071.5552629363
+            ],
+            "need": true,
+            "phase": 0,
+            "reported_references": [
+              0.015781441626431136,
+              0.01583076091113289,
+              0.015781466599796845,
+              0.015781441636542715
+            ],
+            "synapses": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "tip_rs": [
+              2880071.5552629363,
+              2880071.5552629363,
+              17760858.819470935,
+              86000000
+            ]
+          },
+          "recognition_assessed": false,
+          "role": "ordinary_legacy_dispatch",
+          "scheduler_ticks": 94085,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+          "training_status": "legacy_uncertified",
+          "wall_elapsed": 1802.9939928501844
+        },
+        "result_file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/result.json",
+          "sha256": "bb8f70cce476b2e8e79ccdf41b733e212f45b1c14cb605b68e158043174689a7",
+          "size": 1532
+        },
+        "scientific_Train": true,
+        "test_id": "TimeLearnerMatchedTraining.ClassicRsLegacy"
+      }
+    ],
+    "execution": "completed",
+    "independent_restoration_complete": false,
+    "recognition_assessed": false,
+    "scientific_verdict": null,
+    "validity": "valid_complete_declared_Train_observations"
+  },
+  "actual_final_closure": {
+    "all_processes_closed": true,
+    "groups": [
+      {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/process/contained",
+        "state": {
+          "all_processes_closed": true,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e3e5053b-1cd8-4a58-baf8-9579b7a610be.service",
+            "initial_main_pid": 3368560,
+            "initial_start_ticks": "544685275",
+            "invocation_id": "615e7e3cb1354a959f344444ffd38d32",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "adbaaa3bf37403362130c0124e70ac929064da6ca445f603b8e8600e256b3a0c",
+            "schema_version": 1,
+            "sha256": "425b5cc563fe05c89c7dea98fa0614b5051b66b1956d801628cde8eb81e3d6c0",
+            "unit": "timelearner-e3e5053b-1cd8-4a58-baf8-9579b7a610be.service"
+          },
+          "execution": "unknown",
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "inactive",
+            "ControlGroup": "",
+            "Description": "timelearner-e3e5053b-1cd8-4a58-baf8-9579b7a610be.service",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "",
+            "KillMode": "control-group",
+            "LoadState": "not-found",
+            "MainPID": "0",
+            "MemoryMax": "infinity",
+            "RemainAfterExit": "no",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "dead",
+            "TasksMax": "52862",
+            "Type": ""
+          }
+        }
+      },
+      {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/process/contained",
+        "state": {
+          "all_processes_closed": true,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e00f107b-2665-43bb-acbf-5a5d457f49eb.service",
+            "initial_main_pid": 3461717,
+            "initial_start_ticks": "544865939",
+            "invocation_id": "ee4f446849074156852852f59c16116e",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "3971605a697b4df43dec5bff2d7c5b148b14f9cb87be55e36c55fa1179a67970",
+            "schema_version": 1,
+            "sha256": "4c61d5b850c9bd27fd4ceec51fb1b0f3840b2ecb240de11def8825876f293723",
+            "unit": "timelearner-e00f107b-2665-43bb-acbf-5a5d457f49eb.service"
+          },
+          "execution": "unknown",
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "inactive",
+            "ControlGroup": "",
+            "Description": "timelearner-e00f107b-2665-43bb-acbf-5a5d457f49eb.service",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "",
+            "KillMode": "control-group",
+            "LoadState": "not-found",
+            "MainPID": "0",
+            "MemoryMax": "infinity",
+            "RemainAfterExit": "no",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "dead",
+            "TasksMax": "52862",
+            "Type": ""
+          }
+        }
+      }
+    ]
+  },
+  "actual_graphs": [
+    {
+      "normalization": "Ns",
+      "source": {
+        "model_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/physical-model-archive.json",
+          "sha256": "d1efb69839f99626715fc459d2d581cfe3a3ac1ba32b9c3ba642674d088676db",
+          "size": 8118866
+        },
+        "dataset": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/dataset-snapshot.json",
+          "sha256": "f7c465fdd1895ffe4fa837a083c15dfcb3d028f832849c0d625f28c4599e4271",
+          "size": 17202
+        },
+        "configuration": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/configuration.json",
+          "sha256": "c513d412e595468814ae1cac8dc5459f177b57128ff1ebd33a5ec53b58195601",
+          "size": 7994
+        },
+        "raw_final_state": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/raw-final-state.json",
+          "sha256": "908e97d369d6cb2046db9e1d1855326dbcd5bb68f92c2245f693e57953166fc2",
+          "size": 498
+        }
+      },
+      "source_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+      "expected": 61,
+      "actual": 61,
+      "extra": [],
+      "missing": [],
+      "raw_final_state": {
+        "failure": 0,
+        "lengths": [
+          57,
+          57,
+          49,
+          1
+        ],
+        "maximum_rs": [],
+        "minimum_rs": [],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0.015781441626431136,
+          0.01583076091113289,
+          0.015781466599796845,
+          0.015781441636542715
+        ],
+        "synapses": [
+          21,
+          20,
+          19,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      }
+    },
+    {
+      "normalization": "Rs",
+      "source": {
+        "model_archive": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/physical-model-archive.json",
+          "sha256": "0fe8eef047f37eafb016b16ea426d17da52c0021f34328910803553b49e960e1",
+          "size": 7910365
+        },
+        "dataset": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/dataset-snapshot.json",
+          "sha256": "f7c465fdd1895ffe4fa837a083c15dfcb3d028f832849c0d625f28c4599e4271",
+          "size": 17202
+        },
+        "configuration": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/configuration.json",
+          "sha256": "b2d47173c9ddf44a49dccb4a5e95b36d331bd073130ba3881d99592fb3023647",
+          "size": 8027
+        },
+        "raw_final_state": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicRsLegacy/native/matched-training/Classic-Rs/legacy/raw-final-state.json",
+          "sha256": "9e134bc0c4cbe7704ec79510c828366b91c6702e68d673930c2c24c67b8bab87",
+          "size": 670
+        }
+      },
+      "source_model_revision": "138bcd8b4c2b1721c090430e2b322b7bd49ce349812e696b523432a9774fc3e0",
+      "expected": 4,
+      "actual": 4,
+      "extra": [],
+      "missing": [],
+      "raw_final_state": {
+        "failure": 0,
+        "lengths": [
+          65,
+          57,
+          49,
+          1
+        ],
+        "maximum_rs": [
+          10000000000,
+          10000000000,
+          10000000000
+        ],
+        "minimum_rs": [
+          2880071.5552629363,
+          2880071.5552629363,
+          2880071.5552629363
+        ],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0.015781441626431136,
+          0.01583076091113289,
+          0.015781466599796845,
+          0.015781441636542715
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          2880071.5552629363,
+          2880071.5552629363,
+          17760858.819470935,
+          86000000
+        ]
+      }
+    }
+  ],
+  "all_owned_groups_reinspected_closed": true,
+  "training_convergence_accepted": false,
+  "calibration_and_recognition_pending": true,
+  "source_files_changed": false
+}

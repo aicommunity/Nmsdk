@@ -1,0 +1,2814 @@
+{
+  "kind": "timelearner_reviewed_algorithm_lifecycle_contract_coverage",
+  "schema_version": 1,
+  "UTC": "2026-12-03T13:14:10.428096+00:00",
+  "approved_original_scope_retained": true,
+  "contracts": [
+    {
+      "ID": "A1",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Закреплённая вершина штатной пачки: реальные native full/omission-пробы, отдельная ранняя вершина и отказ от неоднозначного слияния.",
+      "reviewed_evidence": [
+        {
+          "case_id": "DeclaredWindowBasinAssignment.SeparatedEarlyVertexSurvivesResidualTailOnHigherLaterVertex",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 33,
+          "assertion_review": "Ранний отдельный максимум допустим при более высокой поздней вершине с остаточным хвостом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "DeclaredWindowBasinAssignment.LaterAssignedMeasurementUsesActualFullPotentialIncludingTail",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 42,
+          "assertion_review": "Поздний максимум берётся из фактической полной кривой; контроль не подменяет амплитуду.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "DeclaredWindowBasinAssignment.MergedVertexPreservedInBothSingleSourceControlsHasNoUniqueAssignment",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 90,
+          "assertion_review": "Слитая общая вершина не получает выдуманной принадлежности.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "DeclaredWindowBasinAssignment.DeclaredWindowCannotCutTheWitnessSamplesAroundARealPeak",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 161,
+          "assertion_review": "Обрезанное окно не даёт valid maximum.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "DeclaredWindowBasinAssignment.CroppingCannotManufactureAMaximumOnAMonotonicSlope",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 173,
+          "assertion_review": "Отсутствующую вершину нельзя создать границей окна.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "DeclaredWindowBasinAssignment.DimensionsAndNonfiniteOrNonmonotonicDataFailClosed",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_DeclaredWindowBasinAssignment.cpp",
+          "line": 213,
+          "assertion_review": "NaN/Inf, повреждённые размерности, timestamps и отсутствующий omission не дают измерения.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "current_blob": "dfac273d9ebe78b7c6b5a54f5a441253f7435ef7",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "MatchedOmissionAssignment.DroppedFramesAndIncompleteOrUnrestoredNativeClosureDoNotCloseAGroup",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedOmissionAssignment.cpp",
+          "line": 273,
+          "assertion_review": "Пропавший отсчёт, incomplete, незавершённый Native или невосстановленная маска запрещают закрытие группы.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "b0e47547825f14712ff927f5bc67eecf709c7f72",
+          "current_blob": "b0e47547825f14712ff927f5bc67eecf709c7f72",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.ClassicInput0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1471,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.ClassicInput0At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1475,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.ClassicInput1At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1472,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.ClassicInput1At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1476,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.BranchInput0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1473,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.BranchInput0At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1477,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.BranchInput1At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1474,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.BranchInput1At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1478,
+          "assertion_review": "Настоящий scheduler рассчитывает полную пачку и omission-контроли; максимум совпадает с зарегистрированным отсчётом, а не с прогнозом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.ClassicMergedInput0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1479,
+          "assertion_review": "Реальная слитая реакция остаётся Ambiguous без measured maximum.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeDeclaredWindowBasinExecution.BranchMergedInput0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1480,
+          "assertion_review": "Реальная слитая реакция остаётся Ambiguous без measured maximum.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeResponseDomainCapture.LostFrameAndCancelledClosureRemainIncomplete",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1395,
+          "assertion_review": "Пропавший кадр/Cancelled native packet оставляет первичную запись incomplete.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Matched group сам по себе не является сертификатом Train: финальная проверка учитывается в A6/A8.",
+        "Результаты выбора вершины не меняют отдельный критерий фактических событий LT при Test."
+      ]
+    },
+    {
+      "ID": "A2",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Ограниченный измеренный поиск целой длины; прогноз не является доказательством.",
+      "reviewed_evidence": [
+        {
+          "case_id": "MeasuredLengthSearch.BracketUsesOnlyAnUnmeasuredBoundedInteger",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredLengthSearch.cpp",
+          "line": 91,
+          "assertion_review": "В bracket предлагается только неизмеренное допустимое целое; результат у границы ограничен.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "02a20f45b65a79f93afaf113790080b4d3fff5d1",
+          "current_blob": "02a20f45b65a79f93afaf113790080b4d3fff5d1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "MeasuredLengthSearch.NonmonotoneFlatAndAmbiguousIntervalsKeepEnumeration",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredLengthSearch.cpp",
+          "line": 97,
+          "assertion_review": "Немонотонный/плоский/неопределённый интервал не создаёт интерполированного решения.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "02a20f45b65a79f93afaf113790080b4d3fff5d1",
+          "current_blob": "02a20f45b65a79f93afaf113790080b4d3fff5d1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "BoundedTraining.MeasuredNonmonotoneLengthsAndFixedAnchorRequireFreshAllInputGate",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 678,
+          "assertion_review": "Обе routing-топологии измеряют немонотонный отклик, сохраняют опору и получают Exact только со свежим полным сертификатом.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Физическое исполнение edits учитывается отдельно в A8/L4; эти controlled observations не выдаются за научный нейронный результат."
+      ]
+    },
+    {
+      "ID": "A3",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Дискретный Ns-поиск, повторяемость и оценка cap по действительному остатку.",
+      "reviewed_evidence": [
+        {
+          "case_id": "MeasuredSynapseCountSearch.AdjacentLocalBracketsDoNotAssumeGlobalMonotonicity",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredSynapseCountSearch.cpp",
+          "line": 9,
+          "assertion_review": "Принимаются только соседние измеренные смены знака; разные локальные brackets сохраняются.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "current_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "MeasuredSynapseCountSearch.KnownInconsistentNonmonotoneOrTimingInvalidMeasurementsUseFallback",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredSynapseCountSearch.cpp",
+          "line": 237,
+          "assertion_review": "Неповторяемые, немонотонные и timing-invalid данные запрещают fitted jump.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "current_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "BoundedTrainingN0LengthNeighborhood.StableRequiredRepeatsPrecedeEveryLengthProposal",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredSynapseCountSearch.cpp",
+          "line": 106,
+          "assertion_review": "Каждый кандидат действительно потреблён дважды; проверены последовательность и IDs повторов для обеих топологий.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "current_blob": "0618afe2ea5eee4f2bc8f68fa7d4ca3adccd86ae",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "BoundedTrainingN0Repeats.Cap128CanPassWithTwoActualMeasurements",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 659,
+          "assertion_review": "Ns128 может дать Exact при реально выполненных повторах.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "BoundedTraining.Ns128IsJudgedByActualResidualAndQuantizationNeverBecomesExact",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 771,
+          "assertion_review": "Одинаковый cap даёт разные исходы по измеренному остатку; неподходящий остаток остаётся BudgetExhausted.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Core/TimeLearner/BoundedTraining.cpp:1015–1030 вручную сверён: endpoints всех локальных families выбираются через Rank, а не максимальный Ns."
+      ]
+    },
+    {
+      "ID": "A4",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Индивидуальные положительные Rs domains, ограниченное измеренное refinement и Native-применение.",
+      "reviewed_evidence": [
+        {
+          "case_id": "MeasuredResistanceSearch.NonmonotoneTimingInvalidAndInconsistentRepeatDataKeepMeshFallback",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredResistanceSearch.cpp",
+          "line": 18,
+          "assertion_review": "Интерполяция не применяется по неподходящим измерениям.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "415111f9f610418518d4f661bc7174eff2b96c83",
+          "current_blob": "415111f9f610418518d4f661bc7174eff2b96c83",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "MeasuredResistanceSearch.EffectiveBoundsExcludeOldPointsAndInvalidNumbersCannotProposeAnEdit",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_MeasuredResistanceSearch.cpp",
+          "line": 60,
+          "assertion_review": "Изменённые bounds отбрасывают старые точки, NaN/неверные границы не дают edit.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "415111f9f610418518d4f661bc7174eff2b96c83",
+          "current_blob": "415111f9f610418518d4f661bc7174eff2b96c83",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "BoundedTraining.IndependentResistanceBoundsAndNoCommonIntersection",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 699,
+          "assertion_review": "Три непересекающихся интервала успешно используются независимо; опорный Rs не меняется.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeResistanceDomains.ClassicSearchUsesEffectiveDomain20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1677,
+          "assertion_review": "Реальный service физически измеряет эффективную нижнюю границу при20000 Гц.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeResistanceDomains.BranchSearchUsesEffectiveDomain",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1676,
+          "assertion_review": "То же для общей ветви при2000 Гц; должны быть edits и измерения, а не только returncode.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Используется ограниченная область поддерживаемого интегратора и моделей; универсальная достижимость допуска не заявляется."
+      ]
+    },
+    {
+      "ID": "A5",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Фактические изменения модели/физической истории инвалидируют измерения; позднее повреждение общей ветви не наследует локальный успех.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicPhysicalResetWithUnchangedModelHash",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1234,
+          "assertion_review": "Реальный neuron Reset при неизменном readRevision даёт Rejected, invalid observation и requiresFreshVerification.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.BranchPhysicalResetWithUnchangedModelHash",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1236,
+          "assertion_review": "Тот же реальный physical Reset на общей ветви не сохраняет старую валидность.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicOneUlpPhysicalCapacitanceChange",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1294,
+          "assertion_review": "Изменена реальная Capacity на nextafter при готовом компоненте; revision меняется, проба отвергается.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "NativeLearnerProbeInvalidation.ClassicNoopBuildDoesNotInvalidateProbe",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeExecution.cpp",
+          "line": 1258,
+          "assertion_review": "Настоящий no-op Build сохраняет Completed; проверка отделяет смену состояния от одного имени вызова.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "current_blob": "5bca0f3a56a2fd0865c72ddb994df667305b8ef1",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "FinalVerification.ModelChangeInvalidatesAllInputsEvenWhenSameHashIsRestored",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 294,
+          "assertion_review": "Invalidate сбрасывает принятые входы, увеличивает epoch и отвергает прежнюю пробу даже при прежнем hash.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        },
+        {
+          "case_id": "BoundedTraining.LaterSharedPhysicsDamageCannotInheritLocalSuccess",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_BoundedTraining.cpp",
+          "line": 786,
+          "assertion_review": "Все локальные пробы успешны, повреждение ранее готового входа выявлено итоговым проходом; Exact не наследуется.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "current_blob": "4e2cea693353ec10558fd10971451934fa538e06",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit and reviewed actual interference/helper/final-verification assertions."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Поддержка отдельных экспериментальных профилей и все режимы исполнения учитываются в A8/L2/L4; общий механизм этим не открывается повторно."
+      ]
+    },
+    {
+      "ID": "A6",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Свежая совместная проверка исходных допусков и честное завершение.",
+      "reviewed_evidence": [
+        {
+          "case_id": "FinalVerification.RequiresEveryInputAndMeasuredReferenceForDimensionsOneThroughSix",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 192,
+          "assertion_review": "Проверены все входы обеих routing-топологий для размерностей1..6.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "FinalVerification.LocalSuccessDoesNotReplaceFreshGlobalSweep",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 235,
+          "assertion_review": "Один принятый вход общей ветви не создаёт сертификат; неверный последующий input invalid.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "FinalVerification.DoesNotReplaceOriginalTolerancesWithPercentOrOneTimeStep",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 259,
+          "assertion_review": "Реальный остаток2e-5 отвергнут при допуске1e-5; SyncTolerance применяется явно.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "FinalVerification.CapturedPerInputUsesRawPotentialNotChangedBaselineDeviation",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 272,
+          "assertion_review": "Сохраняется собственная raw-цель каждого входа при изменении baseline.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "FinalVerification.ExternalStopAndBudgetExhaustionCannotIssueExact",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 321,
+          "assertion_review": "Внешняя остановка и предел проб не дают Exact.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "FinalVerification.CertificateBindsReferencesCriteriaEpochAndSoloState",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+          "line": 306,
+          "assertion_review": "Изменение tolerances/references/epoch/solo-recognition делает старый сертификат неприменимым.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "current_blob": "40583384f75ba02838dee31c8888e4bf72a21573",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Сходимость всех научных Train не является следствием этой приёмки."
+      ]
+    },
+    {
+      "ID": "A7",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Optional C: явная policy, настоящий неоднородный C0, ограниченные физические edits и реальное измерение C-On.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeCapacitanceSearchConfiguration.ClassicN0Codec",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6974,
+          "assertion_review": "C-search появляется только с явной schema4 policy; Off возвращает schema3 без изменения физики.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceConfigurationCodec",
+              "line": 6889,
+              "sha256": "f2a80921d6d651b26ebbc5f8810206ffdbc4571ef75faf056ff52066b4da785d",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceSearchConfiguration.BranchN1Codec",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6977,
+          "assertion_review": "Общий кабель не получает неявной C-policy; неполные, несогласованные и assumed-monotone объявления отвергаются.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceConfigurationCodec",
+              "line": 6889,
+              "sha256": "f2a80921d6d651b26ebbc5f8810206ffdbc4571ef75faf056ff52066b4da785d",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceSearchActivation.ClassicN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6994,
+          "assertion_review": "Настоящий service измеряет ненулевую поправку C при фиксированных L/Ns/Rs; Rs-domain учитывает новый C; ложного Exact нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceSearchActivation",
+              "line": 6932,
+              "sha256": "a71775521a003e5ed8c4aaa2d38e51a51929daaedcfb6cd13a3a459b4dd330fa",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceSearchActivation.ClassicN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6995,
+          "assertion_review": "Настоящий service измеряет ненулевую поправку C при фиксированных L/Ns/Rs; Rs-domain учитывает новый C; ложного Exact нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceSearchActivation",
+              "line": 6932,
+              "sha256": "a71775521a003e5ed8c4aaa2d38e51a51929daaedcfb6cd13a3a459b4dd330fa",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceSearchActivation.BranchN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6996,
+          "assertion_review": "Настоящий service измеряет ненулевую поправку C при фиксированных L/Ns/Rs; Rs-domain учитывает новый C; ложного Exact нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceSearchActivation",
+              "line": 6932,
+              "sha256": "a71775521a003e5ed8c4aaa2d38e51a51929daaedcfb6cd13a3a459b4dd330fa",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceSearchActivation.BranchN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 6997,
+          "assertion_review": "Настоящий service измеряет ненулевую поправку C при фиксированных L/Ns/Rs; Rs-domain учитывает новый C; ложного Exact нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceSearchActivation",
+              "line": 6932,
+              "sha256": "a71775521a003e5ed8c4aaa2d38e51a51929daaedcfb6cd13a3a459b4dd330fa",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceOwnership.ClassicN0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 643,
+          "assertion_review": "Reset/growth сохраняют исходный C0 и прежние масштабы; новый сегмент получает storage C0; повторная привязка текущего C как C0 отвергается.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "NativeCapacitanceOwnership",
+              "line": 518,
+              "sha256": "cc66b4850f82596afe700046743d744f44e66786eccd97f29f755a67ec36478e",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceOwnership.BranchN1At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 650,
+          "assertion_review": "То же для общей ветви при20000 Гц, с сохранением неоднородных дочерних C.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "NativeCapacitanceOwnership",
+              "line": 518,
+              "sha256": "cc66b4850f82596afe700046743d744f44e66786eccd97f29f755a67ec36478e",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceEdit.ClassicN0At2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 993,
+          "assertion_review": "Физический C-edit меняет реальный waveform при одинаковых входах; NaN/Inf, выход за bounds и неустойчивый C отвергаются без fallback.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "NativeCapacitanceEdit",
+              "line": 430,
+              "sha256": "270a9433397861ca7caecbae7b1ff56fad3341a49b68446757c7612a477b7b35",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeCapacitanceEdit.BranchN1At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1000,
+          "assertion_review": "Изменяется разрешённый участок, Soma/LT и прочие ёмкости сохраняются; отсутствующий C0 не заменяется1nF.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "NativeCapacitanceEdit",
+              "line": 430,
+              "sha256": "270a9433397861ca7caecbae7b1ff56fad3341a49b68446757c7612a477b7b35",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeIntegration.ActualSecretionWeightPsiAndTimeStepAreUsed",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 5828,
+          "assertion_review": "Реальные weight/PSI/кинетика/C/dt влияют на допуск интегратора; слишком короткая кинетика и малый C явно отвергаются.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "C-Off остаётся базой; наличие C-On не обещает улучшения разделимости или Exact.",
+        "Проверяется поддерживаемая физика и ограничения существующего интегратора, а не универсальная формула tau>=2dt."
+      ]
+    },
+    {
+      "ID": "A8",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Production service обеих топологий и Ns/Rs реально получает измерения, применяет edits и сохраняет честный итог.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeTrainingService.ClassicN0SearchAndFreshNegativeFinalGate",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1848,
+          "assertion_review": "В штатном scheduler захвачены references, есть физические edits и свежий не-Exact финальный сертификат; packet count и фактические параметры согласованы.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "RunNativeTraining",
+              "line": 1794,
+              "sha256": "f07c88e20268f52119921007dd9901afb768452319ace24ca2d9d0b6dc959ae5",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingService.ClassicN1SearchAndFreshNegativeFinalGate",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1850,
+          "assertion_review": "В штатном scheduler захвачены references, есть физические edits и свежий не-Exact финальный сертификат; packet count и фактические параметры согласованы.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "RunNativeTraining",
+              "line": 1794,
+              "sha256": "f07c88e20268f52119921007dd9901afb768452319ace24ca2d9d0b6dc959ae5",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingService.BranchN0SearchAndFreshNegativeFinalGate",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1849,
+          "assertion_review": "В штатном scheduler захвачены references, есть физические edits и свежий не-Exact финальный сертификат; packet count и фактические параметры согласованы.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "RunNativeTraining",
+              "line": 1794,
+              "sha256": "f07c88e20268f52119921007dd9901afb768452319ace24ca2d9d0b6dc959ae5",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingService.BranchN1SearchAndFreshNegativeFinalGate",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1851,
+          "assertion_review": "В штатном scheduler захвачены references, есть физические edits и свежий не-Exact финальный сертификат; packet count и фактические параметры согласованы.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "RunNativeTraining",
+              "line": 1794,
+              "sha256": "f07c88e20268f52119921007dd9901afb768452319ace24ca2d9d0b6dc959ae5",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "ConfiguredNativeTraining.ClassicN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 2053,
+          "assertion_review": "Сериализованная ControllerVersion2 запускает тот же production service через Build/Init, без ручного Begin; Build/Reset не стирают обученную модель.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "ConfiguredTraining",
+              "line": 1980,
+              "sha256": "d071189927fe090d7022ee0074965475a0a9feb77e4dd2b127e8c930c05b998f",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "ConfiguredNativeTraining.ClassicN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 2055,
+          "assertion_review": "Сериализованная ControllerVersion2 запускает тот же production service через Build/Init, без ручного Begin; Build/Reset не стирают обученную модель.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "ConfiguredTraining",
+              "line": 1980,
+              "sha256": "d071189927fe090d7022ee0074965475a0a9feb77e4dd2b127e8c930c05b998f",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "ConfiguredNativeTraining.BranchN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 2054,
+          "assertion_review": "Сериализованная ControllerVersion2 запускает тот же production service через Build/Init, без ручного Begin; Build/Reset не стирают обученную модель.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "ConfiguredTraining",
+              "line": 1980,
+              "sha256": "d071189927fe090d7022ee0074965475a0a9feb77e4dd2b127e8c930c05b998f",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "ConfiguredNativeTraining.BranchN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 2056,
+          "assertion_review": "Сериализованная ControllerVersion2 запускает тот же production service через Build/Init, без ручного Begin; Build/Reset не стирают обученную модель.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "ConfiguredTraining",
+              "line": 1980,
+              "sha256": "d071189927fe090d7022ee0074965475a0a9feb77e4dd2b127e8c930c05b998f",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN0At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7268,
+          "assertion_review": "При20000 Гц реально захвачены все references и зарегистрированы входы/неплоская кривая в Searching; внешняя смена частоты инвалидирует пробу, восстановление требует свежего native packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN1At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7272,
+          "assertion_review": "При20000 Гц реально захвачены все references и зарегистрированы входы/неплоская кривая в Searching; внешняя смена частоты инвалидирует пробу, восстановление требует свежего native packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN0At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7276,
+          "assertion_review": "При20000 Гц реально захвачены все references и зарегистрированы входы/неплоская кривая в Searching; внешняя смена частоты инвалидирует пробу, восстановление требует свежего native packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN1At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7280,
+          "assertion_review": "При20000 Гц реально захвачены все references и зарегистрированы входы/неплоская кривая в Searching; внешняя смена частоты инвалидирует пробу, восстановление требует свежего native packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Полная короткая цепочка до BudgetExhausted проверена на2000 Гц; на20000 Гц эти записи подтверждают реальный вход в поиск и безопасное восстановление, а не полный длительный научный Train.",
+        "Восьмиклеточный базис не означает новый декартов продукт всех профилей; научная матрица и transfer рассматриваются отдельно."
+      ]
+    },
+    {
+      "ID": "L1",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Изоляция образа storage, обнаружение коллизии и native fresh/reuse.",
+      "reviewed_evidence": [
+        {
+          "case_id": "TimeLearnerClassImages.OwnsSeparateImageAndAllowsEquivalentAliasRegistration",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_ClassImages.cpp",
+          "line": 214,
+          "assertion_review": "Изменение исходного экземпляра не меняет зарегистрированный образ; эквивалентная регистрация идемпотентна.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "3ff37c6c0cabcef5b64d2b2d0c8903dec9f2a82d",
+          "current_blob": "3ff37c6c0cabcef5b64d2b2d0c8903dec9f2a82d",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerClassImages.CollisionCannotChangeAlreadyCreatedInstances",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_ClassImages.cpp",
+          "line": 238,
+          "assertion_review": "Иная ёмкость под тем же именем отвергается image_name_collision; прежний экземпляр сохраняется.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "3ff37c6c0cabcef5b64d2b2d0c8903dec9f2a82d",
+          "current_blob": "3ff37c6c0cabcef5b64d2b2d0c8903dec9f2a82d",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerNativeLifecycle.StorageImageSurvivesFreshTakeAndReuse",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 251,
+          "assertion_review": "Два Take/Return без стирающего Default сохраняют Capacity и внутренний массив/указатель канала.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Охват конкретных экспериментальных storage-профилей дополнительно относится к A8/L4 и научной матрице; механизм регистрации этим не открывается повторно."
+      ]
+    },
+    {
+      "ID": "L2",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Штатные Build/Reset/Calculate, rest-state и разделение физической пробы от сохранённой структуры learner.",
+      "reviewed_evidence": [
+        {
+          "case_id": "RdkLifecycleBoolean.UninitializedContainerSkipsWithoutBooleanError",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 41,
+          "assertion_review": "Inactive/uninitialized Calculate возвращает true, пропускает детей и не меняет время; после Init каждый parent/child рассчитывается ровно один раз.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerNativeLifecycle.ConstantSourceResetPublishesRestValueBeforeFirstTick",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 90,
+          "assertion_review": "Ненулевой модельный rest-state публикуется до первого тика, нулевой baseline не навязывается.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerNativeLifecycle.SynapseResetClearsConductanceBeforeFirstTick",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 103,
+          "assertion_review": "Физический Reset очищает проводимость до расчёта.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerNativeLifecycle.SpikeHistoryIsEmptyBeforeFirstTick",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 116,
+          "assertion_review": "Физический Reset очищает события LT до первого тика.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "TimeLearnerNativeLifecycle.BuildResetAndCalculateHaveObservableNativeOrder",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 212,
+          "assertion_review": "No-op Build не запускает hooks; invalidated Build вызывает build/reset; три тика дают ровно три before/calculate/after.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4831,
+          "assertion_review": "Reset сохраняет реальную физику и CapturedPerInput; warm start не перезахватывает references; retarget удаляет references/certificate.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Для последнего case весь исходный helper находится внутри TEST и неизменённого участка файла; его отдельная сверка выполняется ниже.",
+        "Multirate нового контроллера этим не разрешается; export/import и checkpoint рассматриваются отдельно."
+      ]
+    },
+    {
+      "ID": "L3",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Fresh(f) против f0→f для целого физического графа; частотная согласованность и явное ограничение compatibility.",
+      "reviewed_evidence": [
+        {
+          "case_id": "TimeLearnerNativeLifecycle.ResetRefreshesSynapseStepCoefficients",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_LifecycleContracts.cpp",
+          "line": 186,
+          "assertion_review": "После Reset коэффициенты штатно меняются2/4→20/40→2 при2000→20000→2000 Гц.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "current_blob": "40108507fa1b00b103420248ac1082659216e313",
+          "entire_test_file_unchanged": true,
+          "reviewed_helpers": [],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": false,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN0At2000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7266,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN0At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7268,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN1At2000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7270,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.ClassicN1At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7272,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN0At2000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7274,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN0At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7276,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN1At2000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7278,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        },
+        {
+          "case_id": "NativeTrainingFrequencyContext.BranchN1At20000Search",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 7280,
+          "assertion_review": "Native service не продолжает обучение со старыми references при смене частоты; повторный старт отказывает, восстановление даёт новый фактический packet.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "reviewed_helpers": [
+            {
+              "function": "LiveTrainingFrequencyContext",
+              "line": 7175,
+              "sha256": "20bdd1f74a58fc6114a08345d178e3e6f7af2b7fd062ca890cc242a881bcb159",
+              "exact_function_unchanged": true
+            }
+          ],
+          "test_wrapper_and_following_unchanged_region": true,
+          "changed_file_hunks_do_not_touch_this_reviewed_function": true,
+          "outcome": "passed",
+          "basis": "Closed exact-ID JUnit audit; manually reviewed assertions in production-linked test."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Внешняя восьмислучайная physical acceptance сравнила все1056480 пар значений, неплоские кривые, реальные импульсы и начальный Reset; максимальная разность0.",
+        "Это единая частота дерева. NativeCompatibilityClock16 отдельно проверяет legacy policy; полной multirate-поддержки V2 и source-variant legacy/V2 A/B не заявлено.",
+        "Неизменность перечисленных компонентов переносит physical доказательство; весь новый SDK с новым XML loader этим автоматически эквивалентным не объявляется."
+      ],
+      "existing_physical_acceptance": {
+        "path": "Reports/StructTrain/TimeLearner/Progress-20261126/Elder-frequency8-et25.json",
+        "size": 9722,
+        "sha256": "c8de75bb9802a29706874072796718efd1fe83000083837d573459f65d1dc760",
+        "git_blob": "706186ce5c510cd270fe70f9784e903260e96b83",
+        "fixture_root": "f5c65e158a2701f3085230d60291f710b2007e3f",
+        "fixture_path": "Tests/Integration/Libraries/Test_PulseLib_FrequencyBoundary.cpp",
+        "fixture_blob": "55103b0408469b092fe36a51e4a3225f43febc14",
+        "cases": [
+          {
+            "case": "Branch_20000_to_2000_DirectLtZone",
+            "previous_frequency": 20000,
+            "target_frequency": 2000,
+            "branch": true,
+            "lt_membrane": false,
+            "samples": 401,
+            "signals": 44,
+            "actual_input_ticks": [
+              20,
+              80,
+              102,
+              162,
+              184,
+              244,
+              266,
+              326,
+              348
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.06549771226381396,
+            "probe_potential_range": 0.07473821853315976,
+            "identity_preserved": true
+          },
+          {
+            "case": "Branch_20000_to_2000_LtMembrane",
+            "previous_frequency": 20000,
+            "target_frequency": 2000,
+            "branch": true,
+            "lt_membrane": true,
+            "samples": 401,
+            "signals": 52,
+            "actual_input_ticks": [
+              20,
+              80,
+              102,
+              162,
+              184,
+              244,
+              266,
+              326,
+              348
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.06549771226381396,
+            "probe_potential_range": 0.07473821853315976,
+            "identity_preserved": true
+          },
+          {
+            "case": "Branch_2000_to_20000_DirectLtZone",
+            "previous_frequency": 2000,
+            "target_frequency": 20000,
+            "branch": true,
+            "lt_membrane": false,
+            "samples": 4001,
+            "signals": 44,
+            "actual_input_ticks": [
+              200,
+              800,
+              1020,
+              1620,
+              1840,
+              2440,
+              2660,
+              3260,
+              3480
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.0747352852052583,
+            "probe_potential_range": 0.06550155649194711,
+            "identity_preserved": true
+          },
+          {
+            "case": "Branch_2000_to_20000_LtMembrane",
+            "previous_frequency": 2000,
+            "target_frequency": 20000,
+            "branch": true,
+            "lt_membrane": true,
+            "samples": 4001,
+            "signals": 52,
+            "actual_input_ticks": [
+              200,
+              800,
+              1020,
+              1620,
+              1840,
+              2440,
+              2660,
+              3260,
+              3480
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.0747352852052583,
+            "probe_potential_range": 0.06550155649194711,
+            "identity_preserved": true
+          },
+          {
+            "case": "Classic_20000_to_2000_DirectLtZone",
+            "previous_frequency": 20000,
+            "target_frequency": 2000,
+            "branch": false,
+            "lt_membrane": false,
+            "samples": 401,
+            "signals": 68,
+            "actual_input_ticks": [
+              20,
+              80,
+              102,
+              162,
+              184,
+              244,
+              266,
+              326,
+              348
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.06549771226381396,
+            "probe_potential_range": 0.07473821853315976,
+            "identity_preserved": true
+          },
+          {
+            "case": "Classic_20000_to_2000_LtMembrane",
+            "previous_frequency": 20000,
+            "target_frequency": 2000,
+            "branch": false,
+            "lt_membrane": true,
+            "samples": 401,
+            "signals": 76,
+            "actual_input_ticks": [
+              20,
+              80,
+              102,
+              162,
+              184,
+              244,
+              266,
+              326,
+              348
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.06549771226381396,
+            "probe_potential_range": 0.07473821853315976,
+            "identity_preserved": true
+          },
+          {
+            "case": "Classic_2000_to_20000_DirectLtZone",
+            "previous_frequency": 2000,
+            "target_frequency": 20000,
+            "branch": false,
+            "lt_membrane": false,
+            "samples": 4001,
+            "signals": 68,
+            "actual_input_ticks": [
+              200,
+              800,
+              1020,
+              1620,
+              1840,
+              2440,
+              2660,
+              3260,
+              3480
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.0747352852052583,
+            "probe_potential_range": 0.06550155649194711,
+            "identity_preserved": true
+          },
+          {
+            "case": "Classic_2000_to_20000_LtMembrane",
+            "previous_frequency": 2000,
+            "target_frequency": 20000,
+            "branch": false,
+            "lt_membrane": true,
+            "samples": 4001,
+            "signals": 76,
+            "actual_input_ticks": [
+              200,
+              800,
+              1020,
+              1620,
+              1840,
+              2440,
+              2660,
+              3260,
+              3480
+            ],
+            "warm_input_edges": 6,
+            "maximum_signal_difference": 0,
+            "warm_potential_range": 0.0747352852052583,
+            "probe_potential_range": 0.06550155649194711,
+            "identity_preserved": true
+          }
+        ],
+        "catalog": {
+          "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-26/Elder-frequency8-independent-et23.json",
+          "sha256": "8f42e5587768c5cc5bc57b2f2983feb0c9e6a2498d364ce8101645e5bda9280a",
+          "size": 8489
+        },
+        "source_equivalence": [
+          {
+            "path": "Core/NPulseNeuron.cpp",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "485d3cfd62d89818ce234a3f0fd2bb0d110f83bc",
+            "unchanged": true
+          },
+          {
+            "path": "Core/NPulseNeuron.h",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "58d8797a38ae7290a4a3da40a004901ab2354f95",
+            "unchanged": true
+          },
+          {
+            "path": "Core/NPulseSynapse.cpp",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "028b8d4fbc92c3716a6393c631f789543b5e04d6",
+            "unchanged": true
+          },
+          {
+            "path": "Core/NPulseSynapse.h",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "3f70a6fd9c46aec402fd5e18678bb69b998a17c6",
+            "unchanged": true
+          },
+          {
+            "path": "Core/NPulseChannel.cpp",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "646c389b4e2aca0a584cff8f06c6aae5fd1393e6",
+            "unchanged": true
+          },
+          {
+            "path": "Core/NPulseChannel.h",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "5b9a05f823946717301a06b08f10c72c822cc586",
+            "unchanged": true
+          },
+          {
+            "path": "Core/TimeLearner/StorageProfiles.cpp",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "e45f2a240d015d701a0f0b636aa1d96f5e297d4e",
+            "unchanged": true
+          },
+          {
+            "path": "Core/TimeLearner/StorageProfiles.h",
+            "baseline": "e36996cd53a545782b54c76d610162c602567399",
+            "current": "aff4a110f98ed760cedb5aa772f797137981eb60",
+            "blob": "326c73a9c9cb194ce5e371868e61e0849db4f5e4",
+            "unchanged": true
+          },
+          {
+            "path": "Core/Engine/UComponent.cpp",
+            "baseline": "561986e9f336ee5914e2d119de90b005e06f3639",
+            "current": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "blob": "5c415f0981ef51aa358c10f876354e1d05e3b718",
+            "unchanged": true
+          },
+          {
+            "path": "Core/Engine/UContainer.cpp",
+            "baseline": "561986e9f336ee5914e2d119de90b005e06f3639",
+            "current": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "blob": "e6fa34097a000820d624ea97cff7200ea43b81e7",
+            "unchanged": true
+          },
+          {
+            "path": "Core/Engine/UModule.cpp",
+            "baseline": "561986e9f336ee5914e2d119de90b005e06f3639",
+            "current": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "blob": "919c0f6df2236db85374378f4a62b46beb8079f3",
+            "unchanged": true
+          },
+          {
+            "path": "Core/Engine/UEnvironment.cpp",
+            "baseline": "561986e9f336ee5914e2d119de90b005e06f3639",
+            "current": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "blob": "e8bdcbc9d878aa390b255533324f82e03a754606",
+            "unchanged": true
+          }
+        ],
+        "compatibility_receipt": "NativeCompatibilityClock16-20261202.json"
+      }
+    },
+    {
+      "ID": "L4",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Рост и shrink сохраняют реальные индивидуальные Rs/C; новые сегменты получают правильную неоднородную storage-физику.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeModelEditor.ClassicN0_2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1298,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.ClassicN0_2000",
+            "seconds": 24.957,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.ClassicN0_20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1302,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.ClassicN0_20000",
+            "seconds": 237.467,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.ClassicN1_2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1300,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.ClassicN1_2000",
+            "seconds": 24.206,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.ClassicN1_20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1304,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.ClassicN1_20000",
+            "seconds": 235.372,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.BranchN0_2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1299,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.BranchN0_2000",
+            "seconds": 18.262,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.BranchN0_20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1303,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.BranchN0_20000",
+            "seconds": 174.438,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.BranchN1_2000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1301,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.BranchN1_2000",
+            "seconds": 18.217,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeModelEditor.BranchN1_20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 1305,
+          "assertion_review": "Реальный edit меняет длину и Rs, для Ns создаёт банк; Rs каждого нового синапса равен обученному значению, Soma/LT C сохраняются; до/после и shrink завершаются действительной пробой.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CheckEdits",
+              "line": 1248,
+              "sha256": "e5225242fdf92751861b7029b467b517eefa09233c5ca8cfc9d931a89c64eefd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativeModelEditor.BranchN1_20000",
+            "seconds": 168.79,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_StorageProfiles.cpp",
+          "line": 128,
+          "assertion_review": "Рост2/3→2/4→2/3 сохраняет Rs333МОм, Ns3/2 и C1.41/1.59нФ; новый сегмент имеет свой образ, C0 и PSI2.5; отдельно сохраняется LT C и native XML.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "current_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/0",
+            "seconds": 0.128,
+            "value_param": "(2000, false)"
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_StorageProfiles.cpp",
+          "line": 128,
+          "assertion_review": "Рост2/3→2/4→2/3 сохраняет Rs333МОм, Ns3/2 и C1.41/1.59нФ; новый сегмент имеет свой образ, C0 и PSI2.5; отдельно сохраняется LT C и native XML.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "current_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/1",
+            "seconds": 0.132,
+            "value_param": "(20000, false)"
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_StorageProfiles.cpp",
+          "line": 128,
+          "assertion_review": "Рост2/3→2/4→2/3 сохраняет Rs333МОм, Ns3/2 и C1.41/1.59нФ; новый сегмент имеет свой образ, C0 и PSI2.5; отдельно сохраняется LT C и native XML.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "current_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/2",
+            "seconds": 0.142,
+            "value_param": "(2000, true)"
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_StorageProfiles.cpp",
+          "line": 128,
+          "assertion_review": "Рост2/3→2/4→2/3 сохраняет Rs333МОм, Ns3/2 и C1.41/1.59нФ; новый сегмент имеет свой образ, C0 и PSI2.5; отдельно сохраняется LT C и native XML.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "current_blob": "8403780563d86fcace8c920e66f6f70fadcaacfa",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "SingleRateBodyAndLt/ProfileGrowth.NativeGrowthAndXmlPreserveLearnedValuesAndSeparateLtPhysics/3",
+            "seconds": 0.126,
+            "value_param": "(20000, true)"
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        },
+        {
+          "case_id": "NativeBoundCapacitance.BranchN1At20000",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 991,
+          "assertion_review": "Общий кабель сохраняет прежний heterogeneous C0/scale; при росте baseline расширяется из storage_image и восстанавливается настоящий импульсный отклик.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "BoundCapacitanceGrowth",
+              "line": 927,
+              "sha256": "279eb1c07200a46488cf39830c280e81dec97a585c62c0310653991872cf6d28",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Неоднородная физика проверена на объявленных реальных профилях; строка не означает научную сходимость каждого профиля матрицы."
+      ]
+    },
+    {
+      "ID": "L5",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Полный native Copy/XML и versioned state сохраняют граф, индивидуальные параметры и динамический отклик после штатного Init/Reset.",
+      "reviewed_evidence": [
+        {
+          "case_id": "TimeLearnerNativeRoundtrip.CopyPreservesFullGraphParametersCachesAndImpulse",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_ModelRoundtrip.cpp",
+          "line": 126,
+          "assertion_review": "Асимметричный граф сохраняет узлы, связи, порядок, индивидуальные Rs/C и полный ненулевой отклик.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "56e4473d87516a10550d87ae6fca171cf107a2b8",
+          "current_blob": "56e4473d87516a10550d87ae6fca171cf107a2b8",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact49-case lifecycle/storage/roundtrip acceptance."
+        },
+        {
+          "case_id": "TimeLearnerNativeRoundtrip.XmlPreservesFullGraphParametersCachesAndImpulse",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_ModelRoundtrip.cpp",
+          "line": 150,
+          "assertion_review": "Штатный XML Load/Init сохраняет тот же граф, caches, параметры и импульсный отклик.",
+          "baseline_root": "c1d8c1bbdf05b0f7b880de015060f9690344559d",
+          "baseline_blob": "56e4473d87516a10550d87ae6fca171cf107a2b8",
+          "current_blob": "56e4473d87516a10550d87ae6fca171cf107a2b8",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact49-case lifecycle/storage/roundtrip acceptance."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.ClassicN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4153,
+          "assertion_review": "Полный package импортируется в другой learner и отдельный процесс; сравниваются hash, индивидуальные параметры/C0, references и действительные frozen CSV; повреждённые refs/certificate/class definition отвергаются без изменения получателя.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.ClassicN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4154,
+          "assertion_review": "Полный package импортируется в другой learner и отдельный процесс; сравниваются hash, индивидуальные параметры/C0, references и действительные frozen CSV; повреждённые refs/certificate/class definition отвергаются без изменения получателя.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.BranchN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4155,
+          "assertion_review": "Полный package импортируется в другой learner и отдельный процесс; сравниваются hash, индивидуальные параметры/C0, references и действительные frozen CSV; повреждённые refs/certificate/class definition отвергаются без изменения получателя.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.BranchN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4156,
+          "assertion_review": "Полный package импортируется в другой learner и отдельный процесс; сравниваются hash, индивидуальные параметры/C0, references и действительные frozen CSV; повреждённые refs/certificate/class definition отвергаются без изменения получателя.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_ModelArchive.cpp",
+          "line": 523,
+          "assertion_review": "После обновления hashes потерянные параметр, узел, класс и связь всё равно отвергаются, число storage-образов не меняется.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "44c3ad58e1e394413c126920d3438744ac4c3c1c",
+          "current_blob": "44c3ad58e1e394413c126920d3438744ac4c3c1c",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+            "seconds": 4.663,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "DATA4 имеет отдельные18 Linux и18 Windows +5/5 corpus assertions; эта модель не является controller checkpoint и не получает training authority.",
+        "Архивация нового Windows-корпуса ещё требуется; большой Console/Live путь относится к L8."
+      ]
+    },
+    {
+      "ID": "L6",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Immutable Solo→Recognition, повтор импорта/Build и clipping не повторяют умножение Rs; PostTune имеет отдельную проверенную транзакцию.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeCapacitanceStateTransport.ClassicFrozenIdentity",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4157,
+          "assertion_review": "Новый owner принимает frozen package; Build/Init/Reset и повторный import сохраняют package и параметры; Train/edit блокируются.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            },
+            {
+              "function": "RecognitionOwnerChecks",
+              "line": 2487,
+              "sha256": "5a22c461d19c2489f617261d98c57741f4fc83af5b937763bf594b3f885c524b",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.BranchFrozenScaled",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4158,
+          "assertion_review": "Branch Rs преобразуется один раз; повторный import использует immutable package, источник и storage-физика сохраняются.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            },
+            {
+              "function": "RecognitionOwnerChecks",
+              "line": 2487,
+              "sha256": "5a22c461d19c2489f617261d98c57741f4fc83af5b937763bf594b3f885c524b",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_PhysicalModelData.cpp",
+          "line": 743,
+          "assertion_review": "Реальная физическая конверсия с явно объявленными контрольными reference DATA даёт factors2/4 и Rs120/150МОм после clipping; повтор идентичен, исходный граф неизменен.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "6bc2c5e8d8dd49928f696e20d15a30050c554a2a",
+          "current_blob": "d20399feddcfcade644c29602650055b6c539400",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativePhysicalDataConversion.BranchN1UsesDeclaredReferenceDataAndNativeBounds",
+            "seconds": 3.68,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Для clipping-теста reference DATA{1,2} — объявленные входы преобразования, не измеренные references успешного Train.",
+        "Все5 режимов PostTune и commit/rollback/cancel/recovery приняты отдельным48-транзакционным корпусом: PostTuneNativeModeAcceptance-20261130.ru.md; M2/2000Гц, не вся научная матрицаM4."
+      ],
+      "existing_PostTune_acceptance": {
+        "document": "PostTuneNativeModeAcceptance-20261130.ru.md",
+        "checkpoint": "GoalProgress-20261130-SearchFactorResults-ModeAdmission.json",
+        "sources": 4,
+        "transactions": 48,
+        "modes": [
+          "Off",
+          "CanonRmin",
+          "FlatLastR",
+          "KeepDone",
+          "SearchSynthetic"
+        ]
+      }
+    },
+    {
+      "ID": "L7",
+      "status": "proven_in_declared_mechanism_scope",
+      "scope": "Reset/retarget/stop и продолжение из завершённой границы сохраняют исходную цель и не создают ложную сходимость.",
+      "reviewed_evidence": [
+        {
+          "case_id": "NativeCapacitanceStateTransport.ClassicN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4153,
+          "assertion_review": "После полного импорта completed M2/.2 boundary warm session сохраняет CapturedPerInput, не перезахватывает references, получает новые измерения и увеличивает session_attempt.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.ClassicN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4154,
+          "assertion_review": "После полного импорта completed M2/.2 boundary warm session сохраняет CapturedPerInput, не перезахватывает references, получает новые измерения и увеличивает session_attempt.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.BranchN0",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4155,
+          "assertion_review": "После полного импорта completed M2/.2 boundary warm session сохраняет CapturedPerInput, не перезахватывает references, получает новые измерения и увеличивает session_attempt.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCapacitanceStateTransport.BranchN1",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 4156,
+          "assertion_review": "После полного импорта completed M2/.2 boundary warm session сохраняет CapturedPerInput, не перезахватывает references, получает новые измерения и увеличивает session_attempt.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [
+            {
+              "function": "CapacitanceCompletedTransport",
+              "line": 4149,
+              "sha256": "521e838781f85d586c6ec83bac2ebe160f7dfc7f1a9d6715624abd26ba35b066",
+              "unchanged": true
+            },
+            {
+              "function": "LearnedBoundary",
+              "line": 3458,
+              "sha256": "2b6a36ef24e12210b7e887938e7f176b49d16ebb5e714d8ef954936c3e59f8cd",
+              "unchanged": true
+            }
+          ],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeTerminalCompositePackage.ClassicFixedN0Stopped",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 5378,
+          "assertion_review": "Реальный terminal8 импорт/Reset/Begin доходит до нового потреблённого измерения; явный stop даёт ExternalStop, старый journal остаётся, нового certificate нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeTerminalCompositePackage.ClassicFixedN1Stopped",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 5380,
+          "assertion_review": "Реальный terminal8 импорт/Reset/Begin доходит до нового потреблённого измерения; явный stop даёт ExternalStop, старый journal остаётся, нового certificate нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeTerminalCompositePackage.BranchFixedN0Stopped",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 5379,
+          "assertion_review": "Реальный terminal8 импорт/Reset/Begin доходит до нового потреблённого измерения; явный stop даёт ExternalStop, старый journal остаётся, нового certificate нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeTerminalCompositePackage.BranchFixedN1Stopped",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 5381,
+          "assertion_review": "Реальный terminal8 импорт/Reset/Begin доходит до нового потреблённого измерения; явный stop даёт ExternalStop, старый journal остаётся, нового certificate нет.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCompositeService.ClassicRetargetInvalidatesSourceFamily",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 1005,
+          "assertion_review": "Смена target после реальных raw samples инвалидирует references/certificate/source binding и composite records.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativeCompositeService.BranchRetargetInvalidatesSourceFamily",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+          "line": 1006,
+          "assertion_review": "Смена target после реальных raw samples инвалидирует references/certificate/source binding и composite records.",
+          "baseline_root": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+          "baseline_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "current_blob": "22dddea9c6233f6c66dea18a23a6682fb3dd86cc",
+          "entire_test_file_unchanged": true,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact836-case audit, excluding original failed IDs."
+        },
+        {
+          "case_id": "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback",
+          "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+          "line": 5600,
+          "assertion_review": "Попытка возврата старой PostTune-границы отвергается из-за нового training target и не стирает ни target, ни граф.",
+          "baseline_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "baseline_blob": "d6414e6369439ee0fc76ef705ea78a8d3043e076",
+          "current_blob": "5c495e68cb2e06d363ef60a398bfde73352d0643",
+          "entire_test_file_unchanged": false,
+          "test_fragment_unchanged": true,
+          "reviewed_helpers": [],
+          "outcome": "passed",
+          "basis": "Closed exact15-case Windows JUnit, cooperative loaded-file capture and complete owned-process closure.",
+          "accepted_case": {
+            "ID": "NativePostTuneOwnerPolicy.RetargetIsNotOverwrittenByRollback",
+            "seconds": 0.142,
+            "value_param": null
+          },
+          "acceptance": "FiniteRemainingNativeChecks-20261202.json"
+        }
+      ],
+      "remaining_within_this_scope": [],
+      "limits": [
+        "Warm controls используют свою явно объявленную M2/.2 постановку; исходный SyncTolerance.02 научного Train не меняется.",
+        "Mid-probe динамический checkpoint не обещается. Временный Test stimulus не является retarget обучающей цели."
+      ]
+    },
+    {
+      "ID": "L8",
+      "status": "proven_in_declared_mechanism_scope",
+      "reviewed_evidence": [
+        {
+          "source": "PhysicalFirstConsoleWriteAcceptance-20261202.json",
+          "scope": "Actual Console/Live full-package write refusal after DATA4; 4 cases,32 complete frozen probes; source process status retained",
+          "accepted": true
+        }
+      ],
+      "remaining": [],
+      "new_defect_asserted": false,
+      "current_execution_record": "LargeConsoleL8Accepted-20261203.json",
+      "new_evidence": {
+        "source_Train_closed": true,
+        "source_Train_Native_execution": "process_error_oom_kill",
+        "source_loaded_capture": "incomplete_loaded_files",
+        "actual_DATA4_audited": true,
+        "native_identity_import_roundtrip_verified": true,
+        "frozen_baseline_job": "Jump12-L8-actual-DATA4-baseline8-20261203-r1",
+        "full_Test_and_archive_still_pending": false,
+        "frozen_baseline_complete_observations": 8,
+        "real_native_threshold_candidate_applied": true,
+        "real_confirmation_and_Test": "completed; each1TP/1FP/0FN/6TN",
+        "current_execution_record": "LargeConsoleL8FrozenRecognitionProgress-20261203.json",
+        "external_source_and_native_inputs_primary_complete": true,
+        "independent_restored_members": 1749,
+        "independent_complete_observations": 24,
+        "independent_Git_controls": 13,
+        "accepted_receipt": "LargeConsoleL8Accepted-20261203.json"
+      }
+    }
+  ],
+  "proven_mechanism_contracts": 16,
+  "existing_evidence_reviews_remaining": 0,
+  "known_missing_acceptance_contracts": 0,
+  "accepted_algorithm_closure": {
+    "request": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-algorithm-requirements836-parallel4-20261202/request.json",
+      "size": 66546,
+      "sha256": "80897ecbdc2cea188c0a3b0e0f04dcfc95554276c2c03414b0fce9f9b9a028f8"
+    },
+    "runtime": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-observer-sdk-pair-20261202/baseline/test-runtime.json",
+      "size": 12722,
+      "sha256": "857889c980bd6f486d968e45c142bad3acdb1516a9d219342368cb8d12c4341d"
+    },
+    "source_closure": {
+      "root": {
+        "head": "c9729a33ddd5f50b1e94e28649b60780d72aa0cb",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      }
+    },
+    "source_root": "/home/user/Nmsdk-operators/observer-baseline-Pulse0d-20261202",
+    "cmake_cache": "/home/user/Nmsdk-builds/Jump12-observer-sdk-pair-20261202/baseline/build/CMakeCache.txt"
+  },
+  "algorithm_selection": "AlgorithmRequirementNativeSelection-20261202.json",
+  "actual_algorithm_result": "AlgorithmRequirementNativeClosed-20261202.json",
+  "lifecycle_result": "NativeLifecycleStorageRoundtrip49-20261202.json",
+  "current_root": "c27aa11666013a58790e73c880e4b9aff829d606",
+  "source_equivalence": "CompletionBoundaryProposal-20261202.json",
+  "new_tests_run_for_this_mapping": 15,
+  "new_Train_for_this_mapping": false,
+  "whole_stage7_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "completion_order_accepted": {
+    "UTC": "2026-12-02T17:44:19.881474+00:00",
+    "user_statement": "принимаем порядок который ты предложил",
+    "accepted_order": [
+      "credit_existing_evidence",
+      "freeze_specific_gaps",
+      "targeted_fixes_and_checks",
+      "final_scientific_matrix",
+      "reports",
+      "integration"
+    ],
+    "original_goal_and_all_stages_0_to_12_retained": true,
+    "mathematical_targets_and_tolerances_unchanged": true
+  },
+  "declared_native_acceptance_contracts": 0,
+  "finite_remaining_checks": "FiniteRemainingNativeChecks-20261202.json",
+  "independent_Windows_R6_native_tests": 18,
+  "independent_Windows_R6_python_corpus_tests": 5,
+  "console_live_write_refusal_acceptance": "PhysicalFirstConsoleWriteAcceptance-20261202.json",
+  "finite_algorithm_lifecycle_remainder": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+  "mode_specific_followup_findings": [
+    {
+      "ID": "A8-H1",
+      "state": "closed in bounded declared scope",
+      "record": "MixedInhibitionOwnershipGap-20261203.json",
+      "original16_contracts_scope_unchanged": true,
+      "status": "Windows and Linux native12+reader4 accepted; both published archives independently restored on Worker4",
+      "final_acceptance": "MixedInhibitionLinuxAcceptance-20261203.json"
+    }
+  ],
+  "full_scientific_matrix_complete": false
+}

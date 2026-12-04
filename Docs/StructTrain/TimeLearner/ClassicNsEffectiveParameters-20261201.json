@@ -1,0 +1,205 @@
+{
+  "UTC": "2026-12-01T13:01:20.580472+00:00",
+  "all_input_sync_verified": false,
+  "cases": [
+    {
+      "LT_nodes": [
+        {
+          "kind": "TLAdditionalAsymRmD001C1e9F2000_LTZone",
+          "path": "$.LTZone"
+        }
+      ],
+      "configuration_model": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalAsymRmD001C1e9F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N0",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "effective_input_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 26,
+          "resistance": 86000000,
+          "synapses": 4
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "model_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-asymrm_c1nf-threshold/native/model.json",
+        "sha256": "a2a35f97d36ca49b501eb165b451b0abad387287916aa0bd9fbc01aab7ade9da",
+        "size": 7280040
+      },
+      "model_revision": "45002146a477958c080e27704a4a60c6baf4449dfb2d7243b8a7b15d17d5bc9d",
+      "profile": "asymrm_c1nf",
+      "source_boundary": {
+        "kind": "timelearner_stopped_state",
+        "model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+        "schema_version": 8,
+        "sha256": "0b139b28a2560f568a24c774ae8f938dc812f3df040b3d193ccb4a1a9ecf0eae",
+        "state_kind": "diagnostic"
+      }
+    },
+    {
+      "LT_nodes": [
+        {
+          "kind": "TLAdditionalTauH0C25e11F2000_LTZone",
+          "path": "$.LTZone"
+        }
+      ],
+      "configuration_model": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalTauH0C25e11F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N0",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "effective_input_parameters": [
+        {
+          "length": 241,
+          "resistance": 86000000,
+          "synapses": 12
+        },
+        {
+          "length": 201,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "model_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+        "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+        "size": 65708157
+      },
+      "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "profile": "tau_h0_cquarter",
+      "source_boundary": {
+        "kind": "timelearner_stopped_state",
+        "model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+        "schema_version": 8,
+        "sha256": "aa3a5a71974e483b52ac45bd139fd972d9b14a8bd7c902ec2abc9f12a34dfa64",
+        "state_kind": "diagnostic"
+      }
+    }
+  ],
+  "kind": "timelearner_effective_Ns_recognition_parameters",
+  "neuron_rerun": false,
+  "readback": "exact archived physical model bytes, bound to completed Test in GoalProgress-20261201-ClassicNs-And-LT.json",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_execution_reattested": false,
+  "source_training_completed": false
+}

@@ -39,10 +39,13 @@ def _counts(rows):
             "foil_response_rate": counts["FP"]/foils if foils else None}
 
 
-def _score_recognition(spec, observations, package, *, calibration_probe, diagnostic=False, partial_diagnostic=False, physical_data=False):
+def _score_recognition(spec, observations, package, *, calibration_probe, diagnostic=False, partial_diagnostic=False,
+                       physical_data=False, physical_archive=False):
     try:
         require(type(package) is dict, "unsupported_evaluation_model_package")
-        require(not physical_data or not (diagnostic or calibration_probe or partial_diagnostic),
+        physical_only = physical_data or physical_archive
+        require(not (physical_data and physical_archive) and
+                (not physical_only or not (diagnostic or calibration_probe or partial_diagnostic)),
                 "physical_data_is_a_distinct_evaluation_role")
         candidate = package.get("kind") == "timelearner_recognition_threshold_candidate"
         diagnostic_candidate = diagnostic and package.get("kind") == "timelearner_diagnostic_threshold_candidate"
@@ -54,8 +57,8 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
             calibrated_audit = audit_calibrated_state(package)
         physical_package = package["source_candidate"] if calibrated else package
         context = physical_package["source_recognition"] if candidate or calibrated or diagnostic_candidate else package
-        extra = {"data_only", "source_boundary"} if physical_data else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
-        kind = "timelearner_physical_model_data_evaluation_spec" if physical_data else "timelearner_diagnostic_recognition_evaluation_spec" if diagnostic else "timelearner_recognition_evaluation_spec"
+        extra = {"data_only", "source_boundary"} if physical_only else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
+        kind = "timelearner_physical_archive_evaluation_spec" if physical_archive else "timelearner_physical_model_data_evaluation_spec" if physical_data else "timelearner_diagnostic_recognition_evaluation_spec" if diagnostic else "timelearner_recognition_evaluation_spec"
         require(set(spec) == SPEC_FIELDS | extra and spec["kind"] == kind
                 and type(spec["schema_version"]) is int and spec["schema_version"] == 1, "unknown_evaluation_spec")
         require(type(spec["run_id"]) is str and bool(spec["run_id"]) and spec["model_revision"] == package["model_revision"],
@@ -65,9 +68,9 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
                                 for o in package["calibration_proof"][phase]["observations"]}
             require(spec["run_id"] not in calibration_runs, "frozen_evaluation_reuses_calibration_run")
         require(spec["coverage_policy"] in ("per_trial_windows", "continuous_native_stream"), "unknown_evaluation_coverage")
-        source = package if physical_data else context["source_solo"]
-        if physical_data:
-            require(package.get("kind") == "timelearner_physical_model_data" and spec["data_only"] is True
+        source = package if physical_only else context["source_solo"]
+        if physical_only:
+            require(package.get("kind") == ("timelearner_physical_archive_data" if physical_archive else "timelearner_physical_model_data") and spec["data_only"] is True
                     and spec["source_boundary"] == package["source_boundary"], "physical_data_evaluation_source_mismatch")
         elif diagnostic:
             from .stopped_evidence import OUTCOMES
@@ -103,7 +106,8 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         # Audit the fixed package once. Each observation still receives all
         # native grid/event/frozen/shape checks; the scope also rejects mutation
         # of the original package before any result can leave this loop.
-        with _recognition_trial_batch(physical_package, diagnostic=diagnostic, physical_data=physical_data) as audit_trial:
+        with _recognition_trial_batch(physical_package, diagnostic=diagnostic, physical_data=physical_data,
+                                      physical_archive=physical_archive) as audit_trial:
             for observation in observations:
                 audit = audit_trial(observation)
                 trial_id = audit["trial_id"]
@@ -119,7 +123,7 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         require((diagnostic and partial_diagnostic) or set(actual) == set(expected), "missing_evaluation_trial")
         invalid = sorted((set(expected)-set(actual)) | {key for key, audit in audits.items() if not audit["valid_observation"]})
         calibration = package["neuron"]["metadata"]["calibration"]
-        if not physical_data and not candidate and not diagnostic_candidate and not calibrated:
+        if not physical_only and not candidate and not diagnostic_candidate and not calibrated:
             require(calibration["status"] == "fixed" and calibration["protocol"] == "fixed-inherited-from-solo"
                     and calibration["source_solo_sha256"] == source["sha256"], "unsupported_evaluation_calibration_claim")
         zones = [node for node in package["neuron"]["graph"]["identity"]["model"]["nodes"]
@@ -131,12 +135,12 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
                                        for t in sorted(expected.values(), key=lambda t: t["trial_id"])]}
         result = {"schema_version": 1, "criterion": copy.deepcopy(criterion), "evaluation_spec_digest": canonical_model_sha256(semantic),
                   "coverage_policy": spec["coverage_policy"], "run_id": spec["run_id"], "model_revision": spec["model_revision"],
-                  "declared_training_outcome": None if physical_data else source["training_outcome"], "source_training_evidence_checked": False,
+                  "declared_training_outcome": None if physical_only else source["training_outcome"], "source_training_evidence_checked": False,
                   "calibration": copy.deepcopy(calibration), "effective_threshold": _physical(zones[0], "Threshold"), "native_execution_verified": False,
                   "evaluation_verdict": None, "invalid_trial_ids": invalid}
         if candidate:
             result["calibration_probe"] = True
-        if physical_data:
+        if physical_only:
             result.update(data_only=True, source_boundary=copy.deepcopy(package["source_boundary"]),
                           training_completed=None, training_certificate_present=False,
                           calibration_evidence_checked=False, calibration_confirmed=False)
@@ -202,6 +206,16 @@ def score_recognition_evaluation(spec, observations, package):
 def score_physical_model_data_evaluation(spec, observations, package):
     """Whole-window response counts; no source-training/calibration authority."""
     return _score_recognition(spec, observations, package, calibration_probe=False, physical_data=True)
+
+
+def score_physical_archive_evaluation(spec, observations, package):
+    """The same strict observed-event criterion for full legacy/native graphs.
+
+    Audits the complete physical archive and permitted edits, never a fabricated
+    native training package. Native import/execution and calibration provenance
+    still require separate evidence.
+    """
+    return _score_recognition(spec, observations, package, calibration_probe=False, physical_archive=True)
 
 
 def score_diagnostic_recognition_evaluation(spec, observations, package, source_case):

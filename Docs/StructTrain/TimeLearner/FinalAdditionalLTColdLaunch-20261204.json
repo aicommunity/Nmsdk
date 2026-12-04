@@ -1,0 +1,48 @@
+{
+  "kind": "timelearner_declared_additional_LT_first_cold_launch",
+  "schema_version": 1,
+  "UTC": "2026-12-04T18:08:58.205093+00:00",
+  "condition_id": "S-Classic-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+  "launch": {
+    "control_commit": "748bb909564b561dde73606a024e2d2df8c42b5a",
+    "request_sha256": "593c9ee9dd425d3c97a846e784a35a3f7ec1ec70475b2f039683cc58abbc3913",
+    "unit": "tl-Jump12-final-Classic-Rs-AdditionalLT-cold-20261204-r1",
+    "state": "MainPID=1802758\nActiveState=active\nSubState=running\nInvocationID=77734458595d495292e491d03ed6b135\n"
+  },
+  "controller_Git": {
+    "commit": "a2300165609c94f24fa886b36cff0226d57035c7",
+    "path": "Scripts/StructTrain/TimeLearner/profile_cold_scientific.py",
+    "blob": "453d6b3e0a26bf127ed67f56928cab0178a3b173"
+  },
+  "profile_archive": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000.json",
+    "size": 1013215,
+    "sha256": "cb1568e0f437c03f8633df0bab25305068d0cad44a4163fb30868972cfa3bbaa"
+  },
+  "source_scope": "Native service SDK8bf/Pulse216; source differs from M40 SDK1ed/Pulse0d only as declared by frozen closures. No same-binary or configured-V2 equivalence claim.",
+  "actual_closed_snapshot_read_admission": {
+    "actual_closed_physical_DATA": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-SymInh-cold-20261204-r1/train/native/train_physical_model_data.json",
+      "sha256": "47203bb13c0db75ff60c0e079bccebcf6929aa526a57a9e9262ae4647bf7fa75",
+      "size": 9640183
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "source_Train_repeated": false,
+    "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-SymInh-cold-20261204-r1/train",
+    "strict_reads": [
+      {
+        "attempt": 1,
+        "strict_capture_complete": true
+      },
+      {
+        "attempt": 2,
+        "strict_capture_complete": true
+      }
+    ]
+  },
+  "original_failed_Train_not_repeated": true,
+  "remaining_declared_LT_cases": 3,
+  "preflight_or_Train_completion_not_claimed": true,
+  "whole_plan_complete": false
+}

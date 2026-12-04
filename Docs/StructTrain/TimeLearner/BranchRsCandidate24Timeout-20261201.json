@@ -1,0 +1,308 @@
+{
+  "kind": "timelearner_Branch_Rs_candidate24_closed_timeout",
+  "schema_version": 1,
+  "UTC": "2026-12-01T09:02:44.176073+00:00",
+  "original_job_id": "Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201",
+  "original_control_commit": "b6a16cd9e98aee75e24a29a929f4e1d8d88779c8",
+  "diagnosis": {
+    "UTC": "2026-12-01T08:58:16.100279+00:00",
+    "files": {
+      "failure.json": {
+        "size": 927,
+        "sha256": "7670023107dfa9f2456968b8727cf267cf283b1b14319d0a1afd5d452570d453",
+        "value": {
+          "no_automatic_native_retry": true,
+          "reason": "RuntimeError('budget24_process_or_runtime_capture_incomplete')",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py\", line 51, in <module>\n    write(dest/'process-result.json',result);require(result['all_processes_closed'] and result['runtime_provenance']=='loaded_files_captured','budget24_process_or_runtime_capture_incomplete');ex=load(dest/'native/execution.json');require(ex['sha256']==digest({k:v for k,v in ex.items()if k!='sha256'}) and ex['job_sha256']==job['sha256'],'budget24_execution_binding_changed')\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py\", line 17, in require\n    if not v:raise RuntimeError(why)\nRuntimeError: budget24_process_or_runtime_capture_incomplete\n"
+        }
+      },
+      "train/process-result.json": {
+        "size": 4616,
+        "sha256": "c753063c92edee91030f25b1122989fa8808c150ad3500a05217b8ba1d3eb89f",
+        "value": {
+          "all_processes_closed": true,
+          "execution": "timeout",
+          "kind": "timelearner_process_result",
+          "mapping_error": "cooperative_capture_not_ready",
+          "model_time": null,
+          "operational_diagnostics": {
+            "contained_streams_match": true,
+            "error_records": 0,
+            "examples": [
+              {
+                "chunk": 1,
+                "excerpt": "*** Aborted at 1796115209 (unix time) try \"date -d @1796115209\" if you are using GNU date ***",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 2,
+                "excerpt": "PC: @                0x0 (unknown)",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 3,
+                "excerpt": "*** SIGTERM (@0x3e800000592) received by PID 2814502 (TID 0x7b51ff658fc0) from PID 1426; stack trace: ***",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 4,
+                "excerpt": "    @     0x7b51ffe94046 (unknown)",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 5,
+                "excerpt": "    @     0x7b51ff0424b0 (unknown)",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 6,
+                "excerpt": "    @     0x5cdef0ee98dd NMSDK::TimeLearner::MatchedOmissionDetail::Difference()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 7,
+                "excerpt": "    @     0x5cdef0ee9953 NMSDK::TimeLearner::MatchedOmissionDetail::Near()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 8,
+                "excerpt": "    @     0x5cdef0eea93e NMSDK::TimeLearner::MatchedOmissionDetail::CheckTrace()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 9,
+                "excerpt": "    @     0x5cdef0eeb9e0 NMSDK::TimeLearner::MatchedOmissionDetail::CheckMatchedOmissionContext()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 10,
+                "excerpt": "    @     0x5cdef0eb38a5 NMSDK::TimeLearner::(anonymous namespace)::GroupContentId()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 11,
+                "excerpt": "    @     0x5cdef0eb5a25 NMSDK::TimeLearner::CandidateWindowTrainingSemanticProofId()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 12,
+                "excerpt": "    @     0x5cdef0bd3fb4 NMSDK::TimeLearner::(anonymous namespace)::EncodeRecord()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 13,
+                "excerpt": "    @     0x5cdef0bdf36e NMSDK::TimeLearner::DecodeNativeCompositeTrainingArchive()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 14,
+                "excerpt": "    @     0x5cdef02b56e0 NmsdkWorker::PublishCheckedNativeCompositeArchive()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 15,
+                "excerpt": "    @     0x5cdef02b54e8 NmsdkWorker::PublishCheckedNativeCompositeArchive()",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 16,
+                "excerpt": "    @     0x5cdef0296005 _ZZN12_GLOBAL__N_17ExecuteIN5NMSDK24NNeuronTimeLearnerBranchEEEiRKNS_3JobERK7QStringbENKUlT_T0_T1_T2_E_clIN3RDK5UEPtrINSF_8UStorageEEENSG_INSF_12UEnvironmentEEENSG_INSF_10UContainerEEENSG_IS2_EEEEDaS9_SA_SB_SC_.constprop.0",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              }
+            ],
+            "kind": "timelearner_operational_diagnostics",
+            "policy": "owned-streams-v1",
+            "reasons": [],
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "status": "needs_review",
+            "streams": [
+              {
+                "bytes": 0,
+                "path": "stdout.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "bytes": 1633,
+                "path": "stderr.log",
+                "sha256": "63e14bc6689a1cf94bf8a76ff9e038fe48bf54770de8bcd57f3cf275744eebbb"
+              }
+            ],
+            "unclassified_stderr_chunks": 22,
+            "warning_records": 0
+          },
+          "ownership_scope": "bound_cgroup",
+          "reason": "wall_budget_exhausted",
+          "returncode": null,
+          "runtime_fingerprint": "e487add7a13df83f2230f00cdaec47062391e44461233c46a6b489a7574fbe82",
+          "runtime_provenance": "incomplete_loaded_files",
+          "schema_version": 2,
+          "scientific_verdict": null,
+          "wall_seconds": 33000.803927700035
+        }
+      }
+    },
+    "group": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "kernel_cgroup_observed",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "8989b142b5436836358e9a37a7cb5f992a26c14b3a187478f30aa781ad55b9e1",
+        "unit": "timelearner-ca32c0e4-4a04-4ebc-9098-df5ed14893b0.service",
+        "invocation_id": "b072c4872afb46ff85710ccfe1be8aeb",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ca32c0e4-4a04-4ebc-9098-df5ed14893b0.service",
+        "initial_main_pid": 2814502,
+        "initial_start_ticks": "671781689",
+        "sha256": "64e380743f7f2fc15addbc26d12deed79a48173f3b2d2cbb1ef9ffb1dac1accd"
+      },
+      "state": {
+        "Type": "exec",
+        "Restart": "no",
+        "RemainAfterExit": "yes",
+        "MainPID": "0",
+        "Result": "timeout",
+        "ExecMainCode": "2",
+        "ExecMainStatus": "15",
+        "ControlGroup": "",
+        "MemoryMax": "8589934592",
+        "TasksMax": "64",
+        "KillMode": "control-group",
+        "Description": "TimeLearner contained attempt ca32c0e4-4a04-4ebc-9098-df5ed14893b0",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "b072c4872afb46ff85710ccfe1be8aeb"
+      },
+      "memory_max": 8589934592,
+      "tasks_max": 64,
+      "scientific_verdict": null
+    },
+    "native_inventory": {
+      "files": 1561,
+      "logical_bytes": 1008748336,
+      "has_final_execution": false,
+      "has_stopped_state": true
+    },
+    "unit": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nActiveState=failed\n",
+    "journal": "2026-12-01T02:38:31+0300 user-X99 systemd[1426]: Starting /usr/bin/python3 -B /home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py /home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/request.json...\n2026-12-01T02:38:31+0300 user-X99 systemd[1426]: Started /usr/bin/python3 -B /home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py /home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/request.json.\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]: Traceback (most recent call last):\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]:   File \"/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py\", line 51, in <module>\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]:     write(dest/'process-result.json',result);require(result['all_processes_closed'] and result['runtime_provenance']=='loaded_files_captured','budget24_process_or_runtime_capture_incomplete');ex=load(dest/'native/execution.json');require(ex['sha256']==digest({k:v for k,v in ex.items()if k!='sha256'}) and ex['job_sha256']==job['sha256'],'budget24_execution_binding_changed')\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]:   File \"/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/worker.py\", line 17, in require\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]:     if not v:raise RuntimeError(why)\n2026-12-01T11:53:30+0300 user-X99 python3[2803681]: RuntimeError: budget24_process_or_runtime_capture_incomplete\n2026-12-01T11:53:30+0300 user-X99 systemd[1426]: timelearner-Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201.service: Main process exited, code=exited, status=1/FAILURE\n2026-12-01T11:53:30+0300 user-X99 systemd[1426]: timelearner-Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201.service: Failed with result 'exit-code'.\n2026-12-01T11:53:30+0300 user-X99 systemd[1426]: timelearner-Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201.service: Consumed 2h 20min 17.387s CPU time.\n"
+  },
+  "source_runtime_provenance": "incomplete_loaded_files",
+  "training_completed_not_proven": true,
+  "original_Train_not_repeated": true,
+  "source_data_not_deleted": true,
+  "preservation": {
+    "job_id": "Jump12-BranchRs-candidate24-timeout-primary-recovery-20261201",
+    "control_commit": "b091e487898bb02af5ccf71072988c9059050f42",
+    "request_sha256": "9158a92ab8dfc9d35cdc517a9ec559310e707c6ce349ed1f0ace586eedc206ac",
+    "worker_sha256": "acf3f07667eeaa4f61755d548b99fa53588cf73186e007a4f34dcd292bd89294",
+    "maximum_output_bytes": 4294967296,
+    "maximum_archive_bytes": 268435456,
+    "minimum_local_free_bytes": 34359738368,
+    "completed": true,
+    "new_Native_calls": 0,
+    "catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Jump12-BranchRs-candidate24-timeout-primary-recovery-20261201.json",
+      "sha256": "e0e698d7d453b088ab1758eb9e918da8118b22769b559f31f6d3643ac80c21f8",
+      "size": 3052
+    },
+    "receipt": {
+      "bundle": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 1502978,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/f4/f44126d7765a76d87357fbb8176665e2c4bd26800f4452d90ff124b455aa6b0b",
+        "schema_version": 1,
+        "sha256": "f44126d7765a76d87357fbb8176665e2c4bd26800f4452d90ff124b455aa6b0b"
+      },
+      "classification_performed": false,
+      "declared_runtime_and_SDK_sources_retained": true,
+      "execution_document_missing": true,
+      "expanded_bytes": 1239491069,
+      "independent_restore_pending": true,
+      "kind": "timelearner_Branch_Rs_candidate24_timeout_retained_primary",
+      "members": 7982,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "original_execution": "timeout",
+      "original_runtime_provenance": "incomplete_loaded_files",
+      "physical_projection": {
+        "calibration_confirmed": false,
+        "kind": "timelearner_physical_DATA_projection",
+        "model_revision": "d2d9186b7178d024a35e5b3aea77d1506e0e3e2536a50cf699db22e8edb0f605",
+        "native_import_verified": false,
+        "output": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-candidate24-timeout-primary-recovery-20261201/actual-stopped-solo-DATA.json",
+          "sha256": "e8af7c35e833605cec1f62a7adf6868cf0b919cd5a89bede0e7e68d484f37abe",
+          "size": 8509657
+        },
+        "physical_model_data_sha256": "fefc2426cdefc3af1ca10dece19533e58356516e99180b437001f06ce2dd19a8",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "source": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201/train/native/train_stopped_state.json",
+          "sha256": "7c007d4a71762bf19b46a0e9b2a32146892e04cfb0c21a42cb5f5156965fd74f",
+          "size": 890535705
+        },
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "model_revision": "d2d9186b7178d024a35e5b3aea77d1506e0e3e2536a50cf699db22e8edb0f605",
+          "schema_version": 8,
+          "sha256": "8f8012127d97082e8b52013348ec371f13e7a1e05db4347784662f9c30c91878",
+          "state_kind": "diagnostic"
+        },
+        "source_history_retained_separately": true,
+        "source_training_evidence_checked": false,
+        "source_unchanged": true,
+        "training_certificate_transferred": false
+      },
+      "physical_projection_full_training_history_checked": false,
+      "primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 58409920,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/58/585a9267c2ea9e49944f75f6f02d2e78225a21a2e5d37cb647989bdb487806a3",
+        "schema_version": 1,
+        "sha256": "585a9267c2ea9e49944f75f6f02d2e78225a21a2e5d37cb647989bdb487806a3"
+      },
+      "retained_loaded_file_capture_not_promoted": true,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_control_commit": "b6a16cd9e98aee75e24a29a929f4e1d8d88779c8",
+      "source_group_reobserved_closed": true,
+      "source_job": "Jump12-BranchRs-TauH0-Cquarter-candidate24-cold-20261201",
+      "training_certificate_transferred": false,
+      "wall_seconds": 33000.803927700035
+    }
+  },
+  "next_action": "Measure publication/replay cost on retained actual bytes before declaring a duplicated-validation regression. Native physical import and diagnostic recognition require separate future evidence. Missing execution/provenance remain unknown.",
+  "goal_scope_unchanged": true,
+  "scientific_verdict": null,
+  "new_diagnostic_recognition": {
+    "job_id": "Jump12-BranchRs-candidate24-actual-stopped-DATA-recognition-20261201",
+    "control_commit": "c98e2158f7d3007c28385f04f5a012f50e9e8f6b",
+    "request_sha256": "65d755b7bc63addacec21f779b1f3cc748f57ccd467934c38c11149bdcb1597d",
+    "worker_sha256": "1deefa73f9a1493f13b3d561b625605da0f4c6d0f2b40882d815ccd07e42e9a1",
+    "source_training_outcome": "unknown_after_external_timeout",
+    "training_completed": null,
+    "new_Train": false,
+    "baseline_started_UTC": "2026-12-01T09:08:47.147568+00:00"
+  }
+}

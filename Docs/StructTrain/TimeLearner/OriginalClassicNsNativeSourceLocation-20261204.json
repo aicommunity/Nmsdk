@@ -1,0 +1,29 @@
+{
+  "kind": "timelearner_original_Classic_Ns_native_source_location_correction",
+  "schema_version": 1,
+  "actual_source_worker": "M40",
+  "training_job": "M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+  "evaluation_job": "M40-matched-ClassicNs-native-frozen8-20261204-r1",
+  "training_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+  "evaluation_output": "/home/user/TimeLearnerCadenceOutputs/M40-matched-ClassicNs-native-frozen8-20261204-r1",
+  "runtime_manifests": {
+    "training": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-Train-additional-executor-build-20261204-r2/test-runtime.json",
+      "sha256": "652e681c5299f84dda58d461bc4eb4115b6eb45619199db585fec943465c95d4",
+      "size": 13306
+    },
+    "evaluation": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-scientific-two-fixtures-build-20261204-r5/test-runtime.json",
+      "sha256": "0683df004e3c87a7f6e31934c875348578cc2a5e878c16bdb81c342e3114e62e",
+      "size": 13955
+    }
+  },
+  "fresh_source_units": {
+    "M40-matched-ClassicNs-legacy-native-Train-20261204-r1": "MainPID=0\nActiveState=failed\n",
+    "M40-matched-ClassicNs-native-frozen8-20261204-r1": "MainPID=0\nActiveState=inactive\n"
+  },
+  "all_source_groups_closed": true,
+  "correction": "The previous closeout prose inferred cross-worker composition incorrectly. Actual controls show M40 execution for both Train and Test; only the training output volume is shared Data2. No source relocation or numerical rerun is necessary.",
+  "new_Native_calls": 0,
+  "prepared_archive_control": "C:\\Users\\BAKHSH~1\\AppData\\Local\\Temp\\M40-matched-ClassicNs-native-complete-primary-20261204-r1-controls"
+}

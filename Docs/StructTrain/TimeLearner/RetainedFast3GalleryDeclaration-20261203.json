@@ -1,0 +1,779 @@
+{
+  "kind": "timelearner_retained_fast3_finite_gallery_declaration",
+  "schema_version": 1,
+  "source_reader": "RetainedFast3TwoIndependentReader-20261203.json",
+  "declared_cases": 4,
+  "observations": 48,
+  "expected_Soma_and_LT_figure_sets": 96,
+  "source_code_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+  "cases": [
+    {
+      "case_id": "Classic-Rs-2000Hz-baseline",
+      "request": {
+        "kind": "timelearner_prepared_gallery_renderer",
+        "schema_version": 1,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "job_id": "m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+        "unit": "timelearner-m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "memory_bytes": 4294967296,
+        "controller_disk_bytes": 8388608,
+        "minimum_controller_free_bytes": 8589934592,
+        "maximum_output_bytes": 4294967296,
+        "minimum_output_free_bytes": 34359738368,
+        "maximum_wall_seconds": 21600,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 1902,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/40/4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f",
+          "schema_version": 1,
+          "sha256": "4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f"
+        },
+        "expected_observations": 8,
+        "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+        "new_Native_calls": 0
+      },
+      "state": "cache_published",
+      "dispatch": {
+        "control_commit": "806aa1e0ac539ce89a64367e8faf45fcb748d02a",
+        "request_sha256": "e8cb6171ee2b3d5187c5ab04b0f3482b7d5cc8a45bd251e52a232b2d520da70f",
+        "unit": "timelearner-m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+        "state": "MainPID=808261\nActiveState=active\nSubState=running\nInvocationID=44167f0ff744458ba88d318a4406f209\n"
+      },
+      "actual_readback": {
+        "terminal.json": {
+          "classifications_recomputed_by_renderer": false,
+          "execution": "completed",
+          "manifests": [
+            {
+              "channel": "soma",
+              "figures": 8,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203/soma/manifest.json",
+                "sha256": "715a9d6aa4a9b24f0f97ffb25a0587263ea36dc77d6538207c87c52c6f460f79",
+                "size": 30183
+              },
+              "matplotlib_version": "3.9.4"
+            },
+            {
+              "channel": "lt_potential",
+              "figures": 8,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203/lt_potential/manifest.json",
+                "sha256": "825cc1334dd018a0ac12f4e31b3932fd7bb4ac212cd987f3cf36a515dd6e3cb0",
+                "size": 49422
+              },
+              "matplotlib_version": "3.9.4"
+            }
+          ],
+          "manual_visual_QA_complete": false,
+          "new_Native_calls": 0,
+          "observations": 8,
+          "original_training_outcome": "budget_exhausted",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+          "report_cache_publication_complete": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1902,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/40/4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f",
+            "schema_version": 1,
+            "sha256": "4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f"
+          },
+          "source_model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a",
+          "source_primary_members_verified": 10,
+          "validity": "valid"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 808261,
+          "start_ticks": "533839440",
+          "unit": "timelearner-m40-fast3-classic-rs-2000hz-baseline-gallery-20261203"
+        },
+        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+        "original_identity_live": false,
+        "reserved": {
+          "disk_bytes": 0,
+          "memory_bytes": 0,
+          "slots": 0
+        }
+      },
+      "published_cache": {
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-baseline-SomaLT-20261203/cache.json",
+          "sha256": "b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+          "size": 37491
+        },
+        "cache_manifest_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 37491,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/b3/b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+          "schema_version": 2,
+          "sha256": "b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "case_id": "Classic-Rs-2000Hz-baseline",
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-baseline-SomaLT-20261203",
+        "figure_sets": 16,
+        "new_Native_calls": 0,
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203/terminal.json",
+          "sha256": "2a2da4c650d582585ff5708e2809eaf4dd2b083368273e39cad1db9c9403a744",
+          "size": 1686
+        },
+        "visually_reviewed": false
+      }
+    },
+    {
+      "case_id": "Classic-Rs-2000Hz-recognition",
+      "request": {
+        "kind": "timelearner_prepared_gallery_renderer",
+        "schema_version": 1,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "job_id": "m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+        "unit": "timelearner-m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "memory_bytes": 4294967296,
+        "controller_disk_bytes": 8388608,
+        "minimum_controller_free_bytes": 8589934592,
+        "maximum_output_bytes": 4294967296,
+        "minimum_output_free_bytes": 34359738368,
+        "maximum_wall_seconds": 21600,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 1921,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/25/2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48",
+          "schema_version": 1,
+          "sha256": "2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48"
+        },
+        "expected_observations": 16,
+        "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+        "new_Native_calls": 0
+      },
+      "state": "cache_published",
+      "dispatch": {
+        "control_commit": "ae90d5b6bcea39ed6bc851aa15abfe68222c1825",
+        "request_sha256": "33aaff3e4f85029c9aa948db77efc6ba2a541461b457202906909d7d9f8150f7",
+        "unit": "timelearner-m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+        "state": "MainPID=806208\nActiveState=active\nSubState=running\nInvocationID=667f031bed1044e08b07f3954e6f797d\n"
+      },
+      "actual_readback": {
+        "terminal.json": {
+          "classifications_recomputed_by_renderer": false,
+          "execution": "completed",
+          "manifests": [
+            {
+              "channel": "soma",
+              "figures": 16,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203/soma/manifest.json",
+                "sha256": "ee546680c4200636bdc01aaae3135fb3a3c4e1226c9982880ad8addbb455469b",
+                "size": 59984
+              },
+              "matplotlib_version": "3.9.4"
+            },
+            {
+              "channel": "lt_potential",
+              "figures": 16,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203/lt_potential/manifest.json",
+                "sha256": "522a5a456f1161ca225980054b6d1e6f84fde1c8a31370b04bebcbfb5faa2be6",
+                "size": 98679
+              },
+              "matplotlib_version": "3.9.4"
+            }
+          ],
+          "manual_visual_QA_complete": false,
+          "new_Native_calls": 0,
+          "observations": 16,
+          "original_training_outcome": "budget_exhausted",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+          "report_cache_publication_complete": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1921,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/25/2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48",
+            "schema_version": 1,
+            "sha256": "2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48"
+          },
+          "source_model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac",
+          "source_primary_members_verified": 19,
+          "validity": "valid"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 806208,
+          "start_ticks": "533828216",
+          "unit": "timelearner-m40-fast3-classic-rs-2000hz-recognition-gallery-20261203"
+        },
+        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+        "original_identity_live": false,
+        "reserved": {
+          "disk_bytes": 0,
+          "memory_bytes": 0,
+          "slots": 0
+        }
+      },
+      "published_cache": {
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-recognition-SomaLT-20261203/cache.json",
+          "sha256": "2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+          "size": 73440
+        },
+        "cache_manifest_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 73440,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/2b/2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+          "schema_version": 2,
+          "sha256": "2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "case_id": "Classic-Rs-2000Hz-recognition",
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-recognition-SomaLT-20261203",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203/terminal.json",
+          "sha256": "88a48e4b72f5926d2e510c5936df8255ba20e9f9e1769839f97ae68e54447d54",
+          "size": 1698
+        },
+        "visually_reviewed": false
+      }
+    },
+    {
+      "case_id": "Branch-Rs-2000Hz-baseline",
+      "request": {
+        "kind": "timelearner_prepared_gallery_renderer",
+        "schema_version": 1,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "job_id": "m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+        "unit": "timelearner-m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "memory_bytes": 4294967296,
+        "controller_disk_bytes": 8388608,
+        "minimum_controller_free_bytes": 8589934592,
+        "maximum_output_bytes": 4294967296,
+        "minimum_output_free_bytes": 34359738368,
+        "maximum_wall_seconds": 21600,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 1900,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/56/567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861",
+          "schema_version": 1,
+          "sha256": "567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861"
+        },
+        "expected_observations": 8,
+        "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+        "new_Native_calls": 0
+      },
+      "state": "cache_published",
+      "dispatch": {
+        "control_commit": "33ea0d51a47a0a8ff6e9cac52669f4cd1b593b76",
+        "request_sha256": "de111a525686cbed2b5392331781f0668fbe95810b7370f2ee5fd3155c6884da",
+        "unit": "timelearner-m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+        "state": "MainPID=809063\nActiveState=active\nSubState=running\nInvocationID=5bf3a7163a934887959871530185606c\n"
+      },
+      "actual_readback": {
+        "terminal.json": {
+          "classifications_recomputed_by_renderer": false,
+          "execution": "completed",
+          "manifests": [
+            {
+              "channel": "soma",
+              "figures": 8,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203/soma/manifest.json",
+                "sha256": "ae17fd8ae3f1f23d46d56d6dc4516d5b49b2f2d04578ade86bf7cb7eec829164",
+                "size": 28881
+              },
+              "matplotlib_version": "3.9.4"
+            },
+            {
+              "channel": "lt_potential",
+              "figures": 8,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203/lt_potential/manifest.json",
+                "sha256": "c57418683c6cbba1a1132d5518096600c66ca35798ff50556a0fb315093df2c6",
+                "size": 49385
+              },
+              "matplotlib_version": "3.9.4"
+            }
+          ],
+          "manual_visual_QA_complete": false,
+          "new_Native_calls": 0,
+          "observations": 8,
+          "original_training_outcome": "budget_exhausted",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+          "report_cache_publication_complete": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1900,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/56/567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861",
+            "schema_version": 1,
+            "sha256": "567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861"
+          },
+          "source_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+          "source_primary_members_verified": 10,
+          "validity": "valid"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 809063,
+          "start_ticks": "533843979",
+          "unit": "timelearner-m40-fast3-branch-rs-2000hz-baseline-gallery-20261203"
+        },
+        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+        "original_identity_live": false,
+        "reserved": {
+          "disk_bytes": 0,
+          "memory_bytes": 0,
+          "slots": 0
+        }
+      },
+      "published_cache": {
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-baseline-SomaLT-20261203/cache.json",
+          "sha256": "b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+          "size": 37161
+        },
+        "cache_manifest_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 37161,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/b1/b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+          "schema_version": 2,
+          "sha256": "b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "case_id": "Branch-Rs-2000Hz-baseline",
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-baseline-SomaLT-20261203",
+        "figure_sets": 16,
+        "new_Native_calls": 0,
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203/terminal.json",
+          "sha256": "b027efcf1ed45d1aba1942959aa68f386068f74259a4edbb993a95aeda705c1a",
+          "size": 1683
+        },
+        "visually_reviewed": false
+      }
+    },
+    {
+      "case_id": "Branch-Rs-2000Hz-recognition",
+      "request": {
+        "kind": "timelearner_prepared_gallery_renderer",
+        "schema_version": 1,
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "job_id": "m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+        "unit": "timelearner-m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+        "output_root": "/home/user/TimeLearnerCadenceOutputs",
+        "output_registry": "resource-reservations-cadence-os.sqlite3",
+        "worker_sha256": "0fc5c399b45fc2dee5875bd1f5cc4071e9778af8882ffaeb3523c7beec61146f",
+        "renderer_sha256": "a349d9e19f091a7dd5954425ae36a568d3031e376ea183f0e9bff3a01a65a335",
+        "source_commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+        "memory_bytes": 4294967296,
+        "controller_disk_bytes": 8388608,
+        "minimum_controller_free_bytes": 8589934592,
+        "maximum_output_bytes": 4294967296,
+        "minimum_output_free_bytes": 34359738368,
+        "maximum_wall_seconds": 21600,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 1918,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/92/927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe",
+          "schema_version": 1,
+          "sha256": "927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe"
+        },
+        "expected_observations": 16,
+        "plotting_site": "/media/user/Data/TimeLearnerRefactor/plot-venv-a1/lib/python3.12/site-packages",
+        "new_Native_calls": 0
+      },
+      "state": "cache_published",
+      "dispatch": {
+        "control_commit": "7eb544c1fd479dd58e2c7f6ae8a29f6d78146135",
+        "request_sha256": "4fa3fe60238c624d61f41ea18b1b6901ac69a7a6ee1d837785cfd957be3b2620",
+        "unit": "timelearner-m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+        "state": "MainPID=807367\nActiveState=active\nSubState=running\nInvocationID=40462f17c84e456197f448e6b6b6b1cb\n"
+      },
+      "actual_readback": {
+        "terminal.json": {
+          "classifications_recomputed_by_renderer": false,
+          "execution": "completed",
+          "manifests": [
+            {
+              "channel": "soma",
+              "figures": 16,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203/soma/manifest.json",
+                "sha256": "1d7633e5f9ce07e72779d241a7ac63b5b032cf04faccaf91d3c7075acc0e7eb2",
+                "size": 57740
+              },
+              "matplotlib_version": "3.9.4"
+            },
+            {
+              "channel": "lt_potential",
+              "figures": 16,
+              "manifest": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203/lt_potential/manifest.json",
+                "sha256": "fc9b214a2aa7cca4e14e3910e2b7b54121e25d76bf0ef18c50b74fd0bcff41c9",
+                "size": 98867
+              },
+              "matplotlib_version": "3.9.4"
+            }
+          ],
+          "manual_visual_QA_complete": false,
+          "new_Native_calls": 0,
+          "observations": 16,
+          "original_training_outcome": "budget_exhausted",
+          "output": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+          "report_cache_publication_complete": false,
+          "scientific_verdict": null,
+          "source_catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1918,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/92/927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe",
+            "schema_version": 1,
+            "sha256": "927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe"
+          },
+          "source_model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+          "source_primary_members_verified": 19,
+          "validity": "valid"
+        },
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 807367,
+          "start_ticks": "533834908",
+          "unit": "timelearner-m40-fast3-branch-rs-2000hz-recognition-gallery-20261203"
+        },
+        "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+        "original_identity_live": false,
+        "reserved": {
+          "disk_bytes": 0,
+          "memory_bytes": 0,
+          "slots": 0
+        }
+      },
+      "published_cache": {
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-recognition-SomaLT-20261203/cache.json",
+          "sha256": "0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+          "size": 72797
+        },
+        "cache_manifest_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 72797,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/0c/0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+          "schema_version": 2,
+          "sha256": "0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "case_id": "Branch-Rs-2000Hz-recognition",
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-recognition-SomaLT-20261203",
+        "figure_sets": 32,
+        "new_Native_calls": 0,
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203/terminal.json",
+          "sha256": "043cf67c4e585f004c6be0e5c9b9e62f9e862ab6b6887d041d196ccae476da43",
+          "size": 1695
+        },
+        "visually_reviewed": false
+      }
+    }
+  ],
+  "new_Native_calls": 0,
+  "all_gallery_images_reviewed": false,
+  "cache_publication": {
+    "state": "completed",
+    "request": {
+      "kind": "timelearner_core12_closed_gallery_publication",
+      "schema_version": 1,
+      "job_id": "m40-fast3-retained4-cache-publication-20261203",
+      "unit": "timelearner-m40-fast3-retained4-cache-publication-20261203",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+      "memory_bytes": 2147483648,
+      "controller_disk_bytes": 4194304,
+      "maximum_per_model_bytes": 268435456,
+      "minimum_base_free_bytes": 8589934592,
+      "minimum_data_free_bytes": 34359738368,
+      "cases": [
+        {
+          "case_id": "Classic-Rs-2000Hz-baseline",
+          "source_job": "m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+          "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+          "source_owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "pid": 808261,
+            "start_ticks": "533839440",
+            "unit": "timelearner-m40-fast3-classic-rs-2000hz-baseline-gallery-20261203"
+          },
+          "expected_observations": 8,
+          "source_invocation_id": "44167f0ff744458ba88d318a4406f209",
+          "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-baseline-SomaLT-20261203"
+        },
+        {
+          "case_id": "Classic-Rs-2000Hz-recognition",
+          "source_job": "m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+          "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+          "source_owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "pid": 806208,
+            "start_ticks": "533828216",
+            "unit": "timelearner-m40-fast3-classic-rs-2000hz-recognition-gallery-20261203"
+          },
+          "expected_observations": 16,
+          "source_invocation_id": "667f031bed1044e08b07f3954e6f797d",
+          "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-recognition-SomaLT-20261203"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-baseline",
+          "source_job": "m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+          "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+          "source_owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "pid": 809063,
+            "start_ticks": "533843979",
+            "unit": "timelearner-m40-fast3-branch-rs-2000hz-baseline-gallery-20261203"
+          },
+          "expected_observations": 8,
+          "source_invocation_id": "5bf3a7163a934887959871530185606c",
+          "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-baseline-SomaLT-20261203"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-recognition",
+          "source_job": "m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+          "source_cache": "/home/user/TimeLearnerCadenceOutputs/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+          "source_owner": {
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "pid": 807367,
+            "start_ticks": "533834908",
+            "unit": "timelearner-m40-fast3-branch-rs-2000hz-recognition-gallery-20261203"
+          },
+          "expected_observations": 16,
+          "source_invocation_id": "40462f17c84e456197f448e6b6b6b1cb",
+          "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-recognition-SomaLT-20261203"
+        }
+      ],
+      "new_Native_calls": 0,
+      "worker_sha256": "294a42713d0054e1a094885a66831918e4c918ce1a175d67b75ef9ef3c4550fb"
+    },
+    "dispatch": {
+      "control_commit": "ffb3031a5335d62c7a90f99f8e77a60db0153d2a",
+      "request_sha256": "53ba28f9aa13fd9e36c4a32919b6ad51559293966c8edbbbbfe861b86da0c743",
+      "unit": "timelearner-m40-fast3-retained4-cache-publication-20261203",
+      "state": "MainPID=812200\nActiveState=active\nSubState=running\nInvocationID=5386a64b7bf04cde83f2606835f675ac\n"
+    },
+    "actual_readback": {
+      "terminal.json": {
+        "cases": [
+          {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-baseline-SomaLT-20261203/cache.json",
+              "sha256": "b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+              "size": 37491
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 37491,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/b3/b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+              "schema_version": 2,
+              "sha256": "b353c86831259c310e524a5d885a8f0785655d9ed5ef94e6ea57f191f328ac3b",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Classic-Rs-2000Hz-baseline",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-baseline-SomaLT-20261203",
+            "figure_sets": 16,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203/terminal.json",
+              "sha256": "2a2da4c650d582585ff5708e2809eaf4dd2b083368273e39cad1db9c9403a744",
+              "size": 1686
+            },
+            "visually_reviewed": false
+          },
+          {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-recognition-SomaLT-20261203/cache.json",
+              "sha256": "2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+              "size": 73440
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 73440,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/2b/2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+              "schema_version": 2,
+              "sha256": "2b13b0d2ed2018cfeb932c4ad8beeb130715dfea34bd5f1583c3ebf1da4f01f8",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Classic-Rs-2000Hz-recognition",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Classic-Rs-2000Hz-recognition-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203/terminal.json",
+              "sha256": "88a48e4b72f5926d2e510c5936df8255ba20e9f9e1769839f97ae68e54447d54",
+              "size": 1698
+            },
+            "visually_reviewed": false
+          },
+          {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-baseline-SomaLT-20261203/cache.json",
+              "sha256": "b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+              "size": 37161
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 37161,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/b1/b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+              "schema_version": 2,
+              "sha256": "b105cff3c052b9fb27a5a696d76731a368ad22043edb7faf7f2c354ce2868560",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Branch-Rs-2000Hz-baseline",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-baseline-SomaLT-20261203",
+            "figure_sets": 16,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203/terminal.json",
+              "sha256": "b027efcf1ed45d1aba1942959aa68f386068f74259a4edbb993a95aeda705c1a",
+              "size": 1683
+            },
+            "visually_reviewed": false
+          },
+          {
+            "cache_manifest": {
+              "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-recognition-SomaLT-20261203/cache.json",
+              "sha256": "0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+              "size": 72797
+            },
+            "cache_manifest_object": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 72797,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/0c/0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+              "schema_version": 2,
+              "sha256": "0ce441acd41519b2dde7689fc7d75c78ec03ada9ae7b8688f3c25432f813158c",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "case_id": "Branch-Rs-2000Hz-recognition",
+            "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/RetainedFast3-Branch-Rs-2000Hz-recognition-SomaLT-20261203",
+            "figure_sets": 32,
+            "new_Native_calls": 0,
+            "source_terminal": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203/terminal.json",
+              "sha256": "043cf67c4e585f004c6be0e5c9b9e62f9e862ab6b6887d041d196ccae476da43",
+              "size": 1695
+            },
+            "visually_reviewed": false
+          }
+        ],
+        "execution": "completed",
+        "logical_figure_sets": 96,
+        "models": 2,
+        "new_Native_calls": 0,
+        "scientific_verdict": null,
+        "state_packages": 4,
+        "validity": "valid",
+        "visually_reviewed": false
+      },
+      "owner.json": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 812200,
+        "start_ticks": "533867052",
+        "unit": "timelearner-m40-fast3-retained4-cache-publication-20261203"
+      },
+      "published_case_receipts": [
+        "owner.json",
+        "reservations.json",
+        "terminal.json",
+        "classic-rs-2000hz-recognition.json",
+        "branch-rs-2000hz-baseline.json",
+        "branch-rs-2000hz-recognition.json",
+        "classic-rs-2000hz-baseline.json"
+      ],
+      "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+      "original_identity_live": false
+    }
+  },
+  "state": "four_distinct_state_galleries_published_selected_QA_passed",
+  "selected_visual_QA": {
+    "directory": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-03-fast3-retained-selected-qa-a1",
+    "PNG_reviewed": 8,
+    "selection": "Classic Test TP/FP/TN and Branch Test target; both Soma/LT",
+    "all_gallery_images_reviewed": false,
+    "layout_pass": true,
+    "all_selected_bytes_bound_to_published_manifest": true
+  },
+  "controls_and_gallery_metadata_archive_pending": false,
+  "controls_and_gallery_metadata_archive": "RetainedFast3MetadataCloseout-20261203.json"
+}

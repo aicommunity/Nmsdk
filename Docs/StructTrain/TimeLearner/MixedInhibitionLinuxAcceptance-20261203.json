@@ -1,0 +1,415 @@
+{
+  "L8_still_open": true,
+  "UTC": "2026-12-03T07:45:13.330835+00:00",
+  "Windows_acceptance": "MixedInhibitionWindowsAcceptance-20261203.json",
+  "archive_members": 242,
+  "bounded_H1_closed": true,
+  "expanded_bytes": 67022017,
+  "external_objects": {
+    "bundle.json": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 45227,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/75/752d74cac323031730f910b7be7b752058dd0b36b3b92249e9f0c4806b2cf987",
+      "schema_version": 2,
+      "sha256": "752d74cac323031730f910b7be7b752058dd0b36b3b92249e9f0c4806b2cf987",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "primary.tar.xz": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 36200164,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/60/60caf52576468b838ad1ea643fbf88294b36c54ec6d9fed59f2ad6c466f2455b",
+      "schema_version": 2,
+      "sha256": "60caf52576468b838ad1ea643fbf88294b36c54ec6d9fed59f2ad6c466f2455b",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    }
+  },
+  "external_primary_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3664,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/53/53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562",
+    "schema_version": 2,
+    "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "independent_worker4": {
+    "launch": {
+      "control_commit": "37d711ffe4e59dca3e626685c81c940288553559",
+      "request_sha256": "77fc1e429705d31b43ccfe26be32afc87e0c735386f131078b08d90088f7b40d",
+      "state": "MainPID=2506462\nActiveState=active\nSubState=running\nInvocationID=711df0317e2d41d4ada72d3b774c757b\n",
+      "unit": "timelearner-Worker4-H1-Linux-independent-reader-20261203"
+    },
+    "records": {
+      "restoration.json": {
+        "bytes": 425,
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restoration.json",
+        "sha256": "3a1ea8d5adab4d55c0c3eefb16c558f8c76c66d7e4926b92fe6b4331548fcbce"
+      },
+      "terminal.json": {
+        "bytes": 6048,
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/terminal.json",
+        "sha256": "f57e43b95882d6d623b66c361ef7c2a519f9b50730721326148277f59911086e"
+      }
+    },
+    "restoration": {
+      "archive_members_verified": 242,
+      "archive_sha256": "60caf52576468b838ad1ea643fbf88294b36c54ec6d9fed59f2ad6c466f2455b",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 242,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "result": {
+      "actual_resistances": {
+        "Branch_20000_N1_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Branch_20000_N1_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json",
+            "sha256": "c41bf93ff231561cc8d4af40b1374ef2ce5ba2524e0981e6869a90cbe368844e",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 20000000,
+            "nextseg_before": 20000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        },
+        "Branch_2000_N0_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Branch_2000_N0_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json",
+            "sha256": "c41bf93ff231561cc8d4af40b1374ef2ce5ba2524e0981e6869a90cbe368844e",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 20000000,
+            "nextseg_before": 20000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        },
+        "Branch_2000_N1_mixed_ownership_H1_Branch_0_3_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Branch_2000_N1_mixed_ownership_H1_Branch_0_3_actual_resistances.json",
+            "sha256": "defd89a5aa2473c7b9f6d921ec943cbe42b1cbb79c71cc327858a6b6e93fa50e",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 86000000,
+            "nextseg_before": 86000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        },
+        "Branch_2000_N1_mixed_ownership_H1_Branch_20000000_1_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Branch_2000_N1_mixed_ownership_H1_Branch_20000000_1_actual_resistances.json",
+            "sha256": "a609d9b2f7693b261a7c869f5cf89c4bf2523341cf1e2477961571e8c41e87fe",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 21500000,
+            "nextseg_before": 43000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        },
+        "Branch_2000_N1_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Branch_2000_N1_mixed_ownership_H1_Branch_20000000_3_actual_resistances.json",
+            "sha256": "c41bf93ff231561cc8d4af40b1374ef2ce5ba2524e0981e6869a90cbe368844e",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 20000000,
+            "nextseg_before": 20000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        },
+        "Classic_2000_N1_mixed_ownership_H1_Classic_20000000_3_actual_resistances.json": {
+          "record": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-H1-Linux-independent-reader-20261203/restored/native-run/gate/native/Classic_2000_N1_mixed_ownership_H1_Classic_20000000_3_actual_resistances.json",
+            "sha256": "a7bb492f30a6672ed004f9bcbb71a9d1bb99e4574709ca4f749b7a4c38b0c113",
+            "size": 180
+          },
+          "values": {
+            "nextseg_after": 43000000,
+            "nextseg_before": 86000000,
+            "segei_after": 21500000,
+            "segei_before": 43000000,
+            "tip_after": 43000000,
+            "tip_before": 86000000
+          }
+        }
+      },
+      "archive_members_verified": 242,
+      "auxiliary_reader_loaded_map": "unknown; no new model/runtime claim",
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3664,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/53/53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562",
+        "schema_version": 2,
+        "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 67022017,
+      "junit": {
+        "assertion_status": "passed",
+        "expected": 12,
+        "failed_test_ids": [],
+        "observed": 12,
+        "sha256": "04c113b294eaac828d08884800fbdc50d946c9d1666ba8a10dfc44104a54ae75"
+      },
+      "new_Native_calls": 0,
+      "original_native_group_closure": "retained original M40 Linux evidence; independent reader does not recreate its kernel execution",
+      "reader": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "testsRun": 4
+      },
+      "scientific_verdict": null,
+      "source_actor_commit": "cb1e6e8118310d38a340e7744692396874d7fd76",
+      "source_sha256": {
+        "domain_evidence.py": "c1db713ae090a8dbb944fbd686da086befe1813d3b66dd803305d8ebbf2ec4df",
+        "external_archive.py": "59a204f5dbff13a5b4670eeb438b1e4152c528bc0741d4f594ad7b39eba25c6c",
+        "generated_metadata.py": "4a8415e8acb941d0c1c7fe9f9452e8fd1091346c02d087ee5cbdc5359f2aa46b",
+        "gtest_full_names.py": "a32ca30635ab848433652b07a82b3d6e95c0b83312236ca3b6c1d949574878a3",
+        "native_gate.py": "db39719c3c907a7c7a02b6c0dbff8a3d682d604ac15721b4080b2072600315cd",
+        "native_model_spec.py": "88fc7badd440fc372d9645933a82a6bc8d6c82192a27a1852df426f16e76a1fb",
+        "portable_primary.py": "2913342bc17733b9a6230dec7d6ad90c59801bdec64cfbde9d146d05c036b4de",
+        "tests/test_native_inhibition_ownership.py": "b3bdea1de91253259d2babb6531b665bdca30ab1192a304139becbaf4b51ea58"
+      },
+      "validity": "valid"
+    }
+  },
+  "kind": "timelearner_bounded_H1_Linux_acceptance_and_published_primary",
+  "native_launch": {
+    "control_commit": "52a816d5fc14f50b9d349944d5e363573c2ebf87",
+    "request_sha256": "c5001535170da9f5fd58b827416428f08bc0c6196e5786400ce80597e8d5ba05",
+    "state": "MainPID=1070580\nActiveState=active\nSubState=running\nInvocationID=572bc0f9ecf1405c8f60c660bca77772\n",
+    "unit": "timelearner-m40-h1-inhibition-native12-20261203"
+  },
+  "native_process": {
+    "all_processes_closed": true,
+    "execution": "completed",
+    "kind": "timelearner_process_result",
+    "mapping_error": null,
+    "model_time": null,
+    "operational_diagnostics": {
+      "contained_streams_match": true,
+      "error_records": 0,
+      "examples": [
+        {
+          "chunk": 1,
+          "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/runtime/NeuroModelerConsole.ini",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 2,
+          "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/native-checks/m40-h1-inhibition-native12-20261203/gate/native.test-events-log",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        }
+      ],
+      "kind": "timelearner_operational_diagnostics",
+      "policy": "owned-streams-v1",
+      "reasons": [],
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": "needs_review",
+      "streams": [
+        {
+          "bytes": 2848,
+          "path": "stdout.log",
+          "sha256": "273a48a0390ee3bc66a3a4bc092cd801ab731939a2516111763578a9fe18ab83"
+        },
+        {
+          "bytes": 391,
+          "path": "stderr.log",
+          "sha256": "c7811a381018703f44992f0ff76f1b2c92e960d6b977069db9b5e2210ce97765"
+        }
+      ],
+      "unclassified_stderr_chunks": 2,
+      "warning_records": 0
+    },
+    "ownership_scope": "bound_cgroup",
+    "reason": "exit_zero_and_whole_group_closed",
+    "returncode": 0,
+    "runtime_fingerprint": "40faf8a2b0ada0e67eee6768eb4ea8897cf7a25cb18c564d183920ebf1c575df",
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "wall_seconds": 380.58252139855176
+  },
+  "native_terminal": {
+    "execution": "completed",
+    "junit": {
+      "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/native-checks/m40-h1-inhibition-native12-20261203/gate/native.xml",
+      "sha256": "04c113b294eaac828d08884800fbdc50d946c9d1666ba8a10dfc44104a54ae75",
+      "size": 4460
+    },
+    "native_output": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/native-checks/m40-h1-inhibition-native12-20261203",
+    "native_result": {
+      "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/native-checks/m40-h1-inhibition-native12-20261203/gate/result.json",
+      "sha256": "4190ae1ce0d87fc8e44bfdf2fd43e3f439ef248de4fdc3b8a3a6f42260b4d35b",
+      "size": 440
+    },
+    "native_tests": 12,
+    "primary_publication": "pending",
+    "process_result": {
+      "path": "/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/native-checks/m40-h1-inhibition-native12-20261203/gate/process/result.json",
+      "sha256": "d5232389174b17f07febe50738449f8b625e8aedad8a044e801d48b6713730c5",
+      "size": 1836
+    },
+    "reader": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "testsRun": 4
+    },
+    "scientific_Train_added": false,
+    "scientific_verdict": null,
+    "source_closure": {
+      "Bin": {
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+        "status": ""
+      }
+    },
+    "validity": "valid"
+  },
+  "new_scientific_Train": false,
+  "original_A_L_contracts_still_15_of_16": true,
+  "original_archive_execution": "failed; unchanged",
+  "original_archive_launch": {
+    "control_commit": "f1b29a2a966cc33335e9905e3dd44da31a8be8bf",
+    "request_sha256": "02fcc3da040e46fe71108433ac16ef9092f596c730f3403d734af563d663edfe",
+    "state": "MainPID=1092322\nActiveState=active\nSubState=running\nInvocationID=68ef9978f7a34920ba460a8ee5081c32\n",
+    "unit": "timelearner-m40-h1-inhibition-accepted-primary-20261203"
+  },
+  "original_archive_receipt_failure": {
+    "new_Native_calls": 0,
+    "no_automatic_Native_retry": true,
+    "reason": "RuntimeError('file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/archive/experiments/2026-12-03/M40-H1-native12-reader4-primary-20261203.json')",
+    "source_files_deleted": false,
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/requests/m40-h1-inhibition-accepted-primary-20261203/worker.py\", line 115, in <module>\n    require(file_record(destination)['sha256'] == reference['sha256'], 'H1_Linux_named_catalogue_changed')\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/source/Scripts/StructTrain/TimeLearner/runtime.py\", line 72, in file_record\n    return {\"path\": str(path), \"sha256\": digest_file(path), \"size\": path.stat().st_size}\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/source/Scripts/StructTrain/TimeLearner/runtime.py\", line 61, in digest_file\n    raise RuntimeError(f\"file changed during provenance capture: {path}\")\nRuntimeError: file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/archive/experiments/2026-12-03/M40-H1-native12-reader4-primary-20261203.json\n"
+  },
+  "publication_reconciliation": "All objects and named catalogue match in two complete reads; source snapshot revalidated. No Native or archive recompression repeated.",
+  "publication_verification_passes": [
+    {
+      "bundle.json": {
+        "bytes": 45227,
+        "sha256": "752d74cac323031730f910b7be7b752058dd0b36b3b92249e9f0c4806b2cf987"
+      },
+      "catalogue": {
+        "bytes": 3664,
+        "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562"
+      },
+      "named_catalogue": {
+        "bytes": 3664,
+        "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562"
+      },
+      "primary.tar.xz": {
+        "bytes": 36200164,
+        "sha256": "60caf52576468b838ad1ea643fbf88294b36c54ec6d9fed59f2ad6c466f2455b"
+      }
+    },
+    {
+      "bundle.json": {
+        "bytes": 45227,
+        "sha256": "752d74cac323031730f910b7be7b752058dd0b36b3b92249e9f0c4806b2cf987"
+      },
+      "catalogue": {
+        "bytes": 3664,
+        "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562"
+      },
+      "named_catalogue": {
+        "bytes": 3664,
+        "sha256": "53201a1cc21ecbd9abf4c82f975ad80d6b86f96814da86fce92c4652d8f0a562"
+      },
+      "primary.tar.xz": {
+        "bytes": 36200164,
+        "sha256": "60caf52576468b838ad1ea643fbf88294b36c54ec6d9fed59f2ad6c466f2455b"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source_commits": {
+    ".": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+    "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+    "Libraries/Nmsdk-PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+    "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+    "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+    "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "whole_plan_complete": false,
+  "whole_stage7_complete": false
+}

@@ -1,0 +1,525 @@
+{
+  "kind": "timelearner_algorithm_reports_edition_inputs",
+  "schema_version": 1,
+  "edition": 7,
+  "status": "drafts_built_rendered_not_released",
+  "both_topologies_required": true,
+  "full_algorithm_descriptions_required": true,
+  "families": [
+    "geometry_and_synapse_count",
+    "geometry_and_tip_resistance",
+    "optional_capacitance_adjustment"
+  ],
+  "complete_historical_family_inventory": false,
+  "mathematical_method_source": "ModelAndProblem.ru.md",
+  "format_profile": "../gost-next-edition-profile.json",
+  "previous_dated_recipe_preserved": "../revision6/recipe.json",
+  "method_diagrams_and_UML_required": true,
+  "all_pages_must_be_rendered_and_reviewed": true,
+  "DOCX_built": true,
+  "released": false,
+  "new_cases": [
+    {
+      "id": "classic-rs-cquarter-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_tip_resistance",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "lengths": [
+        241,
+        201,
+        121,
+        1
+      ],
+      "tip_resistance_ohms": [
+        8090169.943749473,
+        8090169.943749473,
+        8090169.943749473,
+        86000000
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.018309197125642718,
+      "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+      "source_training_outcome": "budget_exhausted",
+      "joint_training_tolerances_verified": false,
+      "specific_training_limit_for_narrative_verified": true,
+      "original24_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
+      "original24_catalogue_sha256": "4e0dff95515a2ae1b37f31886bb1d2b6acc2c0b39b3f2674eba2eb0acc61aa30",
+      "additional_panel_catalogue": "experiments/2026-12-01/M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary.json",
+      "additional_panel_catalogue_sha256": "cb5b88683b8307b2ff4a952b9a71444ec0d8a984464b03f397e1228e46e5dfea",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "additional_panel_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "training_stop_reason": "maximum_sweeps_exhausted",
+      "training_stop_source": "../../ClassicRsSearchLimits-20261201.json",
+      "maximum_candidates_per_input": 8,
+      "declared_tip_resistance_minimum_ohms": 1000000,
+      "selected_local_effective_resistance_minimum_ohms": 8090169.943749473,
+      "selected_local_restores_at_effective_minimum": true,
+      "effective_resistance_domain_source": "../../ClassicRsEffectiveDomain-20261201.json",
+      "maximum_sweeps": 1,
+      "selected_local_amplitude_residuals_meet_tolerance": false,
+      "local_residuals_are_final_certificate": false
+    },
+    {
+      "id": "branch-rs-cquarter-20261201",
+      "topology": "Branch",
+      "family": "geometry_and_tip_resistance",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "attach_positions": [
+        238,
+        199,
+        121,
+        1
+      ],
+      "tip_resistance_ohms": [
+        8090169.943749473,
+        8090169.943749473,
+        8090169.943749473,
+        86000000
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.07104421360862034,
+      "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+      "source_training_outcome": "unknown_after_external_timeout",
+      "external_source_wall_limit_seconds": 33000,
+      "source_Train_not_promoted_by_recognition": true,
+      "joint_training_tolerances_verified": false,
+      "original24_catalogue": "experiments/2026-12-01/Jump12-BranchRs-candidate24-actual-DATA-24-primary-20261201.json",
+      "original24_catalogue_sha256": "1491b2743870267ba60a5e54b7c8fd1dc8d0b390df5a0295efc4fb0839d6ffd7",
+      "additional_panel_catalogue": "experiments/2026-12-01/Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary.json",
+      "additional_panel_catalogue_sha256": "b5ca6564da6011056fde5fb931cd2fa9a7df21432fe0bdeaf9c9b00ad746e2d6",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "additional_panel_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "target_timing_scope": "original reset-per-trial matrix; see cadence study for continuous history",
+      "original_nonspiking_target_minus_highest_foil": 0.0003761533173041176,
+      "balanced_short_study": {
+        "completed_cases": 16,
+        "complete_observations": 128,
+        "declared_window_duration_seconds": 0.69,
+        "actual_first_input_spacing_seconds": 0.6905,
+        "reset_cases": 8,
+        "reset_each_case_counts": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "continuous_cases": 8,
+        "continuous_cases_with_foil_FP": 7,
+        "continuous_foil_FP_presentations_total": 8,
+        "continuous_cases_with_early_target_output": 2,
+        "late_target_latency_from_last_input_seconds": 0.0025,
+        "all_immediate_predecessors_tested": true,
+        "higher_order_history_balanced": false,
+        "causal_predecessor_effect_isolated": false,
+        "primary_archive_and_independent_reader_and_figures_pending": false,
+        "source": "../../BranchRsBalancedShort16Complete-20261201.json",
+        "primary_archive_complete": true,
+        "primary_archive_catalogue": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/70/70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6",
+          "sha256": "70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6",
+          "bytes": 179809
+        },
+        "independent_primary_reader_complete": true,
+        "complete_observations_recomputed": 128,
+        "all_declared_counts_match": true,
+        "complete_gallery_generated": true,
+        "Soma_PNG": 256,
+        "LT_PNG": 384,
+        "selected_images_visually_reviewed": 4,
+        "complete_gallery_visual_review": false,
+        "reader_proof": "../../BranchRsBalancedShort16IndependentReader-20261202.json"
+      },
+      "cadence_study": {
+        "completed_cases": 32,
+        "complete_observations": 256,
+        "declared_window_durations_seconds": [
+          2.0,
+          0.69
+        ],
+        "actual_first_input_spacing_seconds": [
+          2.0005,
+          0.6905
+        ],
+        "actual_spacing_source": "../../ActualCadenceSpacing-20261201.json",
+        "cyclic_rotations": 8,
+        "reset_policies": [
+          "reset_per_trial",
+          "preserve_neuron_dynamics"
+        ],
+        "each_case_counts": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "cases_with_early_target_output": 7,
+        "early_target_scope": "short cadence, preserved dynamics, target positions 2 through 8",
+        "early_target_latency_from_last_input_seconds": -0.238,
+        "late_target_latency_from_last_input_seconds": 0.0025,
+        "all_immediate_predecessors_tested": false,
+        "all_permutations_tested": false,
+        "complete_primary_catalogue": "experiments/2026-12-01/Jump12-BranchRs-cadence32-Data2-full-primary-20261201-reference-bytes-r2.json",
+        "complete_primary_catalogue_sha256": "d8caec2f07a1d1d3896f9f3e0603cdf7554e367b89efc93198420726201172f2",
+        "source": "../../BranchRsCadence32Complete-20261201.json"
+      },
+      "balanced_long_study": {
+        "completed_cases": 16,
+        "complete_observations": 128,
+        "declared_window_duration_seconds": 2.0,
+        "actual_first_input_spacing_seconds": 2.0005,
+        "reset_cases": 8,
+        "continuous_cases": 8,
+        "each_case_counts": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7
+        },
+        "cases_with_early_target_output": 0,
+        "late_target_latency_from_last_input_seconds": 0.0025,
+        "all_immediate_predecessors_tested": true,
+        "higher_order_history_balanced": false,
+        "primary_archive_and_independent_reader_and_figures_pending": false,
+        "source": "../../BranchRsBalancedLong16Complete-20261202.json",
+        "primary_archive_complete": true,
+        "primary_archive_catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 176464,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/d5/d5abeba3a0e29d5cd130d6e7b2db5b38c13c98b8a2221d7348104308668b68c9",
+          "schema_version": 1,
+          "sha256": "d5abeba3a0e29d5cd130d6e7b2db5b38c13c98b8a2221d7348104308668b68c9"
+        },
+        "independent_primary_reader_complete": true,
+        "complete_observations_recomputed": 128,
+        "all_declared_counts_match": true,
+        "complete_gallery_generated": true,
+        "Soma_PNG": 256,
+        "LT_PNG": 384,
+        "selected_images_visually_reviewed": 4,
+        "complete_gallery_visual_review": false,
+        "reader_proof": "../../BranchRsBalancedLong16IndependentReader-20261202.json"
+      }
+    },
+    {
+      "id": "classic-ns-cquarter-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "threshold": 0.013793543688814955,
+      "model_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "source_training_outcome": "budget_exhausted",
+      "joint_training_tolerances_verified": false,
+      "morphology_readback_pending": false,
+      "complete_primary_catalogue": "experiments/2026-12-01/Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "complete_primary_catalogue_sha256": "6023144713cb0f01601353b22b90de77ce2dcb5320d3984a6f721fd4972793b1",
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_outputs_before_last_input": 0,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "additional_negatives_not_yet_tested": true,
+      "lengths": [
+        241,
+        201,
+        1,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000,
+        86000000,
+        86000000,
+        86000000
+      ],
+      "synapse_counts": [
+        12,
+        1,
+        1,
+        1
+      ],
+      "parameters_source": "../../ClassicNsEffectiveParameters-20261201.json",
+      "effective_model_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-Cpair-stopped-model-recognition-20261201-r2-tau_h0_cquarter-threshold/native/model.json",
+        "sha256": "38bae0dccb59fcb828345ca9e527f0426b09bb769d8380215d3652d1f0dd66b3",
+        "size": 65708157
+      },
+      "specific_training_limit_for_narrative_verified": true,
+      "training_stop_reason": "native_training_time_budget_exhausted",
+      "training_time_axis_verified": false,
+      "training_stop_source": "../../ClassicNsSearchLimits-20261201.json",
+      "maximum_candidates_per_input": 8,
+      "maximum_sweeps": 1,
+      "n0_candidate_repeats": 2
+    },
+    {
+      "id": "branch-ns-c1nf-20261201",
+      "topology": "Branch",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 1e-09,
+      "additional_LT_membrane": false,
+      "attach_positions": [
+        199,
+        199,
+        27,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000,
+        86000000,
+        86000000,
+        86000000
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "threshold": 0.00672292430274829,
+      "model_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+      "source_training_outcome": "invalid_observation",
+      "joint_training_tolerances_verified": false,
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "threshold_confirmation_counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_outputs_before_last_input": 1,
+      "target_outputs_at_or_after_last_input": 0,
+      "target_latency_from_last_input_seconds": -0.2315,
+      "whole_burst_recognition_demonstrated": false,
+      "calibration_protocol": "historical_same_matrix",
+      "independent_positive_holdout": false,
+      "additional_negatives_not_yet_tested": true,
+      "complete_primary_catalogue_pending": true,
+      "recognition_evidence": "../../ScientificParallelCheckpoint-20261201-late.json",
+      "recognition_evidence_key": "BranchNs_recognition.cases.asymrm_c1nf"
+    },
+    {
+      "id": "branch-ns-cquarter-20261201",
+      "topology": "Branch",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 2.5e-10,
+      "additional_LT_membrane": false,
+      "attach_positions": [
+        241,
+        1,
+        1,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000,
+        86000000,
+        86000000,
+        86000000
+      ],
+      "synapse_counts": [
+        12,
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.035582060398696325,
+      "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+      "source_training_outcome": "budget_exhausted",
+      "joint_training_tolerances_verified": false,
+      "original_frozen_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "threshold_confirmation_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_outputs_before_last_input": 0,
+      "target_outputs_at_or_after_last_input": 1,
+      "target_latency_from_last_input_seconds": 0.0025,
+      "calibration_protocol": "historical_same_matrix",
+      "independent_positive_holdout": false,
+      "additional_negatives_not_yet_tested": true,
+      "complete_primary_catalogue_pending": true,
+      "recognition_evidence": "../../ScientificParallelCheckpoint-20261201-late.json",
+      "recognition_evidence_key": "BranchNs_recognition.cases.tau_h0_cquarter",
+      "cadence32_execution": "running; results not inferred from source matrix",
+      "cadence32": {
+        "source": "../../BranchNsQuarterCadence32Complete-20261202.json",
+        "recorded_cases": 32,
+        "observations": 256,
+        "long_reset_and_long_preserve_and_short_reset_counts": {
+          "TP": 1,
+          "FP": 2,
+          "FN": 0,
+          "TN": 5
+        },
+        "short_preserve_FP_histogram": {
+          "3": 2,
+          "4": 6
+        },
+        "short_preserve_early_target_conditions": 7,
+        "target_early_latency_from_last_input_seconds": -0.24,
+        "target_late_latency_from_last_input_seconds": 0.0025,
+        "archive_published": false,
+        "independent_primary_reader_complete": false,
+        "figures_built": false
+      }
+    },
+    {
+      "id": "classic-ns-c1nf-20261201",
+      "topology": "Classic",
+      "family": "geometry_and_synapse_count",
+      "frequency_hz": 2000,
+      "M": 4,
+      "capacitance_F": 1e-09,
+      "additional_LT_membrane": false,
+      "lengths": [
+        1,
+        1,
+        26,
+        1
+      ],
+      "tip_resistance_ohms": [
+        86000000.0,
+        86000000.0,
+        86000000.0,
+        86000000.0
+      ],
+      "synapse_counts": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "threshold": 0.004670512112939243,
+      "model_revision": "45002146a477958c080e27704a4a60c6baf4449dfb2d7243b8a7b15d17d5bc9d",
+      "source_training_outcome": "budget_exhausted",
+      "training_reason": "maximum_sweeps_exhausted",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_response_timing": "early_only",
+      "target_event_from_last_input_ms": -232,
+      "full_primary_independent_reader_and_figures_pending": true
+    }
+  ],
+  "figure_requirements_per_case": {
+    "original_frozen_trials": 8,
+    "additional_foils": 7,
+    "repeated_target_controls": 1,
+    "soma_and_LT_are_separate_recorded_channels": true,
+    "actual_inputs_and_actual_LT_events": true,
+    "complete_window_and_positive_range": true,
+    "native_grid_detail": true,
+    "matrices_are_not_independent_positive_classes": true
+  },
+  "evidence": [
+    "../../GoalProgress-20261201-FrozenCadence32.json",
+    "../../FrozenCadenceStarted-20261201.json",
+    "../../GoalProgress-20261201-ClassicNs-And-LT.json",
+    "../../ClassicNsEffectiveParameters-20261201.json",
+    "../../ClassicNsSearchLimits-20261201.json",
+    "../../ClassicRsSearchLimits-20261201.json",
+    "../../ClassicRsEffectiveDomain-20261201.json",
+    "../../BranchRsCadence32Complete-20261201.json",
+    "../../BranchRsBalancedShort16Complete-20261201.json",
+    "../../ActualCadenceSpacing-20261201.json",
+    "../../BranchRsCadence32IndependentReader-20261201.json",
+    "../../ScientificParallelCheckpoint-20261201-late.json",
+    "../../BranchNsCapacityPairRecognition-20261201.ru.md",
+    "../../BranchRsBalancedLong16Complete-20261202.json",
+    "../../BranchRsBalancedCadenceComparison-20261202.json",
+    "../../BranchRsBalancedShort16IndependentReader-20261202.json",
+    "../../BranchRsBalancedLong16IndependentReader-20261202.json"
+  ],
+  "still_required": [
+    "Review current algorithm source and all inherited v6 mathematical claims",
+    "Complete the inventory of qualifying historical Ns and Rs families",
+    "Generate all required original and additional response pages",
+    "Render and inspect every page of both DOCX files",
+    "Complete scientific and GOST editorial acceptance",
+    "Complete source/illustration review of the generated full drafts; do not release from build success alone."
+  ],
+  "training_method_source": "BoundedLearning.ru.md",
+  "sequence_results_source": "BranchResults.ru.md",
+  "training_method_source_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "training_method_source_review_scope": [
+    "BoundedTraining config candidate ranking and cyclic traversal",
+    "Fresh anchor and input measurement residuals with plateau endpoints",
+    "Measured Ns count proposals repeats and quantization",
+    "Measured Rs proposals and per-input bounds",
+    "Optional C baseline and topology restrictions"
+  ],
+  "authoring_status": "authoring-status-20261202.json",
+  "recognition_method_source": "RecognitionAndExperimentDesign.ru.md",
+  "earlier_authoring_notes": [
+    "TrainingFamilies.ru.md",
+    "RecognitionProtocol.ru.md",
+    "SequenceResults.ru.md"
+  ]
+}

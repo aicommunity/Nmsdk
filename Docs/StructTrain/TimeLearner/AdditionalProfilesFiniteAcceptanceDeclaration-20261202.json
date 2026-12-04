@@ -1,0 +1,51 @@
+{
+  "kind": "timelearner_declared_additional_profile_acceptance",
+  "schema_version": 1,
+  "source_sdk": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+  "purpose": "Resolve existing additional-profile archive/import/legacy-waveform gaps before scientific matrix",
+  "create": [
+    "NativeAdditionalStorageProfiles.AsymRmD001C1e9F2000",
+    "NativeAdditionalStorageProfiles.TauH0C25e11F2000",
+    "NativeAdditionalStorageProfiles.SymInhC1e9F2000"
+  ],
+  "fresh_import_separate_process_each": [
+    "NativeAdditionalStorageProfileFreshImport.AsymRmD001C1e9F2000",
+    "NativeAdditionalStorageProfileFreshImport.TauH0C25e11F2000",
+    "NativeAdditionalStorageProfileFreshImport.SymInhC1e9F2000"
+  ],
+  "waveform": [
+    "ClassicAndBranch/AdditionalProfileWaveform.AsymRm/0",
+    "ClassicAndBranch/AdditionalProfileWaveform.AsymRm/1",
+    "ClassicAndBranch/AdditionalProfileWaveform.TauH0/0",
+    "ClassicAndBranch/AdditionalProfileWaveform.TauH0/1",
+    "ClassicAndBranch/AdditionalProfileWaveform.SymInh/0",
+    "ClassicAndBranch/AdditionalProfileWaveform.SymInh/1",
+    "ClassicAndBranch/AdditionalProfileWaveform.Fast3/0",
+    "ClassicAndBranch/AdditionalProfileWaveform.Fast3/1"
+  ],
+  "expected_native_tests": 14,
+  "expected_profile_archives": 3,
+  "expected_waveform_csv": 48,
+  "checks": [
+    "fresh/reuse Take, growth/shrink/growth and effective role-specific physics",
+    "full model_spec image closure in native archive",
+    "fresh process import and growth with exact physics",
+    "Classic/Branch native excitatory,inhibitory and burst waveform equivalence <=1e-12; nonzero peak >1e-6"
+  ],
+  "limits": {
+    "aggregate_memory_bytes": 6442450944,
+    "native_memory_bytes": 4294967296,
+    "native_wall_seconds": 1200,
+    "total_wall_seconds": 4800,
+    "minimum_free_bytes": 34359738368,
+    "maximum_output_bytes": 536870912
+  },
+  "new_scientific_Train": false,
+  "profile_empty_inhibition_vector_does_not_prove_inhibition_effect": true,
+  "LTMembrane_added": false,
+  "scientific_verdict": null,
+  "status": "completed_supplementary_Windows_R6_repeat_not_required_to_close_old_gap",
+  "whole_plan_matrix_complete": false,
+  "later_evidence_review": "AdditionalProfileEvidenceCreditCorrection-20261202.json",
+  "original_gap_already_closed_by_prior_acceptance": true
+}

@@ -1,0 +1,385 @@
+{
+  "kind": "timelearner_matched_eight_retained_snapshot_results",
+  "schema_version": 1,
+  "UTC": "2026-12-04T10:47:47.559116+00:00",
+  "rows": [
+    {
+      "case": "ClassicNsLegacy",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 5,
+        "FN": 0,
+        "TN": 2
+      },
+      "target_lag_from_last_input_seconds": 0.012,
+      "early_target_output": false,
+      "source": {
+        "document": "MatchedScientificStatusReadback-20261204.json",
+        "independent_primary_reader": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 20153,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/19/19f48792a8342a32a3b8afb7418608e8d59cf7e7f296380c131eb95ed7f4b2f8",
+          "schema_version": 2,
+          "sha256": "19f48792a8342a32a3b8afb7418608e8d59cf7e7f296380c131eb95ed7f4b2f8",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "threshold": 0.016973803638489354,
+      "notes": "Actual source37 vs19 nominal targets; diagnostic invalid nominal routing"
+    },
+    {
+      "case": "ClassicNsNative",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lag_from_last_input_seconds": 0.013499999999999956,
+      "early_target_output": false,
+      "source": "MatchedScientificStatusReadback-20261204.json",
+      "threshold": 0.012670215194445819,
+      "notes": "Full original Train history unavailable; physical state retained and tested"
+    },
+    {
+      "case": "ClassicRsLegacy",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lag_from_last_input_seconds": -0.05199999999999999,
+      "early_target_output": true,
+      "source": "MatchedClassicRsLegacyFrozenResults-20261204.json",
+      "threshold": 0.19893294417035473,
+      "notes": "Actual source18 vs4 nominal targets; diagnostic invalid nominal routing"
+    },
+    {
+      "case": "ClassicRsNative",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lag_from_last_input_seconds": 0.013499999999999956,
+      "early_target_output": false,
+      "source": "MatchedClassicRsNativeFrozenResults-20261204.json",
+      "threshold": 0.012575854115643895,
+      "notes": "Diagnostic physical state; no training convergence or holdout inference"
+    },
+    {
+      "case": "BranchNsLegacy",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lag_from_last_input_seconds": 0.014499999999999957,
+      "early_target_output": false,
+      "source": "MatchedBranchNsLegacyFrozenResults-20261204.json",
+      "threshold": 0.017450413151506583,
+      "notes": "Diagnostic physical state; no training convergence or holdout inference; active Branch training isolation remains in captured graph"
+    },
+    {
+      "case": "BranchNsNative",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_lag_from_last_input_seconds": -0.22749999999999998,
+      "early_target_output": true,
+      "source": "MatchedBranchNsNativeFrozenResults-20261204.json",
+      "threshold": 0.02039434616444269,
+      "notes": "Diagnostic physical state; no training convergence or holdout inference"
+    },
+    {
+      "case": "BranchRsLegacy",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_lag_from_last_input_seconds": 0.15500000000000003,
+      "early_target_output": false,
+      "source": "MatchedBranchRsLegacyFrozenResults-20261204.json",
+      "threshold": 0.10351404956393284,
+      "notes": "Diagnostic physical state; no training convergence or holdout inference; active Branch training isolation remains in captured graph"
+    },
+    {
+      "case": "BranchRsNative",
+      "Test_counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "target_lag_from_last_input_seconds": -0.391,
+      "early_target_output": true,
+      "source": "MatchedBranchRsNativeFrozenResults-20261204.json",
+      "threshold": 0.017842021094186644,
+      "notes": "Diagnostic physical state; no training convergence or holdout inference"
+    }
+  ],
+  "completed_Train_processes": 8,
+  "accepted_full_Train_observation_roles": 6,
+  "missing_Classic_native_Train_histories": 2,
+  "completed_frozen_Test_models": 8,
+  "complete_Test_observations": 64,
+  "baseline_confirmation_Test_observations": 192,
+  "all_calibration_thresholds_confirmed_by_actual_probes": true,
+  "evaluation_scope": "Actual captured physical diagnostic states; no implicit unmuting, conversion or repair",
+  "captured_Branch_source_connectivity": [
+    {
+      "case": "BranchNsLegacy",
+      "raw": {
+        "failure": 0,
+        "lengths": [
+          1,
+          1,
+          65,
+          1
+        ],
+        "maximum_rs": [],
+        "minimum_rs": [],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0,
+          0,
+          0.015781466599796845,
+          0.015781441636542715
+        ],
+        "synapses": [
+          1,
+          1,
+          24,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      },
+      "source_model_revision": "62a2eec7d9034cf06fa7d5c51a16451b81beaa1372c7f5ff095eaae8e19d1431",
+      "initial_physical_revision": "b13ab74b4319ad082a47774970795867fe7f714da0a82e00cb57ccf989da712f",
+      "same_physical_state_as_initial": false,
+      "actual_source_targets": [
+        "$.Dendrite1_65.ExcSynapse1:Input",
+        "$.Dendrite1_65.ExcSynapse2:Input",
+        "$.Dendrite1_65.ExcSynapse3:Input",
+        "$.Dendrite1_65.ExcSynapse4:Input",
+        "$.Dendrite1_65.ExcSynapse5:Input",
+        "$.Dendrite1_65.ExcSynapse6:Input",
+        "$.Dendrite1_65.ExcSynapse7:Input",
+        "$.Dendrite1_65.ExcSynapse8:Input",
+        "$.Dendrite1_65.ExcSynapse9:Input",
+        "$.Dendrite1_65.ExcSynapse10:Input",
+        "$.Dendrite1_65.ExcSynapse11:Input",
+        "$.Dendrite1_65.ExcSynapse12:Input",
+        "$.Dendrite1_65.ExcSynapse13:Input",
+        "$.Dendrite1_65.ExcSynapse14:Input",
+        "$.Dendrite1_65.ExcSynapse15:Input",
+        "$.Dendrite1_65.ExcSynapse16:Input",
+        "$.Dendrite1_65.ExcSynapse17:Input",
+        "$.Dendrite1_65.ExcSynapse18:Input",
+        "$.Dendrite1_65.ExcSynapse19:Input",
+        "$.Dendrite1_65.ExcSynapse20:Input",
+        "$.Dendrite1_65.ExcSynapse21:Input",
+        "$.Dendrite1_65.ExcSynapse22:Input",
+        "$.Dendrite1_65.ExcSynapse23:Input",
+        "$.Dendrite1_65.ExcSynapse24:Input"
+      ]
+    },
+    {
+      "case": "BranchNsNative",
+      "raw": {
+        "failure": 0,
+        "lengths": [
+          24,
+          24,
+          24,
+          1
+        ],
+        "maximum_rs": [],
+        "minimum_rs": [],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      },
+      "source_model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+      "initial_physical_revision": "b13ab74b4319ad082a47774970795867fe7f714da0a82e00cb57ccf989da712f",
+      "same_physical_state_as_initial": false,
+      "actual_source_targets": [
+        "$.Dendrite1_24.ExcSynapse1:Input",
+        "$.Dendrite1_1.ExcSynapse1:Input"
+      ],
+      "native_summary_scalars": {
+        "actual_model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+        "certificate": null,
+        "closed_boundary": true,
+        "controller_checkpoint": false,
+        "kind": "native_training_state_summary",
+        "model_epoch": 5,
+        "outcome": "external_stop",
+        "reason": "external_stop",
+        "restored_live_authority": false,
+        "schema_version": 9,
+        "session_attempt": 1,
+        "sha256": "6a6200091d9fca6ec82430b075273f2ea6ade93843a7626d1477b6fd708b45c4",
+        "state": "finished",
+        "terminal_event": null,
+        "transcript_model_epoch": 5
+      }
+    },
+    {
+      "case": "BranchRsLegacy",
+      "raw": {
+        "failure": 0,
+        "lengths": [
+          9,
+          65,
+          49,
+          1
+        ],
+        "maximum_rs": [
+          10000000000,
+          10000000000,
+          10000000000
+        ],
+        "minimum_rs": [
+          2880071.5552629363,
+          2880071.5552629363,
+          2880071.5552629363
+        ],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0.015781441626431136,
+          0.01583076091113289,
+          0.015781466599796845,
+          0.015781441636542715
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          27968603.869428292,
+          2880071.5552629363,
+          19563192.292541265,
+          86000000
+        ]
+      },
+      "source_model_revision": "f9d9e73bd1e2cd2b66adfb1d43e792baac6691a4c59490977340bcef3a58114e",
+      "initial_physical_revision": "362bc16a4f0ddfd4709484e7cfee54c960e41da43caed88d0fc634eea7a31832",
+      "same_physical_state_as_initial": false,
+      "actual_source_targets": [
+        "$.Dendrite1_9.ExcSynapse1:Input"
+      ]
+    },
+    {
+      "case": "BranchRsNative",
+      "raw": {
+        "failure": 0,
+        "lengths": [
+          6,
+          6,
+          6,
+          1
+        ],
+        "maximum_rs": [
+          10000000000,
+          10000000000,
+          10000000000
+        ],
+        "minimum_rs": [
+          2880071.5552629363,
+          2880071.5552629363,
+          2880071.5552629363
+        ],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      },
+      "source_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+      "initial_physical_revision": "362bc16a4f0ddfd4709484e7cfee54c960e41da43caed88d0fc634eea7a31832",
+      "same_physical_state_as_initial": false,
+      "actual_source_targets": [
+        "$.Dendrite1_6.ExcSynapse1:Input",
+        "$.Dendrite1_1.ExcSynapse1:Input"
+      ],
+      "native_summary_scalars": {
+        "actual_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+        "certificate": null,
+        "closed_boundary": true,
+        "controller_checkpoint": false,
+        "kind": "native_training_state_summary",
+        "model_epoch": 5,
+        "outcome": "external_stop",
+        "reason": "external_stop",
+        "restored_live_authority": false,
+        "schema_version": 9,
+        "session_attempt": 1,
+        "sha256": "0da6182703beb04333ef0791d1538d4c13f250d30cf1e79b74ffe4c417f5b200",
+        "state": "finished",
+        "terminal_event": null,
+        "transcript_model_epoch": 5
+      }
+    }
+  ],
+  "comparative_ranking_of_completed_training_algorithms_supported": false,
+  "protocol": "historical_same_matrix",
+  "independent_holdout": false,
+  "new_Train_for_missing_history": false,
+  "corrected_Classic_scientific_runs_excluded": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

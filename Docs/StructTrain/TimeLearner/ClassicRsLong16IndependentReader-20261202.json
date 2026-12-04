@@ -1,0 +1,485 @@
+{
+  "kind": "timelearner_Classic_Rs_long16_independent_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-02T16:00:49.660877+00:00",
+  "complete_conditions": 16,
+  "complete_observations": 128,
+  "reader_object": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 2,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "archive/objects/sha256/77/77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+    "sha256": "77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+    "bytes": 127200,
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "terminal": {
+    "file": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicRs-balanced-long16-independent-reader-20261202-r2/terminal.json",
+      "size": 1217,
+      "sha256": "8b8a948314c9096c60fb092e170559432882426da38cd17d9f0f8a92d2ad07ab"
+    },
+    "value": {
+      "actual_event_timing_checked": true,
+      "all_declared_counts_match": true,
+      "complete_conditions": 16,
+      "execution": "completed",
+      "figures_rendered": false,
+      "independent_primary_readback": true,
+      "new_Native_calls": 0,
+      "observations": 128,
+      "original_training_outcome": "budget_exhausted",
+      "prepared": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicRs-balanced-long16-independent-reader-20261202-r2/prepared",
+      "profiles": [
+        [
+          "Classic",
+          "Rs"
+        ]
+      ],
+      "reader": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicRs-balanced-long16-independent-reader-20261202-r2/independent-reader.json",
+        "sha256": "77d0e64646de18344b0f93c6f8a4cf73d253610018ea96ff0505ff370643ccab",
+        "size": 127200
+      },
+      "scientific_verdict": null,
+      "source_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 177377,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/20/20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+        "schema_version": 1,
+        "sha256": "20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f"
+      },
+      "validity": "valid",
+      "visual_review_complete": false
+    }
+  },
+  "rows": [
+    {
+      "phase": "preserve-0",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0025000000000000022
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-1",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.002500000000000391
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-2",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-4",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.002500000000001279
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-6",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "preserve-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999999467
+        ]
+      ]
+    },
+    {
+      "phase": "reset-0",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0025000000000000022
+        ]
+      ]
+    },
+    {
+      "phase": "reset-1",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.002500000000000391
+        ]
+      ]
+    },
+    {
+      "phase": "reset-2",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "reset-3",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "reset-4",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.002500000000001279
+        ]
+      ]
+    },
+    {
+      "phase": "reset-5",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "reset-6",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999995026
+        ]
+      ]
+    },
+    {
+      "phase": "reset-7",
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "target_before_last": [],
+      "target_offsets": [
+        [
+          0.0024999999999999467
+        ]
+      ]
+    }
+  ],
+  "primary_catalogue": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 1,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "objects/sha256/20/20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+    "sha256": "20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+    "bytes": 177377
+  },
+  "original_training_outcome": "budget_exhausted",
+  "source_native_process_ownership_reattested": false,
+  "figures_rendered": false,
+  "new_Native_calls": 0,
+  "all_permutations_checked": false,
+  "scientific_verdict": null,
+  "gallery_completion_20261202": {
+    "render": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-local-SomaLT-gallery-20261202/terminal.json",
+        "size": 844,
+        "sha256": "c5add425892545c05fb38d290c67e4c463f26d3f9362cfa7f744830956cf476c"
+      },
+      "value": {
+        "LT_figures": 128,
+        "all_declared_counts_match": true,
+        "cache": "/home/user/TimeLearnerCadenceOutputs/M40-ClassicRs-long16-local-SomaLT-gallery-20261202",
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 177377,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/20/20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f",
+          "schema_version": 1,
+          "sha256": "20db2686731420d288d250a4f9edb251e7b940f250ce8d61f269139a458fd62f"
+        },
+        "execution": "completed",
+        "independent_primary_readback": true,
+        "new_Native_calls": 0,
+        "observations": 128,
+        "original_training_outcome": "budget_exhausted",
+        "restoration_compatibility": "retain-regular-glog-aliases-v1",
+        "scientific_verdict": null,
+        "soma_figures": 128,
+        "visually_reviewed": false
+      }
+    },
+    "publication": {
+      "file": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-SomaLT-report-cache-20261202/terminal.json",
+        "size": 1307,
+        "sha256": "0133efb44ad62f96a92270dd4713fbcd78353fc383a0362de6c95eaf0e2f5c56"
+      },
+      "value": {
+        "execution": "completed",
+        "source_terminal": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-long16-local-SomaLT-gallery-20261202/terminal.json",
+          "sha256": "c5add425892545c05fb38d290c67e4c463f26d3f9362cfa7f744830956cf476c",
+          "size": 844
+        },
+        "cache_manifest": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-long16-SomaLT-20261202/cache.json",
+          "sha256": "98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "size": 493126
+        },
+        "cache_manifest_object": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/98/98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "sha256": "98e1095d1b50f8827d315f9b67097253a04b31c7d0d72291667f754e3957e633",
+          "bytes": 493126,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_figure_count": {
+          "soma": 128,
+          "LT": 128
+        },
+        "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/ClassicRs-long16-SomaLT-20261202",
+        "visually_reviewed": false,
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "visually_reviewed": false,
+    "new_Native_calls": 0
+  }
+}

@@ -1,0 +1,19 @@
+digraph X {
+graph [rankdir=TB,bgcolor=white,pad=.10,nodesep=.25,ranksep=.28];
+node [shape=box,fontname="Times New Roman",fontsize=18,margin=".08,.05"];
+edge [fontname="Times New Roman",fontsize=16,arrowsize=.7];
+
+start [label="Исходная модель\nПаттерн и ограничения"];
+capture [label="Измерить собственные уровни\nи опорный отклик"];
+search [label="Локальная настройка\nпо измеренным пробам"];
+verify [label="Измерить все пути\nна одной конечной структуре"];
+ready [shape=diamond,label="Измерения достоверны\nи допуски выполнены?"];
+yes [shape=oval,label="Обучающие условия\nвыполнены"];
+more [shape=diamond,label="Новый проход\nразрешён?"];
+stop [shape=oval,label="Модель и причина\nостановки"];
+start->capture->search->verify->ready;
+ready->yes [label="да"];ready->more [label="нет"];
+more->search [label="да"];more->stop [label="нет"];
+capture->stop [label="отказ измерения"];
+search->stop [label="отказ или предел"];
+}

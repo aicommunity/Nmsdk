@@ -1,0 +1,476 @@
+{
+  "kind": "timelearner_retained_Fast3_evaluation_and_selected_visual_credit",
+  "schema_version": 1,
+  "UTC": "2026-12-04T17:23:19.746430+00:00",
+  "original_independent_reader": {
+    "file": "RetainedFast3OriginalIndependentReader-20261204.json",
+    "bytes": 48736,
+    "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+    "closed_terminal": {
+      "actual_job_limits": {
+        "flags": 8744,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 496513024
+      },
+      "complete_observations": 48,
+      "execution": "completed",
+      "figures_rendered": false,
+      "manual_visual_QA_complete": false,
+      "new_Native_calls": 0,
+      "phases": 6,
+      "prepared_model_packages": [
+        {
+          "case_id": "Classic-Rs-2000Hz-baseline",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1902,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/40/4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f",
+            "schema_version": 1,
+            "sha256": "4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2169,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/04/04380d230850b22cce9020534bccc361650cfad41f731e763209ed51ffcf2a8f",
+              "schema_version": 2,
+              "sha256": "04380d230850b22cce9020534bccc361650cfad41f731e763209ed51ffcf2a8f",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 571328,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/19/19f93d3fdf6cb00cbb5e65568ec2eec0cfd2491ed7ba5b94625ea72e4a266e22",
+              "schema_version": 2,
+              "sha256": "19f93d3fdf6cb00cbb5e65568ec2eec0cfd2491ed7ba5b94625ea72e4a266e22",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 8,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-baseline-prepared-20261203.json"
+        },
+        {
+          "case_id": "Classic-Rs-2000Hz-recognition",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1921,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/25/2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48",
+            "schema_version": 1,
+            "sha256": "2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3729,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/21/21fa354fb09c6848c137753225f8d3bb4f3cce02bbbf313fcd35d43e727c99ae",
+              "schema_version": 2,
+              "sha256": "21fa354fb09c6848c137753225f8d3bb4f3cce02bbbf313fcd35d43e727c99ae",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 990588,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a6/a6c7a8d1816f79313ec7347e1085a24ea1ae5de3862ab2089d0a4de34e4ca1cd",
+              "schema_version": 2,
+              "sha256": "a6c7a8d1816f79313ec7347e1085a24ea1ae5de3862ab2089d0a4de34e4ca1cd",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-recognition-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-baseline",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1900,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/56/567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861",
+            "schema_version": 1,
+            "sha256": "567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 2159,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/f6/f619174a8a304ebd4ae51e47d38df390fdec8065d0e085a743950925c6c57197",
+              "schema_version": 2,
+              "sha256": "f619174a8a304ebd4ae51e47d38df390fdec8065d0e085a743950925c6c57197",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 50792,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/8a/8a3e8ad17e3680dcfc2ca68fd494d0cbb8a10773f69e5ca85c1958302265454a",
+              "schema_version": 2,
+              "sha256": "8a3e8ad17e3680dcfc2ca68fd494d0cbb8a10773f69e5ca85c1958302265454a",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 8,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-baseline-prepared-20261203.json"
+        },
+        {
+          "case_id": "Branch-Rs-2000Hz-recognition",
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1918,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/92/927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe",
+            "schema_version": 1,
+            "sha256": "927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe"
+          },
+          "objects": {
+            "bundle.json": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 3710,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/e7/e7c66ab2cdfe45ee3a95eba3262faa1a6efc4e17ff62bdbd7b2d716599054646",
+              "schema_version": 2,
+              "sha256": "e7c66ab2cdfe45ee3a95eba3262faa1a6efc4e17ff62bdbd7b2d716599054646",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "primary.tar.xz": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 71524,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/64/64061909557783dda3ec7a7bd941e23f45acc06c48976f8f242e49941d730be6",
+              "schema_version": 2,
+              "sha256": "64061909557783dda3ec7a7bd941e23f45acc06c48976f8f242e49941d730be6",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            }
+          },
+          "observations": 16,
+          "relative_path": "experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-recognition-prepared-20261203.json"
+        }
+      ],
+      "reader": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-fast3-retained2-reader-20261203\\independent-reader.json",
+        "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e",
+        "size": 48736
+      },
+      "scientific_verdict": null,
+      "validity": "valid"
+    }
+  },
+  "exact_original_training_packages_bound": [
+    {
+      "case": "Branch-Rs-2000Hz",
+      "projection_member": "jobs/win8-fast3-retained2-recognition-20261203/Branch-Rs-2000Hz-projection/projection.json",
+      "projection_member_bytes": {
+        "bytes": 1353,
+        "sha256": "01b922b83c6bff2a0690e76651f07061bc5216700e26729816a2a0e8dfa556d2"
+      },
+      "actual_source_file": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native\\train_stopped_state.json",
+        "sha256": "30126424458ff773d29566f023176ba21bb5094c414ac21834bb0d7e93a1dc60",
+        "size": 113035413
+      },
+      "source_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "f421a8362a82d727b50bd0ddb05f1e3cc1387643cc6acfc942e5ebd1fcc5eeea",
+        "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+      },
+      "original_source_archive_member": {
+        "bytes": 113035413,
+        "sha256": "30126424458ff773d29566f023176ba21bb5094c414ac21834bb0d7e93a1dc60"
+      },
+      "projection_source_bytes_match_original": true
+    },
+    {
+      "case": "Classic-Rs-2000Hz",
+      "projection_member": "jobs/win8-fast3-retained2-recognition-20261203/Classic-Rs-2000Hz-projection/projection.json",
+      "projection_member_bytes": {
+        "bytes": 1357,
+        "sha256": "4ad66de2ab122c7e6421f6fb5a02e5274e398c5a4a2fc09aa9d2a627b884a9ba"
+      },
+      "actual_source_file": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native\\train_stopped_state.json",
+        "sha256": "1d86472d4be36a5e92f3cac8a9e3a5761602d57f97f837b01a3225a4add7e8ae",
+        "size": 818588774
+      },
+      "source_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "15ac2820e372630a0a66bd1a67ee75702d0053498f1bf00e240cf4d7e4c2d21a",
+        "model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a"
+      },
+      "original_source_archive_member": {
+        "bytes": 818588774,
+        "sha256": "1d86472d4be36a5e92f3cac8a9e3a5761602d57f97f837b01a3225a4add7e8ae"
+      },
+      "projection_source_bytes_match_original": true
+    }
+  ],
+  "complete_observations": 48,
+  "new_Train": 0,
+  "new_Test": 0,
+  "all_original_counts_match": true,
+  "actual_event_timing_checked": true,
+  "source_process_ownership_reattested": false,
+  "tests": [
+    {
+      "case": "Classic-Rs-2000Hz",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac",
+      "threshold": 0.019413808808118632,
+      "target_lags_from_last_input": [
+        0.0030000000000000027
+      ],
+      "target_before_last_input": 0,
+      "working_by_user_TP_TN_criterion": true,
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "case": "Branch-Rs-2000Hz",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+      "threshold": 0.02677621381340528,
+      "target_lags_from_last_input": [
+        -0.39649999999999996
+      ],
+      "target_before_last_input": 1,
+      "working_by_user_TP_TN_criterion": false,
+      "training_outcome": "budget_exhausted"
+    }
+  ],
+  "Classic_recognition_gallery": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-readable-cache-20261204-r1",
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "receipt": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-ClassicRs-readable-cache-20261204-r1/cache.json",
+      "sha256": "5fc4ab94670e0eaf5fd522f61d2c425453212afa64719ce44c684b36c690e7a3",
+      "size": 73887
+    },
+    "source_terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-retained-Fast3-ClassicRs-16-recognition-figures-20261204-r1/terminal.json",
+      "sha256": "f718acf04399863038100541dff7948d1b8b7544c3dc1d9adec03c2626da720b",
+      "size": 1728
+    },
+    "validity": "valid_link_complete_cache"
+  },
+  "Classic_selected_visual_QA": {
+    "accepted": true,
+    "selected": [
+      {
+        "relative_path": "soma/classic-rs-2000hz-test-0-positive-full.png",
+        "file": {
+          "name": "classic-rs-2000hz-test-0-positive-full.png",
+          "bytes": 178245,
+          "sha256": "452291c185eeba6c5f28e463a5d77f946e24b829c467c8325f23bd184ce20eff"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.483
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/classic-rs-2000hz-test-0-native-detail.png",
+        "file": {
+          "name": "classic-rs-2000hz-test-0-native-detail.png",
+          "bytes": 108102,
+          "sha256": "bdd510fdff9597f1ce52a6366aa7c18a01e4b353387d27b830ec70b92001e4ed"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.483
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/classic-rs-2000hz-test-6-native-detail.png",
+        "file": {
+          "name": "classic-rs-2000hz-test-6-native-detail.png",
+          "bytes": 108440,
+          "sha256": "4bb82d9901dc06c8686357df640e14db226e93ba54a480f39fac9c017f9df6c4"
+        },
+        "response": "FP",
+        "relative_spike_times": [
+          0.48049999999999926
+        ],
+        "stimulus": [
+          0.0,
+          0.040000000000000924,
+          0.08000000000000007,
+          0.4800000000000004
+        ]
+      },
+      {
+        "relative_path": "lt_potential/classic-rs-2000hz-test-1-positive-full.png",
+        "file": {
+          "name": "classic-rs-2000hz-test-1-positive-full.png",
+          "bytes": 93850,
+          "sha256": "ff61351165e5c121464d51eb5bc7fe17fa31d887827bcfcae85b412160cb0ac9"
+        },
+        "response": "TN",
+        "relative_spike_times": [],
+        "stimulus": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ]
+      }
+    ],
+    "all_rendered_figures_manually_reviewed": false,
+    "findings": "Soma full2s/actual four pulses readable. Target LT threshold crossing at+3ms after last input. False positive on foil40/40/400ms at+0.5ms retained; TN whole window below threshold. Native detail shows original samples and reset/recharge; no downsampling."
+  },
+  "remaining_figure_work": [
+    "Classic baseline8",
+    "Branch baseline8"
+  ],
+  "not_independent_holdout": true,
+  "training_convergence_certified": false,
+  "whole_plan_complete": false,
+  "Branch_recognition_gallery": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-readable-cache-20261204-r1",
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "receipt": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-readable-cache-20261204-r1/cache.json",
+      "sha256": "f660edb9cebdee1714e14ead87f1f550ba341777c7e96b6634402af3fb04fd19",
+      "size": 73243
+    },
+    "source_terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-retained-Fast3-BranchRs-16-recognition-figures-20261204-r1/terminal.json",
+      "sha256": "a19b0aa8bc25132d1c688e68bc9af044d88ee42543a1eab5678aca79fc50f8ba",
+      "size": 1725
+    },
+    "validity": "valid_link_complete_cache"
+  },
+  "Branch_selected_visual_QA": {
+    "accepted": true,
+    "selected": [
+      {
+        "relative_path": "soma/branch-rs-2000hz-test-0-positive-full.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-0-positive-full.png",
+          "bytes": 88765,
+          "sha256": "9ad23c246be6779941f78b228f99e799a9498495462719001bff9e379a29a6c0"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.0835
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-0-native-detail.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-0-native-detail.png",
+          "bytes": 105578,
+          "sha256": "d19fdf0bb8a5211c5422d72395444db13cfc89c3dd8e62ae167708113f14527b"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.0835
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-1-native-detail.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-1-native-detail.png",
+          "bytes": 106195,
+          "sha256": "7cd6479264f04be860056576dd90a0e3765432065d1f878264004ac8526a9445"
+        },
+        "response": "FP",
+        "relative_spike_times": [
+          0.48350000000000026
+        ],
+        "stimulus": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-3-positive-full.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-3-positive-full.png",
+          "bytes": 85408,
+          "sha256": "c4b9a1738e26340733432e951af03798159425b29a22fe8e15b208ccc4413a05"
+        },
+        "response": "TN",
+        "relative_spike_times": [],
+        "stimulus": [
+          0.0,
+          0.16000000000000014,
+          0.3200000000000003,
+          0.4800000000000004
+        ]
+      }
+    ],
+    "all_rendered_figures_manually_reviewed": false,
+    "findings": "Full soma trace includes four actual impulses. Target produces only premature output at83.5ms from onset,396.5ms before last input. Native-detail view confirms threshold crossing; foil false positive and full-window TN remain visible. Negative scientific result; no whole-pattern detection claim."
+  }
+}

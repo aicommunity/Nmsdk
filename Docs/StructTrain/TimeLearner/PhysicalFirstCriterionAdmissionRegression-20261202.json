@@ -1,0 +1,17 @@
+{
+  "kind": "timelearner_criterion_admission_regression",
+  "schema_version": 1,
+  "defect": "Python admission accepted criterion without required id; native rejected field set",
+  "fix": "Use recognition_metrics.validate_response_criterion in native_pipeline_worker evaluation admission",
+  "result": {
+    "tests_run": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "real_native_corpus": true,
+    "new_native_calls": 0
+  },
+  "corpus_reference": "FiniteNativeExternalArchives-20261202.json",
+  "new_native_calls": 0,
+  "frozen_sdk_modified": false
+}

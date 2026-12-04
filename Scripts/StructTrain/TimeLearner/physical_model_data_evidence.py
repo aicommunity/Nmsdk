@@ -3,7 +3,7 @@
 The source boundary identifies separately retained evidence. Its hash alone does
 not establish the training outcome, calibration, native import or provenance.
 """
-from .capacitance_evidence import _images
+from .capacitance_evidence import _images, audit_capacitance_state
 from .composite_source_evidence import _classes, audit_dataset_source, audit_snapshot, keys
 from .model_identity import canonical_model_sha256 as digest
 from .native_evidence import EvidenceError, count, number, require
@@ -16,6 +16,9 @@ FIELDS = set(('kind schema_version data_only dynamic_checkpoint certificate impl
     'configuration configuration_text protocol controls parameters model_revision source_solo_revision conversion_record '
     'dataset neuron sha256').split())
 SOLO = {'timelearner_completed_state': 'learned_solo', 'timelearner_stopped_state': 'diagnostic'}
+SNAPSHOT_KIND = 'timelearner_closed_physical_snapshot'
+PHYSICAL_SOLO = SOLO | {SNAPSHOT_KIND: 'diagnostic'}
+SNAPSHOT_FIELDS = {'capture_record', 'capacitance_state'}
 RECOGNITION = {'timelearner_recognition_state': 'recognition',
     'timelearner_diagnostic_recognition_state': 'diagnostic_recognition',
     'timelearner_recognition_threshold_candidate': 'recognition',
@@ -76,10 +79,10 @@ def _threshold_source(package):
 
 def _conversion_source(package):
     source = package['source_model_data']
-    require(type(source) is dict and source.get('schema_version') == 1,
-            'physical_data_conversion_requires_solo_data1')
+    require(type(source) is dict and type(source.get('schema_version')) is int and source['schema_version'] in (1, 4),
+            'physical_data_conversion_requires_solo_data1_or4')
     audit_physical_model_data(source)
-    require(source['source_boundary']['kind'] in SOLO and package['source_boundary'] == source['source_boundary']
+    require(source['source_boundary']['kind'] in PHYSICAL_SOLO and package['source_boundary'] == source['source_boundary']
             and package['source_solo_revision'] == source['model_revision'], 'physical_data_conversion_source_boundary')
     expected = dict(source['configuration']); expected['model'] = dict(expected['model'])
     expected['model']['allow_muted_input_baseline'] = False
@@ -135,14 +138,68 @@ def _conversion_source(package):
     return source
 
 
+def _snapshot_source(package):
+    """A closed physical capture record cannot stand in for training history."""
+    record = package['capture_record']; boundary = package['source_boundary']
+    keys(record, set(('kind schema_version state_kind dynamic_checkpoint certificate implementation_id '
+        'model_revision model_epoch session_attempt training_outcome training_reason run_id session_run_id observed_probes '
+        'configuration_sha256 protocol_sha256 parameters_sha256 controls_sha256 neuron_sha256 dataset_sha256 '
+        'capacitance_state_sha256 reference_complete capture_revision capture_epoch references sha256').split()),
+        'physical_snapshot_capture_record_fields')
+    require(record['kind'] == SNAPSHOT_KIND and type(record['schema_version']) is int and record['schema_version'] == 1
+            and record['state_kind'] == 'diagnostic' and record['dynamic_checkpoint'] is False
+            and record['certificate'] is None and record['sha256'] == digest({k:v for k,v in record.items() if k != 'sha256'})
+            and boundary['sha256'] == record['sha256'] and record['model_revision'] == package['model_revision']
+            and record['implementation_id'] == package['implementation_id'], 'physical_snapshot_capture_record_scope')
+    for name in ('model_epoch', 'observed_probes', 'capture_epoch'):
+        require(0 <= count(record[name]) <= 2147483647, 'physical_snapshot_capture_record_count')
+    require(1 <= count(record['session_attempt']) <= 2147483647 and type(record['training_outcome']) is str
+            and bool(record['training_outcome'].strip()) and type(record['training_reason']) is str
+            and type(record['session_run_id']) is str and bool(record['session_run_id'].strip())
+            and type(record['capture_revision']) is str and type(record['reference_complete']) is bool,
+            'physical_snapshot_capture_record_types')
+    for name in ('configuration', 'protocol', 'parameters', 'controls', 'dataset'):
+        require(record[name+'_sha256'] == digest(package[name]), 'physical_snapshot_capture_record_binding')
+    require(record['neuron_sha256'] == package['neuron']['sha256']
+            and record['run_id'] == package['configuration']['run_id'], 'physical_snapshot_capture_record_binding')
+    state = package['capacitance_state']
+    require(state is None or type(state) is dict, 'physical_snapshot_capacitance_type')
+    require(record['capacitance_state_sha256'] == (None if state is None else state['sha256']),
+            'physical_snapshot_capacitance_binding')
+    if state is not None:
+        audit_capacitance_state(state, package['configuration']['model'], package['neuron']['graph']['identity'],
+                                package['neuron']['class_definitions'])
+    references = record['references']; inputs = package['protocol']['inputs']
+    require(type(references) is list and len(references) == (len(inputs) if record['reference_complete'] else 0),
+            'physical_snapshot_reference_dimension')
+    for index, reference in enumerate(references):
+        keys(reference, {'id','run_id','trial_id','effective_model_revision','raw_potential',
+             'measurement_group_id','semantic_proof_id'}, 'physical_snapshot_reference_fields')
+        require(reference['id'] == inputs[index]['id'] and number(reference['raw_potential']) > 0
+                and all(type(reference[k]) is str for k in ('measurement_group_id','semantic_proof_id'))
+                and all(type(reference[k]) is str and bool(reference[k].strip()) for k in ('run_id','trial_id')),
+                'physical_snapshot_reference_fields')
+        _sha(reference['effective_model_revision'])
+    metadata = package['neuron']['metadata']; training = metadata['training']
+    require(type(metadata['physical_snapshot_schema_version']) is int and metadata['physical_snapshot_schema_version'] == 1
+            and training['status'] == 'physical_snapshot_unverified' and training['certificate'] is None
+            and training['reason'] == 'physical_snapshot_not_training_proof'
+            and training['capture_revision'] == record['capture_revision'] and training['capture_epoch'] == record['capture_epoch']
+            and training['reference_complete'] is record['reference_complete']
+            and training['captured_per_input'] == [r['raw_potential'] for r in references],
+            'physical_snapshot_metadata_authority')
+
+
 def audit_physical_model_data(package, *, frozen=False):
     """Check retained physics; XML import and source-evidence joins stay separate."""
     try:
         converted = type(package) is dict and package.get('schema_version') == 2
         candidate = type(package) is dict and package.get('schema_version') == 3
-        keys(package, FIELDS | (CONVERSION_FIELDS if converted else THRESHOLD_FIELDS if candidate else set()), 'physical_data_field_set')
+        snapshot = type(package) is dict and package.get('schema_version') == 4
+        keys(package, FIELDS | (CONVERSION_FIELDS if converted else THRESHOLD_FIELDS if candidate else
+                               SNAPSHOT_FIELDS if snapshot else set()), 'physical_data_field_set')
         require(package['kind'] == 'timelearner_physical_model_data' and type(package['schema_version']) is int
-                and package['schema_version'] in (1, 2, 3) and package['data_only'] is True
+                and package['schema_version'] in (1, 2, 3, 4) and package['data_only'] is True
                 and package['dynamic_checkpoint'] is False and package['certificate'] is None,
                 'physical_data_not_certificate_or_checkpoint')
         _sha(package['sha256'])
@@ -153,14 +210,18 @@ def audit_physical_model_data(package, *, frozen=False):
                 'physical_data_missing_implementation_or_configuration')
         boundary = package['source_boundary']
         keys(boundary, {'kind', 'schema_version', 'state_kind', 'sha256', 'model_revision'}, 'physical_data_source_fields')
-        states = SOLO | RECOGNITION
+        states = PHYSICAL_SOLO | RECOGNITION
         require(boundary['kind'] in states and boundary['state_kind'] == states[boundary['kind']]
                 and 1 <= count(boundary['schema_version']) <=
-                (8 if boundary['kind'] in SOLO else 7), 'physical_data_source_kind')
+                (1 if boundary['kind'] == SNAPSHOT_KIND else 8 if boundary['kind'] in SOLO else 7), 'physical_data_source_kind')
+        require((boundary['kind'] == SNAPSHOT_KIND) if snapshot else
+                (converted or candidate or boundary['kind'] != SNAPSHOT_KIND), 'physical_data_snapshot_schema')
         for value in (boundary['sha256'], boundary['model_revision'], package['source_solo_revision']):
             _sha(value)
         require(converted or candidate or boundary['model_revision'] == package['model_revision'], 'physical_data_source_revision')
-        solo = boundary['kind'] in SOLO and not converted and not candidate
+        solo = boundary['kind'] in PHYSICAL_SOLO and not converted and not candidate
+        if snapshot:
+            _snapshot_source(package)
         if candidate:
             _threshold_source(package)
         elif converted:
@@ -201,7 +262,7 @@ def audit_physical_model_data(package, *, frozen=False):
                 and protocol['stimulus_profile'] == configuration['stimulus_profile'], 'physical_data_protocol_scope')
         metadata = archive['metadata']; training = metadata['training']; calibration = metadata['calibration']
         expected_state=(package['source_recognition_data']['neuron']['metadata']['state_kind'] if candidate else
-            ('diagnostic_recognition' if boundary['kind']=='timelearner_stopped_state' else 'recognition') if converted else
+            ('diagnostic_recognition' if boundary['kind'] in ('timelearner_stopped_state', SNAPSHOT_KIND) else 'recognition') if converted else
             boundary['state_kind'])
         require(metadata['implementation_id'] == package['implementation_id']
                 and metadata['state_kind'] == expected_state
@@ -218,7 +279,7 @@ def audit_physical_model_data(package, *, frozen=False):
                     'physical_data_frozen_requires_recognition_and_all_inputs')
         return dict(kind='physical_model_data_audit', schema_version=1, data_only=True,
             model_revision=package['model_revision'], pattern_size=len(model['inputs']), branch=model['branch'],
-            frequency_hz=number(model['frequency_hz']), threshold_path=path, threshold_classes=(nodes[path]['class'],),
+            frequency_hz=number(model['frequency_hz']), threshold_path=path, threshold_classes=[nodes[path]['class']],
             effective_threshold=threshold, source_training_evidence_checked=False, native_import_verified=False,
             training_certificate_transferred=False, calibration_confirmed=False, evaluation_verdict=None,
             explicit_conversion_data=converted, native_conversion_verified=False,

@@ -1,0 +1,161 @@
+{
+  "actual_live_Native": 2,
+  "completed_parallel_cases_not_yet_observed": true,
+  "four_processes_not_yet_admitted": true,
+  "kind": "timelearner_parallel_actual_native_pair_started",
+  "observation": {
+    "UTC": "2026-12-01T18:10:39.268244+00:00",
+    "control_commit": "36f6a2e3ce234f007888df39370233f39db6d723",
+    "declared_conditions": 16,
+    "files": {
+      "progress.json": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/progress.json",
+          "sha256": "eb720aea38aeb63cfb799cd2026db9b45e8d5246f8b19b6ef782b7719dd240fd",
+          "size": 112
+        },
+        "value": {
+          "UTC": "2026-12-01T18:05:16.466544+00:00",
+          "phase": "waiting-for-exact-predecessor-and-real-Main-lease"
+        }
+      }
+    },
+    "groups": [
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/controller/contained/owned-unit.json",
+          "sha256": "b2fee90d6c51d7a652164ff6a67bef997802aadad4854c0d20cdf8c5b166cf44",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "292929536",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370270208",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/controller/contained",
+        "proc": {
+          "VmHWM": "307696 kB",
+          "VmRSS": "205100 kB",
+          "identity_live": true,
+          "pid": 2670835,
+          "state": "S (sleeping)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/controller/contained/request.json",
+          "sha256": "b1c17e8de2537358813d3dc005639f6cb409b27025829b4007d151cc1dfe6c27",
+          "size": 1029
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/controller/contained/owned-unit.json",
+          "sha256": "27cf6810ebe3ab0defcfc6a9896dfc967a1091e1ea1f76fae465e41d31536df4",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "293376000",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "370155520",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 2147483648,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/controller/contained",
+        "proc": {
+          "VmHWM": "307120 kB",
+          "VmRSS": "205008 kB",
+          "identity_live": true,
+          "pid": 2670831,
+          "state": "S (sleeping)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/controller/contained/request.json",
+          "sha256": "7383059b686745ff6a12b093684546c5f5b05fcebbd3133eaeabd73ea70ca192",
+          "size": 1029
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/run/process/contained/owned-unit.json",
+          "sha256": "c895266ac038307f55504ad6741b6d94e6b0e36075b10749473209f3c6009f63",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "172507136",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "172507136",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/run/process/contained",
+        "proc": {
+          "VmHWM": "194620 kB",
+          "VmRSS": "194620 kB",
+          "identity_live": true,
+          "pid": 2674365,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-0/run/process/contained/request.json",
+          "sha256": "0b7353ad8fdcbcab99a39243202619e554a744b2b9147414762150d9f9c5eebf",
+          "size": 1441
+        }
+      },
+      {
+        "all_processes_closed": false,
+        "binding": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/run/process/contained/owned-unit.json",
+          "sha256": "48feb25885ea117ddd24d4e07e23d0b7cdf02e240bb39b00671e78806821b494",
+          "size": 566
+        },
+        "kernel": {
+          "memory.current": "172294144",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "memory.peak": "172294144",
+          "memory.swap.current": "0"
+        },
+        "memory_max": 1073741824,
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/run/process/contained",
+        "proc": {
+          "VmHWM": "194812 kB",
+          "VmRSS": "194812 kB",
+          "identity_live": true,
+          "pid": 2674372,
+          "state": "R (running)"
+        },
+        "request": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-balanced-short16-parallel4-jump12-20261201/reset-1/run/process/contained/request.json",
+          "sha256": "23e4b5f7f15384d654369d27b33e72d91b0373455b9b7e3ace06c551d114769b",
+          "size": 1441
+        }
+      }
+    ],
+    "lease_demands": {
+      "disk_bytes": 12884901888,
+      "memory_bytes": 15032385536,
+      "slots": 1
+    },
+    "owner": {
+      "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+      "pid": 2653932,
+      "start_ticks": "678380658",
+      "unit": "timelearner-branch-rs-balanced-short16-parallel4-jump12-20261201"
+    },
+    "owner_state": {
+      "VmHWM": "285332 kB",
+      "VmRSS": "149688 kB",
+      "identity_live": true,
+      "pid": 2653932,
+      "state": "S (sleeping)"
+    }
+  },
+  "previous32_completed_receipt": "BranchRsCadence32Complete-20261201.json",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_worker_commit": "c7a76395696a0cf5d6baeb00b016ce01ad1ca768",
+  "stale_waiting_progress_is_not_the_actual_process_inventory": true
+}

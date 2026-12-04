@@ -143,6 +143,8 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
         require(job["owner_class"] == "NNeuronTimeLearner"+("Branch" if config["model"]["branch"] else "") and
                 1 <= count(job["maximum_model_ticks"]) <= 1000000000, "pipeline_owner_or_tick_budget_invalid")
     if mode in ("evaluate", "diagnostic-evaluate", "physical-model-evaluate"):
+        from .recognition_metrics import validate_response_criterion
+        validate_response_criterion(job['criterion'])
         # Coverage and physical reset are independent declarations. Continuous
         # coverage is verified from every recorded boundary by the scorer;
         # preservation never implies that an unobserved gap may be ignored.
@@ -528,11 +530,19 @@ def _snapshot_source(source, destination, *, diagnostic=False, physical_data=Fal
 
 @_evidence_boundary
 def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seconds, *, process_policy=None,
-            job_source_transport=None):
+            job_source_transport=None, monitor=None):
+    """Run one job; an optional operational monitor receives None before launch
+    and the actual contained state while running. It changes no model/job data.
+    A raised monitor error propagates through the existing whole-group cleanup.
+    """
+    require(monitor is None or callable(monitor), 'pipeline_monitor_not_callable')
+    policy = validate_policy(process_policy, maximum_wall_seconds)
+    require(monitor is None or policy is not None, 'pipeline_monitor_requires_containment')
+    if monitor is not None:
+        monitor(None)
     job = load(Path(job_path).resolve(strict=True))
     source_case = _load_source_case(mode, Path(source_path).resolve(strict=True)) if source_path is not None else None
     preflight = validate_job(mode, job, source_case)
-    policy = validate_policy(process_policy, maximum_wall_seconds)
     # Native78 and paired Classic/Branch Console completed/restored controls
     # admit the versioned wire. New terminal Train requires whole-group ownership;
     # this does not recommend every controller/physics mode or certify convergence.
@@ -549,6 +559,8 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
     require(not file_source or (mode in ('export','evaluate','diagnostic-evaluate','physical-model-evaluate') and
             source_path is not None and policy is not None), 'pipeline_file_source_requires_contained_source_job')
     cli = inspect_native_cli(runtime,[mode],require_file_source=True) if file_source else inspect_native_cli(runtime,[mode])
+    if monitor is not None:
+        monitor(None)
     output = Path(output).resolve();output.mkdir(parents=True, exist_ok=False)
     _write(output/"runtime-cli-interface.json", cli)
     inputs = output/"input";inputs.mkdir();source_relative = None
@@ -575,6 +587,9 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
         _write(inputs/"process-policy.json", policy)
     executor = execute if policy is None else execute_native
     options = ({"cooperative_capture": mode in ("preflight", "probe")} if policy is None else {"policy": policy})
+    if monitor is not None:
+        monitor(None)
+        options['monitor'] = monitor
     # The manifest owns the native loader settings. Keep the executor's equality
     # guard; restore the Python caller's environment even if execution fails.
     with applied_loader_environment(runtime):

@@ -1,0 +1,245 @@
+{
+  "kind": "timelearner_Jump12_H1_SDK_preparation",
+  "schema_version": 1,
+  "UTC": "2026-12-03T16:25:46.011209+00:00",
+  "purpose": "Accelerate the finite remaining H1 scientific cases on an Ubuntu22.04 worker; target glibc2.35 may also admit Elder after actual separate portability checks. No scientific condition changes.",
+  "status": "isolated C++ build, native12/reader4 and scientific60 runtime gate completed; first predeclared Off Train actually running",
+  "job_id": "jump12-h1-isolated-native-SDK-20261203-r2",
+  "control_commit": "d52502b21db00461f36b799d5d9401de1f56bad8",
+  "request_sha256": "ff96a8611bae66e5e836dfd4e56042035cd2a4fb55202de8980de1bba98744f9",
+  "unit": "tl-jump12-h1-isolated-native-SDK-20261203-r2",
+  "home_root": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2",
+  "metadata_root": "/home/user/Nmsdk-experiments/readbacks/jump12-h1-isolated-native-SDK-20261203-r2",
+  "source_commits": {
+    ".": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+    "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "Libraries/Nmsdk-PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+    "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+    "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+    "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+    "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9"
+  },
+  "actual_configure_result": {
+    "returncode": 0,
+    "wall_seconds": 4.359341246075928,
+    "log": {
+      "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/configure.log",
+      "sha256": "ddc9c658d5bd5629a2cf36eb43b5c4fb75a2f29f236c4dd3ee89733e2ed20487",
+      "size": 2301
+    }
+  },
+  "last_verified_kernel_state": "MainPID=0\nMemoryCurrent=[not set]\nActiveState=inactive\nSubState=dead\n",
+  "source_repositories_restored": 8,
+  "resource_limits": {
+    "memory_bytes": 12884901888,
+    "OS_output_bound_bytes": 12884901888,
+    "minimum_free_bytes": 34359738368,
+    "concurrent_compilers": 2,
+    "CPUQuota_percent": 200
+  },
+  "accepted_previous_cache": "/home/user/Nmsdk-builds/Jump12-physical-before-history-native18-20261202-r6/snapshot/build/CMakeCache.txt",
+  "compiler": "/usr/bin/c++",
+  "cmake_command": "/home/user/Nmsdk-build-tools/cmake-3.28.4/cmake/data/bin/cmake",
+  "make_real_command": "/usr/bin/gmake -j2",
+  "source_Git_packet_publication": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Git-source-projections/H1-accepted-SDK-20261203-r1",
+    "bytes": 10566649,
+    "kind": "Git source projections only; no experiment data",
+    "sources_changed": false
+  },
+  "next_admission": {
+    "job_id": "jump12-h1-native12-reader4-20261203-r1",
+    "declaration_prepared": true,
+    "Native_started": true,
+    "expected_native_tests": 12,
+    "expected_actual_corpus_tests": 4,
+    "scope": "New worker/compiler runtime admission only; previous H1 algorithm acceptance not reopened",
+    "execution": "completed",
+    "validity": "valid",
+    "control": {
+      "control_commit": "2a29b2a288c743459d5707740963e1c02eb3151e",
+      "request_sha256": "8d004ddec3366c3af8d6bd806550e07fdb14b7a6097a953f9dae7d84acd5a550",
+      "unit": "tl-jump12-h1-native12-reader4-20261203-r1",
+      "state": "MainPID=1552644\nActiveState=active\nSubState=running\nInvocationID=73cff5bce486478088075f28da9594c3\n"
+    },
+    "actual_terminal": {
+      "execution": "completed",
+      "junit": {
+        "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/native-checks/jump12-h1-native12-reader4-20261203-r1/gate/native.xml",
+        "sha256": "9162eee42b7194d65c3a3bc9954cf4185d8d9ef55778219b45e198876061df70",
+        "size": 4464
+      },
+      "native_output": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/native-checks/jump12-h1-native12-reader4-20261203-r1",
+      "native_result": {
+        "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/native-checks/jump12-h1-native12-reader4-20261203-r1/gate/result.json",
+        "sha256": "9306805fb9c016fd8d2bfa1bee9c47fbdfd7d2cbc3a708090ef429812b76b89f",
+        "size": 440
+      },
+      "native_tests": 12,
+      "primary_publication": "pending",
+      "process_result": {
+        "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/native-checks/jump12-h1-native12-reader4-20261203-r1/gate/process/result.json",
+        "sha256": "5eed7da04f26807e18edc3d079bcc444f59a15f2f03045bbb892507a7790470b",
+        "size": 1838
+      },
+      "reader": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "testsRun": 4
+      },
+      "scientific_Train_added": false,
+      "scientific_verdict": null,
+      "source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+          "status": ""
+        }
+      },
+      "validity": "valid"
+    },
+    "closed_unit": "MainPID=0\nMemoryCurrent=[not set]\nActiveState=inactive\nSubState=dead\n",
+    "primary_publication": "pending"
+  },
+  "previous_preparation_failures": [
+    {
+      "job": "jump12-h1-isolated-native-SDK-20261203-r1",
+      "reason": "Missing fresh control parent before unit dispatch; own parents prepared. Later guard inherited a second-volume heartbeat despite single-volume reservation.",
+      "source_repositories_restored": 0,
+      "compilation_started": false,
+      "new_Train": false,
+      "files_preserved": true
+    }
+  ],
+  "runtime_recommendation": "admitted finite20 inhibition cases2000Hz Gen/Preinh by actual scientific gate60; full plan completion is separate",
+  "new_scientific_Train": true,
+  "existing_workers_or_runtime_changed": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "actual_build_result": {
+    "returncode": 0,
+    "wall_seconds": 1659.4968371232972,
+    "log": {
+      "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/build.log",
+      "sha256": "5bdd49776ea68e25e0906bcebe6f41ca0fb9a7fb616c3d71639dcacfab25ef43",
+      "size": 67098
+    }
+  },
+  "build_terminal": {
+    "execution": "completed",
+    "validity": "isolated_declared_SDK_built",
+    "source_closure": {
+      "root": {
+        "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      }
+    },
+    "manifests": {
+      "NeuroModelerConsole": {
+        "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/NeuroModelerConsole-runtime.json",
+        "sha256": "fa37f0f3125ba07cdad37ca4f9fab24fe2cb6cf45db992646b3314e69dbd6951",
+        "size": 12578
+      },
+      "Test_PulseLib_StorageComponents": {
+        "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/Test_PulseLib_StorageComponents-runtime.json",
+        "sha256": "c2425bbd132e2a096cedcff234c9348915f69e921a117448d9aead7022c1ec09",
+        "size": 12590
+      }
+    },
+    "namespace": {
+      "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/source-namespace.json",
+      "sha256": "432d5a68f5cdc1b2df60d4ec7feff89028ab5ea2099990fa4203be967b77a0db",
+      "size": 909487
+    },
+    "home_root": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2",
+    "native_acceptance": "pending12-case gate and4 reader tests",
+    "scientific_Train_added": false,
+    "scientific_verdict": null
+  },
+  "new_actual_evaluation_dispatch": {
+    "control_commit": "5cdc6792e9fb03538077c4f7a0a040ec687d2794",
+    "request_sha256": "f55e194a44c9350803ac0123b3d649212edfaf446dbc191052d11fbc19ce3647",
+    "unit": "tl-Jump12-inhibition-ClassicRs-Both-retained-recognition-20261203-r2",
+    "state": "MainPID=1698785\nActiveState=active\nSubState=running\nInvocationID=aab58ae23fa5439f96d2ee2f15051805\n"
+  },
+  "retained_model_evaluation": "Jump12ClassicRsBothRecognition-20261203.json",
+  "actual_evaluation_status": "completed actual native import baseline8 Test8; NonSeparable silent at100; source invalid_observation preserved",
+  "preserved_evaluation_preparation_refusal": {
+    "job": "Jump12-inhibition-ClassicRs-Both-retained-recognition-20261203-r1",
+    "reason": "Windows-only cancel_file keyword refused before first Native; Linux run(controls) used by separate r2; no source or completed Train repeated"
+  },
+  "new_scientific_Train_job": "Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1",
+  "scientific_runtime_gate": "Jump12H1ScientificGateDeclaration-20261203.json",
+  "latest_actual_recognition": "ClassicRsNextSegScientificResult-20261203.json"
+}

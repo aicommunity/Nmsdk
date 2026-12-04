@@ -1,0 +1,1143 @@
+{
+  "kind": "timelearner_goal_progress",
+  "schema_version": 1,
+  "UTC": "2026-11-30T11:43:29.989758+00:00",
+  "previous_checkpoint": "GoalProgress-20261130-TwelveTests-RejectedWaves-Fleet.json",
+  "full_goal_active": true,
+  "full_goal_complete": false,
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "user_worktree_untouched": true,
+  "Cpp_algorithm_changed_this_cycle": false,
+  "Cpp_revision": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "matched_twelve_case_block_unchanged": {
+    "Train_closed": 12,
+    "full_data_audits": 12,
+    "confirmation_and_separate_frozen_Test": 12,
+    "exact_training_certificates": 0,
+    "independent_holdout": false
+  },
+  "Win14_four_Train_audits": {
+    "control": {
+      "commit": "ad4c26d8722bb074e2323215e11d20c2fea93616",
+      "request_sha256": "a79a1ca49a1fc400722d7793c7edf1077198016888e864871a1b2dcaec9c7802"
+    },
+    "terminal": {
+      "execution": "completed",
+      "cases": 4,
+      "result": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\result.json",
+        "sha256": "ecb0d6b40b182d4e7013dd3a3b84b0203456574a9cf7aa70c79344de371bcc89",
+        "size": 16156
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T11:23:57.959656+00:00",
+      "scientific_verdict": null
+    },
+    "full_primary_data_audits": 4,
+    "actual_models_projected": 4,
+    "previous_failed_pre_audit_field_lookup_preserved": true
+  },
+  "M40_Branch_geometry2_and_Classic_roundrobin_Train_audits": {
+    "control": {
+      "commit": "3e996dce7fa214c7827258963e259465d00d3831",
+      "request_sha256": "8a8e3be9ec7448f12a96e5191cb29cf27ba598c958a7bc23324428c49846566c"
+    },
+    "terminal": {
+      "execution": "completed",
+      "cases": 2,
+      "result": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\M40-geometry2-Branch-and-roundrobin-Classic-full-audit-Win8-20261130\\result.json",
+        "sha256": "db10995a4a0ebd215a3583d3da1e54ded33c6fd8d0e7d3e34ce0fc4cd635ab48",
+        "size": 8607
+      },
+      "receipt": {
+        "kind": "timelearner_actual_geometry2_Branch_and_roundrobin_Classic_audited_DATA",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c7/c73ed8c5769bd758d46c41ea58eab3948dfb77a1ffa67e586d96a1f2105a5fe7",
+          "sha256": "c73ed8c5769bd758d46c41ea58eab3948dfb77a1ffa67e586d96a1f2105a5fe7",
+          "bytes": 3458
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bd/bd0a9e40954b7cba8e7312a17c286b35517ec997645f0787c5a10a1b42d13059",
+          "sha256": "bd0a9e40954b7cba8e7312a17c286b35517ec997645f0787c5a10a1b42d13059",
+          "bytes": 161168
+        },
+        "members": 16,
+        "expanded_bytes": 9801606,
+        "cases": [
+          {
+            "source_job": "stockgen-ns-branch-geometry2-m40-20261130",
+            "source_execution": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-branch-geometry2-m40-20261130\\train\\native\\execution.json",
+              "sha256": "f5089c576b141962d910934d68fb9a8599be5016f654c7d4746001ba790d50af",
+              "size": 123112
+            },
+            "source_package": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-branch-geometry2-m40-20261130\\train\\native\\train_stopped_state.json",
+              "sha256": "ff3f967f5bd3ff60a33603dd55eaf4676da5e32154c000da51766bb2e17f294c",
+              "size": 125809684
+            },
+            "source_summary": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-branch-geometry2-m40-20261130\\train\\native\\train_stopped_summary.json",
+              "sha256": "f3f6d09652252ed94712ce77adcc756cfacd2fcd318821041ba796b72c613ff9",
+              "size": 84072
+            },
+            "source_native_job": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-branch-geometry2-m40-20261130\\train\\native\\job.json",
+              "sha256": "c4b7c11232fa208c3a6732d3f985d568082127bcbf0d668400f866156dc43ee5",
+              "size": 9544
+            },
+            "source_control": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\requests\\stockgen-ns-branch-geometry2-m40-20261130\\request.json",
+              "sha256": "0cfbe0071d00dc6956897976f77806cf802450451a87f3c18ac9ff999b2e2f1e",
+              "size": 1656
+            },
+            "source_runtime": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\requests\\stockgen-ns-branch-geometry2-m40-20261130\\runtime.json",
+              "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+              "size": 12633
+            },
+            "full_primary_data_audit": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\M40-geometry2-Branch-and-roundrobin-Classic-full-audit-Win8-20261130\\stockgen-ns-branch-geometry2-m40-20261130-full-audit.json",
+              "sha256": "45454ea2b849649092aebd18df5c3f03da6ec04bd1c5d7045c408ef0319d5417",
+              "size": 37165
+            },
+            "physical_DATA_projection": {
+              "kind": "timelearner_physical_DATA_projection",
+              "schema_version": 1,
+              "source": {
+                "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-branch-geometry2-m40-20261130\\train\\native\\train_stopped_state.json",
+                "sha256": "ff3f967f5bd3ff60a33603dd55eaf4676da5e32154c000da51766bb2e17f294c",
+                "size": 125809684
+              },
+              "output": {
+                "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\M40-geometry2-Branch-and-roundrobin-Classic-full-audit-Win8-20261130\\stockgen-ns-branch-geometry2-m40-20261130-solo-DATA.json",
+                "sha256": "ca59080cd5d6826a52e84eeb125c64ed381ed0896b8f2b390e3fbc368d56dc52",
+                "size": 7017382
+              },
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "schema_version": 8,
+                "state_kind": "diagnostic",
+                "sha256": "b9132a84347e9145a8b1f3ebf71204f12e383c450dad701d8a9159ac21b4c785",
+                "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917"
+              },
+              "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+              "physical_model_data_sha256": "63c78c627053a9b6ce819139e5ca02d03eeb863a771405a64d4648fdffb3491b",
+              "source_unchanged": true,
+              "source_history_retained_separately": true,
+              "source_training_evidence_checked": false,
+              "native_import_verified": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "scientific_verdict": null
+            },
+            "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+            "training_outcome": "invalid_observation",
+            "completed_boundary": false,
+            "native_execution_verified_by_this_data_reader": false,
+            "original_Linux_kernel_not_reobserved_from_Windows": true,
+            "actual_model_Test_pending": true,
+            "new_native_model_calls": 0,
+            "scientific_verdict": null
+          },
+          {
+            "source_job": "stockgen-ns-classic-roundrobin1-m40-20261130",
+            "source_execution": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-classic-roundrobin1-m40-20261130\\train\\native\\execution.json",
+              "sha256": "76c45d82e1cdcb8bb496eef9f0be120827a0a59f7889dd55fa5b6b1fb05ac53c",
+              "size": 407420
+            },
+            "source_package": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-classic-roundrobin1-m40-20261130\\train\\native\\train_stopped_state.json",
+              "sha256": "9570ff251a62e630c0fde5734105c8f65824277b5be140f56c5a616fe780baea",
+              "size": 427557608
+            },
+            "source_summary": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-classic-roundrobin1-m40-20261130\\train\\native\\train_stopped_summary.json",
+              "sha256": "9c27915c76b8dc0b3581973528b530f6d4afa174598c2051cdfe030ac50be62b",
+              "size": 1246201
+            },
+            "source_native_job": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-classic-roundrobin1-m40-20261130\\train\\native\\job.json",
+              "sha256": "424a51f3c74e4a861246dd850b6b005ceb99394c6f0f1368015f4208b5d150cc",
+              "size": 9843
+            },
+            "source_control": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\requests\\stockgen-ns-classic-roundrobin1-m40-20261130\\request.json",
+              "sha256": "f62d2cf1ef2b6278f9761a8c58c901b1d8e6bb5241fb966dcbd4b8e4814e615b",
+              "size": 1882
+            },
+            "source_runtime": {
+              "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\requests\\stockgen-ns-classic-roundrobin1-m40-20261130\\runtime.json",
+              "sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+              "size": 12633
+            },
+            "full_primary_data_audit": {
+              "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\M40-geometry2-Branch-and-roundrobin-Classic-full-audit-Win8-20261130\\stockgen-ns-classic-roundrobin1-m40-20261130-full-audit.json",
+              "sha256": "0430437bee84512f6f361244cf8f2e9d364fb25c9dcbd0d80b83538a35bcb6b4",
+              "size": 108856
+            },
+            "physical_DATA_projection": {
+              "kind": "timelearner_physical_DATA_projection",
+              "schema_version": 1,
+              "source": {
+                "path": "\\\\10.245.1.17\\disk4tb\\TimeLearnerRefactor\\readbacks\\stockgen-ns-classic-roundrobin1-m40-20261130\\train\\native\\train_stopped_state.json",
+                "sha256": "9570ff251a62e630c0fde5734105c8f65824277b5be140f56c5a616fe780baea",
+                "size": 427557608
+              },
+              "output": {
+                "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\M40-geometry2-Branch-and-roundrobin-Classic-full-audit-Win8-20261130\\stockgen-ns-classic-roundrobin1-m40-20261130-solo-DATA.json",
+                "sha256": "d6ccaa0cfe71a3c54e6ed8e00a6c21be3a8ed2f2e369e269e6860b4145e9dccc",
+                "size": 720784
+              },
+              "source_boundary": {
+                "kind": "timelearner_stopped_state",
+                "schema_version": 8,
+                "state_kind": "diagnostic",
+                "sha256": "3de98f2d295db7889e8bc70d53706377c656b5170e75febcf3fc34b2a660d256",
+                "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a"
+              },
+              "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+              "physical_model_data_sha256": "1ae0a76fbd670efbf171005a721617cbb868b4e1242ab2ad3e73639a7a2d7328",
+              "source_unchanged": true,
+              "source_history_retained_separately": true,
+              "source_training_evidence_checked": false,
+              "native_import_verified": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "scientific_verdict": null
+            },
+            "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+            "training_outcome": "budget_exhausted",
+            "completed_boundary": false,
+            "native_execution_verified_by_this_data_reader": false,
+            "original_Linux_kernel_not_reobserved_from_Windows": true,
+            "actual_model_Test_pending": true,
+            "new_native_model_calls": 0,
+            "scientific_verdict": null
+          }
+        ],
+        "full_Train_primary_not_in_this_bundle": true,
+        "full_original_Train_retained": true,
+        "new_native_model_calls": 0,
+        "actual_model_Test_pending": true,
+        "scientific_verdict": null
+      },
+      "friendly_record": {
+        "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-11-30\\M40-Branch-geometry2-and-Classic-roundrobin-audited-DATA-20261130.json",
+        "sha256": "b6cfa8dcbad86f88372d7c3585a7c082f50e2d106d064adc014edd5892b9e956",
+        "size": 9491
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T11:23:25.471572+00:00"
+    },
+    "full_primary_data_audits": 2,
+    "actual_models_projected": 2,
+    "full_original_Train_primary_archival_pending": true
+  },
+  "Classic_Ns_Gen_cap32_Win14_actual_Test": {
+    "control": {
+      "commit": "659c069f37fe1f7840801dceb3f3ca798cfec185",
+      "request_sha256": "c71b70df868efa81a391bd509c3a79dd5f8a0af0c4c80685acbc9b01f150cdae"
+    },
+    "source": {
+      "source_result": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Classic-cap32-result.json",
+        "sha256": "03f9e2cc94b88e6da457535b891d7685d66aa27e4e23d358f704530fa1c1ca19",
+        "size": 3671
+      },
+      "row": {
+        "case": {
+          "topology": "Classic",
+          "candidates": 32
+        },
+        "source_control": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32",
+        "source_job": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32\\train\\native\\job.json",
+          "sha256": "504ed13b2a1dd83c144709080ef946ece02774d6f62046ec4f059d657aff57a0",
+          "size": 9540
+        },
+        "source_execution": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32\\train\\native\\execution.json",
+          "sha256": "6107e8f2667154a5996d6a4db6c8bbdfeb1aeaf44417e6bc6ea72dbe23c378d9",
+          "size": 153028
+        },
+        "source_package": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32\\train\\native\\train_stopped_state.json",
+          "sha256": "2407a37ace9fd9174d8461498dddd9b8907e189b622b10e0cc762152ec34f18b",
+          "size": 174051351
+        },
+        "source_summary": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32\\train\\native\\train_stopped_summary.json",
+          "sha256": "d30fe462fdbafea062af7661d643ff2111f81c2489a17ba99b83a2b03aaa8452",
+          "size": 103065
+        },
+        "source_runtime": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-sdk-tl0d-closed-audit-20261130\\Console-runtime.json",
+          "sha256": "4d0e93cfe94f70dcad614f681c50bf65de6b0a36119a90053096ff2da7602f38",
+          "size": 20890
+        },
+        "full_primary_data_audit": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Classic-cap32-full-audit.json",
+          "sha256": "261c8150d5f03405b1f2a1baa8f582b0508151cd4c565bff6f2ae1e940afe7c8",
+          "size": 43796
+        },
+        "original_native_kernel_owners_observed_closed": true,
+        "data_only_audit_does_not_reattest_native_execution": true,
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263",
+        "physical_DATA_projection": {
+          "kind": "timelearner_physical_DATA_projection",
+          "schema_version": 1,
+          "source": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-classic-cap32\\train\\native\\train_stopped_state.json",
+            "sha256": "2407a37ace9fd9174d8461498dddd9b8907e189b622b10e0cc762152ec34f18b",
+            "size": 174051351
+          },
+          "output": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Classic-cap32-solo-DATA.json",
+            "sha256": "14fcf05d296bfedbd0e69568721213ec0a7ddc66d283ed26bdcd356b57b38110",
+            "size": 2123455
+          },
+          "source_boundary": {
+            "kind": "timelearner_stopped_state",
+            "schema_version": 8,
+            "state_kind": "diagnostic",
+            "sha256": "62dda1aaa7638a39b52f4cfc03bdac5a80d36d09032cc614cd58aba0638db25a",
+            "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263"
+          },
+          "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263",
+          "physical_model_data_sha256": "955575dbd8833b52de2dad09c40fe6da163ea186e88aa212aa30709e3c33c17a",
+          "source_unchanged": true,
+          "source_history_retained_separately": true,
+          "source_training_evidence_checked": false,
+          "native_import_verified": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        },
+        "source_Train_unchanged": true,
+        "new_native_model_calls": 0,
+        "actual_model_Test_pending": true,
+        "scientific_verdict": null
+      },
+      "runtime": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-sdk-tl0d-closed-audit-20261130\\Console-runtime.json",
+        "sha256": "4d0e93cfe94f70dcad614f681c50bf65de6b0a36119a90053096ff2da7602f38",
+        "size": 20890
+      },
+      "owner_files": [
+        "C:\\Projects\\TimeLearnerWorker\\controls\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\owner.json",
+        "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2\\owner.json"
+      ]
+    },
+    "terminal": {
+      "execution": "completed",
+      "stages": [
+        {
+          "phase": "conversion",
+          "job_id": "classic-nsgen-cap32-win14-actual-test-20261130-conversion",
+          "terminal": {
+            "native_process_completed": true,
+            "physical_roundtrip_verified": true,
+            "portable_model_audit": {
+              "kind": "physical_model_data_audit",
+              "schema_version": 1,
+              "data_only": true,
+              "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263",
+              "pattern_size": 4,
+              "branch": false,
+              "frequency_hz": 2000.0,
+              "threshold_path": "$.LTZone",
+              "threshold_classes": [
+                "NPulseLTZoneThreshold"
+              ],
+              "effective_threshold": 100.0,
+              "source_training_evidence_checked": false,
+              "native_import_verified": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "evaluation_verdict": null,
+              "explicit_conversion_data": true,
+              "native_conversion_verified": false
+            },
+            "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263",
+            "model_sha256": "465673dfeac1dac203fb4ed915c0871a00d585b580cfdaa434d5c22e212cdd80",
+            "source_package_sha256": "62dda1aaa7638a39b52f4cfc03bdac5a80d36d09032cc614cd58aba0638db25a",
+            "source_evidence_included": false,
+            "explicit_conversion": true,
+            "explicit_threshold_candidate": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "original_execution_reclassified": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "phase": "baseline",
+          "job_id": "classic-nsgen-cap32-win14-actual-test-20261130-baseline",
+          "terminal": {
+            "kind": "timelearner_initial_windows_physical_evaluation",
+            "schema_version": 1,
+            "execution": "completed",
+            "validity": "valid",
+            "native_execution_verified": true,
+            "frozen_model_verified": true,
+            "replay_equality_claimed": false,
+            "model_revision": "35d849faa2aaea5d2620f0fd59d9934c77760b7fde0dd49d3284539f69f68263",
+            "source_model_data_sha256": "465673dfeac1dac203fb4ed915c0871a00d585b580cfdaa434d5c22e212cdd80",
+            "threshold": 100.0,
+            "counts": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 1,
+              "TN": 7,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.875,
+              "target_hit_rate": 0.0,
+              "foil_response_rate": 0.0
+            },
+            "complete_observations": 8,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-baseline\\native\\execution.json",
+              "sha256": "c324889dfa99764485c8137d4e9ced39a446c4f7215adb18dc07533dd46cc1e6",
+              "size": 3347
+            },
+            "source_training_outcome_unchanged": true,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "phase": "threshold",
+          "job_id": "classic-nsgen-cap32-win14-actual-test-20261130-threshold",
+          "terminal": {
+            "native_process_completed": true,
+            "physical_roundtrip_verified": true,
+            "portable_model_audit": {
+              "kind": "physical_model_data_audit",
+              "schema_version": 1,
+              "data_only": true,
+              "model_revision": "b6739683cbb5be38081afaadbe71645e2a448aec4ef355cd4782c71c70b056ca",
+              "pattern_size": 4,
+              "branch": false,
+              "frequency_hz": 2000.0,
+              "threshold_path": "$.LTZone",
+              "threshold_classes": [
+                "NPulseLTZoneThreshold"
+              ],
+              "effective_threshold": 0.012765548843211696,
+              "source_training_evidence_checked": false,
+              "native_import_verified": false,
+              "training_certificate_transferred": false,
+              "calibration_confirmed": false,
+              "evaluation_verdict": null,
+              "explicit_conversion_data": false,
+              "native_conversion_verified": false,
+              "explicit_threshold_candidate_data": true,
+              "native_threshold_candidate_verified": false
+            },
+            "model_revision": "b6739683cbb5be38081afaadbe71645e2a448aec4ef355cd4782c71c70b056ca",
+            "model_sha256": "0a86029de183807ed53175cc8f2a2ef73300380aa448523eff532943abf0860c",
+            "source_package_sha256": "62dda1aaa7638a39b52f4cfc03bdac5a80d36d09032cc614cd58aba0638db25a",
+            "source_evidence_included": false,
+            "explicit_conversion": false,
+            "explicit_threshold_candidate": true,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "original_execution_reclassified": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "phase": "confirmation",
+          "job_id": "classic-nsgen-cap32-win14-actual-test-20261130-confirmation",
+          "terminal": {
+            "kind": "timelearner_initial_windows_physical_evaluation",
+            "schema_version": 1,
+            "execution": "completed",
+            "validity": "valid",
+            "native_execution_verified": true,
+            "frozen_model_verified": true,
+            "replay_equality_claimed": false,
+            "model_revision": "b6739683cbb5be38081afaadbe71645e2a448aec4ef355cd4782c71c70b056ca",
+            "source_model_data_sha256": "0a86029de183807ed53175cc8f2a2ef73300380aa448523eff532943abf0860c",
+            "threshold": 0.012765548843211696,
+            "counts": {
+              "TP": 1,
+              "FP": 4,
+              "FN": 0,
+              "TN": 3,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.5,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.5714285714285714
+            },
+            "complete_observations": 8,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\execution.json",
+              "sha256": "848284629ffffd3ff91a5f4d25f99712d152c7f0b1dafb865f1a26c946bee0d6",
+              "size": 3351
+            },
+            "source_training_outcome_unchanged": true,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "scientific_verdict": null
+          }
+        },
+        {
+          "phase": "frozen-test",
+          "job_id": "classic-nsgen-cap32-win14-actual-test-20261130-frozen-test",
+          "terminal": {
+            "kind": "timelearner_initial_windows_physical_evaluation",
+            "schema_version": 1,
+            "execution": "completed",
+            "validity": "valid",
+            "native_execution_verified": true,
+            "frozen_model_verified": true,
+            "replay_equality_claimed": false,
+            "model_revision": "b6739683cbb5be38081afaadbe71645e2a448aec4ef355cd4782c71c70b056ca",
+            "source_model_data_sha256": "0a86029de183807ed53175cc8f2a2ef73300380aa448523eff532943abf0860c",
+            "threshold": 0.012765548843211696,
+            "counts": {
+              "TP": 1,
+              "FP": 4,
+              "FN": 0,
+              "TN": 3,
+              "targets": 1,
+              "foils": 7,
+              "target_trials_with_outside_spikes": 0,
+              "accuracy": 0.5,
+              "target_hit_rate": 1.0,
+              "foil_response_rate": 0.5714285714285714
+            },
+            "complete_observations": 8,
+            "native_execution": {
+              "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\execution.json",
+              "sha256": "063fe21a22f4f6f17c310d99743a4c909e38cd994c90b7c244ce64daa3e0b56d",
+              "size": 3350
+            },
+            "source_training_outcome_unchanged": true,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "scientific_verdict": null
+          }
+        }
+      ],
+      "proposal_status": "candidate",
+      "source_Train_outcome": "invalid_observation",
+      "source_completed_boundary": false,
+      "new_Train": false,
+      "calibration_protocol": "historical_same_matrix",
+      "evaluation_role": "diagnostic_stopped_Train",
+      "independent_holdout": false,
+      "training_certificate_transferred": false,
+      "complete_primary_archival_pending": true,
+      "scientific_verdict": null,
+      "UTC": "2026-11-30T11:36:28.444154+00:00"
+    },
+    "source_Train_outcome": "invalid_observation",
+    "protocol": "historical_same_matrix",
+    "independent_holdout": false,
+    "spike_timing_review_pending": false,
+    "full_primary_archival_and_all8_figures_pending": true,
+    "dispatch_registration_did_not_count_later_native_calls": true,
+    "actual_data_audit_and_timing": {
+      "confirmation": {
+        "counts": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.5714285714285714
+        },
+        "target_timing": [
+          {
+            "trial_id": "classic-nsgen-cap32-win14-actual-test-20261130-confirmation/trial-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "declared_classification": "TP",
+            "first_actual_input": 0.01,
+            "last_actual_input": 0.49,
+            "native_spike_times": [
+              0.503
+            ],
+            "spike_times_from_last_input": [
+              0.013000000000000012
+            ],
+            "spikes_before_last_input": [],
+            "spikes_at_or_after_last_input": [
+              0.503
+            ],
+            "before_last_input_count": 0,
+            "at_or_after_last_input_count": 1,
+            "timing_verdict": null
+          }
+        ],
+        "source_files": [
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\job.json",
+            "sha256": "153e3a3460a46385c30978df8665f6683b7fccdaf5b042c7b0231dfd40a63fa1",
+            "size": 9407756
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\execution.json",
+            "sha256": "848284629ffffd3ff91a5f4d25f99712d152c7f0b1dafb865f1a26c946bee0d6",
+            "size": 3351
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\evaluation.json",
+            "sha256": "d6715addd7d8ef39eb9b333088e9fc316e2d9bda5574bfe7aaa5388b680b0092",
+            "size": 4360
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-0.json",
+            "sha256": "d53544bbe3ad5fd4ab7df9429d5c28ebad95ec83c83f2f0748bf58914dda81e4",
+            "size": 1833686
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-1.json",
+            "sha256": "1221b40dfe43082419107444d493c5cb798ebe4849c94dda843f66fb1b11deb5",
+            "size": 1758113
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-2.json",
+            "sha256": "0b43d5b6c9aabcf99163a2cd18352fd441930b685ea3871c37a9b8248589ec64",
+            "size": 1758046
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-3.json",
+            "sha256": "ab672a8151afdef3b7e98b3b9720dee50f6a09547823978e61c92119a4e93e94",
+            "size": 1758083
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-4.json",
+            "sha256": "c42dcd1a2fe905162f3db1d1720c5f10af19e3c302d230e03547938658df507e",
+            "size": 1887590
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-5.json",
+            "sha256": "fea88100cb8bae89c2285195bbdda2fa9f3c6bdb3752c69875379d3d3570de16",
+            "size": 1840895
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-6.json",
+            "sha256": "0c208696895b48b18966c07396c5804c7fcd10207c257a96761dc451af3348c0",
+            "size": 1890612
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-confirmation\\native\\trial-7.json",
+            "sha256": "ff01c0becaa751f45e5077f3c2304e1048e0d7464af2a9be19b4fc04f73bc505",
+            "size": 1845340
+          }
+        ],
+        "files_unchanged": true
+      },
+      "frozen-test": {
+        "counts": {
+          "TP": 1,
+          "FP": 4,
+          "FN": 0,
+          "TN": 3,
+          "targets": 1,
+          "foils": 7,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 1.0,
+          "foil_response_rate": 0.5714285714285714
+        },
+        "target_timing": [
+          {
+            "trial_id": "classic-nsgen-cap32-win14-actual-test-20261130-frozen-test/trial-0",
+            "sample_id": "phasea-row-0",
+            "label": "target",
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "declared_classification": "TP",
+            "first_actual_input": 0.01,
+            "last_actual_input": 0.49,
+            "native_spike_times": [
+              0.503
+            ],
+            "spike_times_from_last_input": [
+              0.013000000000000012
+            ],
+            "spikes_before_last_input": [],
+            "spikes_at_or_after_last_input": [
+              0.503
+            ],
+            "before_last_input_count": 0,
+            "at_or_after_last_input_count": 1,
+            "timing_verdict": null
+          }
+        ],
+        "source_files": [
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\job.json",
+            "sha256": "9d6e2d30624f00383dd25566295f5932d0558faf816d4be68d9d65f23442b367",
+            "size": 9407739
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\execution.json",
+            "sha256": "063fe21a22f4f6f17c310d99743a4c909e38cd994c90b7c244ce64daa3e0b56d",
+            "size": 3350
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\evaluation.json",
+            "sha256": "94cfb9565a6ecf77546450b8d057c42a44508d7e7b518ffa459e2588b2d08181",
+            "size": 4351
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-0.json",
+            "sha256": "76912d69c2cf6d05aba29ca08afb2ced981b04d17ac2953f8d43c7dbfb51a5fb",
+            "size": 1833684
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-1.json",
+            "sha256": "030b7183c6ae908cde05986baf25bbeced63ab617fef899c310617609c6bddaa",
+            "size": 1758111
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-2.json",
+            "sha256": "c8c90d1cfab2016f940c0fd737b53a25873c730ac5b08c2344efc50e871e11db",
+            "size": 1758044
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-3.json",
+            "sha256": "dc89ca466ae0a52d80a20f1737f45eec8570bf24d97ebebadbabe5d03a5a212e",
+            "size": 1758081
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-4.json",
+            "sha256": "5c753cf6084f7c3a0bad3454858d2e31f8432a532ef514c424148321e902f3ff",
+            "size": 1887588
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-5.json",
+            "sha256": "a31e5d5a62f04c4caf3e4f68bfdd37fde90c04fe425a27af0f846a1a2aa4d36d",
+            "size": 1840893
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-6.json",
+            "sha256": "30cacdc257e7530c0ef539f20be2a27173a614c0fa455dba2b1287e7e1ba2c12",
+            "size": 1890610
+          },
+          {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\classic-nsgen-cap32-win14-actual-test-20261130-frozen-test\\native\\trial-7.json",
+            "sha256": "e5d53cd687e6d76e543742e306e0654857e4f2cb8ca1f2c4f1848b508357cbae",
+            "size": 1845338
+          }
+        ],
+        "files_unchanged": true
+      }
+    },
+    "target_spike_after_last_input_seconds": [
+      0.013000000000000012
+    ],
+    "all_four_impulses_necessary_not_yet_proven": true
+  },
+  "Branch_Ns_Gen_cap32_Win14_actual_Test": {
+    "control": {
+      "commit": "f7ee795a63cca4fe2a4d9257d7abea57706ba9fa",
+      "request_sha256": "2a85c5c9e2b34e0d0df87f2cad133ce35f3fbba3fa48765b17e8db07a36283b8"
+    },
+    "dispatch": {
+      "control_commit": "f7ee795a63cca4fe2a4d9257d7abea57706ba9fa",
+      "request_sha256": "2a85c5c9e2b34e0d0df87f2cad133ce35f3fbba3fa48765b17e8db07a36283b8",
+      "Task": "TimeLearner-branch-nsgen-cap32-win14-actual-test-20261130",
+      "Task_mode": "InteractiveToken=3/Highest=1",
+      "Task_registration_output": "4",
+      "new_Train": false,
+      "native_Test_scheduled": true
+    },
+    "source": {
+      "source_result": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Branch-cap32-result.json",
+        "sha256": "fb06661c56e789b9159ebf40bb5c3d2a02766657f4fb4b19c9961d6d92d1ff49",
+        "size": 3662
+      },
+      "row": {
+        "case": {
+          "topology": "Branch",
+          "candidates": 32
+        },
+        "source_control": "C:\\Projects\\TimeLearnerWorker\\controls\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32",
+        "source_job": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32\\train\\native\\job.json",
+          "sha256": "d255e30fc01280e12084d4bb70a8c802ce111c3079f0bd530533c5a416bdb2a3",
+          "size": 9487
+        },
+        "source_execution": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32\\train\\native\\execution.json",
+          "sha256": "2b70f2520a65482c3d3eb361b4e79f49f28f3ade7f16a92805e893a51fea8a56",
+          "size": 302627
+        },
+        "source_package": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32\\train\\native\\train_stopped_state.json",
+          "sha256": "ddec4b315bd54931259c1ed4a5bda793fcdc58391d6694f984c00b32f104e21f",
+          "size": 221475452
+        },
+        "source_summary": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32\\train\\native\\train_stopped_summary.json",
+          "sha256": "d268ef85b114637239887358a0be2c90ef659f13556cdf08db89bca6ce5bbece",
+          "size": 131609
+        },
+        "source_runtime": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-sdk-tl0d-closed-audit-20261130\\Console-runtime.json",
+          "sha256": "4d0e93cfe94f70dcad614f681c50bf65de6b0a36119a90053096ff2da7602f38",
+          "size": 20890
+        },
+        "full_primary_data_audit": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Branch-cap32-full-audit.json",
+          "sha256": "8d18ee8f6433a2d4005788c0841db275c2beb603a206ad57d5bbfbc568524d03",
+          "size": 80598
+        },
+        "original_native_kernel_owners_observed_closed": true,
+        "data_only_audit_does_not_reattest_native_execution": true,
+        "training_outcome": "invalid_observation",
+        "completed_boundary": false,
+        "model_revision": "13dece6cc4ce781338f8678542046df74cdc5576836addcaf8f1cc6baffd65a6",
+        "physical_DATA_projection": {
+          "kind": "timelearner_physical_DATA_projection",
+          "schema_version": 1,
+          "source": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2-branch-cap32\\train\\native\\train_stopped_state.json",
+            "sha256": "ddec4b315bd54931259c1ed4a5bda793fcdc58391d6694f984c00b32f104e21f",
+            "size": 221475452
+          },
+          "output": {
+            "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\Branch-cap32-solo-DATA.json",
+            "sha256": "c62ee2459a2bb782ae80664df3c521aa74467da9be92f98431cf1d8e7d96b36a",
+            "size": 7051138
+          },
+          "source_boundary": {
+            "kind": "timelearner_stopped_state",
+            "schema_version": 8,
+            "state_kind": "diagnostic",
+            "sha256": "7fd7154183619f250d8eed19f71ad66ebdb4ee92b2c86849420d5177f0011311",
+            "model_revision": "13dece6cc4ce781338f8678542046df74cdc5576836addcaf8f1cc6baffd65a6"
+          },
+          "model_revision": "13dece6cc4ce781338f8678542046df74cdc5576836addcaf8f1cc6baffd65a6",
+          "physical_model_data_sha256": "d00e5395ee319d2204efa2d0c949d10410e6995d5143b036c415c9216da4e0ac",
+          "source_unchanged": true,
+          "source_history_retained_separately": true,
+          "source_training_evidence_checked": false,
+          "native_import_verified": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "scientific_verdict": null
+        },
+        "source_Train_unchanged": true,
+        "new_native_model_calls": 0,
+        "actual_model_Test_pending": true,
+        "scientific_verdict": null
+      },
+      "runtime": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-sdk-tl0d-closed-audit-20261130\\Console-runtime.json",
+        "sha256": "4d0e93cfe94f70dcad614f681c50bf65de6b0a36119a90053096ff2da7602f38",
+        "size": 20890
+      },
+      "owner_files": [
+        "C:\\Projects\\TimeLearnerWorker\\controls\\Win14-NsGen-cap8-cap32-four-full-Train-audits-20261130-r2\\owner.json",
+        "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-nsgen-platform-and-cap32-20261130-r2\\owner.json",
+        "C:\\Projects\\TimeLearnerWorker\\controls\\classic-nsgen-cap32-win14-actual-test-20261130\\owner.json"
+      ]
+    },
+    "status": "native_model_process_observed_live_in_last_fleet",
+    "new_Train": false
+  },
+  "Branch_Ns_Gen_geometry2_Win8_actual_Test": {
+    "control": {
+      "commit": "2170fce2863271f1e20d443fb309349084931570",
+      "request_sha256": "d8d7d368615388cebd005ad700b7083ea3602ca23284c876c03bdaa434068e4c"
+    },
+    "last_phase_snapshot": {
+      "owner.json": {
+        "pid": 13900,
+        "executable": "C:\\Python313\\python.exe",
+        "creation_filetime": "134405117879537398"
+      },
+      "conversion-closed.json": {
+        "phase": "conversion",
+        "job_id": "branch-nsgen-geometry2-win8-actual-test-20261130-conversion",
+        "terminal": {
+          "native_process_completed": true,
+          "physical_roundtrip_verified": true,
+          "portable_model_audit": {
+            "kind": "physical_model_data_audit",
+            "schema_version": 1,
+            "data_only": true,
+            "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+            "pattern_size": 4,
+            "branch": true,
+            "frequency_hz": 2000.0,
+            "threshold_path": "$.LTZone",
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "effective_threshold": 100.0,
+            "source_training_evidence_checked": false,
+            "native_import_verified": false,
+            "training_certificate_transferred": false,
+            "calibration_confirmed": false,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": true,
+            "native_conversion_verified": false
+          },
+          "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+          "model_sha256": "e29cd195c7b0d4d5522dab116f8391a768ff4eb613cd0d7e78c054bb9f768ee8",
+          "source_package_sha256": "b9132a84347e9145a8b1f3ebf71204f12e383c450dad701d8a9159ac21b4c785",
+          "source_evidence_included": false,
+          "explicit_conversion": true,
+          "explicit_threshold_candidate": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "original_execution_reclassified": false,
+          "scientific_verdict": null
+        }
+      }
+    },
+    "status": "native_model_process_observed_live_in_last_fleet",
+    "new_Train": false,
+    "dispatch_registration_did_not_count_later_native_calls": true
+  },
+  "Jump12_same_runtime_baseline_geometry2_audits": {
+    "control": {
+      "commit": "70ff3fbc2da6458e236707520189a5c84dad9f7d",
+      "request_sha256": "3b9184be389e231d5a2cde0a5b388d87f45d3847806215e31df47f95432b6aa6"
+    },
+    "last_readback": {
+      "owner.json": {
+        "pid": 691497,
+        "start_ticks": "667390090",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+        "unit": "timelearner-Jump12-ClassicNs-baseline-geometry2-pair-full-audit-20261130"
+      }
+    },
+    "status": "live_controller_observed_in_last_fleet",
+    "minimum_free_GiB": 32,
+    "new_Train": false
+  },
+  "six_original_Ns_archive_replay": {
+    "control": {
+      "commit": "bf5ab2859a010fd821b3bad662e672ed55bec5ac",
+      "request_sha256": "7067e9f55dc11ee7340f154e85ef1e5fbf2768ee185442a23109022bfbac7d94"
+    },
+    "last_readback": {
+      "owner.json": {
+        "pid": 3069480,
+        "start_ticks": "303463550",
+        "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+        "unit": "timelearner-M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130"
+      },
+      "rejected-waveform-publication-recovery.json": {
+        "execution": "completed",
+        "original_producer_failure_retained": true,
+        "figures_recalculated": false,
+        "new_model_calls": 0,
+        "source_and_figure_bytes_reverified": true,
+        "original_unit": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "ActiveState": "failed"
+        },
+        "catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Ns-Gen-rejected-basin-waveforms-20261130.json",
+          "sha256": "e9a73e3c8b67b1eaa43eed86029b61d90f75c0c4d3b9f1d73f9ef22aa5cdd638",
+          "size": 1207
+        },
+        "receipt": {
+          "kind": "timelearner_Ns_Gen_rejected_basin_waveform_exhibits",
+          "schema_version": 1,
+          "bundle": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/e1/e1df2b2f89afec82fd740c142c326ac487c25e7c910c2d1a92ea83097f38ff27",
+            "sha256": "e1df2b2f89afec82fd740c142c326ac487c25e7c910c2d1a92ea83097f38ff27",
+            "bytes": 17497
+          },
+          "primary": {
+            "kind": "nmsdk_structtrain_external_object",
+            "schema_version": 1,
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "object": "objects/sha256/c9/c9830320daa4a1be7d9568c61a1e9511486da5272fdbda725fa3b4aab9522e6e",
+            "sha256": "c9830320daa4a1be7d9568c61a1e9511486da5272fdbda725fa3b4aab9522e6e",
+            "bytes": 26678704
+          },
+          "members": 85,
+          "expanded_bytes": 394904008,
+          "source_jobs": [
+            "stockgen-ns-classic-m40-20261130",
+            "stockgen-ns-branch-m40-20261130"
+          ],
+          "rejections": 9,
+          "figures": 9,
+          "source_complete_Train_packages_not_duplicated": true,
+          "new_native_model_calls": 0,
+          "original_classifications_unchanged": true,
+          "independent_restore_pending": true,
+          "scientific_verdict": null
+        },
+        "old_cache_reservation_recovery_pending": true,
+        "scientific_verdict": null
+      }
+    },
+    "status": "live_controller_observed_in_last_fleet",
+    "new_Train": false
+  },
+  "fleet": {
+    "UTC": "2026-11-30T11:42:20.576756+00:00",
+    "priority": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "workers": [
+      {
+        "name": "Elder",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 20.465686274509803,
+        "free_disk_bytes": 3917086720,
+        "free_RAM_bytes": 28801929216,
+        "live_controllers": [
+          {
+            "directory": "/home/user/timelearner-refactor/readbacks/Elder-quota-Classic-Rs-pair-actual-recognition-20261130-r4",
+            "pid": 1094542
+          }
+        ],
+        "disk_floor_satisfied": false
+      },
+      {
+        "name": "M40",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 11.356209150326798,
+        "free_disk_bytes": 21435314176,
+        "free_RAM_bytes": 42953859072,
+        "live_controllers": [],
+        "disk_floor_satisfied": true
+      },
+      {
+        "name": "Win14",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 19.001256281407034,
+        "free_disk_bytes": 878834753536,
+        "free_RAM_bytes": 16294604800,
+        "live_controllers": [
+          {
+            "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\branch-nsgen-cap32-win14-actual-test-20261130",
+            "pid": 21852
+          }
+        ],
+        "disk_floor_satisfied": true
+      },
+      {
+        "name": "Win8",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "build_processes": 0,
+        "cpu_percent": 18.693693693693692,
+        "free_disk_bytes": 462037917696,
+        "free_RAM_bytes": 23679987712,
+        "live_controllers": [
+          {
+            "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\branch-nsgen-geometry2-win8-actual-test-20261130",
+            "pid": 13900
+          }
+        ],
+        "disk_floor_satisfied": true
+      },
+      {
+        "name": "Jump12",
+        "activity": "live_controller_or_analysis",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 9.54991344489325,
+        "free_disk_bytes": 125937205248,
+        "free_RAM_bytes": 35285565440,
+        "live_controllers": [
+          {
+            "directory": "/home/user/Nmsdk-experiments/readbacks/Jump12-ClassicNs-baseline-geometry2-pair-full-audit-20261130",
+            "pid": 691497
+          }
+        ],
+        "disk_floor_satisfied": true
+      },
+      {
+        "name": "Worker4",
+        "activity": "live_controller_or_analysis",
+        "native_processes": 0,
+        "build_processes": 0,
+        "cpu_percent": 40.04914004914005,
+        "free_disk_bytes": 177967747072,
+        "free_RAM_bytes": 16545894400,
+        "live_controllers": [
+          {
+            "directory": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130",
+            "pid": 3069480
+          }
+        ],
+        "disk_floor_satisfied": true
+      }
+    ],
+    "poll_interval_active_minutes": [
+      10,
+      15
+    ],
+    "live_process_observation_not_an_SDK_admission_or_reservation": true
+  },
+  "remaining_next": [
+    "Archive and render all8 Classic cap32 Test responses; test cap8 on the same runtime and frozen pulse-dependence controls",
+    "Finish Branch cap32 and Branch geometry2 actual Tests; compare only matched runtimes",
+    "Finish same-runtime Jump12 pair data audits and actual Tests",
+    "Finish independent six Ns primary and shared-SDK byte closure",
+    "Review remaining five rejected waveform exhibits",
+    "Close the complete stages1–12 scope, legacy/historical replay and mandatory mode matrix; update DOCX v6 without replacing experiments"
+  ]
+}

@@ -2,7 +2,9 @@
 
 Schemas1/2 retain path and quantity contracts. Explicit schema3 additionally
 registers managed-unit launch intents before submission and checks their graph
-before release/recovery. Expiry never releases resources automatically. This
+before release/recovery. Schema4 binds a disk-only budget to an explicit volume
+while keeping its SQLite database on the worker's local filesystem. Expiry
+never releases resources automatically. This
 is resource ownership evidence, not training or scientific acceptance.
 """
 from contextlib import contextmanager
@@ -34,11 +36,11 @@ def _ttl(value):
     return value
 
 
-def _quantities(value, *, capacity=False, managed_units=False):
-    fields = {'slots', 'memory_bytes', 'disk_bytes'} | ({'tasks'} if managed_units else set())
+def _quantities(value, *, capacity=False, managed_units=False, disk_only=False):
+    fields = {'disk_bytes'} if disk_only else {'slots', 'memory_bytes', 'disk_bytes'} | ({'tasks'} if managed_units else set())
     _require(type(value) is dict and set(value) == fields and
              all(type(v) is int and 0 <= v <= 2**63-1 for v in value.values()) and
-             value['slots'] > 0 and (not capacity or all(v > 0 for v in value.values())),
+             (disk_only or value['slots'] > 0) and (not capacity or all(v > 0 for v in value.values())),
              'invalid_reservation_capacity' if capacity else 'invalid_reservation_demands')
     return dict(value)
 
@@ -154,23 +156,39 @@ class Reservations:
             metadata = dict(connection.execute('SELECT key,value FROM metadata'))
             tables = dict(connection.execute("SELECT name,sql FROM sqlite_master WHERE type='table'"))
             schema = metadata.get('schema_version')
-            _require(schema in ('1', '2', '3') and metadata.get('worker_host') == socket.gethostname(),
+            _require(schema in ('1', '2', '3', '4') and metadata.get('worker_host') == socket.gethostname(),
                      'reservation_ledger_schema_or_worker_changed')
             _require(managed_units == (schema == '3'), 'reservation_existing_managed_policy_mismatch')
             capacity = None
+            disk_root = None
             expected = {'schema_version', 'worker_host'}
             if schema != '1':
                 expected |= {'capacity', 'disk_device'}
                 try:
-                    capacity = _quantities(json.loads(metadata.get('capacity', 'null')), capacity=True, managed_units=managed_units)
+                    capacity = _quantities(json.loads(metadata.get('capacity', 'null')), capacity=True,
+                                           managed_units=managed_units, disk_only=schema == '4')
                 except (ValueError, TypeError) as error:
                     raise ReservationError('reservation_invalid_persisted_capacity') from error
-                _require(metadata.get('disk_device') == str(path.parent.stat().st_dev), 'reservation_database_filesystem_changed')
+                if schema == '4':
+                    expected |= {'disk_root', 'database_device'}
+                    _require(metadata.get('database_device') == str(path.parent.stat().st_dev),
+                             'reservation_database_filesystem_changed')
+                    disk_root = metadata.get('disk_root')
+                    _require(type(disk_root) is str and Path(disk_root).is_absolute(),
+                             'reservation_external_disk_root_required')
+                    volume = Path(disk_root)
+                    _require(volume.is_dir() and volume.resolve(strict=True) == volume and
+                             not any(p.is_symlink() for p in (volume,*volume.parents)),
+                             'reservation_external_disk_root_alias')
+                    _require(metadata.get('disk_device') == str(volume.stat().st_dev),
+                             'reservation_budget_filesystem_changed')
+                else:
+                    _require(metadata.get('disk_device') == str(path.parent.stat().st_dev), 'reservation_database_filesystem_changed')
             _require(set(metadata) == expected, 'reservation_existing_metadata_keys_changed')
             for name, sql in _ledger_tables(quantities=capacity is not None, managed_units=managed_units).items():
                 _require(name in tables and _normalized_sql(tables[name]) == _normalized_sql(sql), 'reservation_existing_table_schema_changed')
             registry = cls.__new__(cls)
-            registry._set_policy(requested, capacity=capacity, managed_units=managed_units)
+            registry._set_policy(requested, capacity=capacity, managed_units=managed_units, disk_root=disk_root)
             registry._existing_only = True;registry._initialized = True
             yield registry, connection
         except sqlite3.Error as error:
@@ -212,9 +230,43 @@ class Reservations:
     def capacity(self):
         return dict(self._capacity) if self._capacity is not None else None
 
-    def __init__(self, database, *, capacity=None, managed_units=False):
+    def resize_idle_capacity(self, expected_capacity, capacity, *, reason):
+        """Change an idle schema2 ledger atomically, retaining its identity.
+
+        Every held lease blocks the change, including expired/dead owners.
+        Callers must also verify closure of their recorded process groups.
+        Existing clients with the former policy fail closed on their next
+        transaction; open_existing clients read the new policy unchanged.
+        No lease, deadline, resource path or recovery rule is modified.
+        """
+        _require(self.schema == '2', 'reservation_capacity_resize_requires_schema2')
+        expected = _quantities(expected_capacity, capacity=True)
+        updated = _quantities(capacity, capacity=True)
+        _require(expected == self.capacity, 'reservation_capacity_resize_expected_mismatch')
+        _require(updated != expected, 'reservation_capacity_resize_no_change')
+        _require(type(reason) is str and 1 <= len(reason) <= 4096 and
+                 not any(ord(c) < 32 for c in reason), 'reservation_capacity_resize_reason')
+        record = dict(kind='timelearner_idle_capacity_change', schema_version=1,
+                      before=expected, after=updated, reason=reason,
+                      owner=_identity(), recorded=time.time(),
+                      held_leases=0, scientific_verdict=None)
+        encoded = _json(updated)
+        with self._transaction() as connection:
+            _require(connection.execute("SELECT 1 FROM leases WHERE state='held' LIMIT 1").fetchone() is None,
+                     'reservation_capacity_resize_requires_idle')
+            connection.execute('CREATE TABLE IF NOT EXISTS capacity_changes ('
+                               'sequence INTEGER PRIMARY KEY, record TEXT NOT NULL)')
+            connection.execute('INSERT INTO capacity_changes(record) VALUES (?)', (_json(record),))
+            cursor = connection.execute('UPDATE metadata SET value=? WHERE key=? AND value=?',
+                                        (encoded, 'capacity', _json(expected)))
+            _require(cursor.rowcount == 1, 'reservation_capacity_resize_expected_mismatch')
+        self._capacity = updated
+        self.metadata['capacity'] = encoded
+        return record
+
+    def __init__(self, database, *, capacity=None, managed_units=False, disk_root=None):
         _identity()  # Reject unsupported workers before creating any ledger files.
-        self._set_policy(database, capacity=capacity, managed_units=managed_units)
+        self._set_policy(database, capacity=capacity, managed_units=managed_units, disk_root=disk_root)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._existing_only = False
         self._initialized = False
@@ -230,7 +282,7 @@ class Reservations:
                 connection.execute(tables['managed_unit_intents'])
         self._initialized = True
 
-    def _set_policy(self, database, *, capacity, managed_units):
+    def _set_policy(self, database, *, capacity, managed_units, disk_root=None):
         _require(type(managed_units) is bool and (not managed_units or capacity is not None),
                  'managed_unit_budget_policy_required')
         self.managed_units = managed_units
@@ -238,20 +290,39 @@ class Reservations:
         _require(not self.requested_path.is_symlink(), 'reservation_database_symlink')
         self.path = self.requested_path.resolve(strict=False)
         self.host = socket.gethostname()
-        self._capacity = _quantities(capacity, capacity=True, managed_units=managed_units) if capacity is not None else None
-        self.disk_device = _disk_device(self.path.parent) if capacity is not None else None
-        self.schema = '3' if managed_units else '2' if self.capacity is not None else '1'
+        self.disk_root = None
+        self.disk_only = disk_root is not None
+        _require(not self.disk_only or capacity is not None and not managed_units,
+                 'reservation_external_disk_policy_required')
+        if self.disk_only:
+            volume = Path(disk_root)
+            _require(volume.is_absolute() and volume.is_dir() and volume.resolve(strict=True) == volume and
+                     not any(p.is_symlink() for p in (volume,*volume.parents)),
+                     'reservation_external_disk_root_alias')
+            self.disk_root = volume
+        self._capacity = _quantities(capacity, capacity=True, managed_units=managed_units,
+                                     disk_only=self.disk_only) if capacity is not None else None
+        self.database_device = _disk_device(self.path.parent)
+        self.disk_device = _disk_device(self.disk_root or self.path.parent) if capacity is not None else None
+        self.schema = '4' if self.disk_only else '3' if managed_units else '2' if self.capacity is not None else '1'
         self.metadata = {'schema_version': self.schema, 'worker_host': self.host}
         if self.capacity is not None:
             self.metadata['capacity'] = _json(self.capacity)
             self.metadata['disk_device'] = str(self.disk_device)
+        if self.disk_only:
+            self.metadata['disk_root'] = str(self.disk_root)
+            self.metadata['database_device'] = str(self.database_device)
 
     @contextmanager
     def _transaction(self):
         _require(not self.requested_path.is_symlink(), 'reservation_database_symlink')
         _require(self.requested_path.resolve(strict=False) == self.path, 'reservation_database_alias_changed')
         if self.capacity is not None:
-            _require(self.path.parent.stat().st_dev == self.disk_device, 'reservation_database_filesystem_changed')
+            _require(self.path.parent.stat().st_dev == self.database_device, 'reservation_database_filesystem_changed')
+            if self.disk_only:
+                _require(self.disk_root.is_dir() and self.disk_root.resolve(strict=True) == self.disk_root and
+                         not any(p.is_symlink() for p in (self.disk_root,*self.disk_root.parents)) and
+                         self.disk_root.stat().st_dev == self.disk_device, 'reservation_budget_filesystem_changed')
         connection = (sqlite3.connect(self.path.as_uri() + '?mode=rw', uri=True, timeout=10, isolation_level=None)
                       if self._existing_only else sqlite3.connect(self.path, timeout=10, isolation_level=None))
         connection.row_factory = sqlite3.Row
@@ -288,7 +359,8 @@ class Reservations:
                          '..' not in Path(r['canonical_path']).parts and r['access'] in ('read', 'write') for r in value['resources']),
                      'corrupt_reservation_resources')
             if 'demands' in value:
-                value['demands'] = _quantities(json.loads(value['demands']), managed_units=self.managed_units)
+                value['demands'] = _quantities(json.loads(value['demands']), managed_units=self.managed_units,
+                                              disk_only=self.disk_only)
             if self.managed_units:
                 value['controller'] = json.loads(value['controller'])
                 from .managed_reservation_graph import validate_controller
@@ -304,7 +376,7 @@ class Reservations:
         if self.capacity is None:
             _require(demands is None, 'reservation_budget_policy_required')
         else:
-            demands = _quantities(demands, managed_units=self.managed_units)
+            demands = _quantities(demands, managed_units=self.managed_units, disk_only=self.disk_only)
             self._validate_disk_resources(resources)
         owner, now, token = _identity(), time.time(), str(uuid.uuid4())
         controller = None
@@ -365,9 +437,9 @@ class Reservations:
             self._validate_disk_resources(lease['resources'])
 
     def _validate_disk_resources(self, resources):
-        # One disk budget covers one actual filesystem, not the sum of free
-        # space on unrelated system and archive disks. Multi-volume jobs need
-        # an explicit future policy; they must not silently borrow this budget.
+        # Each budget covers one actual filesystem. A multi-volume producer
+        # holds its worker/local lease plus explicit schema4 volume leases;
+        # it must not silently charge an SMB write to the local disk budget.
         _require(all(r['access'] == 'read' or _disk_device(r['canonical_path']) == self.disk_device
                      for r in resources), 'reservation_disk_filesystem_mismatch')
 

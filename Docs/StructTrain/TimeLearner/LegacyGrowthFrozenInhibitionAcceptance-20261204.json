@@ -1,0 +1,310 @@
+{
+  "kind": "timelearner_frozen_growth_inhibition_independent_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T14:20:18.263051+00:00",
+  "accepted_cases": 8,
+  "compiled_source_commit": "41d16ea8ae2a9fda8b2c278fc771999e1810a877",
+  "production_PulseLib_commit": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3765,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/56/56f15871436b336c370d5fd2aab14db766a5bfe5bbca3d95635d5c4a29015a28",
+      "schema_version": 1,
+      "sha256": "56f15871436b336c370d5fd2aab14db766a5bfe5bbca3d95635d5c4a29015a28"
+    },
+    "compressed_bytes": 40098672,
+    "execution": "completed",
+    "expanded_bytes": 423060498,
+    "independent_restoration_complete": false,
+    "members": 321,
+    "named_catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/M40-Classic-growth-frozen-inhibition-eight-complete-primary-20261204.json",
+      "sha256": "56f15871436b336c370d5fd2aab14db766a5bfe5bbca3d95635d5c4a29015a28",
+      "size": 3765
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 60474,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/07/0713d45d16239cf1fcec02aa0f0d364a2ce0db50bc506f6d6c3c8ae109e35d37",
+        "schema_version": 2,
+        "sha256": "0713d45d16239cf1fcec02aa0f0d364a2ce0db50bc506f6d6c3c8ae109e35d37",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 40098672,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/e6/e6238a43b2fb5056c7e35d07e015d501d218a38a9861acc368e8efb4d03b9141",
+        "schema_version": 2,
+        "sha256": "e6238a43b2fb5056c7e35d07e015d501d218a38a9861acc368e8efb4d03b9141",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_closed_native_regression_primary"
+  },
+  "independent_reader": {
+    "cases": 8,
+    "execution": "completed",
+    "members": 321,
+    "new_Native_calls": 0,
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 54649,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/60/60fcc1e1a468172a34e721f51bcda9ac413e03216c02e6cc7c880f673956c7b6",
+      "schema_version": 2,
+      "sha256": "60fcc1e1a468172a34e721f51bcda9ac413e03216c02e6cc7c880f673956c7b6",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "source_files_unchanged": true,
+    "validity": "valid_independent_growth_inhibition_primary"
+  },
+  "independent_control": {
+    "control_commit": "4ab11843474bff0d645e744076dd1408565047d7",
+    "request_sha256": "f5987f8fb18f77b5b39b9d99c28e13a7815db025e801be3680a90695870f0a76",
+    "unit": "tl-Elder-growth-frozen-inhibition-eight-independent-primary-20261204-r2",
+    "state": "MainPID=1121297\nActiveState=active\nSubState=running\nInvocationID=feacae84eae04c9ca99bb4d74fbbc4c3\n"
+  },
+  "review_kind": "growth_inhibition_v2",
+  "all_primary_bytes_restored": true,
+  "expanded_bytes": 423060498,
+  "schema3_failure_preserved": "LegacyGrowthInhibitionIndependentReadbackGap-20261204.json",
+  "new_scientific_Train": false,
+  "training_convergence_certified": false,
+  "whole_plan_complete": false,
+  "remaining": "No-ff integration of corrected production routing and accepted fixtures; no repeat of the eight native cases.",
+  "cases": [
+    {
+      "case": "NextSeg",
+      "normalization": "Ns",
+      "model_revision": "2953d07119b6cb368728195b292e042a44d6191c38e62df1d0b80ae00ce5d266",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite2_10.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite3_10.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-09
+      }
+    },
+    {
+      "case": "NextSeg",
+      "normalization": "Rs",
+      "model_revision": "f59eeac7421b77195979feaefb1b4fa8835b87b827851254831ccd578949679c",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 1.301009929899914e-08,
+        "Dendrite2_10.InhSynapse1": 1.769365660270675e-08,
+        "Dendrite3_10.InhSynapse1": 1.689665141964129e-08,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-09
+      }
+    },
+    {
+      "case": "SegEI",
+      "normalization": "Ns",
+      "model_revision": "baf7191d5680e02fd47a2a763f18b444eb9ff0a70a467a148297262d9871b180",
+      "targets": [
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_11.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_19.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite2_11.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite3_11.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite4_3.InhSynapse1": 8.720930361033341e-10
+      }
+    },
+    {
+      "case": "SegEI",
+      "normalization": "Rs",
+      "model_revision": "6f013132126216c4fd482757761074bcf13da2844680eed9b1b9974ae67ca1bc",
+      "targets": [
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_11.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_19.InhSynapse1": 1.301009929899914e-09,
+        "Dendrite2_11.InhSynapse1": 1.6108184873387657e-09,
+        "Dendrite3_11.InhSynapse1": 1.4546273599465701e-09,
+        "Dendrite4_3.InhSynapse1": 8.720930361033341e-10
+      }
+    },
+    {
+      "case": "BothDistinct",
+      "normalization": "Ns",
+      "model_revision": "298b05af0ead72948446f084576d6428f39b88b7c77d2a6d9c15e6b3bf971461",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite2_11.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_2.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite1_19.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite2_10.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite2_11.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite3_10.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite3_11.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite4_3.InhSynapse1": 8.720930361033341e-10
+      }
+    },
+    {
+      "case": "BothDistinct",
+      "normalization": "Rs",
+      "model_revision": "d708ad53b9f6455bd3d1668d91692b324a47b1eb781d3e2cab7669aecfe21a88",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite1_19.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite2_11.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite3_11.InhSynapse1",
+        "Dendrite4_2.InhSynapse1",
+        "Dendrite4_3.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 1.301009929899914e-08,
+        "Dendrite1_19.InhSynapse1": 1.301009929899914e-09,
+        "Dendrite2_10.InhSynapse1": 1.884269036076611e-08,
+        "Dendrite2_11.InhSynapse1": 1.8842690360766116e-09,
+        "Dendrite3_10.InhSynapse1": 2.3479861553768784e-08,
+        "Dendrite3_11.InhSynapse1": 2.3479861553768786e-09,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-09,
+        "Dendrite4_3.InhSynapse1": 8.720930361033341e-10
+      }
+    },
+    {
+      "case": "BothCoincident",
+      "normalization": "Ns",
+      "model_revision": "c680a8d3d9cb293e95dd11043de09b651a52a954a44254078ee192f371169782",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite2_10.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite3_10.InhSynapse1": 8.720930361033341e-10,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-10
+      }
+    },
+    {
+      "case": "BothCoincident",
+      "normalization": "Rs",
+      "model_revision": "125e9f9e32c2bf6e6b2830f3e1bd1ee7ef7b1806cdb1d012fbe10d69f11c35b8",
+      "targets": [
+        "Dendrite1_18.InhSynapse1",
+        "Dendrite2_10.InhSynapse1",
+        "Dendrite3_10.InhSynapse1",
+        "Dendrite4_2.InhSynapse1"
+      ],
+      "closed_window_end": 11.195,
+      "following_burst_onsets": [
+        10.215,
+        10.295,
+        10.455,
+        10.695
+      ],
+      "independent_inhibitory_waveform_recording": true,
+      "output_excursions": {
+        "Dendrite1_18.InhSynapse1": 1.301009929899914e-09,
+        "Dendrite2_10.InhSynapse1": 1.5809885965202157e-09,
+        "Dendrite3_10.InhSynapse1": 1.435600798755122e-09,
+        "Dendrite4_2.InhSynapse1": 8.720930361033341e-10
+      }
+    }
+  ]
+}

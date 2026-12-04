@@ -1,0 +1,78 @@
+{
+  "kind": "timelearner_Win8_H1_closed_SDK_admission",
+  "schema_version": 1,
+  "UTC": "2026-12-03T10:38:06.333145+00:00",
+  "native_gate": {
+    "execution": "completed",
+    "validity": "valid",
+    "native_tests": 12,
+    "reader": {
+      "testsRun": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "all_processes_closed": true,
+    "source_closure": {
+      "root": {
+        "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      }
+    },
+    "scientific_Train_added": false,
+    "primary_publication": "pending",
+    "scientific_verdict": null
+  },
+  "reader": {
+    "testsRun": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "controls_commit": "70471ee89a9ffa67b5316ac790456d498156bab5",
+  "native_tests_run": 12,
+  "reader_tests_run": 4,
+  "scientific_Train_added_by_this_gate": false,
+  "original_build_execution": "descendants_remaining",
+  "original_build_returncode": 0,
+  "original_build_failure_retained": true,
+  "formal_closed_build_audit": "win8-h1-inhibition-closed-build-audit-20261203-r1",
+  "new_build_performed_after_closed_audit": false,
+  "external_primary_publication": "pending",
+  "scientific_verdict": null
+}

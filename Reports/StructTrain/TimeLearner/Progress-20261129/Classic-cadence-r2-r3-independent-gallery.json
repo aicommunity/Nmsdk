@@ -1,0 +1,227 @@
+{
+  "kind": "timelearner_classic_cadence_closed_gallery_evidence",
+  "schema_version": 1,
+  "recorded_utc": "2026-11-29T11:47:46.201737+00:00",
+  "primary_catalogue": {
+    "relative_path": "experiments/2026-11-29/Classic-Rs-cadence-batch1-r2-r3-full-primary-20261129.json",
+    "bytes": 25636,
+    "sha256": "0723bd8594ebba3380604539b424f5682f70c1085a0a65aa9b21f4bac84a4b2d"
+  },
+  "gallery_catalogue": {
+    "relative_path": "experiments/2026-11-29/Classic-Rs-cadence-batch1-independent-temporal-gallery-20261129.json",
+    "bytes": 12389,
+    "sha256": "52acd8e64f6653443f1004668035202ee779ba0c29ba6bcee3818fa19f3ba08e"
+  },
+  "model_revision": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+  "threshold": 0.008765648135529838,
+  "matrix_summary": {
+    "declared_conditions": 8,
+    "accepted_conditions": 8,
+    "all_declared_conditions_valid": true,
+    "missing_phases": [],
+    "rejected_phases": {},
+    "extra_control_count": 0,
+    "counts_by_phase": {
+      "long-r2-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r2-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r3-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "long-r3-preserve": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r2-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r2-preserve": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "short-r3-reset": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "short-r3-preserve": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      }
+    },
+    "imperfect_conditions": {
+      "short-r2-preserve": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "short-r3-preserve": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      }
+    },
+    "perfect_conditions": 6,
+    "all_accepted_conditions_perfect": false,
+    "scientific_verdict": null
+  },
+  "observations": 64,
+  "all64_production_full_audits": true,
+  "all256_figure_hashes_verified": true,
+  "PNG": 128,
+  "SVG": 128,
+  "cache_placement": {
+    "kind": "timelearner_data2_derived_placement",
+    "schema_version": 1,
+    "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3",
+    "relative_path": "cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2",
+    "actual_directory": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2",
+    "inventory": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/4c/4ce08617b8eb10aa3d3ecd65e997bb163917474ab34b3e3067707131fe058f3b",
+      "sha256": "4ce08617b8eb10aa3d3ecd65e997bb163917474ab34b3e3067707131fe058f3b",
+      "bytes": 1364218
+    },
+    "files": 6754,
+    "bytes": 1492811102,
+    "maximum_bytes": 4294967296,
+    "owner_controls_commit": "7fb2d94440535d78a7a1ee77bcc802de84fe2c00",
+    "volume_lease": "7036e0af-f754-4d39-bfcf-565a82575255",
+    "release_policy": "after_verified_canonical_cache_placement_handoff"
+  },
+  "visual_review": {
+    "reviewer": "Root",
+    "selected_PNG_count": 6,
+    "all_figures_manually_reviewed": false,
+    "checked": [
+      "complete readable titles and axes",
+      "all recorded soma sections retained",
+      "actual input and spike markers visible",
+      "complete observation window retained",
+      "selected figure event times agree with source observation"
+    ],
+    "selected": [
+      {
+        "case": "short-r2-preserve",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/short-r2-preserve/rotation-2/position-6",
+        "sample_id": "phasea-row-0",
+        "classification": "TP",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-short-r2-preserve-6-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-short-r2-preserve-6-positive-full.png",
+          "bytes": 212361,
+          "sha256": "e355626fd47ac95213820ce1f46823599500d226a77abc9a983a1f155dfbdd08"
+        },
+        "relative_spike_times_ms": [
+          243.50000000000006,
+          483.5000000000003
+        ]
+      },
+      {
+        "case": "short-r2-preserve",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/short-r2-preserve/rotation-2/position-2",
+        "sample_id": "phasea-row-4",
+        "classification": "FP",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-short-r2-preserve-2-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-short-r2-preserve-2-positive-full.png",
+          "bytes": 217692,
+          "sha256": "58d58831c65537613b190d0cd9109fd0c9b5f46600feee817456a85c0b3e5318"
+        },
+        "relative_spike_times_ms": [
+          243.50000000000006
+        ]
+      },
+      {
+        "case": "short-r2-reset",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/short-r2-reset/rotation-2/position-2",
+        "sample_id": "phasea-row-4",
+        "classification": "TN",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-short-r2-reset-2-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-short-r2-reset-2-positive-full.png",
+          "bytes": 184583,
+          "sha256": "eb20b77fcce1778b85f0e3dad2577536c9ed0a7f60c570605695df78b3010924"
+        },
+        "relative_spike_times_ms": []
+      },
+      {
+        "case": "short-r3-preserve",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/short-r3-preserve/rotation-3/position-5",
+        "sample_id": "phasea-row-0",
+        "classification": "TP",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-short-r3-preserve-5-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-short-r3-preserve-5-positive-full.png",
+          "bytes": 211161,
+          "sha256": "02e23a865846922ccf0af29f0ba912cbbd96199eb570d3779aef8a9d906d7302"
+        },
+        "relative_spike_times_ms": [
+          243.50000000000006,
+          483.5000000000003
+        ]
+      },
+      {
+        "case": "short-r3-preserve",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/short-r3-preserve/rotation-3/position-1",
+        "sample_id": "phasea-row-4",
+        "classification": "FP",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-short-r3-preserve-1-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-short-r3-preserve-1-positive-full.png",
+          "bytes": 216466,
+          "sha256": "753605beb139d369f7c0693dd7f79f716b4ee92c6f8729831edd68adaacc71a0"
+        },
+        "relative_spike_times_ms": [
+          243.49999999999994
+        ]
+      },
+      {
+        "case": "long-r2-reset",
+        "trial_id": "Classic-Rs-frozen-cadence/fr1455/batch1/long-r2-reset/rotation-2/position-6",
+        "sample_id": "phasea-row-0",
+        "classification": "TP",
+        "PNG": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Classic-batch1-independent-gallery-agent-20261129-r2/gallery/figures/classic-long-r2-reset-6-positive-full.png",
+          "logical_figure_path": "gallery/figures/classic-long-r2-reset-6-positive-full.png",
+          "bytes": 185989,
+          "sha256": "d319de04a2840f2c89ab27791b1a804153250b0a3abd9e4d19ba1fb5416d0040"
+        },
+        "relative_spike_times_ms": [
+          483.4999999999994
+        ]
+      }
+    ]
+  },
+  "new_Train": false,
+  "classification_recomputed_by_renderer": false,
+  "threshold_changed": false,
+  "full_mode_matrix_accepted": false,
+  "scientific_verdict": null
+}

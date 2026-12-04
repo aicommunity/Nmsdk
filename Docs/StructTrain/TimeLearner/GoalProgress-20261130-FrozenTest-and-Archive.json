@@ -1,0 +1,1319 @@
+{
+  "kind": "timelearner_full_goal_continuation_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-11-29T21:47:56.746018+00:00",
+  "previous_checkpoint": "Docs/StructTrain/TimeLearner/GoalProgress-20261130-GenController-Confirmation.json",
+  "full_goal_active": true,
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "full_goal_complete": false,
+  "this_turn_classification": "progress: actual frozen Test and canonical primary publication completed; resource ownership fixed/tested; extra native SDK and readable all8 figures prepared",
+  "scientific_result": {
+    "source_Train_outcome": "budget_exhausted",
+    "source_completed_boundary": false,
+    "source_model_revision": "b1257b5e423d6654dec2af0a22ad953fc8f37f2c6db8c96a26c461c7eaca2a7e",
+    "final_recognition_model_revision": "51b9e273e80af425f2ae124143696faafbd6fbb9ad95cd5e054498cc93cb095d",
+    "source_actual_lengths": [
+      241,
+      201,
+      1,
+      1
+    ],
+    "historical_epoch20_lengths_not_substituted": true,
+    "threshold": 0.025281886382090682,
+    "baseline_counts": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 7,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.875,
+      "target_hit_rate": 0.0,
+      "foil_response_rate": 0.0
+    },
+    "confirmation_counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.875,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.14285714285714285
+    },
+    "frozen_Test_counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.875,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.14285714285714285
+    },
+    "complete_Test_observations": 8,
+    "frozen_DATA": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/native/model.json",
+      "sha256": "69c9b47d558ebd5f6900ee0763e16b30ae7f162651abe0bbceff456f6d8888b7",
+      "size": 65048184
+    },
+    "training_certificate_transferred": false,
+    "calibration_confirmed_native_flag": false,
+    "actual_confirmation_complete": true,
+    "independent_evaluation": false,
+    "protocol": "historical_same_matrix",
+    "scientific_verdict": null,
+    "user_working_example_TP1_TN2_satisfied": true,
+    "new_Train_in_continuation": false,
+    "new_conversion": false,
+    "new_baseline": false
+  },
+  "primary_publication": {
+    "catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/Elder-ClassicRs-auditedDATA-frozen-Test-20261129.json",
+      "size": 30392,
+      "sha256": "4c2e6da5a4d6eecc1a8d32b9b245a266527951a4558f279e6774c7fd7c9a2975"
+    },
+    "references": {
+      "primary": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/6f/6f15cb3a1ca178ab7bed7da550ffd4d913e1e3a9d07cbd928cc23e2f3a9eeb2d",
+        "sha256": "6f15cb3a1ca178ab7bed7da550ffd4d913e1e3a9d07cbd928cc23e2f3a9eeb2d",
+        "bytes": 36689076
+      },
+      "bundle": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/09/09b2c8f88fdbb2c80c15c175ccf6414255b3b534450fd3969f8b9c45e67b4c98",
+        "sha256": "09b2c8f88fdbb2c80c15c175ccf6414255b3b534450fd3969f8b9c45e67b4c98",
+        "bytes": 1226775
+      }
+    },
+    "members": 6503,
+    "expanded_bytes": 1063462419,
+    "archive_bytes": 36689076,
+    "independent_stream_restore_completed_on_worker4": true,
+    "all_three_native_groups_and_controller_closed": true,
+    "own_current_workflow_claims_all_released": true,
+    "empty_parent_unit_stopped": true,
+    "old_failed_baseline_source_claims_unchanged": true,
+    "parent_bootstrap_control_handoff_archived_in_root_release_note": true,
+    "closure_proof": {
+      "UTC": "2026-11-29T21:37:46.589796+00:00",
+      "parent_before_stop": {
+        "MainPID": "0",
+        "ExecMainPID": "3419829",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "10ddd9428e3c47a7b437be2635414f91"
+      },
+      "parent_result": {
+        "completed": true,
+        "native_jobs_started": 3,
+        "native_jobs_closed": 3,
+        "scientific_Train_cases_started": 0,
+        "science_workflow": "closed_DATA_recognition",
+        "all_native_calls_from_reviewed_production_core_child": true,
+        "Python_source_unchanged": true,
+        "Cpp_SDK_unchanged": true,
+        "full_matrix_acceptance": false,
+        "Root_parent_token": "482ca093-5891-4195-96cc-166f7fad9947",
+        "scientific_verdict": null
+      },
+      "all_child_groups_closed": true,
+      "children": {
+        "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-controller/contained": {
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "244b59cb2dd81875227ae7fedb8f22317f18ed5be6ca00825046c6141cd19338",
+            "unit": "timelearner-60264f57-317d-4dd0-afc8-0546f9386e69.service",
+            "invocation_id": "4a0aa94b4d384c0796f1a745179bdc8c",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-60264f57-317d-4dd0-afc8-0546f9386e69.service",
+            "initial_main_pid": 3420138,
+            "initial_start_ticks": "505792290",
+            "sha256": "08622e6c999081c9c0caa184f498f3c2d44356a0c76211a95d2857a3805a703d"
+          },
+          "all_processes_closed": true
+        },
+        "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/process/contained": {
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "67380f3a46e111081874beb4198b44e1f0bb0ad382068371356917f311fd3df3",
+            "unit": "timelearner-5e2c5877-c208-41eb-8f3f-b6ebdd06b533.service",
+            "invocation_id": "e0d0eca3b8834faf89b000cacb6039e4",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5e2c5877-c208-41eb-8f3f-b6ebdd06b533.service",
+            "initial_main_pid": 3422202,
+            "initial_start_ticks": "505796038",
+            "sha256": "1eee146b08a6399b2c393d76494b523908e8c430832396316224938e044410e6"
+          },
+          "all_processes_closed": true
+        },
+        "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/confirmation/process/contained": {
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "8344814e244b1c312d8f0104c2241eed30aa1a4e18d0c24cb5d2952c799cf97f",
+            "unit": "timelearner-e0debcb7-45a1-417f-af5c-fc73d45ccbbb.service",
+            "invocation_id": "8fe8cede9de7442cab3f0ca4e10b32c1",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e0debcb7-45a1-417f-af5c-fc73d45ccbbb.service",
+            "initial_main_pid": 3429187,
+            "initial_start_ticks": "505805695",
+            "sha256": "a1699995928e52373653b330a8f4ecae49087f12335e2e0e8d3fb7098bcdb7cc"
+          },
+          "all_processes_closed": true
+        },
+        "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2/frozen-test/process/contained": {
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "efa241b49e70ccedf4c2616618702fd3ea11a952113cdb924805e1bec6fd8105",
+            "unit": "timelearner-aa2283a8-f3ca-4716-8cba-22e3c0ebeb85.service",
+            "invocation_id": "d97fa2755e8c488d8e9a03eb7e286d6a",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-aa2283a8-f3ca-4716-8cba-22e3c0ebeb85.service",
+            "initial_main_pid": 3604451,
+            "initial_start_ticks": "506020376",
+            "sha256": "2fa507ff36b1fd19c06e2f6091546a84420bb23fb3c809b90759785ef1b3e532"
+          },
+          "all_processes_closed": true
+        }
+      },
+      "own_registries": {
+        "resource-reservations-native34-aux-20261129.sqlite3": {
+          "rows": [
+            {
+              "token": "c4b95814-392f-432c-9a70-a9e636aec71b",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-threshold",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3420138,
+                "start_ticks": "505792290",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold-inputs",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold-inputs"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-threshold",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-threshold"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129"
+                }
+              ],
+              "state": "released",
+              "created": 1795982762.3740394,
+              "deadline": 1795987017.8429084,
+              "updated": 1795982824.1986368,
+              "release_note": "Physical recognition DATA export closed; no training or calibration authority transferred",
+              "demands": {
+                "disk_bytes": 268435456,
+                "memory_bytes": 9663676416,
+                "slots": 1
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            },
+            {
+              "token": "53fd3836-e686-4301-9ba0-4429dd9898ba",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-confirmation",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3420138,
+                "start_ticks": "505792290",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/native",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/native"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2",
+                  "requested_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2"
+                }
+              ],
+              "state": "released",
+              "created": 1795982837.844942,
+              "deadline": 1795985570.789642,
+              "updated": 1795984971.6536753,
+              "release_note": "Own frozen evaluation group closed; source DATA unchanged.",
+              "demands": {
+                "disk_bytes": 0,
+                "memory_bytes": 10200547328,
+                "slots": 1
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            },
+            {
+              "token": "5e75931e-aec1-4fba-8a53-40ca30f8b2da",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-frozen-test",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3420138,
+                "start_ticks": "505792290",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/native",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold/native"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2",
+                  "requested_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2"
+                }
+              ],
+              "state": "released",
+              "created": 1795984985.1085253,
+              "deadline": 1795987769.2308288,
+              "updated": 1795987170.3707042,
+              "release_note": "Own frozen evaluation group closed; source DATA unchanged.",
+              "demands": {
+                "disk_bytes": 0,
+                "memory_bytes": 10200547328,
+                "slots": 1
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ],
+          "own_held": 0
+        },
+        "root-volume-reservations.sqlite3": {
+          "rows": [
+            {
+              "token": "482ca093-5891-4195-96cc-166f7fad9947",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-bootstrap-parent",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3419829,
+                "start_ticks": "505791993",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-controller",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-controller"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-parent",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-parent"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2"
+                }
+              ],
+              "state": "released",
+              "created": 1795982725.0104575,
+              "deadline": 1795987854.775534,
+              "updated": 1795987254.8570547,
+              "release_note": "{\"catalogue_archive_reference\":{\"archive_root\":\"/media/user/Data/Nmsdk-StructTrainExpArchive\",\"bytes\":49384,\"kind\":\"nmsdk_structtrain_external_object\",\"object\":\"objects/sha256/33/339b620fb3550ed3b67254d4f31594b3c0a2052774be7ec7666399e0aa2f9291\",\"schema_version\":1,\"sha256\":\"339b620fb3550ed3b67254d4f31594b3c0a2052774be7ec7666399e0aa2f9291\"},\"kind\":\"stock_psi_parent_bootstrap_handoff\",\"schema_version\":1}",
+              "demands": {
+                "disk_bytes": 33554432
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            },
+            {
+              "token": "897aa86b-9d0e-4408-a04a-6ef7a62757fe",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-science-Root",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3420138,
+                "start_ticks": "505792290",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-conversion",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-conversion"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-conversion-inputs",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-conversion-inputs"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-science"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold-inputs",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-threshold-inputs"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-conversion",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-conversion"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-threshold",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2-threshold"
+                }
+              ],
+              "state": "released",
+              "created": 1795982725.5659242,
+              "deadline": 1795987841.9037492,
+              "updated": 1795987242.3615005,
+              "release_note": "{\"kind\":\"DATA_workflow_archived_handoff\",\"catalogue\":{\"kind\":\"nmsdk_structtrain_external_object\",\"schema_version\":1,\"archive_root\":\"/media/user/Data/Nmsdk-StructTrainExpArchive\",\"object\":\"objects/sha256/4c/4c2e6da5a4d6eecc1a8d32b9b245a266527951a4558f279e6774c7fd7c9a2975\",\"sha256\":\"4c2e6da5a4d6eecc1a8d32b9b245a266527951a4558f279e6774c7fd7c9a2975\",\"bytes\":30392}}",
+              "demands": {
+                "disk_bytes": 536870912
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ],
+          "own_held": 0
+        },
+        "resource-reservations-disk2tb.sqlite3": {
+          "rows": [
+            {
+              "token": "513e3ad8-0899-4f5d-adba-d2f1b66ac066",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-science-Data2",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3420138,
+                "start_ticks": "505792290",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2",
+                  "requested_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-DATA-resume-20261129-r2"
+                }
+              ],
+              "state": "released",
+              "created": 1795982725.5936842,
+              "deadline": 1795987841.9554193,
+              "updated": 1795987242.3565755,
+              "release_note": "{\"kind\":\"DATA_workflow_archived_handoff\",\"catalogue\":{\"kind\":\"nmsdk_structtrain_external_object\",\"schema_version\":1,\"archive_root\":\"/media/user/Data/Nmsdk-StructTrainExpArchive\",\"object\":\"objects/sha256/4c/4c2e6da5a4d6eecc1a8d32b9b245a266527951a4558f279e6774c7fd7c9a2975\",\"sha256\":\"4c2e6da5a4d6eecc1a8d32b9b245a266527951a4558f279e6774c7fd7c9a2975\",\"bytes\":30392}}",
+              "demands": {
+                "disk_bytes": 2147483648
+              },
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ],
+          "own_held": 0
+        },
+        "report-reservations.sqlite3": {
+          "rows": [
+            {
+              "token": "2b3f0253-5c40-4799-b152-34a47e9f59a4",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-parent-IO",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3419829,
+                "start_ticks": "505791993",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29",
+                  "requested_path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/bounded-primary-io",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/bounded-primary-io"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/matrix-python-guard89-0a0d-20261129"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-controller",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-controller"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-parent",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-DATA-resume-20261129-r2-parent"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-auditedDATA-recognition-20261129-conversion/native",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Elder-ClassicRs-auditedDATA-recognition-20261129-conversion/native"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-DATA-resume-20261129-r2"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-auditedDATA-recognition-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/requests/Elder-ClassicRs-auditedDATA-recognition-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-auditedDATA-recognition-20261129/baseline",
+                  "requested_path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicRs-auditedDATA-recognition-20261129/baseline"
+                }
+              ],
+              "state": "released",
+              "created": 1795982724.9821455,
+              "deadline": 1795987854.7941613,
+              "updated": 1795987254.9073944,
+              "release_note": "Own controller and native groups closed; no automatic science retry.",
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ],
+          "own_held": 0
+        },
+        "publication-lock-metadata-reservations.sqlite3": {
+          "rows": [
+            {
+              "token": "fc9eca0d-d607-4fdb-a5b3-c375ae26193d",
+              "job_id": "Elder-ClassicRs-DATA-resume-20261129-r2-parent-NAS",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 3419829,
+                "start_ticks": "505791993",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+                  "requested_path": "/media/user/Data/Nmsdk-StructTrainExpArchive"
+                }
+              ],
+              "state": "released",
+              "created": 1795982725.0590575,
+              "deadline": 1795987854.7970119,
+              "updated": 1795987254.904109,
+              "release_note": "Own reviewed science/native controller groups closed; original results preserved.",
+              "heartbeat_expired": true,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ],
+          "own_held": 0
+        }
+      },
+      "own_empty_exited_unit_stopped": true,
+      "old_baseline_source_claims_not_changed": true
+    }
+  },
+  "report_cache": {
+    "worker": "10.245.1.4",
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-ClassicRs-frozenTest-gallery4-20261130",
+    "html_viewer": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-ClassicRs-frozenTest-gallery4-20261130/figures/index.html",
+    "expected_files": 64,
+    "verified_bytes": 58970335,
+    "all_files_equal_bound_local_sources": true,
+    "two_complete_independent_readbacks_identical": true,
+    "source_inputs_and_model_not_rewritten": true,
+    "figures_rerendered_in_recovery": false,
+    "original_generation_job_status": "failed_at_immediate_CIFS_cache_metadata_capture",
+    "failure_preserved": {
+      "reason": "file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-ClassicRs-frozenTest-gallery4-20261130/renderer-wheel-records.json",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Elder-ClassicRs-frozenTest-gallery4-20261130/worker.py\", line 83, in <module>\n    rows={p.relative_to(cache).as_posix():file_record(p)for p in cache.rglob('*')if p.is_file()}\n  File \"/home/user/Nmsdk-experiments/requests/Elder-ClassicRs-frozenTest-gallery4-20261130/worker.py\", line 83, in <dictcomp>\n    rows={p.relative_to(cache).as_posix():file_record(p)for p in cache.rglob('*')if p.is_file()}\n  File \"/home/user/Nmsdk-experiments/operators/workflow-guard89-0a0d-20261129/Scripts/StructTrain/TimeLearner/runtime.py\", line 72, in file_record\n    return {\"path\": str(path), \"sha256\": digest_file(path), \"size\": path.stat().st_size}\n  File \"/home/user/Nmsdk-experiments/operators/workflow-guard89-0a0d-20261129/Scripts/StructTrain/TimeLearner/runtime.py\", line 61, in digest_file\n    raise RuntimeError(f\"file changed during provenance capture: {path}\")\nRuntimeError: file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-ClassicRs-frozenTest-gallery4-20261130/renderer-wheel-records.json\n",
+      "new_model_calls": 0,
+      "source_archive_unchanged": true
+    },
+    "cache_content_readback_verified": true,
+    "formal_generation_success": false,
+    "retained_cache_volume_token": "91480e34-f324-473a-b1db-9be0f556890f",
+    "retained_cache_volume_owner_status": "missing",
+    "cache_volume_recovery_pending": true,
+    "cache_primary_model_claims_not_released_blindly": true,
+    "main_PNG_reviewed_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "positive_full_PNG_reviewed_ids": [
+      0,
+      6,
+      7
+    ],
+    "complete_visual_review": false,
+    "decision_signal_supplement_required": true,
+    "references": {
+      "gallery-plan.json": {
+        "size": 1474,
+        "sha256": "6f214f6c17bcbe7178b9571ff028c870933f843ce355dd4c5672ab68145ee2c9"
+      },
+      "gallery-summary.json": {
+        "size": 1437,
+        "sha256": "b4ade9ebb4ea1e4b3bbf114f516efb847c1730b5fca5d93b88ab307e8e494de2"
+      },
+      "plotting-runtime.json": {
+        "size": 117,
+        "sha256": "34b27b57d1a80bb78200a9d8699f44ee7140fc57de05f7ff79ebdad836300f14"
+      },
+      "producer-request.json": {
+        "size": 938,
+        "sha256": "ff220019c116cbd2fd3b8501f5a416bdffcbdc66283aa990749e9b05f68f4417"
+      },
+      "producer.py": {
+        "size": 8121,
+        "sha256": "b4ef9c45b3a942b973d0546b09db5de6b7227b508472a43d9f9b6e8f6567d6fc"
+      },
+      "renderer-wheel-records.json": {
+        "size": 3859,
+        "sha256": "2c8f46faff266f6e06087aaf3316baf3ae4025cbbc7da649da237426e06c8d94"
+      },
+      "restoration.json": {
+        "size": 427,
+        "sha256": "6331a34eedf0a6e45fa2aba0f95b8fb935cc9cc561ccde6f9cb86c2fff1f0d9b"
+      },
+      "figures/elder-classic-rs-frozen-0-positive-full.png": {
+        "size": 183945,
+        "sha256": "d305732c9e73b89a98816727b24553ddc1c0ad574094e5a81444219d7e6af94c"
+      },
+      "figures/elder-classic-rs-frozen-0-positive-full.svg": {
+        "size": 56360,
+        "sha256": "f21ca0a4faa82511329880d3d2b7fc68830837f9d0ba390a6ff3c90d5aeecb11"
+      },
+      "figures/elder-classic-rs-frozen-0.png": {
+        "size": 214521,
+        "sha256": "c5dcaea57c2ece7f079061a64d5d1b7dc5df42e26381fb648d97e9d86130c977"
+      },
+      "figures/elder-classic-rs-frozen-0.svg": {
+        "size": 86891,
+        "sha256": "34044c989ceaa26cb2054dec40e650b68af0ea4c9890a55661d745fc48f633ed"
+      },
+      "figures/elder-classic-rs-frozen-1-positive-full.png": {
+        "size": 179687,
+        "sha256": "64c2e270b31b85d3eedeffb22db75b0d6feee2598cb85546dfe63ffb6039113a"
+      },
+      "figures/elder-classic-rs-frozen-1-positive-full.svg": {
+        "size": 55182,
+        "sha256": "848da584893bead1d394dfa399805f97a7b3a291aab6903b27ff89341b5fb235"
+      },
+      "figures/elder-classic-rs-frozen-1.png": {
+        "size": 215465,
+        "sha256": "9afd5e75f45b104e6edf4742405d4623a680717c5ab153635ce47fa332a9fee2"
+      },
+      "figures/elder-classic-rs-frozen-1.svg": {
+        "size": 91469,
+        "sha256": "81fcbf3fb871f33db8d6c68e5d4da714c0b5e6bed1469a81ed014b97dec1218c"
+      },
+      "figures/elder-classic-rs-frozen-2-positive-full.png": {
+        "size": 178974,
+        "sha256": "900f2c1a92f18ddeddef8f686b30d8df0069e0939feca8d7b7d427052ee976d9"
+      },
+      "figures/elder-classic-rs-frozen-2-positive-full.svg": {
+        "size": 55132,
+        "sha256": "4cce8d50ea50ff316824f4f59f3b32fc5d7d3980065f94c76e6f435cb906ba11"
+      },
+      "figures/elder-classic-rs-frozen-2.png": {
+        "size": 209538,
+        "sha256": "f398eae7f590cc92d6ee1d9bc1e614cb13dcb2a9cd2a2066ea29b8d6024bb4c7"
+      },
+      "figures/elder-classic-rs-frozen-2.svg": {
+        "size": 85167,
+        "sha256": "8fa288e7da8af8de7bcc0de0f6b3a769fb4c451046b4b66123697e0b8813e86c"
+      },
+      "figures/elder-classic-rs-frozen-3-positive-full.png": {
+        "size": 177984,
+        "sha256": "0e352f009e0552af6e1657afc295b270815f6eb16a6b0fc775cc6a01f2f02571"
+      },
+      "figures/elder-classic-rs-frozen-3-positive-full.svg": {
+        "size": 55638,
+        "sha256": "7933426f8152f12ccfdd238a6c41f831d2ed94363bae41e7a1f8b28dc2b39b46"
+      },
+      "figures/elder-classic-rs-frozen-3.png": {
+        "size": 216003,
+        "sha256": "96a3b0083d7e45eaec07e6c18b95b6a20ee563e066caa0b80fb24cf7cf911bc7"
+      },
+      "figures/elder-classic-rs-frozen-3.svg": {
+        "size": 88842,
+        "sha256": "a5415f8f48208785d7a5a5302cbe5adc7fc60e5f32e0ccdab539fd84215dc82c"
+      },
+      "figures/elder-classic-rs-frozen-4-positive-full.png": {
+        "size": 183328,
+        "sha256": "edd34e2d6c25c1df52b9a69097b2d5c77626af7bad6e951e4311ce19c3ecc264"
+      },
+      "figures/elder-classic-rs-frozen-4-positive-full.svg": {
+        "size": 54891,
+        "sha256": "a9747f0bfbdbbed9df5d2c6cbd557a68ae3357c54207fec0a2dd433cc4faac20"
+      },
+      "figures/elder-classic-rs-frozen-4.png": {
+        "size": 210218,
+        "sha256": "99e41ed765936c8726e4841f16afc965694a487b96283e7ec95574842f2b9782"
+      },
+      "figures/elder-classic-rs-frozen-4.svg": {
+        "size": 88734,
+        "sha256": "8a14592d063ce31adebda1cd5ce822ac2b02fcbefb7c2de9db6c019abca5fc49"
+      },
+      "figures/elder-classic-rs-frozen-5-positive-full.png": {
+        "size": 182897,
+        "sha256": "f838d178ec2f72c0b1170c42ebd1f11c9ee1dbd0c48136d8b897e2a65ddb4714"
+      },
+      "figures/elder-classic-rs-frozen-5-positive-full.svg": {
+        "size": 54987,
+        "sha256": "ee3ee6272e6776884fd18f47b5d026928d6f6fcb5bd9a5066c678a4f42c08f0a"
+      },
+      "figures/elder-classic-rs-frozen-5.png": {
+        "size": 219604,
+        "sha256": "7b19947fec94512cbc0989a20cb3b17a659b5ec170730a1a6bcdf0f05debb018"
+      },
+      "figures/elder-classic-rs-frozen-5.svg": {
+        "size": 91212,
+        "sha256": "eb6a43644be48e56d878b22dd9e924bd869f48cb272e2360aec001b925610be4"
+      },
+      "figures/elder-classic-rs-frozen-6-positive-full.png": {
+        "size": 181233,
+        "sha256": "4f5ac7ba0114f82d5b75886b0baac753b3077fe4f026e333c52a7ca8686be0f7"
+      },
+      "figures/elder-classic-rs-frozen-6-positive-full.svg": {
+        "size": 54818,
+        "sha256": "029a8273a969a51abf15dfa4f653cef14dea549d340a53e6d65e3c4795e63d45"
+      },
+      "figures/elder-classic-rs-frozen-6.png": {
+        "size": 215978,
+        "sha256": "354ee9299b5660f012fb961b4701f96705417b6df4fea6e3dd09c2eeb4d698a8"
+      },
+      "figures/elder-classic-rs-frozen-6.svg": {
+        "size": 86305,
+        "sha256": "27d227a5f3e3331ab1d380328792917e1e7d93a15adbad15b2825720f196ace7"
+      },
+      "figures/elder-classic-rs-frozen-7-positive-full.png": {
+        "size": 176572,
+        "sha256": "505a5e245697d779b999601eefefe67c810880bfe206f7a0a182bc38ad40db34"
+      },
+      "figures/elder-classic-rs-frozen-7-positive-full.svg": {
+        "size": 53691,
+        "sha256": "7e63f0d501d942223fb4a9af975b28fd3e612884d35824d7dd25f1e3aaaf885d"
+      },
+      "figures/elder-classic-rs-frozen-7.png": {
+        "size": 212599,
+        "sha256": "1c8756b1742f70bdcb066b0439b2cdfc5ff79c056556d553e6789287f8866fae"
+      },
+      "figures/elder-classic-rs-frozen-7.svg": {
+        "size": 89738,
+        "sha256": "47388cde46e98a47351a5ca8bb4d5df92459e645fb0b2ef1b3a37dd3a791451a"
+      },
+      "figures/index.html": {
+        "size": 26269,
+        "sha256": "eef5cf0dc39d79a3f9ae2bf90d1586d67adc3bd6d5f2dcb577991630d9e2b68f"
+      },
+      "figures/manifest.json": {
+        "size": 27768,
+        "sha256": "0fb3ca272ef4b32dd4b85f526acdadcfb65f65ad3d849f54b527201405478bc9"
+      },
+      "prepared/preparation.json": {
+        "size": 1437,
+        "sha256": "b4ade9ebb4ea1e4b3bbf114f516efb847c1730b5fca5d93b88ab307e8e494de2"
+      },
+      "prepared/sources.json": {
+        "size": 9780,
+        "sha256": "71aaf2e4a2b2937a218391e244addd915b3ae9a3d06dd7103cc06d692b4ce27b"
+      },
+      "prepared/audits/elder-classic-rs-frozen.json": {
+        "size": 6687,
+        "sha256": "1c45d2ab6c05a608f2b0a8d350ef7f0265ae68dd318f554470b5c6650b17d0a0"
+      },
+      "prepared/primary/elder-classic-rs-frozen-0.json": {
+        "size": 1813841,
+        "sha256": "b236785d5d8190706c5745403da0ca43534dd060632117e81b2b97e8cc2d2fea"
+      },
+      "prepared/primary/elder-classic-rs-frozen-1.json": {
+        "size": 1749071,
+        "sha256": "8133c35f1d0d72874e9507801d0e8d44888e21a1648ce354bea666626c41d484"
+      },
+      "prepared/primary/elder-classic-rs-frozen-2.json": {
+        "size": 1749004,
+        "sha256": "054e4fe4f72959b30275720ba0daf8b0fc87b413a9011b58021b1e8e9e6b6e9c"
+      },
+      "prepared/primary/elder-classic-rs-frozen-3.json": {
+        "size": 1748609,
+        "sha256": "15b49f6c05406ed7ace9ef09c2f3eeb42e692d9311008fbbb43d023f3ed6b68e"
+      },
+      "prepared/primary/elder-classic-rs-frozen-4.json": {
+        "size": 1749229,
+        "sha256": "1617fd760a22183fbc5af5b77b6bfb084e2a5d899bd7930211aaec3aea2e51e9"
+      },
+      "prepared/primary/elder-classic-rs-frozen-5.json": {
+        "size": 1753214,
+        "sha256": "be644f356188dfc9ecde393970c7dfc71d776e7281b9e2c9b236a91aef973a07"
+      },
+      "prepared/primary/elder-classic-rs-frozen-6.json": {
+        "size": 1825147,
+        "sha256": "1857ee1858d9ac97287422223ae7e6ce4abade625676312441f8d4ce328c4056"
+      },
+      "prepared/primary/elder-classic-rs-frozen-7.json": {
+        "size": 1754092,
+        "sha256": "e744340852c7dec1e26cae9f9c93a35d140dfac7df188014d81f06376e6e8696"
+      },
+      "renderer-wheels/contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "size": 325027,
+        "sha256": "ad687a04bc802cbe8b9c399c07162a3c35e227e2daccf1668eb1f278cb698631"
+      },
+      "renderer-wheels/cycler-0.12.1-py3-none-any.whl": {
+        "size": 8321,
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+      },
+      "renderer-wheels/fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "size": 5253649,
+        "sha256": "fb53892b570f7f1f0055e75fc4de32673e32f749c4c8a606b63d5c436650e634"
+      },
+      "renderer-wheels/kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl": {
+        "size": 1628782,
+        "sha256": "e05c2f7925f1d88778e53cb44f14e0223204a3bdd09a41664750363acfb1f2ef"
+      },
+      "renderer-wheels/matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "size": 8769389,
+        "sha256": "1aa972116abb4c9d201bf245620b433726cb6856f3bef6a78f776a00f5c92d37"
+      },
+      "renderer-wheels/numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "size": 16801050,
+        "sha256": "fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915"
+      },
+      "renderer-wheels/packaging-26.4-py3-none-any.whl": {
+        "size": 140049,
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      "renderer-wheels/pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "size": 6925605,
+        "sha256": "f0606c8bf2cdefea14a43530f7657cbbb7ecf1c4222512492ef4a4434a9501ec"
+      },
+      "renderer-wheels/pyparsing-3.3.3-py3-none-any.whl": {
+        "size": 126420,
+        "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+      },
+      "renderer-wheels/python_dateutil-3.0.0-py2.py3-none-any.whl": {
+        "size": 94659,
+        "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd"
+      },
+      "renderer-wheels/six-1.17.0-py2.py3-none-any.whl": {
+        "size": 11050,
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+      },
+      "renderer-wheels/tzdata-2026.6-py2.py3-none-any.whl": {
+        "size": 348210,
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+      }
+    }
+  },
+  "signal_interpretation": {
+    "actual_measurements": {
+      "UTC": "2026-11-29T21:42:01.193268+00:00",
+      "effective_threshold": 0.025281886382090682,
+      "source": "recorded lt_potential, not maximum of individual soma compartments",
+      "rows": [
+        {
+          "id": "elder-classic-rs-frozen-0",
+          "sample_id": "phasea-row-0",
+          "classification": "TP",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-0.json",
+            "sha256": "b236785d5d8190706c5745403da0ca43534dd060632117e81b2b97e8cc2d2fea",
+            "size": 1813841
+          },
+          "soma_compartment_maxima": [
+            0.024469780037899125,
+            0.025705251708157628,
+            0.02677621381340556,
+            0.02677621381340556
+          ],
+          "actual_LT_decision_maximum": 0.025534197598100633,
+          "LT_peak_time_relative_onset": 0.4835,
+          "actual_LT_spike_times_relative_onset": [
+            0.483
+          ],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-1",
+          "sample_id": "phasea-row-1",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-1.json",
+            "sha256": "8133c35f1d0d72874e9507801d0e8d44888e21a1648ce354bea666626c41d484",
+            "size": 1749071
+          },
+          "soma_compartment_maxima": [
+            0.024469775289521323,
+            0.025705251463335133,
+            0.02677621381340556,
+            0.02677621381340556
+          ],
+          "actual_LT_decision_maximum": 0.01970057152353291,
+          "LT_peak_time_relative_onset": 0.4035000000000002,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-2",
+          "sample_id": "phasea-row-2",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-2.json",
+            "sha256": "054e4fe4f72959b30275720ba0daf8b0fc87b413a9011b58021b1e8e9e6b6e9c",
+            "size": 1749004
+          },
+          "soma_compartment_maxima": [
+            0.024469775289521323,
+            0.025705251463335133,
+            0.02677621381340556,
+            0.02677621381340556
+          ],
+          "actual_LT_decision_maximum": 0.019391559995659974,
+          "LT_peak_time_relative_onset": 0.48350000000000026,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-3",
+          "sample_id": "phasea-row-3",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-3.json",
+            "sha256": "15b49f6c05406ed7ace9ef09c2f3eeb42e692d9311008fbbb43d023f3ed6b68e",
+            "size": 1748609
+          },
+          "soma_compartment_maxima": [
+            0.02197832610873629,
+            0.02405564275171912,
+            0.026776213813405003,
+            0.026776213813405003
+          ],
+          "actual_LT_decision_maximum": 0.019391559677779974,
+          "LT_peak_time_relative_onset": 0.48350000000000026,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-4",
+          "sample_id": "phasea-row-4",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-4.json",
+            "sha256": "1617fd760a22183fbc5af5b77b6bfb084e2a5d899bd7930211aaec3aea2e51e9",
+            "size": 1749229
+          },
+          "soma_compartment_maxima": [
+            0.04215919116492617,
+            0.04577178941379423,
+            0.026840060407207322,
+            0.026840060407207322
+          ],
+          "actual_LT_decision_maximum": 0.02502957516608073,
+          "LT_peak_time_relative_onset": 0.4834999999999994,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-5",
+          "sample_id": "phasea-row-5",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-5.json",
+            "sha256": "be644f356188dfc9ecde393970c7dfc71d776e7281b9e2c9b236a91aef973a07",
+            "size": 1753214
+          },
+          "soma_compartment_maxima": [
+            0.04215919195544082,
+            0.04577178947474203,
+            0.026840060407207322,
+            0.026840060407207322
+          ],
+          "actual_LT_decision_maximum": 0.019253656278171466,
+          "LT_peak_time_relative_onset": 0.48350000000000115,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-6",
+          "sample_id": "phasea-row-6",
+          "classification": "FP",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-6.json",
+            "sha256": "1857ee1858d9ac97287422223ae7e6ce4abade625676312441f8d4ce328c4056",
+            "size": 1825147
+          },
+          "soma_compartment_maxima": [
+            0.04465225293842712,
+            0.0458261129918095,
+            0.02677623266862439,
+            0.02677623266862439
+          ],
+          "actual_LT_decision_maximum": 0.028808040015358416,
+          "LT_peak_time_relative_onset": 0.4819999999999993,
+          "actual_LT_spike_times_relative_onset": [
+            0.4815000000000005
+          ],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        },
+        {
+          "id": "elder-classic-rs-frozen-7",
+          "sample_id": "phasea-row-7",
+          "classification": "TN",
+          "primary_observation": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Elder-ClassicRs-frozenTest-gallery4-20261130/prepared/primary/elder-classic-rs-frozen-7.json",
+            "sha256": "e744340852c7dec1e26cae9f9c93a35d140dfac7df188014d81f06376e6e8696",
+            "size": 1754092
+          },
+          "soma_compartment_maxima": [
+            0.04465226127545785,
+            0.04582611299180983,
+            0.02677623266862439,
+            0.02677623266862439
+          ],
+          "actual_LT_decision_maximum": 0.01970057152353291,
+          "LT_peak_time_relative_onset": 0.4034999999999993,
+          "actual_LT_spike_times_relative_onset": [],
+          "samples": 4001,
+          "threshold_potential_source": {
+            "class": "TLNativeFast3F2000_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          }
+        }
+      ],
+      "new_model_calls": 0
+    },
+    "soma_samples_source": "Soma1..4.SumPotential (after native children)",
+    "decision_samples_source": "$.LTZone.Potential, JSON schema2 samples[].lt_potential",
+    "never_classify_by_maximum_over_individual_soma_compartments": true,
+    "documentation": "Docs/StructTrain/TimeLearner/SomaCompartmentsAndDecisionSignal-20261130.ru.md"
+  },
+  "Ubuntu22_SDK": {
+    "first_attempt": "Jump12-observer-profiles-sdk-20261129",
+    "first_attempt_status": "closed compile_failed: nonexistent NPulseGeneratorTransit.h include in new recorded export fixture",
+    "fixed_source_commit": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+    "correction": "NPulseGenerator.h is the actual declaration header; physical model code unchanged",
+    "new_attempt": "Jump12-observer-profiles-sdk-20261130",
+    "dispatch": {
+      "control_commit": "47e0df1b59d967de166b9742a07f1db715614dbb",
+      "request_sha256": "3dc21bc712be4117123d5097d3dd216ea7da4fcb830a2842d143bcdc8472e38b",
+      "unit": "timelearner-Jump12-observer-profiles-sdk-20261130",
+      "kernel": {
+        "MainPID": "2745480",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-observer-profiles-sdk-20261130.service",
+        "MemoryMax": "8589934592",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "0ad015a661454200b70449a3a686d684",
+        "start_ticks": "662275956"
+      },
+      "root": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+      "pulse": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "new_Train": false,
+      "native_tests_executed": false,
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=timelearner-Jump12-observer-profiles-sdk-20261130",
+        "--service-type=exec",
+        "--property=MemoryMax=8589934592",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=96",
+        "--property=CPUQuota=200%",
+        "--property=Nice=10",
+        "--property=IOSchedulingClass=best-effort",
+        "--property=IOSchedulingPriority=7",
+        "--property=KillMode=control-group",
+        "--property=RuntimeMaxSec=21600",
+        "--property=TimeoutStopSec=20",
+        "--setenv=PYTHONDONTWRITEBYTECODE=1",
+        "--setenv=GIT_NO_LAZY_FETCH=1",
+        "--setenv=GIT_OPTIONAL_LOCKS=0",
+        "/usr/bin/python3",
+        "-B",
+        "/home/user/timelearner-refactor/requests/Jump12-observer-profiles-sdk-20261130/worker.py",
+        "/home/user/timelearner-refactor/requests/Jump12-observer-profiles-sdk-20261130/request.json"
+      ]
+    },
+    "source": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+    "build": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/build",
+    "runtime": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+    "output": "/home/user/timelearner-refactor/readbacks/Jump12-observer-profiles-sdk-20261130",
+    "last_observation": {
+      "UTC": "2026-11-29T21:40:48.426108+00:00",
+      "recorded-fixture-compile-result.json": {
+        "returncode": 0,
+        "wall_seconds": 11.322457083500922
+      },
+      "compile_tail": "PulseLib_StorageComponents.dir/Test_PulseLib_ModelArchive.cpp.o\n[ 92%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_NativeLoadHistory.cpp.o\n[ 92%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_ControllerCompatibility.cpp.o\n[ 92%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_LegacyController.cpp.o\n[ 94%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_ProbeObservation.cpp.o\n[ 94%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_NativeProbe.cpp.o\n[ 94%] Building CXX object Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_NativeExecution.cpp.o\n",
+      "unit": "MainPID=2745480\nActiveState=active\nSubState=running\nInvocationID=0ad015a661454200b70449a3a686d684\n"
+    },
+    "whole_SDK_accepted": false,
+    "CPP_native_tests_executed": true,
+    "required_sources": {
+      "Tests/Integration/Libraries/Test_PulseLib_RecordedExportCost.cpp": "e97a567d2983943a64ac29856f7706f85ee8fc18",
+      "Tests/Integration/Libraries/Test_PulseLib_NativeObserverCost.cpp": "ba30919c9547b6ad3a9d17de0b4f0fc01a4d5260",
+      "Tests/Integration/Libraries/Test_PulseLib_AdditionalStorageProfiles.cpp": "0898335878129b6707f9a0fb4c1b3d2602d64821"
+    },
+    "new_targets": [
+      "Test_PulseLib_CandidateWindowPolicy",
+      "NeuroModelerConsole",
+      "Test_PulseLib_StorageComponents"
+    ],
+    "precompiled_entire_recorded_export_fixture": true,
+    "recorded_fixture_compile_seconds": 11.322457083500922,
+    "controller_Python_tests_previously_passed69": true,
+    "original_failed_source_build_runtime_preserved": true,
+    "minimum_free_disk_bytes": 34359738368,
+    "compiled": true,
+    "declared_source_file_count": 5307,
+    "native_gate_latest_observation": {
+      "UTC": "2026-11-29T22:01:37.313922+00:00",
+      "accepted": [
+        {
+          "name": "declarations-codecs",
+          "inventory": {
+            "expected": 72,
+            "observed": 72,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "b28b9722a0c1a27b83824df1d445905e2d39e7225a00650d7cdbef9f551174ce"
+          }
+        },
+        {
+          "name": "policy",
+          "inventory": {
+            "expected": 45,
+            "observed": 45,
+            "failed_test_ids": [],
+            "assertion_status": "passed",
+            "sha256": "5e86a49759800126b120e80e4c73d994b893690fa5781bcfd2f7dbbdeac11353"
+          }
+        }
+      ],
+      "SDK": {
+        "execution": "completed",
+        "validity": "compiled_not_native_tested",
+        "source_unchanged": true,
+        "root_commit": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+        "wall_seconds": null,
+        "source_file_count": 5307
+      },
+      "unit": "MainPID=2829460\nActiveState=active\nSubState=running\nInvocationID=c5b31f303a48440594ca2ef88fad4368\n",
+      "stage_files": {
+        "declarations-codecs": [
+          "runtime.json",
+          "native.xml",
+          "specification.json",
+          "result.json"
+        ],
+        "policy": [
+          "runtime.json",
+          "native.xml",
+          "specification.json",
+          "result.json"
+        ],
+        "native34": [
+          "runtime.json",
+          "specification.json"
+        ]
+      }
+    },
+    "accepted_test_count_asof_observation": 117
+  },
+  "memory_policy": {
+    "source_commit": "18b7ef226faf4601f02fdfcc1d25176e180a1ead",
+    "policy": "whole_controller_pool_v2",
+    "tests_passed": 69,
+    "numerical_algorithm_changed": false,
+    "actual_Gen_cases_pending": true
+  },
+  "next_actions": [
+    "Finish the already running .12 native178 gate; compiled SDK has exactly5307 declared unchanged source files. Preserve original failed build and do not restart live gates.",
+    "Complete the remaining native178 groups and separately run5 recorded export-cost phases with the bound full source corpus; these are not new scientific classifications.",
+    "Start Gen/PSI Train cases on an actually admitted resource partition; preserve all six declared cases and negatives.",
+    "Add plots of the already recorded lt_potential plus effective threshold/events; individual soma maxima must not masquerade as decision signal.",
+    "Finish visual review and formal cache publication/recovery after checking exact closed scope; no new Train/Test or rerender is needed for existing figures.",
+    "Bind Gen54 SDK/runtime archival to verified actual source/runtime in current complete primary archive; keep separate flags until compared.",
+    "Continue every remaining requirement of stages1–12 and maintained Classic/Branch DOCX; scientific experiments take priority."
+  ]
+}

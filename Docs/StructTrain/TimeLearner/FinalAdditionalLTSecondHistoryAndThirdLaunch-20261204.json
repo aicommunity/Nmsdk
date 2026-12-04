@@ -1,0 +1,183 @@
+{
+  "kind": "timelearner_second_additional_LT_cold_closed_and_ninth_finite_cold_condition_launch",
+  "schema_version": 1,
+  "UTC": "2026-12-04T20:24:34.576306+00:00",
+  "second_LT_original_closed_source": {
+    "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1/train",
+    "source_job": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1/train-job.json",
+      "sha256": "53f5b829b0f4b4db5cae02cf88922c2677ff0fc30cf2a1c84faa4371f941bba1",
+      "size": 817143
+    },
+    "execution_file_sha256": "217be9d9db912ee9e62e8e09fde048e326c002023992b0c9b5feef8f7970dfbb",
+    "package_file_sha256": "bacca1fd11243d3e92958d56c6c9c7c226fb61f57614745f16afe7b8a685e47b",
+    "training_outcome": "invalid_observation",
+    "completed_boundary": false,
+    "model_revision": "164feae2e6031b89e9e91e03107a4a3829e400b40c193ad0573052412a8fbc41",
+    "physical_DATA": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1/train/native/train_physical_model_data.json",
+      "sha256": "f3d86ba09299476974a16ee81e22ddd82c1257974dbb1e86d66c5758ed39b5bd",
+      "size": 9880264
+    },
+    "execution_record": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1/train/native/execution.json",
+      "sha256": "217be9d9db912ee9e62e8e09fde048e326c002023992b0c9b5feef8f7970dfbb",
+      "size": 190646
+    },
+    "Native_closure": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "2406ae813d33aa8260ce41d16e90dfba0af22b888d1d2ad2a0fb786c8af7b294",
+        "unit": "timelearner-6eacd6db-fac5-4395-938b-2f391eac5956.service",
+        "invocation_id": "e958c0aaac5b4436870046a12268abed",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-6eacd6db-fac5-4395-938b-2f391eac5956.service",
+        "initial_main_pid": 2117812,
+        "initial_start_ticks": "704651101",
+        "sha256": "041b503f74a5c1efbf4b9cdf7c8a14dbde060c4cb44d709f4f9c441cd0ce5cd0"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "76864",
+        "KillMode": "control-group",
+        "Description": "timelearner-6eacd6db-fac5-4395-938b-2f391eac5956.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "native_process_result": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1/train/process/result.json",
+      "sha256": "e69a5ce706288293cedda7a6f66512f7e62fda912d1510b45059c9db60c656d9",
+      "size": 1176
+    },
+    "process": {
+      "kind": "timelearner_process_result",
+      "schema_version": 2,
+      "execution": "completed",
+      "reason": "exit_zero_and_whole_group_closed",
+      "returncode": 0,
+      "wall_seconds": 4490.384280114435,
+      "model_time": null,
+      "runtime_provenance": "loaded_files_captured",
+      "mapping_error": null,
+      "runtime_fingerprint": "824fe0ef1430dca03a9619a777db7c79a666dcc47c56f61906ed725361aa6e70",
+      "ownership_scope": "bound_cgroup",
+      "all_processes_closed": true,
+      "scientific_verdict": null,
+      "operational_diagnostics": {
+        "kind": "timelearner_operational_diagnostics",
+        "schema_version": 1,
+        "policy": "owned-streams-v1",
+        "status": "clear",
+        "error_records": 0,
+        "warning_records": 0,
+        "unclassified_stderr_chunks": 0,
+        "reasons": [],
+        "examples": [],
+        "streams": [
+          {
+            "path": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "contained_streams_match": true,
+        "scientific_verdict": null
+      }
+    },
+    "controller_terminal": {
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "condition_id": "S-Branch-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "execution": "completed",
+      "full_history_audit_complete": false,
+      "new_Train": 1,
+      "physical_snapshots": 1,
+      "recognition_complete": false,
+      "runtime_provenance": "loaded_files_captured",
+      "scientific_verdict": null
+    }
+  },
+  "full_original_history_reader": {
+    "job_id": "Worker4-final-BranchNs-AdditionalLT-full-history-audit-20261204-r1",
+    "dispatch": {
+      "control_commit": "10ee7b4c5e22194857791b7805da3437548bf6ba",
+      "request_sha256": "cedb02e0ea426b989d48126524572af9ec53aa4aa21c0d29a3c197b2bb65cc0e",
+      "unit": "tl-Worker4-final-BranchNs-AdditionalLT-full-history-audit-20261204-r1",
+      "state": "MainPID=3540423\nActiveState=active\nSubState=running\nInvocationID=0dc19e170d214c4185a054407ea60ccb\n"
+    },
+    "status_at_dispatch": "active",
+    "acceptance_not_yet_claimed": true
+  },
+  "third_LT_cold_condition": {
+    "job_id": "Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1",
+    "condition_id": "S-Classic-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+    "dispatch": {
+      "control_commit": "20bb2faea8fced3bdd473c2cb8167dc1b8d90952",
+      "request_sha256": "70edae0fde3357dcc6ebeada296847a0507bb130d8f1695f7df40c11fa2fc351",
+      "unit": "tl-Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1",
+      "state": "MainPID=2552447\nActiveState=active\nSubState=running\nInvocationID=126541a0983b491595e8b2778288d75c\n"
+    },
+    "controller_Git": {
+      "commit": "995ae68d69901be30348b1eb0d82d52ba5feddf0",
+      "path": "Scripts/StructTrain/TimeLearner/profile_cold_scientific.py",
+      "blob": "453d6b3e0a26bf127ed67f56928cab0178a3b173"
+    },
+    "native_job": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/job.json",
+      "size": 817173,
+      "sha256": "e8cc10e3d87afeca6a645eddda8c4928f645560ba05459bfaa39444c667633a5"
+    },
+    "console_runtime": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/console-runtime.json",
+      "size": 12578,
+      "sha256": "fa37f0f3125ba07cdad37ca4f9fab24fe2cb6cf45db992646b3314e69dbd6951"
+    },
+    "immutable_profile_source": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-three-profile-generation-20261204-r1/profiles/gate/test-artifacts/artifact-4/TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000.json",
+      "size": 1013215,
+      "sha256": "cb1568e0f437c03f8633df0bab25305068d0cad44a4163fb30868972cfa3bbaa"
+    },
+    "status_at_dispatch": "active_native_preflight_before_Train"
+  },
+  "fixed_cold_conditions": 10,
+  "assigned_cold_conditions": 9,
+  "unstarted_cold_conditions": [
+    "Branch/Rs/additional-LT"
+  ],
+  "closed_native_cold_conditions": 6,
+  "full_histories_accepted_before_this_new_reader": 5,
+  "LT_recognition_or_quality_conclusion": null,
+  "repeated_finished_Train": false,
+  "whole_plan_complete": false,
+  "history_reader_followup": {
+    "execution": "completed",
+    "proof": "FinalAdditionalLTSecondHistoryAcceptance-20261204.json",
+    "full_history_counts": {
+      "logical_groups": 50,
+      "native_probes": 300,
+      "sampled_frames": 1080300,
+      "primary_bytes": 43613274
+    },
+    "original_InvalidObservation_retained": true
+  }
+}

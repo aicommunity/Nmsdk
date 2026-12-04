@@ -1,0 +1,362 @@
+{
+  "UTC": "2026-12-01T13:04:46.497346+00:00",
+  "cases": [
+    {
+      "actual_summary_scalars": {
+        "actual_model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+        "certificate": null,
+        "closed_boundary": true,
+        "controller_checkpoint": false,
+        "kind": "native_training_state_summary",
+        "model_epoch": 24,
+        "outcome": "budget_exhausted",
+        "reason": "maximum_sweeps_exhausted",
+        "restored_live_authority": false,
+        "schema_version": 9,
+        "session_attempt": 1,
+        "sha256": "160a462f0301fc4a2a3e94edef0f32f4c5672ceaf7d02a1098f1e2ff4b4cec96",
+        "state": "finished",
+        "transcript_model_epoch": 24
+      },
+      "declared_limits": {
+        "duration": 1.8,
+        "maximum_model_seconds": 10000,
+        "maximum_wall_seconds": 32400
+      },
+      "historical_array_counts": {
+        "accepted_parameters": 4,
+        "actual_parameters": 4,
+        "candidates": 48,
+        "final_group_ids": 4,
+        "final_semantic_proof_ids": 4,
+        "reference_group_ids": 4,
+        "reference_semantic_proof_ids": 4,
+        "references": 4,
+        "rejections": 3,
+        "resistance_domains": 0
+      },
+      "historical_summary_scalars": {
+        "actual_model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+        "applied_edits": 24,
+        "capture_epoch": 0,
+        "capture_revision": "afc6591cbec8c5bf68c66a472bbfe2473a9edc33a3fde5153f5d745890f28053",
+        "certificate": null,
+        "certificate_matches_actual_model": false,
+        "contains_controller_checkpoint": false,
+        "contains_evaluation_verdict": false,
+        "kind": "native_training_state_summary",
+        "measurement_method": "declared-window-basin-necessity-v1",
+        "model_epoch": 24,
+        "model_state_kind": "diagnostic",
+        "outcome": "budget_exhausted",
+        "owner_family_binding": "415bee0d5a50c3cdb954d130806696423429583842cfb2821f47d7e21a570dba",
+        "reason": "maximum_sweeps_exhausted",
+        "reference_complete": true,
+        "schema_version": 8,
+        "search_history_retained": true,
+        "search_probes": 106,
+        "source_origin": "63b8c0393ab5081797f727a53ad712d6532a7c52f0231b71b857048e0a53181a",
+        "state": "finished"
+      },
+      "job_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/job.json",
+        "sha256": "9fb10939f33f712e2e06ddba5bfe09497caad35974d4cb26259f4fc8a16f8200",
+        "size": 942699
+      },
+      "last_two_candidates": [
+        {
+          "amplitude_residual": -5.10812361638191e-05,
+          "input_index": 2,
+          "measurement_purpose": "selected_state_restore",
+          "model_epoch": 24,
+          "model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+          "parameters": {
+            "length": 26,
+            "resistance": 86000000,
+            "synapses": 4
+          },
+          "timing_high": -0.005499999999983629,
+          "timing_low": -0.005499999999983629,
+          "within_amplitude": false,
+          "within_timing": true
+        },
+        {
+          "amplitude_residual": -5.10812361638191e-05,
+          "input_index": 2,
+          "measurement_purpose": "selected_state_restore",
+          "model_epoch": 24,
+          "model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+          "parameters": {
+            "length": 26,
+            "resistance": 86000000,
+            "synapses": 4
+          },
+          "timing_high": -0.005500000000211003,
+          "timing_low": -0.005500000000211003,
+          "within_amplitude": false,
+          "within_timing": true
+        }
+      ],
+      "profile": "asymrm_c1nf",
+      "search_configuration": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "summary_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_summary.json",
+        "sha256": "fe7f2bed407f045f4bbd035760e26166330f3985eca0248c7204bd19368c1f2d",
+        "size": 4276151
+      },
+      "terminal_event_summary": {
+        "actual_model_epoch": 24,
+        "actual_model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+        "certificate": null,
+        "fresh_all_input_verification": false,
+        "historical_measurements_rebound_to_actual_epoch": false,
+        "kind": "timelearner_native_terminal_selection_event",
+        "native_transactions": 0,
+        "portable_export_supported": true,
+        "reason": "",
+        "rollback_attempted": false,
+        "rollback_succeeded": false,
+        "schema_version": 2,
+        "search_terminal_epoch": 24,
+        "search_terminal_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+        "session_attempt": 1,
+        "sha256": "df11da3d03e770d47f69db8307302ed2ebdfeff363c04c2c2de6fa72a7b71343",
+        "status": "already_current",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 0.6846453319303691
+      }
+    },
+    {
+      "actual_summary_scalars": {
+        "actual_model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+        "certificate": null,
+        "closed_boundary": true,
+        "controller_checkpoint": false,
+        "kind": "native_training_state_summary",
+        "model_epoch": 13,
+        "outcome": "budget_exhausted",
+        "reason": "native_training_time_budget_exhausted",
+        "restored_live_authority": false,
+        "schema_version": 9,
+        "session_attempt": 1,
+        "sha256": "1634aef7557922aac7bb1ad6dca4a7fc3f27ceef5a46b048d0d22dbd7b4eed52",
+        "state": "finished",
+        "transcript_model_epoch": 12
+      },
+      "declared_limits": {
+        "duration": 1.8,
+        "maximum_model_seconds": 10000,
+        "maximum_wall_seconds": 32400
+      },
+      "historical_array_counts": {
+        "accepted_parameters": 4,
+        "actual_parameters": 4,
+        "candidates": 27,
+        "final_group_ids": 0,
+        "final_semantic_proof_ids": 0,
+        "reference_group_ids": 4,
+        "reference_semantic_proof_ids": 4,
+        "references": 4,
+        "rejections": 0,
+        "resistance_domains": 0
+      },
+      "historical_summary_scalars": {
+        "actual_model_revision": "f3a8f840967a7e57f3e344e5c1b878f2ddb2b1b7fd2af7560be14909fff35a74",
+        "applied_edits": 12,
+        "capture_epoch": 0,
+        "capture_revision": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+        "certificate": null,
+        "certificate_matches_actual_model": false,
+        "contains_controller_checkpoint": false,
+        "contains_evaluation_verdict": false,
+        "kind": "native_training_state_summary",
+        "measurement_method": "declared-window-basin-necessity-v1",
+        "model_epoch": 12,
+        "model_state_kind": "diagnostic",
+        "outcome": "budget_exhausted",
+        "owner_family_binding": "6e99b59181d838ca3fd347bcbf9be65706d61c3781c7def7e721c83bd30864b6",
+        "reason": "native_training_time_budget_exhausted",
+        "reference_complete": true,
+        "schema_version": 8,
+        "search_history_retained": true,
+        "search_probes": 55,
+        "source_origin": "2da754e7eddb31b33c380aa4550c7169994aa10a992cb140ba2def5c04c6c53f",
+        "state": "finished"
+      },
+      "job_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/job.json",
+        "sha256": "b8358d71af76fcf3b342507d27ff8b0717f71b5ca97b853861021e2e68362994",
+        "size": 942388
+      },
+      "last_two_candidates": [
+        {
+          "amplitude_residual": -0.01681620804151862,
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "model_epoch": 11,
+          "model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+          "parameters": {
+            "length": 201,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          "timing_high": -0.005499999999983629,
+          "timing_low": -0.005499999999983629,
+          "within_amplitude": false,
+          "within_timing": true
+        },
+        {
+          "amplitude_residual": -0.015141587937775314,
+          "input_index": 1,
+          "measurement_purpose": "exploration",
+          "model_epoch": 12,
+          "model_revision": "f3a8f840967a7e57f3e344e5c1b878f2ddb2b1b7fd2af7560be14909fff35a74",
+          "parameters": {
+            "length": 201,
+            "resistance": 86000000,
+            "synapses": 2
+          },
+          "timing_high": -0.005499999999983629,
+          "timing_low": -0.005499999999983629,
+          "within_amplitude": false,
+          "within_timing": true
+        }
+      ],
+      "profile": "tau_h0_cquarter",
+      "search_configuration": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "summary_file": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_summary.json",
+        "sha256": "6da0267fb1a78f52d19a05b19e66697f8b3dfca24c7c3d40b70ca7a37fcd53fc",
+        "size": 53757195
+      },
+      "terminal_event_summary": {
+        "actual_model_epoch": 13,
+        "actual_model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+        "certificate": null,
+        "fresh_all_input_verification": false,
+        "historical_measurements_rebound_to_actual_epoch": false,
+        "kind": "timelearner_native_terminal_selection_event",
+        "native_transactions": 1,
+        "portable_export_supported": true,
+        "reason": "",
+        "rollback_attempted": false,
+        "rollback_succeeded": false,
+        "schema_version": 2,
+        "search_terminal_epoch": 12,
+        "search_terminal_revision": "f3a8f840967a7e57f3e344e5c1b878f2ddb2b1b7fd2af7560be14909fff35a74",
+        "session_attempt": 1,
+        "sha256": "669d826459ffd8ec0fbc1fd4c731c14eae9cbb0b86e77736998681e5b6fce51a",
+        "status": "restored",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "native_training_time_budget_exhausted",
+        "wall_seconds": 12.298571205232292
+      }
+    }
+  ],
+  "code_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "code_sources": [
+    "Core/TimeLearner/BoundedTraining.cpp:FinishVerification",
+    "Core/TimeLearner/NativeTrainingService.cpp:CheckBudget"
+  ],
+  "complete_Train_reattested": false,
+  "kind": "timelearner_exact_Ns_stop_reason_readback",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_runtime_reattested": false,
+  "training_completed": false
+}

@@ -1,0 +1,137 @@
+{
+  "kind": "timelearner_balanced_short16_independent_reader_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-01T21:47:13.209535+00:00",
+  "control_commit": "11be3963a740c7c4488d80878ab5f3add2bf324c",
+  "request_sha256": "6444c6290e8cbf8ab197f7a667deb0364aaf8d74122792a57c73e12ca99df0e9",
+  "reader": {
+    "LT_figures": 128,
+    "all_declared_counts_match": true,
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 179809,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/70/70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6",
+      "schema_version": 1,
+      "sha256": "70dd5eba0943fd2ab054398579c24532d7ca11d9a44d1d87ae7c3144179f64a6"
+    },
+    "execution": "completed",
+    "independent_primary_readback": true,
+    "new_Native_calls": 0,
+    "observations": 128,
+    "original_training_outcome": "unknown_after_external_timeout",
+    "restoration_compatibility": "retain-regular-glog-aliases-v1",
+    "scientific_verdict": null,
+    "soma_figures": 128,
+    "visually_reviewed": false,
+    "_file_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/terminal.json",
+      "size": 876,
+      "sha256": "4b941330c1edbfaf4ab6216628084a94a2691de1d8812f2c3330fe5445dfd9b9"
+    }
+  },
+  "independent_reader": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/independent-reader.json",
+    "size": 126441,
+    "sha256": "63d85d5a3594c4292894896de78769573889fc277fa1d8c773a7e5ccad409571"
+  },
+  "restoration": {
+    "archive_members_verified": 1048,
+    "archive_sha256": "16c66851bc61b372b427d6b4dc555d6c36b53ab7bcf2a322fe782a209a4b4565",
+    "compatibility": "retain-regular-glog-aliases-v1",
+    "kind": "timelearner_native_bundle_restoration",
+    "native_execution_attested": false,
+    "retained_regular_files": 1048,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_archive_modified": false,
+    "_file_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/restoration.json",
+      "size": 427,
+      "sha256": "1288a23648cae96fb9a70df381153abc9dd1904aaf00a04ddbf8e8767e14c2c9"
+    }
+  },
+  "regressions": {
+    "testsRun": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": {
+      "path": "/media/user/Data/TimeLearnerRefactor/requests/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/preflight-tests.log",
+      "sha256": "e1198bb419d2c1cec5d349231f852c15c21015c5010304b92983bc22427936a7",
+      "size": 2847
+    },
+    "new_Native_calls": 0,
+    "tested_reader_sha256": "5925ca18ea11877aef48c6abd81bbea41cf5278c8f1f247b16d9a07e76b75069",
+    "tested_portable_primary_sha256": "034a6f10016dafdb4b24365e36c4da6a6568f727bac487beac2da3dfe604f8d4",
+    "_file_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/requests/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/preflight-tests.json",
+      "size": 550,
+      "sha256": "ef5f0a3a29823a8a78f3efab8b346b41c1aab92c9dbc0ba06d889337255cd498"
+    }
+  },
+  "original_refusal": {
+    "original_failure": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-BranchRs-balanced-short16-independent-gallery-20261202/failure.json",
+      "sha256": "e156805aaddb70eb6d08acd447887f4c6b51b9323f3720bd67897b3fecc741ba",
+      "size": 1378
+    },
+    "source_archive_unchanged": true,
+    "original_failed_cache_retained": true,
+    "new_Native_calls": 0,
+    "_file_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/requests/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/original-refusal.json",
+      "size": 368,
+      "sha256": "0a8e955b6e0d0c9f412a0d7673eaf85fdd047a0a731b5eaecd7c891515d342a0"
+    }
+  },
+  "actual_PNG_counts": {
+    "prepared": true,
+    "soma_PNG": 256,
+    "LT_PNG": 384
+  },
+  "reviewed_selected_images": [
+    {
+      "group": "soma-figures",
+      "name": "preserve-6-3-positive-full.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/soma-figures/preserve-6-3-positive-full.png",
+      "size": 102081,
+      "sha256": "74eb3a601382f9c57e8c559bb59d62acc6b660b7f363cdd5e93336b75f9ee59e",
+      "local": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-branch-balanced-cadence-selected-qa\\soma-figures-preserve-6-3-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "group": "LT-figures",
+      "name": "preserve-6-3.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/LT-figures/preserve-6-3.png",
+      "size": 115470,
+      "sha256": "7b6e7941ccf44faf3d95cb7a6c2e946408df48ab00ad901ff4ab18a54673f1cb",
+      "local": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-branch-balanced-cadence-selected-qa\\LT-figures-preserve-6-3.png",
+      "visually_reviewed": true
+    },
+    {
+      "group": "soma-figures",
+      "name": "preserve-0-3-positive-full.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/soma-figures/preserve-0-3-positive-full.png",
+      "size": 97652,
+      "sha256": "5ea3e966d4939a1e4d049c0d824d955b0f193aa5b1c5912152f1d11142d6f488",
+      "local": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-branch-balanced-cadence-selected-qa\\soma-figures-preserve-0-3-positive-full.png",
+      "visually_reviewed": true
+    },
+    {
+      "group": "LT-figures",
+      "name": "preserve-0-3.png",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/M40-BranchRs-balanced-short16-independent-gallery-20261202-r2/LT-figures/preserve-0-3.png",
+      "size": 108830,
+      "sha256": "391e9a483a5a15148bb051de1b1e489c193060d5e91724930c0bbfa1def48958",
+      "local": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-02-branch-balanced-cadence-selected-qa\\LT-figures-preserve-0-3.png",
+      "visually_reviewed": true
+    }
+  ],
+  "all640_images_visually_reviewed": false,
+  "source_Train_not_promoted": true,
+  "source_native_ownership_reattested": false,
+  "new_Native_calls": 0,
+  "scientific_verdict": null
+}

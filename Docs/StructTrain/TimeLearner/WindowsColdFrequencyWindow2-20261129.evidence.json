@@ -1,0 +1,67 @@
+{
+  "kind": "timelearner_window2_cold_frequency_progress",
+  "schema_version": 1,
+  "observed_UTC": "2026-11-29T07:12:55Z",
+  "source": {
+    "compiled_root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+    "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "frequency_coordinator_root": "4f72d95037fc791573266b6b87249ad9968bda67",
+    "source_files_verified": 5278,
+    "NeuroModelerConsole_exe_sha256": "db4880c90950893734ff882d630cacf43640d93aa1413c88835227d52454074b"
+  },
+  "native_admission": {
+    "host": "10.245.1.8",
+    "job": "Win8-declared-window-native-fr1604",
+    "final_control_commit": "7e4a20ebb47785bd90d106ba55efee75d158416f",
+    "policy_cases": 45,
+    "declaration_codec_cases": 72,
+    "native_component_cases": 34,
+    "failed": 0,
+    "skipped": 0,
+    "python_dependency_cases": 9,
+    "closed_build_audit_passed": true,
+    "source_and_runtime_unchanged": true,
+    "all_native_groups_closed": true,
+    "original_build_accepted": false,
+    "original_build_outcome_unchanged": true
+  },
+  "cold_matrix": {
+    "job": "Win8-Cold-frequency-envelope-v2-fr1621",
+    "seed_commit": "a9e2390b841e0412e0608788019c2c5bfed901c9",
+    "owned_frozen_inputs_commit": "a9f930c9b885b854c96595a1efee596ff849ed41",
+    "ordered_cases": ["Classic-Rs-20000Hz", "Branch-Rs-20000Hz", "Classic-Rs-2000Hz", "Branch-Rs-2000Hz"],
+    "all_four_native_preflights_passed": true,
+    "effective_child_clocks_verified": true,
+    "other_static_physics_preserved": true,
+    "policy_id": "declared-native-envelope-window-v2",
+    "graph_feature_terms_limit_at_both_frequencies": 4096,
+    "CapturedPerInput_and_assigned_impulse_peak_unchanged": true,
+    "first_Train_live": true,
+    "physical_raw_records_observed": 34,
+    "selected_search_trial_ids": [
+      "Win8-Cold-frequency-envelope-v2-fr1621/Classic-Rs-20000Hz/session/1/search/1/composite/5/native/0",
+      "Win8-Cold-frequency-envelope-v2-fr1621/Classic-Rs-20000Hz/session/1/search/2/composite/6/native/2"
+    ],
+    "selected_search_observations_complete_and_valid": true,
+    "selected_search_observation_samples_each": 36001,
+    "previous_post_reference_rejection_point_passed": true,
+    "live_readback_is_not_a_full_training_audit": true,
+    "controller_pid": 13620,
+    "controller_creation_filetime": "134404086474335709",
+    "native_pid": 432,
+    "native_creation_filetime": "134404091798268939",
+    "native_job": "Local\\TimeLearner-253d1ccf-1763-4bf6-b72c-dfbe85a3b81f",
+    "runtime_fingerprint": "bcbdb35533da0216bfd64e1e7c29d96a682c1c402cf323f46bdd2863469f94c6",
+    "completed_TrainTest": false,
+    "runtime_window_fix_scientifically_accepted": false
+  },
+  "remaining_acceptance": [
+    "Read actual reference and candidate measurements of the new native Train",
+    "Audit each closed training package and all referenced primary observations",
+    "Export actual model,perform declared calibration and real frozen Test",
+    "Publish primary artifacts and temporal figures for every evaluated pattern"
+  ],
+  "fully_accepted_plan_stages": [0],
+  "full_mode_matrix_accepted": false,
+  "scientific_verdict": null
+}

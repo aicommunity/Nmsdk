@@ -1,0 +1,1527 @@
+{
+  "kind": "timelearner_goal_progress_additional_profiles_and_Rs_C_comparison",
+  "schema_version": 1,
+  "UTC": "2026-11-30T20:58:25.764150+00:00",
+  "fully_closed_stages": [
+    0
+  ],
+  "partial_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "fixture_source_commits": [
+    "dad32fee89662f2a9f32ee61128258b0ce8f0fb8",
+    "21d68ad4b704686cfc818072677f8244359178ca"
+  ],
+  "no_new_SDK_or_algorithm_change": true,
+  "profile_export": {
+    "UTC": "2026-11-30T19:52:40.682698+00:00",
+    "output/terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-profile-three-native-fixtures-20261130.json",
+        "sha256": "57a50a2eff9a317c648b1bf8f782a64b778a4db24969aa2d36ed31ded8c6f5d3",
+        "size": 1528
+      },
+      "receipt": {
+        "kind": "timelearner_additional_storage_profile_native_fixture_result",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/51/513b1c81554a0126ce171ef0edec480e34acf1e8646aa572737df84293449990",
+          "sha256": "513b1c81554a0126ce171ef0edec480e34acf1e8646aa572737df84293449990",
+          "bytes": 21369
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/eb/eb7b957fbb94bcb187cafc79feb440652e34ba3b3416242b0d8d9b67ac366efe",
+          "sha256": "eb7b957fbb94bcb187cafc79feb440652e34ba3b3416242b0d8d9b67ac366efe",
+          "bytes": 33321692
+        },
+        "members": 106,
+        "expanded_bytes": 212146071,
+        "tests": 3,
+        "profile_archives": 3,
+        "SDK_source_dependency": {
+          "catalogue": {
+            "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-rotations0-2-full-primary-20261130.json",
+            "sha256": "5ab270c2cfc29ed08c8689f9bd7e074f1fef038c3fef963cd60db6e7eed14fb6",
+            "size": 2112
+          },
+          "member_prefix": "source-6/"
+        },
+        "fixture_root_commit": "53f882ee39e61dd8bce89fc9b4b5198d8cb55d95",
+        "full_new_SDK_build_claimed": false,
+        "legacy_waveform_and_fresh_process_import_pending": true,
+        "independent_restore_pending": true,
+        "new_scientific_Train": 0,
+        "scientific_verdict": null
+      },
+      "UTC": "2026-11-30T19:52:05.639151+00:00"
+    },
+    "output/compile-result.json": {
+      "returncode": 0
+    },
+    "output/link-result.json": {
+      "returncode": 0
+    },
+    "compile.stderr": "",
+    "link.stderr": ""
+  },
+  "profile_fresh_import": {
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-three-fresh-import-20261130-r2.json",
+        "sha256": "290e87040dde6f33eb0ca0cd902d0b22206201870c2ffec520edcb48e949e43a",
+        "size": 1542
+      },
+      "receipt": {
+        "kind": "timelearner_additional_storage_profile_native_fixture_result",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bb/bb861e55e770db5a77ff23d6daba78658d7af6c2f1bf2f4b28f8566b0d6c2172",
+          "sha256": "bb861e55e770db5a77ff23d6daba78658d7af6c2f1bf2f4b28f8566b0d6c2172",
+          "bytes": 30136
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/b5/b5fe56790a5387cc7c74e70ca92ae0b80ed0f7db236ec54773172c9b83415e6c",
+          "sha256": "b5fe56790a5387cc7c74e70ca92ae0b80ed0f7db236ec54773172c9b83415e6c",
+          "bytes": 33264348
+        },
+        "members": 154,
+        "expanded_bytes": 212362050,
+        "tests": 3,
+        "profile_archives": 3,
+        "SDK_source_dependency": {
+          "catalogue": {
+            "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-rotations0-2-full-primary-20261130.json",
+            "sha256": "5ab270c2cfc29ed08c8689f9bd7e074f1fef038c3fef963cd60db6e7eed14fb6",
+            "size": 2112
+          },
+          "member_prefix": "source-6/"
+        },
+        "fixture_root_commit": "21d68ad4b704686cfc818072677f8244359178ca",
+        "full_new_SDK_build_claimed": false,
+        "fresh_process_import_passed": true,
+        "legacy_waveform_pending": true,
+        "independent_restore_pending": true,
+        "new_scientific_Train": 0,
+        "scientific_verdict": null
+      },
+      "UTC": "2026-11-30T20:20:24.233751+00:00"
+    },
+    "report.json": {
+      "kind": "timelearner_additional_storage_profile_native_fixture_result",
+      "schema_version": 1,
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0,
+      "full_verbatim_fixture_compiled": true,
+      "real_Rdk_Environment_and_storage": true,
+      "profile_archives": [
+        {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-profile-three-native-fixtures-20261130/profiles/TLAdditionalAsymRmD001C1e9F2000.json",
+          "sha256": "df5d44b47163655115c158b6fac92ca2e1277481438596230c610508770362b8",
+          "size": 837411
+        },
+        {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-profile-three-native-fixtures-20261130/profiles/TLAdditionalSymInhC1e9F2000.json",
+          "sha256": "4436ff143d31c39de4e79fcb67ce81b6c13a5b3ffb3fabf82a56d8713d7bdb75",
+          "size": 836935
+        },
+        {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-profile-three-native-fixtures-20261130/profiles/TLAdditionalTauH0C25e11F2000.json",
+          "sha256": "89a6c496ec34bc169035a87ce4dc7a79708f652e675316a231625b9bac4b3150",
+          "size": 837099
+        }
+      ],
+      "component_source_closure": {
+        "root": {
+          "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+          "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        }
+      },
+      "fixture_root_commit": "21d68ad4b704686cfc818072677f8244359178ca",
+      "static_libraries_and_common_fixture_objects_reused": true,
+      "full_new_SDK_build_claimed": false,
+      "legacy_waveform_equivalence_checked": false,
+      "fresh_process_import_checked": true,
+      "private_classes_initially_absent": true,
+      "semantic_identity_and_growth_checked": true,
+      "cases": [
+        {
+          "name": "AsymRmD001C1e9F2000",
+          "separate_native_process": true,
+          "test_xml": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-three-fresh-import-20261130-r2/AsymRmD001C1e9F2000/tests.xml",
+            "sha256": "44c0f845c8e200d0c1a88aff96c0638b4ddaf04d43ef407deb0f55a00dca92ac",
+            "size": 691
+          }
+        },
+        {
+          "name": "TauH0C25e11F2000",
+          "separate_native_process": true,
+          "test_xml": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-three-fresh-import-20261130-r2/TauH0C25e11F2000/tests.xml",
+            "sha256": "7e321abf5cfddf49de3c783dd6ab1c04c282ca64e409b21632d61a8641396458",
+            "size": 688
+          }
+        },
+        {
+          "name": "SymInhC1e9F2000",
+          "separate_native_process": true,
+          "test_xml": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-additional-storage-three-fresh-import-20261130-r2/SymInhC1e9F2000/tests.xml",
+            "sha256": "5979dbc942d385317423881b78b9fabe4b76704f17488b02c29900af783a0b14",
+            "size": 687
+          }
+        }
+      ],
+      "training_performed": false,
+      "scientific_verdict": null
+    }
+  },
+  "eight_profile_preflights": {
+    "UTC": "2026-11-30T20:18:30.732647+00:00",
+    "free_bytes": 2235543552,
+    "terminal.json": {
+      "execution": "completed",
+      "cases": 8,
+      "report": {
+        "path": "/home/user/timelearner-refactor/readbacks/Elder-additional-storage-eight-fresh-native-preflights-20261130-r3/report.json",
+        "sha256": "37a394eaa2478a795adcef0ed502ba1fc344c4a05e56d86901b9164ce1cae173",
+        "size": 10587
+      },
+      "independent_publication_pending": true,
+      "legacy_waveform_and_actual_profile_reference_capture_pending": true,
+      "new_scientific_Train": 0,
+      "UTC": "2026-11-30T20:16:47.361290+00:00"
+    },
+    "progress.json": {
+      "completed": 7,
+      "declared": 8,
+      "case": "Branch-syminh_stock_equivalence-Rs-2000Hz-readiness-v1",
+      "phase": "fresh-native-preflight",
+      "UTC": "2026-11-30T20:16:43.300834+00:00"
+    },
+    "report.json": {
+      "kind": "timelearner_additional_storage_profiles_eight_fresh_native_preflights",
+      "schema_version": 1,
+      "profile_fixture_archive": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-profile-three-native-fixtures-20261130.json",
+        "sha256": "57a50a2eff9a317c648b1bf8f782a64b778a4db24969aa2d36ed31ded8c6f5d3",
+        "size": 1528
+      },
+      "profile_fixture_archive_members_verified": 106,
+      "fixture_tests_checked": 3,
+      "legacy_waveform_equivalence_checked": false,
+      "new_profile_reference_capture_completed": false,
+      "ready_for_Train": false,
+      "saved_instance_full_roundtrip_checked": false,
+      "training_performed": false,
+      "scientific_verdict": null
+    }
+  },
+  "independent_profile_reader": {
+    "free_bytes": 154948222976,
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/AdditionalStorageProfiles-native-primary-independent-reader4-20261130.json",
+        "sha256": "92c609ac5295c2403416a32cd42babde4df7749f594d5a80e469ffa8dee85a0b",
+        "size": 1989
+      },
+      "receipt": {
+        "kind": "timelearner_additional_storage_profiles_independent_native_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1e/1e110873e1edcf596c356720f483d8c0bdfe6f9b3c16ab7ec3a3cf5b22df030d",
+          "sha256": "1e110873e1edcf596c356720f483d8c0bdfe6f9b3c16ab7ec3a3cf5b22df030d",
+          "bytes": 2927
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/08/083dc4b8c637e61cbdbe7b7da0b379c6eb1e03df61bfa9a4ab3dc99d28aab1f9",
+          "sha256": "083dc4b8c637e61cbdbe7b7da0b379c6eb1e03df61bfa9a4ab3dc99d28aab1f9",
+          "bytes": 7156
+        },
+        "members": 15,
+        "expanded_bytes": 28113,
+        "source_catalogues": {
+          "export": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-profile-three-native-fixtures-20261130.json",
+            "sha256": "57a50a2eff9a317c648b1bf8f782a64b778a4db24969aa2d36ed31ded8c6f5d3",
+            "size": 1528
+          },
+          "import": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-three-fresh-import-20261130-r2.json",
+            "sha256": "290e87040dde6f33eb0ca0cd902d0b22206201870c2ffec520edcb48e949e43a",
+            "size": 1542
+          },
+          "preflight": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Elder-additional-storage-eight-native-preflights-primary-20261130.json",
+            "sha256": "de3379cc9a706e962c3188efc2a05e846e6628f69be02f600248aaf2765f8e05",
+            "size": 1703
+          }
+        },
+        "archive_members_verified": 529,
+        "full_primary_audit_passed": true,
+        "export_tests_passed": 3,
+        "fresh_process_import_tests_passed": 3,
+        "native_preflights_passed": 8,
+        "training_performed": false,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:23:24.966554+00:00"
+    }
+  },
+  "Branch_Rs_pair_archive": {
+    "free_bytes": 120825696256,
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_matched_COn_COff_cold_full_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/0d/0dec398b9009e4f4111ff4dea8ac05e559236d57ccbc08a71c2d244843b30a7f",
+          "sha256": "0dec398b9009e4f4111ff4dea8ac05e559236d57ccbc08a71c2d244843b30a7f",
+          "bytes": 1662374
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/32/329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6",
+          "sha256": "329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6",
+          "bytes": 61430856
+        },
+        "members": 8909,
+        "expanded_bytes": 1779794814,
+        "source_directories": [
+          "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/branch-rs-capacitance-matched-cold-pair-jump12-20261130",
+          "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+          "/home/user/Nmsdk-experiments/operators/fourth-reset-78a95aff-20261130",
+          "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 4,
+        "SDK_included": true,
+        "SDK_dependency": null,
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+        "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+        "size": 1707
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:22:33.935196+00:00"
+    }
+  },
+  "Branch_Rs_pair_search_distribution": {
+    "C-On": {
+      "reason": "maximum_sweeps_exhausted",
+      "status": null,
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "candidates": 27,
+      "purpose_counts": {
+        "exploration": 24,
+        "selected_state_restore": 3
+      },
+      "measured_lengths_by_input": {
+        "0": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "1": [
+          1,
+          2,
+          3
+        ],
+        "2": [
+          1,
+          2,
+          3
+        ],
+        "3": []
+      },
+      "candidates_by_input": {
+        "2": 9,
+        "1": 9,
+        "0": 9
+      },
+      "small_history": {
+        "actual_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "applied_edits": 24,
+        "capture_epoch": 0,
+        "capture_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "certificate": null,
+        "certificate_matches_actual_model": false,
+        "contains_controller_checkpoint": false,
+        "contains_evaluation_verdict": false,
+        "kind": "native_training_state_summary",
+        "measurement_method": "declared-window-basin-necessity-v1",
+        "model_epoch": 24,
+        "model_state_kind": "diagnostic",
+        "outcome": "budget_exhausted",
+        "owner_family_binding": "00278269588a52e388e84711f277ed6486d8ea6c53730817b6cceb9e2cd7c95d",
+        "reason": "maximum_sweeps_exhausted",
+        "reference_complete": true,
+        "schema_version": 8,
+        "search_history_retained": true,
+        "search_probes": 58,
+        "source_origin": "6eb5972575757bc44709fc40acbf95a450016c8644d189f036bdbbcc0d866174",
+        "state": "finished"
+      }
+    },
+    "C-Off": {
+      "reason": "maximum_sweeps_exhausted",
+      "status": null,
+      "parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "candidates": 27,
+      "purpose_counts": {
+        "exploration": 24,
+        "selected_state_restore": 3
+      },
+      "measured_lengths_by_input": {
+        "0": [
+          1,
+          2,
+          3,
+          6,
+          12,
+          24,
+          48,
+          96
+        ],
+        "1": [
+          1,
+          2,
+          3,
+          6,
+          12
+        ],
+        "2": [
+          1,
+          2,
+          3,
+          6,
+          12
+        ],
+        "3": []
+      },
+      "candidates_by_input": {
+        "2": 9,
+        "1": 9,
+        "0": 9
+      },
+      "small_history": {
+        "actual_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "applied_edits": 24,
+        "capture_epoch": 0,
+        "capture_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "certificate": null,
+        "certificate_matches_actual_model": false,
+        "contains_controller_checkpoint": false,
+        "contains_evaluation_verdict": false,
+        "kind": "native_training_state_summary",
+        "measurement_method": "declared-window-basin-necessity-v1",
+        "model_epoch": 24,
+        "model_state_kind": "diagnostic",
+        "outcome": "budget_exhausted",
+        "owner_family_binding": "2bb046968a4838cd28a0ba532094ce37df46172d6c19898ef7cb46df4805295e",
+        "reason": "maximum_sweeps_exhausted",
+        "reference_complete": true,
+        "schema_version": 8,
+        "search_history_retained": true,
+        "search_probes": 58,
+        "source_origin": "052fd1b25beb3e583d99e9b67aa0ad9c75f430c3e38c292e5c6df2ec904ecca2",
+        "state": "finished"
+      }
+    }
+  },
+  "candidate_rotation2_timing": {
+    "design": {
+      "protocol_id": "frozen_eight_pattern_cadence_and_reset_v1",
+      "rotation": 2,
+      "cadence": "short",
+      "following_trial_reset_policy": "preserve_neuron_dynamics",
+      "first_trial_reset_policy": "reset_per_trial",
+      "duration_before_final_trial": 0.69,
+      "short_duration_rule": "ceil((max_original_last_input+0.2)*frequency)/frequency",
+      "final_quiet_tail_minimum_seconds": 2.0,
+      "final_observation_duration": 2.4905,
+      "frequency_hz": 2000,
+      "target_position": 6,
+      "source_pattern_hashes": [
+        "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+        "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+        "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+        "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+        "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+        "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+        "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+        "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6"
+      ],
+      "actual_onset_intervals_must_be_measured": true,
+      "complete_contiguous_observations_required": true,
+      "training_performed": false,
+      "threshold_selected": false,
+      "expected_response_counts": null,
+      "independent_stochastic_repetitions": false
+    },
+    "target": [
+      {
+        "trial_id": "rs-candidate-short-continuous-rotation2-elder11-20261130-r2/rotation-2/position-6",
+        "sample_id": "phasea-row-0",
+        "inputs": [
+          4.153,
+          4.233,
+          4.393,
+          4.633
+        ],
+        "spikes": [
+          4.3955,
+          4.636
+        ]
+      }
+    ],
+    "event_samples": [
+      "phasea-row-2",
+      "phasea-row-3",
+      "phasea-row-4",
+      "phasea-row-5",
+      "phasea-row-6",
+      "phasea-row-7",
+      "phasea-row-0",
+      "phasea-row-1"
+    ],
+    "counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.875,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.14285714285714285
+    }
+  },
+  "Classic_Rs_COn_independent_full_audit": {
+    "UTC": "2026-11-30T20:10:35.090250+00:00",
+    "free_bytes": 155397763072,
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-ClassicRs-COn-cold-independent-full-audit4-20261130.json",
+        "sha256": "db76b2f8ca347794807dbae27a8bcad3f3e98d3e7ad17e9c576231d23babc698",
+        "size": 1368
+      },
+      "receipt": {
+        "kind": "timelearner_Classic_Rs_COn_cold_independent_primary_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/aa/aa49b8ec07f76d25f136216c208a325783cd2c33556a8161f87f390010b35e87",
+          "sha256": "aa49b8ec07f76d25f136216c208a325783cd2c33556a8161f87f390010b35e87",
+          "bytes": 1618
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/c2/c2abd1b427b66a03a1f223bb7fc8ab7bc28908dc1df5aae389edd73e460871ff",
+          "sha256": "c2abd1b427b66a03a1f223bb7fc8ab7bc28908dc1df5aae389edd73e460871ff",
+          "bytes": 8220
+        },
+        "members": 8,
+        "expanded_bytes": 97568,
+        "source_catalogues": {
+          "primary": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Win8-ClassicRs-COn-cold-full-primary-20261130.json",
+            "sha256": "fceb24a7c2561c6c0afebb3f3c9e6f1c09276a2d53514de655f259f2c6506605",
+            "size": 1746
+          }
+        },
+        "archive_members_verified": 7665,
+        "full_primary_audit_passed": true,
+        "training_outcome": "budget_exhausted",
+        "classification_not_performed": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:02:06.136278+00:00"
+    },
+    "progress.json": {
+      "phase": "full-production-audit",
+      "operation": "train"
+    },
+    "restoration-primary.json": {
+      "kind": "timelearner_native_bundle_restoration",
+      "schema_version": 1,
+      "archive_sha256": "3badaf8b117609c515ddea3b0edfaf51c09cb241a3c1d51af8a7b0548c70887d",
+      "archive_members_verified": 7665,
+      "retained_regular_files": 7665,
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "omitted_redundant_aliases": [],
+      "source_archive_modified": false,
+      "native_execution_attested": false,
+      "scientific_verdict": null
+    }
+  },
+  "next_baseline_rotation3_dispatch": {
+    "control_commit": "d815aa76f960111f812d73cf66fdc01562fc5143",
+    "request_sha256": "d38941d3b214e714cc8cbeb2ebe103537187f4a5b546595090d9db980e0bcb7c",
+    "unit": "timelearner-rs-baseline-short-continuous-rotation3-m40-20261130",
+    "state": "MainPID=2448934\nActiveState=active\nSubState=running\nInvocationID=3e0ee27a905540d0ad413ab162d7e49e\n"
+  },
+  "pending": [
+    "Branch Rs C-On/C-Off recognition independent all-primary readback still required for C-Off; 24 C-On Soma/LT reactions rendered and independently restored as cache407 files; two target Soma views inspected; remaining visual QA, HTML link audit and C-Off figures pending",
+    "Classic Rs C-Off and sequential versus round-robin-q4 completion",
+    "Remaining target positions and matched reset controls; full temporal figures for new positions",
+    "Historical-to-private-profile waveform equivalence, actual profile reference capture, training and recognition",
+    "Full stages1-12 acceptance, no-ff integration and DOCX6",
+    "Named Windows Local Job Object is session-scoped: diagnostic from SSH session0 must not report closure merely because it cannot see a session1 object; active production controllers run in their original hidden session and check owned process identity. A portable cross-session group proof remains open."
+  ],
+  "preserved_failures": [
+    "Elder profile preflight r1 capacity rejection before Native",
+    "Elder profile preflight r2 inappropriate file-source transport, no Native; r3 omits it under the existing preflight contract",
+    "Fresh import fixture r1 used InspectModel as if it were IdentifyModel; corrected test uses VerifyModelIdentity, no production algorithm change",
+    "Branch pair archive r1 duplicate reservation resource; r2 coalesces resources, no repetition of Train",
+    "Threshold native model created and signed, process observer failed with ENODEV after capture; original failure retained, no baseline/Train/threshold-export rerun; new independent confirmation and frozen Test import existing audited candidate",
+    "32 server cgroup regression tests passed; first immediate Samba catalogue read failed the stability check. Re-read settled catalogue and verified both canonical objects in separate recovery record; no tests repeated",
+    "24-observation gallery first declaration used uppercase case IDs disallowed by existing schema; r2 fixes IDs and reuses the already verified restoration. No model run or plotting was repeated.",
+    "Shared report cache first failed disk admission before write; byte-verified old build/bundle duplicates retired, unique primary retained",
+    "Shared report cache second failed mismatched secondary-ledger demand dimensions; third uses existing disk_bytes-only volume capacity, all407 files restored; no model/plot rerun"
+  ],
+  "followup_dispatches": {
+    "BranchRs-COn-native-recognition-jump12-20261130": {
+      "control_commit": "75be220c8611b975fbf97adaa2cae671dcc6a86c",
+      "request_sha256": "a7e7c62da90caaabc13e974a64197f4ace5db7671c033ef5a51be9ec810dc69a",
+      "unit": "timelearner-BranchRs-COn-native-recognition-jump12-20261130",
+      "state": "MainPID=2296066\nActiveState=active\nSubState=running\nInvocationID=597becb523b84f2c8e53a07ff2e30b8f\n"
+    },
+    "BranchRs-COn-same-matrix-recognition-jump12-20261130": {
+      "control_commit": "0c53f4d6024a3fca9569ca5f245568895a16607d",
+      "request_sha256": "82c4f537a4f6515822f15d09438cb20ec3027b698f4227185d0ea6720594cab1",
+      "unit": "timelearner-BranchRs-COn-same-matrix-recognition-jump12-20261130",
+      "state": "MainPID=2296865\nActiveState=active\nSubState=running\nInvocationID=2c016a3cd0ad40e28190c6d8df6147ad\n"
+    },
+    "ClassicRs-candidate-short-rotations0-2-independent-reader4-20261130": {
+      "control_commit": "9677fc101f05e42483f4709abeec36f6bd5e0846",
+      "request_sha256": "9c599e6662619018a226551c8a4b2965defadd44897ebd05d073adfa400a6a44",
+      "unit": "timelearner-ClassicRs-candidate-short-rotations0-2-independent-reader4-20261130",
+      "state": "MainPID=3334368\nActiveState=active\nSubState=running\nInvocationID=c5269844b65d4491a6a0c9b0d8837281\n"
+    },
+    "Elder-retire-verified-Rs-rotations0-2-working-copies-20261130": {
+      "control_commit": "be5da668a627a8e2bb247d43dc36024caec4385e",
+      "request_sha256": "40330022555b14960cd001d08fd1e5875b9cae8e63a3ba58eb6aaaa57a1f508c",
+      "unit": "timelearner-Elder-retire-verified-Rs-rotations0-2-working-copies-20261130",
+      "state": "MainPID=2347594\nActiveState=active\nSubState=running\nInvocationID=314fa1c558d44019aca6acddcc805aaa\n"
+    },
+    "rs-candidate-short-continuous-rotation3-elder11-20261130": {
+      "control_commit": "1af950e27f7cd8b1c3b3e45266f28a53770fbb5a",
+      "request_sha256": "ca2b5d4c05f28dc59637a23b3f94dda41a65eca6c6affc091f398c074d8427fc",
+      "unit": "timelearner-rs-candidate-short-continuous-rotation3-elder11-20261130",
+      "state": "MainPID=2347716\nActiveState=active\nSubState=running\nInvocationID=2f105b9c93c24d8b927760c5ac0ad5b8\n"
+    },
+    "Branch_Rs_actual_recognition_archive": {
+      "control_commit": "ad785bb7da3371bf596b651f95caab20d149f60e",
+      "request_sha256": "4f042792ab58b0ed39f219d7a8bb1e021518fd70f4e1bd9ae87b63c63361baa5",
+      "unit": "timelearner-Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130",
+      "state": "MainPID=2327768\nActiveState=active\nSubState=running\nInvocationID=342875d62b49449fa8015ea5f3cbfba0\n"
+    },
+    "Branch_Rs_COn_24_temporal_report": {
+      "control_commit": "8e87d4ca73281c048a103fce3aeaa08f520a8038",
+      "request_sha256": "72fdf7a463a24e7f056588a49988ec6445946daf7e15e7319d975d86854e6bf0",
+      "unit": "timelearner-BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2",
+      "state": "MainPID=3346667\nActiveState=active\nSubState=running\nInvocationID=9056d74e228448b781fe7e2a99d7e498\n"
+    },
+    "Branch_Rs_COff_primary_archive": {
+      "control_commit": "351c6dd4a2b502856b4bd9dc5868b692e4316d0e",
+      "request_sha256": "c5eab9f3c29c266c6a3f7cbaacc9c672a9e38a988371f25cc3e560d49ee020d8",
+      "unit": "timelearner-Jump12-BranchRs-COff-transferred-fixed-threshold-Test-primary-20261130",
+      "state": "MainPID=2343874\nActiveState=active\nSubState=running\nInvocationID=b83e0ee106ec48129cc7f722fc5ba935\n"
+    },
+    "baseline_rotation3_primary_archive": {
+      "control_commit": "358a88e8f192318b278065b64c7456e2581b207a",
+      "request_sha256": "967a8d284c943711729bc39fe3074b868863bbab56f7393cf28d17249343bd74",
+      "unit": "timelearner-ClassicRs-baseline-short-rotation3-full-primary-20261130",
+      "state": "MainPID=2502615\nActiveState=active\nSubState=running\nInvocationID=fac159492e1e404585a4620e38ede28b\n"
+    }
+  },
+  "Branch_Rs_pair_independent_audit": {
+    "UTC": "2026-11-30T20:36:18.161441+00:00",
+    "free_bytes": 152212062208,
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-COff-independent-full-audit4-20261130.json",
+        "sha256": "e0cc97c2b74a256d6494dd570ac7e64cfebdf9e01930e1d81ad2aa72a92b9c7c",
+        "size": 1380
+      },
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COn_COff_cold_independent_primary_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2b/2b5201b68949eda5f110902a1c9e22de4db51955d51449aa264281249700d484",
+          "sha256": "2b5201b68949eda5f110902a1c9e22de4db51955d51449aa264281249700d484",
+          "bytes": 1956
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/b3/b3d2c9d9113137d1110ecaa518d24da202d3caf034961b16df052a9abf87f3b6",
+          "sha256": "b3d2c9d9113137d1110ecaa518d24da202d3caf034961b16df052a9abf87f3b6",
+          "bytes": 9008
+        },
+        "members": 10,
+        "expanded_bytes": 177411,
+        "source_catalogues": {
+          "primary": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+            "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+            "size": 1707
+          }
+        },
+        "archive_members_verified": 8909,
+        "full_primary_audit_passed": true,
+        "training_outcome": "budget_exhausted",
+        "classification_not_performed": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:33:12.406051+00:00"
+    },
+    "progress.json": {
+      "role": "C-Off",
+      "phase": "full-production-audit",
+      "operation": "train"
+    }
+  },
+  "candidate_rotations_independent_reader": {
+    "UTC": "2026-11-30T20:36:18.231965+00:00",
+    "free_bytes": 152212062208,
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-rotations0-2-independent-reader4-20261130.json",
+        "sha256": "84843aa9cb40429bcb7fbb3cc1ca40603165a0ed34c57d8b5fdf2363ec3c3484",
+        "size": 1363
+      },
+      "receipt": {
+        "kind": "timelearner_Classic_Rs_candidate_two_short_rotations_independent_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/bd/bd87ea7f9980b3c140393847c243113749abfb72860919c4b0b42470d0c55907",
+          "sha256": "bd87ea7f9980b3c140393847c243113749abfb72860919c4b0b42470d0c55907",
+          "bytes": 1462
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/26/264e9e03ee48f1149ab52b0976fb5e7f52d67116d72e9474abea751bc02f413a",
+          "sha256": "264e9e03ee48f1149ab52b0976fb5e7f52d67116d72e9474abea751bc02f413a",
+          "bytes": 6776
+        },
+        "members": 7,
+        "expanded_bytes": 30161,
+        "source_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-rotations0-2-full-primary-20261130.json",
+          "sha256": "5a06c9a074eb7e2fb8cd9e250908c2351a7878ff96cf528e97ed7403a95f6a76",
+          "size": 2106
+        },
+        "archive_members_verified": 6537,
+        "observations_reaudited": 16,
+        "control_Git_sets_verified": 2,
+        "temporal_figures_and_manual_QA_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:34:19.777256+00:00"
+    }
+  },
+  "Branch_Rs_COn_native_import": {
+    "UTC": "2026-11-30T20:36:17.745785+00:00",
+    "free_bytes": 120781021184,
+    "terminal.json": {
+      "execution": "completed",
+      "original_training_outcome": "budget_exhausted",
+      "source": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130/C-On/train/native/train_stopped_state.json",
+        "sha256": "718bb70bd8634d06949ebef2a0fd5686a1cffbe1aaa4b7c9fa50b76cb23d33e8",
+        "size": 387901698
+      },
+      "source_audit_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-COff-independent-full-audit4-20261130.json",
+        "sha256": "e0cc97c2b74a256d6494dd570ac7e64cfebdf9e01930e1d81ad2aa72a92b9c7c",
+        "size": 1380
+      },
+      "physical_projection": {
+        "kind": "timelearner_physical_DATA_projection",
+        "schema_version": 1,
+        "source": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130/C-On/train/native/train_stopped_state.json",
+          "sha256": "718bb70bd8634d06949ebef2a0fd5686a1cffbe1aaa4b7c9fa50b76cb23d33e8",
+          "size": 387901698
+        },
+        "output": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130/solo-physical-data.json",
+          "sha256": "3ce87edab2319005d4424cdb25a5bcd9d8ce36cff2b20e432a9f7bdc72782d2f",
+          "size": 667596
+        },
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "schema_version": 8,
+          "state_kind": "diagnostic",
+          "sha256": "d125a553b90c870d3928917a55c64980578558e9468c6387778aada108a0258d",
+          "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+        },
+        "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "physical_model_data_sha256": "4aa74390642d923db18b691632fb467cbb5461db7d64e2d284daa627448609c8",
+        "source_unchanged": true,
+        "source_history_retained_separately": true,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "scientific_verdict": null
+      },
+      "native_conversion": {
+        "native_process_completed": true,
+        "physical_roundtrip_verified": true,
+        "portable_model_audit": {
+          "kind": "physical_model_data_audit",
+          "schema_version": 1,
+          "data_only": true,
+          "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+          "pattern_size": 4,
+          "branch": true,
+          "frequency_hz": 2000.0,
+          "threshold_path": "$.LTZone",
+          "threshold_classes": [
+            "TLNativeFast3F2000_LTZone"
+          ],
+          "effective_threshold": 100.0,
+          "source_training_evidence_checked": false,
+          "native_import_verified": false,
+          "training_certificate_transferred": false,
+          "calibration_confirmed": false,
+          "evaluation_verdict": null,
+          "explicit_conversion_data": true,
+          "native_conversion_verified": false
+        },
+        "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "model_sha256": "267d140b32b6605b08a98f926442c7f74ca1d1196a558decf3be748ed391cfd2",
+        "source_package_sha256": "d125a553b90c870d3928917a55c64980578558e9468c6387778aada108a0258d",
+        "source_evidence_included": false,
+        "explicit_conversion": true,
+        "explicit_threshold_candidate": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "original_execution_reclassified": false,
+        "scientific_verdict": null,
+        "resource_reservation": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130-conversion/resource-reservation.json",
+          "sha256": "932873944bad3c6534f8d3e147080baf1c9898702e7076526ec5d26c15eca4fa",
+          "size": 2206
+        }
+      },
+      "recognition_DATA": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130-conversion/native/model.json",
+        "sha256": "0734e33fee95b33535270c631453fc9b534dd0ab43695d6563414a10e34d2dc9",
+        "size": 1885702
+      },
+      "new_Train": false,
+      "classification_pending": true,
+      "scientific_verdict": null,
+      "UTC": "2026-11-30T20:33:39.011125+00:00"
+    }
+  },
+  "Branch_Rs_COn_actual_threshold_Test": {
+    "terminal.json": {
+      "execution": "completed",
+      "result": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130/result.json",
+        "sha256": "9a8e6b84fb67348802101086a15f3b65f47994d06dc6d30a7462cb5076afa156",
+        "size": 2794
+      },
+      "original_training_outcome": "budget_exhausted",
+      "same_matrix": true,
+      "independent_holdout": false,
+      "new_Train": false,
+      "UTC": "2026-11-30T20:39:32.409971+00:00"
+    },
+    "confirmation-result.json": {
+      "phase": "confirmation",
+      "execution": "completed",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.25,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.8571428571428571
+      },
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+      "threshold": 0.02677621381340528,
+      "native_execution": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130-primary/confirmation/native/execution.json",
+        "sha256": "5c66fa51237745a4e46128b725a05bf00c5395ad9b9021ea9ec4e7ba547d9ac0",
+        "size": 3378
+      },
+      "complete_windows": 8,
+      "frozen_model_verified": true
+    },
+    "frozen-test-result.json": {
+      "phase": "frozen-test",
+      "execution": "completed",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.25,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.8571428571428571
+      },
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+      "threshold": 0.02677621381340528,
+      "native_execution": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130-primary/frozen-test/native/execution.json",
+        "sha256": "06f1cb0d6adf23985a2b9d94839be45bf4d22004fbd007c2de3b1ea205fe62e0",
+        "size": 3377
+      },
+      "complete_windows": 8,
+      "frozen_model_verified": true
+    }
+  },
+  "cgroup_observer_server_checks": {
+    "execution": "completed",
+    "tests": 32,
+    "failures": 0,
+    "skips": 0,
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Worker4-cgroup-observation-retirement-regressions-20261130.json",
+      "sha256": "cf7aa75c5f984016dc3b770702cebaebcacb8b687f1a2f6384ca6868a988652d",
+      "size": 1151
+    },
+    "source_tests_result": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-cgroup-observation-retirement-regressions-20261130/tests-result.json",
+      "sha256": "7eae4f8720bf89501383cb83c770a4517e3ccbe34d63cc7c26f7b74e9c181966",
+      "size": 401
+    },
+    "original_publication_failure": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-cgroup-observation-retirement-regressions-20261130/failure.json",
+      "sha256": "36931180c99111f310817b242f788f5c77afb087a2bd7fa2e0c3bc9af5fcb8c2",
+      "size": 2014
+    },
+    "original_failed_unit_preserved": true,
+    "no_new_tests_or_neural_runs": true,
+    "canonical_objects_verified": true,
+    "original_threshold_failure_cause_confirmed": false
+  },
+  "observer_fix_root_commit": "ca89a3f4d563706cd5757dcde16e76e6c279c3ff",
+  "observer_fix_original_failure_cause_confirmed": false,
+  "Branch_Rs_COn_counts": {
+    "initial_threshold100": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 7
+    },
+    "actual_confirmed_threshold": 0.02677621381340528,
+    "confirmation": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "frozen_Test": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "same_matrix": true,
+    "independent_holdout": false,
+    "eligible_for_working_algorithm_DOCX": false,
+    "reason": "fewer than two true negatives",
+    "training_outcome": "budget_exhausted"
+  },
+  "Branch_Rs_COff_actual_Test": {
+    "terminal.json": {
+      "execution": "completed",
+      "result": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130/result.json",
+        "sha256": "f1d7496f749cb49f70ed8a6d0076cb63357932c3f11e0347c94b89aa84074786",
+        "size": 3978
+      },
+      "original_training_outcome": "budget_exhausted",
+      "same_matrix": true,
+      "independent_holdout": false,
+      "new_Train": false,
+      "UTC": "2026-11-30T20:47:22.327385+00:00"
+    },
+    "frozen-test-result.json": {
+      "phase": "frozen-test",
+      "execution": "completed",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.25,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.8571428571428571
+      },
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+      "threshold": 0.02677621381340528,
+      "native_execution": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-primary/frozen-test/native/execution.json",
+        "sha256": "255236d561bb41df009ccb39274e1a6791a0854564b039ab4c3bac870b64814a",
+        "size": 3366
+      },
+      "complete_windows": 8,
+      "frozen_model_verified": true
+    }
+  },
+  "Branch_Rs_COn_actual_recognition_archive": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COn_actual_recognition_primary_with_preserved_threshold_observer_failure",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/95/95d5ffdc805f208ce0cbed1046412faf5750b0ffdddd912df80425fe3a3eb541",
+          "sha256": "95d5ffdc805f208ce0cbed1046412faf5750b0ffdddd912df80425fe3a3eb541",
+          "bytes": 48118
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/9c/9c9140ce6985bf3a4e2b69da7369a649507f1f01822fb5db32abbe94a0db7572",
+          "sha256": "9c9140ce6985bf3a4e2b69da7369a649507f1f01822fb5db32abbe94a0db7572",
+          "bytes": 21729064
+        },
+        "members": 285,
+        "expanded_bytes": 162305413,
+        "source_directories": [
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COn-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COn-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-same-matrix-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COn-same-matrix-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-same-matrix-recognition-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COn-same-matrix-recognition-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-native-recognition-jump12-20261130-conversion-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-same-matrix-recognition-jump12-20261130-primary",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-same-matrix-recognition-jump12-20261130-threshold-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-threshold-candidate-independent-confirmation-jump12-20261130-primary"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 5,
+        "SDK_included": false,
+        "SDK_dependency": {
+          "catalogue": "experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+          "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+          "source_member_prefix": "source-2/"
+        },
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130.json",
+        "sha256": "009c580abcd3fefde0479476b856d626288737d7731093b868e83064c4ed2eb3",
+        "size": 3045
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:44:32.072455+00:00"
+    },
+    "input-inventory.json": {
+      "members": 285,
+      "expanded_bytes": 162305413,
+      "all_original_sources_retained": true
+    }
+  },
+  "M40_baseline_rotation3": {
+    "terminal.json": {
+      "execution": "completed",
+      "result": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation3-m40-20261130/result.json",
+        "sha256": "ffdee93662cd1b074728542b678a13fd02a08077cc16b7ca89b5ddfed05b9f3d",
+        "size": 11160
+      },
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6,
+        "targets": 1,
+        "foils": 7,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.875,
+        "target_hit_rate": 1.0,
+        "foil_response_rate": 0.14285714285714285
+      },
+      "new_native_model_calls": 1,
+      "source_Train_outcome_not_reclassified": true,
+      "matched_reset_control_pending": true,
+      "scientific_verdict": null,
+      "UTC": "2026-11-30T20:40:47.775000+00:00"
+    }
+  },
+  "M40_import_opt_in_guard": {
+    "terminal.json": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-additional-storage-import-general-suite-guard-20261130.json",
+        "sha256": "a3f2c1586b354cc5284610a5288f529503bc5eed6187e8d3bb01e4eeafe07f14",
+        "size": 1542
+      },
+      "receipt": {
+        "kind": "timelearner_additional_storage_profile_native_fixture_result",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/97/97de0826e90d83157d73c1c7618d9f83a58b351becc0651d80d2379d8d8cb391",
+          "sha256": "97de0826e90d83157d73c1c7618d9f83a58b351becc0651d80d2379d8d8cb391",
+          "bytes": 34784
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/41/413b9c59ff7b3053766049c4872810fe6856903836051dc14a05eb9f066880a8",
+          "sha256": "413b9c59ff7b3053766049c4872810fe6856903836051dc14a05eb9f066880a8",
+          "bytes": 33308184
+        },
+        "members": 178,
+        "expanded_bytes": 212423781,
+        "tests": 3,
+        "profile_archives": 3,
+        "SDK_source_dependency": {
+          "catalogue": {
+            "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-rotations0-2-full-primary-20261130.json",
+            "sha256": "5ab270c2cfc29ed08c8689f9bd7e074f1fef038c3fef963cd60db6e7eed14fb6",
+            "size": 2112
+          },
+          "member_prefix": "source-6/"
+        },
+        "fixture_root_commit": "4dfce7fb0cc327566f82d3c22f5b061aa6a832e8",
+        "full_new_SDK_build_claimed": false,
+        "fresh_process_import_passed": true,
+        "legacy_waveform_pending": true,
+        "independent_restore_pending": true,
+        "new_scientific_Train": 0,
+        "scientific_verdict": null
+      },
+      "UTC": "2026-11-30T20:41:36.390113+00:00"
+    },
+    "report.json": {
+      "kind": "timelearner_additional_storage_profile_native_fixture_result",
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0,
+      "general_suite_without_external_archives_skips_explicit_import_cases": true
+    }
+  },
+  "test_guard_source_commit": "4dfce7fb0cc327566f82d3c22f5b061aa6a832e8",
+  "Branch_Rs_COff_primary_archive": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COff_actual_Test_with_fixed_threshold_from_COn",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/a1/a1c29b50a2414f22bb189ff67b4c7c486358e54132cdbf1dd0e057eda270fff6",
+          "sha256": "a1c29b50a2414f22bb189ff67b4c7c486358e54132cdbf1dd0e057eda270fff6",
+          "bytes": 31610
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/5c/5c6495871b529d99a68e3d44405376c48a54b6e5287ca79636d0c8961630130e",
+          "sha256": "5c6495871b529d99a68e3d44405376c48a54b6e5287ca79636d0c8961630130e",
+          "bytes": 21547416
+        },
+        "members": 185,
+        "expanded_bytes": 114072775,
+        "source_directories": [
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-native-recognition-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-native-recognition-jump12-20261130-conversion",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/requests/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-native-recognition-jump12-20261130-conversion-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-threshold-inputs",
+          "/home/user/Nmsdk-experiments/readbacks/BranchRs-COff-transferred-fixed-threshold-Test-jump12-20261130-primary"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 3,
+        "SDK_included": false,
+        "SDK_dependency": {
+          "catalogue": "experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+          "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+          "source_member_prefix": "source-2/"
+        },
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COff-transferred-fixed-threshold-Test-primary-20261130.json",
+        "sha256": "83c06bf7cc725b2efacc5f5c5118fba229466da36c0bc44c7380faa695c5050d",
+        "size": 2717
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:51:00.262282+00:00"
+    }
+  },
+  "baseline_rotation3_primary_archive": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Classic_Rs_baseline_short_rotation3_actual_primary",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/7d/7d411680605833b02317091b5271ef55b2e860386bdfb50060be741e5cbb0f4d",
+          "sha256": "7d411680605833b02317091b5271ef55b2e860386bdfb50060be741e5cbb0f4d",
+          "bytes": 16017
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/73/73276dcae6e62e307d38ed8194ef7ab3bc3b128cc95906a4988a09bd805eceee",
+          "sha256": "73276dcae6e62e307d38ed8194ef7ab3bc3b128cc95906a4988a09bd805eceee",
+          "bytes": 23301484
+        },
+        "members": 88,
+        "expanded_bytes": 474629561,
+        "source_directories": [
+          "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation3-m40-20261130",
+          "/media/user/Data/TimeLearnerRefactor/requests/rs-baseline-short-continuous-rotation3-m40-20261130",
+          "/media/user/Data/TimeLearnerRefactor/readbacks/rs-baseline-short-continuous-rotation3-m40-20261130-native"
+        ],
+        "original_native_groups_reobserved_closed": true,
+        "actual_source_terminals_verified": true,
+        "full_sources_retained": true,
+        "glog_alias_compatibility": "retain-regular-glog-aliases-v1",
+        "glog_alias_count": 1,
+        "SDK_included": false,
+        "SDK_dependency": {
+          "catalogue": "experiments/2026-11-30/ClassicRs-baseline-short-rotations0-2-full-primary-20261130.json",
+          "sha256": "5ab270c2cfc29ed08c8689f9bd7e074f1fef038c3fef963cd60db6e7eed14fb6",
+          "member_prefix": "source-6/"
+        },
+        "independent_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-baseline-short-rotation3-full-primary-20261130.json",
+        "sha256": "5c899a15f9b87f78ed669dd84cec3ca1309f627e6409c661a259f855dc3c72f3",
+        "size": 1825
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:50:10.929536+00:00"
+    }
+  },
+  "Branch_Rs_24_temporal_report": {
+    "terminal.json": {
+      "execution": "completed",
+      "receipt": {
+        "kind": "timelearner_Branch_Rs_COn_24_actual_observations_Soma_LT_report",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/1c/1ca967737d30edd0806b34db129e7891404e64d452f3b850d6fa1fa334c00ae5",
+          "sha256": "1ca967737d30edd0806b34db129e7891404e64d452f3b850d6fa1fa334c00ae5",
+          "bytes": 80616
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/e6/e63cf1d99a101262a49319ac8de0bf0b0c89a241d8885b50aa4baa2ff69a18d6",
+          "sha256": "e63cf1d99a101262a49319ac8de0bf0b0c89a241d8885b50aa4baa2ff69a18d6",
+          "bytes": 15783528
+        },
+        "members": 407,
+        "expanded_bytes": 58956398,
+        "source_catalogues": {
+          "primary": {
+            "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130.json",
+            "sha256": "009c580abcd3fefde0479476b856d626288737d7731093b868e83064c4ed2eb3",
+            "size": 3045
+          }
+        },
+        "source_primary_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-actual-recognition-and-preserved-failure-primary-20261130.json",
+          "sha256": "009c580abcd3fefde0479476b856d626288737d7731093b868e83064c4ed2eb3",
+          "size": 3045
+        },
+        "production_primary_audits_included": true,
+        "Soma_trials": 24,
+        "LT_trials": 24,
+        "archive_members_verified": 285,
+        "all_source_actual_loaded_bytes_verified": true,
+        "manual_visual_QA_pending": true,
+        "independent_report_restore_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2.json",
+        "sha256": "fe8059304604e1493edc2f7ef0340b681832982e00b6facacf2bffe4f196231c",
+        "size": 1812
+      },
+      "local_viewer": "/home/user/Nmsdk-experiments/readbacks/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2/index.html",
+      "manual_visual_QA_pending": true,
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T20:50:13.903344+00:00"
+    },
+    "rendered_png": 48
+  },
+  "Branch_Rs_24_shared_report_cache": {
+    "terminal.json": {
+      "execution": "completed",
+      "source_catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/BranchRs-COn-24-observations-independent-Soma-LT-report4-20261130-r2.json",
+        "sha256": "fe8059304604e1493edc2f7ef0340b681832982e00b6facacf2bffe4f196231c",
+        "size": 1812
+      },
+      "archive_members_verified": 407,
+      "Soma_trials": 24,
+      "LT_trials": 24,
+      "viewer_relative": "cache/timelearner/BranchRs-COn-24-observations-20261130/restored/report/index.html",
+      "viewer_UNC": "//10.245.1.15/E/Nmsdk-StructTrainExpData/cache/timelearner/BranchRs-COn-24-observations-20261130/restored/report/index.html",
+      "canonical_source_unchanged": true,
+      "manual_visual_QA_pending": true,
+      "source_Train_still_budget_exhausted": true,
+      "new_native_calls": 0
+    },
+    "example_PNG": [
+      "branch-rs-con-baseline-0-positive-full.png",
+      "branch-rs-con-baseline-0.png",
+      "branch-rs-con-baseline-1-positive-full.png",
+      "branch-rs-con-baseline-1.png"
+    ]
+  },
+  "Branch_Rs_actual_target_events": {
+    "C-On": {
+      "inputs": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spikes": [
+        0.0935
+      ],
+      "offset_from_last_input": [
+        -0.39649999999999996
+      ]
+    },
+    "C-Off": {
+      "inputs": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spikes": [
+        0.0935
+      ],
+      "offset_from_last_input": [
+        -0.39649999999999996
+      ]
+    }
+  },
+  "selected_visual_QA": [
+    {
+      "member": "report/figures/branch-rs-con-baseline-0-positive-full.png",
+      "sha256": "d3559151790fc2512622ccdcae8bd1c30e178166a1df7c12ae241c84481b95d4",
+      "bytes": 100597,
+      "scope": "selected target positive-full Soma figure; all-trial visual QA remains open",
+      "readable_time_amplitude_and_input_overlay": true
+    },
+    {
+      "member": "report/figures/branch-rs-con-frozen-test-0-positive-full.png",
+      "sha256": "52dde169b601ecde5ff9a9d1391db0388165b480b93dce10e46b3985feba6294",
+      "bytes": 101673,
+      "scope": "selected target positive-full Soma figure; all-trial visual QA remains open",
+      "readable_time_amplitude_and_input_overlay": true
+    }
+  ]
+}

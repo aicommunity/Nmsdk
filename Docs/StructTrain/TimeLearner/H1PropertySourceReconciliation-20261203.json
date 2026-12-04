@@ -1,0 +1,60 @@
+{
+  "kind": "timelearner_bounded_H1_property_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-03T14:43:39.699269+00:00",
+  "prior_property_review": "ConfiguredPropertyReview-20261203.json",
+  "original_properties": 211,
+  "configured_properties": 6,
+  "prior_PulseLib": "aff4a110f98ed760cedb5aa772f797137981eb60",
+  "current_PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+  "source_files": [
+    {
+      "path": "Core/NNeuronTimeLearner.h",
+      "old_blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "new_blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "old_sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1",
+      "new_sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1",
+      "identical": true
+    },
+    {
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "old_blob": "9669f11d38619d1122ff45bfc6148c2963545764",
+      "new_blob": "0c19e6ab0b7e57fbef40155c73c37748df388ab3",
+      "old_sha256": "bf0dd1c604f4680e5c1890e447912b5177399caab4fb610d24b12beb6e116706",
+      "new_sha256": "56db7d04f9a21c66707d6d39c95e3dffc5bdeeac83570ceaf70f226e8c8a2d61",
+      "identical": false
+    },
+    {
+      "path": "Core/NNeuronTimeLearnerBranch.h",
+      "old_blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "new_blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "old_sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d",
+      "new_sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d",
+      "identical": true
+    },
+    {
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "old_blob": "ed1c3f56b1e077e33b02a6fd2b3908fc1d05f876",
+      "new_blob": "d2d20a41d01e322abec0eaa4bc5f1ce7b978c58a",
+      "old_sha256": "1c52d2c4d38d1547910805513df26b4ed3fbe51775858c6102b37a7ec99b02bd",
+      "new_sha256": "ba148182a754abdad9ef3543f07a81a43ebb91f4ba48abb0f49c38f1eb6b7c18",
+      "identical": false
+    }
+  ],
+  "changed_cpp_function_hunks": [
+    "@@ -4156,5 +4156,2 @@ void NNeuronTimeLearner::ValidateNativeModelDeclaration()",
+    "@@ -4935,5 +4935 @@ void NNeuronTimeLearnerBranch::ValidateNativeModelDeclaration()",
+    "@@ -5368 +5364 @@ TimeLearner::ResistanceDomainAssessment NNeuronTimeLearnerBranch::AssessNativeRe",
+    "@@ -5443 +5439 @@ TimeLearner::NativeEditResult NNeuronTimeLearnerBranch::ApplyNativeParametersWit"
+  ],
+  "public_declarations_changed": false,
+  "configured_property_setters_defaults_registrations_changed": false,
+  "changed_native_policy": "NativeOwnerEditSpec preserves the declared solo inhibition edit policy; Branch explicitly selects the branch resistance-domain policy. Frozen recognition inspection remains separate.",
+  "runtime_owner_acceptance": "MixedInhibitionAccepted-20261203.ru.md",
+  "current_owning_native_source": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+  "new_numerical_tests_run": 0,
+  "new_scientific_Train": false,
+  "whole_parameter_runtime_matrix_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

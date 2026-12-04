@@ -1,0 +1,103 @@
+{
+  "job": "M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1",
+  "role": "ClassicNsLegacy",
+  "model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+  "state": {
+    "failure": 0,
+    "lengths": [
+      57,
+      57,
+      49,
+      1
+    ],
+    "maximum_rs": [],
+    "minimum_rs": [],
+    "need": true,
+    "phase": 0,
+    "reported_references": [
+      0.015781441626431136,
+      0.01583076091113289,
+      0.015781466599796845,
+      0.015781441636542715
+    ],
+    "synapses": [
+      21,
+      20,
+      19,
+      1
+    ],
+    "tip_rs": [
+      86000000,
+      86000000,
+      86000000,
+      86000000
+    ]
+  },
+  "training_result": {
+    "case_id": "Classic-Ns",
+    "controller_version_property": 1,
+    "kind": "matched_legacy_native_training_observation",
+    "model_elapsed": 45.441500000000005,
+    "native_service_state": 0,
+    "outer_model_limit": false,
+    "outer_wall_limit": true,
+    "physical_model_revision": "cb6ff98aa437d03597e1019bfd82f3aae87681ecd3317fd86df74488f03d9d1b",
+    "raw_final_state": {
+      "failure": 0,
+      "lengths": [
+        57,
+        57,
+        49,
+        1
+      ],
+      "maximum_rs": [],
+      "minimum_rs": [],
+      "need": true,
+      "phase": 0,
+      "reported_references": [
+        0.015781441626431136,
+        0.01583076091113289,
+        0.015781466599796845,
+        0.015781441636542715
+      ],
+      "synapses": [
+        21,
+        20,
+        19,
+        1
+      ],
+      "tip_rs": [
+        86000000,
+        86000000,
+        86000000,
+        86000000
+      ]
+    },
+    "recognition_assessed": false,
+    "role": "ordinary_legacy_dispatch",
+    "scheduler_ticks": 90883,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+    "training_status": "legacy_uncertified",
+    "wall_elapsed": 1803.307720334269
+  },
+  "expected_tip_only": 61,
+  "actual_tip_only": 61,
+  "extra": [],
+  "missing": [],
+  "nominal_tip_only_routing_valid": true,
+  "source": {
+    "path": "/home/user/TimeLearnerCadenceOutputs/M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/final-neuron-identity.json",
+    "sha256": "ecea98763112d894dd0dde218fa6e270a1bdab8b79df04c303059d9f7dc6ac6b",
+    "size": 4037110
+  },
+  "new_Train_verdict": null,
+  "kind": "timelearner_corrected_ClassicNs_scientific_Train_intermediate_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-04T08:51:29.543637+00:00",
+  "PulseLib": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "accepted_scope": "Completed Ns observations and actual final stimulus graph only; Rs in same owned job still active",
+  "training_convergence_accepted": false,
+  "frozen_evaluation_pending": true
+}

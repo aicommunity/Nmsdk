@@ -1,0 +1,109 @@
+{
+  "kind": "timelearner_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-11-30T07:44:15.304403+00:00",
+  "source_catalogue": "experiments/2026-11-30/M40-ClassicNs-Gen-Win8-actual-frozen-Test-20261130.json",
+  "source_catalogue_sha256": "1c5b29876ecfa8f6e8cc57621221b02998d7640b443de53067536f4d48320220",
+  "cache_relative": "cache/timelearner/M40-ClassicNsGen-independent-Soma-LT-gallery4-20261130",
+  "images_actually_viewed": [
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-0.png",
+      "bytes": 230121,
+      "sha256": "e206a3869163993f2539e255f20f15f978d9103241138220e7dc62366a9d783c"
+    },
+    {
+      "relative_path": "LT-views/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 192229,
+      "sha256": "e5ef59afc1271263755b0ee2d71ff09abc05a0e0bb2428be0c10440e9c2d1fe4"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-1.png",
+      "bytes": 219864,
+      "sha256": "9e5bdc2368e0409657ba071d2eec5d31733518b2b833891b5f9727dd89e06982"
+    },
+    {
+      "relative_path": "LT-views/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 184481,
+      "sha256": "63d5a06f035378d160f11b62eeff6cbdd5c3c14ae0fe16810dc756f1c928eb0b"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-2.png",
+      "bytes": 229243,
+      "sha256": "934a37b545d53bceb92765592d90c07949d946d2c8ead06000f5d6594c04023b"
+    },
+    {
+      "relative_path": "LT-views/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 191238,
+      "sha256": "c6c088a87a47b7e4a5b200ee1ab47e8a21376a33bf48f329875cf0645d18c351"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-3.png",
+      "bytes": 222343,
+      "sha256": "90c603d66fba635462a8179a24da52e1a821ed5313a776c4b45962f993bad4fb"
+    },
+    {
+      "relative_path": "LT-views/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 182613,
+      "sha256": "3d4df569ec353f486b1c394611f29eeabba81250b6039c018b876a653fae233e"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-4.png",
+      "bytes": 225070,
+      "sha256": "9a7b0504b22d9fa0bb94ed5f577fd3d78218460a79b6e5d23445b598f584727c"
+    },
+    {
+      "relative_path": "LT-views/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 190820,
+      "sha256": "0ea6ad6ab3d6335fecf77e56acdccddf7ca809352383bbf5a43b03037edc5988"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-5.png",
+      "bytes": 224487,
+      "sha256": "ad9937645c0cf4badc290519dc7abc8cdcadbd43066ee0730fb42426a7aa7775"
+    },
+    {
+      "relative_path": "LT-views/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 189333,
+      "sha256": "149f35b38e7c394a118b9b88e115fa595afe43114440ebed068aec6ebc4c9fdf"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-6.png",
+      "bytes": 219163,
+      "sha256": "54002a335cea0dce1e372d21d09572c5aaf0c331b63b49c0a0f9ceb3cce15fbd"
+    },
+    {
+      "relative_path": "LT-views/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 184484,
+      "sha256": "817a926fa931f33f2f26d8b0fe679a2e6a3d6b1329f48211de356505bb1be583"
+    },
+    {
+      "relative_path": "figures/m40-classicns-gen-frozen-7.png",
+      "bytes": 214694,
+      "sha256": "7450b662b45b8eeb32500070d81fabb2814b6c99860ba7e396a47903aa0fcf1f"
+    },
+    {
+      "relative_path": "LT-views/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+      "bytes": 185175,
+      "sha256": "2d2eef5adf9afbb4ff177e0c8170a2f20bc74efd802d97bc774e5fb0f8b07151"
+    }
+  ],
+  "soma_main_views_reviewed_for_all8": true,
+  "LT_positive_overviews_reviewed_for_all8": true,
+  "all_gallery_pngs_reviewed": false,
+  "remaining_views": [
+    "ordinary_full_LT_recovery_views",
+    "extra_peak_and_time_zoom_views",
+    "positive_soma_extra_views"
+  ],
+  "observed_findings": [
+    "All eight main Soma figures show four compartments, real input overlays, whole observation windows and readable response views.",
+    "LT positive views display the actual decision potential, threshold, real shared input and recorded spike events; this potential is distinct from an individual soma compartment maximum.",
+    "Target spike precedes the fourth input; plotted TP remains the declared whole-window classification.",
+    "False responses in rows 2,4,5 and silent rows 1,3,6,7 agree with the complete frozen observation audit.",
+    "Large negative post-spike recovery is visible in the main Soma views; positive LT views explicitly retain the reference to ordinary full recovery views."
+  ],
+  "layout_obstructions_found": false,
+  "scientific_verdict": null,
+  "training_certificate_inferred": false,
+  "all_views_acceptance_claimed": false
+}

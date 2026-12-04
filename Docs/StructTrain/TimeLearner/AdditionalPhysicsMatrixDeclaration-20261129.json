@@ -1,0 +1,1226 @@
+{
+  "kind": "timelearner_additional_physics_matrix_readiness_declaration",
+  "schema_version": 1,
+  "prepared_utc": "2026-11-29T08:25:40.289284+00:00",
+  "status": "read_only_source_and_recorded_metadata_readiness",
+  "report": "AdditionalPhysicsMatrixReadiness-20261129.ru.md",
+  "native_storage_profile_term": "StorageProfileSpec/RegisteredStorageProfile; not a replacement for the native ModelArchive wire format",
+  "execution": {
+    "models_run": false,
+    "tests_run": false,
+    "builds_run": false,
+    "servers_changed": false,
+    "git_mutations": false,
+    "v6_documents_changed": false
+  },
+  "scope": {
+    "future_cases": 8,
+    "independent_trainings_performed": 0,
+    "topologies": [
+      "Classic",
+      "Branch"
+    ],
+    "frequency_hz": 2000,
+    "stimulus_pulses_M": 4,
+    "relative_input_times_ms": [
+      0,
+      80,
+      240,
+      480
+    ],
+    "initial_isi_s": [
+      0.01,
+      0.08,
+      0.16,
+      0.24
+    ],
+    "normalization_native": "N1",
+    "normalization_report": "Rs",
+    "user_N0": "Classic",
+    "user_N1": "Branch",
+    "historical_short_duration_experiments_added": false,
+    "temporal_similarity_claim": false,
+    "inhibitory_banks_declared": [],
+    "inhibitory_causal_effect_assessed": false
+  },
+  "ownership_contract": {
+    "UseElementDefaults": false,
+    "parent_uniform_overrides": "zeroed by RegisterStorageProfile at private construction boundary",
+    "per_tick_parent_override_forbidden": true,
+    "shared_prototype_changes_forbidden": true,
+    "preserve_role_specific_exc_inh_parameters": true,
+    "preserve_body_lt_difference": true,
+    "arbitrary_existing_per_node_heterogeneity_requires": "complete native ModelArchive or native learned/stopped-state import with identity readback; never reconstruct from uniform recipe",
+    "RegisterFeedbackStorageProfile_not_a_legacy_ownership_converter": true,
+    "uniform_profile_physics_not_generic_heterogeneous_auditor": true
+  },
+  "common_recipe_expected_readback": {
+    "no_LTMembrane": true,
+    "channel_FBResistance_inherited_from_Bio": 10000000.0,
+    "exc_channel_Type": -1,
+    "inh_channel_Type": 1,
+    "exc_synapse_Type": -1,
+    "inh_synapse_Type": 1,
+    "body_FeedbackGain": 2.0,
+    "body_UseAveragePotential": true,
+    "all_nodes_frequency_hz": 2000,
+    "construction_archive_default_threshold": 0.0117,
+    "cold_ModelSpec2_explicit_threshold": 100.0
+  },
+  "verified_historical_archives": {
+    "source": "FastProfilePhysicsAcceptance-20261115.json",
+    "native": {
+      "sha256": "75888c9f40b27fdcca1605997ab0358025ff293fc13b1ffe5cb10ba9e429095a",
+      "object": "objects/sha256/75/75888c9f40b27fdcca1605997ab0358025ff293fc13b1ffe5cb10ba9e429095a",
+      "bytes": 2176845,
+      "scope": "4 profiles x2 rates;8 actual cases,8 exported archives; this task did not reopen CAS"
+    },
+    "console_readback": {
+      "sha256": "c0c03ffe1d4821808f0ff0c939a130fcadad5507e1e048f369e26e2453839330",
+      "object": "objects/sha256/c0/c0c03ffe1d4821808f0ff0c939a130fcadad5507e1e048f369e26e2453839330",
+      "bytes": 1433343,
+      "scope": "Earlier2 cases,5 preflight operations,4 burst operations; stock/profile0 cold and grown raw CSV equality"
+    },
+    "variant_parameters": [
+      {
+        "variant": 0,
+        "C_F": 1e-09,
+        "DissociationTC_s": 0.005
+      },
+      {
+        "variant": 1,
+        "C_F": 5e-10,
+        "DissociationTC_s": 0.005
+      },
+      {
+        "variant": 2,
+        "C_F": 2.5e-10,
+        "DissociationTC_s": 0.005
+      },
+      {
+        "variant": 3,
+        "C_F": 2.5e-10,
+        "DissociationTC_s": 0.002
+      }
+    ],
+    "scientific_success_inferred": false
+  },
+  "locally_read_fast3": {
+    "archive_sha256": "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21",
+    "identity_valid_claim_in_record": true,
+    "metadata_state_kind": "model_spec",
+    "source_file_sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533",
+    "C_F": 2.5e-10,
+    "inh_Rm_Ohm": 10000000.0,
+    "inh_Rsyn_Ohm": 86000000.0,
+    "FeedbackGain": 2.0,
+    "UseElementDefaults": false,
+    "LTMembraneClassName": "",
+    "new_native_import_or_export_performed": false
+  },
+  "profiles": [
+    {
+      "id": "fast3",
+      "neuron_class": "TLNativeFast3F2000_Neuron",
+      "status": "verified_archive_available_in_local_recorded_job",
+      "legacy_class": "NSPNeuronGenD002C25e11",
+      "recipe": {
+        "name": "TLNativeFast3F2000",
+        "frequencyHz": 2000,
+        "neuronBaseClass": "NSPNeuronGen",
+        "ltZoneBaseClass": "NPulseLTZoneThreshold",
+        "positiveGeneratorBaseClass": "NPNeuronPosCGenerator",
+        "negativeGeneratorBaseClass": "NPNeuronNegCGenerator",
+        "initialThreshold": 0.0117,
+        "body": {
+          "baseClass": "NPMembraneBio",
+          "excChannel": {
+            "baseClass": "NPExcChannelBio",
+            "capacity": 2.5e-10,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "inhChannel": {
+            "baseClass": "NPInhChannelBio",
+            "capacity": 2.5e-10,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "excSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.002,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "inhSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.002,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "useAveragePotential": true,
+          "feedbackGain": 2.0
+        },
+        "ltMembrane": null
+      },
+      "archive": {
+        "kind": "timelearner_model_archive",
+        "schema_version": 1,
+        "sha256": "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21",
+        "metadata": {
+          "calibration": {
+            "ltzone_path": "$.LTZone",
+            "protocol": "profile-default-not-calibrated",
+            "status": "fixed",
+            "threshold": 0.0117
+          },
+          "conversion": {
+            "mode": "none"
+          },
+          "implementation_id": "timelearner-native-fast-profile-v1",
+          "state_kind": "model_spec",
+          "training": {
+            "status": "not_trained"
+          }
+        },
+        "definition_count": 29,
+        "source_file": {
+          "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz-preflight\\native\\job.json",
+          "bytes": 940902,
+          "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533"
+        },
+        "json_pointer": "/profile_archives/0",
+        "full_payload_copied_into_declaration": false,
+        "production_canonical_digest_recomputed_this_task": false
+      },
+      "evidence_scope": "Earlier native 8-case profile fixture/readback acceptance plus locally recorded Window2 preflight metadata; no new execution or scientific verdict in this task"
+    },
+    {
+      "id": "asymrm_c1nf",
+      "neuron_class": "TLAdditionalAsymRmD001C1e9F2000_Neuron",
+      "status": "source_recipe_only_no_profile_archive_verified",
+      "legacy_class": "NSPNeuronGenAsymRmD001C1e9",
+      "recipe": {
+        "name": "TLAdditionalAsymRmD001C1e9F2000",
+        "frequencyHz": 2000,
+        "neuronBaseClass": "NSPNeuronGen",
+        "ltZoneBaseClass": "NPulseLTZoneThreshold",
+        "positiveGeneratorBaseClass": "NPNeuronPosCGenerator",
+        "negativeGeneratorBaseClass": "NPNeuronNegCGenerator",
+        "initialThreshold": 0.0117,
+        "body": {
+          "baseClass": "NPMembraneBio",
+          "excChannel": {
+            "baseClass": "NPExcChannelBio",
+            "capacity": 1e-09,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "inhChannel": {
+            "baseClass": "NPInhChannelBio",
+            "capacity": 1e-09,
+            "resistance": 100000000.0,
+            "restingResistance": 100000000.0
+          },
+          "excSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.001,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "inhSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 860000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.001,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "useAveragePotential": true,
+          "feedbackGain": 2.0
+        },
+        "ltMembrane": null
+      },
+      "archive": null,
+      "evidence_scope": "Explicit legacy assignments read in NPulseLibrary.cpp lines1271-1290; proposed storage-owned reconstruction not executed"
+    },
+    {
+      "id": "tau_h0_cquarter",
+      "neuron_class": "TLAdditionalTauH0C25e11F2000_Neuron",
+      "status": "source_recipe_only_no_profile_archive_verified",
+      "legacy_class": "NSPNeuronGenAsymRmD001C25e11TauH0_S100",
+      "recipe": {
+        "name": "TLAdditionalTauH0C25e11F2000",
+        "frequencyHz": 2000,
+        "neuronBaseClass": "NSPNeuronGen",
+        "ltZoneBaseClass": "NPulseLTZoneThreshold",
+        "positiveGeneratorBaseClass": "NPNeuronPosCGenerator",
+        "negativeGeneratorBaseClass": "NPNeuronNegCGenerator",
+        "initialThreshold": 0.0117,
+        "body": {
+          "baseClass": "NPMembraneBio",
+          "excChannel": {
+            "baseClass": "NPExcChannelBio",
+            "capacity": 2.5e-10,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "inhChannel": {
+            "baseClass": "NPInhChannelBio",
+            "capacity": 2.5e-10,
+            "resistance": 100000000.0,
+            "restingResistance": 100000000.0
+          },
+          "excSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.001,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "inhSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 860000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.001,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "useAveragePotential": true,
+          "feedbackGain": 2.0
+        },
+        "ltMembrane": null
+      },
+      "archive": null,
+      "evidence_scope": "H0 capacity5e-11/1e-10/2.5e-10/5e-10/1e-9 mapping read in NPulseLibrary.cpp1415-1447; selected2.5e-10 only. Historical S100 label does not set future stimulus duration"
+    },
+    {
+      "id": "syminh_stock_equivalence",
+      "neuron_class": "TLAdditionalSymInhC1e9F2000_Neuron",
+      "status": "source_recipe_only_no_profile_archive_verified",
+      "legacy_class": "NSPNeuronGenSymInhC1e9",
+      "recipe": {
+        "name": "TLAdditionalSymInhC1e9F2000",
+        "frequencyHz": 2000,
+        "neuronBaseClass": "NSPNeuronGen",
+        "ltZoneBaseClass": "NPulseLTZoneThreshold",
+        "positiveGeneratorBaseClass": "NPNeuronPosCGenerator",
+        "negativeGeneratorBaseClass": "NPNeuronNegCGenerator",
+        "initialThreshold": 0.0117,
+        "body": {
+          "baseClass": "NPMembraneBio",
+          "excChannel": {
+            "baseClass": "NPExcChannelBio",
+            "capacity": 1e-09,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "inhChannel": {
+            "baseClass": "NPInhChannelBio",
+            "capacity": 1e-09,
+            "resistance": 10000000.0,
+            "restingResistance": 10000000.0
+          },
+          "excSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.005,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "inhSynapse": {
+            "baseClass": "NPSynapseBio",
+            "resistance": 86000000.0,
+            "secretionTC": 0.001,
+            "dissociationTC": 0.005,
+            "pulseDuration": 0.001,
+            "pulseAmplitude": 1.0,
+            "usePulseSignal": true,
+            "usePresynapticInhibition": false,
+            "inhibitionCoefficient": 0.0
+          },
+          "useAveragePotential": true,
+          "feedbackGain": 2.0
+        },
+        "ltMembrane": null
+      },
+      "archive": null,
+      "evidence_scope": "Legacy alias source has UseElementDefaults=true; intended child parameters equal stock by source, actual waveform equivalence remains a gate. Reuse accepted stock baseline rather than repeat a redundant Train"
+    }
+  ],
+  "cases": [
+    {
+      "id": "Classic-fast3-Rs-2000Hz-readiness-v1",
+      "profile_id": "fast3",
+      "topology": "Classic",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLNativeFast3F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940902,
+        "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "43b826d3742f5fc0b09e5977d9dc8b5248217afebac93bbe163d33dedc52cf26",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "exact_existing_archive_ref",
+        "archive_sha256": "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21"
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Branch-fast3-Rs-2000Hz-readiness-v1",
+      "profile_id": "fast3",
+      "topology": "Branch",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLNativeFast3F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940849,
+        "sha256": "72bb8e6f717e71112a31a3b456c2c61ffd9c0c21fa40d8ae16990b17894f26ae"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "168d0fc7feb4f1895981fec050bcfe5be850c8f8dbb4339005428c05b0bb2e66",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "exact_existing_archive_ref",
+        "archive_sha256": "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21"
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Classic-asymrm_c1nf-Rs-2000Hz-readiness-v1",
+      "profile_id": "asymrm_c1nf",
+      "topology": "Classic",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalAsymRmD001C1e9F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940902,
+        "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "bc44908f849aff669ec40a7a77f4bd1707785354dc7220efa3c2ac37bd442809",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Branch-asymrm_c1nf-Rs-2000Hz-readiness-v1",
+      "profile_id": "asymrm_c1nf",
+      "topology": "Branch",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalAsymRmD001C1e9F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940849,
+        "sha256": "72bb8e6f717e71112a31a3b456c2c61ffd9c0c21fa40d8ae16990b17894f26ae"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "8be4538687079f47e2eaff3ab84d1102db855fb8e44acd0020ccaabd677e26c7",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Classic-tau_h0_cquarter-Rs-2000Hz-readiness-v1",
+      "profile_id": "tau_h0_cquarter",
+      "topology": "Classic",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalTauH0C25e11F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940902,
+        "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "7eb7d13dd2d3ead94a7fb8a58e2b10f092e540479dcc4e82e06be42d9fbc7e03",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Branch-tau_h0_cquarter-Rs-2000Hz-readiness-v1",
+      "profile_id": "tau_h0_cquarter",
+      "topology": "Branch",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalTauH0C25e11F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940849,
+        "sha256": "72bb8e6f717e71112a31a3b456c2c61ffd9c0c21fa40d8ae16990b17894f26ae"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "c65b674010c0848b7e17a5ae0817bda73d7ee5f23b28f8bacdf172528a78f336",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Classic-syminh_stock_equivalence-Rs-2000Hz-readiness-v1",
+      "profile_id": "syminh_stock_equivalence",
+      "topology": "Classic",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalSymInhC1e9F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940902,
+        "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "f51820d1c45010b378bd03a9a83b3117a04b97dfbddb727223977bd9a20d4dc0",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    },
+    {
+      "id": "Branch-syminh_stock_equivalence-Rs-2000Hz-readiness-v1",
+      "profile_id": "syminh_stock_equivalence",
+      "topology": "Branch",
+      "purpose": "future_native_construction_transport_preflight",
+      "normalization_in_report": "Rs",
+      "native_model_spec": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 2000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.01,
+          0.08,
+          0.16,
+          0.24
+        ],
+        "initial_threshold": 100,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 256,
+        "maximum_resistance_ratio": 1000,
+        "neuron_class": "TLAdditionalSymInhC1e9F2000_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_model_spec_file": {
+        "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Temp\\timelearner-native-window-admission-records-fr1635\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz-preflight\\native\\job.json",
+        "bytes": 940849,
+        "sha256": "72bb8e6f717e71112a31a3b456c2c61ffd9c0c21fa40d8ae16990b17894f26ae"
+      },
+      "allowed_model_spec_changes_from_source": [
+        "neuron_class"
+      ],
+      "declared_model_spec_json_sha256": "1dbd571ba6d7d1afe05b29d16645e7cad7c1cf0c9d1c9c9aa56c77751379ea66",
+      "digest_encoding": "UTF-8 sorted-key compact JSON; declaration digest, not native semantic model hash",
+      "profile_archives_binding": {
+        "mode": "missing_must_export_verified_archive_before_job_creation",
+        "archive_sha256": null
+      },
+      "executable_training_job_created": false,
+      "native_execution_performed": false,
+      "ready_to_run_train": false,
+      "required_before_native_preflight": [
+        "fresh_private_profile_export_if_missing",
+        "full_archive_dependency_closure",
+        "pin_exact_runtime_and_source_closure",
+        "effective_child_and_binding_readback",
+        "startup_ownership_checks",
+        "all_child_frequency_2000Hz"
+      ],
+      "required_before_training": [
+        "closed_successful_preflight",
+        "positive_factor_control",
+        "fresh_full_window_composite_reference_capture",
+        "preregistered_complete_training_and_evaluation_protocol",
+        "resource_quantity_capacity_admission"
+      ]
+    }
+  ],
+  "missing": [
+    "New AsymRm/Tau/SymInh native model_spec profile archives, complete definition inventories, byte digests, semantic fingerprints and actual fresh-process readback",
+    "Matching owned target runtime compatibility and class-closure readback for each future case; source availability alone is not runtime acceptance",
+    "Per-case real Take/reuse/Reset/growth and full native import/export checks preserving every declared channel/synapse value and connections",
+    "Actual legacy-to-storage waveform equivalence controls for the reconstructed source recipes",
+    "For scientifically active inhibition: separately preregistered NativeEditSpec.inhibition connectivity and positive response control; empty current inhibition vector does not test inhibition",
+    "New trained-state and classifier results; no scientific success prediction",
+    "Full historical Bin stimulus/config bindings for all Tau H0 spans were not inspected; no historical short-span replay is declared",
+    "Exact member names and per-profile archive hashes for variants0/1/2 inside prior CAS were not recovered locally in this task"
+  ],
+  "sources": [
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Scripts\\StructTrain\\TimeLearner\\native_model_spec.py",
+      "bytes": 1767,
+      "sha256": "a403462fdbd937062d99092831a5594c3d482a3bb1c3ddcb1e1f8ecbb8c39000"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Scripts\\StructTrain\\TimeLearner\\uniform_profile_physics.py",
+      "bytes": 6000,
+      "sha256": "c7db9626a5c20560f1aad381ba280dc8aa84787305cff0035326045391232db0"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Tests\\Integration\\Libraries\\Test_PulseLib_ClassImages.cpp",
+      "bytes": 25494,
+      "sha256": "8cae2d3276e30cdf41c8c6a0ab3cd95b1a233a91dda09eff164f985d413ce969"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Tests\\Integration\\Libraries\\Test_PulseLib_StorageProfiles.cpp",
+      "bytes": 27156,
+      "sha256": "d94c22a7fd6486debb1b3a2867ce5b9e43cf9814f1a53f38e6b24eaf6980db7a"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Tests\\Integration\\Libraries\\Test_PulseLib_ModelArchive.cpp",
+      "bytes": 43023,
+      "sha256": "2aa6ad52e1d3f1efcfd65636b90010876b5aa0154ea10cd2c3fe54ad038c372c"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\App\\NeuroModelerConsole\\TimeLearnerTrainingJob.cpp",
+      "bytes": 24120,
+      "sha256": "87fd3af86e97de37bea29ac91b8666b08be1706f0a3f0b7a3a3dbbe57bd20bf3"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\TimeLearner\\StorageProfiles.h",
+      "bytes": 3126,
+      "sha256": "79789658e4ce7616e6eecbcde269c9ca659e0df439e4693445da33c68e20fd43"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\TimeLearner\\StorageProfiles.cpp",
+      "bytes": 15472,
+      "sha256": "f456231e6f1859a9ee59a71caecc6dbf9567a89711b64a5d77751592c493be73"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\TimeLearner\\ModelArchive.h",
+      "bytes": 5501,
+      "sha256": "31c0d563fb5c5a375529eee93d2351c5c352eccacdddc08af95d561075913ae3"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\TimeLearner\\NativeModelBuilder.cpp",
+      "bytes": 39594,
+      "sha256": "47e9f23146aa8f479fcea54b6615e9a5bb4c7e5a91b670b545c91eefcead41b3"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\TimeLearner\\ConfiguredNativeTraining.cpp",
+      "bytes": 38932,
+      "sha256": "c0ed379bf8b4f4e120801c7aa6ec6c779a6f7aa9e0942db34e4074bec7fc4802"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\NPulseLibrary.cpp",
+      "bytes": 103317,
+      "sha256": "a7a50590d7b8ff052eed95f5e85540826ede221f9b36a22eeb1358424a5f3432"
+    },
+    {
+      "path": "E:\\Science-Repo\\pulselib-export-memory\\Core\\NPulseNeuron.cpp",
+      "bytes": 36078,
+      "sha256": "fc8283f77e319fd520d2bdf172cd6ab02c4875cf1f2ae81ca8b6d79fe670da52"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Docs\\StructTrain\\TimeLearner\\FastProfilePhysicsAcceptance-20261115.json",
+      "bytes": 13505,
+      "sha256": "01f51d4e8a67638b98f4f5dd63e57c8251aacfa1472a0d19d666bf58df542934"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Docs\\StructTrain\\TimeLearner\\ScientificProfileDrift.ru.md",
+      "bytes": 7001,
+      "sha256": "7ae89c3fb6fdcb8212e9b6a2d331559937c1d6cca1719659c2a9bdf4dd322985"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Docs\\StructTrain\\TimeLearner\\ModelArchive.ru.md",
+      "bytes": 9975,
+      "sha256": "f42397afed46cbb75fff7fd87623dbd45f33a78a2be95c1826d455f6038736a3"
+    },
+    {
+      "path": "E:\\Science-Repo\\nmsdk-probe-budget-boundary\\Docs\\StructTrain\\TimeLearner\\NativeModelBuilder.ru.md",
+      "bytes": 11813,
+      "sha256": "5343403157d4535fdfaf639bfd70c46252e5440b3ef52acf3412216dfb10f3f7"
+    }
+  ],
+  "source_pulse_checkout": {
+    "path": "E:\\Science-Repo\\pulselib-export-memory",
+    "declared_parent_head_prefix": "0d001c5",
+    "content_hashes_recorded": true,
+    "checkout_modified": false
+  },
+  "prepared_native_fixture": {
+    "path": "Tests/Integration/Libraries/Test_PulseLib_AdditionalStorageProfiles.cpp",
+    "suite": "NativeAdditionalStorageProfiles",
+    "cases": [
+      "AsymRmD001C1e9F2000",
+      "TauH0C25e11F2000",
+      "SymInhC1e9F2000"
+    ],
+    "compiled": false,
+    "executed": false,
+    "profile_archives_produced": false,
+    "legacy_waveform_equivalence_checked": false,
+    "fresh_process_import_checked": false,
+    "training_admitted": false,
+    "scope": [
+      "native storage registration and repeated identical registration",
+      "fresh/reused Take",
+      "growth/shrink/growth 3/1/2 and Reset",
+      "per-role channel and all synapse physics readback",
+      "full native model_spec export only to declared artifact directory"
+    ]
+  },
+  "historical_snapshot": true,
+  "later_evidence_credit": "AdditionalProfileEvidenceCreditCorrection-20261202.json",
+  "missing_is_as_of_prepared_utc_not_current": true
+}

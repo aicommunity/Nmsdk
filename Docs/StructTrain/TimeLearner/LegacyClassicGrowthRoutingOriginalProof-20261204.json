@@ -1,0 +1,273 @@
+{
+  "kind": "timelearner_original_growth_defect_independent_readback",
+  "schema_version": 1,
+  "execution": "completed",
+  "validity": "confirmed_actual_legacy_growth_defect",
+  "cases": [
+    {
+      "normalization": "Ns",
+      "witnesses": [
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-0.json",
+            "sha256": "926994c579f54f77e8b4df030744c08f5bb69e68bb21fc05231fe691dc3ac423",
+            "size": 221782
+          },
+          "model_time": 0.0005,
+          "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": false
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-1.json",
+            "sha256": "bfeba61b7364a8fe3566607b53cddd5a89e9d2c5e2e1fd09065513e30e8b9863",
+            "size": 418561
+          },
+          "model_time": 2.581,
+          "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-2.json",
+            "sha256": "d6afb76b99fc5519b487ec0982a16364440acf2adbe84511c7a4b2d40c587b33",
+            "size": 620836
+          },
+          "model_time": 4.622,
+          "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+          "expected": 5,
+          "actual": 5,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-3.json",
+            "sha256": "e5cacf94a1117984d8bcfbdd9a34a6ab12b75b554a2a4de2e5fc7d4a8455f89e",
+            "size": 828946
+          },
+          "model_time": 6.663,
+          "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+          "expected": 7,
+          "actual": 7,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-4.json",
+            "sha256": "a6851d148302814b86dbcf9e564951607270813b615fb027325d5a7cef9fb83e",
+            "size": 1043379
+          },
+          "model_time": 8.704,
+          "model_revision": "002c3ea3eb53850f48039614e32e0b9eb9845b88c1ef5a8bf7fbca99c17011b9",
+          "expected": 10,
+          "actual": 11,
+          "extra": [
+            "Dendrite1_9.ExcSynapse1"
+          ],
+          "missing": [],
+          "foreign_control_attached": true
+        }
+      ]
+    },
+    {
+      "normalization": "Rs",
+      "witnesses": [
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-0.json",
+            "sha256": "1a02662a1a67dad7029493958faf61b347138a3699b69fc1377fbb21b21c60f7",
+            "size": 221782
+          },
+          "model_time": 0.0005,
+          "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": false
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-1.json",
+            "sha256": "677a5ced18066ec9670a6dada2ae50cc4387c3209d15bb2d2f0cdf3c2af78a1f",
+            "size": 418561
+          },
+          "model_time": 2.581,
+          "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-2.json",
+            "sha256": "3626535ede1ec0811c79dae7b88d61edd8989883fef2237cb1a316e98dcf05c2",
+            "size": 615001
+          },
+          "model_time": 4.622,
+          "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-3.json",
+            "sha256": "803840cb518284202210ef2ecd4e910b9f3f07c14fb40eefc79419ebf681d11c",
+            "size": 811441
+          },
+          "model_time": 6.663,
+          "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+          "expected": 4,
+          "actual": 4,
+          "extra": [],
+          "missing": [],
+          "foreign_control_attached": true
+        },
+        {
+          "record": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-4.json",
+            "sha256": "f30276ab2ffcc85082ea01375d4a712941bbad60d0f2edadcd8a43b05bfb972f",
+            "size": 1008348
+          },
+          "model_time": 8.704,
+          "model_revision": "2f102363608eb1d3524fd0acf65e14a54fb647379c395fa4d6d7f37e7006498e",
+          "expected": 4,
+          "actual": 5,
+          "extra": [
+            "Dendrite1_9.ExcSynapse1"
+          ],
+          "missing": [],
+          "foreign_control_attached": true
+        }
+      ]
+    }
+  ],
+  "gate": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-growth-routing-original-reproduction-20261204-r2/native-result.json",
+    "sha256": "214df66cbc7da0cb797974448b53347616d86f46ebc73ed8f2582fa32d475ad5",
+    "size": 546
+  },
+  "junit_inventory": {
+    "expected": 2,
+    "observed": 2,
+    "failed_test_ids": [
+      "TimeLearnerLegacyGrowthRouting.ClassicNs",
+      "TimeLearnerLegacyGrowthRouting.ClassicRs"
+    ],
+    "assertion_status": "failed",
+    "sha256": "2bd621a5c30931e369aee7c4bf01871944c096d3f5a5c83532b5506bb95d0406"
+  },
+  "fixture_Git": {
+    "repository": "https://github.com/aicommunity/Nmsdk.git",
+    "commit": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+    "path": "Tests/Integration/Libraries/Test_PulseLib_LegacyGrowthRouting.cpp",
+    "blob": "b84c93dfd3dc80f32fe86e7b768665d3e4de5b9f",
+    "sha256": "d326ac251840d04b31ef820c612677b9927fe93a999315b36caa7bb2b6f01cdc"
+  },
+  "runtime_manifest": {
+    "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-growth-routing-old-SDK-build-20261204-r2/test-runtime.json",
+    "sha256": "ad32a212441a5aa76a7e8bddf9f549869e978bf0d09d63c63ad27ee9878dec91",
+    "size": 13302
+  },
+  "all_processes_closed": true,
+  "original_postprocessor_error": "KeyError('links')",
+  "recovery_field": "identity.model.bindings",
+  "new_Native_calls": 0,
+  "new_scientific_Train_credit": false,
+  "primary_archive_published": false,
+  "scientific_verdict": null,
+  "scope_note": "Old-library defect reproduced and reread without repeating Native. External primary archive and corrected-library acceptance remain pending.",
+  "real_trace_verification": {
+    "Ns": {
+      "record": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Ns/trace.csv",
+        "sha256": "0452be7bf7fe0fd0ea9a99f8e57d1664b94c8f357206c1e4b67384a7ca2db828",
+        "size": 1219277
+      },
+      "samples": 17408,
+      "last_model_time": 8.704,
+      "positive_stimulus_samples": 40,
+      "stimulus_onsets": [
+        0.01,
+        0.09,
+        0.25,
+        0.49,
+        2.051,
+        2.131,
+        2.291,
+        2.531,
+        4.092,
+        4.172,
+        4.332,
+        4.572,
+        6.133,
+        6.213,
+        6.373,
+        6.613,
+        8.174,
+        8.254,
+        8.414,
+        8.654
+      ],
+      "maximum_dt_error": 1.1653004949874202e-15,
+      "listener_equal_to_stimulus_for_all_samples": true,
+      "foreign_source_zero_for_all_samples": true,
+      "finite_soma_for_all_samples": true,
+      "maximum_soma": 0.01583076091113289
+    },
+    "Rs": {
+      "record": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-original-reproduction-20261204-r2/regression/native/legacy-growth-routing/Rs/trace.csv",
+        "sha256": "a399095b044f4d430fd0e94a638a1c30c5e88ec2b8fea8997312d29194554710",
+        "size": 1218192
+      },
+      "samples": 17408,
+      "last_model_time": 8.704,
+      "positive_stimulus_samples": 40,
+      "stimulus_onsets": [
+        0.01,
+        0.09,
+        0.25,
+        0.49,
+        2.051,
+        2.131,
+        2.291,
+        2.531,
+        4.092,
+        4.172,
+        4.332,
+        4.572,
+        6.133,
+        6.213,
+        6.373,
+        6.613,
+        8.174,
+        8.254,
+        8.414,
+        8.654
+      ],
+      "maximum_dt_error": 1.1653004949874202e-15,
+      "listener_equal_to_stimulus_for_all_samples": true,
+      "foreign_source_zero_for_all_samples": true,
+      "finite_soma_for_all_samples": true,
+      "maximum_soma": 0.01583076091113289
+    }
+  }
+}

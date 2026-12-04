@@ -19,6 +19,11 @@ DEFAULT_ROOT = '/media/user/Data/Nmsdk-StructTrainExpArchive'
 ROOT_ENV = 'NMSDK_STRUCTTRAIN_ARCHIVE_ROOT'
 SMB_WINDOWS_ROOT = '//10.245.1.12/Nmsdk-StructTrainExpArchive'
 SMB_LINUX_ROOT = '/mnt/nmsdk-structtrain-archive'
+DATA_KIND = 'nmsdk_structtrain_shared_working_data'
+DATA_STORAGE_ID = '53aa6baa-14da-4688-b16c-7bbd52b8dae3'
+DATA_ENV = 'NMSDK_STRUCTTRAIN_DATA_ROOT'
+DATA_LINUX_ROOT = '/mnt/disk2tb/Nmsdk-StructTrainExpData'
+DATA_WINDOWS_ROOT = '//10.245.1.15/E/Nmsdk-StructTrainExpData'
 
 
 def _configured_root(root):
@@ -70,36 +75,84 @@ def _root(root):
 
 def validate_reference(record):
     require(type(record) is dict and record.get('kind') == REFERENCE_KIND
-            and type(record.get('schema_version')) is int and record['schema_version'] == 1,
+            and type(record.get('schema_version')) is int and record['schema_version'] in (1, 2),
             'archive_reference_schema')
+    if record['schema_version'] == 2:
+        require(set(record) == {'kind', 'schema_version', 'archive_root', 'object', 'sha256', 'bytes', 'storage'},
+                'archive_reference_schema')
+        require(record['storage'] == {'kind': DATA_KIND, 'storage_id': DATA_STORAGE_ID},
+                'archive_reference_storage')
     require(type(record.get('sha256')) is str and
             re.fullmatch('[0-9a-f]{64}', record['sha256']) is not None,
             'archive_reference_digest')
     require(type(record.get('bytes')) is int and record['bytes'] >= 0,
             'archive_reference_bytes')
     require(record.get('archive_root') == DEFAULT_ROOT, 'archive_reference_root')
-    require(record.get('object') == 'objects/sha256/'+record['sha256'][:2]+'/'+record['sha256'],
+    prefix = 'objects/sha256/' if record['schema_version'] == 1 else 'archive/objects/sha256/'
+    require(record.get('object') == prefix+record['sha256'][:2]+'/'+record['sha256'],
             'archive_reference_object')
     return record
 
 
-def resolve(record, root=None):
-    """Return a verified, read-only source path; never trust a server path alone."""
-    record = validate_reference(record)
-    root = _root(_configured_root(root))
+def _data_root(root=None):
+    configured = root if root is not None else os.environ.get(DATA_ENV)
+    if configured is None:
+        configured = DATA_WINDOWS_ROOT if os.name == 'nt' else DATA_LINUX_ROOT
+    requested = Path(configured).absolute()
+    require(not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                    for p in (requested, *requested.parents)), 'archive_data_root_alias')
+    result = requested.resolve(strict=True)
+    marker = load(result/'data.root.json')
+    require(type(marker) is dict and marker.get('kind') == DATA_KIND and
+            type(marker.get('schema_version')) is int and marker['schema_version'] == 1 and
+            marker.get('storage_id') == DATA_STORAGE_ID, 'archive_data_root_identity_mismatch')
+    return result
+
+
+def _resolve_at_root(record, root):
+    validate_reference(record)
     path = root/record['object']
-    require(not any(p.is_symlink() for p in (path, *path.parents)), 'archive_object_symlink')
+    require(not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                    for p in (path, *path.parents)), 'archive_object_symlink')
     require(path.is_file() and path.stat().st_size == record['bytes'], 'archive_object_missing_or_size')
     require(_sha(path) == record['sha256'], 'archive_object_digest')
     return path
 
 
+def resolve(record, root=None, *, data_root=None):
+    """Return a verified, read-only source path; never trust a server path alone."""
+    record = validate_reference(record)
+    if record['schema_version'] == 1:
+        return _resolve_at_root(record, _root(_configured_root(root)))
+    # An explicitly supplied primary root keeps its existing meaning. It never
+    # substitutes for the independently identified data volume. Without it, a
+    # schema2 object can also be read while only disk2tb is mounted.
+    if root is not None:
+        _root(root)
+    return _resolve_at_root(record, _data_root(data_root))
+
+
 def store(source, root=None):
     """Copy exact bytes, verify the destination, and return a Git-sized reference."""
+    return _store_at_root(source, _root(_configured_root(root)), schema_version=1)
+
+
+def store_data2(source, data_root=None):
+    """Explicit overflow placement; never silently relocate a schema1 object.
+
+    The caller owns the source and must reserve the real data volume, including
+    staging space. No source or existing object is removed by this operation.
+    """
+    return _store_at_root(source, _data_root(data_root), schema_version=2)
+
+
+def _store_at_root(source, root, *, schema_version):
     source = _native_path(source).resolve(strict=True)
     require(source.is_file(), 'archive_source_not_file')
-    root = _root(_configured_root(root))
-    directory = root/'objects'/'sha256'
+    prefix = 'objects/sha256/' if schema_version == 1 else 'archive/objects/sha256/'
+    directory = root/prefix
+    require(not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                    for p in (directory, *directory.parents)), 'archive_object_symlink')
     directory.mkdir(parents=True, exist_ok=True)
     require(not any(p.is_symlink() for p in (directory, *directory.parents)), 'archive_object_symlink')
     temporary = None
@@ -114,9 +167,11 @@ def store(source, root=None):
         digest = digest.hexdigest()
         require(source.stat().st_size == count and _sha(source) == digest,
                 'archive_source_changed_during_copy')
-        record = {'kind': REFERENCE_KIND, 'schema_version': 1,
-                  'archive_root': DEFAULT_ROOT, 'object': 'objects/sha256/'+digest[:2]+'/'+digest,
+        record = {'kind': REFERENCE_KIND, 'schema_version': schema_version,
+                  'archive_root': DEFAULT_ROOT, 'object': prefix+digest[:2]+'/'+digest,
                   'sha256': digest, 'bytes': count}
+        if schema_version == 2:
+            record['storage'] = {'kind': DATA_KIND, 'storage_id': DATA_STORAGE_ID}
         target = root/record['object']; target.parent.mkdir(exist_ok=True)
         require(not target.parent.is_symlink(), 'archive_object_symlink')
         # Hard-link creation is exclusive and atomic. Existing objects are never
@@ -131,7 +186,7 @@ def store(source, root=None):
         # objects are still never replaced and must pass the full readback.
         temporary.unlink()
         temporary = None
-        resolve(record, root)
+        _resolve_at_root(record, root)
         return record
     finally:
         if temporary is not None:
@@ -164,9 +219,9 @@ def logical_file_names(directory):
     return result
 
 
-def materialize(reference, output, root=None):
+def materialize(reference, output, root=None, *, data_root=None):
     """Create an explicit local cache file for native tools requiring a filename."""
-    source = resolve(reference, root)
+    source = resolve(reference, root, data_root=data_root)
     output = _native_path(output).absolute()
     require('.git' not in output.parts, 'archive_materialization_inside_git_metadata')
     require(not any(p.is_symlink() for p in (output, *output.parents)), 'archive_cache_symlink')
@@ -254,20 +309,27 @@ def prepare_publication(source, output, root=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', default=None)
+    parser.add_argument('--data-root', default=None)
     actions = parser.add_subparsers(dest='action', required=True)
     actions.add_parser('store').add_argument('source', type=Path)
+    actions.add_parser('store-data2').add_argument('source', type=Path)
     actions.add_parser('verify').add_argument('reference', type=Path)
     cache = actions.add_parser('materialize')
     cache.add_argument('reference', type=Path); cache.add_argument('output', type=Path)
     publication = actions.add_parser('prepare-publication')
     publication.add_argument('source', type=Path); publication.add_argument('output', type=Path)
     arguments = parser.parse_args(argv)
+    require(arguments.data_root is None or arguments.action in ('store-data2', 'verify', 'materialize'),
+            'archive_data2_option_not_supported_for_action')
     if arguments.action == 'store':
         result = store(arguments.source, arguments.root)
+    elif arguments.action == 'store-data2':
+        require(arguments.root is None, 'archive_data2_requires_data_root_option')
+        result = store_data2(arguments.source, arguments.data_root)
     elif arguments.action == 'verify':
-        result = {'verified_path': str(resolve(load(arguments.reference), arguments.root))}
+        result = {'verified_path': str(resolve(load(arguments.reference), arguments.root, data_root=arguments.data_root))}
     elif arguments.action == 'materialize':
-        result = {'cache_path': str(materialize(load(arguments.reference), arguments.output, arguments.root))}
+        result = {'cache_path': str(materialize(load(arguments.reference), arguments.output, arguments.root, data_root=arguments.data_root))}
     else:
         result = prepare_publication(arguments.source, arguments.output, arguments.root)
     print(json.dumps(result, indent=2))

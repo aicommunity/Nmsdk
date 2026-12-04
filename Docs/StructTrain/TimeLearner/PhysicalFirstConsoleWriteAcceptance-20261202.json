@@ -1,0 +1,320 @@
+{
+  "kind": "timelearner_real_console_live_physical_first_write_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-02T20:25:04.638573+00:00",
+  "source_sdk": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+  "harness_source": "b0bcffed17842b688a637a185d4cee813f2cc17b",
+  "control_commit": "9654fe0ed13869c66a94ad68a2cae05690bced4b",
+  "request_sha256": "a93bb87fb28867fb248872a3b7632dcb7751ebe2abf83ad551e0d31d75f43bfe",
+  "terminal_record": {
+    "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\terminal.json",
+    "sha256": "b86fec52e506caa4748ac046f9a0ff901d54149f7e6387883cc8b69ffb752a1a",
+    "size": 6612
+  },
+  "task_closed": {
+    "State": "Ready",
+    "LastTaskResult": 0
+  },
+  "result": {
+    "cases": [
+      {
+        "complete_frozen_observations": 8,
+        "conversion_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r3-classic-ok-convert\\terminal.json",
+          "sha256": "b44a053d99d63cfc3c5f631c3bc2c755c14cd3719477807cfc5d31ca3cc4ad17",
+          "size": 1330
+        },
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "evaluation_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-ok-evaluate\\terminal.json",
+          "sha256": "8f55e62af9f1fd4107295b69fb037f8f86660cc6228f308bacea0dea2572bff7",
+          "size": 1136
+        },
+        "expected_write_refusal": false,
+        "id": "classic-ok",
+        "live": false,
+        "model_revision": "1283ad39bd9a60c1b72b9f5ae0fcd6481643c59fa542718ca83aae7ea63abc7c",
+        "scientific_verdict": null,
+        "snapshot": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r2\\classic-ok\\native\\train_physical_model_data.json",
+          "sha256": "852a6eb17d2ea61aa9095e1fc791d93ee4d7bf514e880107fb7646f7c3fb1568",
+          "size": 1064063
+        },
+        "source_execution": "completed",
+        "source_execution_reclassified": false,
+        "source_returncode": 0,
+        "training_certificate_transferred": false
+      },
+      {
+        "complete_frozen_observations": 8,
+        "conversion_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-refusal-convert\\terminal.json",
+          "sha256": "54b207c3bcf45c7fbb2f4fb6eb2d00940f9ea4ed5e103975a72b8b9f4a9aa2e5",
+          "size": 1330
+        },
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "evaluation_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-refusal-evaluate\\terminal.json",
+          "sha256": "703195d7f4129fe709297611885a9d262ad5dca4fcb355165f745e7ce1dd8ab8",
+          "size": 1141
+        },
+        "expected_write_refusal": true,
+        "id": "classic-refusal",
+        "live": false,
+        "model_revision": "1283ad39bd9a60c1b72b9f5ae0fcd6481643c59fa542718ca83aae7ea63abc7c",
+        "scientific_verdict": null,
+        "snapshot": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\classic-refusal\\native\\train_physical_model_data.json",
+          "sha256": "ce2b90d9d8c6857f15297615419704cf88d5326ee8513d8a05bb359410e10625",
+          "size": 1064113
+        },
+        "source_execution": "process_error",
+        "source_execution_reclassified": false,
+        "source_returncode": 2,
+        "training_certificate_transferred": false
+      },
+      {
+        "complete_frozen_observations": 8,
+        "conversion_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-ok-convert\\terminal.json",
+          "sha256": "4dd0e4923a0317fcd1a090a440b997fc72de7adc8d618b09fb84c1da03b16c59",
+          "size": 1328
+        },
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "evaluation_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-ok-evaluate\\terminal.json",
+          "sha256": "159fdc6e6dc637f4f60932d9a322276758a058a2176334c89f9fef7cf9b070cb",
+          "size": 1140
+        },
+        "expected_write_refusal": false,
+        "id": "branch-live-ok",
+        "live": true,
+        "model_revision": "93d4bc03ca247a2567a7300986eb110bec5acf24d5178abb2d760d348b6e2d73",
+        "scientific_verdict": null,
+        "snapshot": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-ok\\native\\train_physical_model_data.json",
+          "sha256": "3d1542a8112b327a9b60b7e56feb9ab7c304d09e7c6daf6cd2526ca56cc7fc78",
+          "size": 972100
+        },
+        "source_execution": "completed",
+        "source_execution_reclassified": false,
+        "source_returncode": 0,
+        "training_certificate_transferred": false
+      },
+      {
+        "complete_frozen_observations": 8,
+        "conversion_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-refusal-convert\\terminal.json",
+          "sha256": "12c55fcc7092cd993eb0516ac1b538a182834f5fdd74e727006ab849b9f33f63",
+          "size": 1328
+        },
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "evaluation_terminal": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-refusal-evaluate\\terminal.json",
+          "sha256": "42ff5dd95a30b219cb16021e0a7106aad82bce0d3caba635ce09e6d71d6a3368",
+          "size": 1145
+        },
+        "expected_write_refusal": true,
+        "id": "branch-live-refusal",
+        "live": true,
+        "model_revision": "93d4bc03ca247a2567a7300986eb110bec5acf24d5178abb2d760d348b6e2d73",
+        "scientific_verdict": null,
+        "snapshot": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-refusal\\native\\train_physical_model_data.json",
+          "sha256": "36f6a41fe408c5709488af6d6ce56443642abdb94ad7a57f7715a07c6957b8b2",
+          "size": 972150
+        },
+        "source_execution": "process_error",
+        "source_execution_reclassified": false,
+        "source_returncode": 2,
+        "training_certificate_transferred": false
+      }
+    ],
+    "complete_frozen_observations": 32,
+    "execution": "completed",
+    "expected_write_refusals": 2,
+    "new_scientific_Train": false,
+    "scientific_verdict": null,
+    "source_execution_reclassified": false,
+    "validity": "valid"
+  },
+  "closed_native_processes": 16,
+  "native_process_records": [
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-ok-preflight-process.json",
+      "sha256": "e005057437a022a72770dde6b819343be92ecf21deef0a69368d063ec8739862",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-ok-process.json",
+      "sha256": "c593999d742db35bec34febd16f1b7faae29ff0956050cb7539bd0e7e7605450",
+      "size": 673
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-refusal-preflight-process.json",
+      "sha256": "013487fe2f7eb594e6b56482b92874e3eb13bbde8cda7462dba1ed56691865aa",
+      "size": 675
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\branch-live-refusal-process.json",
+      "sha256": "bc7c3decb42fac4dfbbc84386371e80f0b55a8d540eeb9bf010f4c9120dd0bf3",
+      "size": 681
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\classic-ok-preflight-process.json",
+      "sha256": "65b37a33862887cdff3a0b8cbec839f6bf40dcad6e89892ebbc48cef4ee06746",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\classic-ok-process.json",
+      "sha256": "3cc5d548d83494fe01adcaa93594be5d3fa211f075ebf16e6cf1c3a0b303ca2c",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\classic-refusal-preflight-process.json",
+      "sha256": "bec72043687b653170f1ed7e3203a6f1be9f6e7ac167625fc952ce651a65ea0c",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4\\classic-refusal-process.json",
+      "sha256": "91b45f8babb9cd8824a82ed570460e7c121a2b4cfa645ec919cb1224d46d20cd",
+      "size": 682
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r3-classic-ok-convert\\process-result.json",
+      "sha256": "baa7caad6bca872ed28db4c2b86cfa6af0146fb8d5b02329d7e67de520ee7690",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-ok-evaluate\\process-result.json",
+      "sha256": "6b77777e0dddac860156fb1b9e3a08ff4e18746e0d6895f1d1dc53fa1004b69b",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-refusal-convert\\process-result.json",
+      "sha256": "a697e477d71bc24ea4b35f146d6f4c1a82e15b1d7cf49023f97400fbc921e257",
+      "size": 673
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-classic-refusal-evaluate\\process-result.json",
+      "sha256": "119200e2947dd994610023d2c11d998406079cd31e29ef877b850e1e0cb34bce",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-ok-convert\\process-result.json",
+      "sha256": "ad0e95203fb6e531cce1a388df54ee60a119f357f0820f3c04acccb5b2b62b6b",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-ok-evaluate\\process-result.json",
+      "sha256": "15ce42c8e7dceba58fe63d1134160ef0582ac746249060ae7e57e44f0ccf8fe8",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-refusal-convert\\process-result.json",
+      "sha256": "58f87ba7eaeccc575d339cb89a1b1a120f058245f1bf8f2717eabd94c700c059",
+      "size": 674
+    },
+    {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-physical-first-console-live-20261202-r4-branch-live-refusal-evaluate\\process-result.json",
+      "sha256": "353f4303b31999b268d199f8b6c1d91d6e28412380dc72fb829568c42717878f",
+      "size": 673
+    }
+  ],
+  "archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1339,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/bc/bc95c4d755aacb6abab46366f1289a58e9d363f23a252f4c967406912fa54839",
+      "schema_version": 1,
+      "sha256": "bc95c4d755aacb6abab46366f1289a58e9d363f23a252f4c967406912fa54839"
+    },
+    "named_catalogue": "experiments/2026-12-02/Win14-ConsoleLive-physical-first-write-gate-20261202.json",
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 211199,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b0/b0a6f87bcd9898fdb2e5b276e8c3b75b91dd0aa83a0372d8b05f6ba7b9ffa51f",
+        "schema_version": 1,
+        "sha256": "b0a6f87bcd9898fdb2e5b276e8c3b75b91dd0aa83a0372d8b05f6ba7b9ffa51f"
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 1443524,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/de/de865d1dc414792a662d90bc3d280bf43d9508ae1f49b91ac2e7175292b6961f",
+        "schema_version": 1,
+        "sha256": "de865d1dc414792a662d90bc3d280bf43d9508ae1f49b91ac2e7175292b6961f"
+      }
+    },
+    "members": 961,
+    "expanded_bytes": 137679721,
+    "compressed_bytes": 1443524,
+    "control_commit": "203af1d5318a391c5667796d711bd4c5488d3c9d",
+    "request_sha256": "3c98e8ba29b8de9611b28fc64c3f79e895d4212515212a228ec75a0486d7cbda"
+  },
+  "retained_prior_attempts": [
+    "r1: launcher argument error before Native",
+    "r2: successful Classic Console; metadata record shape error in conversion preparation",
+    "r3: reused successful Classic Train and conversion; malformed criterion rejected by native before Test"
+  ],
+  "science_scope": "M=2 transport validation; fixed high threshold; no working classifier or convergence claim",
+  "whole_L8_closed": false,
+  "remaining_L8": [
+    "large real Console Train DATA4 R6 on Jump12 and actual imported fixed Test"
+  ],
+  "whole_plan_complete": false,
+  "independent_restoration_and_reader": {
+    "reference": "PhysicalFirstConsoleWriteIndependentReader-20261202.json",
+    "full_inventory_verified": true,
+    "complete_frozen_observations": 32,
+    "new_native_calls": 0,
+    "source_execution_reclassified": false
+  }
+}

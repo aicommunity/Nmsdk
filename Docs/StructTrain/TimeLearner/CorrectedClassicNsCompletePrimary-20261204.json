@@ -1,0 +1,61 @@
+{
+  "kind": "timelearner_corrected_Classic_Ns_complete_external_primary",
+  "schema_version": 1,
+  "UTC": "2026-12-04T11:39:14.256916+00:00",
+  "job": "M40-corrected-ClassicNs-complete-primary-20261204-r1",
+  "unit": "MainPID=0\nActiveState=inactive\n",
+  "terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 26895,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/7a/7af9be1d82929c1fe398337759515cb7d16ddbe8969be7c123d56c45e266f68b",
+      "schema_version": 1,
+      "sha256": "7af9be1d82929c1fe398337759515cb7d16ddbe8969be7c123d56c45e266f68b"
+    },
+    "compressed_bytes": 51433656,
+    "execution": "completed",
+    "expanded_bytes": 402668272,
+    "independent_restoration_complete": false,
+    "members": 359,
+    "named_catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/M40-corrected-ClassicNs-complete-primary-20261204.json",
+      "sha256": "7af9be1d82929c1fe398337759515cb7d16ddbe8969be7c123d56c45e266f68b",
+      "size": 26895
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 67922,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/7e/7e58756024432719cc65b837ed52afb486dfd34288bae4ef3e0ddebc11d46719",
+        "schema_version": 2,
+        "sha256": "7e58756024432719cc65b837ed52afb486dfd34288bae4ef3e0ddebc11d46719",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 51433656,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/d0/d01fb9c7d110901b743489272e102dc46ca4d9c9262f75688b0134497d3861e9",
+        "schema_version": 2,
+        "sha256": "d01fb9c7d110901b743489272e102dc46ca4d9c9262f75688b0134497d3861e9",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_matched_physical_primary"
+  },
+  "independent_restoration_complete": true,
+  "source_training_scope": "legacy_uncertified/Need=true; actual tip-only model61/61, no Exact inferred",
+  "native_Test": "CorrectedClassicNsFrozenResults-20261204.json",
+  "new_Train": false,
+  "independent_selected_visual_acceptance": "CorrectedClassicNsIndependentVisualAcceptance-20261204.json"
+}

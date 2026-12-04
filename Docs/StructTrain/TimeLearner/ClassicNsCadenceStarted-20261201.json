@@ -1,0 +1,100 @@
+{
+  "Elder_existing_and_queued": {
+    "UTC": "2026-12-01T13:49:35.208834+00:00",
+    "jobs": [
+      {
+        "control_commit": "49fa46a3725642954a154901c8f7ba982647d9e6",
+        "files": {
+          "progress.json": {
+            "UTC": "2026-12-01T13:24:55.292394+00:00",
+            "completed_cases": 13,
+            "order_index": 5,
+            "phase": "frozen-native-balanced-predecessors",
+            "reset_policy": "reset_per_trial",
+            "target_position": 5,
+            "target_predecessor": "phasea-row-3"
+          }
+        },
+        "job": "Elder-ClassicRs-candidate-predecessor-balanced-short-pair-20261201-r8",
+        "state": "MainPID=3394281\nActiveState=active\nInvocationID=f98431394a6d47469ed2729542b4caea\n"
+      },
+      {
+        "control_commit": "9cf5d5c194b643d6e12cd58dbf835075e8ba4b57",
+        "files": {},
+        "job": "Elder-ClassicNs-quarter-length8-pair-20261201",
+        "state": "MainPID=144073\nActiveState=active\nInvocationID=39eec976ec194691927e03b3c7cb02bb\n"
+      }
+    ]
+  },
+  "UTC": "2026-12-01T13:52:38.627264+00:00",
+  "admission": "ClassicNsCadenceAdmission-20261201.json",
+  "all32_complete": false,
+  "full_mode_matrix_accepted": false,
+  "kind": "timelearner_Classic_Ns_native_cadence_started",
+  "new_Train": false,
+  "new_threshold_selection": false,
+  "preflight": "ClassicNsCadencePrepared-20261201.json",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "source_outcome_unchanged": "budget_exhausted",
+  "worker4": {
+    "UTC": "2026-12-01T13:49:34.007799+00:00",
+    "jobs": [
+      {
+        "control_commit": "2311b0a0b01f16cad4cf350b452691cf64983d2d",
+        "declared_conditions": {
+          "count": 32,
+          "path": "/home/user/Nmsdk-experiments/requests/classic-ns-tau-cquarter-cadence32-worker4-20261201/declared-conditions.json",
+          "sha256": "ba35788764638ceffca114e2278d5b731f4c22a84d3a9f52166339510e0a2555",
+          "size": 660269
+        },
+        "files": {
+          "progress.json": {
+            "calculation_output": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+            "completed_cases": 0,
+            "phase": "long-r0-reset"
+          }
+        },
+        "job": "classic-ns-tau-cquarter-cadence32-worker4-20261201",
+        "owned_native_group": {
+          "all_processes_closed": false,
+          "binding": {
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7533ac80-7128-4229-845f-a342e733522e.service",
+            "initial_main_pid": 1273539,
+            "initial_start_ticks": "312820450",
+            "invocation_id": "7c16721f3b2344708eb9bf16a07b16a8",
+            "kind": "timelearner_contained_binding",
+            "request_sha256": "f206819aed85b541f80f59446925ce0cada448dc653d6fa446d59f8739e032bf",
+            "schema_version": 1,
+            "sha256": "44eecb927746f23a3203e80e4e8e2931bb87b931eaaa85748ebe623e304debee",
+            "unit": "timelearner-7533ac80-7128-4229-845f-a342e733522e.service"
+          },
+          "execution": "running",
+          "memory_max": 8589934592,
+          "reason": "kernel_cgroup_observed",
+          "scientific_verdict": null,
+          "state": {
+            "ActiveState": "active",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7533ac80-7128-4229-845f-a342e733522e.service",
+            "Description": "TimeLearner contained attempt 7533ac80-7128-4229-845f-a342e733522e",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "InvocationID": "7c16721f3b2344708eb9bf16a07b16a8",
+            "KillMode": "control-group",
+            "LoadState": "loaded",
+            "MainPID": "1273539",
+            "MemoryMax": "8589934592",
+            "RemainAfterExit": "yes",
+            "Restart": "no",
+            "Result": "success",
+            "SubState": "running",
+            "TasksMax": "64",
+            "Type": "exec"
+          },
+          "tasks_max": 64
+        },
+        "state": "MainPID=1262206\nActiveState=active\nInvocationID=f281a2ea828746a6b30d64010bd2762f\n"
+      }
+    ]
+  }
+}

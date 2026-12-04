@@ -1,0 +1,270 @@
+{
+  "kind": "timelearner_retained_Fast3_frequency_full_data_audit",
+  "schema_version": 1,
+  "UTC": "2026-12-02T21:30:57.112806+00:00",
+  "control_commit": "ffe5af536c3e6e1f5c173b18da0cbc3af39f8a7b",
+  "request_sha256": "168036925dedd94ea5520c3c7e9c9d02d25ed5cfdf91891c01144d042e6bc927",
+  "controller_source_commit": "39fa39298b00613755d96c3c6256a458462232d6",
+  "actual_terminal": {
+    "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\terminal.json",
+    "sha256": "77103da1bf40447ad1b1be06b4a0342a85952bc8747c20f70df19a29867abadb",
+    "size": 1964
+  },
+  "terminal": {
+    "all_audits_passed": true,
+    "all_owned_children_closed": true,
+    "cases": [
+      {
+        "audit_result": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Branch-Rs-2000Hz\\result.json",
+          "sha256": "3983e9b2c66804e2d6c0c482982e4559965be95e03040ed7b943f9e047d38f42",
+          "size": 648
+        },
+        "failure": null,
+        "id": "Branch-Rs-2000Hz",
+        "kernel_job_limits": {
+          "flags": 8744,
+          "maximum_processes": 32,
+          "memory_bytes": 17179869184,
+          "peak_job_memory_bytes": 611188736
+        },
+        "returncode": 0,
+        "wall_seconds": 96.0903052999638
+      },
+      {
+        "audit_result": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-20000Hz\\result.json",
+          "sha256": "e299f3f383fa81b47522eee5866f4cbc423affbaeb90614dc9e59942d38a99f7",
+          "size": 650
+        },
+        "failure": null,
+        "id": "Classic-Rs-20000Hz",
+        "kernel_job_limits": {
+          "flags": 8744,
+          "maximum_processes": 32,
+          "memory_bytes": 17179869184,
+          "peak_job_memory_bytes": 2148954112
+        },
+        "returncode": 0,
+        "wall_seconds": 278.2612254000269
+      },
+      {
+        "audit_result": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-2000Hz\\result.json",
+          "sha256": "73a1053fd9b966378e559a7b00d4b5ea83654b598e161595031ba7f3d60fc760",
+          "size": 649
+        },
+        "failure": null,
+        "id": "Classic-Rs-2000Hz",
+        "kernel_job_limits": {
+          "flags": 8744,
+          "maximum_processes": 32,
+          "memory_bytes": 17179869184,
+          "peak_job_memory_bytes": 3995033600
+        },
+        "returncode": 0,
+        "wall_seconds": 404.4517727000639
+      }
+    ],
+    "controller_execution": "completed",
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "scientific_verdict": null
+  },
+  "cases": [
+    {
+      "id": "Branch-Rs-2000Hz",
+      "result": {
+        "completed_boundary": false,
+        "execution": "completed",
+        "full_primary_audit": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Branch-Rs-2000Hz\\full-primary-audit.json",
+          "sha256": "f0a683f54998e8deb3645b3f39f318ce6e4df0e015fb3f1c17a8d1b9f87aeee9",
+          "size": 75853
+        },
+        "model_imported_for_Test": false,
+        "new_Native_calls": 0,
+        "original_Native_execution": "completed",
+        "original_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "original_training_outcome": "budget_exhausted",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "result_record": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Branch-Rs-2000Hz\\result.json",
+        "sha256": "3983e9b2c66804e2d6c0c482982e4559965be95e03040ed7b943f9e047d38f42",
+        "size": 648
+      },
+      "audit_keys": [
+        "completed_boundary",
+        "evaluation_verdict",
+        "native_execution_verified",
+        "training_audit",
+        "training_outcome"
+      ],
+      "audit_scalar_summary": {
+        "completed_boundary": false,
+        "evaluation_verdict": null,
+        "native_execution_verified": false,
+        "training_outcome": "budget_exhausted"
+      }
+    },
+    {
+      "id": "Classic-Rs-20000Hz",
+      "result": {
+        "completed_boundary": false,
+        "execution": "completed",
+        "full_primary_audit": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-20000Hz\\full-primary-audit.json",
+          "sha256": "a488c0b383407d28049472a3f1054e69720072c5cd159d3771dfbbfffb0b968d",
+          "size": 19972
+        },
+        "model_imported_for_Test": false,
+        "new_Native_calls": 0,
+        "original_Native_execution": "completed",
+        "original_model_revision": "3535751ce51411472b103de86554cf184fb22520bd6c596311e45d313775e1cf",
+        "original_training_outcome": "budget_exhausted",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "result_record": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-20000Hz\\result.json",
+        "sha256": "e299f3f383fa81b47522eee5866f4cbc423affbaeb90614dc9e59942d38a99f7",
+        "size": 650
+      },
+      "audit_keys": [
+        "completed_boundary",
+        "evaluation_verdict",
+        "native_execution_verified",
+        "training_audit",
+        "training_outcome"
+      ],
+      "audit_scalar_summary": {
+        "completed_boundary": false,
+        "evaluation_verdict": null,
+        "native_execution_verified": false,
+        "training_outcome": "budget_exhausted"
+      }
+    },
+    {
+      "id": "Classic-Rs-2000Hz",
+      "result": {
+        "completed_boundary": false,
+        "execution": "completed",
+        "full_primary_audit": {
+          "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-2000Hz\\full-primary-audit.json",
+          "sha256": "e040e69825232679f3013859463158951e1cd369e51991084f57603960a106b2",
+          "size": 63301
+        },
+        "model_imported_for_Test": false,
+        "new_Native_calls": 0,
+        "original_Native_execution": "completed",
+        "original_model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a",
+        "original_training_outcome": "budget_exhausted",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "result_record": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained-frequency-three-audits-20261202\\Classic-Rs-2000Hz\\result.json",
+        "sha256": "73a1053fd9b966378e559a7b00d4b5ea83654b598e161595031ba7f3d60fc760",
+        "size": 649
+      },
+      "audit_keys": [
+        "completed_boundary",
+        "evaluation_verdict",
+        "native_execution_verified",
+        "training_audit",
+        "training_outcome"
+      ],
+      "audit_scalar_summary": {
+        "completed_boundary": false,
+        "evaluation_verdict": null,
+        "native_execution_verified": false,
+        "training_outcome": "budget_exhausted"
+      }
+    }
+  ],
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "compiled_worker_or_native_process_readmitted": false,
+  "recognition_complete": false,
+  "full_archive_job": {
+    "job": "win8-fast3-four-frequency-primary-20261203",
+    "control_commit": "64d6e97c71277d964e8b498fa76f405c13fe77b9",
+    "request_sha256": "bbe116a001b4a5f21cd91d22108de1df52a112386713c9dc1d77bffc242cc993"
+  },
+  "retained_failed_case": {
+    "id": "Branch-Rs-20000Hz",
+    "Native_execution": "process_error",
+    "stderr": "TimeLearner training job: bad allocation",
+    "final_model_missing": true,
+    "training_or_scientific_success_not_inferred": true
+  },
+  "scientific_verdict": null,
+  "full_archive": {
+    "catalogue": {
+      "path": "\\\\10.245.1.17\\disk4tb\\Nmsdk-StructTrainExpArchive\\experiments\\2026-12-02\\Win8-Fast3-four-frequency-closed-Train-primary-20261203.json",
+      "sha256": "68e6e1f7793cd31aaeca3dff1d62ceb128b267f5e12106eb315240af5d21838b",
+      "size": 1551
+    },
+    "catalogue_object": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1551,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/68/68e6e1f7793cd31aaeca3dff1d62ceb128b267f5e12106eb315240af5d21838b",
+      "schema_version": 1,
+      "sha256": "68e6e1f7793cd31aaeca3dff1d62ceb128b267f5e12106eb315240af5d21838b"
+    },
+    "compressed_bytes": 102550888,
+    "execution": "completed",
+    "expanded_bytes": 4718767207,
+    "members": 3374,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 680234,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/8f/8f7feca9a1ba1f539b77dac6c844366c6d8d1a206ba7fbaa2bae9ff0647b5366",
+        "schema_version": 1,
+        "sha256": "8f7feca9a1ba1f539b77dac6c844366c6d8d1a206ba7fbaa2bae9ff0647b5366"
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 102550888,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/5c/5c58120ecfe550ec7121a1277f7064fb80c45b055b6960109f8a80606a866430",
+        "schema_version": 2,
+        "sha256": "5c58120ecfe550ec7121a1277f7064fb80c45b055b6960109f8a80606a866430",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "sources_deleted": false,
+    "validity": "valid"
+  },
+  "recognition_credit": {
+    "Classic-Rs-20000Hz": {
+      "completed": true,
+      "report": "LargeObservationCalibration-20261130.ru.md",
+      "independently_restored_members": 6958,
+      "complete_frozen_trials": 8,
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "threshold": 0.02229433440715417,
+      "model_revision": "0ac59a94482e18cacdab41703cc69e9185353bfd19ce180e5381c1829c80ef8e",
+      "repeat_Train_or_Test": false
+    },
+    "remaining_retained_states": [
+      "Classic-Rs-2000Hz",
+      "Branch-Rs-2000Hz"
+    ]
+  }
+}

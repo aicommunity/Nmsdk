@@ -1,0 +1,61 @@
+{
+  "kind": "timelearner_partial_visual_review",
+  "schema_version": 1,
+  "UTC": "2026-11-30T09:24:49.889681+00:00",
+  "files": [
+    {
+      "topology": "Classic",
+      "cache": "M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130",
+      "path": "figures/m40-classicns-psi25-frozen-0.png",
+      "bytes": 237358,
+      "sha256": "53cb01841b9bbf54b83e75fc38835ee999bf0ecf20f98467fa496c9e2cc35331",
+      "viewed": true,
+      "axes_labels_readable": true,
+      "actual_inputs_and_output_visible": true
+    },
+    {
+      "topology": "Classic",
+      "cache": "M40-ClassicNsPSI25-independent-Soma-LT-gallery4-20261130",
+      "path": "LT-views/trial-0000-lt-decision/overview.png",
+      "bytes": 154824,
+      "sha256": "0a62c4b29aa0acd0f7108303d4258fca65a2c3311f4654e6f8bb531977c8884c",
+      "viewed": true,
+      "axes_labels_readable": true,
+      "actual_inputs_and_output_visible": true
+    },
+    {
+      "topology": "Branch",
+      "cache": "M40-BranchNsPSI25-independent-Soma-LT-gallery4-20261130",
+      "path": "figures/m40-branchns-psi25-frozen-0.png",
+      "bytes": 124180,
+      "sha256": "696440b63a110d5171f509863a5239c8a92877ccb82fb7c8bedeaffad564577b",
+      "viewed": true,
+      "axes_labels_readable": true,
+      "actual_inputs_and_output_visible": true
+    },
+    {
+      "topology": "Branch",
+      "cache": "M40-BranchNsPSI25-independent-Soma-LT-gallery4-20261130",
+      "path": "LT-views/trial-0000-lt-decision/overview.png",
+      "bytes": 156318,
+      "sha256": "c6a9013a19c91cc899fd75b06ccd05e957f7df0c6194f533064e187f1f5c6cfd",
+      "viewed": true,
+      "axes_labels_readable": true,
+      "actual_inputs_and_output_visible": true
+    }
+  ],
+  "reviewed_PNGs": 4,
+  "all_patterns_reviewed": false,
+  "all_gallery_views_reviewed": false,
+  "observations": [
+    "Target formal TP occurs before the fourth input in both reviewed models; visible plot matches the independent event timing audit.",
+    "Full-window and magnified response panels retain visible input markers.",
+    "Classic Soma compartments differ; their maxima are not substituted for actual LTZone.Potential.",
+    "The positive-range response panel clips the negative reset excursion intentionally; the full-window panel retains it."
+  ],
+  "remaining": [
+    "Seven foil patterns in each of the two new galleries",
+    "Positive-full and per-peak/detail views"
+  ],
+  "scientific_robustness_verdict": null
+}

@@ -1,0 +1,245 @@
+{
+  "kind": "timelearner_corrected_Classic_growth_routing_acceptance",
+  "schema_version": 1,
+  "production_PulseLib": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "base_full_SDK_root": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+  "replacement_test_fixture_root": "98c6e64e4441dc03c38ebff24054fbfcd6a8d10f",
+  "test_link_scope": "Only regression test translation unit replaced; all production libraries from complete unchanged SDK.",
+  "job": "M40-legacy-growth-routing-corrected-acceptance-20261204-r2",
+  "control_commit": "ac189e08edeacc013c7e1da57a4aada6c7f21a20",
+  "request_sha256": "a00c21d64cb5ba12249540b95a35497d5958af34eb88c4c5a6e4cb4ca1e9f2fc",
+  "acceptance": {
+    "all_processes_closed": true,
+    "cases": [
+      {
+        "normalization": "Ns",
+        "result": {
+          "checkpoints": 6,
+          "external_listener_preserved": true,
+          "final_model_time": 11.195,
+          "following_burst_observed": true,
+          "following_burst_onsets": [
+            10.215,
+            10.295,
+            10.455,
+            10.695
+          ],
+          "foreign_input_preserved": true,
+          "kind": "actual_legacy_growth_routing_regression",
+          "new_scientific_Train_credit": false,
+          "normalization": "Ns",
+          "ordinary_scheduler": true,
+          "schema_version": 2,
+          "scientific_verdict": null,
+          "second_tip_move_model_time": 8.704,
+          "source_positive_samples": 48,
+          "two_tip_moves_observed": true
+        },
+        "result_file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/result.json",
+          "sha256": "ab41b70551ad6fa3d6d6752b615300e375852cc600943f0bcf7137ec271075cd",
+          "size": 600
+        },
+        "witnesses": [
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+            "model_time": 0.0005,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-0.json",
+              "sha256": "926994c579f54f77e8b4df030744c08f5bb69e68bb21fc05231fe691dc3ac423",
+              "size": 221782
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+            "model_time": 2.581,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-1.json",
+              "sha256": "bfeba61b7364a8fe3566607b53cddd5a89e9d2c5e2e1fd09065513e30e8b9863",
+              "size": 418561
+            }
+          },
+          {
+            "actual": 5,
+            "expected": 5,
+            "extra": [],
+            "missing": [],
+            "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+            "model_time": 4.622,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-2.json",
+              "sha256": "d6afb76b99fc5519b487ec0982a16364440acf2adbe84511c7a4b2d40c587b33",
+              "size": 620836
+            }
+          },
+          {
+            "actual": 7,
+            "expected": 7,
+            "extra": [],
+            "missing": [],
+            "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+            "model_time": 6.663,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-3.json",
+              "sha256": "e5cacf94a1117984d8bcfbdd9a34a6ab12b75b554a2a4de2e5fc7d4a8455f89e",
+              "size": 828946
+            }
+          },
+          {
+            "actual": 10,
+            "expected": 10,
+            "extra": [],
+            "missing": [],
+            "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+            "model_time": 8.704,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-4.json",
+              "sha256": "f0ab40607b755eea78ec930e8c13329c78e0e5779b344a7d2e8a32178401e620",
+              "size": 1043092
+            }
+          },
+          {
+            "actual": 13,
+            "expected": 13,
+            "extra": [],
+            "missing": [],
+            "model_revision": "4bdbfb8e6783ffb7b47485877f7ac783475e03fdf49f216c3d925ac02035af58",
+            "model_time": 10.7455,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Ns/routing-5.json",
+              "sha256": "c7b119bc83959e16eac0d80be8f4f7a1c440805c5a8ffbb0e2373d3c17ef4c5b",
+              "size": 1257247
+            }
+          }
+        ]
+      },
+      {
+        "normalization": "Rs",
+        "result": {
+          "checkpoints": 6,
+          "external_listener_preserved": true,
+          "final_model_time": 11.195,
+          "following_burst_observed": true,
+          "following_burst_onsets": [
+            10.215,
+            10.295,
+            10.455,
+            10.695
+          ],
+          "foreign_input_preserved": true,
+          "kind": "actual_legacy_growth_routing_regression",
+          "new_scientific_Train_credit": false,
+          "normalization": "Rs",
+          "ordinary_scheduler": true,
+          "schema_version": 2,
+          "scientific_verdict": null,
+          "second_tip_move_model_time": 8.704,
+          "source_positive_samples": 48,
+          "two_tip_moves_observed": true
+        },
+        "result_file": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/result.json",
+          "sha256": "78be9acf8a93dd6d910149a6563fa63cbc221d6e085baca4f01c7ad2d8c41e85",
+          "size": 600
+        },
+        "witnesses": [
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+            "model_time": 0.0005,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-0.json",
+              "sha256": "1a02662a1a67dad7029493958faf61b347138a3699b69fc1377fbb21b21c60f7",
+              "size": 221782
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+            "model_time": 2.581,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-1.json",
+              "sha256": "677a5ced18066ec9670a6dada2ae50cc4387c3209d15bb2d2f0cdf3c2af78a1f",
+              "size": 418561
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+            "model_time": 4.622,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-2.json",
+              "sha256": "3626535ede1ec0811c79dae7b88d61edd8989883fef2237cb1a316e98dcf05c2",
+              "size": 615001
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+            "model_time": 6.663,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-3.json",
+              "sha256": "803840cb518284202210ef2ecd4e910b9f3f07c14fb40eefc79419ebf681d11c",
+              "size": 811441
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+            "model_time": 8.704,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-4.json",
+              "sha256": "5356cd3b001e5e93b5d74806103c26ce47b0f0151ba80d2ec1b55e409a3a108a",
+              "size": 1008061
+            }
+          },
+          {
+            "actual": 4,
+            "expected": 4,
+            "extra": [],
+            "missing": [],
+            "model_revision": "ea2be5638118ffd82e381b047e8f667c7c75ca8880c4295ce55a945bf0921029",
+            "model_time": 10.7455,
+            "record": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r2/regression/native/legacy-growth-routing/Rs/routing-5.json",
+              "sha256": "8cfd9c2648f9805d135103661d886babb24fa30ce9c2ca5db0f41ce6a89ab234",
+              "size": 1204683
+            }
+          }
+        ]
+      }
+    ],
+    "execution": "completed",
+    "new_Native_calls": 1,
+    "new_scientific_Train_credit": false,
+    "scientific_verdict": null,
+    "validity": "accepted_corrected_legacy_growth_routing"
+  },
+  "all_processes_closed": true,
+  "primary_archive_published": false,
+  "new_scientific_Train_credit": false,
+  "scientific_verdict": null
+}

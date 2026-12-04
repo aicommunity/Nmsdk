@@ -1,0 +1,42 @@
+{
+  "UTC": "2026-12-04T04:31:36.281350+00:00",
+  "Native_DATA4": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsNative/native/matched-training/Classic-Ns/native/native-physical-data.json",
+    "size": 3264149,
+    "sha256": "02fd6d41e8b41b52e19c6dacd91a87590d45613e283391bc2166f4888d61a5a4"
+  },
+  "legacy_result": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/result.json",
+    "size": 1322,
+    "sha256": "58bc1c5b6d2f366d4eb4ec1915eb52bb94adc3951cbad2325acebb3b96ef9dc6"
+  },
+  "source_initial_revision": "e4a3663108e4601e999a8d6a86f878ce5feaf5318881d51ef311cb40460e5028",
+  "legacy_reported_references": [
+    0.015781441626431136,
+    0.01583076091113289,
+    0.015781466599796845,
+    0.015781441636542715
+  ],
+  "native_captured_references": [
+    0.015781441626431136,
+    0.015828572406203167,
+    0.01578146659932167,
+    0.015781441636542715
+  ],
+  "native_minus_legacy": [
+    0.0,
+    -2.188504929723223e-06,
+    -4.75175454539567e-13,
+    0.0
+  ],
+  "amplitude_absolute_tolerance": 1e-05,
+  "source_training_outcome": "external_stop",
+  "source_training_reason": "external_stop",
+  "full_native_measurement_archive_available": false,
+  "certificate_present": false,
+  "kind": "timelearner_matched_classic_reference_readback_comparison",
+  "schema_version": 1,
+  "all_four_saved_values_within_original_absolute_tolerance": true,
+  "scope": "Saved legacy-reported values versus closed native physical capture; not independent replay of missing native measurement history",
+  "scientific_verdict": null
+}

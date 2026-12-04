@@ -8,7 +8,9 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import stat
 import sys
 
 
@@ -16,6 +18,43 @@ def _write(path, value):
     with Path(path).open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(value, stream, indent=2, allow_nan=False)
         stream.write('\n')
+
+
+def open_linux_resource_registry(base, requested=None):
+    """Select an existing local quantity ledger; never create or fall back.
+
+    The choice is execution administration, independent of model/plan identity.
+    Only an unmanaged schema2 pool directly below the execution root is valid.
+    """
+    from Scripts.StructTrain.TimeLearner.native_evidence import require
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    require(sys.platform == 'linux', 'physical_export_resource_registry_requires_linux')
+    base = Path(base)
+    require(base.is_absolute() and base.is_dir() and base.resolve(strict=True) == base and
+            not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                    for p in (base, *base.parents)), 'physical_export_resource_registry_base_alias')
+    path = base/'resource-reservations.sqlite3' if requested is None else Path(requested)
+    require(path.is_absolute() and path.parent == base and
+            re.fullmatch(r'resource-reservations(?:-[A-Za-z0-9_-]+)?\.sqlite3', path.name)
+            is not None, 'physical_export_resource_registry_scope')
+    require(not path.is_symlink() and not getattr(path, 'is_junction', lambda: False)() and
+            path.is_file() and path.resolve(strict=True) == path,
+            'physical_export_resource_registry_existing_nonalias_required')
+    identity = path.lstat()
+    require(stat.S_ISREG(identity.st_mode) and identity.st_nlink == 1,
+            'physical_export_resource_registry_file_alias')
+    registry = Reservations.open_existing(path)
+    capacity = registry.capacity
+    require(registry.path == path and registry.schema == '2' and
+            registry.managed_units is False and registry.disk_only is False and
+            type(capacity) is dict and set(capacity) == {'slots', 'memory_bytes', 'disk_bytes'} and
+            all(type(v) is int and v > 0 for v in capacity.values()),
+            'physical_export_resource_registry_quantity_policy')
+    after = path.lstat()
+    require((identity.st_dev, identity.st_ino) == (after.st_dev, after.st_ino) and
+            after.st_nlink == 1 and not path.is_symlink() and path.resolve(strict=True) == path,
+            'physical_export_resource_registry_identity_changed')
+    return registry
 
 
 def prepare_conversion(plan_path):
@@ -62,15 +101,17 @@ def _prepare_physical_edit(plan_path,*,threshold_candidate):
                 ('timelearner_recognition_state','timelearner_diagnostic_recognition_state'),
                 'physical_threshold_requires_base_recognition_data')
     else:
-        require(source['schema_version']==1 and source['source_boundary']['kind'] in
-                ('timelearner_completed_state','timelearner_stopped_state'), 'physical_conversion_requires_original_solo_DATA1')
+        require(source['schema_version'] in (1,4) and source['source_boundary']['kind'] in
+                ('timelearner_completed_state','timelearner_stopped_state','timelearner_closed_physical_snapshot'),
+                'physical_conversion_requires_original_solo_DATA1_or4')
     if version==2:
         from Scripts.StructTrain.TimeLearner.prepared_physical_evaluation import worker_root
         base=worker_root(plan,explicit_schema=2,legacy_schemas=(1,));allowed=(base,)
     else:
         base=Path('C:/Projects/TimeLearnerWorker') if os.name=='nt' else Path(plan['output']).parent.parent
         allowed=(Path('C:/Projects/TimeLearnerWorker'),) if os.name=='nt' else (
-            Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'))
+            Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'),
+            Path('/home/user/Nmsdk-experiments'))
     area=base/('jobs' if os.name=='nt' else 'readbacks')
     controls=Path(plan['controls']);inputs=Path(plan['inputs']);output=Path(plan['output'])
     require(base in allowed and base.resolve(strict=True)==base and
@@ -203,7 +244,7 @@ def prepare(controls, destination, inputs, output, run_id, python_source=None):
     require(file_record(source_path) == before, 'physical_export_source_changed_during_preparation')
 
 
-def run(controls, *, cancel_file=None):
+def run(controls, *, cancel_file=None, resource_registry=None):
     controls = Path(controls).resolve(strict=True)
     spec = json.loads((controls/'specification.json').read_bytes())
     sys.path.insert(0, spec['python_source'])
@@ -217,13 +258,21 @@ def run(controls, *, cancel_file=None):
     conversion=spec['kind']=='timelearner_prepared_physical_conversion'
     threshold_candidate=spec['kind']=='timelearner_prepared_physical_threshold'
     require(cancel_file is None or os.name=='nt','physical_export_cancel_requires_windows_backend')
+    require(resource_registry is None or sys.platform=='linux',
+            'physical_export_resource_registry_requires_linux')
     require(os.name in ('posix','nt') and spec['kind'] in ('timelearner_prepared_physical_export',
             'timelearner_prepared_physical_conversion','timelearner_prepared_physical_threshold') and
             type(spec['schema_version']) is int and spec['schema_version'] in (1,2) and
             (spec['schema_version']==1 or conversion or threshold_candidate), 'physical_export_worker_scope')
-    inputs = Path(spec['inputs']).resolve(strict=True)
-    output = Path(spec['output']).absolute()
-    base = Path(spec['execution_root']).resolve(strict=True)
+    declared_inputs = Path(spec['inputs'])
+    declared_output = Path(spec['output'])
+    declared_base = Path(spec['execution_root'])
+    inputs = declared_inputs.resolve(strict=True)
+    output = declared_output.absolute()
+    base = declared_base.resolve(strict=True)
+    require(inputs == declared_inputs and output == declared_output and
+            output.resolve(strict=False) == output and base == declared_base,
+            'physical_export_noncanonical_paths')
     if spec['schema_version']==2:
         from Scripts.StructTrain.TimeLearner.prepared_physical_evaluation import worker_root
         declared_base=worker_root(spec,explicit_schema=2,legacy_schemas=(1,))
@@ -231,19 +280,21 @@ def run(controls, *, cancel_file=None):
         allowed=(declared_base,)
     else:
         allowed = (Path('C:/Projects/TimeLearnerWorker'),) if os.name=='nt' else (
-            Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'))
+            Path('/home/user/timelearner-refactor'),Path('/media/user/Data/TimeLearnerRefactor'),
+            Path('/home/user/Nmsdk-experiments'))
     area = base/('jobs' if os.name=='nt' else 'readbacks')
     require(base in allowed and output.is_relative_to(area) and inputs.is_relative_to(area) and
             not output.exists(), 'physical_export_paths')
     shared_lock=base/'locks/worker.lock'
     require(Path(spec.get('lock_file',str(shared_lock)))==shared_lock,
             'physical_export_shared_worker_lock_scope')
+    registry = open_linux_resource_registry(base, resource_registry) if os.name != 'nt' else None
+    lease = None
     output.mkdir()
     def inventory():
         require(all(p.is_file() and not p.is_symlink() and not getattr(p,'is_junction',lambda:False)()
                     for p in inputs.iterdir()), 'physical_export_input_alias')
         return {p.name:dict(bytes=p.stat().st_size,sha256=file_record(p)['sha256']) for p in inputs.iterdir()}
-    registry = lease = None
     try:
         require(inventory() == spec['input_inventory'] and
                 file_record(Path(__file__))['sha256'] == spec['worker_sha256'], 'physical_export_input_changed')
@@ -258,12 +309,14 @@ def run(controls, *, cancel_file=None):
         if os.name != 'nt':
             from Scripts.StructTrain.TimeLearner.contained_runner import execute
             from Scripts.StructTrain.TimeLearner.contained_process import inspect
-            from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
-            registry = Reservations.open_existing(base/'resource-reservations.sqlite3')
             lease = registry.reserve(spec['job_id'], [dict(path=str(p),access=a) for p,a in
                 ((inputs,'read'),(controls,'read'),(Path(spec['sdk_source']),'read'),
                  (Path(runtime['executable']['path']).parent,'read'),(output,'write'))],
                 ttl_seconds=4200, demands=dict(slots=1,memory_bytes=9*1024**3,disk_bytes=disk['maximum_output_bytes']))
+            _write(output/'resource-reservation.json', dict(
+                kind='timelearner_physical_export_resource_reservation', schema_version=1,
+                resource_registry=str(registry.path), ledger_schema_version=int(registry.schema),
+                capacity=registry.capacity, lease=lease))
         import time
         if os.name == 'nt':
             def output_bytes():
@@ -344,7 +397,8 @@ def run(controls, *, cancel_file=None):
             portable_model_audit=audit,model_revision=model['model_revision'],model_sha256=model['sha256'],
             source_package_sha256=spec['source_package_sha256'],source_evidence_included=False,
             explicit_conversion=conversion,explicit_threshold_candidate=threshold_candidate,training_certificate_transferred=False,
-            calibration_confirmed=False,original_execution_reclassified=False,scientific_verdict=None))
+            calibration_confirmed=False,original_execution_reclassified=False,scientific_verdict=None,
+            **(dict(resource_reservation=file_record(output/'resource-reservation.json')) if registry is not None else {})))
     except BaseException as error:
         import traceback
         _write(output/'exception.json',dict(reason=str(error),traceback=traceback.format_exc(),scientific_verdict=None))
@@ -362,20 +416,25 @@ def main():
     parser.add_argument('--threshold-plan')
     for name in ('destination','inputs','output','run-id'):parser.add_argument('--'+name)
     parser.add_argument('--python-source')
+    parser.add_argument('--resource-registry')
     args=parser.parse_args()
+    if args.resource_registry is not None and sys.platform != 'linux':
+        parser.error('--resource-registry is supported only for Linux execution')
     if args.conversion_plan or args.threshold_plan:
         if args.conversion_plan and args.threshold_plan:parser.error('select one physical edit plan')
-        if any((args.controls,args.destination,args.inputs,args.output,args.run_id,args.python_source)):
+        if any((args.controls,args.destination,args.inputs,args.output,args.run_id,args.python_source,
+                args.resource_registry is not None)):
             parser.error('physical edit plan cannot be combined with other modes')
         (prepare_threshold if args.threshold_plan else prepare_conversion)(args.threshold_plan or args.conversion_plan)
         return
     if not args.controls:parser.error('--controls required for export preparation or execution')
     if any((args.destination,args.inputs,args.output,args.run_id)):
+        if args.resource_registry is not None:parser.error('--resource-registry applies only to execution')
         if not all((args.destination,args.inputs,args.output,args.run_id)):parser.error('all preparation paths required')
         prepare(args.controls,args.destination,args.inputs,args.output,args.run_id,args.python_source)
     else:
         if args.python_source:parser.error('--python-source applies only to preparation')
-        run(args.controls)
+        run(args.controls,resource_registry=args.resource_registry)
 
 
 if __name__=='__main__':main()

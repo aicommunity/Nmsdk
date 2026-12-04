@@ -1,0 +1,232 @@
+{
+  "kind": "timelearner_matched_legacy_ClassicNs_real_threshold_confirmation",
+  "schema_version": 1,
+  "UTC": "2026-12-04T05:26:34.587566+00:00",
+  "source_records": {
+    "confirmation-metrics.json": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation-metrics.json",
+      "size": 5716,
+      "sha256": "f8b56f4cb0ba6dd96a37a493659d6cb9827e52b37d65fea9259bf8d516824202"
+    },
+    "confirmation-native-result.json": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation-native-result.json",
+      "size": 2880,
+      "sha256": "6c19ba184b9958732e5bec6b868e1d4bdc7f4b5a4a4684efa93339c981a87dfb"
+    }
+  },
+  "metrics": {
+    "by_reset_policy": {
+      "reset_per_trial": {
+        "FN": 0,
+        "FP": 5,
+        "TN": 2,
+        "TP": 1,
+        "accuracy": 0.375,
+        "criterion_assessed": true,
+        "criterion_satisfied": false,
+        "foil_response_rate": 0.7142857142857143,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      }
+    },
+    "calibration": {
+      "ltzone_path": "$.LTZone",
+      "protocol": "matched-real-probe-fixed-threshold",
+      "status": "fixed",
+      "threshold": 0.016973803638489354
+    },
+    "calibration_confirmed": false,
+    "calibration_evidence_checked": false,
+    "coverage_policy": "per_trial_windows",
+    "criterion": {
+      "anchor": "onset",
+      "begin_offset": 0.0,
+      "end_offset": null,
+      "id": "post_anchor_target_whole_window_foil_v1",
+      "reject_target_outside_window": true
+    },
+    "data_only": true,
+    "declared_training_outcome": null,
+    "effective_threshold": 0.016973803638489354,
+    "evaluation_spec_digest": "1d508a29641f86bc945fae20552e24e5dfaaf9894e56cd1129f6fa907d3685e8",
+    "evaluation_verdict": null,
+    "invalid_trial_ids": [],
+    "model_revision": "5143a8cbdb9e591ed941a2ca566396ab53e6e3a22b11aca81f9746ca5d371ed1",
+    "native_execution_verified": false,
+    "pooled_counts": {
+      "FN": 0,
+      "FP": 5,
+      "TN": 2,
+      "TP": 1,
+      "accuracy": 0.375,
+      "foil_response_rate": 0.7142857142857143,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "reason": "complete_declared_evaluation",
+    "run_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation",
+    "schema_version": 1,
+    "source_boundary": {
+      "archive_sha256": "23e5339e33b7046632fa3e0b664d9871dd73d910c5d0f2f329ec8432c0990355",
+      "kind": "matched_closed_physical_model",
+      "model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+      "schema_version": 1
+    },
+    "source_training_evidence_checked": false,
+    "training_certificate_present": false,
+    "training_completed": null,
+    "trials": [
+      {
+        "classification": "TP",
+        "early_spikes": [],
+        "label": "target",
+        "late_spikes": [],
+        "presentation_index": 0,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 0.01,
+        "response_end": 2.0,
+        "sample_id": "phasea-row-0",
+        "spike_count": 1,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-0",
+        "window_spikes": [
+          0.502
+        ]
+      },
+      {
+        "classification": "FP",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 1,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 2.0105,
+        "response_end": 4.000500000000001,
+        "sample_id": "phasea-row-1",
+        "spike_count": 2,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-1",
+        "window_spikes": [
+          2.5,
+          2.5735
+        ]
+      },
+      {
+        "classification": "FP",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 2,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 4.011,
+        "response_end": 6.001,
+        "sample_id": "phasea-row-2",
+        "spike_count": 2,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-2",
+        "window_spikes": [
+          4.502,
+          4.576
+        ]
+      },
+      {
+        "classification": "FP",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 3,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 6.0115,
+        "response_end": 8.0015,
+        "sample_id": "phasea-row-3",
+        "spike_count": 2,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-3",
+        "window_spikes": [
+          6.5025,
+          6.5765
+        ]
+      },
+      {
+        "classification": "TN",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 4,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 8.012,
+        "response_end": 10.002,
+        "sample_id": "phasea-row-4",
+        "spike_count": 0,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-4",
+        "window_spikes": []
+      },
+      {
+        "classification": "FP",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 5,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 10.0125,
+        "response_end": 12.0025,
+        "sample_id": "phasea-row-5",
+        "spike_count": 1,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-5",
+        "window_spikes": [
+          10.566
+        ]
+      },
+      {
+        "classification": "TN",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 6,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 12.013,
+        "response_end": 14.003,
+        "sample_id": "phasea-row-6",
+        "spike_count": 0,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-6",
+        "window_spikes": []
+      },
+      {
+        "classification": "FP",
+        "early_spikes": [],
+        "label": "foil",
+        "late_spikes": [],
+        "presentation_index": 7,
+        "reset_policy": "reset_per_trial",
+        "response_begin": 14.0135,
+        "response_end": 16.003500000000003,
+        "sample_id": "phasea-row-7",
+        "spike_count": 1,
+        "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/confirmation/phasea-row-7",
+        "window_spikes": [
+          14.57
+        ]
+      }
+    ],
+    "validity": "valid"
+  },
+  "target_timing": {
+    "sample_id": "phasea-row-0",
+    "spikes": [
+      0.492
+    ],
+    "last_input": 0.48,
+    "lags_from_last_input": [
+      0.01200000000000001
+    ],
+    "model_revision": "5143a8cbdb9e591ed941a2ca566396ab53e6e3a22b11aca81f9746ca5d371ed1",
+    "complete": true,
+    "valid": true
+  },
+  "protocol": "historical_same_matrix",
+  "independent_holdout": false,
+  "source_training_certificate_present": false,
+  "separate_frozen_Test_pending": true,
+  "external_primary_publication_pending": true,
+  "scientific_verdict": null
+}

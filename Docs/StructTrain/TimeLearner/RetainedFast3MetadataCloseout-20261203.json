@@ -1,0 +1,263 @@
+{
+  "kind": "timelearner_retained_fast3_closed_control_metadata_declaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_closed_reader_gallery_metadata_archive",
+    "schema_version": 1,
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "job_id": "m40-fast3-retained4-closeout-metadata-20261203",
+    "unit": "timelearner-m40-fast3-retained4-closeout-metadata-20261203",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 13782,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a8/a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+      "schema_version": 1,
+      "sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e"
+    },
+    "closed_PIDs": [
+      808261,
+      806208,
+      809063,
+      807367,
+      812200
+    ],
+    "closed_terminals": [
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203/terminal.json",
+        "size": 1686,
+        "sha256": "2a2da4c650d582585ff5708e2809eaf4dd2b083368273e39cad1db9c9403a744"
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203/terminal.json",
+        "size": 1698,
+        "sha256": "88a48e4b72f5926d2e510c5936df8255ba20e9f9e1769839f97ae68e54447d54"
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203/terminal.json",
+        "size": 1683,
+        "sha256": "b027efcf1ed45d1aba1942959aa68f386068f74259a4edbb993a95aeda705c1a"
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203/terminal.json",
+        "size": 1695,
+        "sha256": "043cf67c4e585f004c6be0e5c9b9e62f9e862ab6b6887d041d196ccae476da43"
+      },
+      {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-retained4-cache-publication-20261203/terminal.json",
+        "size": 5911,
+        "sha256": "b2c2beeefbac90549cf79bd3e6236ff012e31cb8054e820e62e1f14b6005c341"
+      }
+    ],
+    "sources": {
+      "classic-rs-2000hz-baseline-gallery-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+      "classic-rs-2000hz-baseline-gallery-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+      "classic-rs-2000hz-recognition-gallery-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+      "classic-rs-2000hz-recognition-gallery-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+      "branch-rs-2000hz-baseline-gallery-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+      "branch-rs-2000hz-baseline-gallery-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+      "branch-rs-2000hz-recognition-gallery-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+      "branch-rs-2000hz-recognition-gallery-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+      "retained4-cache-publication-controls": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-retained4-cache-publication-20261203",
+      "retained4-cache-publication-readback": "/media/user/Data/TimeLearnerRefactor/readbacks/m40-fast3-retained4-cache-publication-20261203"
+    },
+    "controls": {
+      "classic-rs-2000hz-baseline-gallery": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-classic-rs-2000hz-baseline-gallery-20261203",
+      "classic-rs-2000hz-recognition-gallery": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-classic-rs-2000hz-recognition-gallery-20261203",
+      "branch-rs-2000hz-baseline-gallery": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-branch-rs-2000hz-baseline-gallery-20261203",
+      "branch-rs-2000hz-recognition-gallery": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-branch-rs-2000hz-recognition-gallery-20261203",
+      "retained4-cache-publication": "/media/user/Data/TimeLearnerRefactor/requests/m40-fast3-retained4-cache-publication-20261203"
+    },
+    "source_control_commits": {
+      "m40-fast3-classic-rs-2000hz-baseline-gallery-20261203": "806aa1e0ac539ce89a64367e8faf45fcb748d02a",
+      "m40-fast3-classic-rs-2000hz-recognition-gallery-20261203": "ae90d5b6bcea39ed6bc851aa15abfe68222c1825",
+      "m40-fast3-branch-rs-2000hz-baseline-gallery-20261203": "33ea0d51a47a0a8ff6e9cac52669f4cd1b593b76",
+      "m40-fast3-branch-rs-2000hz-recognition-gallery-20261203": "7eb544c1fd479dd58e2c7f6ae8a29f6d78146135",
+      "m40-fast3-retained4-cache-publication-20261203": "ffb3031a5335d62c7a90f99f8e77a60db0153d2a"
+    },
+    "foreign_reader_control_commit": "bddee8887c76860ea7fc65a55667c5e2bac4d180",
+    "foreign_files": {
+      "controls/.gitattributes": {
+        "size": 8,
+        "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      },
+      "controls/bootstrap.py": {
+        "size": 1436,
+        "sha256": "80f96303ee2ba99ae92c632b9b62956d4e40bccd9f9309fd78a1bf1b12fa00d9"
+      },
+      "controls/declaration-tests.py": {
+        "size": 5243,
+        "sha256": "29c58adf0a3d914fc2ac8ce43e4c04282a1bf4bb79c98bf008dec7e18d9ffa31"
+      },
+      "controls/request.json": {
+        "size": 1562,
+        "sha256": "f070f3811b60561405d16bb6e7f7ebc2e9bec3f895b57e49f61d7ff449a0798a"
+      },
+      "controls/worker.py": {
+        "size": 19584,
+        "sha256": "cb275433aed1a9ed425e4ff998e6bbe5f2fc241c424c7a9491c52c8179ba6351"
+      },
+      "generated-control-readbacks/bootstrap.log": {
+        "size": 1331,
+        "sha256": "bcbb7b5a01825e8d6877b31ec3beb568402bd229e69e7e89854c32fcfd129f80"
+      },
+      "generated-control-readbacks/declaration-tests.json": {
+        "size": 93,
+        "sha256": "891babb4d071688bb2dfb0cd6b8df8b12f349fd378666dc22dd243a091b9d04b"
+      },
+      "generated-control-readbacks/hidden-task.json": {
+        "size": 564,
+        "sha256": "c9b9a8bdd722ef2a625e605c03c5f00088377475598d6bd409739f929d093d21"
+      },
+      "readback/gallery-plan.json": {
+        "size": 9544,
+        "sha256": "8bbbcbb8556e7d8dcff74924abac8eb819699e7cc4fad2b07ffc2fded62c8dda"
+      },
+      "readback/independent-reader.json": {
+        "size": 48736,
+        "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e"
+      },
+      "readback/limits-readback.json": {
+        "size": 114,
+        "sha256": "b34a4d8959c6d5c6d63e3ce453e7be0e9c4f376ca03f014bf603d9c1fb9f58fa"
+      },
+      "readback/owner.json": {
+        "size": 156,
+        "sha256": "c8596243edd350568a2129c4adacb16cb4314628c49ef87bd9c79f47dadfc0cc"
+      },
+      "readback/progress-restore.json": {
+        "size": 64,
+        "sha256": "725d3271dec1d51a72e4fb8c7b4eb2bf31fd0fb9881f4bdd5274a79f88fd4f63"
+      },
+      "readback/restoration.json": {
+        "size": 425,
+        "sha256": "f1e40db27450c41e0c573d3ebaa1b5ffa8d5e067f941cd9f3400a228b6f32dba"
+      },
+      "readback/terminal.json": {
+        "size": 7850,
+        "sha256": "7177e008324d1c6630269ba6355793c61960330c6abfae0c8417aa5f4ebce6ba"
+      },
+      "readback/worker.log": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "control-git.pack": {
+        "size": 8959,
+        "sha256": "c60be15876bde91dace805237855691b63527d6a2bd5793d98165da68fbf5c39"
+      },
+      "control-git.json": {
+        "size": 663,
+        "sha256": "81cfdc3d3137525a14a15f3e15a09f4096498429cac0acbbc727d706446cdfb3"
+      }
+    },
+    "maximum_new_metadata_bytes": 4194304,
+    "new_Native_calls": 0,
+    "worker_sha256": "d3a78cf690863413bf437e73d950a5c31e8f8d7c6647b1d8943ca75619e5ae12"
+  },
+  "dispatch": {
+    "control_commit": "5f6ced57510d9249a10a0db5a57d2a8c1c3a5a87",
+    "request_sha256": "4420c34fcc2100854cbff3ffe37e8475d2b592c185287d6d10b485864ead0770",
+    "unit": "timelearner-m40-fast3-retained4-closeout-metadata-20261203",
+    "state": "MainPID=845544\nActiveState=active\nSubState=running\nInvocationID=780dbbdb92b346068ba00f3e6fb7a59d\n"
+  },
+  "state": "accepted",
+  "new_Native_calls": 0,
+  "scientific_verdict": null,
+  "UTC": "2026-12-03T02:49:11.737126+00:00",
+  "actual_readback": {
+    "files": {
+      "terminal.json": {
+        "execution": "completed",
+        "validity": "bytes_and_closed_source_verified",
+        "catalogue": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/be/bef8055e5c5591b4c013be08d8e65244a8ede25d9ce948d24c2e29627199854c",
+          "sha256": "bef8055e5c5591b4c013be08d8e65244a8ede25d9ce948d24c2e29627199854c",
+          "bytes": 1817,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "members": 86,
+        "expanded_bytes": 395044,
+        "new_Native_calls": 0,
+        "scientific_verdict": null
+      }
+    },
+    "control_commit": "5f6ced57510d9249a10a0db5a57d2a8c1c3a5a87",
+    "request_sha256": "4420c34fcc2100854cbff3ffe37e8475d2b592c185287d6d10b485864ead0770",
+    "unit": "MainPID=0\nControlGroup=\nLoadState=not-found\nActiveState=inactive\n",
+    "administrative_process_absent": true,
+    "source_control_commits_match": {
+      "m40-fast3-classic-rs-2000hz-baseline-gallery-20261203": true,
+      "m40-fast3-classic-rs-2000hz-recognition-gallery-20261203": true,
+      "m40-fast3-branch-rs-2000hz-baseline-gallery-20261203": true,
+      "m40-fast3-branch-rs-2000hz-recognition-gallery-20261203": true,
+      "m40-fast3-retained4-cache-publication-20261203": true
+    },
+    "catalogue": {
+      "kind": "timelearner_closed_reader_gallery_metadata_primary",
+      "schema_version": 1,
+      "source_primary": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 13782,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/a8/a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+        "schema_version": 1,
+        "sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e"
+      },
+      "objects": {
+        "bundle.json": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/04/04190a1428b14238e90120b89dc80b35949fd96bbe9a32036b460b1484dc6e07",
+          "sha256": "04190a1428b14238e90120b89dc80b35949fd96bbe9a32036b460b1484dc6e07",
+          "bytes": 15581,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 2,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "archive/objects/sha256/27/27d3b944064a6093b7c1bd1d46bbdfa97ccbf7cfd3dd9d3a6055bc1d5fc754e8",
+          "sha256": "27d3b944064a6093b7c1bd1d46bbdfa97ccbf7cfd3dd9d3a6055bc1d5fc754e8",
+          "bytes": 60848,
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "members": 86,
+      "expanded_bytes": 395044,
+      "source_controls_and_control_git_retained": true,
+      "foreign_reader_original_generated_metadata_retained": true,
+      "original_raw_primary_not_duplicated": true,
+      "new_Native_calls": 0,
+      "scientific_verdict": null
+    },
+    "verified_objects": {
+      "bundle.json": {
+        "sha256": "04190a1428b14238e90120b89dc80b35949fd96bbe9a32036b460b1484dc6e07",
+        "bytes": 15581
+      },
+      "primary.tar.xz": {
+        "sha256": "27d3b944064a6093b7c1bd1d46bbdfa97ccbf7cfd3dd9d3a6055bc1d5fc754e8",
+        "bytes": 60848
+      }
+    }
+  },
+  "closure_scope": "Explicit administrative proof: original Main PID845544 absent, unit inactive/not-found, completed worker and exact source-control commits. Not an automatic managed-worker recovery acceptance.",
+  "original_readback_collection_refusal": "Initial collection rejected three generated untracked control readbacks before any write. Revised collection preserved bootstrap.log, declaration-tests.json and hidden-task.json separately and verified all tracked control bytes against their original Git blobs.",
+  "raw_primary_duplicated": false
+}

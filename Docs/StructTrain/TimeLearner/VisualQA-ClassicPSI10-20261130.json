@@ -1,0 +1,147 @@
+{
+  "kind": "timelearner_visual_inspection_record",
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "case": "M40-ClassicRs-PSI10-Win8-frozen-Test",
+  "gallery": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/M40-ClassicPSI10-independent-Soma-LT-gallery4-20261130",
+  "primary_catalogue": "experiments/2026-11-30/M40-ClassicRs-PSI10-Win8-actual-frozen-Test-20261130.json",
+  "inspected_pngs": 24,
+  "scope": [
+    "all8 main Soma panels",
+    "all8 full LT overview panels",
+    "all8 positive-lobe LT overview panels"
+  ],
+  "observed": [
+    "Axes and time windows readable; actual input pulses and LT events visible.",
+    "Full LT views retain negative feedback range; separate positive-lobe views show approach to the actual threshold.",
+    "Target output follows last stimulus by 25ms; TN trials1-3 remain below threshold; FP trials4,6 include early/late responses, trial5 late and trial7 early."
+  ],
+  "not_inspected": [
+    "additional Soma positive full-range views",
+    "individual LT peak-detail panels"
+  ],
+  "full_gallery_visual_acceptance": false,
+  "science_criterion_changed": false,
+  "files": [
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-0.png",
+      "sha256": "75d86924e03d78661c965d3eca64ef5c695951b09a9bd5e2b4843177289e7781",
+      "bytes": 235297
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-1.png",
+      "sha256": "ce498d085d8847d0b79718c77ff7b02334b6260ef782cc828e6728664f772830",
+      "bytes": 225948
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-2.png",
+      "sha256": "0a2589f7c80a48aa805bcaffa25df16beb64d76291e701af11a397cb90ffb5d7",
+      "bytes": 226801
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-3.png",
+      "sha256": "4cf473131479d2b47830737241bf0be2f544b69c95cddf0009be0ae7621d768d",
+      "bytes": 226968
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-4.png",
+      "sha256": "bf344b8fcac462d9223c5fc3cdb7f109da5a91749599464a6e5e6c51bf02d11b",
+      "bytes": 229054
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-5.png",
+      "sha256": "53ccdfc3b3ef0d5f310059fcefeda8a2540d591f84f916368bdcf6dbbf3cbb69",
+      "bytes": 225660
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-6.png",
+      "sha256": "8a9d6e298c6d70e245542f2ac6ef0f314b5bbb433baa27ac57741861c425db88",
+      "bytes": 232065
+    },
+    {
+      "relative_path": "figures/m40-classicpsi10-frozen-7.png",
+      "sha256": "7667076fb4d594c5df6c182c83337a3976c1a7575d8d618d1154f9f1c66aa6ba",
+      "bytes": 228046
+    },
+    {
+      "relative_path": "LT-views/trial-0000-lt-decision/overview.png",
+      "sha256": "27e8a995e2b686fae182b4e784a0555de384aa48abc6abca865de1453b868e3a",
+      "bytes": 152359
+    },
+    {
+      "relative_path": "LT-views/trial-0001-lt-decision/overview.png",
+      "sha256": "eea9e4cd1acafc0ad7f71880b517e9c2deac8da05d4d433ade24426745fd794f",
+      "bytes": 141341
+    },
+    {
+      "relative_path": "LT-views/trial-0002-lt-decision/overview.png",
+      "sha256": "918820d003aac31dc4df0695b4366be84c56ed90e1c4e174b4c8833be4c498d1",
+      "bytes": 142785
+    },
+    {
+      "relative_path": "LT-views/trial-0003-lt-decision/overview.png",
+      "sha256": "e4a4fb6d3a99cf49e0ae1148e43b3433654fc06875958635d700c4edf0728678",
+      "bytes": 141801
+    },
+    {
+      "relative_path": "LT-views/trial-0004-lt-decision/overview.png",
+      "sha256": "57ea3063966212859428bbdca99d8d83d00fb3cc05af0c755d9ebfa90cb24785",
+      "bytes": 157624
+    },
+    {
+      "relative_path": "LT-views/trial-0005-lt-decision/overview.png",
+      "sha256": "40c656363eda8e1944f8fe393420165e92655899346325d951f0d949146c24af",
+      "bytes": 151009
+    },
+    {
+      "relative_path": "LT-views/trial-0006-lt-decision/overview.png",
+      "sha256": "bcd19cb004f8e5435ce0483928a83ce7f53ba8b764760bc74e4d45d5b99670ee",
+      "bytes": 156405
+    },
+    {
+      "relative_path": "LT-views/trial-0007-lt-decision/overview.png",
+      "sha256": "975560ea2e1ffd3a21a1f8a8e4e02ee72dbc3cd318e2401fb34a69af1418a4fb",
+      "bytes": 153074
+    },
+    {
+      "relative_path": "LT-views/trial-0000-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "aa52750dcc95e5ebbee2f0f8c10c62579dd9616cec6e32a1156cf4defab9ff58",
+      "bytes": 187143
+    },
+    {
+      "relative_path": "LT-views/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "cec02b46e0065a715327d2a2f40623b7a9667181f7519d8a15cab632af85bd83",
+      "bytes": 181143
+    },
+    {
+      "relative_path": "LT-views/trial-0002-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "66355307b4ef2e918903108025c40e23081eef26312d1cf82132112a4fe6595a",
+      "bytes": 183015
+    },
+    {
+      "relative_path": "LT-views/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "4d9e180aea852d486d48dfbb65fd22359d7e5910512f0d0aaafd1f6fb71c2298",
+      "bytes": 181304
+    },
+    {
+      "relative_path": "LT-views/trial-0004-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "a41eaf05e827839e34e63df7761e349dc4b89b14d2aba499de225fc18a2a53b3",
+      "bytes": 184588
+    },
+    {
+      "relative_path": "LT-views/trial-0005-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "c374941ef8230bb7f0938d2be3bf28f959d0748911884811584d755b5573ca6b",
+      "bytes": 183249
+    },
+    {
+      "relative_path": "LT-views/trial-0006-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "2854e5445a8e9fb4a965cce2badb05245e64ecbac419e4fc1a73a32bdd237ad2",
+      "bytes": 186148
+    },
+    {
+      "relative_path": "LT-views/trial-0007-lt-decision/positive-lobe-detail/overview.png",
+      "sha256": "768612f0b089ef1e1eeb00886da3e6bb1910cfbb5bed2b6e0759aca84ad32a0b",
+      "bytes": 187006
+    }
+  ]
+}

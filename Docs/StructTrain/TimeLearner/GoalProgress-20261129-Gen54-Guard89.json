@@ -1,0 +1,311 @@
+{
+  "kind": "timelearner_active_goal_progress_checkpoint",
+  "schema_version": 1,
+  "UTC": "2026-11-29T19:37:41.422295+00:00",
+  "full_goal_still_active": true,
+  "plan": "Docs/StructTrain/TimeLearner/RefactoringPlan.ru.md",
+  "full_scope_reference": "Docs/StructTrain/TimeLearner/PlanRemainingWork-20261123.ru.md",
+  "previous_full_continuation_authority": "operations/timelearner/continuation-20261129-Root89d2-SDK151-science-fr1783.json",
+  "stage_acceptance": {
+    "fully_closed": [
+      0
+    ],
+    "partially_complete": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "full_matrix_accepted": false
+  },
+  "Gen_PSI": {
+    "job_id": "StockPsi-admission-M40-20261129-r3",
+    "host": "10.245.1.17",
+    "Root_actor": "4cbf21b4be5b561f1d02ce310aa0aecde6037a87",
+    "Cpp_Root": "b9778a948627173a8ac88a29e18f4041ae10a139",
+    "PulseLib": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+    "preflights_completed": 6,
+    "physical_controls_completed": 48,
+    "all_54_manifests_completed_valid": true,
+    "application_report_sha256": "1b0414315c32140f83fd39b87223022f0568aa1a836f2e112f07456ffb00bc9d",
+    "application_report_status": "factor_response_observed_in_checked_data",
+    "classification_assessed": false,
+    "Train_calls": 0,
+    "parent": {
+      "pid": 3236938,
+      "start_ticks": "505440844",
+      "unit": "timelearner-StockPsi-admission-M40-20261129-r3-parent.service",
+      "invocation_id": "ce6547de33764cfc88a8c59a07dd8599"
+    },
+    "child": {
+      "pid": 3237263,
+      "start_ticks": "505441171",
+      "unit": "timelearner-f021c772-5ce9-4752-b8a8-b8c61d701444.service",
+      "invocation_id": "a0658e4bce6244289bd39413fe27e357"
+    },
+    "last_observation_UTC": "2026-11-29T19:34:29.213790+00:00",
+    "publication_pending": false,
+    "no_automatic_native_retry": true,
+    "request": {
+      "size": 4869,
+      "sha256": "f12ccbf96d64c9b32693305e53d072a44c1671d375c850d850753ac722feb473"
+    },
+    "capsule": {
+      "size": 98564,
+      "sha256": "27dac77dcee1e9f57217c85020c521c62ee2967e37876634d14ddbec8b6ac28b"
+    },
+    "source_and_output_locations": {
+      "controls": "/media/user/Data/TimeLearnerRefactor/requests/StockPsi-admission-M40-20261129-r3",
+      "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/StockPsi-admission-M40-20261129-r3",
+      "output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/StockPsi-admission-M40-20261129-r3"
+    },
+    "Elder_success_or_archival_is_not_a_scientific_precondition": true,
+    "old_Elder_claims_preserved": true,
+    "temporal_figures_and_external_full_primary_readback_open": true,
+    "producer_publication_complete": true,
+    "all54_native_kernel_groups_closed": true,
+    "parent_and_child_closed": true,
+    "all_own_quantity_and_IO_released": true,
+    "publication_index": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/StockGenPsi-admission54-M40-20261129.json",
+      "sha256": "57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "size": 2593
+    },
+    "publication_index_reference": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/57/57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "sha256": "57984c94ea06837de7872baf23512e8faa001d249f633c55b5aee9243be2cdde",
+      "bytes": 2593
+    },
+    "closed_proof_reference": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/19/19f12f9149723a58c337a8c13e8951ee9c35803d615b5a836a01b95e1b11975c",
+      "sha256": "19f12f9149723a58c337a8c13e8951ee9c35803d615b5a836a01b95e1b11975c",
+      "bytes": 339816
+    },
+    "source_control_commit": "112d2e83d0eaa635212fe4adfabd6522873e9706",
+    "archive_control_commit": "267eb875cad5c29de77267ab81391e573810c98b",
+    "handoff_catalogue_references": {
+      "root-volume-reservations.sqlite3/fdaca05f-431f-426c-9ed9-698fe383dbb8": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 58790,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/e8/e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be",
+        "schema_version": 1,
+        "sha256": "e88748eb359f82062601b742e17bbb73b1dd3a798acbd464238c83a778bc49be"
+      },
+      "root-volume-reservations.sqlite3/cd7a8466-2de9-4c77-95e8-b6612608a7d6": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 130780,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/27/27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6",
+        "schema_version": 1,
+        "sha256": "27067480eab9e4885f9f70ace12f52a210b6aad334fd5022827c2b762985e2a6"
+      }
+    },
+    "independent_full_primary_restore_pending": true
+  },
+  "workflow_guard89": {
+    "host": "10.245.1.4",
+    "source_commit": "0a0d7c2344512fa214e89adb254b2c562fec1e71",
+    "executed_tests": 89,
+    "failures": [],
+    "errors": [],
+    "skips": [],
+    "source_unchanged": true,
+    "unit_invocation": "09238eac0dc0408eb7ec90e6bbffbb1c",
+    "control_commit": "c53806a673a336d7132a1995b4afc875c8d7577c",
+    "closed_kernel_group": true,
+    "own_quantity_and_IO_released": true,
+    "records": {
+      "owner.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/owner.json",
+        "sha256": "7ceb3df7ad72069c4b5d731130e6cc576742d6f8fbd27708d98d498dc47a2749",
+        "size": 363
+      },
+      "terminal.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/terminal.json",
+        "sha256": "9d9fbe3b651f88e8481b79eb6f17aac8129339c1aa0d455b5eea28d7cc78a56b",
+        "size": 354
+      },
+      "source-before.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/source-before.json",
+        "sha256": "d40658bb588fd43c3ffc9463ad5a055a9b8a65a5c15a9db951d5145543172c84",
+        "size": 429709
+      },
+      "source-after.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/source-after.json",
+        "sha256": "d40658bb588fd43c3ffc9463ad5a055a9b8a65a5c15a9db951d5145543172c84",
+        "size": 429709
+      },
+      "validation-result.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/validation-result.json",
+        "sha256": "07cdee20d1b6f92ae06df3c1e6df6d61062e642cd977273643ebac241742cd17",
+        "size": 14297
+      },
+      "quantity-reservation.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/quantity-reservation.json",
+        "sha256": "3c7fc031a1426dd05580a95476118b6d6362d52419f0b52319c45017b5446d7b",
+        "size": 1149
+      },
+      "IO-reservation.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/IO-reservation.json",
+        "sha256": "04a7af426edebc627be581dfd8d297e4927261428df913afaaa51add1fb8c496",
+        "size": 1240
+      },
+      "validation/suite.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/validation/suite.json",
+        "sha256": "56fa3310952844db4824e557f70b6f29351391d18b8f8b7a185b639c9cdd7168",
+        "size": 14473
+      },
+      "validation/result.json": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/validation/result.json",
+        "sha256": "07cdee20d1b6f92ae06df3c1e6df6d61062e642cd977273643ebac241742cd17",
+        "size": 14297
+      },
+      "validation/unittest.log": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/WorkflowGuard89-worker4-20261129/validation/unittest.log",
+        "sha256": "fdbcdc359afad3da0463f9eb93dfc1943b71ba61379dae15cc910395aee44bf4",
+        "size": 14130
+      }
+    },
+    "external_archival_pending": true,
+    "native_model_calls": 0
+  },
+  "closed_four_audit": {
+    "host": "10.245.1.4",
+    "job_id": "Closed4-full-audit-DATA-worker4-20261129-r2",
+    "last_observation_UTC": "2026-11-29T19:33:31.923447+00:00",
+    "owner": {
+      "pid": 2613774,
+      "start_ticks": "297764165",
+      "boot_id": "78788c6e-2cea-4dff-ac3c-744222a952df",
+      "unit": "timelearner-Closed4-full-audit-DATA-worker4-20261129-r2.service",
+      "invocation_id": "873d3315280046d0bc99913a50e0621a",
+      "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Closed4-full-audit-DATA-worker4-20261129-r2.service"
+    },
+    "case_order": [
+      "candidate-Branch-Rs-2000Hz",
+      "candidate-Classic-Rs-20000Hz",
+      "candidate-Branch-Rs-20000Hz",
+      "candidate-Classic-Rs-2000Hz"
+    ],
+    "real_memory_bytes": 10737418240,
+    "real_disk_bytes": 2147483648,
+    "existing_pool_capacity": {
+      "memory_bytes": 17179869184,
+      "disk_bytes": 25769803776,
+      "slots": 1
+    },
+    "capsule": {
+      "size": 12859,
+      "sha256": "e41489f120c8d7f75f7ba920f485ff968430fe6d4e8ba7b73ba4dd435460a246"
+    },
+    "new_model_calls": 0,
+    "full_audits_and_actual_eligible_DATA_projections_open": true,
+    "source_outcomes": [
+      {
+        "case": "candidate-Branch-Rs-2000Hz",
+        "outcome": "budget_exhausted",
+        "completed_boundary": false
+      },
+      {
+        "case": "candidate-Classic-Rs-20000Hz",
+        "outcome": "invalid_model",
+        "completed_boundary": false
+      },
+      {
+        "case": "candidate-Branch-Rs-20000Hz",
+        "outcome": "invalid_model",
+        "completed_boundary": false
+      },
+      {
+        "case": "candidate-Classic-Rs-2000Hz",
+        "outcome": "budget_exhausted",
+        "completed_boundary": false
+      }
+    ],
+    "previous_12GiB_attempt_declined_before_private_writes": true,
+    "first_case_full_audit_and_projection": {
+      "case": "candidate-Branch-Rs-2000Hz",
+      "status": "full_primary_audit_passed",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Closed4-full-audit-DATA-worker4-20261129-r2/candidate-Branch-Rs-2000Hz/production-training-audit.json",
+        "sha256": "183be36d3abf361d57215c031b2e70242b2f0ee762caf3d019123860406a8c10",
+        "size": 77239
+      },
+      "DATA": {
+        "kind": "timelearner_physical_DATA_projection",
+        "schema_version": 1,
+        "source": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Cold-frequency-Classic-Branch-Rs-fr1516/candidate-Branch-Rs-2000Hz/native/train_stopped_state.json",
+          "sha256": "2d13dbce01f821b78846429e252a21208a7c7ef52df6b4a3f7e25a77974e59a1",
+          "size": 113040859
+        },
+        "output": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Closed4-full-audit-DATA-worker4-20261129-r2/candidate-Branch-Rs-2000Hz/actual-solo-DATA.json",
+          "sha256": "e1a5856d38e770815a36d19cf0da8801e149fccd3e38478d8c84b06d1df0c656",
+          "size": 666568
+        },
+        "source_boundary": {
+          "kind": "timelearner_stopped_state",
+          "schema_version": 8,
+          "state_kind": "diagnostic",
+          "sha256": "561fda3a028622f0f34ff7c450f2ba41fbd8b0966a20d1acde07e3fe97641c8f",
+          "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+        },
+        "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "physical_model_data_sha256": "2080d13663bb24edbbc4289970240c002b9c7e9ceffe21aaf1e0f17939fdc1b3",
+        "source_unchanged": true,
+        "source_history_retained_separately": true,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "scientific_verdict": null
+      },
+      "native_model_calls": 0,
+      "classification_assessed": false,
+      "scientific_verdict": null
+    }
+  },
+  "remaining_next_actions": [
+    "Independently verify all published Gen54 primary object bytes and produce readable soma/stimulus plots without rerunning the 54 model calls; existing owner groups are closed and claims released.",
+    "Follow existing worker4 four-case full audit and actual DATA projections; preserve invalid_model and budget_exhausted separately.",
+    "Resume Elder from existing conversion and baseline after checked partial preservation using runtime-tested workflow_guard; no new Train, conversion or baseline.",
+    "Resolve actual cases-mode controller ownership and quantity admission before new Gen/PSI Train: current hard minimum is16GiB controller+8GiB native and4GiB Root, incompatible with existing M40 auxiliary10GiB and Root4GiB with retained claims.",
+    "Check one persistent controller reservation versus per-native reservations: current RSS-based retained whole-stage lease can prevent the next stage in a small pool. Test on production paths before deployment; no fake capacity or relaxed scientific tolerances.",
+    "Compile/run export-memory phase fixtures and additional storage profiles in a separate immutable SDK.",
+    "Complete remaining PostTune/C-trim/inhibition/control/physics matrix, temporal reports and full stages1–12; keep DOCX work secondary."
+  ],
+  "DOCX": {
+    "v6_recipe_committed": true,
+    "reproduced_DOCX_accepted": false,
+    "new_DOCX_created_this_turn": false,
+    "dated_snapshot_science_UTC": "2026-11-29T07:18:00Z",
+    "old_released_files_unchanged": true,
+    "new_case_science_not_yet_in_DOCX": true
+  },
+  "data_policy": {
+    "heavy_payloads_in_Root_Git": false,
+    "authoritative_archive": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "Data2": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "user_worktree_unchanged": true
+  },
+  "post_current_goal_task_preserved": true
+}

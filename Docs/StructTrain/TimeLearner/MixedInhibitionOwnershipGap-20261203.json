@@ -1,0 +1,319 @@
+{
+  "kind": "timelearner_bounded_mixed_inhibition_ownership_gap",
+  "schema_version": 1,
+  "id": "A8-H1",
+  "state": "runtime_defect_reproduced_code_available_explicit_path_build_running",
+  "UTC": "2026-12-03T03:14:52.757026+00:00",
+  "sources": [
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "sha256": "bf0dd1c604f4680e5c1890e447912b5177399caab4fb610d24b12beb6e116706",
+      "blob_sha1": "9669f11d38619d1122ff45bfc6148c2963545764"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "sha256": "1c52d2c4d38d1547910805513df26b4ed3fbe51775858c6102b37a7ec99b02bd",
+      "blob_sha1": "ed1c3f56b1e077e33b02a6fd2b3908fc1d05f876"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/NativeModelEditor.h",
+      "sha256": "7ca3c367dc2d6fe86236283d77af50fa107336245410f6d160392c637e4fa95d",
+      "blob_sha1": "a62067ec9fc20b685043da561e0bed4d5b8c95cd"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/NativeModelEditor.cpp",
+      "sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be",
+      "blob_sha1": "94f5b5c92181c8466c112df4cac7381d4ab059c1"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/NativeModelBuilder.cpp",
+      "sha256": "1a28d9dcf7023c1aea1997e7a6ac59c8b0b49b870e04892e74b156e8654d467f",
+      "blob_sha1": "1516963524bf5910d97a1c0268a47462774d3b77"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/NativeModelOwner.h",
+      "sha256": "b0ee4bf38fb65f533b18361ab2d0d734a0f2baef4804179e5e30d24e98909ac9",
+      "blob_sha1": "3038026b4f933ab85e9c661ca00e35bf19f535d6"
+    },
+    {
+      "repository": "PulseLib",
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/ConfiguredNativeTraining.cpp",
+      "sha256": "78f940706d7d2d594142775f8f1eae71733c2283ce3fb3d529d05c82504bf080",
+      "blob_sha1": "83e938a770a076a3f5fae62cb810d36768336346"
+    }
+  ],
+  "legacy_contract": {
+    "Classic_NextSeg": "follows current per-input tip Rs",
+    "Classic_SegEI": "tip Rs / alpha",
+    "Branch_NextSeg": "fixed SynapseResistanceBase or positive NextSegInhResistance override",
+    "Branch_SegEI": "tip Rs / alpha",
+    "coincident_delta1": "SegEI wins; NextSeg link skipped"
+  },
+  "current_native_representation": {
+    "rules": "input_index, offset, resistance only",
+    "scale_policy": "one scale_inhibition_with_input boolean for every rule",
+    "unconfigured_adoption": "Branch calls topology-independent MakeNativeEditSpec without NextSegInhResistance; helper seeds NextSeg from requested tip Rs"
+  },
+  "counterexample": {
+    "initial_tip_ohm": 86000000.0,
+    "nextseg_fixed_ohm": 20000000.0,
+    "segei_alpha": 2,
+    "new_tip_ohm": 43000000.0,
+    "required_after_edit_ohm": {
+      "NextSeg": 20000000.0,
+      "SegEI": 21500000.0
+    },
+    "global_false_after_edit_ohm": {
+      "NextSeg": 20000000.0,
+      "SegEI": 43000000.0
+    },
+    "global_true_after_edit_ohm": {
+      "NextSeg": 10000000.0,
+      "SegEI": 21500000.0
+    },
+    "scope": "Actual native Branch graph and legal production Rs edit reproduced; not a new scientific Train"
+  },
+  "required_change": [
+    "Represent resistance ownership per inhibitory rule while retaining unchanged schema1/2 global semantics",
+    "Map unconfigured Classic/Branch properties through topology-specific ownership; preserve Branch NextSeg fixed override and SegEI alpha relation",
+    "Use the same per-rule dependency in resistance-domain integration assessment and actual edits",
+    "Persist the ownership through full model export/import and growth; retain delta1 and shared-bank collision semantics"
+  ],
+  "finite_new_native_cases": [
+    "ClassicRsBoth2000",
+    "BranchRsBothFixedOverride2000",
+    "BranchRsBothDefault2000",
+    "BranchNsBoth2000",
+    "BranchRsBoth20000",
+    "BranchRsDelta1Priority2000",
+    "BranchSharedBankConflictingPolicy",
+    "MixedPolicyRoundtrip"
+  ],
+  "existing_native_regressions_to_reuse": [
+    "NativeResistanceDomains/ClassicScaledInhibitionDomain",
+    "NativeResistanceDomains/BranchScaledInhibitionDomain",
+    "NativeModelBuilder/ClassicColdDeclaredInhibition",
+    "NativeModelBuilder/BranchColdDeclaredInhibition"
+  ],
+  "native_acceptance": "Read actual inhibitory resistance, connections and graph before/after a legal Rs edit; compare declared dependencies to integration-domain controls; roundtrip and real waveform through scheduler; no nested Calculate",
+  "wire_acceptance": [
+    "old schema1/2 unchanged encoding and interpretation",
+    "new per-rule policy strict roundtrip and rejection of unknown policy",
+    "missing policy cannot silently become a scientific factor"
+  ],
+  "no_new_scientific_Train_until_native_acceptance_for_affected_modes": true,
+  "unaffected_live_jobs_unchanged": true,
+  "whole_audit_reopened": false,
+  "new_Native_calls": 4,
+  "implementation_fixed": false,
+  "runtime_defect_reproduced": true,
+  "whole_plan_complete": false,
+  "baseline_source_equivalence": {
+    "from_pulse": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+    "to_pulse": "aff4a110f98ed760cedb5aa772f797137981eb60",
+    "files": [
+      {
+        "path": "Core/TimeLearner/NativeModelEditor.h",
+        "sha256": "7ca3c367dc2d6fe86236283d77af50fa107336245410f6d160392c637e4fa95d",
+        "entire_file_equal": true
+      },
+      {
+        "path": "Core/TimeLearner/NativeModelEditor.cpp",
+        "sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be",
+        "entire_file_equal": true
+      },
+      {
+        "path": "Core/TimeLearner/NativeModelBuilder.cpp",
+        "sha256": "1a28d9dcf7023c1aea1997e7a6ac59c8b0b49b870e04892e74b156e8654d467f",
+        "entire_file_equal": true
+      },
+      {
+        "path": "Core/TimeLearner/NativeModelOwner.h",
+        "sha256": "b0ee4bf38fb65f533b18361ab2d0d734a0f2baef4804179e5e30d24e98909ac9",
+        "entire_file_equal": true
+      },
+      {
+        "path": "Core/TimeLearner/ConfiguredNativeTraining.cpp",
+        "sha256": "78f940706d7d2d594142775f8f1eae71733c2283ce3fb3d529d05c82504bf080",
+        "entire_file_equal": true
+      }
+    ],
+    "slices": [
+      {
+        "path": "Core/NNeuronTimeLearnerBranch.cpp",
+        "signature": "bool NNeuronTimeLearnerBranch::EnsureNextSegInhSynapseOnSegment",
+        "body_sha256": "cc19eab18c8e3ea1a0812115e5baf69333699452683999e937e2e49174e62a94",
+        "body_equal": true
+      },
+      {
+        "path": "Core/NNeuronTimeLearnerBranch.cpp",
+        "signature": "bool NNeuronTimeLearnerBranch::RelinkNextSegInhToDataset",
+        "body_sha256": "81f17c3b67395f4a8244400ba082968ad4157091a8d8be93b31c4f1c8362516e",
+        "body_equal": true
+      },
+      {
+        "path": "Core/NNeuronTimeLearnerBranch.cpp",
+        "signature": "bool NNeuronTimeLearnerBranch::EnsureSegExcInhOnPulse",
+        "body_sha256": "907e0c392aa31d988db8c9d133c772724e14e76e95795691d0c424f0f197159b",
+        "body_equal": true
+      },
+      {
+        "path": "Core/NNeuronTimeLearnerBranch.cpp",
+        "signature": "void NNeuronTimeLearnerBranch::ValidateNativeModelDeclaration",
+        "body_sha256": "1b0274ee7c77638be8fe1c0e589508307c92f19ae0e9acbdc5737a81635d19fd",
+        "body_equal": true
+      }
+    ],
+    "scope": "Only these unchanged production functions/files; full runtimes are distinct. Baseline fixture compilation uses frozen b977/0d SDK, not a rebuilt AFF SDK."
+  },
+  "latest_verified_UTC": "2026-12-03T04:16:54.343845+00:00",
+  "native_reproduction": {
+    "job": "m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+    "terminal": {
+      "actual_values": {
+        "nextseg_after": 43000000,
+        "nextseg_before": 20000000,
+        "required_nextseg_after": 20000000,
+        "required_segei_after": 21500000,
+        "segei_after": 21500000,
+        "segei_before": 43000000,
+        "tip_after": 43000000,
+        "tip_before": 86000000
+      },
+      "actual_values_file": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native/Branch_2000_N1_h1_branch_fixed_nextseg_actual_resistances.json",
+        "sha256": "a18be39317afea801618ae8f69c814337d677145a9e7259376c740d1dd7db1ae",
+        "size": 258
+      },
+      "control_execution": "completed",
+      "junit_errors": 0,
+      "junit_failures": 1,
+      "native_process_execution": "process_error",
+      "native_returncode": 1,
+      "new_scientific_Train": false,
+      "runtime_defect_reproduced": true,
+      "scientific_verdict": null,
+      "test_case": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+      "unchanged_original_SDK": true
+    },
+    "process_result": {
+      "all_processes_closed": true,
+      "execution": "process_error",
+      "kind": "timelearner_process_result",
+      "mapping_error": null,
+      "model_time": null,
+      "operational_diagnostics": {
+        "contained_streams_match": true,
+        "error_records": 0,
+        "examples": [
+          {
+            "chunk": 1,
+            "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/run",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          },
+          {
+            "chunk": 2,
+            "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native.test-events-log",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          }
+        ],
+        "kind": "timelearner_operational_diagnostics",
+        "policy": "owned-streams-v1",
+        "reasons": [],
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "status": "needs_review",
+        "streams": [
+          {
+            "bytes": 1004,
+            "path": "stdout.log",
+            "sha256": "94a148b5830fc40f4f03b7d6cda4e95c964cc5134e02195ad3819247bc7aadb5"
+          },
+          {
+            "bytes": 432,
+            "path": "stderr.log",
+            "sha256": "9363f82bb4e47f203ae12d2572723479edbcbd07b60fb58fac972f1920817905"
+          }
+        ],
+        "unclassified_stderr_chunks": 2,
+        "warning_records": 0
+      },
+      "ownership_scope": "bound_cgroup",
+      "reason": "nonzero_exit_or_missing_terminal_status",
+      "returncode": 1,
+      "runtime_fingerprint": "dcd20b774b631c203dae0f96ff9a1fa9e20586a51474699f05dc5ba5e784eac5",
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 2,
+      "scientific_verdict": null,
+      "wall_seconds": 7.8582549979910254
+    },
+    "source_scope": "Frozen Root b977/Pulse0d; five production files and four relevant Branch function bodies byte-identical to AFF, not a full AFF runtime build",
+    "primary_archive": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3228,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/31/3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+      "schema_version": 2,
+      "sha256": "3177c0562b6fa352a2a997b48f32a75dbd8398cd04a7fe7573a5fa712a2d379e",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "all_primary_object_hashes_verified": true
+  },
+  "implementation_available": true,
+  "candidate_pulse_commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+  "candidate_acceptance_declaration": "MixedInhibitionExplicitPathAcceptance-20261203.json",
+  "scope_boundary": "Solo edit ownership; Recognition retains explicit preserve_source inhibition including conversion/PostTune. Final source snapshot acceptance pending.",
+  "candidate_root_commit": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+  "acceptance_attempts": [
+    "MixedInhibitionCandidateAcceptance-20261203.json",
+    "MixedInhibitionFinalAcceptance-20261203.json",
+    "MixedInhibitionCorrectedFixtureAcceptance-20261203.json"
+  ],
+  "latest_status_UTC": "2026-12-03T05:45:36.119542+00:00",
+  "latest_build_observation": {
+    "UTC": "2026-12-03T06:35:26.034313+00:00",
+    "jobs": {
+      "win14-h1-inhibition-sdk-20261203-r4": {
+        "owner.json": {
+          "pid": 27100,
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "creation_filetime": "134407518270826175"
+        },
+        "progress.json": {
+          "stage": "owned-native-SDK-build",
+          "new_scientific_models": false
+        },
+        "live": true
+      },
+      "sdk-h1-inhibition-build-20261203-r4": {
+        "build-process/stdout.log": "Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZone.cpp.obj\r\n[369/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZoneCommon.cpp.obj\r\n[370/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLTZoneIzhikevich.cpp.obj\r\n[371/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLibrary.cpp.obj\r\n[372/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseLifeNeuron.cpp.obj\r\n[373/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembrane.cpp.obj\r\n[374/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembraneCommon.cpp.obj\r\n[375/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseMembraneIzhikevich.cpp.obj\r\n[376/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuron.cpp.obj\r\n[377/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuronCommon.cpp.obj\r\n[378/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseNeuronIzhikevich.cpp.obj\r\n[379/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulsePerseptron.cpp.obj\r\n[380/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynChannel.cpp.obj\r\n[381/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapse.cpp.obj\r\n[382/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapseCommon.cpp.obj\r\n[383/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NPulseSynapseStdp.cpp.obj\r\n[384/558] Building CXX object Libraries\\Nmsdk-PulseLib\\CMakeFiles\\Nmsdk-PulseLib.core.dir\\Core\\NReceiver.cpp.obj\r\n"
+      },
+      "win14-h1-inhibition-acceptance-20261203-r4": {
+        "owner.json": {
+          "pid": 23532,
+          "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+          "creation_filetime": "134407518294291108"
+        },
+        "live": true
+      }
+    }
+  }
+}

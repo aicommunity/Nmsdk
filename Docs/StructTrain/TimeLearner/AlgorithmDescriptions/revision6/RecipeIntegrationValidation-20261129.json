@@ -1,0 +1,275 @@
+{
+  "kind": "timelearner_v6_recipe_source_integration_validation",
+  "schema_version": 1,
+  "UTC": "2026-11-29T13:59:37.116562+00:00",
+  "reproduction_scope": "dated_v6_snapshot",
+  "as_of_science_utc": "2026-11-29T07:18:00Z",
+  "current_scientific_summary": false,
+  "source_recipe_integrated": true,
+  "build_reproduction_verified": false,
+  "exact_diff_scope": [
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/build_algorithm_docx_v6.py",
+      "change": "added",
+      "bytes": 28861,
+      "sha256": "52a24af259b38f852bdec0f06248eacc0f05d64b41ce55cd65de7f7845c80ecf",
+      "AST_OK": true
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/prepare_algorithm_inputs_v6.py",
+      "change": "added",
+      "bytes": 13332,
+      "sha256": "6dcc9da657b9278c1fb7f2caa2212cdae2c7d7e369f84f86859e2ea692ac508b",
+      "AST_OK": true
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/clarify_recorded_plot_titles.py",
+      "change": "added",
+      "bytes": 2121,
+      "sha256": "0f6472a4bc2bc42a830b6bd301e0ae191a10bf1b13b988454c15ca95994bab71",
+      "AST_OK": true
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/compare_algorithm_docx_pages.py",
+      "change": "added",
+      "bytes": 2333,
+      "sha256": "1c718c4433846b5442a21d6c3540865777b52e82828c71daab14db958ab0d1c7",
+      "AST_OK": true
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/record_algorithm_docx_acceptance.py",
+      "change": "added",
+      "bytes": 3401,
+      "sha256": "7d8eabaa53b097b9d4b884fb48fd57f977034f315b1f7ae96774a29eb1a27462",
+      "AST_OK": true
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/raster_recorded_plot_titles.cjs",
+      "change": "added",
+      "bytes": 1629,
+      "sha256": "dcae18fb2c430fd921a8067fffb051a8f4c0c2ec624f77057530b3ee8d5669e9"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/local-search.dot",
+      "change": "added",
+      "bytes": 1316,
+      "sha256": "d3d75e87422724bdffc110d1e45771214998e5f5b1bd2404134114cafe5fb410"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/resistance-refinement.dot",
+      "change": "added",
+      "bytes": 1179,
+      "sha256": "6eb86cbe1b5da37d99eb0fed2e1ef92d9bc4c419d33b01e01054c8efb7a794d3"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/training-overview.dot",
+      "change": "added",
+      "bytes": 1230,
+      "sha256": "d61082dea58cb57b1ffedcb4fcac384c2c0a76282ad30bd8f06c2fb1b1244227"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/diagrams/revision6/diagrams.json",
+      "change": "added",
+      "bytes": 593,
+      "sha256": "f9c97d92821ef1347ebe5ea2d14872333d6f35d4f41db01288de7a7b5ed57bc6"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/RecipeIntegrationInventory-20261129.json",
+      "change": "added",
+      "bytes": 54135,
+      "sha256": "ea003b33372a184b803eb3bc7a5de41035d069f5e9c4e5f5b0124ee71a291f42"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/RecipeNarrative.ru.json",
+      "change": "added",
+      "bytes": 73840,
+      "sha256": "fa75d803cee7c00c9872e9006feac77cf9fe9a491bc1b1d60779212ce3570895"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/RecipeBibliography.ru.json",
+      "change": "added",
+      "bytes": 7713,
+      "sha256": "c4f5e54cc88f6b9dab37922c42ae9306c335a5bafc529f975ef0fe483c2328c6"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/archive-inputs.json",
+      "change": "added",
+      "bytes": 26411,
+      "sha256": "d5c3bd9f2f91cbb4d551afbf10a34a09c50611740c28b2ef000d1794445d2bf9"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/document-runtime-lock.json",
+      "change": "added",
+      "bytes": 345,
+      "sha256": "a69677eb47ee3240443b28a9456bf963516e9901db3be857b60fde7963545659"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/recipe.json",
+      "change": "added",
+      "bytes": 5947,
+      "sha256": "d856d0211f49b0d51fb03537b51911fed0ff8080d38e494b1c2a9e55c08d3643"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/recipe-code-provenance.json",
+      "change": "added",
+      "bytes": 10470,
+      "sha256": "866024ded67a3ce74a04b946a250e8c73d70e2b462eb39f1e7e88c1017720ed8"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/ProductionRecipe-20261129.ru.md",
+      "change": "added",
+      "bytes": 7751,
+      "sha256": "12d429ab7c7fead391b7b7c83f429b560744fe74120d94dcf72e6935cd6452fe"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/RecipeIntegrationValidation-20261129.json",
+      "change": "added"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/README.ru.md",
+      "change": "modified",
+      "bytes": 7174,
+      "sha256": "ff84f8d1bce13ce048bb70b611a2923327e24e07af9483fcdf3f5ae91adf3206"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/README.ru.md",
+      "change": "modified",
+      "bytes": 9024,
+      "sha256": "288699caa770dd9ee94693a4df63881cf9008013ee73718c22c8c642c48e155f"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/README.ru.md",
+      "change": "modified",
+      "bytes": 55129,
+      "sha256": "130f0aac9f80526d0efb2349063d9b33ef66df902718d58f128a2a163025456e"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/implementation-classes.dot",
+      "change": "modified",
+      "bytes": 1500,
+      "sha256": "199ad3170868d1a756d57b60c4d59ec3d921f8140bc0c82d5ab177c23d765936"
+    }
+  ],
+  "files_changed": 23,
+  "AST_content_and_Report_class_equivalence": {
+    "md_sections": true,
+    "clean": true,
+    "Report": true,
+    "methods": true,
+    "measured": true,
+    "current_classic": true,
+    "current_branch": true,
+    "historical": true,
+    "implementation": true,
+    "future": true,
+    "conclusion": true,
+    "build": true
+  },
+  "OMML_formula_factory_AST_equivalent": true,
+  "bibliography_17_entries_exact": true,
+  "editorial_literal_count": 210,
+  "production_entrypoint_import_static": [
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/build_algorithm_docx_v6.py",
+      "publication_IO_or_build_calls_at_import": []
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/prepare_algorithm_inputs_v6.py",
+      "publication_IO_or_build_calls_at_import": []
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/clarify_recorded_plot_titles.py",
+      "publication_IO_or_build_calls_at_import": []
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/compare_algorithm_docx_pages.py",
+      "publication_IO_or_build_calls_at_import": []
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/publications/record_algorithm_docx_acceptance.py",
+      "publication_IO_or_build_calls_at_import": []
+    }
+  ],
+  "strict_recipe_keys": true,
+  "duplicate_and_nonfinite_JSON_rejected": true,
+  "package_metadata_inspection": {
+    "passed": true,
+    "package_sources": 26,
+    "code_sources": 9,
+    "final_PNG_CAS_references_checked": 28,
+    "SVG_provenance": 13,
+    "external_figure_payloads_read": false
+  },
+  "Node_syntax_check_only": true,
+  "identical_shared_helpers_reused": 3,
+  "archived_pair": [
+    {
+      "topology": "Classic",
+      "bytes": 5311204,
+      "sha256": "7623f5c05226f9c3b87be4c8bddae87faac584c8d1b47c614c890f20c192e06b",
+      "unchanged": true
+    },
+    {
+      "topology": "Branch",
+      "bytes": 4619842,
+      "sha256": "cd8c8e600da1daf6c3d5c376f9bb20b9975073df1c9d0db0976705f8bbf84433",
+      "unchanged": true
+    }
+  ],
+  "DOCX_built": false,
+  "render_performed": false,
+  "new_visual_QA": false,
+  "editorial_acceptance": false,
+  "full_scientific_acceptance": false,
+  "released": false,
+  "missing_required_text_or_DOT": [],
+  "Git_commands_or_mutations_for_this_final_validation": false,
+  "Root_review": {
+    "UTC": "2026-11-29T14:06:30.661269+00:00",
+    "source_files_rehashed": 22,
+    "metadata_inspection_entrypoints_passed": 2,
+    "actual_workspace_bundle": "26.1123.11515",
+    "external_payloads_read": false,
+    "DOCX_built": false,
+    "render_performed": false,
+    "guide_change": "Clarified existing authorization and optional human-only receipt adapter; agent visual inspection must not be labelled human review.",
+    "code_and_source_pins_unchanged": true,
+    "whole_stage_accepted": false
+  },
+  "canonical_Git_source_review": {
+    "UTC": "2026-11-29T19:20:42.736810+00:00",
+    "source_pins_checked": 9,
+    "helpers_canonicalized_only_CRLF_to_LF": [
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/word_math.py",
+        "archived_bytes": 2847,
+        "archived_sha256": "aca875320d00e9a7d8433b9452d5bdd1ee16ef3d16dc2c3d29f29b6ac153a51d",
+        "Git_bytes": 2781,
+        "Git_sha256": "360de243086afed7eb5bcfb88f3f04c98a267210c81bc04a319f80a17f98eb8f",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/gost_layout.py",
+        "archived_bytes": 6902,
+        "archived_sha256": "e8fdd29c27cafdbfc93712bd162d6961678f68727fa07a6408181df0ca7a1d4b",
+        "Git_bytes": 6761,
+        "Git_sha256": "d5cb52a9842b6f151704e868fcaa735fcf3ee4c853175be8cd93078492cceb79",
+        "only_line_endings_changed": true
+      },
+      {
+        "path": "Scripts/StructTrain/TimeLearner/publications/render_algorithm_diagrams.cjs",
+        "archived_bytes": 3729,
+        "archived_sha256": "1f73bc2c5191023ddf2df0cb9ee606431b2bd72eb179ea7f86461f26bdf7c2e2",
+        "Git_bytes": 3663,
+        "Git_sha256": "054459fa0a57ae42b379c3eca37e3f23d1276f17921200e80a7b55227f359729",
+        "only_line_endings_changed": true
+      }
+    ],
+    "old_archived_helpers_unchanged": true,
+    "build_reproduction_verified": false,
+    "new_DOCX_QA": false,
+    "metadata_inspection_entrypoints_passed": 2,
+    "source_record_rebound_after_LF_canonicalization": true,
+    "inspection_UTC": "2026-11-29T19:25:23.885937+00:00"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "kind": "timelearner_algorithm_docx_v7_recipe",
+  "schema_version": 1,
+  "topology": "Classic",
+  "title": "Структурно-параметрическое обучение нейрона с независимыми дендритными путями",
+  "subject": "Модель, семейства алгоритмов, измерения и результаты распознавания",
+  "science_as_of": "Состояние результатов на 2 декабря 2026 года",
+  "format_profile": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/gost-next-edition-profile.json",
+    "bytes": 6524,
+    "sha256": "0aef8a9f70223a017b22d0f348014b14345b45ea3b3d4fd710a4e7b0c9af764f",
+    "text_newlines": "LF"
+  },
+  "runtime_lock": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/document-runtime-lock.json",
+    "bytes": 241,
+    "sha256": "5f0c91eddb6c40f925e2f1a00d41c854af3e7cfcd5954c28d36123d66c51b99c"
+  },
+  "formulas": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/equations.json",
+    "bytes": 7908,
+    "sha256": "a52530c863313550306c4a2b2167b2d797664898cc3ce18901c9545f0dc48630"
+  },
+  "figures": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/figures-Classic.json",
+    "bytes": 33421,
+    "sha256": "4d8ad4bf54514f4ed6f49096f78e8cba380fea36e68dd69b60f054fe4330c7ef"
+  },
+  "chapters": [
+    {
+      "title": "Введение",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/Introduction.ru.md",
+        "bytes": 2883,
+        "sha256": "7b527415a6e3091a35f37c91d38bf42bc526bab379be71af706c0a8b12709b60"
+      },
+      "structural": true
+    },
+    {
+      "title": "Модель и постановка задачи",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ModelAndProblem.ru.md",
+        "bytes": 12223,
+        "sha256": "183b9fed3e6673a7d38ed5103975d9efbc2a8df67499190c3a58fcd5f174b570"
+      },
+      "structural": false
+    },
+    {
+      "title": "Независимые дендритные пути",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicTopology.ru.md",
+        "bytes": 5798,
+        "sha256": "c3b2e0b1a65551fe33445fda7f413130a157265ef44c280779da30b757b05045"
+      },
+      "structural": false
+    },
+    {
+      "title": "Измерение закреплённого отклика",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/AssignedMeasurement.ru.md",
+        "bytes": 9050,
+        "sha256": "5b145a0948273472dca8623a395800f4bc69fb0d3f93fca7c781cfeb21c052bc"
+      },
+      "structural": false
+    },
+    {
+      "title": "Ограниченный поиск структуры и параметров",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BoundedLearning.ru.md",
+        "bytes": 21634,
+        "sha256": "3947ece1cfe67b602341ccb7075ebf18398b8e6ff7f625a7edd4931f01d83476"
+      },
+      "structural": false
+    },
+    {
+      "title": "Распознавание и план экспериментов",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/RecognitionAndExperimentDesign.ru.md",
+        "bytes": 13871,
+        "sha256": "1e9f3bfa1719537e0ae2e2e993fd1da5492ba17aa1a31945b627e8b7187b58dd"
+      },
+      "structural": false
+    },
+    {
+      "title": "Измеренные результаты",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicResults.ru.md",
+        "bytes": 15229,
+        "sha256": "5f49988c9ad08039feffdd035b60ef106c53b9c901bfeee87af5e960fff44a47"
+      },
+      "structural": false
+    },
+    {
+      "title": "Временные реакции на все паттерны",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicPlates.ru.md",
+        "bytes": 2183,
+        "sha256": "74688612c162cb198b3fa0010a6f9c211162c01be6535b5ce64f253667ba49cc"
+      },
+      "structural": false
+    },
+    {
+      "title": "Программная реализация и воспроизведение",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ImplementationAndReproducibility.ru.md",
+        "bytes": 11143,
+        "sha256": "c4408656dda94b4ba7ffb5ad5371ccc77c85a643ed468c40544e1b0ffd01d172"
+      },
+      "structural": false
+    },
+    {
+      "title": "Заключение",
+      "file": {
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicConclusion.ru.md",
+        "bytes": 2152,
+        "sha256": "ee62c1b4c1aea84974d121b4a0cc21d1dcef5b99ed71727aa7ee21a40f62b9a5"
+      },
+      "structural": true
+    }
+  ],
+  "bibliography": [
+    "Реализация структурного обучения PulseLib, commit 0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8: Core/TimeLearner, NNeuronTimeLearner и NNeuronTimeLearnerBranch. Математические объяснения составлены по фактической реализации; схемы поясняют её действия.",
+    "Rdk, commit 33e9b664306b49ad93d2fd7886c249f1026407fa: UContainer, UModule, storage и штатный порядок Build, Init, Reset, Calculate.",
+    "Classic/Rs, профиль Tau Cquarter, материалы01.12.2026: каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и дополнительной матрицы отрицательных паттернов во внешнем Nmsdk-StructTrainExpArchive. Сводка32 условий от02.12.2026 — ClassicRsQuarterCadence32Complete-20261202.json; независимое чтение первичных трасс этого блока ещё не завершено. Завершённые шестнадцать коротких сбалансированных условий Classic/Rs: ClassicRsBalancedRuntime5-20261202.ru.md; использован отдельный проверенный runtime; независимое чтение первичных трасс серии ещё не завершено.",
+    "Branch/Rs, профиль Cquarter: каталоги Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary и сбалансированных короткой/длинной16-серий во внешнем Nmsdk-StructTrainExpArchive; BranchRsBalancedCadenceComparison-20261202.ru.md.",
+    "Classic/Ns: ClassicNsEffectiveParameters-20261201.json, каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json и независимая сверка ClassicNs48IndependentReader-20261202.ru.md. Все48 наблюдений повторно проверены; полные рисунки двух итоговых Test размещены в кэше ClassicNsPair48-ScientificFigures-20261202-r2 на disk2tb. Полная визуальная приёмка рисунков ещё не завершена.",
+    "Branch/Ns: BranchNsCapacityPairRecognition-20261201.json и BranchNsQuarterCadence32Complete-20261202.json. Сведения о завершении, параметрах и классификации; полный архив/независимое чтение и рисунки соответствующих серий ещё не приняты.",
+    "Реестр работающих семейств AlgorithmDescriptionEvidenceReview-20261122.json и материалы шестой редакции описаний алгоритмов. Двухимпульсные контроли и исторические примеры сохраняют собственные условия и версию измерителя.",
+    "Исторический Phase A: августовские наблюдения4/8–6/8 и сохранённый replay6/8 в исходных условиях. Отчёт SelectivityPhaseA/REPORT.md и реестр истории TimeLearner; перестановки и увеличение интервала тогда не проверялись."
+  ],
+  "remaining_scientific_work": [
+    "Независимое чтение и полные временные иллюстрации результатов Ns.",
+    "Полный исторический реестр семейств и матрица режимов ещё не закрыты.",
+    "Включение сопоставленных коротких/длинных Branch-иллюстраций в основной разбор.",
+    "Сквозная проверка математического описания и всех режимов по реализации.",
+    "Обновление полей Word, отрисовка и визуальная проверка каждой страницы, приёмка оформления."
+  ],
+  "released": false
+}

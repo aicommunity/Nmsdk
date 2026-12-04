@@ -1,0 +1,598 @@
+{
+  "kind": "timelearner_retained_baseline_phase_boundary_disk_refusal",
+  "schema_version": 1,
+  "UTC": "2026-12-03T19:12:17.023733+00:00",
+  "actual_stopped_readback": {
+    "failure.json": {
+      "new_Train": false,
+      "no_automatic_Native_retry": true,
+      "reason": "EvidenceError('physical_export_disk_admission')",
+      "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 53, in <module>\n    if proposal['status']=='candidate':M=edit('threshold',M,proposal['threshold']);confirmation=evaluate('confirmation',M)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/worker.py\", line 37, in edit\n    write(phase+'-controls.json',dict(commit=git(CC,'rev-parse','HEAD').decode().strip(),specification=file_record(CC/'specification.json')));groups.append(P/'process/contained');native_edit(CC);term=json.loads((P/'terminal.json').read_bytes());req(term['physical_roundtrip_verified']and not term['calibration_confirmed']and inspect(P/'process/contained')['all_processes_closed'],'actual_native_import_or_threshold_not_verified');guard();return P/'native/model.json'\n                                                                                                                                                                                   ^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/prepared_physical_export.py\", line 308, in run\n    require(shutil.disk_usage(base).free >= sum(disk.values()), 'physical_export_disk_admission')\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: physical_export_disk_admission\n"
+    },
+    "progress.json": {
+      "phase": "baseline",
+      "wall_seconds": 21.618847938254476
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2296080,
+      "start_ticks": "539886400",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1"
+    },
+    "unit": "MainPID=0\nActiveState=failed\nSubState=failed\n"
+  },
+  "cache_offload_dispatch": {
+    "control_commit": "7c7488a64f5963586ab3ed1ab5bc84ac7ee35c0c",
+    "request_sha256": "07505e3be8c690ef9c634e0150c1773c38a1d00065685e611f8783ba8081de08",
+    "unit": "tl-M40-offload-closed-ClassicRs-fr1110-cache-20261203-r1",
+    "state": "MainPID=2338178\nActiveState=active\nSubState=running\nInvocationID=c0d68fd1f3f74f5284e180fa0a22ceca\n"
+  },
+  "completed_baseline_not_repeated": true,
+  "source_Train_not_repeated": true,
+  "threshold_model_edit_not_accepted": true,
+  "Test_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "recovery_dispatch": {
+    "control_commit": "7085dbe7478b17f652873084d951890c180149ef",
+    "request_sha256": "e3a751c288690c4c1af9de44e916d3f16d6af511e79b8ad7d70f0c57e86656f5",
+    "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
+    "state": "MainPID=2352890\nActiveState=active\nSubState=running\nInvocationID=904aa71c2d52497abe2e1213371b1a09\n"
+  },
+  "verified_phase_boundary": {
+    "old_output": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1",
+    "offload_terminal": {
+      "bytes": 1574901460,
+      "destination": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/m40-offloaded-20261203/Classic-Rs-gallery-recovery-fr1110",
+      "execution": "completed",
+      "files": 14624,
+      "free_bytes_after": 10260381696,
+      "free_bytes_before": 8660606976,
+      "metadata_objects": {
+        "destination-inventory.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 5233836,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/2e/2ec23a16da235001ad8e88c8a012973b408cbd657603a311bc5e2147562a0cda",
+          "schema_version": 2,
+          "sha256": "2ec23a16da235001ad8e88c8a012973b408cbd657603a311bc5e2147562a0cda",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source-inventory.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 4999819,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/1c/1c9d09570082f643784922884dc587064c980664e75fe3d11ff17d0e2d3411e4",
+          "schema_version": 2,
+          "sha256": "1c9d09570082f643784922884dc587064c980664e75fe3d11ff17d0e2d3411e4",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "verified-before-retirement.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 999,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a0/a02abdb5f914eadf2ac078b332617507c6f30207fc48372c29cae1fe6c7a2255",
+          "schema_version": 2,
+          "sha256": "a02abdb5f914eadf2ac078b332617507c6f30207fc48372c29cae1fe6c7a2255",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "old_cache_retired_after_verification": true,
+      "old_path_contains_explicit_relocation_marker": true,
+      "primary_archive_objects_changed": false,
+      "scientific_verdict": null,
+      "source": "/media/user/Data/Nmsdk-StructTrainExpArchive/cache/timelearner/Classic-Rs-gallery-recovery-fr1110",
+      "two_complete_stable_readbacks": true,
+      "validity": "valid_verified_cache_relocation"
+    },
+    "offload_terminal_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-offload-closed-ClassicRs-fr1110-cache-20261203-r1/terminal.json",
+      "sha256": "8974b0915ad3cb051aec9279e36a777428833d44d04eae26835552ebe1598c1a",
+      "size": 2390
+    },
+    "records": {
+      "baseline_result": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline-result.json",
+        "sha256": "e80efe6ea62ab798e167d82f2440d657694ade9269954df3001372d9bb39610a",
+        "size": 839
+      },
+      "baseline_job": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline-job.json",
+        "sha256": "a4881ff3bd8ccb5a3823a689bd62f4bd95e486da796550dd7ea828be549dcf73",
+        "size": 9551531
+      },
+      "baseline_execution": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline/native/execution.json",
+        "sha256": "4b24b3fcd77b23e594f37ecb87d6b8ff3118d33caa3a40290e9c9fb067d3be65",
+        "size": 3375
+      },
+      "baseline_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline/run-manifest.json",
+        "sha256": "96347cd5d4c6461344eb4003c06e13f7df40b4ceccba3926e583e5e08d5cf1f9",
+        "size": 64318
+      },
+      "baseline_model": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-conversion/native/model.json",
+        "sha256": "03001a63ef0c6e84ab1a541ed4801f591686278c81328a4fecbde794362b860e",
+        "size": 19162939
+      },
+      "threshold_proposal": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/threshold-proposal.json",
+        "sha256": "dbd14f9b82cc0502e4ce9a5dccf5817e36fc15b15d83adcc28cc7dad51a236cc",
+        "size": 6494
+      },
+      "original_failure": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/failure.json",
+        "sha256": "50be0aa0ad73f1164e3494dd276e6a9e4a64ec15c7a3df295a697f56ce42e9d0",
+        "size": 1967
+      }
+    },
+    "baseline_group": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "69e6fe67e7410ced0359c639eb22648f26c462d0fb68dddec446411762f44466",
+        "unit": "timelearner-caf77d20-3c41-4e51-a11c-21b62263f60a.service",
+        "invocation_id": "36ead5c581054b63b62e40685a3b5e19",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-caf77d20-3c41-4e51-a11c-21b62263f60a.service",
+        "initial_main_pid": 2297418,
+        "initial_start_ticks": "539889125",
+        "sha256": "bdd74dbfb77977dcf9fc9ffb24bc1717439c9d3aa13c3666f6c15b3b2e7b2a9e"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-caf77d20-3c41-4e51-a11c-21b62263f60a.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "threshold_model_edit_not_started": true,
+    "metadata_free_bytes": 10260377600
+  },
+  "actual_recovery_readback": {
+    "progress.json": {
+      "phase": "confirmation",
+      "wall_seconds": 42.921671740710735
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2352890,
+      "start_ticks": "540118793",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2"
+    },
+    "unit": "MainPID=2352890\nActiveState=active\nSubState=running\n"
+  },
+  "cache_relocation_receipt": "M40VerifiedCacheRelocation-20261203.json",
+  "recovery_did_not_repeat_Train_or_baseline": true,
+  "second_refusal": {
+    "failure.json": {
+      "new_Train": false,
+      "no_automatic_Native_retry": true,
+      "reason": "EvidenceError('malformed_native_calibration_worker:inhibition_recognition_disk_floor_or_output')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_calibration_worker.py\", line 39, in checked\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_pipeline_worker.py\", line 591, in run_job\n    monitor(None)\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 29, in guard\n    last[0]=time.monotonic();req(time.monotonic()-begun<q['maximum_wall_seconds']and not(C/'cancel.request').exists(),'inhibition_recognition_cancel_or_whole_wall');req(shutil.disk_usage(B).free>=8*1024**3 and sum(_allocated_output_bytes(x)for x in owned if x.exists())<=q['maximum_output_bytes'],'inhibition_recognition_disk_floor_or_output')\n                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 19, in req\n    if not v:raise ValueError(r)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: inhibition_recognition_disk_floor_or_output\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 58, in <module>\n    M=edit('threshold',M,proposal['threshold']);confirmation=evaluate('confirmation',M);Test=evaluate('frozen-test',M)\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/worker.py\", line 42, in evaluate\n    result=run_job('physical-model-evaluate',jp,M,Path(q['runtime']),P,q['native_wall_seconds'],process_policy=dict(kind='timelearner_native_process_policy',schema_version=1,backend='bound_cgroup',memory_bytes=8*1024**3,tasks=64,cooperative_capture=True),job_source_transport=TRANSPORT,monitor=guard)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/TimeLearnerSdkBuilds/h1-ownership-20261203-r2/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_calibration_worker.py\", line 43, in checked\n    raise EvidenceError(\"malformed_native_calibration_worker:\"+str(error)) from error\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: malformed_native_calibration_worker:inhibition_recognition_disk_floor_or_output\n"
+    },
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 730.5957734435797
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2352890,
+      "start_ticks": "540118793",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2"
+    },
+    "unit": "MainPID=0\nActiveState=failed\nSubState=failed\n"
+  },
+  "measured_second_attempt": {
+    "old_output": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
+    "records": {
+      "confirmation": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation-result.json",
+        "sha256": "4f22ed6abd44a12b600d276311088e70f6cf50e2b9f7865c836f209b0d9bd3be",
+        "size": 878
+      },
+      "confirmation_job": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation-job.json",
+        "sha256": "21cc11c24b4f2742c06acbf1af9d0c60df5cdeb2e0b3c0fd858d490287143d3d",
+        "size": 14325974
+      },
+      "confirmation_execution": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation/native/execution.json",
+        "sha256": "8af889e1ff61a5faea4f53984b6c9c5d095507672c54197a66a26268457d3ea4",
+        "size": 3379
+      },
+      "confirmation_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation/run-manifest.json",
+        "sha256": "cb8265535d2b3c3b7bc2045196b5a46da96bc5a0b3aecb4e7eddc49561dc0501",
+        "size": 65127
+      },
+      "model": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2-threshold/native/model.json",
+        "sha256": "a410b054f86302a86b4a5b7e6aae1893e9f5ed3fb00e59552b00dccaf0f7e75c",
+        "size": 29525770
+      },
+      "original_failure": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/failure.json",
+        "sha256": "43a7d93f95691a84dbbe209ee625c5d9e43054c5c39a1daa1fa9342c44349dfd",
+        "size": 3526
+      }
+    },
+    "confirmation_group": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "009a7d40f225c732a7795e62bf1d61ccfaedee63751fde28255cac6cd983e037",
+        "unit": "timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "invocation_id": "a5c54705e68d4ad696906b9ec9374b11",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "initial_main_pid": 2354816,
+        "initial_start_ticks": "540123969",
+        "sha256": "7d3c506d7658280ca893154efbe5297dff6b31c3c9cd7e3f42747619a2ce9c1f"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "52862",
+        "KillMode": "control-group",
+        "Description": "timelearner-42ab76d3-607f-4c22-b113-ffd48aba7a95.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    },
+    "Test_model_not_started": true,
+    "metadata_free_bytes": 9976909824,
+    "prior_allocated_outputs": {
+      "controller": 234057728,
+      "threshold": 29683712,
+      "threshold_inputs": 19173376
+    }
+  },
+  "Test_only_recovery_dispatch": {
+    "control_commit": "3483d9db0d958877c53feafe8ff90b870f9733a3",
+    "request_sha256": "4f575a0b2f9e572f96d9fbc367d743c870bd0ba9550828bdbad5c7a84755894c",
+    "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3",
+    "state": "MainPID=2402415\nActiveState=active\nSubState=running\nInvocationID=b328aa018f3549e0a7e9135cffebce68\n"
+  },
+  "actual_Test_only_live_readback": {
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 11.11804383341223
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2402415,
+      "start_ticks": "540300148",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3"
+    },
+    "unit": "MainPID=2402415\nActiveState=active\nSubState=running\n"
+  },
+  "completed_baseline_and_confirmation_not_repeated": true,
+  "whole_chain_output_limit_new_attempt_MiB": 512,
+  "Test_only_recovery_complete": true,
+  "actual_Test_only_closed_readback": {
+    "terminal.json": {
+      "Test": {
+        "complete_observations": 8,
+        "condition_fingerprint": "11a16c67d5cb662d990a7c57fe72b3ac0480e2e9914d626f6f678b5d031e946a",
+        "counts": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 4,
+          "TP": 1,
+          "accuracy": 0.625,
+          "foil_response_rate": 0.42857142857142855,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.023702245815903078,
+        "frozen_model_verified": true,
+        "model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+        "phase": "frozen-test",
+        "run_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3/frozen-test/run-manifest.json",
+          "sha256": "60343ec6f9c58153dedfa1b39b89add14eb790ee1e73d9c8c99c35fc040158a9",
+          "size": 65118
+        },
+        "scientific_verdict": null
+      },
+      "all_owned_Native_groups_closed": true,
+      "baseline": {
+        "complete_observations": 8,
+        "condition_fingerprint": "05e79039565a691cac5fb5f0034501871225c5c985113905c0907cc244ba394b",
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 100.0,
+        "frozen_model_verified": true,
+        "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+        "phase": "baseline",
+        "run_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline/run-manifest.json",
+          "sha256": "96347cd5d4c6461344eb4003c06e13f7df40b4ceccba3926e583e5e08d5cf1f9",
+          "size": 64318
+        },
+        "scientific_verdict": null
+      },
+      "case_id": "Branch-Ns-Gen-off",
+      "completed_training_boundary": false,
+      "confirmation": {
+        "complete_observations": 8,
+        "condition_fingerprint": "11a16c67d5cb662d990a7c57fe72b3ac0480e2e9914d626f6f678b5d031e946a",
+        "counts": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 4,
+          "TP": 1,
+          "accuracy": 0.625,
+          "foil_response_rate": 0.42857142857142855,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.023702245815903078,
+        "frozen_model_verified": true,
+        "model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+        "phase": "confirmation",
+        "run_manifest": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2/confirmation/run-manifest.json",
+          "sha256": "cb8265535d2b3c3b7bc2045196b5a46da96bc5a0b3aecb4e7eddc49561dc0501",
+          "size": 65127
+        },
+        "scientific_verdict": null
+      },
+      "execution": "completed",
+      "figures_pending": true,
+      "independent_holdout": false,
+      "new_Train": false,
+      "new_baseline": false,
+      "new_confirmation": false,
+      "original_failed_attempts_preserved": true,
+      "primary_publication_pending": true,
+      "proposal": {
+        "actual_native_confirmation_required": true,
+        "all_baseline_primary_bytes_verified": true,
+        "calibrated": false,
+        "classification_assessed": false,
+        "frozen_model_verified": true,
+        "full_matrix_peak_margin": -0.005859304922650188,
+        "kind": "physical_DATA_same_matrix_threshold_proposal",
+        "lower_peak": 0.023129034519432157,
+        "maximum_observation_bytes": 67108864,
+        "native_execution_attested": false,
+        "nonspiking_proxy": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 4,
+          "TP": 1
+        },
+        "protocol": "historical_same_matrix",
+        "reason": "",
+        "rows": [
+          {
+            "first_maximum_frame": 531,
+            "label": "target",
+            "lt_maximum": 0.024275457112374,
+            "maximum_time": 0.2655,
+            "pattern_hash": "2e19cdd8101e26d2e5d8c880a12d909f377e1d88df177ca718413cb453e5f451",
+            "sample_id": "phasea-row-0",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-0"
+          },
+          {
+            "first_maximum_frame": 1010,
+            "label": "foil",
+            "lt_maximum": 0.023129034519432157,
+            "maximum_time": 2.5055,
+            "pattern_hash": "36041ec22b63d8d8bb408206a2271702dc7d9240d9052da27d23c78ea55f959d",
+            "sample_id": "phasea-row-1",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-1"
+          },
+          {
+            "first_maximum_frame": 1009,
+            "label": "foil",
+            "lt_maximum": 0.026079585107601,
+            "maximum_time": 4.5055,
+            "pattern_hash": "9c7cb4b0313fb5d1d3d87e903c3d4a500f2226bf6962d2f55b895e875e7c7a85",
+            "sample_id": "phasea-row-2",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-2"
+          },
+          {
+            "first_maximum_frame": 1009,
+            "label": "foil",
+            "lt_maximum": 0.0199577480567531,
+            "maximum_time": 6.506,
+            "pattern_hash": "ce915da00aa267d665ddd1c360b4803d115b13ec3eac683b0f8ba90a52a57413",
+            "sample_id": "phasea-row-3",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-3"
+          },
+          {
+            "first_maximum_frame": 531,
+            "label": "foil",
+            "lt_maximum": 0.029260440253960462,
+            "maximum_time": 8.2675,
+            "pattern_hash": "4047791f09257b779ecdc2a373bcf9b1c84c323f5af6b1a9ec5df55479601243",
+            "sample_id": "phasea-row-4",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-4"
+          },
+          {
+            "first_maximum_frame": 1003,
+            "label": "foil",
+            "lt_maximum": 0.030134762035024187,
+            "maximum_time": 10.504,
+            "pattern_hash": "6f76812a27c0b273529753e181fa2cc7a0b8d4f0b3c42fba2e436dbb2d0b9934",
+            "sample_id": "phasea-row-5",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-5"
+          },
+          {
+            "first_maximum_frame": 630,
+            "label": "foil",
+            "lt_maximum": 0.018371264579628566,
+            "maximum_time": 12.318,
+            "pattern_hash": "a9c1310975c490708e44be19a7efe99502884491009f8efd1672789731f90e28",
+            "sample_id": "phasea-row-6",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-6"
+          },
+          {
+            "first_maximum_frame": 1430,
+            "label": "foil",
+            "lt_maximum": 0.018371264629552186,
+            "maximum_time": 14.7185,
+            "pattern_hash": "55d26999e0e39704e925a7eb6fb22734aad6e1d9aba1cc6a623e86e3f3c614e6",
+            "sample_id": "phasea-row-7",
+            "samples": 4001,
+            "threshold_potential_source": {
+              "class": "NPulseLTZoneThreshold",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "trial_id": "M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1-baseline-7"
+          }
+        ],
+        "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "source_boundary": {
+          "kind": "timelearner_closed_physical_snapshot",
+          "model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+          "schema_version": 1,
+          "sha256": "2fa7d23db5625b5b9f2eb9772737cabd5ae30806194be97ac58b333a8fb82cb5",
+          "state_kind": "diagnostic"
+        },
+        "source_execution": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1/baseline/native/execution.json",
+          "sha256": "4b24b3fcd77b23e594f37ecb87d6b8ff3118d33caa3a40290e9c9fb067d3be65",
+          "size": 3375
+        },
+        "source_model_data_sha256": "06a4165d57554fbc4fff37898fa6631100bc5e1c127439b8acb9042ece78e0f3",
+        "source_model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+        "source_training_evidence_checked": false,
+        "status": "candidate",
+        "threshold": 0.023702245815903078,
+        "training_certificate_transferred": false,
+        "upper_peak": 0.024275457112374
+      },
+      "protocol": "historical_same_matrix",
+      "reused_completed_baseline": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r1",
+      "reused_completed_confirmation": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-inhibition-BranchNs-Off-retained-recognition-20261203-r2",
+      "scientific_verdict": null,
+      "source_controller_JSON_failure_retained": false,
+      "source_training_outcome": "invalid_observation",
+      "training_certificate_transferred": false,
+      "validity": "valid_diagnostic_recognition"
+    },
+    "progress.json": {
+      "phase": "frozen-test",
+      "wall_seconds": 11.11804383341223
+    },
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 2402415,
+      "start_ticks": "540300148",
+      "unit": "tl-M40-inhibition-BranchNs-Off-retained-recognition-20261203-r3"
+    },
+    "request_sha256": "4f575a0b2f9e572f96d9fbc367d743c870bd0ba9550828bdbad5c7a84755894c",
+    "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n"
+  },
+  "recognition_result": "Retained-Branch-Ns-Gen-off-ActualResult-20261203.json"
+}

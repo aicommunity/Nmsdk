@@ -40,7 +40,7 @@ class NativeModelSpecTest(unittest.TestCase):
         for change in ['downgrade', 'unknown', 'missing', 'extra', 'boolean', 'nonfinite']:
             bad = deepcopy(spec)
             if change == 'downgrade':bad['schema_version'] = 1
-            elif change == 'unknown':bad['schema_version'] = 3
+            elif change == 'unknown':bad['schema_version'] = 4
             elif change == 'missing':bad.pop('initial_threshold')
             elif change == 'extra':bad['TrainingLTZThreshold'] = 100
             elif change == 'boolean':bad['initial_threshold'] = True

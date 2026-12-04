@@ -1,0 +1,440 @@
+{
+  "kind": "timelearner_Classic_Ns_unrun_geometry_case_started",
+  "schema_version": 1,
+  "UTC": "2026-12-02T01:37:06.965129+00:00",
+  "source_script_commit": "e1e0ab8a351f1c2c989f3b7967983a0b9c0b8939",
+  "dispatch": {
+    "control_commit": "9890da37f204926501675905242f32f32cd8f016",
+    "request_sha256": "e573c371d3568044a22cdd881ce7a079ff9f6434cafa1c25a6c656fc22a8e832",
+    "unit": "timelearner-Elder-ClassicNs-quarter-geometry8-only-20261202",
+    "state": "MainPID=1817909\nActiveState=active\nSubState=running\nInvocationID=9bf0c6701c6a4323847658e69cd6f542\n"
+  },
+  "request": {
+    "kind": "timelearner_Classic_Ns_length_comparison_worker",
+    "schema_version": 2,
+    "job_id": "Elder-ClassicNs-quarter-geometry8-only-20261202",
+    "unit": "timelearner-Elder-ClassicNs-quarter-geometry8-only-20261202",
+    "base": "/home/user/timelearner-refactor",
+    "actor": "/home/user/timelearner-refactor/operators/generated-json-197819aee79e-20261201",
+    "actor_commit": "197819aee79ee153cdc8bc8c30cd8ce62ef6c8d5",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "sdk": "/home/user/timelearner-refactor/source-ported-Jump12-Pulse0d-20261130",
+    "runtime": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-portable-Pulse0d-SDK-prepare-20261130/Console-runtime.json",
+      "size": 13815,
+      "sha256": "833111ce1eba4130b03818bbbebf7a1fe7bc9266db4f352ae7100171dbc1282f"
+    },
+    "control_sources": {
+      "ns_length_comparison.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-geometry8-only-20261202/ns_length_comparison.py",
+        "size": 4106,
+        "sha256": "68e2e65f6b543e5710aad727f83d12f59028423e4c2c7afd5708be1bb2752590"
+      },
+      "source-job.json": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-geometry8-only-20261202/source-job.json",
+        "size": 942388,
+        "sha256": "b8358d71af76fcf3b342507d27ff8b0717f71b5ca97b853861021e2e68362994"
+      },
+      "test_ns_length_comparison.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-geometry8-only-20261202/test_ns_length_comparison.py",
+        "size": 3361,
+        "sha256": "e5df0b154dd41612b1e55103df8ad574335d8bab141b18f78f277fea3b562306"
+      },
+      "test_ns_length_worker.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-geometry8-only-20261202/test_ns_length_worker.py",
+        "size": 3728,
+        "sha256": "8df1f28e80389a5e3824f75510c0a157f161a0f7694e30bf24736f2f16335720"
+      },
+      "worker.py": {
+        "path": "/home/user/timelearner-refactor/requests/Elder-ClassicNs-quarter-geometry8-only-20261202/worker.py",
+        "size": 23631,
+        "sha256": "c7f376ec37a5d2dcfe139fc9098177ede2703c56bd750420c61b3a6c691430a9"
+      }
+    },
+    "after_job": "Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+    "after_unit": "timelearner-Elder-ClassicNs-quarter-length8-pair-20261201-r2.service",
+    "after_invocation": "00e016714ace433ebedf8d968c4d595d",
+    "maximum_wait_seconds": 3600,
+    "minimum_root_free_bytes": 2147483648,
+    "minimum_data_free_bytes": 34359738368,
+    "maximum_metadata_bytes": 16777216,
+    "maximum_output_bytes": 12884901888,
+    "maximum_case_bytes": 10737418240,
+    "maximum_campaign_seconds": 52000,
+    "native_wall_seconds": 48000,
+    "worker_sha256": "c7f376ec37a5d2dcfe139fc9098177ede2703c56bd750420c61b3a6c691430a9",
+    "roles": [
+      "geometry8"
+    ],
+    "controller_memory_bytes": 2147483648,
+    "native_memory_bytes": 17179869184,
+    "predecessor_failure": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/failure.json",
+      "sha256": "7d8be097ded67f941683b61f62dd84b87587dd519641e08986562620fffcf79b",
+      "size": 677
+    },
+    "predecessor_process_result": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2/baseline-process-result.json",
+      "sha256": "31cabd671c99740899dcd09326e8beda9760e42736f7f8af2d3d416a5c618b91",
+      "size": 4172
+    }
+  },
+  "actual_readback": {
+    "UTC": "2026-12-02T01:37:06.965129+00:00",
+    "files": {
+      "declaration-tests.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/declaration-tests.json",
+          "sha256": "cb868ded848a08ff79889ab8220f9cb2491c2e709510f267ed2b957636f69f8d",
+          "size": 882
+        },
+        "value": {
+          "errors": 0,
+          "failures": 0,
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "testsRun": 4
+        }
+      },
+      "worker-declaration-tests.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/worker-declaration-tests.json",
+          "sha256": "cb1ddec15b844b4972c24f2f3c307987795c85785aa4a98ee66cd053784a7e68",
+          "size": 1044
+        },
+        "value": {
+          "errors": 0,
+          "failures": 0,
+          "new_Native_calls": 0,
+          "skipped": 0,
+          "testsRun": 5
+        }
+      },
+      "controller-limits-readback.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/controller-limits-readback.json",
+          "sha256": "698bc56d03ccfa77307cae94137f0263663c2d66a169c93807ef8c4a2c49effc",
+          "size": 261
+        },
+        "value": {
+          "Main_memory_bytes": 19327352832,
+          "Native_memory_bytes": 17179869184,
+          "failed_role_retried": false,
+          "limits": {
+            "memory.max": "2147483648",
+            "memory.swap.max": "0",
+            "pids.max": "128"
+          },
+          "predecessor_training_control_available": false
+        }
+      },
+      "owner.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/owner.json",
+          "sha256": "10f05410f8cca6a0aeec2f0a8b3bb4ed11fbd4172d746f3f7cc845ecd6568d98",
+          "size": 241
+        },
+        "value": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "calculation_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202",
+          "pid": 1817909,
+          "start_ticks": "574513771"
+        }
+      },
+      "progress.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/progress.json",
+          "sha256": "61534b08defd32eb0e84e7b18ccb9d50a90cc09ccf631cd98b9df36b3bcc5908",
+          "size": 219
+        },
+        "value": {
+          "calculation_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202",
+          "completed_cases": 0,
+          "phase": "native-cold-train",
+          "role": "geometry8"
+        }
+      },
+      "preflight-accepted.json": {
+        "file": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-geometry8-only-20261202/preflight-accepted.json",
+          "sha256": "059e59ebf34254d7131cb5429bd0d159ebd02d94d6f23103df72135b259f7e63",
+          "size": 161199
+        },
+        "value": {
+          "matched_cold_graphs": true,
+          "real_Ns2_control": true,
+          "source_observations_imported": false,
+          "training_started": false
+        }
+      }
+    },
+    "groups": [
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/Ns2-control/process/contained",
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "bound_unit_and_group_absent",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "14eea4c40e047d405d1f45b9d053937477c03c6ee478403e7ed55f2c15fd513a",
+          "unit": "timelearner-4d9e6868-2bb2-4aed-820b-05b4884807c8.service",
+          "invocation_id": "2d23db5d37d64ce0af9bbb2d512039c1",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-4d9e6868-2bb2-4aed-820b-05b4884807c8.service",
+          "initial_main_pid": 1818423,
+          "initial_start_ticks": "574515241",
+          "sha256": "2dd9dc97ad007e95adabfcee531d003666e358b31b18af159638ecd598527966"
+        },
+        "kernel": {
+          "MainPID": "0",
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MemoryMax": "infinity",
+          "ControlGroup": ""
+        }
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/baseline-preflight/process/contained",
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "bound_unit_and_group_absent",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "590ffa99e9e32208c3aa7ac47276e98e97901a6da8f9c3b20914509d76ee82fc",
+          "unit": "timelearner-08d6c062-001c-437f-b946-25c43fe1a68d.service",
+          "invocation_id": "d7be46e77f5b411da51f3135900904c5",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-08d6c062-001c-437f-b946-25c43fe1a68d.service",
+          "initial_main_pid": 1818074,
+          "initial_start_ticks": "574514176",
+          "sha256": "dbbb0b55cb3b5ee083349026d517176b21233e010f88d12d2e098dd92a3f1567"
+        },
+        "kernel": {
+          "MainPID": "0",
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MemoryMax": "infinity",
+          "ControlGroup": ""
+        }
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-preflight/process/contained",
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "bound_unit_and_group_absent",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "fedea9f7682f3aad78424e62c294ad6be221ca8771478c9b5e6f39a06a8456d5",
+          "unit": "timelearner-93a30efa-3d52-40e3-9545-a6818d8541e2.service",
+          "invocation_id": "60be81e1fa654b928938c1a4a976f929",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-93a30efa-3d52-40e3-9545-a6818d8541e2.service",
+          "initial_main_pid": 1818207,
+          "initial_start_ticks": "574514708",
+          "sha256": "d911fbb2641f1e3f7de98b1f32238a4ca76bec9d1f95abd6d8b8fa307a263752"
+        },
+        "kernel": {
+          "MainPID": "0",
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MemoryMax": "infinity",
+          "ControlGroup": ""
+        }
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train/process/contained",
+        "execution": "running",
+        "all_processes_closed": false,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "66f4cbb9d2fd867249299cf1c0e3a34536ece23bd78d6ae169b3cf91f4e7334d",
+          "unit": "timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service",
+          "invocation_id": "65f8b0777fd347d381ba3e1932d94af1",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service",
+          "initial_main_pid": 1818536,
+          "initial_start_ticks": "574515714",
+          "sha256": "3d8651211873f65d24b20d65ed81a9a1bd92561fbf4faade5be3d2e5b3965614"
+        },
+        "kernel": {
+          "MainPID": "1818536",
+          "ActiveState": "active",
+          "InvocationID": "65f8b0777fd347d381ba3e1932d94af1",
+          "MemoryMax": "17179869184",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b7be8958-7a08-4d7e-851e-3ceece63a267.service"
+        },
+        "process_identity": {
+          "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+          "start_ticks": "574515714"
+        }
+      }
+    ],
+    "actual_initials": [
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/Ns2-control/native/initial-state.json",
+        "file": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/Ns2-control/native/initial-state.json",
+          "sha256": "17a9390a8c9258adfcf1697652f57b2f6952b614c0339a897764fdb2c12b60f2",
+          "size": 230451
+        },
+        "identity": "9635b5205f701bc63bf9b4443f48f19f91e9de99805321081fbe1ba14b67a07b",
+        "configuration_sha256": "fd2db91dcd82d92cd09d01db855b67fcd5a1ed8c489d3fb1d2733a74866a96a5",
+        "parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 2
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "training_started": false
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/baseline-preflight/native/initial-state.json",
+        "file": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/baseline-preflight/native/initial-state.json",
+          "sha256": "9c07901a26a8299231c617d9f19900a26249e96750731936ab81bdb304414bf8",
+          "size": 224654
+        },
+        "identity": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+        "configuration_sha256": "4c1164afe90a25cca7cbf6f0f7a164ca348edc21ba847277b934af885f2e3031",
+        "parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "training_started": false
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-preflight/native/initial-state.json",
+        "file": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-preflight/native/initial-state.json",
+          "sha256": "e83822e31812ad5ea3d1f592f0014870faa9fafa24135fe4060c274ec5c1d733",
+          "size": 224654
+        },
+        "identity": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+        "configuration_sha256": "18507fa3461473c6446a2bd059ae16057ae665a510a981ba000afded7a062161",
+        "parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "training_started": false
+      },
+      {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train/native/initial-state.json",
+        "file": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-geometry8-only-20261202/geometry8-train/native/initial-state.json",
+          "sha256": "e83822e31812ad5ea3d1f592f0014870faa9fafa24135fe4060c274ec5c1d733",
+          "size": 224654
+        },
+        "identity": "e5f2db50f251a4d1841d15649b80d9fa3312cbbbb58f15787850a43ecf3f7d3e",
+        "configuration_sha256": "18507fa3461473c6446a2bd059ae16057ae665a510a981ba000afded7a062161",
+        "parameters": [
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          },
+          {
+            "length": 1,
+            "resistance": 86000000,
+            "synapses": 1
+          }
+        ],
+        "training_started": false
+      }
+    ],
+    "Main_reserved": {
+      "disk_bytes": 16777216,
+      "memory_bytes": 19327352832,
+      "slots": 1
+    },
+    "Main_capacity": {
+      "disk_bytes": 15032385536,
+      "memory_bytes": 25769803776,
+      "slots": 1
+    },
+    "controller_kernel": "MainPID=1817909\nMemoryMax=2147483648\nActiveState=active\nInvocationID=9bf0c6701c6a4323847658e69cd6f542\n"
+  },
+  "mathematical_and_search_limits": {
+    "search_wall_seconds": 32400,
+    "candidate_limit": 32,
+    "probe_limit": 480,
+    "maximum_n0_length_proposals": 8,
+    "mathematical_target": "CapturedPerInput",
+    "normalization": "N0",
+    "new_cold_attempt": true,
+    "imported_training_measurements": false
+  },
+  "declaration_tests": {
+    "testsRun": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "training_result_available": false,
+  "recognition_performed": false,
+  "paired_training_comparison_complete": false,
+  "full_primary_audit_complete": false,
+  "scientific_verdict": null
+}

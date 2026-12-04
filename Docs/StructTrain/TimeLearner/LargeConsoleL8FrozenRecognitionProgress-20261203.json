@@ -1,0 +1,713 @@
+{
+  "kind": "timelearner_large_Console_L8_actual_frozen_recognition_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-03T13:14:10.428096+00:00",
+  "original_source_job": "classic-rs-cold32-snapshot-r6-jump12-20261202",
+  "original_Train_not_repeated": true,
+  "source_Native_execution": "process_error_oom_kill",
+  "source_runtime_provenance": "incomplete_loaded_files",
+  "source_training_outcome": "budget_exhausted",
+  "physical_identity_import_completed": true,
+  "actual_baseline": {
+    "complete_observations": 8,
+    "counts": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 7,
+      "TP": 0,
+      "accuracy": 0.875,
+      "foil_response_rate": 0.0,
+      "foils": 7,
+      "target_hit_rate": 0.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "execution": "completed",
+    "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+    "no_new_Train": true,
+    "real_threshold_confirmation_pending": true,
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-baseline8-20261203-r1/baseline/run-manifest.json",
+      "sha256": "24560da650dfaa58dae2410dbcaf033272f2fda56f22fe766977b241b72d57ee",
+      "size": 64178
+    },
+    "scientific_verdict": null,
+    "source_Native_execution": "process_error_oom_kill",
+    "source_Native_provenance": "incomplete_loaded_files",
+    "source_failure_preserved": true,
+    "source_training_outcome": "budget_exhausted",
+    "threshold_proposal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-actual-DATA4-baseline8-20261203-r1/threshold-proposal.json",
+      "sha256": "94aac789ec13dd3b764352be1b5418d35f0069b46c8d5849f0fad029087a1195",
+      "size": 6456
+    },
+    "training_certificate_transferred": false,
+    "validity": "valid_diagnostic_frozen_baseline"
+  },
+  "actual_baseline_process": {
+    "kind": "timelearner_process_result",
+    "schema_version": 2,
+    "execution": "completed",
+    "reason": "exit_zero_and_whole_group_closed",
+    "returncode": 0,
+    "wall_seconds": 2376.4721174240112,
+    "model_time": null,
+    "runtime_provenance": "loaded_files_captured",
+    "mapping_error": null,
+    "runtime_fingerprint": "6c490a78fdd71aac13e74ee6eb22a14b39b5536e95adbb1b3d5aa91ebf4a8052",
+    "ownership_scope": "bound_cgroup",
+    "all_processes_closed": true,
+    "scientific_verdict": null,
+    "operational_diagnostics": {
+      "kind": "timelearner_operational_diagnostics",
+      "schema_version": 1,
+      "policy": "owned-streams-v1",
+      "status": "clear",
+      "error_records": 0,
+      "warning_records": 0,
+      "unclassified_stderr_chunks": 0,
+      "reasons": [],
+      "examples": [],
+      "streams": [
+        {
+          "path": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contained_streams_match": true,
+      "scientific_verdict": null
+    }
+  },
+  "baseline_counts_are_high_threshold_silence_not_working_classifier": true,
+  "threshold_candidate": {
+    "terminal.json": {
+      "calibration_confirmed": false,
+      "execution": "completed",
+      "model": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1-native/native/model.json",
+        "sha256": "c27b5b88b0662429ab9fd8e792675fe3e426db4c4ade89494414f5a2c7fb56dc",
+        "size": 64377438
+      },
+      "native_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1-native/terminal.json",
+        "sha256": "9119a2cc3b3daa1d888e5f07c7525361eda060deb0bf6a36fc86a46870164195",
+        "size": 1696
+      },
+      "new_Train": false,
+      "real_confirmation_and_Test_pending": true,
+      "scientific_verdict": null,
+      "source_Train_failure_preserved": true,
+      "threshold": 0.01763702305304904,
+      "validity": "valid_native_threshold_candidate_not_calibration"
+    },
+    "terminal_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-native-threshold-candidate-20261203-r1/terminal.json",
+      "size": 807,
+      "sha256": "d0ee16f950a35a68a583fa4252d9b5c2a11a556fde0fab3831a9858432d1564d"
+    },
+    "model_facts": {
+      "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+      "schema_version": 3,
+      "top_threshold": 0.01763702305304904,
+      "metadata_calibration": {
+        "candidate_record": {
+          "algorithm": "explicit-native-threshold-v2",
+          "calibrated": false,
+          "ltzone_path": "$.LTZone",
+          "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+          "original_threshold": 100,
+          "schema_version": 1,
+          "source_model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+          "source_recognition_sha256": "5986311bfd745701e507b9705824f7c17ef6f9406ed54d3927da20b71d5a8eae",
+          "threshold": 0.01763702305304904
+        },
+        "ltzone_path": "$.LTZone",
+        "protocol": "threshold-candidate-not-calibrated",
+        "source_solo_sha256": "e107b8f6d7bab1842f5b91dfa9e42968985c55151252d695aa434e1f71b3cdec",
+        "status": "fixed",
+        "threshold": 0.01763702305304904
+      }
+    },
+    "original_Train_job_sha256": "a944fdeafefc59b833444108a26e334319812ca24c2fea16864176c464f70b4f"
+  },
+  "actual_confirmation_and_Test": {
+    "job_id": "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1",
+    "control_commit": "33185160fe611db36bc8daeea1fff35a1e1d1673",
+    "request_sha256": "49b6dd8083d9f7d4065c518d4f3032736b8d65f1a08b871b12df16fdb6d8041f",
+    "state": "launched; confirmation then separate frozen Test,8 complete observations per phase",
+    "native_wall_seconds": 5400,
+    "controller_memory_bytes": 6442450944,
+    "native_memory_bytes": 8589934592,
+    "combined_reservation_bytes": 15032385536,
+    "disk_floor_bytes": 34359738368,
+    "source_data_bytes": 64377438,
+    "execution": "completed; current terminal is actual_confirmation_and_Test_completed"
+  },
+  "full_external_primary_archive_complete": true,
+  "independent_reader_complete": true,
+  "L8_contract_closed": true,
+  "scientific_verdict": null,
+  "actual_confirmation_result": {
+    "complete_observations": 8,
+    "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+    "counts": {
+      "FN": 0,
+      "FP": 1,
+      "TN": 6,
+      "TP": 1,
+      "accuracy": 0.875,
+      "foil_response_rate": 0.14285714285714285,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "effective_threshold": 0.01763702305304904,
+    "frozen_model_verified": true,
+    "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+    "phase": "confirmation",
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/confirmation/run-manifest.json",
+      "sha256": "dcea619d225a58c9002b9962463961a85798b1303e2f3aa376a78c3a5cc5bf54",
+      "size": 65043
+    },
+    "scientific_verdict": null
+  },
+  "last_observed_progress": {
+    "completed_phases": 1,
+    "elapsed_seconds": 2516.996832520701,
+    "phase": "frozen-test"
+  },
+  "actual_confirmation_and_Test_completed": {
+    "Same_Matrix": true,
+    "complete_observations": 16,
+    "execution": "completed",
+    "external_primary_publication_complete": false,
+    "independent_holdout": false,
+    "independent_primary_reader_complete": false,
+    "no_new_Train": true,
+    "phases": [
+      {
+        "complete_observations": 8,
+        "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "confirmation",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/confirmation/run-manifest.json",
+          "sha256": "dcea619d225a58c9002b9962463961a85798b1303e2f3aa376a78c3a5cc5bf54",
+          "size": 65043
+        },
+        "scientific_verdict": null
+      },
+      {
+        "complete_observations": 8,
+        "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "frozen-test",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/frozen-test/run-manifest.json",
+          "sha256": "47b70096b352f735b52baf7eaae0ff0a8f0b5796500ed218b1e3cbf908f0f1f4",
+          "size": 65035
+        },
+        "scientific_verdict": null
+      }
+    ],
+    "real_threshold_candidate_observed": true,
+    "scientific_verdict": null,
+    "source_Train_Native_execution": "process_error_oom_kill",
+    "source_Train_runtime_capture": "incomplete_loaded_files",
+    "source_failure_preserved": true,
+    "source_training_outcome": "budget_exhausted",
+    "training_certificate_transferred": false,
+    "validity": "valid_diagnostic_confirmation_and_frozen_Test"
+  },
+  "external_primary_publication": {
+    "actual_confirmation_and_Test": [
+      {
+        "complete_observations": 8,
+        "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "confirmation",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/confirmation/run-manifest.json",
+          "sha256": "dcea619d225a58c9002b9962463961a85798b1303e2f3aa376a78c3a5cc5bf54",
+          "size": 65043
+        },
+        "scientific_verdict": null
+      },
+      {
+        "complete_observations": 8,
+        "condition_fingerprint": "1915f904a48f5191fa7f82cd148b680ac34fc67ce109c685e0cd2f9ac57b740e",
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "frozen-test",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/frozen-test/run-manifest.json",
+          "sha256": "47b70096b352f735b52baf7eaae0ff0a8f0b5796500ed218b1e3cbf908f0f1f4",
+          "size": 65035
+        },
+        "scientific_verdict": null
+      }
+    ],
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 14524,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/78/78b18be4d8825254c74fe2d16bae2fbf8a110494844a86f99cec352231273af4",
+      "schema_version": 2,
+      "sha256": "78b18be4d8825254c74fe2d16bae2fbf8a110494844a86f99cec352231273af4",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "independent_reader_complete": false,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "parts": {
+      "controls_and_preserved_refusals": {
+        "Git_controls": {
+          "Jump12-L8-DATA4-audit-import-prepare-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-DATA4-audit-import-prepare-20261203-r1-controls.bundle",
+              "sha256": "713a7990d76b7743f27029024d0ac84b6cc8428d7a78af61eaa750a831908e96",
+              "size": 3219
+            },
+            "commit": "a75c3b2d59a348ebbdb3d93a7729e2921e34fff5"
+          },
+          "Jump12-L8-DATA4-audit-import-prepare-20261203-r2": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-DATA4-audit-import-prepare-20261203-r2-controls.bundle",
+              "sha256": "3a6d0598cd261b3adc884bcd23dc5d77734ec1b2c37fa1ffb6e337e443afd5db",
+              "size": 3343
+            },
+            "commit": "7c235fc79a39914563e9b8d11c13ea3a4336716b"
+          },
+          "Jump12-L8-DATA4-audit-import-prepare-20261203-r3": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-DATA4-audit-import-prepare-20261203-r3-controls.bundle",
+              "sha256": "60c3382766340d71ecd0055da3555a80483f0d41899c3c88b83e99757e02d145",
+              "size": 3344
+            },
+            "commit": "b3f90ad26bbb8495a905227c4087d623674cdd7b"
+          },
+          "Jump12-L8-actual-DATA4-baseline8-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-actual-DATA4-baseline8-20261203-r1-controls.bundle",
+              "sha256": "2e46f3d775e246f67fdb6906b2f5520c5c1be54d29a5366f1a35c9db28d81016",
+              "size": 3727
+            },
+            "commit": "a4c9b318cc2a987f32a9d7b47d7378147881444c"
+          },
+          "Jump12-L8-actual-DATA4-native-import-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-actual-DATA4-native-import-20261203-r1-controls.bundle",
+              "sha256": "6b16a1b5624b37087e11d25dfdb4a586cb21e99be9829a27f82ec250fc1e3e52",
+              "size": 12268
+            },
+            "commit": "8371c8defa24264b41ee0fd9ba9e5500095d9147"
+          },
+          "Jump12-L8-actual-DATA4-native-import-executor-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-actual-DATA4-native-import-executor-20261203-r1-controls.bundle",
+              "sha256": "0e46cca2766cb2e2c9787354171a40cd674fe852e272eddf7dab3509e60d1cb5",
+              "size": 1780
+            },
+            "commit": "43493c6a6d75db5dc3e6e9e02de2afaf3359e73f"
+          },
+          "Jump12-L8-actual-DATA4-native-import-executor-20261203-r2": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-actual-DATA4-native-import-executor-20261203-r2-controls.bundle",
+              "sha256": "847939c26d117414962b14826112f30bc8f9627e0d24b2b0a6894cef323d1fa5",
+              "size": 1842
+            },
+            "commit": "9722e22f094bb8b54c3fd377a096dbcaee337e5e"
+          },
+          "Jump12-L8-complete-available-primary-publish-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-complete-available-primary-publish-20261203-r1-controls.bundle",
+              "sha256": "a82011f4c806a7951d0361eb5b3c52f12d718aa0ebf7470f3d27ddcd1197dbd8",
+              "size": 4086
+            },
+            "commit": "ef81d5fddd3302327791fbe8dc52e14c03de5b72"
+          },
+          "Jump12-L8-complete-available-primary-publish-20261203-r2": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-complete-available-primary-publish-20261203-r2-controls.bundle",
+              "sha256": "cca55617937df5c7fc53f22b78c901f7830ad0863dbc9ab1c7b998250a9a86d7",
+              "size": 4036
+            },
+            "commit": "dd7afc249d3d52a2621e7802e1b21c0a240a9bb9"
+          },
+          "Jump12-L8-native-threshold-candidate-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-native-threshold-candidate-20261203-r1-controls.bundle",
+              "sha256": "ecf50003b83960adfb73102caa056af0b924725575b98180dde4e9e4e8136f33",
+              "size": 2284
+            },
+            "commit": "57fed7f8128e4efb21dc6660df72354c2337984a"
+          },
+          "Jump12-L8-native-threshold-candidate-20261203-r1-native": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-native-threshold-candidate-20261203-r1-native-controls.bundle",
+              "sha256": "bf5f5168e362037fa1dab04c9a5a3fa3fe7398e803b4a61ecab59a90ea947c6e",
+              "size": 12221
+            },
+            "commit": "92fadf9f93dabadfaa02cd707fb74f7cd56ba698"
+          },
+          "Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1-controls.bundle",
+              "sha256": "be3ede565b1a8f16eebd741e37d91298021f54920ff65d0c7fdab80116904715",
+              "size": 4310
+            },
+            "commit": "33185160fe611db36bc8daeea1fff35a1e1d1673"
+          },
+          "classic-rs-cold32-snapshot-r6-jump12-20261202": {
+            "bundle": {
+              "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-primary-controls-and-catalogue-recovery-20261203-r1/classic-rs-cold32-snapshot-r6-jump12-20261202-controls.bundle",
+              "sha256": "4f3ab2078b9250d54c4324f6ab235a25fcb0deda81697f66dddb59aba79d1090",
+              "size": 53383
+            },
+            "commit": "b8a4a50efb340fa6e02b2817f2bddd7e3e23f813"
+          }
+        },
+        "expanded_bytes": 1500943,
+        "members": 54,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 11687,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/fd/fdc0e7112398d2224fe0ad034a13dc30c708c57b0f7d58774ade51d0ea9fc352",
+            "schema_version": 2,
+            "sha256": "fdc0e7112398d2224fe0ad034a13dc30c708c57b0f7d58774ade51d0ea9fc352",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 211792,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/8d/8d3a52456aca05bab0750df41fe782459ab3ad5943c0fff73770745708da8e38",
+            "schema_version": 2,
+            "sha256": "8d3a52456aca05bab0750df41fe782459ab3ad5943c0fff73770745708da8e38",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        }
+      },
+      "source_import_inputs_baseline": {
+        "accepted_source_collection_receipt": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-complete-available-primary-publish-20261203-r2/source_import_inputs_baseline-published.json",
+          "sha256": "311a1bdabbafa1bca785108b4ad75f1defd971a145dda502f18c1ddd6fe24b14",
+          "size": 1481
+        },
+        "expanded_bytes": 583233236,
+        "members": 1562,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 325535,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/04/04a046228d7ddc3ed3bc23a382ee2dc689d73b1004e27c9b80c34c3fba0c4d2b",
+            "schema_version": 2,
+            "sha256": "04a046228d7ddc3ed3bc23a382ee2dc689d73b1004e27c9b80c34c3fba0c4d2b",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 17493372,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/c9/c9bebf4d10840d12bf2f9678fd0f7c7059528b10f65488d0f25faa03439ed5cc",
+            "schema_version": 2,
+            "sha256": "c9bebf4d10840d12bf2f9678fd0f7c7059528b10f65488d0f25faa03439ed5cc",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "source_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-complete-available-primary-publish-20261203-r2/source_import_inputs_baseline-source-manifest.json",
+          "sha256": "30f207a76e6f54f6954bb25d8b91fbb95cfd3477f6f0d63bb050fc92618cade6",
+          "size": 287430
+        },
+        "source_native_groups_checked": 8
+      },
+      "threshold_inputs_confirmation_Test": {
+        "accepted_source_collection_receipt": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-complete-available-primary-publish-20261203-r2/threshold_inputs_confirmation_Test-published.json",
+          "sha256": "21dd071af90ad1bede388221ad70061fa602271e4f232d895cdaa44d874ce964",
+          "size": 1482
+        },
+        "expanded_bytes": 818897213,
+        "members": 133,
+        "objects": {
+          "bundle.json": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 28561,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/56/5654443c5fa383b09f96a397a37c001b5009ffee2e7f87785c24105714779800",
+            "schema_version": 2,
+            "sha256": "5654443c5fa383b09f96a397a37c001b5009ffee2e7f87785c24105714779800",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "primary.tar.xz": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1738136,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/b9/b93da8ef06d898af72d698383eac58a332c2afc4316e645d7bde0922d4254211",
+            "schema_version": 2,
+            "sha256": "b93da8ef06d898af72d698383eac58a332c2afc4316e645d7bde0922d4254211",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          }
+        },
+        "source_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-L8-complete-available-primary-publish-20261203-r2/threshold_inputs_confirmation_Test-source-manifest.json",
+          "sha256": "58af46a95e38e897f4405e2eab883792be6231435e510961723a38abee579505",
+          "size": 26962
+        },
+        "source_native_groups_checked": 3
+      }
+    },
+    "scientific_verdict": null,
+    "source_files_deleted": false,
+    "validity": "valid_available_source_primary_and_closed_recognition_chain"
+  },
+  "independent_reader": {
+    "job_id": "Worker4-L8-independent-complete-primary-and24-reader-20261203-r1",
+    "dispatch": {
+      "control_commit": "e3b9322ac85128406f086bafe5d51af94c026ddd",
+      "request_sha256": "82ab965c0df0a862f5107bf9071834a3e535fca1174e4d3681ad261922fcafd2",
+      "unit": "timelearner-worker4-l8-independent-complete-primary-and24-reader-20261203-r1",
+      "state": "MainPID=2656859\nActiveState=active\nSubState=running\nInvocationID=803136f0aa834e58b511150b2565de2e\n"
+    },
+    "state": "running; all available source output/native inputs/control Git and24 observations"
+  },
+  "independent_reader_result": {
+    "Git_control_count": 13,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5411,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/82/8254ce3484d448dbd103f372d895dfdc32b4281f829b85695474e27056dd5e26",
+      "schema_version": 2,
+      "sha256": "8254ce3484d448dbd103f372d895dfdc32b4281f829b85695474e27056dd5e26",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "complete_observations": 24,
+    "execution": "completed",
+    "figures_pending": true,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2689,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/2f/2f4dd01d16b018fbd264fc3db6f4bbb01a89ef3e3f7415bc8c5b11eda879477b",
+        "schema_version": 2,
+        "sha256": "2f4dd01d16b018fbd264fc3db6f4bbb01a89ef3e3f7415bc8c5b11eda879477b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 10744,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/b7/b77b54c1ffefc8e300fe0c27270e61919bd6d8e6ef09c4b04804b6d91ca16246",
+        "schema_version": 2,
+        "sha256": "b77b54c1ffefc8e300fe0c27270e61919bd6d8e6ef09c4b04804b6d91ca16246",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "phases": [
+      {
+        "complete_observations": 8,
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 100.0,
+        "frozen_model_verified": true,
+        "model_revision": "9a56654ce11b042bbf7a142fcd26609751c51af5366dfc2ea7db6e011e4961d7",
+        "phase": "baseline",
+        "source_native_job": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-L8-independent-complete-primary-and24-reader-20261203-r1/restored/source_import_inputs_baseline/Jump12-L8-actual-DATA4-baseline8-20261203-r1/baseline-job.json",
+          "sha256": "c2b3f0326bba1fce4345561d26a65caa24dcd7644dad24b634e2ce5a64cdff13",
+          "size": 21141430
+        },
+        "target_relative_spike_times": [],
+        "target_relative_stimulus_times": [
+          0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "complete_observations": 8,
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "confirmation",
+        "source_native_job": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-L8-independent-complete-primary-and24-reader-20261203-r1/restored/threshold_inputs_confirmation_Test/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/confirmation-job.json",
+          "sha256": "67bd6a25d3969fa6c04b4d79539684e0300cf50d44063fcaf9e9b12247187650",
+          "size": 31711288
+        },
+        "target_relative_spike_times": [
+          0.4825
+        ],
+        "target_relative_stimulus_times": [
+          0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "complete_observations": 8,
+        "counts": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 6,
+          "TP": 1,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.14285714285714285,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "effective_threshold": 0.01763702305304904,
+        "frozen_model_verified": true,
+        "model_revision": "e8eb9659cfcdaa880f5d8881a34ec546a82324a8db0ec8963a688bef15a3782c",
+        "phase": "frozen-test",
+        "source_native_job": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-L8-independent-complete-primary-and24-reader-20261203-r1/restored/threshold_inputs_confirmation_Test/Jump12-L8-real-confirmation-and-frozen-Test16-20261203-r1/frozen-test-job.json",
+          "sha256": "e404c94bf4d14c2acc36d571dfa8eec260d4f80ba70f4d1e88395af0022a0277",
+          "size": 31711271
+        },
+        "target_relative_spike_times": [
+          0.4825
+        ],
+        "target_relative_stimulus_times": [
+          0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      }
+    ],
+    "restored_members": 1749,
+    "scientific_verdict": null,
+    "source_failure_preserved": true,
+    "validity": "valid_independent_primary_reader"
+  },
+  "current_acceptance": "LargeConsoleL8Accepted-20261203.json"
+}

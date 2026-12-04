@@ -1,0 +1,575 @@
+{
+  "kind": "timelearner_H1_real_native_baseline_declaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_bounded_H1_real_native_baseline_regression",
+    "schema_version": 1,
+    "job_id": "m40-h1-mixed-inhibition-baseline-native-20261203",
+    "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203",
+    "base": "/media/user/Data/TimeLearnerRefactor",
+    "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+    "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+    "source_sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+    "build_cache": "/media/user/Data/TimeLearnerRefactor/build-Linux-window2-build-agent-20261129/CMakeCache.txt",
+    "compiled_executable": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r2/Test_PulseLib_StorageComponents",
+      "sha256": "9ae1e4918f9abb4a137c0248c55a82aed82785cb7fd9207c40b71818ad509ec1",
+      "size": 52160376
+    },
+    "compiled_object": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r2/regression.o",
+      "sha256": "d83e7021753e8e50ec11a9fff0795802b7c7f968fabbd329382d622e7aed0fe7",
+      "size": 13370632
+    },
+    "app_ini": {
+      "path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole.ini",
+      "sha256": "0546451e97168c48400d81c38bc338226eea6c6143e0c9a26c07a3c0dc3cf76c",
+      "size": 558
+    },
+    "home_output": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203",
+    "main_memory_bytes": 1073741824,
+    "native_memory_bytes": 2147483648,
+    "controller_disk_bytes": 4194304,
+    "home_disk_bytes": 536870912,
+    "minimum_base_free_bytes": 8589934592,
+    "minimum_home_free_bytes": 34359738368,
+    "native_wall_seconds": 900,
+    "expected_test": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+    "expected_source_scope": "Original frozen b977/0d SDK and full unchanged existing fixture plus the declared compiled diagnostic TU; not a new whole SDK or scientific classifier.",
+    "new_scientific_Train": false,
+    "worker_sha256": "4e8e5f8ef71e47147674e63659278c448da0cdd80c7984c61485b2bc7214dcf0"
+  },
+  "dispatch": {
+    "control_commit": "5d893f2e9df207d24216855dc7d2ab3e0c9cd70d",
+    "request_sha256": "ffc9f6328d38e6a0fc1d458a59008e3bc5e0f0440202164ced87d7a27a0ba195",
+    "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203",
+    "state": "MainPID=881844\nActiveState=active\nSubState=running\nInvocationID=02fdd6eb242c4091bb85892f4d0315b8\n"
+  },
+  "state": "baseline_reproduced_on_fourth_native_attempt",
+  "runtime_defect_reproduced": true,
+  "scientific_verdict": null,
+  "actual_readback": {
+    "UTC": "2026-12-03T03:34:41.372798+00:00",
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 881844,
+      "start_ticks": "534403862",
+      "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203"
+    },
+    "process-result.json": {
+      "all_processes_closed": true,
+      "execution": "process_error",
+      "kind": "timelearner_process_result",
+      "mapping_error": null,
+      "model_time": null,
+      "operational_diagnostics": {
+        "contained_streams_match": true,
+        "error_records": 0,
+        "examples": [
+          {
+            "chunk": 1,
+            "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/runtime/N",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          },
+          {
+            "chunk": 2,
+            "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/native.test-events-log",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          }
+        ],
+        "kind": "timelearner_operational_diagnostics",
+        "policy": "owned-streams-v1",
+        "reasons": [],
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "status": "needs_review",
+        "streams": [
+          {
+            "bytes": 917,
+            "path": "stdout.log",
+            "sha256": "ddffcda8baa7921942a483a8a28a6a223c5ae7c330baa1d2923f10a333872123"
+          },
+          {
+            "bytes": 423,
+            "path": "stderr.log",
+            "sha256": "e2f4f44253565ea97799ad8b03919f2443483f9d64940c052d01b33401b5af8f"
+          }
+        ],
+        "unclassified_stderr_chunks": 2,
+        "warning_records": 0
+      },
+      "ownership_scope": "bound_cgroup",
+      "reason": "nonzero_exit_or_missing_terminal_status",
+      "returncode": 1,
+      "runtime_fingerprint": "6dbeb8431318b1e75c32669ec2a35a814f608657bdebcdcb07b73afda0134ddf",
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 2,
+      "scientific_verdict": null,
+      "wall_seconds": 1.9367596311494708
+    },
+    "failure.json": {
+      "new_scientific_Train": false,
+      "reason": "ValueError('H1_diagnostic_did_not_reach_target_edit')",
+      "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203/worker.py\", line 34, in <module>\n    actual=list(native.glob('*_actual_resistances.json'));require(len(actual)==1,'H1_diagnostic_did_not_reach_target_edit');values=json.loads(actual[0].read_bytes())\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203/worker.py\", line 14, in require\n    if not v:raise ValueError(r)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: H1_diagnostic_did_not_reach_target_edit\n"
+    },
+    "unit": "MainPID=0\nLoadState=loaded\nActiveState=failed\nInvocationID=02fdd6eb242c4091bb85892f4d0315b8\n",
+    "main_kernel": "",
+    "process/stdout.log": {
+      "bytes": 917,
+      "tail": "Note: Google Test filter = NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n[==========] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from NativeInhibitionOwnershipRegression\n[ RUN      ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\nunknown file: Failure\nC++ exception with description \"h1_missing_actual_inhibitory_synapse:Dendrite1_3.InhSynapse1\" thrown in the test body.\n\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI (863 ms)\n[----------] 1 test from NativeInhibitionOwnershipRegression (863 ms total)\n\n[----------] Global test environment tear-down\n[==========] 1 test from 1 test suite ran. (863 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 1 test, listed below:\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n\n 1 FAILED TEST\n"
+    },
+    "process/stderr.log": {
+      "bytes": 423,
+      "tail": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/runtime/NeuroModelerConsole.ini\nPulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203/native.test-events-log\n"
+    },
+    "native/junit.xml": {
+      "bytes": 1031,
+      "tail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites tests=\"1\" failures=\"1\" disabled=\"0\" errors=\"0\" time=\"0.863\" timestamp=\"2026-12-03T06:34:03.769\" name=\"AllTests\">\n  <testsuite name=\"NativeInhibitionOwnershipRegression\" tests=\"1\" failures=\"1\" disabled=\"0\" skipped=\"0\" errors=\"0\" time=\"0.863\" timestamp=\"2026-12-03T06:34:03.769\">\n    <testcase name=\"BranchFixedNextSegWithFollowingSegEI\" file=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r2/regression.cpp\" line=\"3\" status=\"run\" result=\"completed\" time=\"0.863\" timestamp=\"2026-12-03T06:34:03.769\" classname=\"NativeInhibitionOwnershipRegression\">\n      <failure message=\"unknown file&#x0A;C++ exception with description &quot;h1_missing_actual_inhibitory_synapse:Dendrite1_3.InhSynapse1&quot; thrown in the test body.&#x0A;\" type=\"\"><![CDATA[unknown file\nC++ exception with description \"h1_missing_actual_inhibitory_synapse:Dendrite1_3.InhSynapse1\" thrown in the test body.\n]]></failure>\n    </testcase>\n  </testsuite>\n</testsuites>\n"
+    }
+  },
+  "additional_attempts": [
+    {
+      "request": {
+        "kind": "timelearner_bounded_H1_real_native_baseline_regression",
+        "schema_version": 1,
+        "job_id": "m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "source_sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "build_cache": "/media/user/Data/TimeLearnerRefactor/build-Linux-window2-build-agent-20261129/CMakeCache.txt",
+        "compiled_executable": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r4/Test_PulseLib_StorageComponents",
+          "sha256": "73df2572670cd0c386b7c3099288452d3cf1141bdbd7c0b9ea605462e4e8d1f5",
+          "size": 52160376
+        },
+        "compiled_object": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r4/regression.o",
+          "sha256": "f9302c7f3a516dac2eab60502606a92a3c816842c47d372e454e5a3ff500ec26",
+          "size": 13371112
+        },
+        "app_ini": {
+          "path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole.ini",
+          "sha256": "0546451e97168c48400d81c38bc338226eea6c6143e0c9a26c07a3c0dc3cf76c",
+          "size": 558
+        },
+        "home_output": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+        "main_memory_bytes": 1073741824,
+        "native_memory_bytes": 2147483648,
+        "controller_disk_bytes": 4194304,
+        "home_disk_bytes": 536870912,
+        "minimum_base_free_bytes": 8589934592,
+        "minimum_home_free_bytes": 34359738368,
+        "native_wall_seconds": 900,
+        "expected_test": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+        "expected_source_scope": "Original frozen b977/0d SDK and full unchanged existing fixture plus the declared compiled diagnostic TU; not a new whole SDK or scientific classifier.",
+        "new_scientific_Train": false,
+        "worker_sha256": "4e8e5f8ef71e47147674e63659278c448da0cdd80c7984c61485b2bc7214dcf0",
+        "prior_preparation": {
+          "job": "m40-h1-mixed-inhibition-baseline-native-20261203",
+          "runtime_defect_reproduced": false,
+          "reason": "missing inhibitory nodes after setting flags on an already built fixture",
+          "corrected_fixture": "new private learner storage image carries flags before its first ordinary build"
+        }
+      },
+      "dispatch": {
+        "control_commit": "98677afd8f5a2192cd478396f1278ebfadb8b77f",
+        "request_sha256": "877fae674c0cbf3f7f9e6eb2ecdf88c8162a4106cb09b166d2b233179c83e807",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+        "state": "MainPID=889297\nActiveState=active\nSubState=running\nInvocationID=c908d37c01b44750851d077a14e18088\n"
+      },
+      "state": "class_image_fixture_preparation_failure_before_target_edit",
+      "runtime_defect_reproduced": false,
+      "actual_readback": {
+        "UTC": "2026-12-03T03:43:32.013244+00:00",
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 889297,
+          "start_ticks": "534454000",
+          "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r2"
+        },
+        "process-result.json": {
+          "all_processes_closed": true,
+          "execution": "process_error",
+          "kind": "timelearner_process_result",
+          "mapping_error": null,
+          "model_time": null,
+          "operational_diagnostics": {
+            "contained_streams_match": true,
+            "error_records": 0,
+            "examples": [
+              {
+                "chunk": 1,
+                "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/run",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 2,
+                "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/native.test-events-log",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              }
+            ],
+            "kind": "timelearner_operational_diagnostics",
+            "policy": "owned-streams-v1",
+            "reasons": [],
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "status": "needs_review",
+            "streams": [
+              {
+                "bytes": 919,
+                "path": "stdout.log",
+                "sha256": "73e8536fef867596107530da9c1fdb06492b4781934202a88c7320b0780cb7e0"
+              },
+              {
+                "bytes": 432,
+                "path": "stderr.log",
+                "sha256": "41fba32d0c55267e23c4c6dd9fa1f16eb806e092d00d8c979d8298d4c27a6a5a"
+              }
+            ],
+            "unclassified_stderr_chunks": 2,
+            "warning_records": 0
+          },
+          "ownership_scope": "bound_cgroup",
+          "reason": "nonzero_exit_or_missing_terminal_status",
+          "returncode": 1,
+          "runtime_fingerprint": "672a1e4e20a0ac6496a11af1e54d1be5bf124381c1dd17601bfcf8915e1a6b7d",
+          "runtime_provenance": "loaded_files_captured",
+          "schema_version": 2,
+          "scientific_verdict": null,
+          "wall_seconds": 1.8459083214402199
+        },
+        "failure.json": {
+          "new_scientific_Train": false,
+          "reason": "ValueError('H1_diagnostic_did_not_reach_target_edit')",
+          "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203-r2/worker.py\", line 34, in <module>\n    actual=list(native.glob('*_actual_resistances.json'));require(len(actual)==1,'H1_diagnostic_did_not_reach_target_edit');values=json.loads(actual[0].read_bytes())\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203-r2/worker.py\", line 14, in require\n    if not v:raise ValueError(r)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: H1_diagnostic_did_not_reach_target_edit\n"
+        },
+        "unit": "MainPID=0\nLoadState=loaded\nActiveState=failed\nInvocationID=c908d37c01b44750851d077a14e18088\n",
+        "main_kernel": "",
+        "process/stdout.log": {
+          "bytes": 919,
+          "tail": "Note: Google Test filter = NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n[==========] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from NativeInhibitionOwnershipRegression\n[ RUN      ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\nunknown file: Failure\nC++ exception with description \"native_copy_mismatch: H1_BranchMixedInhibitionOwner:node_count\" thrown in the test body.\n\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI (790 ms)\n[----------] 1 test from NativeInhibitionOwnershipRegression (790 ms total)\n\n[----------] Global test environment tear-down\n[==========] 1 test from 1 test suite ran. (790 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 1 test, listed below:\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n\n 1 FAILED TEST\n"
+        },
+        "process/stderr.log": {
+          "bytes": 432,
+          "tail": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/runtime/NeuroModelerConsole.ini\nPulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r2/native.test-events-log\n"
+        },
+        "native/junit.xml": {
+          "bytes": 1032,
+          "tail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites tests=\"1\" failures=\"1\" disabled=\"0\" errors=\"0\" time=\"0.79\" timestamp=\"2026-12-03T06:42:25.113\" name=\"AllTests\">\n  <testsuite name=\"NativeInhibitionOwnershipRegression\" tests=\"1\" failures=\"1\" disabled=\"0\" skipped=\"0\" errors=\"0\" time=\"0.79\" timestamp=\"2026-12-03T06:42:25.113\">\n    <testcase name=\"BranchFixedNextSegWithFollowingSegEI\" file=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r4/regression.cpp\" line=\"3\" status=\"run\" result=\"completed\" time=\"0.79\" timestamp=\"2026-12-03T06:42:25.113\" classname=\"NativeInhibitionOwnershipRegression\">\n      <failure message=\"unknown file&#x0A;C++ exception with description &quot;native_copy_mismatch: H1_BranchMixedInhibitionOwner:node_count&quot; thrown in the test body.&#x0A;\" type=\"\"><![CDATA[unknown file\nC++ exception with description \"native_copy_mismatch: H1_BranchMixedInhibitionOwner:node_count\" thrown in the test body.\n]]></failure>\n    </testcase>\n  </testsuite>\n</testsuites>\n"
+        }
+      }
+    },
+    {
+      "request": {
+        "kind": "timelearner_bounded_H1_real_native_baseline_regression",
+        "schema_version": 1,
+        "job_id": "m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "source_sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "build_cache": "/media/user/Data/TimeLearnerRefactor/build-Linux-window2-build-agent-20261129/CMakeCache.txt",
+        "compiled_executable": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r5/Test_PulseLib_StorageComponents",
+          "sha256": "7d6909de02f09626e43868ab22ac74f9e88c495d21570e137dcb862b218cfbb6",
+          "size": 52204088
+        },
+        "compiled_object": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r5/regression.o",
+          "sha256": "a4aa66ae9dd636080856dcc476cedbb92199d5b530c556ba8c0e80c5061e2f29",
+          "size": 13445208
+        },
+        "app_ini": {
+          "path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole.ini",
+          "sha256": "0546451e97168c48400d81c38bc338226eea6c6143e0c9a26c07a3c0dc3cf76c",
+          "size": 558
+        },
+        "home_output": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+        "main_memory_bytes": 1073741824,
+        "native_memory_bytes": 2147483648,
+        "controller_disk_bytes": 4194304,
+        "home_disk_bytes": 536870912,
+        "minimum_base_free_bytes": 8589934592,
+        "minimum_home_free_bytes": 34359738368,
+        "native_wall_seconds": 900,
+        "expected_test": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+        "expected_source_scope": "Original frozen b977/0d SDK and full unchanged existing fixture plus the declared compiled diagnostic TU; not a new whole SDK or scientific classifier.",
+        "new_scientific_Train": false,
+        "worker_sha256": "4e8e5f8ef71e47147674e63659278c448da0cdd80c7984c61485b2bc7214dcf0",
+        "prior_preparation": {
+          "job": "m40-h1-mixed-inhibition-baseline-native-20261203-r2",
+          "runtime_defect_reproduced": false,
+          "reason": "class-image registration refused an unbuilt learner prototype node_count",
+          "corrected_fixture": "existing native-test factory pattern: subclass overrides only ADefault parameters and New, before ordinary first Build; all algorithm methods inherited unchanged"
+        }
+      },
+      "dispatch": {
+        "control_commit": "e4b11d2a550ad844c91978798d4fde8f43afbf6f",
+        "request_sha256": "97fe5889f93ad1c3fcb719c5c98a09ab2d9582bf8fdc98e97c679aeec8411d8d",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+        "state": "MainPID=895712\nActiveState=active\nSubState=running\nInvocationID=f0c3c4cff47942f3b8e0f0747f3511cd\n"
+      },
+      "state": "source_dimension_precondition_refused_before_target_edit",
+      "runtime_defect_reproduced": false,
+      "actual_readback": {
+        "UTC": "2026-12-03T03:51:31.983616+00:00",
+        "owner.json": {
+          "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+          "pid": 895712,
+          "start_ticks": "534498958",
+          "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r3"
+        },
+        "process-result.json": {
+          "all_processes_closed": true,
+          "execution": "process_error",
+          "kind": "timelearner_process_result",
+          "mapping_error": null,
+          "model_time": null,
+          "operational_diagnostics": {
+            "contained_streams_match": true,
+            "error_records": 0,
+            "examples": [
+              {
+                "chunk": 1,
+                "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/run",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              },
+              {
+                "chunk": 2,
+                "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/native.test-events-log",
+                "severity": "unclassified",
+                "stream": "stderr.log"
+              }
+            ],
+            "kind": "timelearner_operational_diagnostics",
+            "policy": "owned-streams-v1",
+            "reasons": [],
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "status": "needs_review",
+            "streams": [
+              {
+                "bytes": 1085,
+                "path": "stdout.log",
+                "sha256": "c6f137dff6c549af43ce6f1e59d761125a174f846661fc1c41bebf8850fb2a55"
+              },
+              {
+                "bytes": 432,
+                "path": "stderr.log",
+                "sha256": "2331e2b4d755d3667fa194e334d4b7aab997daff186fbcf1b519c8e109d57565"
+              }
+            ],
+            "unclassified_stderr_chunks": 2,
+            "warning_records": 0
+          },
+          "ownership_scope": "bound_cgroup",
+          "reason": "nonzero_exit_or_missing_terminal_status",
+          "returncode": 1,
+          "runtime_fingerprint": "f7cd68f20b64fadccb7c16f5f6a147907c5ecf64b131fc0dcbebe1002a4138c8",
+          "runtime_provenance": "loaded_files_captured",
+          "schema_version": 2,
+          "scientific_verdict": null,
+          "wall_seconds": 1.8426811201497912
+        },
+        "failure.json": {
+          "new_scientific_Train": false,
+          "reason": "ValueError('H1_diagnostic_did_not_reach_target_edit')",
+          "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203-r3/worker.py\", line 34, in <module>\n    actual=list(native.glob('*_actual_resistances.json'));require(len(actual)==1,'H1_diagnostic_did_not_reach_target_edit');values=json.loads(actual[0].read_bytes())\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-native-20261203-r3/worker.py\", line 14, in require\n    if not v:raise ValueError(r)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: H1_diagnostic_did_not_reach_target_edit\n"
+        },
+        "unit": "MainPID=0\nLoadState=loaded\nActiveState=failed\nInvocationID=f0c3c4cff47942f3b8e0f0747f3511cd\n",
+        "main_kernel": "",
+        "process/stdout.log": {
+          "bytes": 1085,
+          "tail": "Note: Google Test filter = NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n[==========] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from NativeInhibitionOwnershipRegression\n[ RUN      ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r5/regression.cpp:36: Failure\nExpected equality of these values:\n  probe.status\n    Which is: 4-byte object <04-00 00-00>\n  NMSDK::TimeLearner::NativeProbeStatus::Completed\n    Which is: 4-byte object <03-00 00-00>\n\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI (799 ms)\n[----------] 1 test from NativeInhibitionOwnershipRegression (799 ms total)\n\n[----------] Global test environment tear-down\n[==========] 1 test from 1 test suite ran. (800 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 1 test, listed below:\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n\n 1 FAILED TEST\n"
+        },
+        "process/stderr.log": {
+          "bytes": 432,
+          "tail": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/runtime/NeuroModelerConsole.ini\nPulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r3/native.test-events-log\n"
+        },
+        "native/junit.xml": {
+          "bytes": 1388,
+          "tail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites tests=\"1\" failures=\"1\" disabled=\"0\" errors=\"0\" time=\"0.8\" timestamp=\"2026-12-03T06:49:54.671\" name=\"AllTests\">\n  <testsuite name=\"NativeInhibitionOwnershipRegression\" tests=\"1\" failures=\"1\" disabled=\"0\" skipped=\"0\" errors=\"0\" time=\"0.799\" timestamp=\"2026-12-03T06:49:54.671\">\n    <testcase name=\"BranchFixedNextSegWithFollowingSegEI\" file=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r5/regression.cpp\" line=\"16\" status=\"run\" result=\"completed\" time=\"0.799\" timestamp=\"2026-12-03T06:49:54.671\" classname=\"NativeInhibitionOwnershipRegression\">\n      <failure message=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r5/regression.cpp:36&#x0A;Expected equality of these values:&#x0A;  probe.status&#x0A;    Which is: 4-byte object &lt;04-00 00-00&gt;&#x0A;  NMSDK::TimeLearner::NativeProbeStatus::Completed&#x0A;    Which is: 4-byte object &lt;03-00 00-00&gt;&#x0A;\" type=\"\"><![CDATA[/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r5/regression.cpp:36\nExpected equality of these values:\n  probe.status\n    Which is: 4-byte object <04-00 00-00>\n  NMSDK::TimeLearner::NativeProbeStatus::Completed\n    Which is: 4-byte object <03-00 00-00>\n]]></failure>\n    </testcase>\n  </testsuite>\n</testsuites>\n"
+        }
+      },
+      "source_precondition_reason": {
+        "Branch_2000_N1_h1_branch_fixed_nextseg_probe_2.json": {
+          "base_revision": "",
+          "complete": false,
+          "peaks": [],
+          "reasons": [
+            "unsupported_native_dataset_shape",
+            "native_base_revision_unavailable"
+          ],
+          "status": "rejected",
+          "trial_id": "Branch_2000_N1_h1_branch_fixed_nextseg/trial/1",
+          "valid": false
+        }
+      }
+    },
+    {
+      "request": {
+        "kind": "timelearner_bounded_H1_real_native_baseline_regression",
+        "schema_version": 1,
+        "job_id": "m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+        "base": "/media/user/Data/TimeLearnerRefactor",
+        "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+        "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+        "source_sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "build_cache": "/media/user/Data/TimeLearnerRefactor/build-Linux-window2-build-agent-20261129/CMakeCache.txt",
+        "compiled_executable": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r6/Test_PulseLib_StorageComponents",
+          "sha256": "49845bf0127e44c780d5990277ebb8fa52ba1256f4ebfa457e4d1d9b7ce0fc35",
+          "size": 52208184
+        },
+        "compiled_object": {
+          "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-build-20261203-r6/regression.o",
+          "sha256": "157cbba3d1e00d41b57bd33f5c6000034f6f0aac2a482abc0dbea16dfac98c51",
+          "size": 13451488
+        },
+        "app_ini": {
+          "path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole.ini",
+          "sha256": "0546451e97168c48400d81c38bc338226eea6c6143e0c9a26c07a3c0dc3cf76c",
+          "size": 558
+        },
+        "home_output": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+        "main_memory_bytes": 1073741824,
+        "native_memory_bytes": 2147483648,
+        "controller_disk_bytes": 4194304,
+        "home_disk_bytes": 536870912,
+        "minimum_base_free_bytes": 8589934592,
+        "minimum_home_free_bytes": 34359738368,
+        "native_wall_seconds": 900,
+        "expected_test": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+        "expected_source_scope": "Original frozen b977/0d SDK and full unchanged existing fixture plus the declared compiled diagnostic TU; not a new whole SDK or scientific classifier.",
+        "new_scientific_Train": false,
+        "worker_sha256": "4e8e5f8ef71e47147674e63659278c448da0cdd80c7984c61485b2bc7214dcf0",
+        "prior_preparation": {
+          "job": "m40-h1-mixed-inhibition-baseline-native-20261203-r3",
+          "runtime_defect_reproduced": false,
+          "reason": "Legacy stopped dataset retained MaxSpikesPerFeature1/default0 instead of the declared M2 target",
+          "corrected_fixture": "Use production AssignNativeTarget with standard dataset setters before the first probe; preserve the observed neuron and its20M/43M inhibitory weights"
+        }
+      },
+      "dispatch": {
+        "control_commit": "f7760df61979e1ceeb377ef7d7e50e5dd4939a69",
+        "request_sha256": "7e66290d4be6690c3c1ffafc180e173060632a3ca6afc1a06a07ed386a1604e8",
+        "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r4",
+        "state": "MainPID=905329\nActiveState=active\nSubState=running\nInvocationID=59d625b489774e6f8b7fda1e48bd5915\n"
+      },
+      "state": "dispatched",
+      "runtime_defect_reproduced": false
+    }
+  ],
+  "accepted_actual_readback": {
+    "UTC": "2026-12-03T04:01:57.339704+00:00",
+    "owner.json": {
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "pid": 905329,
+      "start_ticks": "534566088",
+      "unit": "timelearner-m40-h1-mixed-inhibition-baseline-native-20261203-r4"
+    },
+    "process-result.json": {
+      "all_processes_closed": true,
+      "execution": "process_error",
+      "kind": "timelearner_process_result",
+      "mapping_error": null,
+      "model_time": null,
+      "operational_diagnostics": {
+        "contained_streams_match": true,
+        "error_records": 0,
+        "examples": [
+          {
+            "chunk": 1,
+            "excerpt": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/run",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          },
+          {
+            "chunk": 2,
+            "excerpt": "PulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native.test-events-log",
+            "severity": "unclassified",
+            "stream": "stderr.log"
+          }
+        ],
+        "kind": "timelearner_operational_diagnostics",
+        "policy": "owned-streams-v1",
+        "reasons": [],
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "status": "needs_review",
+        "streams": [
+          {
+            "bytes": 1004,
+            "path": "stdout.log",
+            "sha256": "94a148b5830fc40f4f03b7d6cda4e95c964cc5134e02195ad3819247bc7aadb5"
+          },
+          {
+            "bytes": 432,
+            "path": "stderr.log",
+            "sha256": "9363f82bb4e47f203ae12d2572723479edbcbd07b60fb58fac972f1920817905"
+          }
+        ],
+        "unclassified_stderr_chunks": 2,
+        "warning_records": 0
+      },
+      "ownership_scope": "bound_cgroup",
+      "reason": "nonzero_exit_or_missing_terminal_status",
+      "returncode": 1,
+      "runtime_fingerprint": "dcd20b774b631c203dae0f96ff9a1fa9e20586a51474699f05dc5ba5e784eac5",
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 2,
+      "scientific_verdict": null,
+      "wall_seconds": 7.8582549979910254
+    },
+    "terminal.json": {
+      "actual_values": {
+        "nextseg_after": 43000000,
+        "nextseg_before": 20000000,
+        "required_nextseg_after": 20000000,
+        "required_segei_after": 21500000,
+        "segei_after": 21500000,
+        "segei_before": 43000000,
+        "tip_after": 43000000,
+        "tip_before": 86000000
+      },
+      "actual_values_file": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native/Branch_2000_N1_h1_branch_fixed_nextseg_actual_resistances.json",
+        "sha256": "a18be39317afea801618ae8f69c814337d677145a9e7259376c740d1dd7db1ae",
+        "size": 258
+      },
+      "control_execution": "completed",
+      "junit_errors": 0,
+      "junit_failures": 1,
+      "native_process_execution": "process_error",
+      "native_returncode": 1,
+      "new_scientific_Train": false,
+      "runtime_defect_reproduced": true,
+      "scientific_verdict": null,
+      "test_case": "NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI",
+      "unchanged_original_SDK": true
+    },
+    "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+    "main_kernel": "",
+    "process/stdout.log": {
+      "bytes": 1004,
+      "tail": "Note: Google Test filter = NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n[==========] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from NativeInhibitionOwnershipRegression\n[ RUN      ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r6/regression.cpp:60: Failure\nExpected equality of these values:\n  nextAfter\n    Which is: 43000000\n  20.e6\n    Which is: 20000000\n\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI (6825 ms)\n[----------] 1 test from NativeInhibitionOwnershipRegression (6825 ms total)\n\n[----------] Global test environment tear-down\n[==========] 1 test from 1 test suite ran. (6825 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 1 test, listed below:\n[  FAILED  ] NativeInhibitionOwnershipRegression.BranchFixedNextSegWithFollowingSegEI\n\n 1 FAILED TEST\n"
+    },
+    "process/stderr.log": {
+      "bytes": 432,
+      "tail": "PulseLibTestRuntime executable=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/runtime/Test_PulseLib_StorageComponents ini=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/runtime/NeuroModelerConsole.ini\nPulseLibTestRuntime work_directory=/home/user/TimeLearnerCadenceOutputs/m40-h1-mixed-inhibition-baseline-native-20261203-r4/native.test-events-log\n"
+    },
+    "native/junit.xml": {
+      "bytes": 1210,
+      "tail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites tests=\"1\" failures=\"1\" disabled=\"0\" errors=\"0\" time=\"6.825\" timestamp=\"2026-12-03T07:01:05.957\" name=\"AllTests\">\n  <testsuite name=\"NativeInhibitionOwnershipRegression\" tests=\"1\" failures=\"1\" disabled=\"0\" skipped=\"0\" errors=\"0\" time=\"6.825\" timestamp=\"2026-12-03T07:01:05.957\">\n    <testcase name=\"BranchFixedNextSegWithFollowingSegEI\" file=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r6/regression.cpp\" line=\"16\" status=\"run\" result=\"completed\" time=\"6.825\" timestamp=\"2026-12-03T07:01:05.957\" classname=\"NativeInhibitionOwnershipRegression\">\n      <failure message=\"/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r6/regression.cpp:60&#x0A;Expected equality of these values:&#x0A;  nextAfter&#x0A;    Which is: 43000000&#x0A;  20.e6&#x0A;    Which is: 20000000&#x0A;\" type=\"\"><![CDATA[/media/user/Data/TimeLearnerRefactor/requests/m40-h1-mixed-inhibition-baseline-build-20261203-r6/regression.cpp:60\nExpected equality of these values:\n  nextAfter\n    Which is: 43000000\n  20.e6\n    Which is: 20000000\n]]></failure>\n    </testcase>\n  </testsuite>\n</testsuites>\n"
+    }
+  }
+}

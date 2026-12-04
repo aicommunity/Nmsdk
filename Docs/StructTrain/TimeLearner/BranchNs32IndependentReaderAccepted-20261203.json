@@ -1,0 +1,89 @@
+{
+  "kind": "timelearner_Branch_Ns_32_independent_readback_acceptance",
+  "schema_version": 1,
+  "reader_terminal": {
+    "actual_job_limits": {
+      "flags": 8744,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 284078080
+    },
+    "complete_observations": 256,
+    "execution": "completed",
+    "figures_rendered": false,
+    "independent_reader": {
+      "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-branch-ns32-independent-reader-20261203\\independent-reader.json",
+      "sha256": "066608c1f9cbb1b247922f08be8cd4891a65e6c45d3be4bda8747781ad374e1c",
+      "size": 263471
+    },
+    "manual_visual_QA_complete": false,
+    "model_and_threshold_unchanged": true,
+    "new_Native_calls": 0,
+    "original_training_outcome_unchanged": true,
+    "prepared_catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1569,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/8e/8edb2ae19c146967dacdd49785147e727856f5a94ac1e0b790df376c667a2121",
+      "schema_version": 1,
+      "sha256": "8edb2ae19c146967dacdd49785147e727856f5a94ac1e0b790df376c667a2121"
+    },
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "original_conditions": 32,
+  "complete_observations": 256,
+  "all_original_counts_match": true,
+  "actual_spike_times_rechecked": true,
+  "original_training_outcome": "budget_exhausted",
+  "prepared_primary_catalogue": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-BranchNs-quarter-closed32-independent-reader-prepared-20261203.json",
+    "sha256": "8edb2ae19c146967dacdd49785147e727856f5a94ac1e0b790df376c667a2121",
+    "size": 1569
+  },
+  "prepared_primary": {
+    "figures_rendered": false,
+    "kind": "timelearner_prepared_scientific_gallery_primary",
+    "manual_visual_QA_complete": false,
+    "model_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 47553,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/cc/cc6d8f94c7ee3ce08a1b55926966325e02e1c332511947b5858619d9aa3f8178",
+        "schema_version": 1,
+        "sha256": "cc6d8f94c7ee3ce08a1b55926966325e02e1c332511947b5858619d9aa3f8178"
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5339340,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/dd/ddd7c391a9ff14c77dd4cd586826c8f15ba951c43ef672a3600bde83c84d636a",
+        "schema_version": 1,
+        "sha256": "ddd7c391a9ff14c77dd4cd586826c8f15ba951c43ef672a3600bde83c84d636a"
+      }
+    },
+    "observations": 256,
+    "original_training_outcome": "budget_exhausted",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1354,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6b/6be0e4a0dc64851ee3530c444ee682dc0ccd5d35acd30b87cd6966fba08ff108",
+      "schema_version": 1,
+      "sha256": "6be0e4a0dc64851ee3530c444ee682dc0ccd5d35acd30b87cd6966fba08ff108"
+    },
+    "threshold": 0.035582060398696325
+  },
+  "prepared_expanded_bytes": 257454525,
+  "prepared_members": 291,
+  "new_Native_calls": 0,
+  "figures_rendered": true,
+  "manual_visual_QA_complete": false,
+  "scientific_verdict": null,
+  "gallery_publication": "BranchNs32ScientificGallery-20261203.json"
+}

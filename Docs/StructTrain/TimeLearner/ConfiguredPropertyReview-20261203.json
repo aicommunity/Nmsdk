@@ -1,0 +1,233 @@
+{
+  "kind": "timelearner_bounded_configured_property_source_review",
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "source_commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+  "sources": [
+    {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearner.h",
+      "blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1"
+    },
+    {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "blob": "9669f11d38619d1122ff45bfc6148c2963545764",
+      "sha256": "bf0dd1c604f4680e5c1890e447912b5177399caab4fb610d24b12beb6e116706"
+    },
+    {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearnerBranch.h",
+      "blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d"
+    },
+    {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "blob": "ed1c3f56b1e077e33b02a6fd2b3908fc1d05f876",
+      "sha256": "1c52d2c4d38d1547910805513df26b4ed3fbe51775858c6102b37a7ec99b02bd"
+    },
+    {
+      "commit": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "path": "Core/TimeLearner/ConfiguredNativeTraining.cpp",
+      "blob": "83e938a770a076a3f5fae62cb810d36768336346",
+      "sha256": "78f940706d7d2d594142775f8f1eae71733c2283ce3fb3d529d05c82504bf080"
+    }
+  ],
+  "properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ControllerVersion",
+      "type": "int",
+      "flags": "ptPubParameter",
+      "declaration_line": 58,
+      "registration_line": 2423,
+      "registered_name": "ControllerVersion",
+      "setter": "SetControllerVersion",
+      "setter_line": 2597,
+      "setter_source_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "default_mentions": [
+        {
+          "line": 3820,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ControllerConfiguration",
+      "type": "std::string",
+      "flags": "ptPubParameter",
+      "declaration_line": 59,
+      "registration_line": 2424,
+      "registered_name": "ControllerConfiguration",
+      "setter": "SetControllerConfiguration",
+      "setter_line": 2603,
+      "setter_source_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "default_mentions": [
+        {
+          "line": 3820,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ConfiguredModelInitialized",
+      "type": "bool",
+      "flags": "ptPubParameter | ptPubState",
+      "declaration_line": 60,
+      "registration_line": 2425,
+      "registered_name": "ConfiguredModelInitialized",
+      "setter": null,
+      "setter_line": null,
+      "setter_source_sha256": null,
+      "default_mentions": [
+        {
+          "line": 3820,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ControllerVersion",
+      "type": "int",
+      "flags": "ptPubParameter",
+      "declaration_line": 58,
+      "registration_line": 3173,
+      "registered_name": "ControllerVersion",
+      "setter": "SetControllerVersion",
+      "setter_line": 3360,
+      "setter_source_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ControllerConfiguration",
+      "type": "std::string",
+      "flags": "ptPubParameter",
+      "declaration_line": 59,
+      "registration_line": 3174,
+      "registered_name": "ControllerConfiguration",
+      "setter": "SetControllerConfiguration",
+      "setter_line": 3366,
+      "setter_source_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ConfiguredModelInitialized",
+      "type": "bool",
+      "flags": "ptPubParameter | ptPubState",
+      "declaration_line": 60,
+      "registration_line": 3175,
+      "registered_name": "ConfiguredModelInitialized",
+      "setter": null,
+      "setter_line": null,
+      "setter_source_sha256": null,
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    }
+  ],
+  "selected_methods": [
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetControllerVersion",
+      "line": 2597,
+      "body": "{\n if(value!=1 && value!=2)return false;\n if(NativeTrainingOwned && value!=ControllerVersion.GetData())return false;\n Ready=false;return true;\n}",
+      "body_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetControllerConfiguration",
+      "line": 2603,
+      "body": "{\n if(ConfiguredModelInitialized.GetData() && NativeModelDeclaration && value!=ControllerConfiguration.GetData())return false;\n if(TimeLearner::NativeTrainingIsActive(NativeTrainingControl))return false;\n Ready=false;return true;\n}",
+      "body_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetDelay",
+      "line": 2890,
+      "body": "{\n if(!std::isfinite(value))return false;\n if(NativeTrainingOwned || NativeModelDeclaration || NativeRecognition || NativeProbeControl.OwnsControl())\n  return value==Delay.GetData();\n if(Dataset)\n {\n  const double effective=EffectiveDatasetDelaySec(value);\n  if(!std::isfinite(effective))return false;\n  // Connected properties belong to their source. Do not write through them.\n  if(Dataset->Delay.IsConnected() || Dataset->Delay.UsesExternalDataSource())\n   return Dataset->Delay.GetData()==effective;\n  Dataset->Delay=effective;\n }\n return true;\n}",
+      "body_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "ABuild",
+      "line": 3998,
+      "body": "{\n if(NativeRecognition)\n {\n  try{TimeLearner::CheckNativeRecognitionHold(*this,*NativeRecognition,true);CapApplyPending=false;}\n  catch(const std::exception& error){NativeEditFailure=error.what();}\n  return true;\n }\n if(ConfiguredModelInitialized.GetData() && !NativeModelDeclaration)\n {\n  NativeTrainingOwned=true;NativeEditFailure=\"configured_trained_model_requires_explicit_state_import\";\n  NativeTrainingControl.FailConfiguration(NativeEditFailure);return true;\n }\n\n if(ControllerVersion.GetData()==2)\n {\n  try\n  {\n   if(NativeConfiguredPlan && NativeConfiguredText!=ControllerConfiguration.GetData())\n    throw std::invalid_argument(\"configured_native_declaration_changed\");\n   NativeConfiguredPlan=TimeLearner::PrepareConfiguredNativeOwner(*this,false,bool(NativeModelDeclaration));\n   NativeConfiguredText=ControllerConfiguration.GetData();ValidateNativeModelDeclaration();CapApplyPending=false;NativeEditFailure.clear();\n  }\n  catch(const std::exception& error)\n  {NativeTrainingOwned=true;NativeEditFailure=error.what();NativeTrainingControl.FailConfiguration(error.what());}\n  return true;\n }\n\n if(NativeTrainingOwned)\n {\n  try{ValidateNativeModelDeclaration();CapApplyPending=false;}\n  catch(const std::exception& error){NativeEditFailure=error.what();NativeTrainingControl.FailConfiguration(error.what());}\n  return true;\n }\n bool res(true);\n CapApplyPending = true;\n if(StructureBuildMode == 1)\n {\n  res = BuildStructure();\n  if(!res)\n   return false;\n }\n TimeLearner::InitializeLegacyReadouts(*this,NativeEditFailure);\n if(!NativeEditFailure.empty())return true;\n if(IsParametricNormalization())\n {\n  if(Neuron && !UpdateResistanceBoundsFromMembranes())\n   return false;\n }\n else\n {\n  ResistanceMin.SetDataDirect(0.0);\n  ResistanceMinRatio.SetDataDirect(0.0);\n  ResistanceMinByInput.SetDataDirect(std::vector<double>());\n  ResistanceMaxByInput.SetDataDirect(std::vector<double>());\n  ResistanceMinRatioByInput.SetDataDirect(std::vector<double>());\n  ResistanceMax.SetDataDirect(0.0);\n }\n // TipR-only Train left silent FixedLTZ: hold Dataset until inference mid runs\n // (parity with NNeuronTimeLearnerBranch::ABuild).\n if(!IsNeedToTrain.GetData()\n    && EnablePostTrainTuning.GetData()\n    && EnablePostTrainMidThreshold.GetData()\n    && FixedLTZThreshold.GetData() >= 0.9\n    && Dataset)\n  Dataset->StateGeneration = 0;\n return true;\n}",
+      "body_sha256": "9323f570c1c8a354cb27f0fccdb286905a899431f017b39c8df10dd2e1e51944"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetControllerVersion",
+      "line": 3360,
+      "body": "{\n if(value!=1 && value!=2)return false;\n if(NativeTrainingOwned && value!=ControllerVersion.GetData())return false;\n Ready=false;return true;\n}",
+      "body_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetControllerConfiguration",
+      "line": 3366,
+      "body": "{\n if(ConfiguredModelInitialized.GetData() && NativeModelDeclaration && value!=ControllerConfiguration.GetData())return false;\n if(TimeLearner::NativeTrainingIsActive(NativeTrainingControl))return false;\n Ready=false;return true;\n}",
+      "body_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetDelay",
+      "line": 3662,
+      "body": "{\n if(!std::isfinite(value))return false;\n if(NativeTrainingOwned || NativeModelDeclaration || NativeRecognition || NativeProbeControl.OwnsControl())\n  return value==Delay.GetData();\n if(Dataset)\n {\n  const double effective=EffectiveDatasetDelaySec(value);\n  if(!std::isfinite(effective))return false;\n  // Connected properties belong to their source. Do not write through them.\n  if(Dataset->Delay.IsConnected() || Dataset->Delay.UsesExternalDataSource())\n   return Dataset->Delay.GetData()==effective;\n  Dataset->Delay=effective;\n }\n return true;\n}",
+      "body_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "ABuild",
+      "line": 4737,
+      "body": "{\n if(NativeRecognition)\n {\n  try{TimeLearner::CheckNativeRecognitionHold(*this,*NativeRecognition,true);CapApplyPending=false;}\n  catch(const std::exception& error){NativeEditFailure=error.what();}\n  return true;\n }\n if(ConfiguredModelInitialized.GetData() && !NativeModelDeclaration)\n {\n  NativeTrainingOwned=true;NativeEditFailure=\"configured_trained_model_requires_explicit_state_import\";\n  NativeTrainingControl.FailConfiguration(NativeEditFailure);return true;\n }\n\n if(ControllerVersion.GetData()==2)\n {\n  try\n  {\n   if(NativeConfiguredPlan && NativeConfiguredText!=ControllerConfiguration.GetData())\n    throw std::invalid_argument(\"configured_native_declaration_changed\");\n   NativeConfiguredPlan=TimeLearner::PrepareConfiguredNativeOwner(*this,true,bool(NativeModelDeclaration));\n   NativeConfiguredText=ControllerConfiguration.GetData();ValidateNativeModelDeclaration();CapApplyPending=false;NativeEditFailure.clear();\n  }\n  catch(const std::exception& error)\n  {NativeTrainingOwned=true;NativeEditFailure=error.what();NativeTrainingControl.FailConfiguration(error.what());}\n  return true;\n }\n\n if(NativeTrainingOwned)\n {\n  try{ValidateNativeModelDeclaration();CapApplyPending=false;}\n  catch(const std::exception& error){NativeEditFailure=error.what();NativeTrainingControl.FailConfiguration(error.what());}\n  return true;\n }\n bool res(true);\n CapApplyPending = true;\n if(StructureBuildMode == 1)\n {\n  res = BuildStructure();\n  if(!res)\n  {\n   AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_structure_failed\");\n   return false;\n  }\n }\n TimeLearner::InitializeLegacyReadouts(*this,NativeEditFailure);\n if(!NativeEditFailure.empty())return true;\n if(IsParametricNormalization())\n {\n  if(Neuron && !UpdateResistanceBoundsFromMembranes())\n  {\n   AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_bounds_failed\");\n   return false;\n  }\n }\n else\n {\n  ResistanceMin.SetDataDirect(0.0);\n  ResistanceMinRatio.SetDataDirect(0.0);\n  ResistanceMinByInput.SetDataDirect(std::vector<double>());\n  ResistanceMaxByInput.SetDataDirect(std::vector<double>());\n  ResistanceMinRatioByInput.SetDataDirect(std::vector<double>());\n  ResistanceMax.SetDataDirect(0.0);\n }\n // TipR-only Train left silent FixedLTZ: hold Dataset until inference mid runs.\n if(!IsNeedToTrain.GetData()\n    && EnablePostTrainTuning.GetData()\n    && EnablePostTrainMidThreshold.GetData()\n    && FixedLTZThreshold.GetData() >= 0.9\n    && Dataset)\n  Dataset->StateGeneration = 0;\n AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_complete\");\n return true;\n}",
+      "body_sha256": "3f3ce7d4b80e92447b426d548baf284834924ad7bc8a2cb7a54c8172b338785a"
+    }
+  ],
+  "decoder": {
+    "line": 326,
+    "body": "ConfiguredNativeTraining DecodeConfiguredNativeTraining(const QJsonObject& o)\n{\n    const int schema=Int(o[\"schema_version\"]);auto fields=o;\n    if(schema==9) {\n        const int base=Int(o.value(\"terminal_base_schema_version\"));\n        Require(base>=1 && base<=8,\"terminal_configuration_base_schema\");\n        const auto policy=DecodeNativeTerminalSelectionPolicy(Object(o.value(\"terminal_selection\")));\n        fields.remove(\"terminal_base_schema_version\");fields.remove(\"terminal_selection\");fields[\"schema_version\"]=base;\n        auto c=DecodeConfiguredNativeTraining(fields);Require(!c.terminalSelection,\"recursive_terminal_configuration\");\n        c.terminalSelection=policy;MakeConfiguredNativeTrainingPlan(c);return c;\n    }\n    if(schema==8) {\n        Require(Text(o[\"invalid_measurement_recovery\"])==\"advance_rejected_candidate_window\",\n            \"unsupported_candidate_window_recovery_envelope\");\n        fields.remove(\"invalid_measurement_recovery\");fields[\"schema_version\"]=7;\n        auto c=DecodeConfiguredNativeTraining(fields);\n        c.search.invalidMeasurementRecovery=InvalidMeasurementRecovery::AdvanceRejectedCandidateWindow;\n        MakeConfiguredNativeTrainingPlan(c);return c;\n    }\n    if(schema==7) {\n        const int base=Int(o[\"base_schema_version\"]);Require(base>=1 && base<=4,\"candidate_window_base_schema_unsupported\");\n        fields.remove(\"base_schema_version\");fields.remove(\"composite_measurement\");fields[\"schema_version\"]=base;\n        auto c=DecodeConfiguredNativeTraining(fields);const auto policy=DecodeCandidateWindowNativePolicy(Object(o[\"composite_measurement\"]));\n        c.composite=policy.first;c.candidateWindowPolicy=policy.second;MakeConfiguredNativeTrainingPlan(c);return c;\n    }\n    if(schema==6) {\n        const int base=Int(o[\"base_schema_version\"]);Require(base>=1 && base<=4,\"composite_base_schema_unsupported\");\n        fields.remove(\"base_schema_version\");fields.remove(\"composite_measurement\");fields[\"schema_version\"]=base;\n        auto c=DecodeConfiguredNativeTraining(fields);c.composite=DecodeNativeCompositeTrainingPolicy(Object(o[\"composite_measurement\"]));\n        MakeConfiguredNativeTrainingPlan(c);return c;\n    }\n    if(schema==5)\n    {\n        const int base=Int(o[\"base_schema_version\"]);\n        Require(base>=1 && base<=4 &&\n            Text(o[\"invalid_measurement_recovery\"])==\"advance_unassigned_burst\",\n            \"unsupported_native_candidate_recovery_envelope\");\n        // Re-enter only a strictly older flat codec. Unknown fields and all\n        // original validation still run there; nested envelopes are forbidden.\n        fields.remove(\"base_schema_version\");fields.remove(\"invalid_measurement_recovery\");\n        fields[\"schema_version\"]=base;\n        auto c=DecodeConfiguredNativeTraining(fields);\n        c.search.invalidMeasurementRecovery=InvalidMeasurementRecovery::AdvanceUnassignedBurst;\n        MakeConfiguredNativeTrainingPlan(c);return c;\n    }\n    if(schema==3 || schema==4)fields.remove(\"capacitance_history\");\n    if(schema==4)fields.remove(\"capacitance_search\");\n    Keys(fields,{\"kind\",\"schema_version\",\"model\",\"stimulus_profile\",\"run_id\",\"protocol_revision\",\"sample_id\",\"duration\",\"maximum_sample_gap\",\"minimum_amplitude\",\n        \"maximum_samples\",\"record_spikes\",\"peak_selection\",\"windows\",\"search\",\"maximum_reference_probes\",\"maximum_invalid_reference_probes\",\n        \"maximum_model_seconds\",\"maximum_wall_seconds\"});\n    Require(Text(o[\"kind\"])==\"timelearner_native_cold_configuration\" && (schema==1 || schema==2 || schema==3 || schema==4),\"unsupported_native_configuration_schema\");\n    ConfiguredNativeTraining c;c.model=DecodeNativeModelSpec(Object(o[\"model\"]));c.runId=Text(o[\"run_id\"]);\n    if(schema==3 || schema==4)\n    {\n        const auto history=Object(o[\"capacitance_history\"]);Keys(history,{\"record\",\"maximum_relative_change\"});\n        Require(Boolean(history[\"record\"]),\"configured_capacitance_history_requires_recording\");\n        c.recordCapacitanceHistory=true;c.capacitanceMaximumRelativeChange=Number(history[\"maximum_relative_change\"]);\n    }\n    if(schema==4)c.search.capacitanceSearch=DecodeCapacitanceSearchPolicy(Object(o[\"capacitance_search\"]));\n    const auto source=Object(o[\"stimulus_profile\"]);Keys(source,{\"generator_class\",\"amplitude\",\"pulse_length\",\"frequency_hz\",\n        \"frequency_deviation\",\"use_transit_signal\",\"use_pattern_output\"});\n    c.stimulusProfile={Text(source[\"generator_class\"]),Number(source[\"amplitude\"]),Number(source[\"pulse_length\"]),Number(source[\"frequency_hz\"]),\n        Number(source[\"frequency_deviation\"]),Boolean(source[\"use_transit_signal\"]),Boolean(source[\"use_pattern_output\"])};\n    c.protocolRevision=Text(o[\"protocol_revision\"]);c.sampleId=Text(o[\"sample_id\"]);c.duration=Number(o[\"duration\"]);\n    c.maximumSampleGap=Number(o[\"maximum_sample_gap\"]);c.minimumAmplitude=Number(o[\"minimum_amplitude\"]);\n    c.maximumSamples=Count(o[\"maximum_samples\"]);c.recordSpikes=Boolean(o[\"record_spikes\"]);\n    const auto selection=Text(o[\"peak_selection\"]);Require(selection==\"isolated_window\" || selection==\"assigned_burst_wave\",\"invalid_native_configuration_selection\");\n    c.peakSelection=selection==\"isolated_window\"?PeakSelectionPolicy::IsolatedWindow:PeakSelectionPolicy::AssignedBurstWave;\n    for(const auto& v:Array(o[\"windows\"]))\n    {const auto w=Object(v);Keys(w,{\"begin\",\"end\"});c.windows.emplace_back(Number(w[\"begin\"]),Number(w[\"end\"]));}\n    auto s=Object(o[\"search\"]);\n    TakeInputTraversalDeclaration(s,c.search);\n    if(s.contains(\"maximum_n0_length_proposals\"))\n    {\n        c.search.maximumN0LengthProposals=Count(s[\"maximum_n0_length_proposals\"]);\n        Require(c.search.maximumN0LengthProposals>0,\"zero_n0_length_proposal_budget_must_be_omitted\");\n        s.remove(\"maximum_n0_length_proposals\");\n    }\n    if(schema==2 || schema==3 || schema==4)\n    {\n        c.search.n0CandidateRepeats=Count(s[\"n0_candidate_repeats\"],128);\n        Require(schema>=3 || (c.search.n0CandidateRepeats>=2 && c.model.normalization==Normalization::SynapseCount),\"invalid_n0_candidate_repeats\");\n        s.remove(\"n0_candidate_repeats\");\n    }\n    Keys(s,{\"maximum_probes\",\"maximum_edits\",\"maximum_candidates_per_input\",\"maximum_sweeps\",\n        \"maximum_invalid_observations\",\"resistance_subdivision_depth\",\"bounds\",\"tolerances\"});\n    c.search.normalization=c.model.normalization;c.search.runId=c.runId;\n    c.search.maximumProbes=Count(s[\"maximum_probes\"]);c.search.maximumEdits=Count(s[\"maximum_edits\"]);\n    c.search.maximumCandidatesPerInput=Count(s[\"maximum_candidates_per_input\"]);c.search.maximumSweeps=Count(s[\"maximum_sweeps\"]);\n    c.search.maximumInvalidObservations=Count(s[\"maximum_invalid_observations\"]);c.search.resistanceSubdivisionDepth=unsigned(Count(s[\"resistance_subdivision_depth\"],20));\n    const auto t=Object(s[\"tolerances\"]);Keys(t,{\"amplitude_absolute\",\"amplitude_relative\",\"sync\"});\n    c.search.tolerances={Number(t[\"amplitude_absolute\"]),Number(t[\"amplitude_relative\"]),Number(t[\"sync\"])};\n    for(const auto& v:Array(s[\"bounds\"]))\n    {const auto b=Object(v);Keys(b,{\"minimum_length\",\"maximum_length\",\"minimum_synapses\",\"maximum_synapses\",\"minimum_resistance\",\"maximum_resistance\"});\n     c.search.bounds.push_back({Int(b[\"minimum_length\"]),Int(b[\"maximum_length\"]),Int(b[\"minimum_synapses\"]),Int(b[\"maximum_synapses\"]),Number(b[\"minimum_resistance\"]),Number(b[\"maximum_resistance\"])});}\n    c.maximumReferenceProbes=Count(o[\"maximum_reference_probes\"]);c.maximumInvalidReferenceProbes=Count(o[\"maximum_invalid_reference_probes\"]);\n    c.maximumModelSeconds=Number(o[\"maximum_model_seconds\"]);c.maximumWallSeconds=Number(o[\"maximum_wall_seconds\"]);\n    MakeConfiguredNativeTrainingPlan(c);return c;\n}\n",
+    "sha256": "a6e7abdac5851d555b9d72ec5555ce4adc43d4ce5818fa3e7754074483a591a4"
+  },
+  "scope": {
+    "current_declarations": 217,
+    "configured_records_reviewed": 6,
+    "additional_delay_setters": 2,
+    "new_Native_calls": 0,
+    "new_runtime_acceptance": false,
+    "all_property_matrix_complete": false
+  },
+  "existing_acceptance": [
+    "ReviewedContractCoverage-20261202.json",
+    "FiniteRemainingNativeChecks-20261202.json",
+    "PropertySourceRefresh-20261201.json",
+    "DelayOwnershipBaseline-20261123.ru.md",
+    "ActiveDelayOwnership-20261126.ru.md"
+  ],
+  "interpretation": [
+    "ControllerVersion, cold codec schema and model schema are distinct version axes",
+    "Active Train rejects ControllerConfiguration assignments; accepted same-value assignment still sets Ready=false",
+    "ConfiguredModelInitialized is a persisted ownership marker, not training convergence evidence",
+    "Declared C search and typed target invalidation supersede old blanket unsupported statements; accepted cold declaration remains immutable",
+    "Legacy Delay uses incoming candidate and preserves connected/external ownership; fixed defect not reopened"
+  ]
+}

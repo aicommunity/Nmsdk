@@ -1,0 +1,131 @@
+{
+  "UTC": "2026-12-02T01:05:23.121002+00:00",
+  "corpus": {
+    "expected_manifest_blob_sha1": "7aa8d027a491a3704d76485c993a966d716c59b0",
+    "expected_moved_records": 4,
+    "expected_retired_records": 358,
+    "expected_source_records": 362,
+    "historical_scripts_materialized_or_executed": false,
+    "kind": "timelearner_script_migration_cli_controls",
+    "last_blob_sha1": "be634953c9c194aa8ff013b6c23b0780a60d068c",
+    "last_retired_path": "Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/verify_pattern_span.py",
+    "last_retired_repository": "Bin",
+    "negative_commit_sha1": "23e1c1eba2da3cc8ee9d9524f0aad7b23644f8f5",
+    "negative_tree_sha1": "15f4bc9b7c37a8310ab3dd7d7260a3216414ab4c",
+    "packets": {
+      "Bin": {
+        "historical_maximum_object_bytes": 29407,
+        "historical_objects": 266,
+        "historical_uncompressed_object_bytes": 687164,
+        "new_target_objects": 3002,
+        "no_history_reachability_walk": true,
+        "packets": [
+          {
+            "bytes": 195847,
+            "path": "Bin-historical-metadata.pack",
+            "sha256": "bb72ce3efc1577a786b42af0b6abc40fd997c37280e62ea330781d58425c935d"
+          },
+          {
+            "bytes": 505379,
+            "path": "Bin-target-metadata.pack",
+            "sha256": "786dd1cd1e8546abcc2297335ea09d625d926a367912208cc9723b58a6ed2033"
+          }
+        ],
+        "target": "e0036af9665e0b5250a1ef0f0944a3adca61156f"
+      },
+      "PulseLib": {
+        "historical_maximum_object_bytes": 9926,
+        "historical_objects": 16,
+        "historical_uncompressed_object_bytes": 36481,
+        "new_target_objects": 15,
+        "no_history_reachability_walk": true,
+        "packets": [
+          {
+            "bytes": 21439,
+            "path": "PulseLib-historical-metadata.pack",
+            "sha256": "90d71cab160a69c7b72144bf0d6eabf07aa4056f2f69443bef036663126122fc"
+          },
+          {
+            "bytes": 22322,
+            "path": "PulseLib-target-metadata.pack",
+            "sha256": "0d19cc9d45ce53c2fb58a704a7b9e5c97f93333062d78b80d63456fd71ca148c"
+          }
+        ],
+        "target": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f"
+      },
+      "root": {
+        "historical_maximum_object_bytes": 465155,
+        "historical_objects": 6305,
+        "historical_uncompressed_object_bytes": 11818192,
+        "new_target_objects": 6300,
+        "no_history_reachability_walk": true,
+        "packets": [
+          {
+            "bytes": 3141808,
+            "path": "root-historical-metadata.pack",
+            "sha256": "139ca632ce7f945ed2bd4195502cfc53f59e93b5d98ae708a0dc83f67c36c2cb"
+          },
+          {
+            "bytes": 3077455,
+            "path": "root-target-metadata.pack",
+            "sha256": "a720ec9e88c11b50c4c849a3b7bf3dd3a9c6aac4b976e2ef529e3022a350a1aa"
+          }
+        ],
+        "target": "3fa677c5f63f710c19d5c19abfcf536954e1561d"
+      }
+    },
+    "repository_fixtures": {
+      "Bin": "TIMELEARNER_MIGRATION_BIN_FIXTURE",
+      "PulseLib": "TIMELEARNER_MIGRATION_PULSELIB_FIXTURE",
+      "root": "TIMELEARNER_MIGRATION_ROOT_FIXTURE"
+    },
+    "restored_path_negative_revision": "23e1c1eba2da3cc8ee9d9524f0aad7b23644f8f5",
+    "revision_map_sources": [
+      {
+        "bytes": 317845,
+        "name": "RootRevisionMap-2026-10-30.json",
+        "sha256": "cb8a1893e47d9d6733aa96e6f8113035e3b59b9038482ec5b06134a2875604c3"
+      },
+      {
+        "bytes": 622824,
+        "name": "RootRevisionMap-2026-11-14.json",
+        "sha256": "e0fcc84b7578d8132ec2842be3dadeac4748de89cd63c9c4656c64ee0417ece4"
+      },
+      {
+        "bytes": 1297838,
+        "name": "structtrain-root-revision-aliases.json",
+        "sha256": "e7bfce6a261b924d1203ee45ca3c9fa4b0a9372b4a578cdb8f890872a3e1530b"
+      }
+    ],
+    "schema_version": 2,
+    "source_record_set_sha256": "2b3bec25a21a1986f586f24f993d12ce08ca16bab7c8164122c9656514b15251",
+    "target_root": "3fa677c5f63f710c19d5c19abfcf536954e1561d"
+  },
+  "historical_scripts_executed": false,
+  "kind": "timelearner_queued_production_migration_362_acceptance",
+  "launch": {
+    "control_commit": "c11da06c7eb178e02e4ed2596d71fac51379e90e",
+    "request_sha256": "cff47d94b48150f83ea136f446ea8a2ab7fac1cfc54ebe228c2bcd201090eaff",
+    "state": "MainPID=1769159\nActiveState=active\nSubState=running\nInvocationID=a718cd4ac79f45cf9aecffb191bfc832\n",
+    "unit": "timelearner-Jump12-migration362-production-cli-20261202"
+  },
+  "queued_after_real_Main_lease": true,
+  "request": {
+    "actor": "/home/user/Nmsdk-experiments/operators/migration362-cli-3fa677c5f63f-20261202",
+    "actor_commit": "3fa677c5f63f710c19d5c19abfcf536954e1561d",
+    "base": "/home/user/Nmsdk-experiments",
+    "bootstrap_actor": "/home/user/Nmsdk-experiments/operators/frozen-cadence-91d2b4f25720-20261201",
+    "expected_source_records": 362,
+    "job_id": "Jump12-migration362-production-cli-20261202",
+    "kind": "timelearner_Git_only_production_migration_CLI_acceptance",
+    "maximum_output_bytes": 268435456,
+    "maximum_wait_seconds": 86400,
+    "schema_version": 1,
+    "unit": "timelearner-Jump12-migration362-production-cli-20261202",
+    "whole_migration_attested": false,
+    "worker_sha256": "133059f4ac1596a311e6c4602ea03ce245d2e5c77019cb2a6fe7b08887bb2bf3"
+  },
+  "schema_version": 1,
+  "source_records_verified_on_server": false,
+  "whole_migration_attested": false
+}

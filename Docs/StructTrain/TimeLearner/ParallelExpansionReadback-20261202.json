@@ -1,0 +1,1388 @@
+{
+  "kind": "timelearner_parallel_expansion_snapshot",
+  "schema_version": 1,
+  "UTC": "2026-12-02T01:20:20.443449+00:00",
+  "source_root_commit": "393fa37a8f8320ad9accc39790360861259897c0",
+  "read_only": true,
+  "new_native_calls": 0,
+  "running_requests_changed": false,
+  "scientific_result": false,
+  "input_file_hashes": {
+    "fleet": {
+      "name": "tl-fleet-further-parallel-20261201-a1.json",
+      "size": 12591,
+      "sha256": "f4193f53ad568ea0f9c48d130903df5076690ed01c34d9dd29d9d96c489c90fa"
+    },
+    "resources": {
+      "name": "tl-parallel-increase-resources-20261202-a2.json",
+      "size": 33641,
+      "sha256": "d45c12a2bebe7cfeeb03cf899bbbb9435f747cb906afb599b850d3deb51be3c6"
+    },
+    "native_checks": {
+      "name": "tl-parallel-increase-Jump12-jobs-20261202.json",
+      "size": 4510,
+      "sha256": "d366e7f3df9a1f83640f855f725303fd66f86ecb0314ce121554ae58323247ee"
+    }
+  },
+  "observations": {
+    "fleet": {
+      "kind": "timelearner_fleet_load",
+      "schema_version": 1,
+      "UTC": "2026-12-02T01:15:37.129114+00:00",
+      "workers": [
+        {
+          "name": "Elder",
+          "address": "10.245.1.11",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 17179869184,
+          "disk_floor_satisfied": false,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:34.602019+00:00",
+            "cpu": {
+              "logical_cpus": 8,
+              "busy_percent": 20.78239608801956,
+              "used_logical_cores": 1.662591687041565,
+              "sample_seconds": 1.0011550951749086,
+              "load_average": [
+                1.64404296875,
+                1.86328125,
+                1.876953125
+              ]
+            },
+            "memory": {
+              "total_bytes": 33520996352,
+              "available_bytes": 25078411264
+            },
+            "disk": {
+              "path": "/home/user/timelearner-refactor",
+              "free_bytes": 2202071040,
+              "total_bytes": 502390513664
+            },
+            "recognized_processes": [
+              {
+                "pid": 342762,
+                "name": "NeuroModelerConsole",
+                "executable": "/home/user/timelearner-refactor/runtime-ported-Jump12-Pulse0d-20261130/NeuroModelerConsole",
+                "role": "native",
+                "start_identity": "571120306",
+                "cpu_seconds": 33425.56,
+                "resident_bytes": 4312170496,
+                "single_core_percent": 105.87770117800603
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "/home/user/timelearner-refactor/readbacks/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+                "pid": 342180,
+                "progress": {
+                  "calculation_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-ClassicNs-quarter-length8-pair-20261201-r2",
+                  "completed_cases": 0,
+                  "phase": "native-cold-train",
+                  "role": "baseline"
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 2.1409999999959837
+        },
+        {
+          "name": "M40",
+          "address": "10.245.1.17",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 17179869184,
+          "disk_floor_satisfied": false,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:37.346014+00:00",
+            "cpu": {
+              "logical_cpus": 12,
+              "busy_percent": 11.346938775510203,
+              "used_logical_cores": 1.3616326530612244,
+              "sample_seconds": 1.0002155369147658,
+              "load_average": [
+                1.32763671875,
+                1.4990234375,
+                1.51416015625
+              ]
+            },
+            "memory": {
+              "total_bytes": 50436325376,
+              "available_bytes": 44423884800
+            },
+            "disk": {
+              "path": "/media/user/Data/TimeLearnerRefactor",
+              "free_bytes": 8920002560,
+              "total_bytes": 3936820731904
+            },
+            "recognized_processes": [
+              {
+                "pid": 2926221,
+                "name": "NeuroModelerConsole",
+                "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole",
+                "role": "native",
+                "start_identity": "524895093",
+                "cpu_seconds": 393.0,
+                "resident_bytes": 530366464,
+                "single_core_percent": 106.9769425198575
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "/media/user/Data/TimeLearnerRefactor/readbacks/classic-rs-tau-cquarter-cadence32-m40-20261201",
+                "pid": 571409,
+                "progress": {
+                  "phase": "short-r5-reset",
+                  "completed_cases": 26,
+                  "calculation_output": "/home/user/TimeLearnerCadenceOutputs/classic-rs-tau-cquarter-cadence32-m40-20261201"
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 6.25
+        },
+        {
+          "name": "Win14",
+          "address": "10.245.1.14",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 34359738368,
+          "disk_floor_satisfied": true,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:24.055022+00:00",
+            "cpu": {
+              "logical_cpus": 16,
+              "busy_percent": 16.154608523290385,
+              "used_logical_cores": 2.5847373637264615,
+              "sample_seconds": 1.927701300010085,
+              "load_average": null
+            },
+            "memory": {
+              "total_bytes": 32107872256,
+              "available_bytes": 17756311552
+            },
+            "disk": {
+              "path": "C:\\Projects\\TimeLearnerWorker",
+              "free_bytes": 861767049216,
+              "total_bytes": 2047237681152
+            },
+            "recognized_processes": [
+              {
+                "pid": 28260,
+                "name": "NeuroModelerConsole",
+                "executable": "C:\\Projects\\TimeLearnerWorker\\runtime-tl0d-20261130\\NeuroModelerConsole.exe",
+                "start_identity": "134406182503618244",
+                "cpu_seconds": 29471.796875,
+                "resident_bytes": 172544000,
+                "role": "native",
+                "single_core_percent": 103.75051362934374
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "C:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter-budget32-cold-win14-20261201",
+                "pid": 26388,
+                "progress": {
+                  "wall_seconds": 31.23336820001714,
+                  "phase": "train"
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 4.125
+        },
+        {
+          "name": "Win8",
+          "address": "10.245.1.8",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 34359738368,
+          "disk_floor_satisfied": true,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:33.007174+00:00",
+            "cpu": {
+              "logical_cpus": 16,
+              "busy_percent": 18.697361033127457,
+              "used_logical_cores": 2.991577765300393,
+              "sample_seconds": 1.3523593998979777,
+              "load_average": null
+            },
+            "memory": {
+              "total_bytes": 33718480896,
+              "available_bytes": 22384328704
+            },
+            "disk": {
+              "path": "D:\\Projects\\TimeLearnerWorker",
+              "free_bytes": 437570809856,
+              "total_bytes": 510769754112
+            },
+            "recognized_processes": [
+              {
+                "pid": 7488,
+                "name": "NeuroModelerConsole",
+                "executable": "D:\\Projects\\TimeLearnerWorker\\runtime-native-declared-envelope-fr1569\\NeuroModelerConsole.exe",
+                "start_identity": "134406467129247339",
+                "cpu_seconds": 1022.75,
+                "resident_bytes": 1191628800,
+                "role": "native",
+                "single_core_percent": 99.36337929853357
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "D:\\Projects\\TimeLearnerWorker\\controls\\classic-rs-quarter20k-group18000-cold-win8-20261202",
+                "pid": 2240,
+                "progress": {
+                  "wall_seconds": 114.94504179991782,
+                  "phase": "train"
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 3.0
+        },
+        {
+          "name": "Jump12",
+          "address": "10.245.1.12",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 34359738368,
+          "disk_floor_satisfied": true,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:32.917815+00:00",
+            "cpu": {
+              "logical_cpus": 32,
+              "busy_percent": 14.149305555555555,
+              "used_logical_cores": 4.527777777777778,
+              "sample_seconds": 1.0012948224321008,
+              "load_average": [
+                4.8740234375,
+                4.76513671875,
+                5.26123046875
+              ]
+            },
+            "memory": {
+              "total_bytes": 67253485568,
+              "available_bytes": 35427856384
+            },
+            "disk": {
+              "path": "/home/user/Nmsdk",
+              "free_bytes": 95876055040,
+              "total_bytes": 982818799616
+            },
+            "recognized_processes": [
+              {
+                "pid": 1629216,
+                "name": "Test_PulseLib_StorageComponents",
+                "executable": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-1/runtime/Test_PulseLib_StorageComponents",
+                "role": "native",
+                "start_identity": "680614655",
+                "cpu_seconds": 3887.58,
+                "resident_bytes": 226570240,
+                "single_core_percent": 118.84611538383842
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202",
+                "pid": 1626744,
+                "progress": {
+                  "completed_groups": 1,
+                  "declared_groups": 14,
+                  "completed_tests": 64,
+                  "parallel_limit": 2
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 1.8130000000019209
+        },
+        {
+          "name": "Worker4",
+          "address": "10.245.1.4",
+          "access": "ok",
+          "activity": "native_computation",
+          "minimum_free_bytes": 17179869184,
+          "disk_floor_satisfied": true,
+          "native_processes": 1,
+          "build_processes": 0,
+          "observation": {
+            "schema_version": 1,
+            "UTC": "2026-12-02T01:15:33.394869+00:00",
+            "cpu": {
+              "logical_cpus": 4,
+              "busy_percent": 50.864197530864196,
+              "used_logical_cores": 2.034567901234568,
+              "sample_seconds": 1.0008292347192764,
+              "load_average": [
+                3.30908203125,
+                3.06005859375,
+                3.0634765625
+              ]
+            },
+            "memory": {
+              "total_bytes": 33551585280,
+              "available_bytes": 15581540352
+            },
+            "disk": {
+              "path": "/home/user/Nmsdk-experiments",
+              "free_bytes": 138988744704,
+              "total_bytes": 502392610816
+            },
+            "recognized_processes": [
+              {
+                "pid": 3014616,
+                "name": "NeuroModelerConsole",
+                "executable": "/home/user/Nmsdk-experiments/runtime-ported-Jump12-Pulse0d-20261201/NeuroModelerConsole",
+                "role": "native",
+                "start_identity": "317053234",
+                "cpu_seconds": 745.99,
+                "resident_bytes": 443228160,
+                "single_core_percent": 106.91134540051434
+              }
+            ],
+            "live_recorded_controllers": [
+              {
+                "directory": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201",
+                "pid": 1262206,
+                "progress": {
+                  "phase": "long-r6-preserve",
+                  "completed_cases": 13,
+                  "calculation_output": "/home/user/Nmsdk-experiments/readbacks/classic-ns-tau-cquarter-cadence32-worker4-20261201"
+                }
+              }
+            ],
+            "unreadable_owner_records": 0,
+            "process_inventory_is_not_a_reservation_or_SDK_admission": true
+          },
+          "query_wall_seconds": 2.2810000000026776
+        }
+      ],
+      "priority_order": [
+        "Elder",
+        "M40",
+        "Win14",
+        "Win8",
+        "Jump12",
+        "Worker4"
+      ],
+      "starts_or_stops_jobs": false,
+      "scientific_verdict": null
+    },
+    "resources": {
+      "kind": "timelearner_parallel_capacity_io_readonly",
+      "schema_version": 1,
+      "UTC": "2026-12-02T01:16:51.411723+00:00",
+      "workers": [
+        {
+          "name": "Elder",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:52.849165+00:00",
+            "sample_seconds": 12.011585658416152,
+            "logical_cpus": 8,
+            "physical_cores": 4,
+            "cpu_busy_percent": 20.662543243526574,
+            "cpu_iowait_percent": 0.04193311667889716,
+            "memory_available_bytes": 24514490368,
+            "disks": [
+              {
+                "path": "/home/user/timelearner-refactor",
+                "free_bytes": 2202030080,
+                "total_bytes": 502390513664,
+                "mount": "/dev/sda3 ext4   /"
+              },
+              {
+                "path": "/home/user",
+                "free_bytes": 2202030080,
+                "total_bytes": 502390513664,
+                "mount": "/dev/sda3 ext4   /"
+              },
+              {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+                "free_bytes": 1838889349120,
+                "total_bytes": 2000397791232,
+                "mount": "systemd-1       autofs /mnt/disk2tb\n//10.245.1.15/E cifs   /mnt/disk2tb"
+              },
+              {
+                "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+                "free_bytes": 8920002560,
+                "total_bytes": 3936820731904,
+                "mount": "//10.245.1.17/disk4tb cifs   /mnt/disk4tb"
+              }
+            ],
+            "block_io": [
+              {
+                "device": "sda",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.15577408372299137,
+                "busy_percent": 0.32468652440299495,
+                "weighted_queue_ms_per_second": 5.91095980323401
+              },
+              {
+                "device": "sda1",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sda2",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sda3",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.15577408372299137,
+                "busy_percent": 0.32468652440299495,
+                "weighted_queue_ms_per_second": 3.579877063930457
+              }
+            ],
+            "network": [
+              {
+                "interface": "eno1",
+                "receive_MiB_s": 0.014046935367688564,
+                "send_MiB_s": 0.011191609649981416
+              },
+              {
+                "interface": "wlp3s0",
+                "receive_MiB_s": 2.1278182919820795e-05,
+                "send_MiB_s": 1.0162714230362172e-05
+              },
+              {
+                "interface": "amn0",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.00011861793015750846
+              }
+            ],
+            "io_pressure": "some avg10=0.00 avg60=0.02 avg300=0.26 total=139664540478\nfull avg10=0.00 avg60=0.02 avg300=0.24 total=112845731567",
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=523743249\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=402620704",
+            "processes": {
+              "342180": {
+                "name": "python3.10",
+                "start": "571118796",
+                "cpu": 3194.17,
+                "rss": 42741760,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Elder-ClassicNs-quarter-length8-pair-20261201-r2.service",
+                "limits": {
+                  "memory.current": "35127296",
+                  "memory.peak": "64753664",
+                  "memory.max": "12884901888",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 6573739235\nuser_usec 4093932211\nsystem_usec 2479807024\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 9.9903545970175
+              },
+              "342762": {
+                "name": "NeuroModelerConsole",
+                "start": "571120306",
+                "cpu": 33506.49,
+                "rss": 4880629760,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-814ea91a-c8be-48d8-9dcd-dea4e274fdb9.service",
+                "limits": {
+                  "memory.current": "4863643648",
+                  "memory.peak": "4863643648",
+                  "memory.max": "8589934592",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 33506505220\nuser_usec 32951269567\nsystem_usec 555235652\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 103.56667598901669
+              }
+            },
+            "read_only": true
+          }
+        },
+        {
+          "name": "M40",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:51.438916+00:00",
+            "sample_seconds": 12.000063048675656,
+            "logical_cpus": 12,
+            "physical_cores": 6,
+            "cpu_busy_percent": 11.163017710221727,
+            "cpu_iowait_percent": 0.06972528238739367,
+            "memory_available_bytes": 44423643136,
+            "disks": [
+              {
+                "path": "/media/user/Data/TimeLearnerRefactor",
+                "free_bytes": 8920002560,
+                "total_bytes": 3936820731904,
+                "mount": "/dev/sda ext4   /media/user/Data"
+              },
+              {
+                "path": "/home/user",
+                "free_bytes": 89568452608,
+                "total_bytes": 243885932544,
+                "mount": "/dev/sdb2 ext4   /"
+              },
+              {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+                "free_bytes": 1838889570304,
+                "total_bytes": 2000397791232,
+                "mount": "systemd-1       autofs /mnt/disk2tb\n//10.245.1.15/E cifs   /mnt/disk2tb"
+              }
+            ],
+            "block_io": [
+              {
+                "device": "sda",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0976557369112598,
+                "busy_percent": 0.6249967162320627,
+                "weighted_queue_ms_per_second": 11.583272474167561
+              },
+              {
+                "device": "sdb",
+                "read_MiB_s": 0.004231748599487924,
+                "write_MiB_s": 0.05208305968600522,
+                "busy_percent": 0.07499960594784752,
+                "weighted_queue_ms_per_second": 0.8333289549760835
+              },
+              {
+                "device": "sdb1",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sdb2",
+                "read_MiB_s": 0.004231748599487924,
+                "write_MiB_s": 0.05208305968600522,
+                "busy_percent": 0.07499960594784752,
+                "weighted_queue_ms_per_second": 0.8333289549760835
+              }
+            ],
+            "network": [
+              {
+                "interface": "enp4s0",
+                "receive_MiB_s": 0.00014996449833296486,
+                "send_MiB_s": 0.00014742138018423415
+              },
+              {
+                "interface": "amn0",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              }
+            ],
+            "io_pressure": "some avg10=0.00 avg60=0.46 avg300=0.42 total=25748777197\nfull avg10=0.00 avg60=0.46 avg300=0.42 total=24221549837",
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=366297216\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=353491412",
+            "processes": {
+              "571409": {
+                "name": "python3.12",
+                "start": "519996528",
+                "cpu": 4680.92,
+                "rss": 471986176,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-classic-rs-tau-cquarter-cadence32-m40-20261201.service",
+                "limits": {
+                  "memory.current": "3246415872",
+                  "memory.peak": "3517153280",
+                  "memory.max": "12884901888",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                  "cpu.max": "100000 100000",
+                  "cpu.stat": "usage_usec 10142294210\nuser_usec 6680902943\nsystem_usec 3461391266\nnice_usec 6606863000\ncore_sched.force_idle_usec 0\nnr_periods 489412\nnr_throttled 526\nthrottled_usec 2039089\nnr_bursts 0\nburst_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 5.999968475829924
+              },
+              "2715049": {
+                "name": "python3.12",
+                "start": "524450751",
+                "cpu": 23.48,
+                "rss": 29581312,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-M40-ClassicRs-balanced-parallel4-source-gate30-20261202.service",
+                "limits": {
+                  "memory.current": "17813504",
+                  "memory.peak": "18337792",
+                  "memory.max": "2147483648",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                  "cpu.max": "100000 100000",
+                  "cpu.stat": "usage_usec 23483685\nuser_usec 21280776\nsystem_usec 2202908\nnice_usec 21272000\ncore_sched.force_idle_usec 0\nnr_periods 1191\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 0.33333158199042634
+              },
+              "2715522": {
+                "name": "python3.12",
+                "start": "524454131",
+                "cpu": 0.06,
+                "rss": 11939840,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-classic-rs-balanced-short16-parallel4-m40-20261202.service",
+                "limits": {
+                  "memory.current": "5066752",
+                  "memory.peak": "5234688",
+                  "memory.max": "4294967296",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                  "cpu.max": "100000 100000",
+                  "cpu.stat": "usage_usec 74911\nuser_usec 66471\nsystem_usec 8440\nnice_usec 63000\ncore_sched.force_idle_usec 0\nnr_periods 114\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 0.0
+              },
+              "2926221": {
+                "name": "NeuroModelerConsole",
+                "start": "524895093",
+                "cpu": 473.98,
+                "rss": 530366464,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-04e2aac4-650d-4c17-9c6a-14d7a4e5591d.service",
+                "limits": {
+                  "memory.current": "680452096",
+                  "memory.peak": "760573952",
+                  "memory.max": "8589934592",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                  "cpu.max": "max 100000",
+                  "cpu.stat": "usage_usec 473978516\nuser_usec 467198622\nsystem_usec 6779893\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 103.66612199902478
+              }
+            },
+            "read_only": true
+          }
+        },
+        {
+          "name": "Win14",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:32.205115+00:00",
+            "read_only": true,
+            "counters": {
+              "processors": [
+                {
+                  "Name": "AMD Ryzen 7 5825U with Radeon Graphics         ",
+                  "NumberOfCores": 8,
+                  "NumberOfLogicalProcessors": 16
+                }
+              ],
+              "memory": {
+                "FreePhysicalMemory": 17193340,
+                "TotalVisibleMemorySize": 31355344
+              },
+              "disks": [
+                {
+                  "Name": "0 C:",
+                  "DiskReadBytesPersec": 0,
+                  "DiskWriteBytesPersec": 0,
+                  "CurrentDiskQueueLength": 0,
+                  "PercentIdleTime": 99,
+                  "AvgDisksecPerRead": 0,
+                  "AvgDisksecPerWrite": 0
+                },
+                {
+                  "Name": "_Total",
+                  "DiskReadBytesPersec": 0,
+                  "DiskWriteBytesPersec": 0,
+                  "CurrentDiskQueueLength": 0,
+                  "PercentIdleTime": 99,
+                  "AvgDisksecPerRead": 0,
+                  "AvgDisksecPerWrite": 0
+                }
+              ],
+              "volumes": [
+                {
+                  "DeviceID": "C:",
+                  "FreeSpace": 861766762496,
+                  "Size": 2047237681152
+                }
+              ],
+              "processes": [
+                {
+                  "pid": 28260,
+                  "name": "NeuroModelerConsole",
+                  "resident_bytes": 171827200,
+                  "private_bytes": 1875861504,
+                  "peak_working_set_bytes": 1703583744,
+                  "peak_paged_bytes": 1919442944,
+                  "cpu_seconds": 29539.796875
+                },
+                {
+                  "pid": 13196,
+                  "name": "python",
+                  "resident_bytes": 13336576,
+                  "private_bytes": 9433088,
+                  "peak_working_set_bytes": 13340672,
+                  "peak_paged_bytes": 9441280,
+                  "cpu_seconds": 0.046875
+                },
+                {
+                  "pid": 26388,
+                  "name": "pythonw",
+                  "resident_bytes": 33349632,
+                  "private_bytes": 33492992,
+                  "peak_working_set_bytes": 80515072,
+                  "peak_paged_bytes": 73207808,
+                  "cpu_seconds": 4345.3125
+                }
+              ],
+              "network": [
+                {
+                  "Name": "Realtek PCIe GbE Family Controller",
+                  "BytesReceivedPersec": 0,
+                  "BytesSentPersec": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Win8",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:46.563991+00:00",
+            "read_only": true,
+            "counters": {
+              "processors": [
+                {
+                  "Name": "AMD Ryzen 7 5800U with Radeon Graphics         ",
+                  "NumberOfCores": 8,
+                  "NumberOfLogicalProcessors": 16
+                }
+              ],
+              "memory": {
+                "FreePhysicalMemory": 21707576,
+                "TotalVisibleMemorySize": 32928204
+              },
+              "disks": [
+                {
+                  "Name": "0 C:",
+                  "DiskReadBytesPersec": 0,
+                  "DiskWriteBytesPersec": 0,
+                  "CurrentDiskQueueLength": 0,
+                  "PercentIdleTime": 97,
+                  "AvgDisksecPerRead": 0,
+                  "AvgDisksecPerWrite": 0
+                },
+                {
+                  "Name": "1 D:",
+                  "DiskReadBytesPersec": 0,
+                  "DiskWriteBytesPersec": 0,
+                  "CurrentDiskQueueLength": 0,
+                  "PercentIdleTime": 97,
+                  "AvgDisksecPerRead": 0,
+                  "AvgDisksecPerWrite": 0
+                },
+                {
+                  "Name": "_Total",
+                  "DiskReadBytesPersec": 0,
+                  "DiskWriteBytesPersec": 0,
+                  "CurrentDiskQueueLength": 0,
+                  "PercentIdleTime": 97,
+                  "AvgDisksecPerRead": 0,
+                  "AvgDisksecPerWrite": 0
+                }
+              ],
+              "volumes": [
+                {
+                  "DeviceID": "C:",
+                  "FreeSpace": 162052005888,
+                  "Size": 510938574848
+                },
+                {
+                  "DeviceID": "D:",
+                  "FreeSpace": 437556895744,
+                  "Size": 510769754112
+                }
+              ],
+              "processes": [
+                {
+                  "pid": 7488,
+                  "name": "NeuroModelerConsole",
+                  "resident_bytes": 1000685568,
+                  "private_bytes": 1324769280,
+                  "peak_working_set_bytes": 1448226816,
+                  "peak_paged_bytes": 1516687360,
+                  "cpu_seconds": 1096.0625
+                },
+                {
+                  "pid": 13344,
+                  "name": "python",
+                  "resident_bytes": 14360576,
+                  "private_bytes": 8683520,
+                  "peak_working_set_bytes": 14360576,
+                  "peak_paged_bytes": 8683520,
+                  "cpu_seconds": 0.0625
+                },
+                {
+                  "pid": 2240,
+                  "name": "pythonw",
+                  "resident_bytes": 35737600,
+                  "private_bytes": 31653888,
+                  "peak_working_set_bytes": 82259968,
+                  "peak_paged_bytes": 73150464,
+                  "cpu_seconds": 267.421875
+                }
+              ],
+              "network": [
+                {
+                  "Name": "Realtek 8811CU Wireless LAN 802.11ac USB NIC",
+                  "BytesReceivedPersec": 0,
+                  "BytesSentPersec": 0
+                },
+                {
+                  "Name": "Realtek PCIe GbE Family Controller",
+                  "BytesReceivedPersec": 0,
+                  "BytesSentPersec": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Jump12",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:51.092140+00:00",
+            "sample_seconds": 12.002415071241558,
+            "logical_cpus": 32,
+            "physical_cores": 16,
+            "cpu_busy_percent": 12.29832891733781,
+            "cpu_iowait_percent": 0.07345418295338282,
+            "memory_available_bytes": 35482071040,
+            "disks": [
+              {
+                "path": "/home/user/Nmsdk-experiments",
+                "free_bytes": 95841107968,
+                "total_bytes": 982818799616,
+                "mount": "/dev/sda3 ext4   /"
+              },
+              {
+                "path": "/home/user",
+                "free_bytes": 95841107968,
+                "total_bytes": 982818799616,
+                "mount": "/dev/sda3 ext4   /"
+              },
+              {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+                "free_bytes": 1838889570304,
+                "total_bytes": 2000397791232,
+                "mount": "systemd-1       autofs /mnt/disk2tb\n//10.245.1.15/E cifs   /mnt/disk2tb"
+              },
+              {
+                "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+                "free_bytes": 8920002560,
+                "total_bytes": 3936820731904,
+                "mount": "systemd-1             autofs /mnt/disk4tb\n//10.245.1.17/disk4tb cifs   /mnt/disk4tb"
+              }
+            ],
+            "block_io": [
+              {
+                "device": "sda",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.38241001688047904,
+                "busy_percent": 2.4828336483215305,
+                "weighted_queue_ms_per_second": 50.23988892409003
+              },
+              {
+                "device": "sda1",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sda2",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sda3",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.38241001688047904,
+                "busy_percent": 2.524491931011489,
+                "weighted_queue_ms_per_second": 31.243712017468926
+              }
+            ],
+            "network": [
+              {
+                "interface": "enp7s0",
+                "receive_MiB_s": 0.011007557282358952,
+                "send_MiB_s": 0.010606697380604876
+              },
+              {
+                "interface": "amn0",
+                "receive_MiB_s": 0.0028447148072545943,
+                "send_MiB_s": 0.0026041988662021485
+              },
+              {
+                "interface": "docker0",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethff0a2fc",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethcfe5043",
+                "receive_MiB_s": 0.0016445188080483864,
+                "send_MiB_s": 0.001990553470513996
+              },
+              {
+                "interface": "veth778c9da",
+                "receive_MiB_s": 0.0004770590386781907,
+                "send_MiB_s": 0.0006882553952415869
+              },
+              {
+                "interface": "veth9aad0ce",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth3ec85e4",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethfa5d3a3",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethf936bf7",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethe4c1193",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth474d717",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth3db795a",
+                "receive_MiB_s": 0.0007565088453123008,
+                "send_MiB_s": 0.0005543705717617816
+              },
+              {
+                "interface": "veth9fb0751",
+                "receive_MiB_s": 0.0006165058429553767,
+                "send_MiB_s": 0.00026721344887987265
+              },
+              {
+                "interface": "veth959e147",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth6bb2fb2",
+                "receive_MiB_s": 5.657329039621448e-05,
+                "send_MiB_s": 3.0034696305855443e-05
+              },
+              {
+                "interface": "veth43a8048",
+                "receive_MiB_s": 0.0006172209547721828,
+                "send_MiB_s": 0.0003518350138685923
+              },
+              {
+                "interface": "vethf607d48",
+                "receive_MiB_s": 0.0001988805419406248,
+                "send_MiB_s": 0.0001255418522837344
+              },
+              {
+                "interface": "veth3ad6290",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth70051af",
+                "receive_MiB_s": 0.00027881415168583794,
+                "send_MiB_s": 0.00023686092509988115
+              },
+              {
+                "interface": "vethecc2f23",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethdeed656",
+                "receive_MiB_s": 0.00038671657915502234,
+                "send_MiB_s": 0.0002803238321879841
+              },
+              {
+                "interface": "veth848704a",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth10ddee9",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "vethb2479b4",
+                "receive_MiB_s": 1.1759616543033348e-05,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-099a8ca6078e",
+                "receive_MiB_s": 5.7208945344486555e-05,
+                "send_MiB_s": 3.0034696305855443e-05
+              },
+              {
+                "interface": "br-ef6600e1a435",
+                "receive_MiB_s": 1.4620063810257677e-05,
+                "send_MiB_s": 1.9069648448162187e-05
+              },
+              {
+                "interface": "br-ffdbb8dfbce3",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "veth238dd0f",
+                "receive_MiB_s": 0.0004118249496117692,
+                "send_MiB_s": 0.0008344560333441636
+              },
+              {
+                "interface": "veth343ae6e",
+                "receive_MiB_s": 0.00020928939171858,
+                "send_MiB_s": 0.0002679285606966787
+              },
+              {
+                "interface": "br-b346b1bdf555",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-f56d4d69fce3",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-46fed53bf974",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-414c619630d4",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-1868156a13b9",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              },
+              {
+                "interface": "br-893243c3d338",
+                "receive_MiB_s": 0.0,
+                "send_MiB_s": 0.0
+              }
+            ],
+            "io_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1311726992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1248885392",
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=12651323\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=12324928",
+            "processes": {
+              "1626744": {
+                "name": "python3.10",
+                "start": "680612011",
+                "cpu": 664.78,
+                "rss": 72663040,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-algorithm-requirements836-parallel4-20261202.service",
+                "limits": {
+                  "memory.current": "2129076224",
+                  "memory.peak": "2147483648",
+                  "memory.max": "2147483648",
+                  "memory.events": "low 0\nhigh 0\nmax 973\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 1468570902\nuser_usec 966141446\nsystem_usec 502429456\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 11.497686022428526
+              },
+              "1628788": {
+                "name": "python3.10",
+                "start": "680614395",
+                "cpu": 381.21,
+                "rss": 28917760,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8f5a3afd-965c-4af8-82d2-14bd94a8c98c.service",
+                "limits": {
+                  "memory.current": "194396160",
+                  "memory.peak": "241479680",
+                  "memory.max": "536870912",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 819301787\nuser_usec 546822657\nsystem_usec 272479129\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 10.914470064769164
+              },
+              "1769159": {
+                "name": "python3.10",
+                "start": "680705097",
+                "cpu": 12.64,
+                "rss": 23523328,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-migration362-production-cli-20261202.service",
+                "limits": {
+                  "memory.current": "13639680",
+                  "memory.peak": "14299136",
+                  "memory.max": "536870912",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 12645594\nuser_usec 11642948\nsystem_usec 1002645\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 0.49989939227950697
+              }
+            },
+            "read_only": true
+          }
+        },
+        {
+          "name": "Worker4",
+          "access": "ok",
+          "observation": {
+            "UTC": "2026-12-02T01:16:51.632443+00:00",
+            "sample_seconds": 12.011586990207434,
+            "logical_cpus": 4,
+            "physical_cores": 4,
+            "cpu_busy_percent": 50.499468650371945,
+            "cpu_iowait_percent": 0.9564293304994687,
+            "memory_available_bytes": 15579844608,
+            "disks": [
+              {
+                "path": "/home/user/Nmsdk-experiments",
+                "free_bytes": 138988732416,
+                "total_bytes": 502392610816,
+                "mount": "/dev/sdb2 ext4   /"
+              },
+              {
+                "path": "/home/user",
+                "free_bytes": 138988732416,
+                "total_bytes": 502392610816,
+                "mount": "/dev/sdb2 ext4   /"
+              },
+              {
+                "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+                "free_bytes": 1838889349120,
+                "total_bytes": 2000397791232,
+                "mount": "systemd-1       autofs /mnt/disk2tb\n//10.245.1.15/E cifs   /mnt/disk2tb"
+              },
+              {
+                "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+                "free_bytes": 8920002560,
+                "total_bytes": 3936820731904,
+                "mount": "systemd-1             autofs /mnt/disk4tb\n//10.245.1.17/disk4tb cifs   /mnt/disk4tb"
+              }
+            ],
+            "block_io": [
+              {
+                "device": "sda",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.08617980711823688,
+                "busy_percent": 0.5661200310619877,
+                "weighted_queue_ms_per_second": 8.158788682952176
+              },
+              {
+                "device": "sda1",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.08617980711823688,
+                "busy_percent": 0.5744453256364287,
+                "weighted_queue_ms_per_second": 5.328188527642237
+              },
+              {
+                "device": "sdb",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.17528647561030067,
+                "busy_percent": 0.30803589925431685,
+                "weighted_queue_ms_per_second": 6.3272238765751565
+              },
+              {
+                "device": "sdb1",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.0,
+                "busy_percent": 0.0,
+                "weighted_queue_ms_per_second": 0.0
+              },
+              {
+                "device": "sdb2",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.17528647561030067,
+                "busy_percent": 0.30803589925431685,
+                "weighted_queue_ms_per_second": 4.079394341476088
+              },
+              {
+                "device": "dm-0",
+                "read_MiB_s": 0.0,
+                "write_MiB_s": 0.08617980711823688,
+                "busy_percent": 0.5994212093597517,
+                "weighted_queue_ms_per_second": 5.744453256364287
+              }
+            ],
+            "network": [
+              {
+                "interface": "eno1",
+                "receive_MiB_s": 0.16272163059307576,
+                "send_MiB_s": 0.016800552684116482
+              },
+              {
+                "interface": "docker0",
+                "receive_MiB_s": 0.006043956033561195,
+                "send_MiB_s": 0.14847048976642407
+              },
+              {
+                "interface": "veth4d1c2e3",
+                "receive_MiB_s": 0.00763680252015287,
+                "send_MiB_s": 0.14847048976642407
+              },
+              {
+                "interface": "tun1",
+                "receive_MiB_s": 0.14614449880484548,
+                "send_MiB_s": 0.006049990144466437
+              }
+            ],
+            "io_pressure": "some avg10=0.96 avg60=3.74 avg300=1.99 total=13086936223\nfull avg10=0.75 avg60=2.53 avg300=1.22 total=11276346088",
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49971268\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=47197653",
+            "processes": {
+              "1262206": {
+                "name": "python3.10",
+                "start": "312683237",
+                "cpu": 5882.97,
+                "rss": 457175040,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-classic-ns-tau-cquarter-cadence32-worker4-20261201.service",
+                "limits": {
+                  "memory.current": "2319142912",
+                  "memory.peak": "2459791360",
+                  "memory.max": "12884901888",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 11038690111\nuser_usec 7511024265\nsystem_usec 3527665846\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 10.156859380820135
+              },
+              "3014616": {
+                "name": "NeuroModelerConsole",
+                "start": "317053234",
+                "cpu": 826.61,
+                "rss": 443228160,
+                "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-48f7b49b-1a68-4bab-ab1f-dab18f2ed6b1.service",
+                "limits": {
+                  "memory.current": "557088768",
+                  "memory.peak": "621174784",
+                  "memory.max": "8589934592",
+                  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                  "cpu.max": null,
+                  "cpu.stat": "usage_usec 826620368\nuser_usec 814448641\nsystem_usec 12171727\ncore_sched.force_idle_usec 0",
+                  "io.stat": null
+                },
+                "one_core_percent": 103.3169056688125
+              }
+            },
+            "read_only": true
+          }
+        }
+      ],
+      "new_native_calls": 0
+    },
+    "native_checks": {
+      "Jump12-algorithm-requirements836-parallel4-20261202": {
+        "progress.json": {
+          "declared_groups": 14,
+          "completed_tests": 64,
+          "parallel_limit": 2,
+          "completed_groups": 1
+        },
+        "unit": "timelearner-Jump12-algorithm-requirements836-parallel4-20261202",
+        "kernel": "MainPID=1626744\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-algorithm-requirements836-parallel4-20261202.service\nActiveState=active\nSubState=running\nInvocationID=759606a1ff5945fdaaad6301e18f55f5\n",
+        "leaves": [
+          {
+            "group": "capacitance_and_integration-0",
+            "terminal.json": {
+              "execution": "completed",
+              "assertion_status": "passed",
+              "tests": 64,
+              "result": {
+                "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-algorithm-requirements836-parallel4-20261202/capacitance_and_integration-0/gate/result.json",
+                "sha256": "e230ed3242f61597aa2482b143478cacaf35fa0be24eab61efdb3d04564a61c3",
+                "size": 440
+              },
+              "private_runtime_unchanged": true,
+              "all_native_groups_closed": true
+            },
+            "log_tail": "inding.BranchN0 (24982 ms)\n[ RUN      ] NativeTrainingCapacitanceBinding.BranchN1\n[       OK ] NativeTrainingCapacitanceBinding.BranchN1 (25162 ms)\n[ RUN      ] NativeTrainingCapacitanceBinding.ClassicRetainedReferencesCannotBeRebased\n[       OK ] NativeTrainingCapacitanceBinding.ClassicRetainedReferencesCannotBeRebased (2920 ms)\n[ RUN      ] NativeTrainingCapacitanceBinding.BranchRetainedReferencesCannotBeRebased\n[       OK ] NativeTrainingCapacitanceBinding.BranchRetainedReferencesCannotBeRebased (2110 ms)\n[----------] 6 tests from NativeTrainingCapacitanceBinding (115956 ms total)\n\n[----------] 4 tests from NativeBoundCapacitance\n[ RUN      ] NativeBoundCapacitance.ClassicN0At2000\n[       OK ] NativeBoundCapacitance.ClassicN0At2000 (42888 ms)\n[ RUN      ] NativeBoundCapacitance.ClassicN1At2000\n[       OK ] NativeBoundCapacitance.ClassicN1At2000 (41871 ms)\n[ RUN      ] NativeBoundCapacitance.BranchN0At2000\n[       OK ] NativeBoundCapacitance.BranchN0At2000 (34238 ms)\n[ RUN      ] NativeBoundCapacitance.BranchN1At2000\n[       OK ] NativeBoundCapacitance.BranchN1At2000 (33941 ms)\n[----------] 4 tests from NativeBoundCapacitance (152940 ms total)\n\n[----------] Global test environment tear-down\n[==========] 64 tests from 8 test suites ran. (3247825 ms total)\n[  PASSED  ] 64 tests.\n"
+          },
+          {
+            "group": "capacitance_and_integration-1",
+            "log_tail": "s.ClassicReadonlyPreview (11158 ms)\n[ RUN      ] NativeResistanceDomains.BranchReadonlyPreview\n[       OK ] NativeResistanceDomains.BranchReadonlyPreview (8178 ms)\n[ RUN      ] NativeResistanceDomains.ClassicScaledInhibitionDomain\n[       OK ] NativeResistanceDomains.ClassicScaledInhibitionDomain (24619 ms)\n[ RUN      ] NativeResistanceDomains.BranchScaledInhibitionDomain\n[       OK ] NativeResistanceDomains.BranchScaledInhibitionDomain (16852 ms)\n[----------] 10 tests from NativeResistanceDomains (398614 ms total)\n\n[----------] 10 tests from NativeTrainingCapacitanceHistory\n[ RUN      ] NativeTrainingCapacitanceHistory.ClassicN0\n[       OK ] NativeTrainingCapacitanceHistory.ClassicN0 (132012 ms)\n[ RUN      ] NativeTrainingCapacitanceHistory.BranchN0\n[       OK ] NativeTrainingCapacitanceHistory.BranchN0 (122182 ms)\n[ RUN      ] NativeTrainingCapacitanceHistory.ClassicN1\n[       OK ] NativeTrainingCapacitanceHistory.ClassicN1 (162638 ms)\n[ RUN      ] NativeTrainingCapacitanceHistory.BranchN1\n[       OK ] NativeTrainingCapacitanceHistory.BranchN1 (153506 ms)\n[ RUN      ] NativeTrainingCapacitanceHistory.ClassicN0RepeatedPointTwo\n[       OK ] NativeTrainingCapacitanceHistory.ClassicN0RepeatedPointTwo (63347 ms)\n[ RUN      ] NativeTrainingCapacitanceHistory.BranchN0RepeatedPointTwo\n"
+          }
+        ]
+      },
+      "Jump12-migration362-production-cli-20261202": {
+        "progress.json": {
+          "phase": "waiting-for-existing-real-Main-lease",
+          "new_Native_calls": 0
+        },
+        "unit": "timelearner-Jump12-migration362-production-cli-20261202",
+        "kernel": "MainPID=1769159\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-Jump12-migration362-production-cli-20261202.service\nActiveState=active\nSubState=running\nInvocationID=a718cd4ac79f45cf9aecffb191bfc832\n"
+      },
+      "UTC": "2026-12-02T01:17:27.141824+00:00"
+    }
+  },
+  "conclusions": {
+    "disk_capacity_requires_output_volume_selection": true,
+    "sustained_disk_bandwidth_saturation_demonstrated": false,
+    "RAM_Train_export_requires_separate_profile": true,
+    "Windows_seven_cases_existing_profile": {
+      "parent_memory_bytes": 2147483648,
+      "child_memory_bytes": 2684354560,
+      "children": 7,
+      "aggregate_memory_bytes": 20937965568,
+      "admission_headroom_bytes": 3221225472,
+      "required_available_memory_bytes": 24159191040,
+      "current_readbacks_confirm_admission": false
+    },
+    "existing_cohorts_unchanged": true,
+    "prospective_fleet_console_counts": [
+      29,
+      30,
+      33,
+      34
+    ],
+    "prospective_counts_are_not_current_admission": true
+  },
+  "process_role_counts": {
+    "native_processes": 6,
+    "NeuroModelerConsole": 5,
+    "Test_PulseLib_StorageComponents": 1,
+    "fleet_native_processes_includes_test_executables": true
+  }
+}

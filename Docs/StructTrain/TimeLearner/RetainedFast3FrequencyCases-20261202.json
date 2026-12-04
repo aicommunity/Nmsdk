@@ -1,0 +1,214 @@
+{
+  "kind": "timelearner_retained_Fast3_frequency_cases_admission",
+  "schema_version": 1,
+  "source_job": "Win8-Cold-frequency-envelope-v2-fr1621",
+  "cases": [
+    {
+      "id": "Classic-Rs-20000Hz",
+      "main_record": {
+        "case": "Classic-Rs-20000Hz",
+        "execution": "completed",
+        "validity": "pending_full_primary_audit",
+        "actual_Train_initial_graph_verified": true,
+        "source_model_revision": "3535751ce51411472b103de86554cf184fb22520bd6c596311e45d313775e1cf",
+        "full_primary_audit_complete": false,
+        "training_certificate_verified": false,
+        "scientific_verdict": null
+      },
+      "native_exists": true,
+      "files": [
+        "job.json",
+        "native",
+        "native.events-log",
+        "process",
+        "process-result.json"
+      ],
+      "native": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-20000Hz\\native",
+      "job": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-20000Hz\\native\\job.json",
+        "sha256": "4a59ee06554e76fb5921fec83e50e30bbba1c8182c21a1f3d8fe40a912f837ae",
+        "size": 940921
+      },
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-20000Hz\\native\\execution.json",
+        "sha256": "a65138a4a07cfede97f3e07fac29befd282150603b2359a1bbf512bea362489b",
+        "size": 50561
+      },
+      "state_size": 429105033,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "execution_status": "completed",
+      "archives": [
+        "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21"
+      ],
+      "neuron_class": "TLNativeFast3F2000_Neuron",
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-20000Hz\\process\\result.json",
+        "sha256": "39d4d4d230d35992009f80602fd5db2d47e6a9f5ab9cd1db175999554c26b2a0",
+        "size": 674
+      },
+      "native_execution": "completed",
+      "closed": true,
+      "stderr": "",
+      "total_bytes": 1447487470
+    },
+    {
+      "id": "Branch-Rs-20000Hz",
+      "main_record": {
+        "case": "Branch-Rs-20000Hz",
+        "execution": "process_error",
+        "validity": "invalid_execution",
+        "actual_Train_initial_graph_verified": true,
+        "native_execution": null,
+        "source_model_revision": "02d42715fb3fd215828b9b2d6ea32ca83a988be770bb02b66795af155656d9e5",
+        "full_primary_audit_complete": false,
+        "training_certificate_verified": false,
+        "scientific_verdict": null
+      },
+      "native_exists": true,
+      "files": [
+        "job.json",
+        "native",
+        "native.events-log",
+        "process",
+        "process-result.json"
+      ],
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-20000Hz\\process\\result.json",
+        "sha256": "8c92d7b82399b5c0c7da4630813c8f5e59a3253836aef5a3927422993db9e2ee",
+        "size": 681
+      },
+      "native_execution": "process_error",
+      "closed": true,
+      "stderr": "TimeLearner training job: bad allocation\n",
+      "total_bytes": 560105821
+    },
+    {
+      "id": "Classic-Rs-2000Hz",
+      "main_record": {
+        "case": "Classic-Rs-2000Hz",
+        "execution": "completed",
+        "validity": "pending_full_primary_audit",
+        "actual_Train_initial_graph_verified": true,
+        "source_model_revision": "5c97864335ce7cc91a3bcd071514e2bceb8b88e38aa122e055d8306881450964",
+        "full_primary_audit_complete": false,
+        "training_certificate_verified": false,
+        "scientific_verdict": null
+      },
+      "native_exists": true,
+      "files": [
+        "job.json",
+        "native",
+        "native.events-log",
+        "process",
+        "process-result.json"
+      ],
+      "native": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native",
+      "job": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native\\job.json",
+        "sha256": "2c0d43da2d05be9c329f800905b2b6e23f12cb9f2c62c4ea678984fd49132533",
+        "size": 940902
+      },
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\native\\execution.json",
+        "sha256": "b948436016cbc33ff21f2e777a48c576be8cb7a6f00904e69b1fe5c9016f11e5",
+        "size": 194313
+      },
+      "state_size": 818588774,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "execution_status": "completed",
+      "archives": [
+        "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21"
+      ],
+      "neuron_class": "TLNativeFast3F2000_Neuron",
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Classic-Rs-2000Hz\\process\\result.json",
+        "sha256": "6f8dd4c163a14f6ae64966d17cfcc17836cf5a564ddb879be4a7834b0691596e",
+        "size": 674
+      },
+      "native_execution": "completed",
+      "closed": true,
+      "stderr": "",
+      "total_bytes": 2325914599
+    },
+    {
+      "id": "Branch-Rs-2000Hz",
+      "main_record": {
+        "case": "Branch-Rs-2000Hz",
+        "execution": "completed",
+        "validity": "pending_full_primary_audit",
+        "actual_Train_initial_graph_verified": true,
+        "source_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+        "full_primary_audit_complete": false,
+        "training_certificate_verified": false,
+        "scientific_verdict": null
+      },
+      "native_exists": true,
+      "files": [
+        "job.json",
+        "native",
+        "native.events-log",
+        "process",
+        "process-result.json"
+      ],
+      "native": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native",
+      "job": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native\\job.json",
+        "sha256": "72bb8e6f717e71112a31a3b456c2c61ffd9c0c21fa40d8ae16990b17894f26ae",
+        "size": 940849
+      },
+      "execution": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\native\\execution.json",
+        "sha256": "dcd5c20d8d5bd5a790ca93b507ce6529b95d4eb90806b1efede92ab542cdfe67",
+        "size": 235392
+      },
+      "state_size": 113035413,
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "execution_status": "completed",
+      "archives": [
+        "83a9d0aaa4ca8276db68193305269f7ad5f9938a8d6dbf076b5c1d7ef5821c21"
+      ],
+      "neuron_class": "TLNativeFast3F2000_Neuron",
+      "process": {
+        "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\Win8-Cold-frequency-envelope-v2-fr1621\\Branch-Rs-2000Hz\\process\\result.json",
+        "sha256": "4b4ff3f532242a1e4ae21ddba2d261406b690f1d1ddd32a6b3f72063c59d46b5",
+        "size": 674
+      },
+      "native_execution": "completed",
+      "closed": true,
+      "stderr": "",
+      "total_bytes": 369498143
+    }
+  ],
+  "new_Train_required_for_three_retained_models": false,
+  "ready_for_full_audit": [
+    "Classic-Rs-20000Hz",
+    "Classic-Rs-2000Hz",
+    "Branch-Rs-2000Hz"
+  ],
+  "no_retained_final_model": [
+    "Branch-Rs-20000Hz"
+  ],
+  "full_primary_audit_not_yet_performed": false,
+  "recognition_not_yet_proven": true,
+  "all_four_Train_complete_not_claimed": true,
+  "planned_audit_order": [
+    "Branch-Rs-2000Hz",
+    "Classic-Rs-20000Hz",
+    "Classic-Rs-2000Hz"
+  ],
+  "audit_limits": {
+    "memory_bytes": 17179869184,
+    "other_reserved_memory_bytes": 2147483648,
+    "minimum_free_bytes": 34359738368,
+    "maximum_output_bytes": 2147483648,
+    "maximum_case_wall_seconds": 18000,
+    "maximum_wall_seconds": 60000,
+    "concurrency": 1,
+    "new_Native_calls": 0
+  },
+  "current_audit_result": "RetainedFast3FrequencyFullAudit-20261203.json",
+  "three_full_audits_passed": true
+}

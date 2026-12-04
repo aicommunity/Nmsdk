@@ -1,0 +1,663 @@
+{
+  "kind": "timelearner_inhibition40_independent_reader_and_figures",
+  "schema_version": 1,
+  "UTC": "2026-12-03T16:25:46.011209+00:00",
+  "producer": {
+    "kind": "timelearner_closed_inhibition40_independent_reader_and_gallery",
+    "schema_version": 1,
+    "job_id": "Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3",
+    "unit": "tl-Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3",
+    "base": "/home/user/Nmsdk-experiments",
+    "actor": "/home/user/Nmsdk-experiments/operators/signal-zoom-4b1b84a8240a-20261203",
+    "actor_commit": "4b1b84a8240a7e34e957d667ffe9c6d14d9a10ce",
+    "data": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+    "plotting_site": "/home/user/Nmsdk-tools/plot-runtime-fr4/venv/lib/python3.10/site-packages",
+    "worker_sha256": "da879865bf56e71632f66c041710903faf02b59442d4bdedfb060ccff1de3284",
+    "catalogues": [
+      {
+        "worker": "Win8",
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win8-inhibition-BranchRs-NextSeg-complete-primary-20261203.json",
+          "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024",
+          "size": 15670
+        },
+        "members": 1440,
+        "case_ids": [
+          "Branch-Rs-Gen-next_segment"
+        ]
+      },
+      {
+        "worker": "Win14",
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+          "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5",
+          "size": 18448
+        },
+        "members": 998,
+        "case_ids": [
+          "Branch-Ns-Gen-segment_ei"
+        ]
+      }
+    ],
+    "expected_restored_members": 2438,
+    "expected_observations": 40,
+    "expected_figure_sets": 80,
+    "new_Native_calls": 0,
+    "preserved_preparation_refusal": "r1: exact hash field was mistyped in copied coordinator; refused before restoration or Native; fields corrected to sha256 in new r2 only",
+    "preserved_preparation_refusals": [
+      "r1: hash field typo, refused before restore",
+      "r2: uppercase presentation ID refused before analysis/rendering; full2438 files restored and preserved; no Native"
+    ],
+    "presentation_ids_preflight": [
+      "branch-rs-gen-next-segment-baseline",
+      "branch-rs-gen-next-segment-test",
+      "branch-ns-gen-segment-ei-baseline",
+      "branch-ns-gen-segment-ei-confirmation",
+      "branch-ns-gen-segment-ei-test"
+    ]
+  },
+  "control": {
+    "control_commit": "a2d820833f2efa25080dd3529e20ff98b1a2a066",
+    "request_sha256": "e77b6458ad1634e6b069647ebea2ab553d0003d1474eae520949dd8aca53da2c",
+    "unit": "tl-Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3",
+    "state": "MainPID=2745998\nActiveState=active\nSubState=running\nInvocationID=ab04a1f518de4eb0a9758953de9a0766\n"
+  },
+  "actual_terminal": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3",
+    "cache_files": 453,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 8368,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/c5/c5053ec1f717fc14fb96dd1949ea01bd68d748ad0c4df314de874cf480a184a8",
+      "schema_version": 2,
+      "sha256": "c5053ec1f717fc14fb96dd1949ea01bd68d748ad0c4df314de874cf480a184a8",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "complete_observations": 40,
+    "execution": "completed",
+    "figure_sets": 80,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2196,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/ab/ab2722a8c827003a6b6a21b229b29c5e08b9d7ab3d0bcdfc2c99851be42ee6cd",
+        "schema_version": 2,
+        "sha256": "ab2722a8c827003a6b6a21b229b29c5e08b9d7ab3d0bcdfc2c99851be42ee6cd",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 31332,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/3e/3e817dfd6a2eace2e31916632c593639566b9696be9f5a697f13b11ead68e9fc",
+        "schema_version": 2,
+        "sha256": "3e817dfd6a2eace2e31916632c593639566b9696be9f5a697f13b11ead68e9fc",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "restored_members": 2438,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "visual_review_complete": false
+  },
+  "cache_readback": {
+    "bytes": 80372099,
+    "files": 453,
+    "two_complete_stable_readbacks": true
+  },
+  "independent_reader": {
+    "cases": [
+      {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "branch-rs-gen-next-segment-baseline",
+        "model_revision": "68693ad6c8b71bce8b53c4a8d61e3f7775bb92d9efb0b850ca601d4751dc2e19",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 15670,
+          "relative_path": "experiments/2026-12-03/Win8-inhibition-BranchRs-NextSeg-complete-primary-20261203.json",
+          "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024"
+        }
+      },
+      {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "branch-rs-gen-next-segment-test",
+        "model_revision": "68693ad6c8b71bce8b53c4a8d61e3f7775bb92d9efb0b850ca601d4751dc2e19",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 15670,
+          "relative_path": "experiments/2026-12-03/Win8-inhibition-BranchRs-NextSeg-complete-primary-20261203.json",
+          "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024"
+        }
+      },
+      {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "branch-ns-gen-segment-ei-baseline",
+        "model_revision": "af6ab5b14103bddf8d38b18a6b473f2d8b88f24e6fa41b4aff30925608b9b1c3",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 18448,
+          "relative_path": "experiments/2026-12-03/Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+          "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "branch-ns-gen-segment-ei-confirmation",
+        "model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 18448,
+          "relative_path": "experiments/2026-12-03/Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+          "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5"
+        }
+      },
+      {
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "frozen_model_verified": true,
+        "id": "branch-ns-gen-segment-ei-test",
+        "model_revision": "f0b6c0d477be6841ddf31be1ec790c0dba2a997ce3130c33f17346e58f6f1d66",
+        "observations": 8,
+        "source_catalog": {
+          "bytes": 18448,
+          "relative_path": "experiments/2026-12-03/Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+          "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5"
+        }
+      }
+    ],
+    "complete_observations": 40,
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "original_Train_status": {
+      "Branch-Ns-Gen-segment_ei": "invalid_observation",
+      "Branch-Rs-Gen-next_segment": "budget_exhausted"
+    },
+    "scientific_verdict": null,
+    "source_catalogues": [
+      {
+        "bundle": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 299466,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/1b/1b6dff9f1d0e0250a36de3145ef80ee71fdd4294cbdefafafc9100e88c1e251c",
+          "schema_version": 2,
+          "sha256": "1b6dff9f1d0e0250a36de3145ef80ee71fdd4294cbdefafafc9100e88c1e251c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 21411276,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/4a/4aaa8a50f4f3ee37268db94c980b791d668d76850060f8b3e7d97e0a9f4ee029",
+          "schema_version": 2,
+          "sha256": "4aaa8a50f4f3ee37268db94c980b791d668d76850060f8b3e7d97e0a9f4ee029",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win8-inhibition-BranchRs-NextSeg-complete-primary-20261203.json",
+          "sha256": "4a54e21e2db65750e7f7c4f847da78a448d40f3e0551a0f79e43d473801d0024",
+          "size": 15670
+        }
+      },
+      {
+        "bundle": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 206170,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/e6/e6b0f3f6357be713747a1817a4ef4f70aae97a7481231b15b4cbd42c220557ba",
+          "schema_version": 2,
+          "sha256": "e6b0f3f6357be713747a1817a4ef4f70aae97a7481231b15b4cbd42c220557ba",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 17713804,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/32/32f774f57e88c49786515891969478f501df366ac25f9d64d681cb1fbf16b844",
+          "schema_version": 2,
+          "sha256": "32f774f57e88c49786515891969478f501df366ac25f9d64d681cb1fbf16b844",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-inhibition-BranchNs-SegEI-complete-primary-20261203.json",
+          "sha256": "87407c64426b29baa4aa53711592338047c43f00c7fb912943397bcdc8104ec5",
+          "size": 18448
+        }
+      }
+    ],
+    "source_runtime_not_reattested": true,
+    "validity": "valid"
+  },
+  "selected_figure_bindings": [
+    {
+      "id": "branch-ns-gen-segment-ei-test-0",
+      "channel": "lt_potential",
+      "response": "TP",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [
+        0.253
+      ],
+      "keys": [
+        "id",
+        "case_id",
+        "response",
+        "title",
+        "trial_id",
+        "sample_id",
+        "actual_reset_policy",
+        "complete_heading_within_image",
+        "heading_lines",
+        "source_primary",
+        "source_observation",
+        "model_revision",
+        "onset",
+        "relative_stimulus_times",
+        "relative_spike_times",
+        "relative_begin",
+        "relative_end",
+        "frequency_hz",
+        "channel_source",
+        "recorded_channel_maximum_times",
+        "export_bbox",
+        "export_padding_inches",
+        "plotted_channel_count",
+        "soma_count",
+        "limits_scope",
+        "response_limits_scope",
+        "positive_full_view",
+        "data_rescaled",
+        "files",
+        "decision_threshold",
+        "threshold_clipped_in_positive_full_view",
+        "recorded_channel_descriptor",
+        "native_event_detail"
+      ],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-positive-full.png",
+          "size": 117099,
+          "sha256": "fdc99a2fd68032f25f40a64c9b301379a9674e44f52c3f584513c4a541857841"
+        },
+        {
+          "view": "native_event_detail",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-native-detail.png",
+          "size": 106627,
+          "sha256": "01861b43f9818c639a55570f76c056a318dcef42f5ea4167bdbc0f645b50d8be"
+        }
+      ]
+    },
+    {
+      "id": "branch-ns-gen-segment-ei-test-0",
+      "channel": "soma",
+      "response": "TP",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [
+        0.253
+      ],
+      "keys": [
+        "id",
+        "case_id",
+        "response",
+        "title",
+        "trial_id",
+        "sample_id",
+        "actual_reset_policy",
+        "complete_heading_within_image",
+        "heading_lines",
+        "source_primary",
+        "source_observation",
+        "model_revision",
+        "onset",
+        "relative_stimulus_times",
+        "relative_spike_times",
+        "relative_begin",
+        "relative_end",
+        "frequency_hz",
+        "channel_source",
+        "recorded_channel_maximum_times",
+        "export_bbox",
+        "export_padding_inches",
+        "plotted_channel_count",
+        "soma_count",
+        "limits_scope",
+        "response_limits_scope",
+        "positive_full_view",
+        "data_rescaled",
+        "files",
+        "recorded_soma_maximum_times"
+      ],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/soma/branch-ns-gen-segment-ei-test-0-positive-full.png",
+          "size": 113892,
+          "sha256": "1676e7026c1822648c33ca24e1006e5623876a29ff8c74784706bebf92e8c6ab"
+        }
+      ]
+    },
+    {
+      "id": "branch-ns-gen-segment-ei-test-4",
+      "channel": "lt_potential",
+      "response": "FP",
+      "relative_stimulus_times": [
+        0.0,
+        0.019999999999999574,
+        0.2400000000000002,
+        0.4800000000000004
+      ],
+      "relative_spike_times": [
+        0.02949999999999875,
+        0.2469999999999999
+      ],
+      "keys": [
+        "id",
+        "case_id",
+        "response",
+        "title",
+        "trial_id",
+        "sample_id",
+        "actual_reset_policy",
+        "complete_heading_within_image",
+        "heading_lines",
+        "source_primary",
+        "source_observation",
+        "model_revision",
+        "onset",
+        "relative_stimulus_times",
+        "relative_spike_times",
+        "relative_begin",
+        "relative_end",
+        "frequency_hz",
+        "channel_source",
+        "recorded_channel_maximum_times",
+        "export_bbox",
+        "export_padding_inches",
+        "plotted_channel_count",
+        "soma_count",
+        "limits_scope",
+        "response_limits_scope",
+        "positive_full_view",
+        "data_rescaled",
+        "files",
+        "decision_threshold",
+        "threshold_clipped_in_positive_full_view",
+        "recorded_channel_descriptor",
+        "native_event_detail"
+      ],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-4-positive-full.png",
+          "size": 111797,
+          "sha256": "7d0ce75f339979576074c564fa4523271955877a909d1779c52218b5910951c8"
+        },
+        {
+          "view": "native_event_detail",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-4-native-detail.png",
+          "size": 107017,
+          "sha256": "d80a54077f1e20f093a5aa75858f5ea59ba4279ddcc31bea40f21b9140e2cfa7"
+        }
+      ]
+    },
+    {
+      "id": "branch-ns-gen-segment-ei-test-1",
+      "channel": "lt_potential",
+      "response": "TN",
+      "relative_stimulus_times": [
+        0.0,
+        0.2400000000000002,
+        0.3999999999999999,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "keys": [
+        "id",
+        "case_id",
+        "response",
+        "title",
+        "trial_id",
+        "sample_id",
+        "actual_reset_policy",
+        "complete_heading_within_image",
+        "heading_lines",
+        "source_primary",
+        "source_observation",
+        "model_revision",
+        "onset",
+        "relative_stimulus_times",
+        "relative_spike_times",
+        "relative_begin",
+        "relative_end",
+        "frequency_hz",
+        "channel_source",
+        "recorded_channel_maximum_times",
+        "export_bbox",
+        "export_padding_inches",
+        "plotted_channel_count",
+        "soma_count",
+        "limits_scope",
+        "response_limits_scope",
+        "positive_full_view",
+        "data_rescaled",
+        "files",
+        "decision_threshold",
+        "threshold_clipped_in_positive_full_view",
+        "recorded_channel_descriptor",
+        "native_event_detail"
+      ],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-1-positive-full.png",
+          "size": 111395,
+          "sha256": "147f78d0c44acd8b87a3f8743da6860a89cb77ac35babae03693bd044cb38fa3"
+        },
+        {
+          "view": "native_event_detail",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-1-native-detail.png",
+          "size": 95405,
+          "sha256": "54dd38bd6ec9304bd5231448aa7b7bc3b1dee90794679842c5f635270e66176b"
+        }
+      ]
+    },
+    {
+      "id": "branch-rs-gen-next-segment-test-0",
+      "channel": "lt_potential",
+      "response": "FN",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "keys": [
+        "id",
+        "case_id",
+        "response",
+        "title",
+        "trial_id",
+        "sample_id",
+        "actual_reset_policy",
+        "complete_heading_within_image",
+        "heading_lines",
+        "source_primary",
+        "source_observation",
+        "model_revision",
+        "onset",
+        "relative_stimulus_times",
+        "relative_spike_times",
+        "relative_begin",
+        "relative_end",
+        "frequency_hz",
+        "channel_source",
+        "recorded_channel_maximum_times",
+        "export_bbox",
+        "export_padding_inches",
+        "plotted_channel_count",
+        "soma_count",
+        "limits_scope",
+        "response_limits_scope",
+        "positive_full_view",
+        "data_rescaled",
+        "files",
+        "decision_threshold",
+        "threshold_clipped_in_positive_full_view",
+        "recorded_channel_descriptor",
+        "native_event_detail"
+      ],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-rs-gen-next-segment-test-0-positive-full.png",
+          "size": 109413,
+          "sha256": "826b9d3c9c9459b0df66363ea6dcf8dbcac5586f2b36980708428bca263fb5cf"
+        },
+        {
+          "view": "native_event_detail",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-rs-gen-next-segment-test-0-native-detail.png",
+          "size": 108922,
+          "sha256": "7eb95e0a43b223d5cd61c5cfe55ffae1ad9591e32dbf26ccb9204fb0883dd946"
+        }
+      ]
+    }
+  ],
+  "selected_PNG_visual_review": true,
+  "visual_review_note": "Six exact selected PNGs were read from external cache through read-only SSH and visually inspected at native resolution: target LT full and native-sample detail, target soma full, FP/TN LT full, silent high-threshold FN full. Input events, actual output markers, threshold and axes readable; headings and axes not clipped; threshold note does not mask signal. This is selected review, not review of all453 cache files. No images written locally or to Git.",
+  "new_Native_calls": 0,
+  "original_Train_and_classification_unchanged": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "visually_reviewed_files": [
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-positive-full.png",
+      "size": 117099,
+      "sha256": "fdc99a2fd68032f25f40a64c9b301379a9674e44f52c3f584513c4a541857841"
+    },
+    {
+      "view": "native_event_detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-0-native-detail.png",
+      "size": 106627,
+      "sha256": "01861b43f9818c639a55570f76c056a318dcef42f5ea4167bdbc0f645b50d8be"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/soma/branch-ns-gen-segment-ei-test-0-positive-full.png",
+      "size": 113892,
+      "sha256": "1676e7026c1822648c33ca24e1006e5623876a29ff8c74784706bebf92e8c6ab"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-4-positive-full.png",
+      "size": 111797,
+      "sha256": "7d0ce75f339979576074c564fa4523271955877a909d1779c52218b5910951c8"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-ns-gen-segment-ei-test-1-positive-full.png",
+      "size": 111395,
+      "sha256": "147f78d0c44acd8b87a3f8743da6860a89cb77ac35babae03693bd044cb38fa3"
+    },
+    {
+      "view": "positive_full_view",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-NextRs-SegEINs-independent40-gallery80-20261203-r3/lt_potential/branch-rs-gen-next-segment-test-0-positive-full.png",
+      "size": 109413,
+      "sha256": "826b9d3c9c9459b0df66363ea6dcf8dbcac5586f2b36980708428bca263fb5cf"
+    }
+  ]
+}

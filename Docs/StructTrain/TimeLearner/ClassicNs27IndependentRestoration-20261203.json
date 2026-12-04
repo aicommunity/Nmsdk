@@ -1,0 +1,229 @@
+{
+  "kind": "timelearner_exact_Classic_Ns27_independent_primary_restoration_declaration",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_declared_primary_recovery_acceptance",
+    "schema_version": 1,
+    "job_id": "win14-ns27-restoration-20261203",
+    "base": "C:\\Projects\\TimeLearnerWorker",
+    "actor": "C:\\Projects\\TimeLearnerWorker\\source-ps-r6-20261202-r2",
+    "actor_commit": "a888128ae2a84f72b89c063202cc3ad7bf1f9744",
+    "test_source_root_commit": "9a178024b7803526786a68a214de0f000e0e37ca",
+    "test_source_sha256": "a878cf24ac343ac0b41321ecc2ed26901ac1166dc9cc96332c0a33b24cd6f640",
+    "test_id": "ClassicCountNewFoilPrimaryRestorationTest.test_complete_bytes_and_all_three_production_evaluations_restore",
+    "memory_bytes": 2147483648,
+    "maximum_output_bytes": 1073741824,
+    "minimum_free_bytes": 34359738368,
+    "maximum_wall_seconds": 3600,
+    "archive_root": "//10.245.1.17/disk4tb/Nmsdk-StructTrainExpArchive",
+    "data2_root": "//10.245.1.15/E/Nmsdk-StructTrainExpData",
+    "new_Native_calls": 0,
+    "worker_sha256": "d95cbbfc05e9d8f9b74104f3a803ad8c940a50f02f9bd17472bd7c7e0366a7c9"
+  },
+  "source_archive": {
+    "id": "Classic-Ns-new-foil27",
+    "source": {
+      "commit": "9ad06334ee1a732400e62b4bfaee7f44d63524f6",
+      "path": "Reports/StructTrain/TimeLearner/FrozenClassicCountNewFoils-20261122/result.json",
+      "sha256": "7e22cd0ea1397595ea9556b4c5d6c8c7f8a1cf8c0e3c3b7d0288ab1b3beb1911",
+      "blob": "7921ea092d79bedb9c32aedb1418dac2e10dde92"
+    },
+    "model_revision": "cbf49f5990229085ec8395a98b1c85418e2b6744b8e6bc1255ce8bf69de1bf7b",
+    "threshold": 0.020736298148054874,
+    "counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 25,
+      "targets": 1,
+      "foils": 26,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.9629629629629629,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.038461538461538464
+    },
+    "objects": {
+      "primary.tar.xz": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/af/afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461",
+        "sha256": "afb9100649ecd71f06a056f3beeeaf3308ba5e83178f506a38124fab69686461",
+        "bytes": 1300404
+      },
+      "bundle.json": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/64/6431215131b7b265cb5b6141fe5edb0b1a060b1763e89fd53316545c867c4f6f",
+        "sha256": "6431215131b7b265cb5b6141fe5edb0b1a060b1763e89fd53316545c867c4f6f",
+        "bytes": 16403
+      }
+    },
+    "independent_primary_byte_restoration": true,
+    "new_Train_required": false
+  },
+  "control_commit": "e507ddebd396c0f9becc5900f19abcf2b3f7039d",
+  "acceptance": [
+    "Restore exact98 logical members, verify every original byte and prune only one verified redundant log alias",
+    "Read all27 complete observations from restored files and production-audit manifest/model/counts",
+    "Retain target control and original status; no threshold selection or Native execution",
+    "Remove disposable expanded recovery tree and publish the proof"
+  ],
+  "state": "accepted",
+  "dispatch": {
+    "control_commit": "e507ddebd396c0f9becc5900f19abcf2b3f7039d",
+    "request_sha256": "ba2865bc7496b6a08b9be98d6c585095f24100a7aa9d5d0bac2515d16541208c",
+    "task": {
+      "task_name": "TimeLearner-win14-ns27-restoration-20261203",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "arguments": "-B \"C:\\Projects\\TimeLearnerWorker\\controls\\win14-ns27-restoration-20261203\\worker.py\"",
+      "instance_guid": "{9034E188-E67D-482F-9516-4076B88655DE}",
+      "controller_console_expected": false,
+      "scientific_verdict": null
+    }
+  },
+  "UTC": "2026-12-03T02:42:16.854649+00:00",
+  "actual_acceptance": {
+    "task": {
+      "last_result": 0,
+      "instances": 0,
+      "state": 3
+    },
+    "terminal.json": {
+      "actual_limits": {
+        "flags": 8744,
+        "maximum_processes": 16,
+        "memory_bytes": 2147483648,
+        "peak_job_memory_bytes": 185671680
+      },
+      "disposable_expanded_cache_removed": true,
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "observations": 27,
+      "primary_members": 98,
+      "proof": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-ns27-restoration-20261203\\scratch\\classic-ns27-primary-restoration-proof.json",
+        "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+        "size": 2459
+      },
+      "scientific_verdict": null,
+      "source_archive_unchanged": true,
+      "source_outcome_unchanged": true,
+      "validity": "valid",
+      "wall_seconds": 19.345492799999192
+    },
+    "owner.json": {
+      "creation_filetime": "134407385311228004",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+      "pid": 24836
+    },
+    "test-results.json": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "testsRun": 1
+    },
+    "owner_identity_live": false
+  },
+  "proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 2459,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/d1/d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+    "schema_version": 2,
+    "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "proof_summary": {
+    "archive_members_verified": 98,
+    "retained_regular_files": 97,
+    "verified_redundant_log_aliases_omitted": 1,
+    "complete_observations": 27,
+    "counts": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 0,
+      "TN": 25,
+      "targets": 1,
+      "foils": 26,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.9629629629629629,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.038461538461538464
+    },
+    "archive_unchanged": true,
+    "disposable_cache_removed": true,
+    "new_Native_calls": 0
+  },
+  "publication": {
+    "request": {
+      "kind": "timelearner_closed_reader_receipt_publication",
+      "schema_version": 1,
+      "job_id": "m40-ns27-restoration-proof-20261203",
+      "unit": "timelearner-m40-ns27-restoration-proof-20261203",
+      "base": "/media/user/Data/TimeLearnerRefactor",
+      "actor": "/media/user/Data/TimeLearnerRefactor/operators/split-output-archive-55405cc0632a-20261202-r2",
+      "actor_commit": "55405cc0632a9158b67646716aba51eafe2717a5",
+      "reader_bytes": 2459,
+      "reader_sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+      "source_record": {
+        "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-ns27-restoration-20261203\\scratch\\classic-ns27-primary-restoration-proof.json",
+        "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+        "size": 2459
+      },
+      "minimum_base_free_bytes": 8589934592,
+      "minimum_data_free_bytes": 34359738368,
+      "new_Native_calls": 0,
+      "worker_sha256": "e8be907341593f65af8343046fc58e0adbeba488de07f331a1b5f860376951c4"
+    },
+    "launch": {
+      "control_commit": "e232fd57a288a183bd3119dbea800fb8f0aafc0e",
+      "request_sha256": "9bcb11b9ef92e0a6689653e5c5ecc056842ba42f93a5c20d858bb88e772cdf74",
+      "unit": "timelearner-m40-ns27-restoration-proof-20261203",
+      "state": "MainPID=834432\nActiveState=active\nSubState=running\nInvocationID=ebd0cfce10ea43c59a41b61589d8e533\n"
+    },
+    "files": {
+      "owner.json": {
+        "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+        "pid": 834432,
+        "start_ticks": "534038821",
+        "unit": "timelearner-m40-ns27-restoration-proof-20261203"
+      },
+      "terminal.json": {
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "reader_object": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 2459,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/d1/d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+          "schema_version": 2,
+          "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "scientific_verdict": null,
+        "source_actor_unchanged": true,
+        "source_bytes_unchanged": true,
+        "source_record": {
+          "path": "C:\\Projects\\TimeLearnerWorker\\jobs\\win14-ns27-restoration-20261203\\scratch\\classic-ns27-primary-restoration-proof.json",
+          "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+          "size": 2459
+        },
+        "validity": "valid"
+      }
+    },
+    "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nInvocationID=\n",
+    "verification": {
+      "sha256": "d14969514385923a24ae62bc28da3270ae5f90df0d642807310474ed9bf6f9d5",
+      "size": 2459,
+      "same": true
+    }
+  }
+}

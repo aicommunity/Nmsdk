@@ -1,0 +1,635 @@
+{
+  "kind": "timelearner_goal_progress_profile_waveforms_and_cold_training",
+  "schema_version": 1,
+  "observed_UTC": "2026-11-30T22:03:46.435385+00:00",
+  "root_branch": "codex/timelearner-profile-waveform-20261201",
+  "fixture_and_Python_actor_root_commit": "72a93c5585ee7577f7ec5b2aea4bc03c70f62486",
+  "Pulse_component_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+  "Rdk_component_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "goal_status": "active",
+  "all_plan_stages_complete": false,
+  "formally_accepted_stages": [
+    0
+  ],
+  "stages_1_to_12_remain_partial": true,
+  "waveform_control": {
+    "production_catalogue": {
+      "relative": "experiments/2026-11-30/M40-four-profile-legacy-private-native-waveforms-20261201-r3.json",
+      "sha256": "c925fb2947b4729d9881a6788c0d8742ed2ff98296944dd766be0ba1e8790ac3",
+      "archive_members": 196
+    },
+    "independent_reader": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/AdditionalProfileWaveforms-independent-reader4-20261201.json",
+        "sha256": "46fce582fa1b369e8745af7b800d3c41dc5b5f5ffaed0db477c14f318a7109a2",
+        "size": 1369
+      },
+      "receipt": {
+        "kind": "timelearner_legacy_private_profile_waveforms_independent_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/b8/b862aea52190bf49d43e12c03f1bf0a8cca05c8960725bc2cc771c7d3406ba94",
+          "sha256": "b862aea52190bf49d43e12c03f1bf0a8cca05c8960725bc2cc771c7d3406ba94",
+          "bytes": 1166
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/dd/ddc8ebe1ac55a5c2ebbadde3bd9c7e11f19e3f48fc7506ddce4dc89d346ea034",
+          "sha256": "ddc8ebe1ac55a5c2ebbadde3bd9c7e11f19e3f48fc7506ddce4dc89d346ea034",
+          "bytes": 7072
+        },
+        "members": 5,
+        "expanded_bytes": 35914,
+        "source_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-four-profile-legacy-private-native-waveforms-20261201-r3.json",
+          "sha256": "c925fb2947b4729d9881a6788c0d8742ed2ff98296944dd766be0ba1e8790ac3",
+          "size": 1501
+        },
+        "archive_members_verified": 196,
+        "tests_checked": 8,
+        "waveform_traces_recomputed": 48,
+        "all_actual_loaded_bytes_verified": true,
+        "new_native_model_calls": 0,
+        "new_training_results": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T21:59:30.100496+00:00"
+    },
+    "independent_measurements": {
+      "tests_checked": 8,
+      "skipped": 0,
+      "waveform_traces_recomputed": 48,
+      "all_actual_loaded_bytes_verified": true,
+      "new_native_model_calls": 0,
+      "max_absolute_error": 0.0
+    },
+    "profiles": 4,
+    "topologies": 2,
+    "protocols": [
+      "single excitation",
+      "native four-pulse excitation",
+      "four-pulse excitation with inhibitory inputs"
+    ],
+    "native_tests": 8,
+    "skipped": 0,
+    "traces": 48,
+    "samples_per_trace": 2000,
+    "Classic_columns": 17,
+    "Branch_columns": 8,
+    "all_soma_compartments_included": true,
+    "maximum_absolute_error": 0.0,
+    "full_new_SDK_build_claimed": false,
+    "new_training_results": 0,
+    "limitations": [
+      "Verbatim new fixture linked to frozen component libraries/common fixture objects; not a full SDK rebuild of actor root.",
+      "Tests characterize declared subthreshold inputs and a heterogeneous geometry, not trained classification.",
+      "Preserved r1 LT Potential scalar compile error and r2 Classic soma fixture geometry error; neither is attributed to the model algorithms."
+    ]
+  },
+  "cold_physical_characterization": {
+    "observations": 32,
+    "complete_observations": 32,
+    "raw_isolated_wide_window_peak_measurements_valid": 0,
+    "raw_invalid_flags_preserved": true,
+    "measured_window_proposals": {
+      "Elder": {
+        "record": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-fast3-asymrm-cold-burst-characterization-20261201-r2/measured-window-proposals.json",
+          "sha256": "c30c4e4f1e5059342adbbcb8153bd32b866d29361334c69ad96908be073a28fd",
+          "size": 20722
+        },
+        "proposals": 16,
+        "all_windows_contain_the_measured_assigned_wave": true,
+        "rows": [
+          {
+            "profile_id": "fast3",
+            "topology": "Classic",
+            "input_index": 0,
+            "peak_time": 0.0135,
+            "amplitude": 0.026776213813404892
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Classic",
+            "input_index": 1,
+            "peak_time": 0.0935,
+            "amplitude": 0.02677621381340556
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Classic",
+            "input_index": 2,
+            "peak_time": 0.2535,
+            "amplitude": 0.026776213813405003
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Classic",
+            "input_index": 3,
+            "peak_time": 0.4935,
+            "amplitude": 0.026776213813405003
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Branch",
+            "input_index": 0,
+            "peak_time": 0.0135,
+            "amplitude": 0.026776213813404892
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Branch",
+            "input_index": 1,
+            "peak_time": 0.0935,
+            "amplitude": 0.02677621381340556
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Branch",
+            "input_index": 2,
+            "peak_time": 0.2535,
+            "amplitude": 0.026776213813405003
+          },
+          {
+            "profile_id": "fast3",
+            "topology": "Branch",
+            "input_index": 3,
+            "peak_time": 0.4935,
+            "amplitude": 0.026776213813405003
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Classic",
+            "input_index": 0,
+            "peak_time": 0.02,
+            "amplitude": 0.004590480933837182
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Classic",
+            "input_index": 1,
+            "peak_time": 0.1,
+            "amplitude": 0.004602018844406253
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Classic",
+            "input_index": 2,
+            "peak_time": 0.26,
+            "amplitude": 0.004590486897348756
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Classic",
+            "input_index": 3,
+            "peak_time": 0.5,
+            "amplitude": 0.004590480936230601
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Branch",
+            "input_index": 0,
+            "peak_time": 0.02,
+            "amplitude": 0.004590480933837182
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Branch",
+            "input_index": 1,
+            "peak_time": 0.1,
+            "amplitude": 0.004602018844406253
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Branch",
+            "input_index": 2,
+            "peak_time": 0.26,
+            "amplitude": 0.004590486897348756
+          },
+          {
+            "profile_id": "asymrm_c1nf",
+            "topology": "Branch",
+            "input_index": 3,
+            "peak_time": 0.5,
+            "amplitude": 0.004590480936230601
+          }
+        ]
+      },
+      "Jump12": {
+        "record": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-tau-syminh-cold-burst-characterization-20261201/measured-window-proposals.json",
+          "sha256": "f5348747ce0cbec92520a930f67ca1a54e930e7a218af072b5552e692ebe87f8",
+          "size": 21239
+        },
+        "proposals": 16,
+        "all_windows_contain_the_measured_assigned_wave": true,
+        "rows": [
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Classic",
+            "input_index": 0,
+            "peak_time": 0.0125,
+            "amplitude": 0.01842012238924884
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Classic",
+            "input_index": 1,
+            "peak_time": 0.0925,
+            "amplitude": 0.01842012238924917
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Classic",
+            "input_index": 2,
+            "peak_time": 0.2525,
+            "amplitude": 0.01842012238924906
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Classic",
+            "input_index": 3,
+            "peak_time": 0.4925,
+            "amplitude": 0.01842012238924906
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Branch",
+            "input_index": 0,
+            "peak_time": 0.0125,
+            "amplitude": 0.01842012238924884
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Branch",
+            "input_index": 1,
+            "peak_time": 0.0925,
+            "amplitude": 0.01842012238924917
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Branch",
+            "input_index": 2,
+            "peak_time": 0.2525,
+            "amplitude": 0.01842012238924906
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "topology": "Branch",
+            "input_index": 3,
+            "peak_time": 0.4925,
+            "amplitude": 0.01842012238924906
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Classic",
+            "input_index": 0,
+            "peak_time": 0.0245,
+            "amplitude": 0.015781441626431136
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Classic",
+            "input_index": 1,
+            "peak_time": 0.1045,
+            "amplitude": 0.015828572406203167
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Classic",
+            "input_index": 2,
+            "peak_time": 0.2645,
+            "amplitude": 0.01578146659932167
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Classic",
+            "input_index": 3,
+            "peak_time": 0.5045,
+            "amplitude": 0.015781441636542715
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Branch",
+            "input_index": 0,
+            "peak_time": 0.0245,
+            "amplitude": 0.015781441626431136
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Branch",
+            "input_index": 1,
+            "peak_time": 0.1045,
+            "amplitude": 0.015828572406203167
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Branch",
+            "input_index": 2,
+            "peak_time": 0.2645,
+            "amplitude": 0.01578146659932167
+          },
+          {
+            "profile_id": "syminh_stock_equivalence",
+            "topology": "Branch",
+            "input_index": 3,
+            "peak_time": 0.5045,
+            "amplitude": 0.015781441636542715
+          }
+        ]
+      }
+    },
+    "independent_Elder_primary_reader": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Elder-16-cold-profile-observations-independent-reader4-20261201.json",
+        "sha256": "425e78f23c0045724eff025ed1e237e35295a67834efd132d9f3279531003445",
+        "size": 1417
+      },
+      "receipt": {
+        "kind": "timelearner_Elder_additional_profile_cold_native_burst_independent_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2d/2d274eddc7a0b07d5c73e1a312987cf46ca701af6d174b57f4b453fa48584f33",
+          "sha256": "2d274eddc7a0b07d5c73e1a312987cf46ca701af6d174b57f4b453fa48584f33",
+          "bytes": 1166
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/2b/2bc46f4b7cf7f82a4ff2cf3f93a5fdf1ae5bb975694df7287077dd25393df83d",
+          "sha256": "2bc46f4b7cf7f82a4ff2cf3f93a5fdf1ae5bb975694df7287077dd25393df83d",
+          "bytes": 5848
+        },
+        "members": 5,
+        "expanded_bytes": 26210,
+        "corrected_source_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/Elder-fast3-asymrm-16-cold-observations-full-primary-20261201-corrected.json",
+          "sha256": "457a6d6c9136b0146d57c58df28d1dbce9887361eed831e594cc7aef8ea457e6",
+          "size": 2476
+        },
+        "archive_members_verified": 643,
+        "observations_reaudited": 16,
+        "control_Git_sets_verified": 1,
+        "all_actual_loaded_bytes_verified": true,
+        "training_certificates_created": 0,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T22:02:48.275232+00:00"
+    },
+    "training_references_imported": false,
+    "training_certificates_created": 0,
+    "new_training_results": 0,
+    "interpretation": "Each selected channel contains four separate recorded waves. An isolated-peak window spanning the whole burst is ambiguous by definition. Original per-input training windows each contain exactly the corresponding one of four recorded waves; new Train must capture and validate its own references.",
+    "Jump12_primary_archive_pending": true
+  },
+  "Classic_Rs_rotation3": {
+    "independent_reader": {
+      "execution": "completed",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/ClassicRs-candidate-short-rotation3-independent-reader4-20261201.json",
+        "sha256": "feabc4f896bb845490e5e80284546180d5b001681eb180f00fac3de17baac83a",
+        "size": 1347
+      },
+      "receipt": {
+        "kind": "timelearner_Classic_Rs_candidate_rotation3_independent_reader",
+        "schema_version": 1,
+        "bundle": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/b4/b4e9a8240c2bdf4552f2a4867e38443ec824605471cf54743a8b1c8445fd2aff",
+          "sha256": "b4e9a8240c2bdf4552f2a4867e38443ec824605471cf54743a8b1c8445fd2aff",
+          "bytes": 1313
+        },
+        "primary": {
+          "kind": "nmsdk_structtrain_external_object",
+          "schema_version": 1,
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "object": "objects/sha256/61/61efe8104e8a8af8aef258569f104c9877e68de474a2b5827ced9f1980c8401e",
+          "sha256": "61efe8104e8a8af8aef258569f104c9877e68de474a2b5827ced9f1980c8401e",
+          "bytes": 6380
+        },
+        "members": 6,
+        "expanded_bytes": 21281,
+        "source_catalogue": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/ClassicRs-candidate-short-rotation3-full-primary-20261201.json",
+          "sha256": "0082edbd07d67a536af259816ac35bb6ebdf8e25227326a9e309fcf12877df87",
+          "size": 1827
+        },
+        "archive_members_verified": 89,
+        "observations_reaudited": 8,
+        "control_Git_sets_verified": 1,
+        "temporal_figures_and_manual_QA_pending": true,
+        "new_native_model_calls": 0,
+        "scientific_verdict": null
+      },
+      "new_native_model_calls": 0,
+      "UTC": "2026-11-30T21:55:26.194996+00:00"
+    },
+    "measurements": {
+      "measurements": [
+        {
+          "rotation": "rotation3",
+          "counts": {
+            "TP": 1,
+            "FP": 1,
+            "FN": 0,
+            "TN": 6,
+            "targets": 1,
+            "foils": 7,
+            "target_trials_with_outside_spikes": 0,
+            "accuracy": 0.875,
+            "target_hit_rate": 1.0,
+            "foil_response_rate": 0.14285714285714285
+          },
+          "target_position": 5,
+          "last_input": 3.9425,
+          "spike_times": [
+            3.705,
+            3.9455
+          ],
+          "spike_offsets_seconds": [
+            -0.23749999999999982,
+            0.0030000000000001137
+          ],
+          "spikes_before_last_input": [
+            3.705
+          ],
+          "source_result": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/ClassicRs-candidate-short-rotation3-independent-reader4-20261201/restored-primary/source-0/result.json",
+            "sha256": "35c0a1742669ddbc0d7d5269cf0c3561652e64a6398ecb639047d0182fe486d4",
+            "size": 11241
+          }
+        }
+      ],
+      "all_actual_loaded_bytes_verified": true,
+      "new_native_model_calls": 0
+    },
+    "new_training": false,
+    "threshold_refitted": false,
+    "interpretation": "1 TP/1 FP/6 TN at target position5 does not imply correct target timing: target spikes -237.5 ms and +3 ms relative to last input.",
+    "full_target_position_coverage": false,
+    "temporal_figures_and_manual_QA_pending": true
+  },
+  "new_cold_training_pairs": [
+    {
+      "job_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201",
+      "control_commit": "49daa10930645a167c170b2dd7c8bdeee9f4b15a",
+      "request": {
+        "actor_commit": "72a93c5585ee7577f7ec5b2aea4bc03c70f62486",
+        "sdk": "/media/user/Data/TimeLearnerRefactor/source-Linux-window2-build-agent-20261129",
+        "runtime": "/media/user/Data/TimeLearnerRefactor/readbacks/Linux-window2-build-agent-20261129/NeuroModelerConsole-runtime.json",
+        "runtime_sha256": "12ee91a5e1109b19b518fe1d406c684e57f531322a205707016de20f3a3b86f6",
+        "topology": "Classic",
+        "cases": [
+          {
+            "profile_id": "asymrm_c1nf",
+            "body_capacity": 1e-09
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "body_capacity": 2.5e-10
+          }
+        ],
+        "minimum_free_bytes": 8589934592,
+        "maximum_output_bytes": 6442450944,
+        "per_case_output_bytes": 3221225472,
+        "per_case_native_wall_seconds": 33000,
+        "whole_wall_seconds": 70000
+      }
+    },
+    {
+      "job_id": "Jump12-BranchRs-AsymRm-C1nF-Cquarter-cold-pair-20261201",
+      "control_commit": "e51d3745b0c2820b42525f189aade1adff27b180",
+      "request": {
+        "actor_commit": "72a93c5585ee7577f7ec5b2aea4bc03c70f62486",
+        "sdk": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130",
+        "runtime": "/home/user/Nmsdk-experiments/requests/stockgen-ns-classic-baseline-jump12-20261130/runtime.json",
+        "runtime_sha256": "d567eee66f1e459eda2be4ad8ced6f5b772d6df6bf3c9e700e223a1321d567ec",
+        "topology": "Branch",
+        "cases": [
+          {
+            "profile_id": "asymrm_c1nf",
+            "body_capacity": 1e-09
+          },
+          {
+            "profile_id": "tau_h0_cquarter",
+            "body_capacity": 2.5e-10
+          }
+        ],
+        "minimum_free_bytes": 34359738368,
+        "maximum_output_bytes": 6442450944,
+        "per_case_output_bytes": 3221225472,
+        "per_case_native_wall_seconds": 33000,
+        "whole_wall_seconds": 70000
+      }
+    }
+  ],
+  "new_training_scope": {
+    "declared_cases": 4,
+    "within_pair_factor": "Storage-owned body channel C=1nF versus0.25nF; remaining declared physics equal",
+    "between_host_same_runtime_claimed": false,
+    "C_trim": false,
+    "normalization_code": "N1",
+    "normalization_meaning": "individual Rs",
+    "M": 4,
+    "original_tolerances_preserved": true,
+    "original_search_budgets_preserved": true,
+    "calibration_or_Test_already_completed": false,
+    "source_and_runtime_of_live_jobs_unchanged": true
+  },
+  "new_M40_job_disk_policy": {
+    "facts_before_launch": {
+      "root_free_bytes": 102234681344,
+      "data_free_bytes": 17382907904,
+      "separate_devices": true,
+      "mount": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/media/user/Data\",\n         \"source\": \"/dev/sda\",\n         \"fstype\": \"ext4\"\n      }\n   ]\n}\n"
+    },
+    "minimum_free_bytes": 8589934592,
+    "maximum_new_output_bytes": 6442450944,
+    "maximum_per_case_output_bytes": 3221225472,
+    "OS_disk_minimum_free_bytes": 34359738368,
+    "scope": "New declared M40 pair only. Earlier jobs and general fleet conservative16GiB alert unchanged. .12 retains explicit32GiB user floor.",
+    "reason": "Data is a separate ext4 volume from OS; earlier16GiB was an agent-selected default. Bound and reserve6GiB new outputs while retaining8GiB on Data, continuously monitor; no archived objects or active runtimes removed."
+  },
+  "Windows_console_diagnostic": {
+    "recorded_UTC": "2026-11-30T21:51:44.530116+00:00",
+    "Win14_native_PID": 20512,
+    "Win14_controller_PID": 24556,
+    "controller_executable": "C:/Users/User/AppData/Local/Python/pythoncore-3.14-64/pythonw.exe",
+    "queued_controller_PID": 26436,
+    "current_job_running": true,
+    "queued_next_job_waits": true,
+    "historical_console_closure_caused_specific_failure": "not_established",
+    "policy": "New Windows controllers use pythonw, native children CREATE_NO_WINDOW; do not infer group closure from another session Local job-object absence."
+  },
+  "remaining_required_actions": [
+    "Complete four new cold Train cases; independently audit full primary and typed outcomes.",
+    "Import actual final models; run declared calibration, confirmation and frozen evaluation with Soma/LT/input temporal plots.",
+    "Finish Windows sequential/q4 and C-Off controls; do not restart live jobs.",
+    "Archive Jump12 cold32-subset and independently re-read; finish all target positions and reset/stream controls.",
+    "Remaining modes/physics/lifecycle/export/controller matrix and stage acceptances1–12.",
+    "Complete visual QA, maintained Classic/Branch DOCX v6 and scientific conclusions without equating budget stop, window TP or tooling PASS to Exact."
+  ],
+  "latest_fleet": {
+    "UTC": "2026-11-30T22:05:38.825484+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "native_processes": 0,
+        "disk_free_bytes": 2306842624
+      },
+      {
+        "name": "M40",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "disk_free_bytes": 17256722432
+      },
+      {
+        "name": "Win14",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "disk_free_bytes": 867667042304
+      },
+      {
+        "name": "Win8",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "disk_free_bytes": 455937957888
+      },
+      {
+        "name": "Jump12",
+        "access": "ok",
+        "activity": "native_computation",
+        "native_processes": 1,
+        "disk_free_bytes": 120500903936
+      },
+      {
+        "name": "Worker4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "native_processes": 0,
+        "disk_free_bytes": 150368550912
+      }
+    ]
+  }
+}

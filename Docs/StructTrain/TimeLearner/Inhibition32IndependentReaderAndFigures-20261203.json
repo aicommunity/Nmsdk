@@ -1,0 +1,163 @@
+{
+  "kind": "timelearner_inhibition_PSI_SegEI_independent32_reader_and_figures",
+  "schema_version": 1,
+  "UTC": "2026-12-03T16:42:09.005374+00:00",
+  "control": {
+    "control_commit": "93f31179ab9a108c0c7dc056492c5bbc13e37782",
+    "request_sha256": "7efae58349cdf9223658e7f1170cb4bb595376e2cc90f3ac1e9932a6f1859b7d",
+    "unit": "tl-Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+    "state": "MainPID=2753511\nActiveState=active\nSubState=running\nInvocationID=e7e621bdfbde4171bf2a8f32040cc642\n"
+  },
+  "request": {
+    "kind": "timelearner_closed_inhibition32_independent_reader_and_gallery",
+    "schema_version": 1,
+    "job_id": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+    "unit": "tl-Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+    "base": "/home/user/Nmsdk-experiments",
+    "actor": "/home/user/Nmsdk-experiments/operators/signal-zoom-4b1b84a8240a-20261203",
+    "actor_commit": "4b1b84a8240a7e34e957d667ffe9c6d14d9a10ce",
+    "data": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "archive": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+    "plotting_site": "/home/user/Nmsdk-tools/plot-runtime-fr4/venv/lib/python3.10/site-packages",
+    "worker_sha256": "ae3f893b83940b0d354d5ab6b596e8cd5a1647c3b4813ab80d9bb2e56305cfed",
+    "catalogues": [
+      {
+        "worker": "Win14",
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-inhibition-BranchNs-PreinhBoth-complete-primary-20261203.json",
+          "size": 15752,
+          "sha256": "749a092e3c2cbbbf3a20ea873184c5776549258555d53634e354a49f5ecf4aa3"
+        },
+        "members": 757,
+        "case_ids": [
+          "Branch-Ns-Preinh2_5-both"
+        ]
+      },
+      {
+        "worker": "Win8",
+        "record": {
+          "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win8-inhibition-BranchRs-SegEI-complete-primary-20261203.json",
+          "size": 15583,
+          "sha256": "05498c2c163ffffc6d1eed739a9d9b6513df6dab712a7bf9c2a6f3fdd41c5d86"
+        },
+        "members": 1327,
+        "case_ids": [
+          "Branch-Rs-Gen-segment_ei"
+        ]
+      }
+    ],
+    "expected_restored_members": 2084,
+    "expected_observations": 32,
+    "expected_figure_sets": 64,
+    "new_Native_calls": 0,
+    "preserved_preparation_refusal": "r1: exact hash field was mistyped in copied coordinator; refused before restoration or Native; fields corrected to sha256 in new r2 only"
+  },
+  "actual_terminal": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+    "cache_files": 364,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 7591,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/b3/b308227c440dd600b6cd1f03474989d139e5a54ff6f43624cf1453d4bb0094e7",
+      "schema_version": 2,
+      "sha256": "b308227c440dd600b6cd1f03474989d139e5a54ff6f43624cf1453d4bb0094e7",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "complete_observations": 32,
+    "execution": "completed",
+    "figure_sets": 64,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2196,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/76/7686aa7f585eadcdf424cac4875252608aeda2b950426bd28defee3430a8d614",
+        "schema_version": 2,
+        "sha256": "7686aa7f585eadcdf424cac4875252608aeda2b950426bd28defee3430a8d614",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 26384,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/cc/ccd7fb5aed7a170f9f32833e05b4450651def35127ec370276fcf0a1c35d69bb",
+        "schema_version": 2,
+        "sha256": "ccd7fb5aed7a170f9f32833e05b4450651def35127ec370276fcf0a1c35d69bb",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "restored_members": 2084,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "visual_review_complete": false
+  },
+  "cache_readback": {
+    "bytes": 63950496,
+    "files": 364,
+    "two_complete_stable_readbacks": true
+  },
+  "closed_unit": "MainPID=0\nMemoryCurrent=[not set]\nActiveState=inactive\n",
+  "selected_PNG_visual_review": false,
+  "source_runtime_not_reattested": true,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "selected_visual_QA_complete": true,
+  "selected_visual_QA_png_count": 2,
+  "selected_visual_QA": [
+    {
+      "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+      "case": "branch-ns-preinh2-5-both-test",
+      "channel": "lt_potential",
+      "response": "FN",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-ns-preinh2-5-both-test-0-positive-full.png",
+          "size": 112524,
+          "sha256": "2a5b33adb166e29af77a688a9816604233812325dca671579a3703c588893c29"
+        }
+      ]
+    },
+    {
+      "job": "Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1",
+      "case": "branch-rs-gen-segment-ei-test",
+      "channel": "lt_potential",
+      "response": "FN",
+      "relative_stimulus_times": [
+        0.0,
+        0.08,
+        0.24,
+        0.48
+      ],
+      "relative_spike_times": [],
+      "selected": [
+        {
+          "view": "positive_full_view",
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-inhibition-PreinhNs-SegEIRs-independent32-gallery64-20261203-r1/lt_potential/branch-rs-gen-segment-ei-test-0-positive-full.png",
+          "size": 113928,
+          "sha256": "079c8933c3178aaa7f71ac8ef209040aa27f1057d3b7d2ca06f64db6aeaf7126"
+        }
+      ]
+    }
+  ],
+  "all_images_reviewed": false
+}

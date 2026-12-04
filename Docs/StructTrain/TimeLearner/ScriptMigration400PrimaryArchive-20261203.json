@@ -1,0 +1,81 @@
+{
+  "kind": "timelearner_migration400_primary_archive",
+  "schema_version": 1,
+  "request": {
+    "kind": "timelearner_migration400_primary_archive_declaration",
+    "schema_version": 1,
+    "job_id": "Worker4-migration400-primary-archive-20261203",
+    "unit": "timelearner-Worker4-migration400-primary-archive-20261203",
+    "base": "/home/user/Nmsdk-experiments",
+    "actor": "/home/user/Nmsdk-experiments/operators/migration400-cli-cb1e6e811831-20261203",
+    "actor_commit": "cb1e6e8118310d38a340e7744692396874d7fd76",
+    "source_job": "Worker4-migration400-production-cli-20261203",
+    "source_control_commit": "f31cabb2e6a39a29f0a6bdc7b359b6513e844a17",
+    "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+    "worker_sha256": "fa6e466ae7bb88bfb962097363f729144a96a73652be5792eee17bb4ca351d6d"
+  },
+  "dispatch": {
+    "control_commit": "fd106ea6708e76161d3a78c043dd64f353ce6b5e",
+    "request_sha256": "a3b801ca892a7ea7a2e31f8f3f4d8f1f505011d4abfc26b1bb9dd5c4748a3397",
+    "unit": "timelearner-Worker4-migration400-primary-archive-20261203",
+    "state": "MainPID=2467900\nActiveState=active\nSubState=running\nInvocationID=d87efa56baf044b1899fe345a5758d54\n"
+  },
+  "state": "published_and_byte_verified_from_M40",
+  "source_records_verified": 400,
+  "whole_migration_attested": false,
+  "scientific_verdict": null,
+  "actual_terminal": {
+    "execution": "completed",
+    "validity": "published_objects_byte_verified",
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "bytes": 3535,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "members": 50,
+    "expanded_bytes": 33438628,
+    "source_records_verified": 400,
+    "whole_migration_attested": false,
+    "new_model_execution": false,
+    "scientific_verdict": null
+  },
+  "M40_verification": {
+    "all_objects_byte_verified_from_M40": true,
+    "objects": {
+      "catalogue": {
+        "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "bytes": 3535
+      },
+      "bundle.json": {
+        "sha256": "273a454c8577dc332a3aaaa2bc5cf760ec36386933a628fd9788551b6cd81555",
+        "bytes": 8187
+      },
+      "primary.tar.xz": {
+        "sha256": "76b0ddbe676fbe269c5c5753dbeebb98e02ff72e12085a8950d391aad5220344",
+        "bytes": 24399464
+      }
+    },
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "bytes": 3535,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "members": 50,
+    "expanded_bytes": 33438628,
+    "source_control_commit": "f31cabb2e6a39a29f0a6bdc7b359b6513e844a17"
+  }
+}

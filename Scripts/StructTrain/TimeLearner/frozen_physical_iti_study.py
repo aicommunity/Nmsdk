@@ -103,14 +103,14 @@ def declare_job(original, run_id, *, rotation, cadence, reset_policy):
     return job, design
 
 
-def condition(job, design, runtime, *, threshold):
+def condition(job, design, runtime, *, threshold, protocol_source=None):
     """Scientific identity excludes attempt IDs, paths and unrelated cases."""
     from pathlib import Path
     model = job['source_model_data']
     trials = [{k:v for k,v in t.items() if k not in ('run_id','trial_id')} for t in job['trials']]
     payloads = dict(
-        algorithm=dict(protocol_id=PROTOCOL, implementation_id=job['implementation_id'],
-            protocol_source_sha256=file_record(Path(__file__))['sha256'],
+        algorithm=dict(protocol_id=design['protocol_id'], implementation_id=job['implementation_id'],
+            protocol_source_sha256=file_record(Path(__file__) if protocol_source is None else Path(protocol_source))['sha256'],
             native_runtime_content=runtime_content_identity(runtime)),
         model_spec=model['configuration']['model'],
         storage_profiles=dict(model_revision=model['model_revision'], model_data_sha256=model['sha256']),

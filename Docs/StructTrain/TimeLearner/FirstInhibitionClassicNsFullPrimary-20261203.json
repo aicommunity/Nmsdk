@@ -1,0 +1,137 @@
+{
+  "kind": "timelearner_first_inhibition_Classic_Ns_primary_publication",
+  "schema_version": 1,
+  "UTC": "2026-12-03T10:51:24.344444+00:00",
+  "source_job": "M40-inhibition-Classic-Ns-Gen-both-20261203-r1",
+  "source_execution": "completed",
+  "source_training_outcome": "invalid_observation",
+  "completed_boundary": false,
+  "source_controller_failure_preserved": true,
+  "full_production_audit": {
+    "completed_boundary": false,
+    "execution": "completed",
+    "external_primary_publication_complete": false,
+    "full_native_Train_audit_passed": true,
+    "full_primary_audit": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-inhibition-ClassicNs-retained-Train-full-audit-20261203-r1/full-primary-audit.json",
+      "sha256": "1bf965a6616c567c1dc8c902c3cf76ad743daff31aea00772c23fa074e67ea8b",
+      "size": 35679
+    },
+    "new_Native_model_calls": 0,
+    "new_Train": false,
+    "original_controller_failure_preserved": true,
+    "original_group_not_reinspected_on_this_other_host": true,
+    "physical_snapshots": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-inhibition-ClassicNs-retained-Train-full-audit-20261203-r1/physical-snapshots.json",
+      "sha256": "44219bfdbd6b8c7e11ed4898e7e3ff876b897aa78035c4f6c3726f06d8cc1165",
+      "size": 5871
+    },
+    "recognition_complete": false,
+    "scientific_verdict": null,
+    "source_group_reobserved_on_original_host": true,
+    "training_outcome": "invalid_observation",
+    "validity": "valid_source_primary",
+    "wall_seconds": 231.99665950005874
+  },
+  "external_archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1929,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/b3/b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+      "schema_version": 2,
+      "sha256": "b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "compressed_bytes": 28823756,
+    "execution": "completed",
+    "expanded_bytes": 519942470,
+    "members": 654,
+    "new_Native_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 118559,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/3e/3e01a10982a41d89d522a4a4dd6aec2c1097f536865df3be383a08a5332d58ff",
+        "schema_version": 2,
+        "sha256": "3e01a10982a41d89d522a4a4dd6aec2c1097f536865df3be383a08a5332d58ff",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 28823756,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/60/6040e5241f68e49830f79bf443b341c5667efa3921397cedff653cd1c818e4d2",
+        "schema_version": 2,
+        "sha256": "6040e5241f68e49830f79bf443b341c5667efa3921397cedff653cd1c818e4d2",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "recognition_complete": false,
+    "restoration": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-inhibition-ClassicNs-complete-primary-20261203-r1/restoration.json",
+      "sha256": "ca015222bf21ce93d82766180e128815a877164f9c4d142126e09b187d44ed3c",
+      "size": 425
+    },
+    "scientific_verdict": null,
+    "source_files_deleted": false,
+    "validity": "valid_complete_primary"
+  },
+  "independent_restored_audit_job": "Elder-inhibition-ClassicNs-primary654-stable-recovery-20261203-r1",
+  "independent_restored_audit_state": "completed; all654 member bytes verified twice, production Train audit equals recorded result",
+  "recognition_complete": false,
+  "new_Native_calls_for_audit_and_publication": 0,
+  "scientific_verdict": null,
+  "independent_restored_audit": {
+    "execution": "completed",
+    "full_production_Train_audit_matches": true,
+    "independent_reader": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1703,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/97/971eec00a55d6b6a080ad235144b1706ce649c56b45a92123ceab43be05ab9bf",
+      "schema_version": 2,
+      "sha256": "971eec00a55d6b6a080ad235144b1706ce649c56b45a92123ceab43be05ab9bf",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "members_verified": 654,
+    "new_Native_calls": 0,
+    "recognition_complete": false,
+    "scientific_verdict": null,
+    "source_catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1929,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/b3/b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+      "schema_version": 2,
+      "sha256": "b3f38ad3ff2b44e6b59a1ea3072ccf9eca516e11950e5c7fa6484ae01b48e851",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "source_files_deleted": false,
+    "validity": "valid"
+  },
+  "original_restore_epoch_refusal": {
+    "no_automatic_Native_retry": true,
+    "reason": "EvidenceError('bundle_archive_changed_during_restore')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-inhibition-ClassicNs-independent-primary654-20261203-r1/worker.py\", line 23, in <module>\n    restored=restore_native_bundle(I/'bundle.json',I/'restored',compatibility='retain-regular-glog-aliases-v1');write('restoration.json',restored)\n  File \"/home/user/timelearner-refactor/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/portable_primary.py\", line 278, in restore_native_bundle\n    require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==\n  File \"/home/user/timelearner-refactor/operators/inhibition-science-a95ea782c641-20261203/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: bundle_archive_changed_during_restore\n"
+  },
+  "original_restore_epoch_refusal_not_reclassified": true,
+  "new_restoration_performed_in_recovery": false,
+  "recovery_control_commit": "716dfb60203198e5a72c301c0b1173f8790880e3"
+}

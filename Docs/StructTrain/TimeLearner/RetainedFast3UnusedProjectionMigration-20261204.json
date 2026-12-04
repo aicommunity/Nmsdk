@@ -1,0 +1,25 @@
+{
+  "kind": "timelearner_unused_projection_launcher_retirement",
+  "schema_version": 1,
+  "retired_repository": "root",
+  "retired_path": "Scripts/StructTrain/TimeLearner/retained_cold_projection.py",
+  "last_commit": "29e59c5fd82ca6e1d107a18aefd5c9f2a7b85c9d",
+  "blob": "670b47757c984c07084bd40bd6560644b781f213",
+  "reason": "The exact original Fast3 source projections, full real frozen tests and48-observation independent reader already existed. Their archived file-byte bindings are now verified; another restore/projection or Train/Test is unnecessary.",
+  "preserved_failed_preparations": [
+    {
+      "job": "Worker4-retained-Fast3-two-models-projection-20261204-r1",
+      "control_commit": "d24044517211f650d87ff8c6343707b21e422982",
+      "failure": "old Python actor lacked generated_metadata; before output/reservations"
+    },
+    {
+      "job": "Worker4-retained-Fast3-two-models-projection-20261204-r2",
+      "control_commit": "c4d05dfcf6b672e42e00166acc5134318c0157ea",
+      "failure": "Main rejected cross-filesystem CAS write before restoration"
+    }
+  ],
+  "new_Native_calls": 0,
+  "new_Train": 0,
+  "active_wrapper_retained": false,
+  "third_attempt_required": false
+}

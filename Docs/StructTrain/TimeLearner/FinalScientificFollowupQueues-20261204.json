@@ -1,0 +1,743 @@
+{
+  "kind": "timelearner_finite_scientific_followup_actual_state",
+  "schema_version": 1,
+  "UTC": "2026-12-04T21:17:06.575841+00:00",
+  "ClassicNs_SymInh_actual_frozen_evaluation": {
+    "unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "terminal.json": {
+      "execution": "completed",
+      "independent_holdout": false,
+      "independent_restoration_complete": false,
+      "new_Train": false,
+      "phases": {
+        "Test": {
+          "early_target_spike_count": 1,
+          "metrics": {
+            "by_reset_policy": {
+              "reset_per_trial": {
+                "FN": 0,
+                "FP": 3,
+                "TN": 4,
+                "TP": 1,
+                "accuracy": 0.625,
+                "criterion_assessed": true,
+                "criterion_satisfied": false,
+                "foil_response_rate": 0.42857142857142855,
+                "foils": 7,
+                "target_hit_rate": 1.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              }
+            },
+            "calibration": {
+              "ltzone_path": "$.LTZone",
+              "protocol": "matched-real-probe-fixed-threshold",
+              "status": "fixed",
+              "threshold": 0.015612446233191926
+            },
+            "calibration_confirmed": false,
+            "calibration_evidence_checked": false,
+            "coverage_policy": "per_trial_windows",
+            "criterion": {
+              "anchor": "onset",
+              "begin_offset": 0.0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "data_only": true,
+            "declared_training_outcome": null,
+            "effective_threshold": 0.015612446233191926,
+            "evaluation_spec_digest": "95b0f4a31799d00ad068368050bff6072e204a875a974ef76fadbcb0e18480dd",
+            "evaluation_verdict": null,
+            "invalid_trial_ids": [],
+            "model_revision": "5f88daec75e68b6deffbeec127b86378f99f6342770bebd7a9139b623d89e6f1",
+            "native_execution_verified": false,
+            "pooled_counts": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "reason": "complete_declared_evaluation",
+            "run_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test",
+            "schema_version": 1,
+            "source_boundary": {
+              "archive_sha256": "0a77a839e6d989e50dbae1d9c5362711e80ad33e365ae9720e7c010c8ecd22d6",
+              "kind": "matched_closed_physical_model",
+              "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+              "schema_version": 1
+            },
+            "source_training_evidence_checked": false,
+            "training_certificate_present": false,
+            "training_completed": null,
+            "trials": [
+              {
+                "classification": "TP",
+                "early_spikes": [],
+                "label": "target",
+                "late_spikes": [],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 0.01,
+                "response_end": 2.0,
+                "sample_id": "phasea-row-0",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-0",
+                "window_spikes": [
+                  0.2635
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 2.0105,
+                "response_end": 4.000500000000001,
+                "sample_id": "phasea-row-1",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-1",
+                "window_spikes": []
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 4.011,
+                "response_end": 6.001,
+                "sample_id": "phasea-row-2",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-2",
+                "window_spikes": [
+                  4.5005
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 6.0115,
+                "response_end": 8.0015,
+                "sample_id": "phasea-row-3",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-3",
+                "window_spikes": []
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 8.012,
+                "response_end": 10.002,
+                "sample_id": "phasea-row-4",
+                "spike_count": 2,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-4",
+                "window_spikes": [
+                  8.0385,
+                  8.261
+                ]
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 10.0125,
+                "response_end": 12.0025,
+                "sample_id": "phasea-row-5",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-5",
+                "window_spikes": [
+                  10.4955
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 12.013,
+                "response_end": 14.003,
+                "sample_id": "phasea-row-6",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-6",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 14.0135,
+                "response_end": 16.003500000000003,
+                "sample_id": "phasea-row-7",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/phasea-row-7",
+                "window_spikes": []
+              }
+            ],
+            "validity": "valid"
+          },
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test-native-result.json",
+            "sha256": "fe3c4575762bfc53fce67558b2c2b241f64c77d63483f3012478cc896e60ac47",
+            "size": 2508
+          },
+          "physical_archive": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/native/matched-physical-evaluation/physical-archive-data.json",
+            "sha256": "6b8a67b467a35773bad746c185700f9089d7ecb700f746bcb8beb5e1742d9039",
+            "size": 4713474
+          },
+          "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/Test/native/matched-physical-evaluation",
+          "source_model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+          "target_spike_lags_from_last_input": [
+            -0.22649999999999998
+          ]
+        },
+        "baseline": {
+          "early_target_spike_count": 0,
+          "metrics": {
+            "by_reset_policy": {
+              "reset_per_trial": {
+                "FN": 1,
+                "FP": 0,
+                "TN": 7,
+                "TP": 0,
+                "accuracy": 0.875,
+                "criterion_assessed": true,
+                "criterion_satisfied": false,
+                "foil_response_rate": 0.0,
+                "foils": 7,
+                "target_hit_rate": 0.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              }
+            },
+            "calibration": {
+              "ltzone_path": "$.LTZone",
+              "protocol": "matched-real-probe-fixed-threshold",
+              "status": "fixed",
+              "threshold": 100
+            },
+            "calibration_confirmed": false,
+            "calibration_evidence_checked": false,
+            "coverage_policy": "per_trial_windows",
+            "criterion": {
+              "anchor": "onset",
+              "begin_offset": 0.0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "data_only": true,
+            "declared_training_outcome": null,
+            "effective_threshold": 100.0,
+            "evaluation_spec_digest": "e9e21a16652e355efbeb09f632d4932e5ccca5ec43bad64a77159125a722edb8",
+            "evaluation_verdict": null,
+            "invalid_trial_ids": [],
+            "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+            "native_execution_verified": false,
+            "pooled_counts": {
+              "FN": 1,
+              "FP": 0,
+              "TN": 7,
+              "TP": 0,
+              "accuracy": 0.875,
+              "foil_response_rate": 0.0,
+              "foils": 7,
+              "target_hit_rate": 0.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "reason": "complete_declared_evaluation",
+            "run_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline",
+            "schema_version": 1,
+            "source_boundary": {
+              "archive_sha256": "0a77a839e6d989e50dbae1d9c5362711e80ad33e365ae9720e7c010c8ecd22d6",
+              "kind": "matched_closed_physical_model",
+              "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+              "schema_version": 1
+            },
+            "source_training_evidence_checked": false,
+            "training_certificate_present": false,
+            "training_completed": null,
+            "trials": [
+              {
+                "classification": "FN",
+                "early_spikes": [],
+                "label": "target",
+                "late_spikes": [],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 0.01,
+                "response_end": 2.0,
+                "sample_id": "phasea-row-0",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-0",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 2.0105,
+                "response_end": 4.000500000000001,
+                "sample_id": "phasea-row-1",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-1",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 4.011,
+                "response_end": 6.001,
+                "sample_id": "phasea-row-2",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-2",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 6.0115,
+                "response_end": 8.0015,
+                "sample_id": "phasea-row-3",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-3",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 8.012,
+                "response_end": 10.002,
+                "sample_id": "phasea-row-4",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-4",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 10.0125,
+                "response_end": 12.0025,
+                "sample_id": "phasea-row-5",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-5",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 12.013,
+                "response_end": 14.003,
+                "sample_id": "phasea-row-6",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-6",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 14.0135,
+                "response_end": 16.003500000000003,
+                "sample_id": "phasea-row-7",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/phasea-row-7",
+                "window_spikes": []
+              }
+            ],
+            "validity": "valid"
+          },
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline-native-result.json",
+            "sha256": "c61a76abd365695f1d01af93f177eb712cdcaa0b297a9a09dcf7d3a2f95bf8a0",
+            "size": 2516
+          },
+          "physical_archive": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/native/matched-physical-evaluation/physical-archive-data.json",
+            "sha256": "c37133e05d9774d99f27ef44ee976958af63338adbc93e539e118a301f7b8e82",
+            "size": 4713423
+          },
+          "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/baseline/native/matched-physical-evaluation",
+          "source_model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+          "target_spike_lags_from_last_input": []
+        },
+        "confirmation": {
+          "early_target_spike_count": 1,
+          "metrics": {
+            "by_reset_policy": {
+              "reset_per_trial": {
+                "FN": 0,
+                "FP": 3,
+                "TN": 4,
+                "TP": 1,
+                "accuracy": 0.625,
+                "criterion_assessed": true,
+                "criterion_satisfied": false,
+                "foil_response_rate": 0.42857142857142855,
+                "foils": 7,
+                "target_hit_rate": 1.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              }
+            },
+            "calibration": {
+              "ltzone_path": "$.LTZone",
+              "protocol": "matched-real-probe-fixed-threshold",
+              "status": "fixed",
+              "threshold": 0.015612446233191926
+            },
+            "calibration_confirmed": false,
+            "calibration_evidence_checked": false,
+            "coverage_policy": "per_trial_windows",
+            "criterion": {
+              "anchor": "onset",
+              "begin_offset": 0.0,
+              "end_offset": null,
+              "id": "post_anchor_target_whole_window_foil_v1",
+              "reject_target_outside_window": true
+            },
+            "data_only": true,
+            "declared_training_outcome": null,
+            "effective_threshold": 0.015612446233191926,
+            "evaluation_spec_digest": "70377c259b38843779124bb337879dad954ee1eb9ec760dca73a916bb6ac6d52",
+            "evaluation_verdict": null,
+            "invalid_trial_ids": [],
+            "model_revision": "5f88daec75e68b6deffbeec127b86378f99f6342770bebd7a9139b623d89e6f1",
+            "native_execution_verified": false,
+            "pooled_counts": {
+              "FN": 0,
+              "FP": 3,
+              "TN": 4,
+              "TP": 1,
+              "accuracy": 0.625,
+              "foil_response_rate": 0.42857142857142855,
+              "foils": 7,
+              "target_hit_rate": 1.0,
+              "target_trials_with_outside_spikes": 0,
+              "targets": 1
+            },
+            "reason": "complete_declared_evaluation",
+            "run_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation",
+            "schema_version": 1,
+            "source_boundary": {
+              "archive_sha256": "0a77a839e6d989e50dbae1d9c5362711e80ad33e365ae9720e7c010c8ecd22d6",
+              "kind": "matched_closed_physical_model",
+              "model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+              "schema_version": 1
+            },
+            "source_training_evidence_checked": false,
+            "training_certificate_present": false,
+            "training_completed": null,
+            "trials": [
+              {
+                "classification": "TP",
+                "early_spikes": [],
+                "label": "target",
+                "late_spikes": [],
+                "presentation_index": 0,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 0.01,
+                "response_end": 2.0,
+                "sample_id": "phasea-row-0",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-0",
+                "window_spikes": [
+                  0.2635
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 1,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 2.0105,
+                "response_end": 4.000500000000001,
+                "sample_id": "phasea-row-1",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-1",
+                "window_spikes": []
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 2,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 4.011,
+                "response_end": 6.001,
+                "sample_id": "phasea-row-2",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-2",
+                "window_spikes": [
+                  4.5005
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 3,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 6.0115,
+                "response_end": 8.0015,
+                "sample_id": "phasea-row-3",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-3",
+                "window_spikes": []
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 4,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 8.012,
+                "response_end": 10.002,
+                "sample_id": "phasea-row-4",
+                "spike_count": 2,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-4",
+                "window_spikes": [
+                  8.0385,
+                  8.261
+                ]
+              },
+              {
+                "classification": "FP",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 5,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 10.0125,
+                "response_end": 12.0025,
+                "sample_id": "phasea-row-5",
+                "spike_count": 1,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-5",
+                "window_spikes": [
+                  10.4955
+                ]
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 6,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 12.013,
+                "response_end": 14.003,
+                "sample_id": "phasea-row-6",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-6",
+                "window_spikes": []
+              },
+              {
+                "classification": "TN",
+                "early_spikes": [],
+                "label": "foil",
+                "late_spikes": [],
+                "presentation_index": 7,
+                "reset_policy": "reset_per_trial",
+                "response_begin": 14.0135,
+                "response_end": 16.003500000000003,
+                "sample_id": "phasea-row-7",
+                "spike_count": 0,
+                "trial_id": "Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/phasea-row-7",
+                "window_spikes": []
+              }
+            ],
+            "validity": "valid"
+          },
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation-native-result.json",
+            "sha256": "f1718dd445365790dac8d7cede6d4eb6bcd76336e2f006ab73369a593f9b0b79",
+            "size": 2524
+          },
+          "physical_archive": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation/physical-archive-data.json",
+            "sha256": "6b8a67b467a35773bad746c185700f9089d7ecb700f746bcb8beb5e1742d9039",
+            "size": 4713474
+          },
+          "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1/confirmation/native/matched-physical-evaluation",
+          "source_model_revision": "9b529def2ebad2c9d4ca05a5f564868e09465929f00b739b8674987c9001be86",
+          "target_spike_lags_from_last_input": [
+            -0.22649999999999998
+          ]
+        }
+      },
+      "protocol": "historical_same_matrix",
+      "scientific_verdict": null,
+      "source_training_evidence_checked": true,
+      "threshold": 0.015612446233191926,
+      "threshold_proposal_status": "candidate",
+      "threshold_really_confirmed": true,
+      "training_certificate_transferred": false,
+      "validity": "complete_actual_frozen_evaluation"
+    }
+  },
+  "ClassicNs_limits": "Test1TP/3FP/4TN; target226.5ms before last impulse. Broad-window TP is retained, no whole-pattern detection claim. Original BudgetExhausted remains unchanged. Archive/figures not yet complete.",
+  "first_LT_closed_controller": {
+    "unit": "MainPID=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "terminal.json": {
+      "Native_execution": "completed",
+      "all_Native_groups_closed": true,
+      "condition_id": "S-Classic-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "execution": "completed",
+      "full_history_audit_complete": false,
+      "new_Train": 1,
+      "physical_snapshots": 1,
+      "recognition_complete": false,
+      "runtime_provenance": "loaded_files_captured",
+      "scientific_verdict": null
+    },
+    "progress.json": {
+      "condition_id": "S-Classic-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "phase": "cold-native-Train"
+    }
+  },
+  "first_LT_original_training": {
+    "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Rs-AdditionalLT-cold-20261204-r1/train",
+    "source_job": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Rs-AdditionalLT-cold-20261204-r1/train-job.json",
+      "size": 817115,
+      "sha256": "46512e117f6a8acfd694147ff5649acf088819e2a660be037e79d0cd53183416"
+    },
+    "execution_file_sha256": "740242af2d62edc456610857bcf6e0331ca2154b6bfe7f4770f65d76659721cb",
+    "package_file_sha256": "d7a215ff5154ede0c1f8e133e918bc0ca2f890f01263721e431077820d0cb58c",
+    "training_outcome": "invalid_observation",
+    "completed_boundary": false,
+    "model_revision": "6a928117b79f93b412cf1768e22eafe01966fb72d2449e8d5ba803f87876f377",
+    "physical_DATA": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Rs-AdditionalLT-cold-20261204-r1/train/native/train_physical_model_data.json",
+      "size": 3308391,
+      "sha256": "bfb756885358cb8c8256d1b516b67bac4d45006685763f6188a72613a4fac2fa"
+    },
+    "execution_record": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Rs-AdditionalLT-cold-20261204-r1/train/native/execution.json",
+      "size": 123330,
+      "sha256": "740242af2d62edc456610857bcf6e0331ca2154b6bfe7f4770f65d76659721cb"
+    },
+    "Native_closure": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "reason": "bound_unit_and_group_absent",
+      "scientific_verdict": null,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "216a31a1ac536a135ddfaf920814fb7efffee07afaa657882449cbddd87f9079",
+        "unit": "timelearner-77b1f63b-d0fb-4cfb-8ad6-02ff049d128d.service",
+        "invocation_id": "33b6cfabdfcb45e49d0939efdff7f428",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-77b1f63b-d0fb-4cfb-8ad6-02ff049d128d.service",
+        "initial_main_pid": 1808911,
+        "initial_start_ticks": "704300692",
+        "sha256": "29ae71920aa03b18e0ffba4d8c623381635e4d00396c1062adfbf179b589f8a4"
+      },
+      "state": {
+        "Type": "",
+        "Restart": "no",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryMax": "infinity",
+        "TasksMax": "76864",
+        "KillMode": "control-group",
+        "Description": "timelearner-77b1f63b-d0fb-4cfb-8ad6-02ff049d128d.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": ""
+      }
+    }
+  },
+  "first_LT_history_reader_launch": {
+    "control_commit": "be775338903b861676178f53a680534b3a44cf83",
+    "request_sha256": "6f605e75308a447d65bc0f3d15549d62cca73a1ffc4d11a8a072857e9c897aa3",
+    "unit": "tl-Worker4-final-ClassicRs-AdditionalLT-full-history-audit-20261204-r1",
+    "state": "MainPID=3503056\nActiveState=active\nSubState=running\nInvocationID=ef38fc0f54e44e44817ddb1cd02e8154\n"
+  },
+  "second_LT_BranchNs_cold_launch": {
+    "control_commit": "d230e6793c12e829bf0965dde76a5483e918f0e3",
+    "request_sha256": "74a2881e336c7433e4f961c7e4c2f11b4fc1ccd80605b55b86d7f1357a90d0ec",
+    "unit": "tl-Jump12-final-Branch-Ns-AdditionalLT-cold-20261204-r1",
+    "state": "MainPID=2112983\nActiveState=active\nSubState=running\nInvocationID=5a2edd433c3d42028c8bc3ced3f68405\n"
+  },
+  "last_SymInh_BranchNs_evaluation_launch": {
+    "control_commit": "c8dd5bc80be5f471521e369b21a5d4c6a439d1d2",
+    "request_sha256": "99191773a92c48f42103b0fa79024dd08bfde6494213bb2cb70262d837bcbf4c",
+    "unit": "tl-Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r1",
+    "state": "MainPID=2109090\nActiveState=active\nSubState=running\nInvocationID=2839db72c23f486b80c45dd36f385099\n"
+  },
+  "remaining_unstarted_LT_conditions": [],
+  "fixed_cold_logical_conditions": 10,
+  "assigned_cold_logical_conditions": 10,
+  "new_Train_for_postprocessing": false,
+  "whole_plan_complete": false,
+  "latest_LT_followup": "FinalAdditionalLTSecondHistoryAndThirdLaunch-20261204.json",
+  "closed_native_cold_conditions": 6,
+  "second_LT_full_history_acceptance": "FinalAdditionalLTSecondHistoryAcceptance-20261204.json",
+  "full_cold_histories_accepted": 6,
+  "latest_finite_scientific_assignment": "FinalScientificTenthColdNativeAdmission-20261205.json"
+}

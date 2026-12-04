@@ -1,0 +1,1602 @@
+{
+  "kind": "timelearner_matched_legacy_native_training_scientific_progress",
+  "schema_version": 1,
+  "UTC": "2026-12-04T05:20:21.263796+00:00",
+  "declared_pairs": 4,
+  "declared_total_cold_Trains": 8,
+  "whole_comparison_complete": false,
+  "compiled_executor": {
+    "job_id": "M40-matched-Train-additional-executor-build-20261204-r2",
+    "control_commit": "2fd77f037250aa15ef16b5036408c1eb83545d51",
+    "request_sha256": "399a376dd5035eb096c140487e2d947c28dc2f5e942c0a1499111cad3810d120",
+    "result": {
+      "Native_gate_passed": false,
+      "additional_fixture_Git": {
+        "blob": "99d11255e73cb52baf29620b9e246556f9f24308",
+        "commit": "c5dcd1608f84e28821111bf3632bfd4938a6ff33",
+        "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedTraining.cpp",
+        "repository": "https://github.com/aicommunity/Nmsdk.git",
+        "sha256": "bb893f130a94fb1e516d07d5c0180a6a928f714c9b855c21a7094573595279ab"
+      },
+      "executable": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/runtime/Test_PulseLib_MatchedTraining",
+        "sha256": "3e3e129838db161c9cdea139c59ec8fd1d5f541c1cc470db387d1e5d1ec0fc0f",
+        "size": 53331296
+      },
+      "execution": "completed",
+      "fixture_compiled": true,
+      "new_Native_calls": 0,
+      "original_SDK_and_runtime_unchanged": true,
+      "runtime_manifest": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-Train-additional-executor-build-20261204-r2/test-runtime.json",
+        "sha256": "652e681c5299f84dda58d461bc4eb4115b6eb45619199db585fec943465c95d4",
+        "size": 13306
+      },
+      "scientific_verdict": null,
+      "sdk_source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+          "status": ""
+        }
+      },
+      "validity": "isolated_additional_fixture_built_against_frozen_SDK"
+    },
+    "compile": {
+      "log": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "returncode": 0
+    },
+    "link": {
+      "log": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-matched-Train-additional-executor-build-20261204-r2/link.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "returncode": 0
+    },
+    "preserved_r1_failure": "matrix UProperty access; no Native started"
+  },
+  "first_pair": {
+    "job_id": "M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+    "dispatch": {
+      "control_commit": "55c8542ea2593f0d091349db4a49770e6999bb01",
+      "request_sha256": "5f5a2ca7488400784768710a096e2a77a4e819e5f47009d96b7f8716b25e823e",
+      "unit": "tl-M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+      "state": "MainPID=2533560\nActiveState=active\nSubState=running\nInvocationID=ea07c793d0ef4c56b4b2bbff947bdd97\n"
+    },
+    "test_ids": [
+      "TimeLearnerMatchedTraining.ClassicNsLegacy",
+      "TimeLearnerMatchedTraining.ClassicNsNative"
+    ],
+    "last_observed_legacy_kernel": {
+      "execution": "unknown",
+      "all_processes_closed": true,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "d2dfab47fdaf7d26ac06717a3e6dfa1d70973b580951ab3831a745630824f8de",
+        "unit": "timelearner-1b7728d0-2ef0-4a16-869d-ef185398ea88.service",
+        "invocation_id": "59f610e49fa94d869216a16c78d2982a",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-1b7728d0-2ef0-4a16-869d-ef185398ea88.service",
+        "initial_main_pid": 2533910,
+        "initial_start_ticks": "541039329",
+        "sha256": "e069e1fb21b04d8a715600dba919aeeea2b3d0a09a1a9704d907eb57a14c582d"
+      },
+      "result.json": {
+        "case_id": "Classic-Ns",
+        "controller_version_property": 1,
+        "kind": "matched_legacy_native_training_observation",
+        "model_elapsed": 45.871,
+        "native_service_state": 0,
+        "outer_model_limit": false,
+        "outer_wall_limit": true,
+        "physical_model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+        "raw_final_state": {
+          "failure": 0,
+          "lengths": [
+            65,
+            57,
+            49,
+            1
+          ],
+          "maximum_rs": [],
+          "minimum_rs": [],
+          "need": true,
+          "phase": 0,
+          "reported_references": [
+            0.015781441626431136,
+            0.01583076091113289,
+            0.015781466599796845,
+            0.015781441636542715
+          ],
+          "synapses": [
+            16,
+            1,
+            1,
+            1
+          ],
+          "tip_rs": [
+            86000000,
+            86000000,
+            86000000,
+            86000000
+          ]
+        },
+        "recognition_assessed": false,
+        "role": "ordinary_legacy_dispatch",
+        "scheduler_ticks": 91742,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+        "training_status": "legacy_uncertified",
+        "wall_elapsed": 1803.4750133575872
+      },
+      "initial-state.json": {
+        "failure": 0,
+        "lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "maximum_rs": [],
+        "minimum_rs": [],
+        "need": true,
+        "phase": 0,
+        "reported_references": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      },
+      "declaration.json": {
+        "Rs_bounds_source": "effective_per_input_legacy_component_before_adoption",
+        "adoption_performed": false,
+        "amplitude_goal": "captured_per_input",
+        "calculate_mode": 0,
+        "configured_V2_execution": false,
+        "controller_version_property": 1,
+        "maximum_model_seconds": 160,
+        "maximum_wall_seconds": 1800,
+        "native_training_started": false,
+        "role": "ordinary_legacy_dispatch",
+        "source_pulse_counter": 0,
+        "stimulus_emitted_before_declaration": false
+      }
+    },
+    "native_service_started": true,
+    "execution_complete": false,
+    "readback": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+    "primary": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1",
+    "last_observed_native_kernel": {
+      "execution": "running",
+      "all_processes_closed": false,
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "ff71b1a57ecaf9da552fd694a5b67be59fa4291c1a1af7630237d6a3d51ede9b",
+        "unit": "timelearner-4cd4ec88-5041-41f4-ac02-e1d82ab1008d.service",
+        "invocation_id": "03bd77b0199f41ec8e8dd99d1787fc03",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-4cd4ec88-5041-41f4-ac02-e1d82ab1008d.service",
+        "initial_main_pid": 2623635,
+        "initial_start_ticks": "541220421",
+        "sha256": "7ffe8ebed5fdd90f7646092b0fef4bd12960d846c2d5ade88f2f28dc4781ace5"
+      },
+      "initial-state.json": {
+        "failure": 0,
+        "lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "maximum_rs": [],
+        "minimum_rs": [],
+        "need": false,
+        "phase": 0,
+        "reported_references": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "synapses": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "tip_rs": [
+          86000000,
+          86000000,
+          86000000,
+          86000000
+        ]
+      },
+      "declaration.json": {
+        "Rs_bounds_source": "effective_per_input_legacy_component_before_adoption",
+        "adoption_performed": true,
+        "amplitude_goal": "captured_per_input",
+        "calculate_mode": 0,
+        "configured_V2_execution": false,
+        "controller_version_property": 1,
+        "maximum_model_seconds": 160,
+        "maximum_wall_seconds": 1800,
+        "native_training_started": false,
+        "role": "native_service",
+        "source_pulse_counter": 0,
+        "stimulus_emitted_before_declaration": false
+      }
+    },
+    "legacy_completed_observation": {
+      "all_processes_closed": true,
+      "native_gate": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy-native-result.json",
+        "sha256": "0e6901a0a18c16ad7a9b86278d13a150a6719fb566fcad0ecba2a21a8c2fae40",
+        "size": 1421
+      },
+      "result": {
+        "case_id": "Classic-Ns",
+        "controller_version_property": 1,
+        "kind": "matched_legacy_native_training_observation",
+        "model_elapsed": 45.871,
+        "native_service_state": 0,
+        "outer_model_limit": false,
+        "outer_wall_limit": true,
+        "physical_model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+        "raw_final_state": {
+          "failure": 0,
+          "lengths": [
+            65,
+            57,
+            49,
+            1
+          ],
+          "maximum_rs": [],
+          "minimum_rs": [],
+          "need": true,
+          "phase": 0,
+          "reported_references": [
+            0.015781441626431136,
+            0.01583076091113289,
+            0.015781466599796845,
+            0.015781441636542715
+          ],
+          "synapses": [
+            16,
+            1,
+            1,
+            1
+          ],
+          "tip_rs": [
+            86000000,
+            86000000,
+            86000000,
+            86000000
+          ]
+        },
+        "recognition_assessed": false,
+        "role": "ordinary_legacy_dispatch",
+        "scheduler_ticks": 91742,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+        "training_status": "legacy_uncertified",
+        "wall_elapsed": 1803.4750133575872
+      },
+      "result_file": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/result.json",
+        "sha256": "58bc1c5b6d2f366d4eb4ec1915eb52bb94adc3951cbad2325acebb3b96ef9dc6",
+        "size": 1322
+      },
+      "test_id": "TimeLearnerMatchedTraining.ClassicNsLegacy"
+    },
+    "actual_initial_parity": {
+      "kind": "actual_matched_Classic_Ns_initial_pair_semantic_comparison",
+      "same_neuron_identity": true,
+      "same_dataset_identity": true,
+      "same_native_design_except_run_id": true,
+      "neuron_identity_sha256": "e4a3663108e4601e999a8d6a86f878ce5feaf5318881d51ef311cb40460e5028",
+      "files": {
+        "legacy/initial-neuron-identity.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/initial-neuron-identity.json",
+          "sha256": "05bda9384f100cd00d48a7e10f96ec9b40f7133bdf2dcfb78898d8caadee5163",
+          "bytes": 199228
+        },
+        "legacy/initial-dataset-identity.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/initial-dataset-identity.json",
+          "sha256": "3dbbf40d120c8c3ab722ad82345c258788672fe3610c9894d875a047485dc4f9",
+          "bytes": 10327
+        },
+        "legacy/configuration.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsLegacy/native/matched-training/Classic-Ns/legacy/configuration.json",
+          "sha256": "c513d412e595468814ae1cac8dc5459f177b57128ff1ebd33a5ec53b58195601",
+          "bytes": 7994
+        },
+        "native/initial-neuron-identity.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsNative/native/matched-training/Classic-Ns/native/initial-neuron-identity.json",
+          "sha256": "05bda9384f100cd00d48a7e10f96ec9b40f7133bdf2dcfb78898d8caadee5163",
+          "bytes": 199228
+        },
+        "native/initial-dataset-identity.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsNative/native/matched-training/Classic-Ns/native/initial-dataset-identity.json",
+          "sha256": "3dbbf40d120c8c3ab722ad82345c258788672fe3610c9894d875a047485dc4f9",
+          "bytes": 10327
+        },
+        "native/configuration.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/matched-legacy-V2-20261204/M40-matched-ClassicNs-legacy-native-Train-20261204-r1/ClassicNsNative/native/matched-training/Classic-Ns/native/configuration.json",
+          "sha256": "2310c076fc2404bf8ad29f10ae8742a2f839d21f46dc9b15fcabb2e21ad6b2dc",
+          "bytes": 7994
+        }
+      },
+      "training_results_not_compared_yet": true
+    },
+    "current_state": "Legacy full observation accepted; Native physical model captured but history export failed; source preserved, no rerun"
+  },
+  "other_pairs": "Branch Ns and Branch Rs not started",
+  "recognition_assessed": false,
+  "bound_refinement_before_first_Train": "Ns fixed86Mohm; Rs shared effective legacy per-input envelope read before adoption. Reference input remains fixed; original tolerances/goal unchanged. Both CalculateMode0.",
+  "live_runtime_not_changed_for_pending_Branch_failure_phase_fix": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "completed_cold_Trains": 1,
+  "actual_live_Native_Trains": 2,
+  "second_pair": {
+    "job_id": "Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4",
+    "dispatch": {
+      "control_commit": "3389bd43e44d5f61a18a7519faffc7cb3cf108c1",
+      "request_sha256": "1562db1a9b078bbb5bc90b01dd77dbe92550a0daa072c35e3930c526680b9560",
+      "unit": "tl-Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4",
+      "state": "MainPID=2760797\nActiveState=active\nSubState=running\nInvocationID=6d4cfe1420e041d8a911b77474ddd770\n"
+    },
+    "last_verified": {
+      "UTC": "2026-12-03T22:36:34.985375+00:00",
+      "unit": "MainPID=2760797\nActiveState=active\nSubState=running\n",
+      "Legacy": {
+        "execution": "running",
+        "all_processes_closed": false,
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "e325c0c19a3e97ef896b1d8faf9c75f85de656cd243c7682ccc94296e186a0cb",
+          "unit": "timelearner-c921aa52-b1a4-4553-b128-83cbc7832bdd.service",
+          "invocation_id": "e8fe2ec02b6045e5934af4381261b016",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-c921aa52-b1a4-4553-b128-83cbc7832bdd.service",
+          "initial_main_pid": 2761179,
+          "initial_start_ticks": "697271797",
+          "sha256": "eacfc72f4b1264788efe903b193f7caf582d82e282d762456dd1e203e7de3112"
+        },
+        "initial-state.json": {
+          "failure": 0,
+          "lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_rs": [
+            10000000000,
+            10000000000,
+            10000000000
+          ],
+          "minimum_rs": [
+            2880071.5552629363,
+            2880071.5552629363,
+            2880071.5552629363
+          ],
+          "need": true,
+          "phase": 0,
+          "reported_references": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "synapses": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "tip_rs": [
+            86000000,
+            86000000,
+            86000000,
+            86000000
+          ]
+        },
+        "declaration.json": {
+          "Rs_bounds_source": "effective_per_input_legacy_component_before_adoption",
+          "adoption_performed": false,
+          "amplitude_goal": "captured_per_input",
+          "calculate_mode": 0,
+          "configured_V2_execution": false,
+          "controller_version_property": 1,
+          "maximum_model_seconds": 160,
+          "maximum_wall_seconds": 1800,
+          "native_training_started": false,
+          "role": "ordinary_legacy_dispatch",
+          "source_pulse_counter": 0,
+          "stimulus_emitted_before_declaration": false
+        },
+        "legacy-resistance-envelope.json": {
+          "fixed_reference_input": 3,
+          "maximum": [
+            10000000000,
+            10000000000,
+            10000000000
+          ],
+          "minimum": [
+            2880071.5552629363,
+            2880071.5552629363,
+            2880071.5552629363
+          ],
+          "mutable_input_count": 3
+        }
+      }
+    },
+    "primary": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4",
+    "actual_initial_tunable_Rs_minimum": [
+      2880071.5552629363,
+      2880071.5552629363,
+      2880071.5552629363
+    ],
+    "actual_initial_tunable_Rs_maximum": [
+      10000000000,
+      10000000000,
+      10000000000
+    ],
+    "reference_fixed_Rs": 86000000.0,
+    "native_service_started": true,
+    "publication_pending": true,
+    "compiled_executor": {
+      "Native_gate_passed": false,
+      "additional_fixture_Git": {
+        "blob": "a6a05e75f8aac42831e9b0be5bae0a07f11ee617",
+        "commit": "64d487bfa691aa2e3b09ae106a4c6a85b00d8056",
+        "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedTraining.cpp",
+        "repository": "https://github.com/aicommunity/Nmsdk.git",
+        "sha256": "b1c8f9150bef99fa548369500752ea720a39f481cd43957e29b283ca082d0393"
+      },
+      "executable": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-Train-additional-executor-build-20261204-r2/runtime/Test_PulseLib_MatchedTraining",
+        "sha256": "c4f2a5f0af6596512c97ec04ef1b1491b0622a1f4b73dbab5fa260905c30994e",
+        "size": 54797240
+      },
+      "execution": "completed",
+      "fixture_compiled": true,
+      "new_Native_calls": 0,
+      "original_SDK_and_runtime_unchanged": true,
+      "runtime_manifest": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-Train-additional-executor-build-20261204-r2/test-runtime.json",
+        "sha256": "0460b9067c5139276ddcca71d293f5423bcb9e2277323feb94320d834b04e092",
+        "size": 13297
+      },
+      "scientific_verdict": null,
+      "sdk_source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "recorded_gitlink": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+          "status": ""
+        }
+      },
+      "validity": "isolated_additional_fixture_built_against_frozen_SDK"
+    },
+    "compiled_fixture_role": "Additional C++ fixture only, library SDK root8bf; no whole-SDK rebuild claim",
+    "preserved_preparation_attempts": {
+      "r1": "Strict CIFS descriptor capture refused before Native; explicit administrative parent-only closure, no general recovery claim",
+      "r2": "Same-pool disk-only reservation rejected before Native; parent released own lease",
+      "r3": "Native preflight rejected expectedM Rs interval count; actual legacy has M-1, no stimulus emitted before refusal"
+    },
+    "administrative_r1_closure": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r1/administrative-prelaunch-closure.json",
+      "sha256": "b2ce8fd42e22c21a5f785be16c5cf94b65a550c7dcf7c8ac6ecbede2d0fbb1be",
+      "size": 7935
+    },
+    "current_state": "Legacy full observation accepted; Native physical model captured but history export failed; source preserved, no rerun"
+  },
+  "remaining_scientific_work": [
+    "finish actual Branch Ns pair",
+    "evaluate retained final physical graphs through real baseline, confirmation and separate frozen8 Test",
+    "retain and identify missing history of two original Classic native attempts without inventing evidence",
+    "publish and independently restore primary, recompute scores and build Soma/LT visual reports"
+  ],
+  "current_verified_state": {
+    "accepted_full_legacy_observations": 3,
+    "initial_Classic_native_attempts_with_retained_physics_and_failed_history_export": 2,
+    "initial_native_ClassicNs_capture_audit": "physical_DATA_consistent_no_training_certificate",
+    "initial_native_ClassicRs_capture": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsNative/native/matched-training/Classic-Rs/native/native-physical-data.json",
+      "size": 3361348,
+      "sha256": "92cad28ee17def063b4be5b2b8f3c2092f2761d78011d048e6f14b07cbf92e4e",
+      "audit": {
+        "kind": "physical_model_data_audit",
+        "schema_version": 1,
+        "data_only": true,
+        "model_revision": "d7ccfd18d435fe18b5a71fa358c099ee0b6b57098e898c6fddef902232b02e08",
+        "pattern_size": 4,
+        "branch": false,
+        "frequency_hz": 2000.0,
+        "threshold_path": "$.LTZone",
+        "threshold_classes": [
+          "NPulseLTZoneThreshold"
+        ],
+        "effective_threshold": 100.0,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "evaluation_verdict": null,
+        "explicit_conversion_data": false,
+        "native_conversion_verified": false
+      },
+      "capture": {
+        "capacitance_state_sha256": null,
+        "capture_epoch": 0,
+        "capture_revision": "9292e31e04ab63ae327a6a3b661421882121e4de6cdeafbb2cdb01810364b775",
+        "certificate": null,
+        "configuration_sha256": "6f15d30e45fcd4fbdd15ee3bf024a074d601ab7ece4d11312a5f6acd5062b935",
+        "controls_sha256": "c10b3b61d306cb1f44e9c9d81ff270060c6a23b631e33f5e420f6dcf101de63e",
+        "dataset_sha256": "eb7477b514b784fad3de61890ccd305a7166f6858d80541caed688c43a9351a6",
+        "dynamic_checkpoint": false,
+        "implementation_id": "matched-legacy-native-training-v1",
+        "kind": "timelearner_closed_physical_snapshot",
+        "model_epoch": 4,
+        "model_revision": "d7ccfd18d435fe18b5a71fa358c099ee0b6b57098e898c6fddef902232b02e08",
+        "neuron_sha256": "6128710416e85726378626b740672f04ba0e7a63e1c611b0d1e3ec51b3ae6a39",
+        "observed_probes": 80,
+        "parameters_sha256": "9736a479986e7273e702995c7f4d0eace901b7ebd74e9a262629bc98240acd9f",
+        "protocol_sha256": "2c61ac2e162b34d19cc1f7e292330d8a77372e99f6b73d8169883fade6cc2dc6",
+        "reference_complete": true,
+        "references": [
+          {
+            "effective_model_revision": "9292e31e04ab63ae327a6a3b661421882121e4de6cdeafbb2cdb01810364b775",
+            "id": "input0",
+            "measurement_group_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/1/composite/1",
+            "raw_potential": 0.015781441626431136,
+            "run_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1",
+            "semantic_proof_id": "69059f801b258435b737e0ce63f6062a3385a94f159a2d40e7f1d42996aaf689",
+            "trial_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/1"
+          },
+          {
+            "effective_model_revision": "9292e31e04ab63ae327a6a3b661421882121e4de6cdeafbb2cdb01810364b775",
+            "id": "input1",
+            "measurement_group_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/2/composite/2",
+            "raw_potential": 0.015828572406203167,
+            "run_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1",
+            "semantic_proof_id": "b94514eda9111ca1e66b966e2a036a32a778874b3a6f8fa23a39f56420199e9d",
+            "trial_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/2"
+          },
+          {
+            "effective_model_revision": "9292e31e04ab63ae327a6a3b661421882121e4de6cdeafbb2cdb01810364b775",
+            "id": "input2",
+            "measurement_group_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/3/composite/3",
+            "raw_potential": 0.01578146659932167,
+            "run_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1",
+            "semantic_proof_id": "3990af3ade0fe32eb43b203e8281ee587eada02746775ba3105700d50cce6e92",
+            "trial_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/3"
+          },
+          {
+            "effective_model_revision": "9292e31e04ab63ae327a6a3b661421882121e4de6cdeafbb2cdb01810364b775",
+            "id": "input3",
+            "measurement_group_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/4/composite/4",
+            "raw_potential": 0.015781441636542715,
+            "run_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1",
+            "semantic_proof_id": "4f811ab98541b4bc0537c41c016e169225c6286565666be0818018ac9f1e126f",
+            "trial_id": "matched-legacy-V2/Classic-Rs/native/session/1/capture/1/4"
+          }
+        ],
+        "run_id": "matched-legacy-V2/Classic-Rs/native",
+        "schema_version": 1,
+        "session_attempt": 1,
+        "session_run_id": "matched-legacy-V2/Classic-Rs/native/session/1",
+        "sha256": "e33945ab3386c78f021b68d373384622f1d6a77c7991d32ab8445929ca74fab2",
+        "state_kind": "diagnostic",
+        "training_outcome": "external_stop",
+        "training_reason": "external_stop"
+      }
+    },
+    "new_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
+    "new_export_regressions_scientific_Train_credit": 0,
+    "actual_BranchRs_live_handles": {},
+    "BranchRs_dispatch": {
+      "control_commit": "7394de6933331c7bd142d5a7cfcae7f9d4ee9faa",
+      "request_sha256": "95261faa5f0840b7818901b954ea8b9d9100e098480e0c430d5141aabb1866a8",
+      "unit": "tl-Jump12-matched-BranchRs-legacy-native-Train-20261204-r1",
+      "state": "MainPID=3592428\nActiveState=active\nSubState=running\nInvocationID=33b4725d55f247e08bfbe0e3ab2f182d\n"
+    },
+    "BranchNs_not_started": false,
+    "legacy_ClassicNs_frozen_evaluation_dispatch": {
+      "control_commit": "eb4eaa390b1fb4e0606b68a0c5a2ce4247e54a33",
+      "request_sha256": "a3c19d841cc9c1b69464895dc0eddbb5ebf372bc666321fcb5fcbb2f6402b969",
+      "unit": "tl-M40-matched-ClassicNs-legacy-frozen8-20261204-r1",
+      "state": "MainPID=2950314\nActiveState=active\nSubState=running\nInvocationID=943b823fa8774ef49e83adbe1ecd4c11\n"
+    },
+    "legacy_ClassicNs_first_actual_observations": {
+      "physical_audit": {
+        "kind": "physical_archive_data_audit",
+        "schema_version": 1,
+        "data_only": true,
+        "model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+        "pattern_size": 4,
+        "branch": false,
+        "frequency_hz": 2000,
+        "threshold_path": "$.LTZone",
+        "threshold_classes": [
+          "NPulseLTZoneThreshold"
+        ],
+        "effective_threshold": 100.0,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "evaluation_verdict": null
+      },
+      "observations": [
+        {
+          "schema_version": 1,
+          "auditor_version": 2,
+          "valid_observation": true,
+          "complete": true,
+          "run_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-0",
+          "sample_id": "phasea-row-0",
+          "label": "target",
+          "samples": 4001,
+          "spike_count": 0,
+          "reason": "window_closed",
+          "evaluation_verdict": null,
+          "threshold_potential_source": {
+            "class": "NPulseLTZoneThreshold",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "threshold_potential_samples": 4001
+        },
+        {
+          "schema_version": 1,
+          "auditor_version": 2,
+          "valid_observation": true,
+          "complete": true,
+          "run_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-1",
+          "sample_id": "phasea-row-1",
+          "label": "foil",
+          "samples": 4001,
+          "spike_count": 0,
+          "reason": "window_closed",
+          "evaluation_verdict": null,
+          "threshold_potential_source": {
+            "class": "NPulseLTZoneThreshold",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "threshold_potential_samples": 4001
+        },
+        {
+          "schema_version": 1,
+          "auditor_version": 2,
+          "valid_observation": true,
+          "complete": true,
+          "run_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-2",
+          "sample_id": "phasea-row-2",
+          "label": "foil",
+          "samples": 4001,
+          "spike_count": 0,
+          "reason": "window_closed",
+          "evaluation_verdict": null,
+          "threshold_potential_source": {
+            "class": "NPulseLTZoneThreshold",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "threshold_potential_samples": 4001
+        }
+      ]
+    },
+    "reference_readback_receipt": "MatchedClassicReferencesReadback-20261204.json",
+    "full_frozen_matrix_and_new_scorer10_test_corpus_pending": true,
+    "accepted_full_native_observations": 1,
+    "accepted_comparison_pairs": 1,
+    "BranchNs_dispatch": {
+      "control_commit": "9676f17c7490a33c7e7c483270b5bbccedc996c7",
+      "request_sha256": "fc76ba5de4b25a10e61426db959879513f98f34756dd1211fd4e4ae8e434c3bf",
+      "unit": "tl-Jump12-matched-BranchNs-legacy-native-Train-20261204-r1",
+      "state": "MainPID=3781412\nActiveState=active\nSubState=running\nInvocationID=4431131c8bd248c7b78c498e915cf740\n"
+    },
+    "BranchRs_closed_terminal": {
+      "calibration_assessed": false,
+      "cases": [
+        {
+          "all_processes_closed": true,
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-BranchRs-legacy-native-Train-20261204-r1/BranchRsLegacy-native-result.json",
+            "sha256": "7d8464acfd3c4c2a44657a9979641c0db3dab2f54bede70f436f1a5e62ef74c3",
+            "size": 1409
+          },
+          "result": {
+            "case_id": "Branch-Rs",
+            "controller_version_property": 1,
+            "kind": "matched_legacy_native_training_observation",
+            "model_elapsed": 61.1405,
+            "native_service_state": 0,
+            "outer_model_limit": false,
+            "outer_wall_limit": true,
+            "physical_model_revision": "f9d9e73bd1e2cd2b66adfb1d43e792baac6691a4c59490977340bcef3a58114e",
+            "raw_final_state": {
+              "failure": 0,
+              "lengths": [
+                9,
+                65,
+                49,
+                1
+              ],
+              "maximum_rs": [
+                10000000000,
+                10000000000,
+                10000000000
+              ],
+              "minimum_rs": [
+                2880071.5552629363,
+                2880071.5552629363,
+                2880071.5552629363
+              ],
+              "need": true,
+              "phase": 0,
+              "reported_references": [
+                0.015781441626431136,
+                0.01583076091113289,
+                0.015781466599796845,
+                0.015781441636542715
+              ],
+              "synapses": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tip_rs": [
+                27968603.869428292,
+                2880071.5552629363,
+                19563192.292541265,
+                86000000
+              ]
+            },
+            "recognition_assessed": false,
+            "role": "ordinary_legacy_dispatch",
+            "scheduler_ticks": 122281,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "training_reason": "legacy_phase_and_flags_reported_without_Exact_claim",
+            "training_status": "legacy_uncertified",
+            "wall_elapsed": 1802.0556853013113
+          },
+          "result_file": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-legacy-native-Train-20261204-r1/BranchRsLegacy/native/matched-training/Branch-Rs/legacy/result.json",
+            "sha256": "4ff33be7644b0613ffce742a8dac6dcfc55f7b311db3ecb79e05d1bc5e2bdf99",
+            "size": 1520
+          },
+          "scientific_Train": true,
+          "test_id": "TimeLearnerMatchedTraining.BranchRsLegacy"
+        },
+        {
+          "all_processes_closed": true,
+          "native_gate": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-BranchRs-legacy-native-Train-20261204-r1/BranchRsNative-native-result.json",
+            "sha256": "d77c0b8754d9c09dd1da8cdd47b2deaeba4cbfc7b7d70489342c1ac6698216d3",
+            "size": 1409
+          },
+          "native_history_audit": {
+            "archive_counters_recomputed": true,
+            "artifact_document_sha256": "169097009c07b515ab518e1638a59c7fb2ed1799d0f8f34cb13b0b437d919c6c",
+            "attempt_membership_recomputed": true,
+            "current_runtime_budget_binding_checked": true,
+            "current_runtime_plan": {
+              "current_search_derived_from_cold_configuration": false,
+              "live_authority_restored": false,
+              "n0_candidate_repeats": 1,
+              "native_execution_verified": false,
+              "normalization": "N1",
+              "protocol_binding": "90a72e88a0a5c4ad5cdaa8aecf37718503b12366e9a73017291f0c549a9b9aa6",
+              "run_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+              "runtime_plan_schema_version": 3,
+              "runtime_plan_validated": true,
+              "scientific_verdict": null,
+              "training_certificate_verified": false
+            },
+            "groups": [
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/capture/1/1/composite/1",
+                "input_index": 0,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 889699,
+                "primary_traces_checked": 6,
+                "purpose": "reference",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/capture/1/2/composite/2",
+                "input_index": 1,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 836099,
+                "primary_traces_checked": 6,
+                "purpose": "reference",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/capture/1/3/composite/3",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 872118,
+                "primary_traces_checked": 6,
+                "purpose": "reference",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/capture/1/4/composite/4",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 906645,
+                "primary_traces_checked": 6,
+                "purpose": "reference",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/1/composite/5",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 906644,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/2/composite/6",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 907910,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/6/composite/7",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 922680,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/7/composite/8",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 922368,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/10/composite/9",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 922685,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/11/composite/10",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 817604,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/14/composite/11",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 781923,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/15/composite/12",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 793639,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/18/composite/13",
+                "input_index": 3,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 862162,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": true,
+                "geometry_recomputed": true,
+                "geometry_validity": "valid",
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/19/composite/14",
+                "input_index": 2,
+                "measured": true,
+                "native_closure_recomputed": true,
+                "native_execution_verified": false,
+                "native_probes": 6,
+                "primary_bytes": 861641,
+                "primary_traces_checked": 6,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": true,
+                "retained_frames": 21606,
+                "sampled_frames": 21606,
+                "scientific_verdict": null,
+                "selection_checked": true,
+                "training_certificate_verified": false
+              },
+              {
+                "attempt_id": "matched-legacy-V2/Branch-Rs/native/session/1",
+                "capacitance": null,
+                "consumed": false,
+                "geometry_recomputed": false,
+                "group_id": "matched-legacy-V2/Branch-Rs/native/session/1/search/22/composite/15",
+                "input_index": 3,
+                "measured": false,
+                "native_closure_recomputed": false,
+                "native_execution_verified": false,
+                "native_probes": 5,
+                "partial_syntax_checked": true,
+                "primary_bytes": 697252,
+                "proposal_recomputed": true,
+                "purpose": "search",
+                "rejection_reason_recomputed": false,
+                "retained_frames": 17490,
+                "sampled_frames": 17490,
+                "scientific_verdict": null,
+                "training_certificate_verified": false,
+                "validity": "insufficient_evidence"
+              }
+            ],
+            "live_authority_restored": false,
+            "method_id": "declared-window-basin-necessity-v1",
+            "native_execution_verified": false,
+            "primary_bytes": 12901069,
+            "primary_files_checked": 89,
+            "reader_version": 2,
+            "reference_set_recomputed": true,
+            "retained_prefix_budgets_recomputed": true,
+            "scientific_verdict": null,
+            "source": {
+              "C0_present": false,
+              "initial_epoch": 0,
+              "initial_model_revision": "362bc16a4f0ddfd4709484e7cfee54c960e41da43caed88d0fc634eea7a31832",
+              "native_import_verified": false,
+              "source_origin": "243a006fe347e402ce2636a7c75ee0442a1f009c9eb5aed460fb9b64ace66852",
+              "storage_images": 23
+            },
+            "training_certificate_verified": false
+          },
+          "native_summary_schema": 9,
+          "physical_DATA_audit": {
+            "branch": true,
+            "calibration_confirmed": false,
+            "data_only": true,
+            "effective_threshold": 100.0,
+            "evaluation_verdict": null,
+            "explicit_conversion_data": false,
+            "frequency_hz": 2000.0,
+            "kind": "physical_model_data_audit",
+            "model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+            "native_conversion_verified": false,
+            "native_import_verified": false,
+            "pattern_size": 4,
+            "schema_version": 1,
+            "source_training_evidence_checked": false,
+            "threshold_classes": [
+              "NPulseLTZoneThreshold"
+            ],
+            "threshold_path": "$.LTZone",
+            "training_certificate_transferred": false
+          },
+          "result": {
+            "case_id": "Branch-Rs",
+            "controller_version_property": 1,
+            "kind": "matched_legacy_native_training_observation",
+            "model_elapsed": 160.0005,
+            "native_service_state": 3,
+            "outer_model_limit": true,
+            "outer_wall_limit": false,
+            "physical_model_revision": "9e4e872f0d61ae7d9588bbd514f3cfbd95ad8e860f0f6d053a22e74e3f4a699c",
+            "raw_final_state": {
+              "failure": 0,
+              "lengths": [
+                6,
+                6,
+                6,
+                1
+              ],
+              "maximum_rs": [
+                10000000000,
+                10000000000,
+                10000000000
+              ],
+              "minimum_rs": [
+                2880071.5552629363,
+                2880071.5552629363,
+                2880071.5552629363
+              ],
+              "need": true,
+              "phase": 0,
+              "reported_references": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "synapses": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tip_rs": [
+                86000000,
+                86000000,
+                86000000,
+                86000000
+              ]
+            },
+            "recognition_assessed": false,
+            "role": "native_service",
+            "scheduler_ticks": 320001,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "training_reason": "external_stop",
+            "training_status": "external_stop",
+            "wall_elapsed": 787.2386553836986
+          },
+          "result_file": {
+            "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-BranchRs-legacy-native-Train-20261204-r1/BranchRsNative/native/matched-training/Branch-Rs/native/result.json",
+            "sha256": "cf860b99aaa1178d0efbae155cd11b40aba1567a7e8fd2e9f6aa177c32e32865",
+            "size": 1360
+          },
+          "scientific_Train": true,
+          "test_id": "TimeLearnerMatchedTraining.BranchRsNative"
+        }
+      ],
+      "execution": "completed",
+      "independent_restoration_complete": false,
+      "recognition_assessed": false,
+      "scientific_verdict": null,
+      "validity": "valid_complete_declared_Train_observations"
+    },
+    "legacy_ClassicNs_full_baseline_metrics": {
+      "by_reset_policy": {
+        "reset_per_trial": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "criterion_assessed": true,
+          "criterion_satisfied": false,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        }
+      },
+      "calibration": {
+        "ltzone_path": "$.LTZone",
+        "protocol": "matched-real-probe-fixed-threshold",
+        "status": "fixed",
+        "threshold": 100
+      },
+      "calibration_confirmed": false,
+      "calibration_evidence_checked": false,
+      "coverage_policy": "per_trial_windows",
+      "criterion": {
+        "anchor": "onset",
+        "begin_offset": 0.0,
+        "end_offset": null,
+        "id": "post_anchor_target_whole_window_foil_v1",
+        "reject_target_outside_window": true
+      },
+      "data_only": true,
+      "declared_training_outcome": null,
+      "effective_threshold": 100.0,
+      "evaluation_spec_digest": "55cd4331dea2e63d96ba9f960b6e507aa42312797f3e451da132aee795796099",
+      "evaluation_verdict": null,
+      "invalid_trial_ids": [],
+      "model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+      "native_execution_verified": false,
+      "pooled_counts": {
+        "FN": 1,
+        "FP": 0,
+        "TN": 7,
+        "TP": 0,
+        "accuracy": 0.875,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 0.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "reason": "complete_declared_evaluation",
+      "run_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline",
+      "schema_version": 1,
+      "source_boundary": {
+        "archive_sha256": "23e5339e33b7046632fa3e0b664d9871dd73d910c5d0f2f329ec8432c0990355",
+        "kind": "matched_closed_physical_model",
+        "model_revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+        "schema_version": 1
+      },
+      "source_training_evidence_checked": false,
+      "training_certificate_present": false,
+      "training_completed": null,
+      "trials": [
+        {
+          "classification": "FN",
+          "early_spikes": [],
+          "label": "target",
+          "late_spikes": [],
+          "presentation_index": 0,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 0.01,
+          "response_end": 2.0,
+          "sample_id": "phasea-row-0",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-0",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 1,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 2.0105,
+          "response_end": 4.000500000000001,
+          "sample_id": "phasea-row-1",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-1",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 2,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 4.011,
+          "response_end": 6.001,
+          "sample_id": "phasea-row-2",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-2",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 3,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 6.0115,
+          "response_end": 8.0015,
+          "sample_id": "phasea-row-3",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-3",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 4,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 8.012,
+          "response_end": 10.002,
+          "sample_id": "phasea-row-4",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-4",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 5,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 10.0125,
+          "response_end": 12.0025,
+          "sample_id": "phasea-row-5",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-5",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 6,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 12.013,
+          "response_end": 14.003,
+          "sample_id": "phasea-row-6",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-6",
+          "window_spikes": []
+        },
+        {
+          "classification": "TN",
+          "early_spikes": [],
+          "label": "foil",
+          "late_spikes": [],
+          "presentation_index": 7,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 14.0135,
+          "response_end": 16.003500000000003,
+          "sample_id": "phasea-row-7",
+          "spike_count": 0,
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-7",
+          "window_spikes": []
+        }
+      ],
+      "validity": "valid"
+    },
+    "legacy_ClassicNs_midgap_proposal": {
+      "full_matrix_peak_margin": -0.0005061993356410555,
+      "lower_peak": 0.016839375561649633,
+      "nonspiking_proxy": {
+        "FN": 0,
+        "FP": 5,
+        "TN": 2,
+        "TP": 1
+      },
+      "protocol": "historical_same_matrix",
+      "reason": "",
+      "rows": [
+        {
+          "label": "target",
+          "lt_maximum": 0.017108231715329075,
+          "sample_id": "phasea-row-0",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-0"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.01761443105097013,
+          "sample_id": "phasea-row-1",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-1"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.01729922206128226,
+          "sample_id": "phasea-row-2",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-2"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.01730446167197844,
+          "sample_id": "phasea-row-3",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-3"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.016688330254496203,
+          "sample_id": "phasea-row-4",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-4"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.017543245896998017,
+          "sample_id": "phasea-row-5",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-5"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.016839375561649633,
+          "sample_id": "phasea-row-6",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-6"
+        },
+        {
+          "label": "foil",
+          "lt_maximum": 0.01735281144760245,
+          "sample_id": "phasea-row-7",
+          "trial_id": "M40-matched-ClassicNs-legacy-frozen8-20261204-r1/baseline/phasea-row-7"
+        }
+      ],
+      "rule": "midpoint_of_target_maximum_and_highest_strictly_lower_foil_maximum",
+      "status": "candidate",
+      "threshold": 0.016973803638489354,
+      "upper_peak": 0.017108231715329075
+    },
+    "new_scorer10_test_corpus_pending": false,
+    "new_scorer10_test_receipt": "MatchedPhysicalArchiveScorerCorpus10-20261204.json",
+    "actual_calibration_confirmation_and_Test_pending": true
+  }
+}

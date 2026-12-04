@@ -23,8 +23,20 @@ from .runtime import file_record
 
 
 SOURCE = Path(__file__).resolve().parents[3]
-BASES = (Path('/media/user/Data/TimeLearnerRefactor'), Path('/home/user/timelearner-refactor'))
+PROVIDED_WORKSPACE = Path('/home/user/Nmsdk-experiments')
+BASES = (Path('/media/user/Data/TimeLearnerRefactor'), Path('/home/user/timelearner-refactor'),
+         PROVIDED_WORKSPACE)
 MODULE = 'Scripts.StructTrain.TimeLearner.linux_count_training'
+
+
+def sdk_in_workspace(sdk, base):
+    """Reuse the supplied project or its existing private SDK on .4/.12.
+
+    The actual Git closure and every runtime file are still verified below.
+    This admits no filesystem alias, arbitrary external tree or unbound input.
+    """
+    return sdk.is_relative_to(base) or (base == PROVIDED_WORKSPACE and
+        (sdk == Path('/home/user/Nmsdk') or sdk.parent == Path('/home/user/Nmsdk-operators')))
 
 
 def _write(path, value):
@@ -44,12 +56,13 @@ def _file(record, root):
 def declared_count_job(original, spec):
     """Apply only declared search factors; preserve the original cold source."""
     version = spec['schema_version']
-    require(type(version) is int and version in (1, 2, 3), 'count_linux_request_version')
+    require(type(version) is int and version in (1, 2, 3, 4), 'count_linux_request_version')
     require(('input_traversal' in spec) == (version == 3) and
-            ('maximum_n0_length_proposals' in spec) == (version >= 2),
+            ('maximum_n0_length_proposals' in spec) == (version in (2, 3)) and
+            ('capacitance_factor' in spec) == (version == 4),
             'count_linux_request_factor_version')
     job = matched_count_job(original, spec['run_id'], maximum_synapses=spec['maximum_synapses'])
-    if version >= 2:
+    if version in (2, 3):
         from .n0_length_policy import declare_n0_length_job
         job = declare_n0_length_job(job, spec['run_id'], spec['maximum_n0_length_proposals'])
     if version == 3:
@@ -65,6 +78,9 @@ def declared_count_job(original, spec):
             maximum_seed_elements=wire['maximum_seed_elements'])
         require(job['configuration']['search'][FIELD] == spec[FIELD],
                 'count_linux_traversal_not_applied')
+    if version == 4:
+        from .capacitance_training import declare_job
+        job = declare_job(job, spec['run_id'], spec['capacitance_factor'])
     return job
 
 
@@ -77,9 +93,10 @@ def context(request_path):
             'execution_root','tool_commit','sdk_source','original_job','original_initial_state',
             'runtime','run_id','maximum_synapses','operation','limits','disk'} |
                 ({'maximum_n0_length_proposals'} if spec.get('schema_version') in (2, 3) else set()) |
-                ({'input_traversal'} if spec.get('schema_version') == 3 else set()) and
+                ({'input_traversal'} if spec.get('schema_version') == 3 else set()) |
+                ({'capacitance_factor'} if spec.get('schema_version') == 4 else set()) and
             spec['kind'] == 'timelearner_linux_matched_count_training' and
-            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2, 3) and
+            type(spec['schema_version']) is int and spec['schema_version'] in (1, 2, 3, 4) and
             sys.platform == 'linux', 'count_linux_request_schema')
     base = Path(spec['execution_root'])
     require(base in BASES and base.resolve(strict=True) == base and SOURCE.is_relative_to(base) and
@@ -106,7 +123,7 @@ def context(request_path):
     from .native_pipeline_worker import validate_job
     validate_job('train', job);validate_job('preflight', factor)
     sdk = Path(spec['sdk_source'])
-    require(sdk.is_absolute() and sdk.is_relative_to(base) and sdk.resolve(strict=True) == sdk and
+    require(sdk.is_absolute() and sdk_in_workspace(sdk, base) and sdk.resolve(strict=True) == sdk and
             source_closure(sdk) == runtime['source_closure'], 'count_linux_sdk_changed')
     verify_runtime(runtime)
     limits = spec['limits']
@@ -126,6 +143,7 @@ def context(request_path):
     disk = spec['disk']
     require(type(disk) is dict and set(disk) == {'minimum_free_bytes','maximum_output_bytes'} and
             all(type(v) is int and v > 0 for v in disk.values()) and
+            (base != PROVIDED_WORKSPACE or disk['minimum_free_bytes'] >= 32*1024**3) and
             shutil.disk_usage(base).free >= disk['minimum_free_bytes']+disk['maximum_output_bytes'],
             'count_linux_capacity_preflight')
     return dict(spec=spec, request_path=request_path, request_sha256=file_record(request_path)['sha256'],
