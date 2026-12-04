@@ -92,13 +92,21 @@ def terminal(attempt, role):
     if role == "native":
         document = read(attempt/"result.json")
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
-        require(document.get("kind") == "axone_server15_native_gate" or delegated,
+        node_control = document.get("kind") == "axone_windows_node_control_native_gate"
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
                     document.get("execution_node") in ("AQUA3060", "MINIPC", "RYZEN7-5825U") and
                     document.get("expected_cases") == 17 and document.get("selected_test_id") is None,
                     "delegated_metadata_scope_changed")
+        if node_control:
+            require(document.get('execution_scope')=='windows_node_serial_m4_v1' and
+                    document.get('models_requested') is True and document.get('models_executed') in (True,False,None) and
+                    document.get('scientific_matrix_executed') is False and
+                    document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and document.get('expected_cases')==1 and
+                    document.get('selected_test_id')=='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
+                    'node_control_native_scope_changed')
         require(
                 (document.get("complete") is True or bool(document.get("error"))),
                 "native_attempt_not_terminal")
@@ -121,6 +129,9 @@ def terminal(attempt, role):
                 "scientific_verdict": None}
         if delegated:
             status.update(execution_node=document["execution_node"],execution_scope="cpp_metadata_only",models_executed=False)
+        if node_control:
+            status.update(execution_node=document['execution_node'],execution_scope='windows_node_serial_m4_v1',
+                          models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False)
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
