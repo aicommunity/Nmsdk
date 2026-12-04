@@ -1,0 +1,181 @@
+"""Real Same-Matrix probes of full legacy/native physical archives.
+
+No Train is launched. The original source graph is imported in each contained
+phase. Shared native observations, strict metrics and the production midgap
+rule are used; a physical snapshot never becomes a training certificate.
+"""
+from pathlib import Path
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+import traceback
+
+
+def run(request):
+    C = Path(request).resolve(strict=True).parent
+    q = json.loads((C/'request.json').read_bytes())
+    B, A, S, W = map(Path, (q[k] for k in ('base', 'actor', 'sdk_source', 'primary_output')))
+    O = B/'readbacks'/q['job_id']
+    if O.exists() or W.exists():
+        raise ValueError('matched_physical_evaluation_output_exists')
+    O.mkdir(); W.mkdir(parents=True)
+    log = (O/'worker.log').open('x', encoding='utf8', buffering=1)
+    sys.stdout = sys.stderr = log
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(A))
+    from Scripts.StructTrain.TimeLearner.runtime import file_record, source_closure
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot, _allocated_output_bytes
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations, coalesce_resource_requests
+    from Scripts.StructTrain.TimeLearner.native_gate import run_native_gate, supported_specification
+    from Scripts.StructTrain.TimeLearner.native_test_environment import ARTIFACT_ENVIRONMENT
+    from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+    from Scripts.StructTrain.TimeLearner.recognition_metrics import score_physical_archive_evaluation
+    from Scripts.StructTrain.TimeLearner.physical_threshold_proposal import midgap_from_rows, CRITERION, RULE
+    from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require, number
+    pool = disk = lease = dl = thread = None
+    stop = threading.Event(); errors = []; groups = []; begun = time.monotonic()
+
+    def write(name, value):
+        return write_json_record(O/name, value, output_root=O)
+
+    def guard():
+        require(not errors and not (C/'cancel.request').exists() and
+                time.monotonic()-begun < q['maximum_wall_seconds'], 'matched_evaluation_cancel_wall_or_monitor')
+        require(shutil.disk_usage(B).free >= q['minimum_metadata_free_bytes'] and
+                _allocated_output_bytes(O) <= 32*1024**2, 'matched_evaluation_metadata_bound')
+        require(shutil.disk_usage(W).free >= 32*1024**3 and
+                _allocated_output_bytes(W) <= q['maximum_primary_bytes'], 'matched_evaluation_primary_bound')
+        if lease: pool.heartbeat(lease['token'], ttl_seconds=1200)
+        if dl: disk.heartbeat(dl['token'], ttl_seconds=1200)
+
+    try:
+        require(file_record(C/'worker.py')['sha256'] == q['worker_sha256'] and
+                file_record(C/'controller.py')['sha256'] == q['controller_sha256'], 'matched_evaluation_controls_changed')
+        runtime_path = Path(q['runtime_manifest']['path'])
+        require(file_record(runtime_path) == q['runtime_manifest'], 'matched_evaluation_runtime_manifest_changed')
+        runtime = load(runtime_path); verify_runtime(runtime)
+        require(runtime['evaluation_fixture_Git'] == q['evaluation_fixture_Git'] and
+                source_closure(S) == runtime['source_closure'], 'matched_evaluation_runtime_source_mismatch')
+        source_before = _source_snapshot(S, q['sdk_root_commit'])
+        actor_before = _source_snapshot(A, q['actor_commit'])
+        sources = {key: Path(q['source'][key]['path']) for key in ('model_archive', 'dataset', 'configuration', 'raw_final_state')}
+        require(all(file_record(sources[key]) == q['source'][key] for key in sources), 'matched_evaluation_source_changed')
+        source_archive, snapshot, configuration, final = (load(sources[key]) for key in sources)
+        require(source_archive['graph']['identity']['sha256'] == q['source_model_revision'] and
+                len(q['trials']) == 8 and len({t['sample_id'] for t in q['trials']}) == 8 and
+                sum(t['label'] == 'target' for t in q['trials']) == 1, 'matched_evaluation_source_or_design')
+        require(shutil.disk_usage(W).free >= 32*1024**3+q['maximum_primary_bytes'], 'matched_evaluation_initial_capacity')
+        pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
+        same = Path(q['primary_registry']).resolve(strict=True) == (B/'resource-reservations.sqlite3').resolve(strict=True)
+        resources = [dict(path=str(p), access=a) for p, a in
+            [(A, 'read'), (S, 'read'), (C, 'read'), (Path(runtime['executable']['path']).parent, 'read'), (O, 'write')]]
+        resources += [dict(path=str(p.parent), access='read') for p in sources.values()]
+        if same: resources.append(dict(path=str(W), access='write'))
+        lease = pool.reserve(q['job_id'], coalesce_resource_requests(resources), ttl_seconds=1200,
+            demands=dict(slots=1, memory_bytes=5*1024**3,
+                         disk_bytes=32*1024**2+(q['maximum_primary_bytes'] if same else 0)))
+        if not same:
+            disk = Reservations.open_existing(q['primary_registry'])
+            dl = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
+                              demands=dict(disk_bytes=q['maximum_primary_bytes']))
+        write('reservations.json', dict(main=lease, primary=dl))
+        write('owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(') ', 1)[1].split()[19],
+            boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), unit=q['unit']))
+
+        def watch():
+            while not stop.wait(10):
+                try: guard()
+                except BaseException as error:
+                    errors.append(repr(error))
+                    for group in groups:
+                        cancel = group/'cancel.request'
+                        if group.is_dir() and not cancel.exists(): cancel.write_text('owned evaluation monitor: '+repr(error), 'utf8')
+                    return
+        thread = threading.Thread(target=watch, daemon=True); thread.start()
+        phases = {}
+
+        def phase(name, threshold):
+            guard(); run_id = q['job_id']+'/'+name
+            design = dict(kind='matched_full_physical_archive_evaluation', schema_version=1, run_id=run_id,
+                source_model_revision=q['source_model_revision'], configuration=configuration,
+                attachment_positions=final['lengths'], trials=q['trials'], duration=2., threshold=threshold)
+            design_path = W/(name+'-input.json'); write_json_record(design_path, design, output_root=W)
+            inputs = [('matched-physical-evaluation-input.json', design_path),
+                      ('source-model-archive.json', sources['model_archive']), ('source-dataset-snapshot.json', sources['dataset'])]
+            spec = dict(kind='timelearner_native_test_gate', schema_version=6, runtime_manifest=str(runtime_path),
+                source_root=str(S), expected_test_ids=['TimeLearnerMatchedPhysicalEvaluation.FrozenMatrix'],
+                maximum_wall_seconds=2160, asan_options='', cooperative_runtime_capture=True,
+                process_limits=dict(memory_bytes=4*1024**3, tasks=64),
+                data_inputs=[dict(name=label, path=str(path), bytes=file_record(path)['size'],
+                                 sha256=file_record(path)['sha256']) for label, path in inputs],
+                artifact_directories={key:'artifact-'+str(i) for i, key in enumerate(sorted(ARTIFACT_ENVIRONMENT))})
+            require(supported_specification(spec), 'matched_evaluation_native_specification')
+            spec_path = W/(name+'-native-specification.json'); write_json_record(spec_path, spec, output_root=W)
+            output = W/name; groups.append(output/'process/contained')
+            gate = run_native_gate(spec_path, output); write(name+'-native-result.json', gate)
+            require(inspect(groups[-1])['all_processes_closed'] and gate['validity'] == 'valid' and
+                    gate['assertion_status'] == 'passed' and gate['inventory']['expected'] == gate['inventory']['observed'] == 1,
+                    'matched_evaluation_native_observations_incomplete:'+name)
+            primary = output/'native/matched-physical-evaluation'; package = load(primary/'physical-archive-data.json')
+            records = load(primary/'result.json'); observations = [load(primary/file) for file in records['observations']]
+            expected = [dict(trial_id=run_id+'/'+t['sample_id'], sample_id=t['sample_id'], label=t['label'],
+                pattern_hash=digest(t['pattern_isi']), reset_policy='reset_per_trial', presentation_index=i,
+                duration=2., observation=t['sample_id']+'.json') for i, t in enumerate(q['trials'])]
+            evaluation = dict(kind='timelearner_physical_archive_evaluation_spec', schema_version=1, run_id=run_id,
+                model_revision=package['model_revision'], coverage_policy='per_trial_windows', criterion=CRITERION,
+                trials=expected, data_only=True, source_boundary=package['source_boundary'])
+            write_json_record(primary/'evaluation-spec.json', evaluation, output_root=W)
+            metrics = score_physical_archive_evaluation(evaluation, observations, package)
+            require(metrics['validity'] == 'valid', 'matched_evaluation_invalid_observation')
+            write(name+'-metrics.json', metrics)
+            row = dict(native_gate=file_record(O/(name+'-native-result.json')), source_model_revision=q['source_model_revision'],
+                       physical_archive=file_record(primary/'physical-archive-data.json'), metrics=metrics, primary=str(primary))
+            phases[name] = row
+            return package, observations
+
+        baseline, observations = phase('baseline', 100.)
+        rows = []
+        for observation in observations:
+            require(observation['schema_version'] == 2 and observation['spike_count'] == 0 and
+                    observation['reset_policy'] == 'reset_per_trial', 'matched_evaluation_baseline_not_nonspiking')
+            rows.append(dict(trial_id=observation['trial_id'], sample_id=observation['sample_id'], label=observation['label'],
+                lt_maximum=max(number(s['lt_potential']) for s in observation['samples'])))
+        proposal = dict(rule=RULE, protocol='historical_same_matrix', rows=rows, **midgap_from_rows(rows))
+        write('threshold-proposal.json', proposal)
+        threshold = proposal['threshold'] if proposal['status'] == 'candidate' else 100.
+        if proposal['status'] == 'candidate': phase('confirmation', threshold)
+        phase('Test', threshold)
+        require(all(file_record(sources[key]) == q['source'][key] for key in sources) and
+                _source_snapshot(S, q['sdk_root_commit']) == source_before and
+                _source_snapshot(A, q['actor_commit']) == actor_before, 'matched_evaluation_frozen_sources_changed')
+        guard()
+        write('terminal.json', dict(execution='completed', validity='complete_actual_frozen_evaluation', phases=phases,
+            protocol='historical_same_matrix', threshold=threshold, threshold_proposal_status=proposal['status'],
+            threshold_really_confirmed='confirmation' in phases, new_Train=False, source_training_evidence_checked=False,
+            training_certificate_transferred=False, independent_holdout=False, independent_restoration_complete=False,
+            scientific_verdict=None))
+    except BaseException as error:
+        write('failure.json', dict(reason=repr(error), traceback=traceback.format_exc(), no_automatic_Native_retry=True, new_Train=False))
+        raise
+    finally:
+        stop.set()
+        if thread: thread.join(timeout=15)
+        closure = []
+        for group in groups:
+            try: closure.append(dict(path=str(group), state=inspect(group)))
+            except BaseException as error: closure.append(dict(path=str(group), error=repr(error)))
+        closed = all(row.get('state', {}).get('all_processes_closed') is True for row in closure)
+        write('final-closure.json', dict(groups=closure, all_processes_closed=closed))
+        if closed:
+            if dl: disk.release(dl['token'], note='Full physical archive evaluation closed')
+            if lease: pool.release(lease['token'], note='Full physical archive evaluation closed')
+
+
+if __name__ == '__main__':
+    run(sys.argv[1])
