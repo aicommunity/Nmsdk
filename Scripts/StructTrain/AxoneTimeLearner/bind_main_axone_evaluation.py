@@ -188,6 +188,7 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
         'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py',
         'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py'))
     names.add('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h')
+    names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]
     for name in sorted(names):
         path=output/name if (output/name).exists() else source/name;raw=path.read_bytes().replace(b'\r\n',b'\n')

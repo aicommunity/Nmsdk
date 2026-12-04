@@ -79,6 +79,7 @@ def generate(source,output):
     names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py',
         'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py'))
     names.update(('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',BASE+'P6/recovered-parent-fixture-v1.json'))
+    names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]
     for name in sorted(names):
         path=output/name if (output/name).exists() else source/name;raw=path.read_bytes().replace(b'\r\n',b'\n')

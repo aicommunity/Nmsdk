@@ -188,6 +188,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
         'models_executed': False})
     old = read(source/BASE/'protocols/P4-main-axone-training-source-v1.json')
     names = {r['workspace_path'] for r in old['source_records']}
+    names.add('Tests/Integration/Support/AxoneMainPlanPrimitives.h')
     names.update(r['workspace_path'] for r in configurations.values())
     names.update(SCRIPTS+n for n in ('main_execution_budget.py', 'main_capacity.py', 'bind_main_axone_training.py',
                                    'run_main_axone_canonical_case.py','run_main_axone_case.py','main_canonical_phase.py',
