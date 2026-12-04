@@ -1,0 +1,382 @@
+{
+    "kind":  "axone_windows_worker_source_copy",
+    "schema_version":  1,
+    "computer":  "RYZEN7-5825U",
+    "root_commit":  "c61ff0fbd7abb9b6ee3d882c16e2eb7b128eb4fc",
+    "source_branch":  "work/axone_timelearner/184-windows-workers",
+    "destination":  "C:\\Projects\\nmsdk-axone-timelearner\\184-root",
+    "started_utc":  "2026-12-04T13:35:45.5764439Z",
+    "user":  "RYZEN7-5825U\\User",
+    "process_id":  23120,
+    "source_complete":  true,
+    "finished":  true,
+    "models_executed":  false,
+    "compiler_executed":  false,
+    "scientific_execution_authorized":  false,
+    "share_access":  {
+                         "drive":  "Y:",
+                         "readable":  true,
+                         "writable":  true,
+                         "error":  null,
+                         "archive_id":  "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+                         "volume_serial":  "CC129017",
+                         "mapping":  {
+                                         "display_root":  "\\\\10.245.1.15\\E",
+                                         "root":  "Y:\\"
+                                     },
+                         "exchange":  "Y:\\Nmsdk-AxoneTimeLearner-Exchange\\Workers\\RYZEN7-5825U\\source-copy-01"
+                     },
+    "steps":  [
+                  {
+                      "name":  "clone-root",
+                      "log":  "000-clone-root.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "001-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "002-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "003-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "004-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "root-sparse-init",
+                      "log":  "005-root-sparse-init.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "root-source-scope",
+                      "log":  "006-root-source-scope.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-exact-root",
+                      "log":  "007-fetch-exact-root.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "select-exact-root",
+                      "log":  "008-select-exact-root.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Rdk",
+                      "log":  "009-register-Rdk.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Rdk",
+                      "log":  "010-clone-Rdk.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "011-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "012-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "013-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "014-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Rdk",
+                      "log":  "015-fetch-Rdk.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Rdk",
+                      "log":  "016-pin-Rdk.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Bin",
+                      "log":  "017-register-Bin.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Bin",
+                      "log":  "018-clone-Bin.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "019-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "020-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "021-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "022-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Bin",
+                      "log":  "023-fetch-Bin.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "bin-sparse-init",
+                      "log":  "024-bin-sparse-init.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "bin-source-scope",
+                      "log":  "025-bin-source-scope.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Bin",
+                      "log":  "026-pin-Bin.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Libraries-Nmsdk-MotionControlLib",
+                      "log":  "027-register-Libraries-Nmsdk-MotionControlLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Libraries-Nmsdk-MotionControlLib",
+                      "log":  "028-clone-Libraries-Nmsdk-MotionControlLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "029-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "030-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "031-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "032-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Libraries-Nmsdk-MotionControlLib",
+                      "log":  "033-fetch-Libraries-Nmsdk-MotionControlLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Libraries-Nmsdk-MotionControlLib",
+                      "log":  "034-pin-Libraries-Nmsdk-MotionControlLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Libraries-Nmsdk-PulseLib",
+                      "log":  "035-register-Libraries-Nmsdk-PulseLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Libraries-Nmsdk-PulseLib",
+                      "log":  "036-clone-Libraries-Nmsdk-PulseLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "037-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "038-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "039-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "040-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Libraries-Nmsdk-PulseLib",
+                      "log":  "041-fetch-Libraries-Nmsdk-PulseLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Libraries-Nmsdk-PulseLib",
+                      "log":  "042-pin-Libraries-Nmsdk-PulseLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Libraries-Rdk-BasicLib",
+                      "log":  "043-register-Libraries-Rdk-BasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Libraries-Rdk-BasicLib",
+                      "log":  "044-clone-Libraries-Rdk-BasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "045-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "046-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "047-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "048-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Libraries-Rdk-BasicLib",
+                      "log":  "049-fetch-Libraries-Rdk-BasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Libraries-Rdk-BasicLib",
+                      "log":  "050-pin-Libraries-Rdk-BasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Libraries-Rdk-CvBasicLib",
+                      "log":  "051-register-Libraries-Rdk-CvBasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Libraries-Rdk-CvBasicLib",
+                      "log":  "052-clone-Libraries-Rdk-CvBasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "053-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "054-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "055-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "056-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Libraries-Rdk-CvBasicLib",
+                      "log":  "057-fetch-Libraries-Rdk-CvBasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Libraries-Rdk-CvBasicLib",
+                      "log":  "058-pin-Libraries-Rdk-CvBasicLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "register-Libraries-Rdk-HardwareLib",
+                      "log":  "059-register-Libraries-Rdk-HardwareLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "clone-Libraries-Rdk-HardwareLib",
+                      "log":  "060-clone-Libraries-Rdk-HardwareLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-longpaths",
+                      "log":  "061-config-core-longpaths.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-core-autocrlf",
+                      "log":  "062-config-core-autocrlf.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-submodule-recurse",
+                      "log":  "063-config-submodule-recurse.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "config-fetch-recurseSubmodules",
+                      "log":  "064-config-fetch-recurseSubmodules.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "fetch-Libraries-Rdk-HardwareLib",
+                      "log":  "065-fetch-Libraries-Rdk-HardwareLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "pin-Libraries-Rdk-HardwareLib",
+                      "log":  "066-pin-Libraries-Rdk-HardwareLib.log",
+                      "exit_code":  0
+                  },
+                  {
+                      "name":  "absorb-module-gitdirs",
+                      "log":  "067-absorb-module-gitdirs.log",
+                      "exit_code":  0
+                  }
+              ],
+    "error":  null,
+    "modules":  [
+                    " da46b3a792a3e6bb4a725fb34aa986eafbe239f4 Bin (da46b3a)",
+                    " 85e4494e8596b0998feebff7da2f8d421a6df66f Libraries/Nmsdk-MotionControlLib (85e4494)",
+                    " e97098bbb2110162163e4407aaa6f45a433c2467 Libraries/Nmsdk-PulseLib (e97098b)",
+                    " 2927cad5a7456b301217b7abb228f12c9a359ea9 Libraries/Rdk-BasicLib (2927cad)",
+                    " c471297811367abd348c6258bdaeaf8e1a40c7bd Libraries/Rdk-CvBasicLib (c471297)",
+                    " de40b008e990105856726e01230dde19f42a90a9 Libraries/Rdk-HardwareLib (de40b00)",
+                    " daaf283632517911c08d8544b871b82e5a751945 Rdk (daaf283)"
+                ],
+    "finished_utc":  "2026-12-04T13:36:44.8673997Z"
+}

@@ -44,3 +44,42 @@ Windows Job и контроля численного совпадения. Ре�
 
 До этих приёмок копия исходников или доступY: не считаются запущенными
 научными расчётами. Текущие SDK/P4 .15 не переключаются при подготовке узлов.
+
+## Фактическая подготовка
+
+Обе собственные копии c61ff0fb завершены: семь точных модулей, чистый
+status,68 успешных шагов. [Исходники .8](WindowsWorker8Source-20261204.json)
+и [.14](WindowsWorker14Source-20261204.json) сохраняют настоящие gitlinks
+и профиль пользователя. В интерактивных сеансах проверены отображениеY:
+на10.245.1.15/E, marker и чтение/запись в отдельной папке обмена.
+Дополнительный общий ресурс не требуется.
+
+На обе машины отдельно перенесён runtime2afbe214:21 файл,54587827B;
+все размеры и SHA256 совпали. [Runtime .8](WindowsWorker8Runtime-20261204.json),
+[runtime .14](WindowsWorker14Runtime-20261204.json),
+[точный транспорт](WindowsWorkersRuntimeTransport-20261204.json) и
+[его естественно закрытый worker](WindowsWorkersRuntimeTransportWorker-20261204.json).
+Два задания подготовки каждого узла завершились с кодом0:
+[Task Scheduler .8](WindowsWorker8TaskCompletion-20261204.json),
+[Task Scheduler .14](WindowsWorker14TaskCompletion-20261204.json).
+Эти записи не объявляют закрытие научного Windows Job.
+
+Все первичные метаданные и журналы подготовки консолидированы в
+E:/Nmsdk-AxoneTimeLearner-Data/Setup/windows-workers-184-01 на .15.
+[Сводка](WindowsWorkersPreparation-20261204.json) и
+[запечатанный, повторно прочитанный архив](WindowsWorkersPreparation.archive.json)
+сохраняют отсутствие моделей и численной приёмки. Новые узлы пока не
+выполнили научных условий. Далее нужны отдельный перенос Python/worker,
+явные профили путиY: и узла, владение Job, загрузка нужных DLL,
+центральные ключи/квоты и контроль численного совпадения перед P1/P6/P7.
+
+Сборка2afbe214 закончила configure, три object preflight, оба полных
+targets и deployment с кодом0. [Результат сборки](P6RecoveredFullBuild-20261204.json)
+отделён от [внешнего Job](P6RecoveredFullBuildWorker-20261204.json): после
+основного процесса остался вспомогательный процесс компилятора, закрытый
+wrapper принудительно. Исходный `descendants_remaining` сохраняется.
+Затем [отдельно проверены готовые артефакты](P6RecoveredBuildArtifactVerification-20261204.json):
+обе цели актуальны без новой компиляции, полный runtime и source closure
+не изменились. Этот [worker](P6RecoveredBuildArtifactVerificationWorker-20261204.json)
+закрылся естественно с кодом0 за21,65с. Это проверка артефактов,
+а не переименование исходного Job или замена предстоящего допуска17/17.
