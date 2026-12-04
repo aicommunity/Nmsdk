@@ -19,6 +19,8 @@ POLICY_FILES = {'.gitattributes', '.gitignore', '.gitmodules'}
 
 def build_projection(repository, commit, prefixes, output):
     repository, output = Path(repository).resolve(strict=True), Path(output).absolute()
+    # Match runtime.file_record's canonical path, including Windows8.3 TEMP.
+    output = output.parent.resolve(strict=True)/output.name
     if not re.fullmatch('[0-9a-f]{40}', commit) or not prefixes:
         raise ValueError('source_projection_commit_or_prefixes')
     for prefix in prefixes:
