@@ -7,10 +7,25 @@ success. Import has no job execution side effects.
 from pathlib import Path
 import sys, os, json, time, traceback, threading, shutil, xml.etree.ElementTree as ET
 import math
+import re
+
+
+INHIBITION_CASES = {
+    'NextSeg': (True, False, 1),
+    'SegEI': (False, True, 2),
+    'BothDistinct': (True, True, 2),
+    'BothCoincident': (True, True, 1),
+}
 
 def run(request):
     C = Path(request).resolve(strict=True).parent
     q = json.loads((C / 'request.json').read_bytes())
+    inhibition_case = q.get('inhibition_case')
+    if inhibition_case is not None:
+        if (type(inhibition_case) is not str or inhibition_case not in INHIBITION_CASES or q['expect_old_defect'] or
+                q['test_ids'] != ['TimeLearnerLegacyGrowthRouting.Classic'+mode+inhibition_case
+                                  for mode in ('Ns', 'Rs')]):
+            raise ValueError('legacy_growth_inhibition_declaration')
     B, A, S, W = map(Path, [q[k] for k in ('base', 'actor', 'sdk_source', 'primary_output')])
     O = B / 'readbacks' / q['job_id']
     assert not O.exists() and (not W.exists())
@@ -117,7 +132,7 @@ def run(request):
         require(inspect(groups[0])['all_processes_closed'] and gate['validity'] == 'valid' and (gate['inventory']['expected'] == gate['inventory']['observed'] == 2), 'legacy_growth_gate_incomplete')
         rows = []
         for mode in ['Ns', 'Rs']:
-            primary = output / 'native/legacy-growth-routing' / mode
+            primary = output / 'native/legacy-growth-routing' / (mode + ('-'+inhibition_case if inhibition_case else ''))
             witnesses = []
             for p in sorted(primary.glob('routing-*.json'), key=lambda p: int(p.stem.split('-')[-1])):
                 v = json.loads(p.read_bytes())
@@ -126,7 +141,24 @@ def run(request):
                 require(identity['valid'] and canonical_model_sha256(identity['model']) == identity['sha256'], 'legacy_growth_invalid_model')
                 actual = {x['target'][2:-6] for x in v['identity']['model']['bindings'] if x.get('kind') == 'stimulus_port' and x.get('source') == 'burst' and ('.ExcSynapse' in x['target']) and x['target'].endswith(':Input')}
                 require(actual == set(v['actual']) and set(v['extra']) == actual - set(v['expected']) and (set(v['missing']) == set(v['expected']) - actual), 'legacy_growth_witness_graph_disagrees')
-                witnesses.append(dict(record=file_record(p), model_time=v['model_time'], model_revision=v['identity']['sha256'], expected=len(v['expected']), actual=len(actual), extra=v['extra'], missing=v['missing']))
+                witness=dict(record=file_record(p), model_time=v['model_time'], model_revision=v['identity']['sha256'], expected=len(v['expected']), actual=len(actual), extra=v['extra'], missing=v['missing'])
+                if inhibition_case:
+                    next_segment, segment_ei, delta = INHIBITION_CASES[inhibition_case]
+                    tips = set()
+                    for target in v['expected']:
+                        match = re.fullmatch(r'Dendrite([1-4])_([1-9][0-9]*)\.ExcSynapse[1-9][0-9]*', target)
+                        require(match is not None, 'legacy_growth_expected_tip_path')
+                        tips.add(tuple(map(int, match.groups())))
+                    require(len(tips)==4 and {i for i,_ in tips}=={1,2,3,4}, 'legacy_growth_expected_tip_inventory')
+                    expected_inhibitory={'Dendrite'+str(i)+'_'+str(length+offset)+'.InhSynapse1'
+                        for i,length in tips for offset in ({1} if next_segment else set()) | ({delta} if segment_ei else set())}
+                    actual_inhibitory={x['target'][2:-6] for x in identity['model']['bindings']
+                        if x.get('kind')=='stimulus_port' and x.get('source')=='burst' and
+                           '.InhSynapse' in x['target'] and x['target'].endswith(':Input')}
+                    require(expected_inhibitory==actual_inhibitory==set(v['inhibitory_expected'])==set(v['inhibitory_actual']),
+                            'legacy_growth_inhibitory_witness_graph_disagrees')
+                    witness.update(inhibitory_expected=sorted(expected_inhibitory),inhibitory_actual=sorted(actual_inhibitory))
+                witnesses.append(witness)
             require(witnesses, 'legacy_growth_no_actual_witnesses')
             if q['expect_old_defect']:
                 require(any((v['extra'] and (not v['missing']) for v in witnesses)), 'legacy_growth_expected_defect_not_observed')
@@ -136,7 +168,14 @@ def run(request):
             else:
                 require(all((not v['extra'] and (not v['missing']) for v in witnesses)) and (primary / 'result.json').is_file(), 'legacy_growth_corrected_observation_not_complete')
                 result = json.loads((primary / 'result.json').read_bytes())
-                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] == 2 and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
+                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] == (3 if inhibition_case else 2) and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
+                if inhibition_case:
+                    next_segment,segment_ei,delta=INHIBITION_CASES[inhibition_case]
+                    excursions=result['inhibitory_output_excursions']
+                    require(result['inhibition_case']==inhibition_case and result['next_segment_inhibition'] is next_segment and
+                            result['segment_ei'] is segment_ei and result['segment_ei_delta']==delta and
+                            type(excursions) is dict and excursions and all(type(v) in (int,float) and
+                            math.isfinite(v) and v>1e-12 for v in excursions.values()), 'legacy_growth_inhibitory_response_scope')
                 onsets=result['following_burst_onsets'];moved=result['second_tip_move_model_time'];end=result['final_model_time']
                 require(type(onsets) is list and len(onsets)==4 and all(type(v) in (int,float) and math.isfinite(v) for v in [moved,end,*onsets]) and result['following_burst_observed'] is True and moved<onsets[0] and end>=onsets[-1]+.5 and all(abs(onsets[i]-onsets[i-1]-[.08,.16,.24][i-1])<=.0005+1e-12 for i in range(1,4)), 'legacy_growth_real_following_burst_incomplete')
             row=dict(normalization=mode, witnesses=witnesses)
@@ -145,7 +184,9 @@ def run(request):
         require(gate['assertion_status'] == ('failed' if q['expect_old_defect'] else 'passed'), 'legacy_growth_assertions_disagree')
         require(_source_snapshot(S, q['sdk_root_commit']) == before and _source_snapshot(A, q['actor_commit']) == actor_before, 'legacy_growth_sources_changed')
         guard()
-        write('terminal.json', dict(execution='completed', validity='confirmed_old_legacy_growth_defect' if q['expect_old_defect'] else 'accepted_corrected_legacy_growth_routing', cases=rows, all_processes_closed=True, new_Native_calls=new_native_calls, new_scientific_Train_credit=False, scientific_verdict=None))
+        terminal=dict(execution='completed', validity='confirmed_old_legacy_growth_defect' if q['expect_old_defect'] else 'accepted_corrected_legacy_growth_routing', cases=rows, all_processes_closed=True, new_Native_calls=new_native_calls, new_scientific_Train_credit=False, scientific_verdict=None)
+        if inhibition_case:terminal['inhibition_case']=inhibition_case
+        write('terminal.json', terminal)
     except BaseException as e:
         write('failure.json', dict(reason=repr(e), traceback=traceback.format_exc(), no_automatic_Native_retry=True))
         raise

@@ -96,6 +96,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
     double previousSource=0.;std::vector<double> followingOnsets;
     NPulseSynapseCommon* protectedSynapse=nullptr;
     std::map<std::string,double> inhibitoryRest,inhibitoryExcursion;
+    std::set<std::string> inhibitoryStimulated;
     const double begun=core.environment->GetTime().GetDoubleTime(),wall=NativeTrainingWallTime();
     double lastObservedTime=begun;
     while(core.environment->GetTime().GetDoubleTime()-begun<25. && NativeTrainingWallTime()-wall<600.) {
@@ -162,8 +163,14 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
                     synapse->Input(0,0)==stimulus,"growth_routing_inhibitory_input");
                 RequireRouting(synapse->Output.GetData().GetSize()==1 && std::isfinite(synapse->Output(0,0)),
                     "growth_routing_inhibitory_output");
-                if(!inhibitoryRest.count(path))inhibitoryRest[path]=synapse->Output(0,0);
-                inhibitoryExcursion[path]=std::max(inhibitoryExcursion[path],
+                if(!inhibitoryStimulated.count(path)) {
+                    if(stimulus<=0.)inhibitoryRest[path]=synapse->Output(0,0);
+                    else {
+                        RequireRouting(inhibitoryRest.count(path),"growth_routing_inhibitory_no_pre_stimulus_baseline");
+                        inhibitoryStimulated.insert(path);
+                    }
+                }
+                if(inhibitoryStimulated.count(path))inhibitoryExcursion[path]=std::max(inhibitoryExcursion[path],
                     std::fabs(synapse->Output(0,0)-inhibitoryRest[path]));
             }
         }
