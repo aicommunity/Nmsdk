@@ -157,6 +157,9 @@ def run(request):
     local_limit = q.get('maximum_local_bytes', 224*1024**2)
     if type(local_limit) is not int or not 64*1024**2 <= local_limit <= 224*1024**2:
         raise ValueError('matched_reader_local_budget_invalid')
+    prior = q.get('reuse_closed_restoration')
+    if prior is not None and (type(prior) is not str or PurePosixPath(prior).name != prior or prior in ('.', '..')):
+        raise ValueError('matched_reader_reuse_job_name')
     if any(p.exists() for p in (O, W, L, cache)): raise ValueError('matched_reader_output_exists')
     O.mkdir(); W.mkdir(parents=True); L.mkdir(parents=True)
     log = (O/'worker.log').open('x', encoding='utf8', buffering=1); sys.stdout = sys.stderr = log
@@ -186,8 +189,11 @@ def run(request):
         _data_root(D); before = _source_snapshot(A, q['actor_commit'])
         pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
         disk = Reservations.open_existing(q.get('data_registry', B/'resource-reservations-disk2tb.sqlite3'))
-        lease = pool.reserve(q['job_id'], coalesce_resource_requests([dict(path=str(p), access=a) for p, a in
-            [(A, 'read'), (C, 'read'), (AR, 'read'), (D/'archive', 'read'), (O, 'write'), (L, 'write')]]),
+        resources = [dict(path=str(p), access=a) for p, a in
+            [(A, 'read'), (C, 'read'), (AR, 'read'), (D/'archive', 'read'), (O, 'write'), (L, 'write')]]
+        if prior is not None:
+            resources.append(dict(path=str(D/'workspaces/matched-independent-reader'/prior/'restored'), access='read'))
+        lease = pool.reserve(q['job_id'], coalesce_resource_requests(resources),
             ttl_seconds=1200, demands=dict(slots=1, memory_bytes=2*1024**3, disk_bytes=local_limit+32*1024**2))
         dl = disk.reserve(q['job_id'], [dict(path=str(p), access='write') for p in (W, cache)],
                           ttl_seconds=1200, demands=dict(disk_bytes=2*1024**3))
