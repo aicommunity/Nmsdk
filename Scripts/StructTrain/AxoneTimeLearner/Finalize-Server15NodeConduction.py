@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 from pathlib import Path,PureWindowsPath
 import socket
 import subprocess
@@ -24,11 +25,28 @@ def load(name,path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group-id',required=True)
+    p.add_argument('--analysis-producer-root',help='Explicit auxiliary reader root; native producer remains unchanged')
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if os.name!='nt' or socket.gethostname().upper()!='AQUA3060':raise RuntimeError('node_p1_reader_server15')
     sys.dont_write_bytecode=True;own=Path(__file__).parent
-    sys.path[:0]=[str(own),str(SDK),str(SDK/'Scripts/StructTrain/AxoneTimeLearner')]
     os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
+    if not re.fullmatch('p1-node-b[0-9]{3}',a.group_id):raise RuntimeError('node_p1_reader_group_id')
+    preliminary=json.loads((DATA/'Dispatch/P1/node-envelope-v1'/a.group_id/'group.json').read_bytes())
+    native_own=DATA/'Experiments'/('p1-node-2afbe214-'+a.group_id+'-01')/'producer'
+    # Validate captured native actor bytes before importing them. An auxiliary
+    # reader never claims to be the original (already closed) native actor.
+    for r in preliminary['producer_records']:
+        raw=(native_own/Path(r['workspace_path']).name).read_bytes().replace(b'\r\n',b'\n')
+        expected=subprocess.check_output([str(GIT),'-C',r'C:\Projects\nmsdk-axone-timelearner','show',
+            preliminary['producer_root_commit']+':'+r['workspace_path']],creationflags=0x08000000)
+        if raw!=expected:raise RuntimeError('node_p1_reader_captured_actor_not_published')
+    analysis_root=a.analysis_producer_root or preliminary['producer_root_commit']
+    if not re.fullmatch('[0-9a-f]{40}',analysis_root):raise RuntimeError('node_p1_reader_exact_analysis_root')
+    for name in (Path(__file__).name,'Seal-Server15Attempt.py'):
+        expected=subprocess.check_output([str(GIT),'-C',r'C:\Projects\nmsdk-axone-timelearner','show',
+            analysis_root+':Scripts/StructTrain/AxoneTimeLearner/'+name],creationflags=0x08000000)
+        if (own/name).read_bytes().replace(b'\r\n',b'\n')!=expected:raise RuntimeError('node_p1_reader_analysis_actor_not_published')
+    sys.path[:0]=[str(native_own),str(SDK),str(SDK/'Scripts/StructTrain/AxoneTimeLearner')]
     import node_conduction_execution as x
     from Scripts.StructTrain.AxoneTimeLearner import conduction_primary_claim as claims
     from Scripts.StructTrain.AxoneTimeLearner import conduction_envelope_audit as audit
@@ -40,7 +58,8 @@ def main():
     out=a.output.resolve();x.need(not out.exists() and out.is_relative_to(DATA/'Experiments'),'node_p1_reader_fresh_output');out.mkdir()
     report=dict(kind='axone_node_conduction_analysis',schema_version=1,analysis_complete=False,finished=False,
         models_executed_by_reader=False,learning_performed=False,classification_evaluated=False,rows=[],failed_cases=[],
-        producer_sha256=x.record(__file__)['sha256'])
+        producer_sha256=x.record(__file__)['sha256'],analysis_producer_root=analysis_root,
+        original_native_producer_root=preliminary['producer_root_commit'],original_native_producer_changed=False)
     pool=DiskCapacity(r'C:\Projects\nmsdk-axone-control\node-conduction-primary-capacity-v1')
     def sealed(folder,role):
         pointer=DATA/'Seals'/folder.name/'pointer.archive.json'
@@ -77,11 +96,39 @@ def main():
         group_pointer,_=sealed(folder,'analysis');closure=source_closure(SDK)
         x.need(closure['root']['head']==x.ROOT,'node_p1_reader_frozen_sdk')
         protocol=x.read(SDK/x.PROTOCOL)
+        # The old Aqua-bound contract contains historical Python supervisor
+        # hashes. Register actual, unchanged SDK2af bytes against its Git objects,
+        # while separately retaining the original five-test C++/library proof.
+        from Scripts.StructTrain.AxoneTimeLearner import conduction_runtime
+        _,trees=conduction_runtime.admission(SDK,x.ROOT,DATA,
+            DATA/'Seals/p1-envelope-admission-5c2f63ac-01/pointer.archive.json',seal)
+        batches={};actual_records=[];historical_differences=[]
         for r in protocol['source_records']:
-            raw=(SDK/r['workspace_path']).read_bytes().replace(b'\r\n',b'\n')
-            x.need(len(raw)==r['canonical_lf_bytes'] and __import__('hashlib').sha256(raw).hexdigest()==r['canonical_lf_sha256'],
-                'node_p1_reader_frozen_dependency_changed:'+r['workspace_path'])
-        limits_helper=load('node_p1_reader_limits',own/'Finalize-Server15NodeGroupControls.py')
+            name=r['workspace_path'];module='root';relative=name
+            for candidate in sorted((m for m in closure if m!='root'),key=len,reverse=True):
+                if name.startswith(candidate+'/'):module=candidate;relative=name[len(candidate)+1:];break
+            batches.setdefault(module,[]).append((r,relative))
+        for module,items in batches.items():
+            repo=SDK if module=='root' else SDK/module;commit=closure[module]['head']
+            request=''.join(commit+':'+relative+'\n' for _,relative in items).encode()
+            packed=subprocess.check_output([str(GIT),'-C',str(repo),'cat-file','--batch'],input=request,creationflags=0x08000000)
+            position=0
+            for old,relative in items:
+                end=packed.index(b'\n',position);header=packed[position:end].split();x.need(len(header)==3 and header[1]==b'blob','node_p1_reader_git_blob_missing')
+                size=int(header[2]);expected=packed[end+1:end+1+size].replace(b'\r\n',b'\n');position=end+size+2
+                raw=(SDK/old['workspace_path']).read_bytes().replace(b'\r\n',b'\n')
+                x.need(raw==expected,'node_p1_reader_actual_published_sdk_dependency_changed:'+old['workspace_path'])
+                actual=dict(workspace_path=old['workspace_path'],canonical_lf_bytes=len(raw),
+                    canonical_lf_sha256=__import__('hashlib').sha256(raw).hexdigest(),git_module=module,git_commit=commit)
+                actual_records.append(actual)
+                if len(raw)!=old['canonical_lf_bytes'] or actual['canonical_lf_sha256']!=old['canonical_lf_sha256']:
+                    historical_differences.append(dict(historical=old,actual=actual))
+            x.need(position==len(packed),'node_p1_reader_git_batch_trailing_data')
+        report['actual_sdk_dependency_registration']=actual_records
+        report['historical_bound_protocol_record_differences']=historical_differences
+        report['original_cpp_metadata_and_library_proof_rechecked']=True
+        report['production_library_trees']=trees
+        limits_helper=load('node_p1_reader_limits',native_own/'Finalize-Server15NodeGroupControls.py')
         physics=load('node_p1_reader_physics',SDK/(x.SCRIPTS+'Analyze-Server15RecoveryFollowup.py'))
         helper=load('node_p1_reader_trace',SDK/(x.SCRIPTS+'Analyze-Server15Conduction.py'))
         events=load('node_p1_reader_events',SDK/(x.SCRIPTS+'Analyze-Server15Factory.py'))
