@@ -1,0 +1,205 @@
+{
+  "kind": "axone_capture_ready_windows_tests_acceptance",
+  "schema_version": 1,
+  "production_backend_unchanged_between_runs": true,
+  "accepted_backend_sha256": "4d30731e0f7e4f5f4c51d5c3a0eaa3cf62ae7c7a0a6042725010ff849e5f0c97",
+  "total_distinct_checks_covered": 24,
+  "first_suite": {
+    "kind": "axone_capture_ready_windows_tests",
+    "schema_version": 1,
+    "successful": false,
+    "tests": 24,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "original_sdk_unchanged": true,
+    "models_executed": false,
+    "test_children": "owned Python protocol fixtures, not neuromodeler models",
+    "candidate_backend": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\capture-ready-189-io-01\\source\\Scripts\\StructTrain\\TimeLearner\\windows_process.py",
+      "sha256": "4d30731e0f7e4f5f4c51d5c3a0eaa3cf62ae7c7a0a6042725010ff849e5f0c97",
+      "size": 26420
+    },
+    "test_source": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\capture-ready-189-io-01\\source\\Scripts\\StructTrain\\TimeLearner\\tests\\test_windows_process.py",
+      "sha256": "3ab72dd580ea0a6bdf7f5820cb9c8ec25b5bffa0d97f472157f5ccb377a945eb",
+      "size": 19470
+    },
+    "scientific_runtime_admission_granted": false
+  },
+  "first_owned_job": {
+    "job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-9012fd65-81f6-487f-a10a-ac1b1972c704",
+      "all_processes_closed": true,
+      "execution": "process_error",
+      "validity": "valid",
+      "returncode": 1,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134408849572194819",
+        "exit_filetime": "134408850609715023",
+        "kernel_time_100ns": "38437500",
+        "user_time_100ns": "38593750"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 103.79155860003084
+    },
+    "source_export_unchanged": true
+  },
+  "targeted_followup": {
+    "kind": "axone_capture_ready_windows_tests",
+    "schema_version": 1,
+    "successful": true,
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected_test": "test_locked_ready_recovers_with_actual_io_refusal",
+    "original_sdk_unchanged": true,
+    "models_executed": false,
+    "test_children": "owned Python protocol fixtures, not neuromodeler models",
+    "candidate_backend": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\capture-ready-189-io-02\\source\\Scripts\\StructTrain\\TimeLearner\\windows_process.py",
+      "sha256": "4d30731e0f7e4f5f4c51d5c3a0eaa3cf62ae7c7a0a6042725010ff849e5f0c97",
+      "size": 26420
+    },
+    "test_source": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\capture-ready-189-io-02\\source\\Scripts\\StructTrain\\TimeLearner\\tests\\test_windows_process.py",
+      "sha256": "40b761910a5f1de739dbc83ce275be5dc4a8f4534ca8054baf5567ddde19f3be",
+      "size": 19547
+    },
+    "scientific_runtime_admission_granted": false
+  },
+  "targeted_owned_job": {
+    "job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-91e0534a-a699-4a9c-a058-8043a9f3b467",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134408852796300849",
+        "exit_filetime": "134408852917012723",
+        "kernel_time_100ns": "5625000",
+        "user_time_100ns": "4687500"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 12.106345599982888
+    },
+    "source_export_unchanged": true
+  },
+  "actual_recovered_read": {
+    "kind": "timelearner_windows_process_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "reason": "exit_zero",
+    "returncode": 0,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "process_times": {
+      "creation_filetime": "134408852864211059",
+      "exit_filetime": "134408852872137929",
+      "kernel_time_100ns": "312500",
+      "user_time_100ns": "1093750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "all_processes_closed": true,
+    "cooperative_capture": "completed",
+    "runtime_provenance": "loaded_files_captured",
+    "observed_module_files": 33,
+    "wall_seconds": 5.219607000006363,
+    "child_resumed": true,
+    "job_name": "Local\\TimeLearner-e5fdc638-8621-430c-befa-0fd77e913ef2",
+    "capture_ready_read": {
+      "maximum_retry_seconds": 2.0,
+      "io_refusals": 8,
+      "first_errors": [
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.0
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.06256390002090484
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.12514280003961176
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.18617490003816783
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.2488582000369206
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.31094300001859665
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.37282749998848885
+        },
+        {
+          "exception": "PermissionError",
+          "errno": 13,
+          "winerror": null,
+          "reason": "[Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\capture-ready-189-io-02\\\\processes\\\\locked-ready\\\\capture-ready.json'",
+          "elapsed_seconds": 0.4332139999605715
+        }
+      ],
+      "retries_extend_process_wall_budget": false
+    }
+  },
+  "models_executed": false,
+  "existing_sdks_unchanged": true,
+  "scientific_runtime_admission_granted": false
+}
