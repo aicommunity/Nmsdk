@@ -50,6 +50,15 @@ def analyze(a):
         runtime=read(gate/'runtime.json');need(source_closure(source)==runtime['source_closure'],'unchanged_recovery_source')
         protocol=read(gate/'source-protocol.json');need(protocol['kind']=='axone_main_physical_recovery_contract'
             and protocol['expected_test_ids']==[r.PREFIX+i for i in r.IDS],'exact_recovery_native_protocol')
+        if 'auxiliary_gate_producer' in protocol:
+            auxiliary=protocol['auxiliary_gate_producer'];actual=read(gate/'producer.json')
+            need(actual['sha256']==auxiliary['sha256']and actual['size']==auxiliary['bytes'],
+                'recovery_auxiliary_producer_identity')
+            import subprocess
+            original_bytes=subprocess.check_output(['git','-C',str(source),'show',auxiliary['root_commit']+':'+auxiliary['workspace_path']],
+                creationflags=0x08000000)
+            need(len(original_bytes)==auxiliary['bytes']and sha(original_bytes)==auxiliary['sha256'],
+                'recovery_auxiliary_published_source')
         for record in protocol['source_records']:
             need(r.source_record(source,record['workspace_path'])==record,'recovery_declared_source_changed')
         tests=list(ET.parse(gate/'native-gate/native.xml').iter('testcase'))

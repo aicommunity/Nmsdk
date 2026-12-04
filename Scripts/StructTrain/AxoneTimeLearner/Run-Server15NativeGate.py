@@ -334,6 +334,16 @@ def run(args) -> dict:
             study_limits = control_admission['limits']; external_inputs = control_admission['external_data_inputs']
             write_new(output/'capacity-admission.json',control_admission['capacity_admission'])
         if recipe.get('kind')=='axone_main_physical_recovery_contract':
+            from Scripts.StructTrain.AxoneTimeLearner.main_execution_budget import OutputBudgetGuard
+            auxiliary=recipe.get('auxiliary_gate_producer')
+            if producer != source/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py':
+                require(type(auxiliary) is dict and auxiliary.get('workspace_path')=='Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py'
+                    and re.fullmatch('[0-9a-f]{40}',auxiliary.get('root_commit','')) is not None
+                    and producer.stat().st_size==auxiliary.get('bytes') and sha(producer)==auxiliary.get('sha256'),
+                    'physical_recovery_unregistered_auxiliary_gate')
+                original=subprocess.check_output(['git','-C',str(source),'show',auxiliary['root_commit']+':'+auxiliary['workspace_path']],
+                    creationflags=subprocess.CREATE_NO_WINDOW)
+                require(original==producer.read_bytes(),'physical_recovery_auxiliary_not_published_git_bytes')
             from Scripts.StructTrain.AxoneTimeLearner.main_physical_recovery import admit
             recovery_admission=admit(recipe,args,data,marker,source)
             study_limits=recovery_admission['limits'];external_inputs=recovery_admission['external_data_inputs']
