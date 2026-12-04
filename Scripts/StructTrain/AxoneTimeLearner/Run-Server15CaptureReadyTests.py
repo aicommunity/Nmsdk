@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--sdk-source', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--test', help='One existing test method, for a recorded targeted follow-up')
     args = p.parse_args()
     if os.name != 'nt' or socket.gethostname().upper() != 'AQUA3060':
         raise RuntimeError('capture_ready_tests_server15_required')
@@ -29,13 +30,19 @@ def main():
     output.mkdir()
     os.environ['TIMELEARNER_WINDOWS_SDK_SOURCE'] = str(sdk)
     os.environ['TIMELEARNER_WINDOWS_PROCESS_OUTPUT'] = str(output/'processes')
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(WindowsProcessTest)
+    if args.test:
+        if not args.test.startswith('test_') or not callable(getattr(WindowsProcessTest, args.test, None)):
+            raise RuntimeError('capture_ready_tests_unknown_method')
+        suite = unittest.TestSuite([WindowsProcessTest(args.test)])
+    else:
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(WindowsProcessTest)
     with (output/'unittest.log').open('x', encoding='utf-8') as log:
         result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
     unchanged = source_closure(sdk) == before
     record = dict(kind='axone_capture_ready_windows_tests', schema_version=1,
                   successful=result.wasSuccessful() and unchanged, tests=result.testsRun,
                   failures=len(result.failures), errors=len(result.errors), skipped=len(result.skipped),
+                  selected_test=args.test,
                   original_sdk_unchanged=unchanged, models_executed=False,
                   test_children='owned Python protocol fixtures, not neuromodeler models',
                   candidate_backend=file_record(source/'Scripts/StructTrain/TimeLearner/windows_process.py'),

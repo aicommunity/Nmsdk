@@ -237,7 +237,8 @@ class WindowsProcessTest(unittest.TestCase):
         report = result['capture_ready_read']
         self.assertGreater(report['io_refusals'], 0)
         self.assertEqual(report['first_errors'][0]['exception'], 'PermissionError')
-        self.assertEqual(report['first_errors'][0]['winerror'], 32)
+        # CPython's CRT read reports errno13 here without preserving winerror.
+        self.assertEqual(report['first_errors'][0]['errno'], 13)
         self.assertFalse(report['retries_extend_process_wall_budget'])
 
     def test_locked_ready_expiry_keeps_negative_capture(self):
