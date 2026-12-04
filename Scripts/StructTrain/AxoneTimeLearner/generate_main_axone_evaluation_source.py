@@ -8,11 +8,14 @@ BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 OUTPUT=BASE+'P6/main-axone-evaluation-source-v1/'
 INDEX=BASE+'P6/main-axone-evaluation-index.json'
 PROTOCOL=BASE+'protocols/P6-main-axone-evaluation-source-v3.json'
-ADMISSION=BASE+'protocols/P6-main-axone-evaluation-admission-v3.json'
+ADMISSION=BASE+'protocols/P6-main-axone-evaluation-admission-v4.json'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 PLAN_TESTS=['RejectsUnboundSource','AdmitsAuditedNegativeDomain','RejectsChangedCalSize',
             'RejectsTestSelection','RejectsChangedFingerprint','RejectsMissingTrainingAudit',
-            'AdmitsStandardAnalysisStatus','RejectsAnalysisStatusForNative','RejectsIncompleteAnalysisStatus']
+            'AdmitsStandardAnalysisStatus','RejectsAnalysisStatusForNative','RejectsIncompleteAnalysisStatus',
+            'AdmitsRecoveredParent','RejectsPromotedRecoveredTrainNative','RecoveredLineageUsesOriginalTraining',
+            'RejectsChangedRecoveredTrainingOutcome','RejectsChangedRecoveredArchive','RejectsUnknownParentProvenance',
+            'RejectsChangedRecoveryManifest','RejectsNewTrainingRecovery']
 
 
 def need(value,reason):
@@ -29,6 +32,8 @@ def validate(c,condition,corpus):
         c['minimum_threshold']==1e-9 and c['maximum_threshold']==1. and c['evaluate_failed_training_as_diagnostic'] is True and
         c['test_used_for_selection'] is False and c['training_attestation_transferred'] is False,'main_eval_scope_or_threshold_policy_changed')
     b=c['training_binding']
+    need(isinstance(b,dict) and b.get('provenance_kind','direct_training_v1') in
+        ('direct_training_v1','physical_reconstruction_v1'),'main_eval_unknown_parent_provenance')
     need(isinstance(b,dict) and b.get('analysis_complete') is True and b.get('case_id')==c['id'] and
         type(b.get('training_complete')) is bool and b.get('source_input_fingerprint_sha256')==condition['input_fingerprint_sha256'],
         'main_eval_independent_training_audit_required')
@@ -71,6 +76,9 @@ def generate(source,output):
         'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
         SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py',
         SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
+    names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py',
+        'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py'))
+    names.update(('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',BASE+'P6/recovered-parent-fixture-v1.json'))
     records=[]
     for name in sorted(names):
         path=output/name if (output/name).exists() else source/name;raw=path.read_bytes().replace(b'\r\n',b'\n')
@@ -82,6 +90,6 @@ def generate(source,output):
         'admission_uses_immutable_prototype_not_runtime_selector':True}
     write(PROTOCOL,dict(body,kind='axone_main_evaluation_source_declaration',protocol_id='P6-main-axone-evaluation-source-v3',
         runtime_execution_allowed=False,expected_test_ids=['P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'+k for k in sorted(configurations)]))
-    write(ADMISSION,dict(body,kind='axone_main_evaluation_admission_v3_contract',protocol_id='P6-main-axone-evaluation-admission-v3',
+    write(ADMISSION,dict(body,kind='axone_main_evaluation_admission_v4_contract',protocol_id='P6-main-axone-evaluation-admission-v9',
         runtime_execution_allowed=True,model_calculate_called_by_tests=False,expected_test_ids=['P6MainPlan.'+name for name in PLAN_TESTS]))
     return files

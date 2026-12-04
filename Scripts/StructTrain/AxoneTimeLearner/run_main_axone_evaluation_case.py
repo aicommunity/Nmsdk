@@ -51,8 +51,7 @@ def main():
     data,marker,_=seal.root_identity(a.data_root,h.ARCHIVE)
     h.need(config['archive_id']==h.ARCHIVE and Path(config['data_root']).resolve(strict=True)==data,'main_eval_dispatch_data_root')
     binding=config['training_binding']
-    actual=binder.parent_binding(data,h.member(data,binding['native_pointer']['archive_relative']),
-                               h.member(data,binding['analysis_pointer']['archive_relative']),seal)
+    actual=binder.bound_parent(source,data,a.condition_id,binding,seal)
     h.need(actual['binding']==binding and actual['parent']['case_id']==a.condition_id,'main_eval_dispatch_actual_parent_changed')
     protocol=h.read(source/(h.BASE+'protocols/P6-main-axone-evaluation-v3.json'))
     h.need(protocol['kind']=='axone_main_evaluation_contract' and protocol['runtime_execution_allowed'] is True and

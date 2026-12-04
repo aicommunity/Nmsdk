@@ -13,6 +13,10 @@ def primary_identity(case_id,binding,protocol_id='P6-main-axone-evaluation-v3'):
     need(isinstance(case_id,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,160}',case_id) and
          isinstance(binding,dict) and binding.get('case_id')==case_id,'main_eval_claim_case_identity')
     manifest=binding['native_pointer']['manifest_sha256'];archive=binding['archive']['raw_sha256']
+    if binding.get('provenance_kind')=='physical_reconstruction_v1':
+        need(binding['recovery_evidence']['new_training'] is False and
+            binding['recovery_evidence']['original_native_failure_promoted'] is False,'main_eval_claim_recovery_is_not_training')
+        manifest=binding['recovery_evidence']['original_native_pointer']['manifest_sha256']
     need(all(isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value) for value in (manifest,archive)),
          'main_eval_claim_parent_identity')
     need(protocol_id in ('P6-main-axone-evaluation-v3','P6-all-spans-local-m4-evaluation-v1',

@@ -68,6 +68,7 @@ OBSERVATION_COUNTS = {
     "axone_canonical_pilot_contract": 2,
     "axone_main_evaluation_admission_contract": 6,
     "axone_main_evaluation_admission_v3_contract": 9,
+    "axone_main_evaluation_admission_v4_contract": 17,
     "dendritic_main_training_admission_contract": 9,
     "axone_local_m4_training_contract": 12,
     "axone_local_m4_evaluation_contract": 12,

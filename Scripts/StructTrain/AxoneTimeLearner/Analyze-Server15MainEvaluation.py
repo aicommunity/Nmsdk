@@ -26,7 +26,8 @@ def analyze(data,pointer,seal,output):
     try:
         native=h.native_case(data,pointer,seal,'evaluation');source,declared=h.checked_source(native);case_id=native['case_id']
         for name in ('Analyze-Server15MainEvaluation.py','main_evaluation_lineage.py','main_evaluation_audit.py',
-                     'main_training_audit.py','generate_main_axone_evaluation_source.py','Analyze-Server15CanonicalStudy.py','Seal-Server15Attempt.py'):
+                     'main_training_audit.py','generate_main_axone_evaluation_source.py','Analyze-Server15CanonicalStudy.py','Seal-Server15Attempt.py',
+                     'bind_main_axone_evaluation.py','main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py'):
             h.need(h.SCRIPTS+name in declared,'main_eval_reader_not_preregistered:'+name)
         for name in ('Analyze-Server15MainEvaluation.py','main_evaluation_lineage.py'):
             h.need(Path(__file__).with_name(name).read_bytes().replace(b'\r\n',b'\n')==
@@ -44,28 +45,17 @@ def analyze(data,pointer,seal,output):
         config=h.source_document(source,declared,selector['configurations'][case_id])
         condition=h.source_document(source,declared,config['source_condition_record']);corpus=h.source_document(source,declared,config['corpus_record'])
         generator.validate(config,condition,corpus);binding=config['training_binding']
-        parent=h.native_case(data,h.member(data,binding['native_pointer']['archive_relative']),seal,'training',case_id)
-        h.bound_pointer(data,binding['native_pointer'],parent)
-        analysis=h.training_analysis(data,h.member(data,binding['analysis_pointer']['archive_relative']),seal,parent)
-        h.bound_pointer(data,binding['analysis_pointer'],analysis)
-        parent_folder=parent['gate']/'native-gate/native/AxoneMainTraining'/case_id
-        parent_study=h.read(parent_folder/'study.json');parent_records={r['path']:r for r in parent_study['artifacts']}
-        h.need(parent_study['complete'] is True and parent_study['id']==case_id and
-            analysis['result']['source_domain']['source_isi_s']==corpus['target']['isi_s'],'main_eval_parent_training_changed')
-        def parent_record(name):
-            key=name if name in parent_records else name+'.zlib';h.need(key in parent_records,'main_eval_missing_parent_payload:'+name);return parent_records[key]
-        archive_raw=h.bound_payload(data,binding['archive'],parent_folder,parent_record('learned-archive.json'),codec)
-        training_raw=h.bound_payload(data,binding['training_report'],parent_folder,parent_record('training.json'),codec)
-        trained=json.loads(training_raw);learned=json.loads(archive_raw);checked=analysis['result']['training']
-        h.need(binding['training_complete'] is trained['training_complete'] is checked['exact'] and
-            binding['training_state']==trained['state']==checked['state'] and
-            binding['training_presentations']==trained['actual_presentations']==checked['presentations'] and
+        binder=h.load('main_eval_bound_parent',source/(h.SCRIPTS+'bind_main_axone_evaluation.py'))
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import lineage_parents
+        resolved=binder.bound_parent(source,data,case_id,binding,seal)
+        parent=resolved['parent'];analysis=resolved['analysis']
+        archive_raw=resolved['archive_raw'];training_raw=resolved['training_raw']
+        learned=json.loads(archive_raw);trained=json.loads(training_raw)
+        h.need(resolved['source_isi_s']==corpus['target']['isi_s'] and
             binding['source_input_fingerprint_sha256']==condition['input_fingerprint_sha256']==
-                learned['lineage']['source_input_fingerprint_sha256'] and learned['sha256']==analysis['result']['archive']['sha256'],
-            'main_eval_parent_outcome_binding_changed')
-        analysis_record=binding['training_analysis'];analysis_path=h.member(data,analysis_record['data_relative_path'])
-        h.need(analysis_path==analysis['folder']/'result.json' and analysis_path.stat().st_size==analysis_record['bytes'] and
-            h.sha(analysis_path.read_bytes())==analysis_record['sha256'],'main_eval_parent_analysis_file_changed')
+                learned['lineage']['source_input_fingerprint_sha256'],'main_eval_parent_outcome_binding_changed')
+        analysis_path=h.member(data,binding['training_analysis']['data_relative_path'])
+        training_manifest,training_analysis_manifest=lineage_parents(binding)
         folder=native['gate']/'native-gate/native/AxoneMainEvaluation'/case_id;study=h.read(folder/'study.json')
         records={r['path']:r for r in study['artifacts']}
         h.need(len(records)==len(study['artifacts']) and {p.name for p in folder.iterdir()}=={'study.json',*records},'main_eval_artifact_inventory')
@@ -87,6 +77,14 @@ def analyze(data,pointer,seal,output):
         h.need(imported==learned['physical_identity'] and lock['identity']==evaluated['physical_identity'] and
             lock['parent_native_manifest_sha256']==parent['pointer']['manifest']['sha256'] and
             lock['parent_analysis_manifest_sha256']==analysis['pointer']['manifest']['sha256'],'main_eval_import_or_lock_binding')
+        h.need(evaluated['lineage']['parent_training_manifest_sha256']==training_manifest and
+            evaluated['lineage']['parent_training_analysis_sha256']==training_analysis_manifest,
+            'main_eval_reconstruction_cannot_replace_training_lineage')
+        if binding.get('provenance_kind')=='physical_reconstruction_v1':
+            h.need(study['training_parent_provenance']=='physical_reconstruction_v1' and
+                study['original_training_native_manifest_sha256']==training_manifest and
+                study['original_training_analysis_manifest_sha256']==training_analysis_manifest,
+                'main_eval_missing_recovered_parent_provenance')
         frames=checker.audit_frames(folder,records,study['index'],corpus,document('calibration.json'),imported,lock['identity'],
             study['evaluation_threshold'],codec,canonical,legacy_label_correction=False)
         h.need(study['actual_source_presentations']==study['complete_sample_windows']==frames['actual_windows'] and
@@ -100,10 +98,14 @@ def analyze(data,pointer,seal,output):
         # Do not publish success until the final input-integrity check passes.
         for resolved,is_native in [(native,True),(parent,True),(analysis,False)]:
             h.verified_pointer(data,resolved['pointer_path'],seal,is_native)
+        if binding.get('provenance_kind')=='physical_reconstruction_v1':binder.bound_parent(source,data,case_id,binding,seal)
         result.update(analysis_complete=True,native_execution_verified=True,classification_evaluated=True,case_id=case_id,
             native_manifest_sha256=native['pointer']['manifest']['sha256'],parent_native_manifest_sha256=parent['pointer']['manifest']['sha256'],
             parent_analysis_manifest_sha256=analysis['pointer']['manifest']['sha256'],source_input_fingerprint_sha256=condition['input_fingerprint_sha256'],
             source_training_complete=binding['training_complete'],source_training_state=binding['training_state'],
+            training_parent_provenance=binding.get('provenance_kind','direct_training_v1'),
+            original_training_native_manifest_sha256=training_manifest,
+            original_training_analysis_manifest_sha256=training_analysis_manifest,
             classifier_accepted_before_test=accepted,diagnostic_evaluation=not accepted,archive_checks=archive_checks,
             **{k:v for k,v in frames.items() if k not in ('initial_physical','first_test_physical')})
     except Exception:result.update(error=traceback.format_exc())

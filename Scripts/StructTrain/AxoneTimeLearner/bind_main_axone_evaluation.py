@@ -11,7 +11,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]));sys.path.insert(0,str(Path(__file__).resolve().parent))
 import main_evaluation_lineage as h
 from main_capacity import DiskCapacity,record
 from main_execution_budget import evaluation_resource_limits
@@ -44,12 +44,12 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
     protocol=h.read(folder/'source-protocol.json');result=h.read(folder/'result.json')
     expected=['P6MainPlan.'+name for name in generator.PLAN_TESTS]
     h.need(pointer['attempt_relative'].startswith('NativeChecks/main-evaluation-admission-full-') and
-        protocol['kind']=='axone_main_evaluation_admission_v3_contract' and
-        protocol['protocol_id'] in ('P6-main-axone-evaluation-admission-v7','P6-main-axone-evaluation-admission-v8') and
-        protocol['expected_test_ids']==expected and result['expected_cases']==9 and result['selected_test_id'] is None,
-        'main_eval_binding_full_nine_case_admission_required')
+        protocol['kind']=='axone_main_evaluation_admission_v4_contract' and
+        protocol['protocol_id']=='P6-main-axone-evaluation-admission-v9' and
+        protocol['expected_test_ids']==expected and result['expected_cases']==len(expected)==17 and result['selected_test_id'] is None,
+        'main_eval_binding_full_seventeen_case_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))
-    h.need(len(tests)==9 and {t.get('classname')+'.'+t.get('name') for t in tests}==set(expected) and
+    h.need(len(tests)==17 and {t.get('classname')+'.'+t.get('name') for t in tests}==set(expected) and
         all(t.get('status')=='run' and t.get('result')=='completed' and not list(t.iter('failure')) and
             not list(t.iter('skipped')) for t in tests),'main_eval_binding_admission_xml')
     compared=[]
@@ -59,7 +59,7 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
             raw=h.member(source,name).read_bytes().replace(b'\r\n',b'\n')
             h.need(len(raw)==r['canonical_lf_bytes'] and h.sha(raw)==r['canonical_lf_sha256'],
                    'main_eval_binding_admitted_cpp_changed:'+name);compared.append(name)
-    h.need({'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
+    h.need({'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainRecoveredEvaluation.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
         'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'}.issubset(compared),
         'main_eval_binding_admission_source_scope')
     runtime=h.read(folder/'runtime.json');trees={}
@@ -98,12 +98,27 @@ def parent_binding(data,native_path,analysis_path,seal):
         'native_pointer':pointer_record(data,parent),'analysis_pointer':pointer_record(data,analysis),
         'archive':archive_record,'training_report':training_record,
         'training_analysis':{'data_relative_path':analysis_file.relative_to(data).as_posix(),**record(analysis_file)}}
-    return {'binding':binding,'parent':parent,'analysis':analysis}
+    return {'binding':binding,'parent':parent,'analysis':analysis,
+        'source_isi_s':analysis['result']['source_domain']['source_isi_s'],
+        'archive_raw':archive_raw,'training_raw':training_raw,'extra_external_inputs':[]}
 
 
-def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,output):
+def bound_parent(source,data,case_id,binding,seal):
+    kind=binding.get('provenance_kind','direct_training_v1')
+    if kind=='physical_reconstruction_v1':
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import resolve
+        return resolve(source,data,seal,case_id,binding)
+    h.need(kind=='direct_training_v1','main_eval_unknown_parent_provenance')
+    actual=parent_binding(data,h.member(data,binding['native_pointer']['archive_relative']),
+        h.member(data,binding['analysis_pointer']['archive_relative']),seal)
+    h.need(actual['binding']==binding and actual['parent']['case_id']==case_id,'main_eval_bound_parent_changed')
+    return actual
+
+
+def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,output,*,recovery_analysis_pointer=None):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',commit),'main_eval_binding_server_and_source')
-    h.need(not output.exists() and 1<=len(pairs)<=260,'main_eval_binding_new_namespace_and_batch')
+    count=len(pairs)+(10 if recovery_analysis_pointer is not None else 0)
+    h.need(not output.exists() and 1<=count<=260,'main_eval_binding_new_namespace_and_batch')
     seal=h.load('main_eval_binding_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
     data,marker,_=seal.root_identity(data,h.ARCHIVE)
     generator=h.load('main_eval_binding_generator',source/(SCRIPTS+'generate_main_axone_evaluation_source.py'))
@@ -112,6 +127,10 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     for native,analysis in pairs:
         item=parent_binding(data,native,analysis,seal);case_id=item['binding']['case_id']
         h.need(case_id not in resolved,'main_eval_binding_duplicate_parent_case');resolved[case_id]=item
+    if recovery_analysis_pointer is not None:
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import collect
+        for case_id,item in collect(source,data,seal,recovery_analysis_pointer).items():
+            h.need(case_id not in resolved,'main_eval_binding_duplicate_parent_case');resolved[case_id]=item
     cost=h.load('main_eval_binding_cost',source/(SCRIPTS+'bind_main_axone_training.py'))
     basis=cost.cost_basis(seal,data);limits=evaluation_resource_limits(basis)
     pool=DiskCapacity(capacity_directory)
@@ -142,7 +161,7 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
         entry=resolved[case_id];binding=entry['binding'];corpus=declared_document(source,prototype['corpus_record'])
         parent_input=h.source_document(entry['analysis']['source'],entry['analysis']['declared'],input_record)
         h.need(parent_input==condition and binding['source_input_fingerprint_sha256']==condition['input_fingerprint_sha256'] and
-            entry['analysis']['result']['source_domain']['source_isi_s']==corpus['target']['isi_s'],
+            entry['source_isi_s']==corpus['target']['isi_s'],
             'main_eval_binding_parent_input_changed')
         value=deepcopy(prototype);value.update(kind='axone_main_evaluation_configuration',runtime_execution_allowed=True,
             status='declared_before_evaluation',binding_source_commit=commit,training_binding=binding,execution_limits=limits,
@@ -153,9 +172,10 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
         paths=[('archive_marker',data/'archive.root.json'),('declaration_admission',admission_path),
             ('training_native_pointer',entry['parent']['pointer_path']),('training_analysis_pointer',entry['analysis']['pointer_path']),
             ('training_archive',data/binding['archive']['data_relative_path']),('training_report',data/binding['training_report']['data_relative_path']),
-            ('training_analysis',data/binding['training_analysis']['data_relative_path'])]
+            ('training_analysis',data/binding['training_analysis']['data_relative_path'])]+entry['extra_external_inputs']
         value['external_data_inputs']=[{'name':name,'path':str(path),**record(path)} for name,path in paths]
-        h.need(len(value['external_data_inputs'])==7 and len({r['path'] for r in value['external_data_inputs']})==7 and
+        h.need(len(value['external_data_inputs'])==(10 if binding.get('provenance_kind')=='physical_reconstruction_v1' else 7) and
+            len({r['path'] for r in value['external_data_inputs']})==len(value['external_data_inputs']) and
             all(0<r['bytes']<=64*1024**2 for r in value['external_data_inputs']) and
             sum(r['bytes'] for r in value['external_data_inputs'])<=128*1024**2-4096,'main_eval_binding_external_input_envelope')
         configurations[case_id]=write(CONFIGS+case_id+'.json',value);bound.append(case_id)
@@ -165,7 +185,9 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     names={r['workspace_path'] for r in old['source_records']};names.add(INDEX)
     names.update(configurations[k]['workspace_path'] for k in bound)
     names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_evaluation_claim.py','main_execution_budget.py',
-        'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py'))
+        'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py',
+        'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py'))
+    names.add('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h')
     records=[]
     for name in sorted(names):
         path=output/name if (output/name).exists() else source/name;raw=path.read_bytes().replace(b'\r\n',b'\n')
@@ -184,12 +206,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','objects-root','data-root','admission-pointer','capacity-directory','output-root'):
         p.add_argument('--'+name,required=True,type=Path)
-    p.add_argument('--root-commit',required=True);p.add_argument('--training-native-pointer',required=True,type=Path,action='append')
-    p.add_argument('--training-analysis-pointer',required=True,type=Path,action='append');a=p.parse_args()
+    p.add_argument('--root-commit',required=True);p.add_argument('--training-native-pointer',type=Path,action='append',default=[])
+    p.add_argument('--training-analysis-pointer',type=Path,action='append',default=[])
+    p.add_argument('--recovery-analysis-pointer',type=Path);a=p.parse_args()
     h.need(len(a.training_native_pointer)==len(a.training_analysis_pointer),'main_eval_binding_parent_pair_count')
     print(json.dumps(bind(a.source_root.resolve(),a.objects_root.resolve(),a.root_commit,a.data_root.resolve(),
         a.admission_pointer.resolve(),list(zip(a.training_native_pointer,a.training_analysis_pointer)),
-        a.capacity_directory.resolve(),a.output_root.resolve())))
+        a.capacity_directory.resolve(),a.output_root.resolve(),recovery_analysis_pointer=a.recovery_analysis_pointer)))
 
 
 if __name__=='__main__':main()

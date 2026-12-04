@@ -1,6 +1,7 @@
 // Included after the existing canonical recorder and its main AX ID inventory.
 // All evaluation networks originate in real, independently audited Train files.
 #include "AxoneMainEvaluationPlan.h"
+#include "AxoneMainRecoveredEvaluation.h"
 namespace {
 struct MainEvaluationExample {QJsonObject config,input,corpus;};
 MainEvaluationExample MainEvaluationSource(const std::string& id,bool prototype=false){
@@ -41,6 +42,38 @@ TEST(P6MainPlan,RejectsAnalysisStatusForNative){const auto s=StandardAnalysisSta
 TEST(P6MainPlan,RejectsIncompleteAnalysisStatus){auto s=StandardAnalysisStatusFixture();s["analysis_complete"]=false;
     EXPECT_THROW(NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(s,false),std::runtime_error);}
 
+QJsonObject RecoveredEvaluationFixture(){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
+    const auto value=Json(Read(root.filePath(MainBase+"/P6/recovered-parent-fixture-v1.json")));
+    Need(value["kind"]==QJsonValue("axone_recovered_evaluation_parent_fixture") &&
+        value["models_executed"]==QJsonValue(false) && value["scientific_execution_authorized"]==QJsonValue(false),
+        "main_eval_actual_metadata_fixture_required");return value;
+}
+void CheckRecoveredEvaluationFixture(const QJsonObject& f){
+    NmsdkTests::ValidateAxoneMainRecoveredParent(f["binding"].toObject(),f["native"].toObject(),f["analysis"].toObject(),
+        f["checked"].toObject(),f["original_native"].toObject(),f["readback_pointer"].toObject(),
+        f["readback"].toObject(),f["archive"].toObject());
+}
+TEST(P6MainPlan,AdmitsRecoveredParent){EXPECT_NO_THROW(CheckRecoveredEvaluationFixture(RecoveredEvaluationFixture()));}
+TEST(P6MainPlan,RejectsPromotedRecoveredTrainNative){auto f=RecoveredEvaluationFixture();
+    auto n=f["original_native"].toObject(),s=n["status"].toObject();s["native_checks_passed"]=true;n["status"]=s;f["original_native"]=n;
+    EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
+TEST(P6MainPlan,RecoveredLineageUsesOriginalTraining){const auto f=RecoveredEvaluationFixture(),b=f["binding"].toObject();
+    const auto parents=NmsdkTests::AxoneMainTrainingLineageParents(b),e=b["recovery_evidence"].toObject();
+    EXPECT_EQ(parents["native"],e["original_native_pointer"].toObject()["manifest_sha256"]);
+    EXPECT_EQ(parents["analysis"],e["original_readback_pointer"].toObject()["manifest_sha256"]);
+    EXPECT_NE(parents["native"],b["native_pointer"].toObject()["manifest_sha256"]);}
+TEST(P6MainPlan,RejectsChangedRecoveredTrainingOutcome){auto f=RecoveredEvaluationFixture(),b=f["binding"].toObject();
+    b["training_complete"]=false;f["binding"]=b;EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
+TEST(P6MainPlan,RejectsChangedRecoveredArchive){auto f=RecoveredEvaluationFixture(),a=f["archive"].toObject();
+    a["sha256"]=QString(64,'0');f["archive"]=a;EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
+TEST(P6MainPlan,RejectsUnknownParentProvenance){auto b=RecoveredEvaluationFixture()["binding"].toObject();b["provenance_kind"]="pretend_recovery";
+    EXPECT_THROW(NmsdkTests::AxoneMainRecoveredParent(b),std::runtime_error);}
+TEST(P6MainPlan,RejectsChangedRecoveryManifest){auto f=RecoveredEvaluationFixture(),n=f["native"].toObject(),m=n["manifest"].toObject();
+    m["sha256"]=QString(64,'0');n["manifest"]=m;f["native"]=n;EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
+TEST(P6MainPlan,RejectsNewTrainingRecovery){auto f=RecoveredEvaluationFixture(),b=f["binding"].toObject(),e=b["recovery_evidence"].toObject();
+    e["new_training"]=true;b["recovery_evidence"]=e;f["binding"]=b;EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
+
 class AxoneMainEvaluation:public AxoneLocalM4Evaluation {
 protected:
     unsigned actualSourcePresentations=0,completeSampleWindows=0;
@@ -55,17 +88,27 @@ protected:
             if(sample.tick==EndTick){++completeSampleWindows;currentWindowOpen=false;}
         };
     }
-    QJsonObject ClosedPointer(const QDir& data,const QJsonObject& record,bool native){
+    QJsonObject StoredPointer(const QDir& data,const QJsonObject& record){
         const auto relative=record["archive_relative"].toString();
         Need(relative.startsWith("Seals/") && relative.endsWith("/pointer.archive.json") && !relative.contains("..") &&
             !relative.contains('\\') && QDir::cleanPath(relative)==relative,"main_eval_parent_pointer_path");
-        const auto raw=Read(data.filePath(relative));const auto value=Json(raw);const auto status=value["status"].toObject();
+        const auto raw=Read(data.filePath(relative));const auto value=Json(raw);
         Need(NmsdkTests::MainPlanSha256(record["sha256"].toString()) && Sha(raw)==record["sha256"].toString() &&
             value["manifest"].toObject()["sha256"]==record["manifest_sha256"] &&
             value["archive_id"]==QJsonValue("7d37d9df-beda-4bdd-9cc2-7068e364f154") && value["volume_serial"]==QJsonValue("CC129017"),
             "main_eval_parent_pointer_changed");
-        NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(status,native);
         return value;
+    }
+    QJsonObject ClosedPointer(const QDir& data,const QJsonObject& record,bool native){
+        const auto value=StoredPointer(data,record);
+        NmsdkTests::ValidateAxoneMainEvaluationPointerStatus(value["status"].toObject(),native);return value;
+    }
+    QByteArray StoredAnalysis(const QDir& data,const QJsonObject& record){
+        const auto relative=record["data_relative_path"].toString();
+        Need(relative.startsWith("Experiments/") && !relative.contains("..") && !relative.contains('\\') &&
+            QDir::cleanPath(relative)==relative,"main_eval_training_analysis_path");
+        const auto raw=Read(data.filePath(relative));
+        Need(Sha(raw)==record["sha256"].toString() && raw.size()==record["bytes"].toInt(),"main_eval_training_analysis_bytes");return raw;
     }
 };
 TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
@@ -79,6 +122,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         const auto condition=example.config,corpus=example.corpus,input=example.input;
         NmsdkTests::ValidateAxoneMainEvaluationPlan(condition,input,corpus);const QDir data(condition["data_root"].toString());
         const auto entry=condition["training_binding"].toObject();
+        const bool recoveredParent=NmsdkTests::AxoneMainRecoveredParent(entry);
         const auto native=ClosedPointer(data,entry["native_pointer"].toObject(),true);
         const auto analysis=ClosedPointer(data,entry["analysis_pointer"].toObject(),false);
         const QJsonObject inputs{{"native_manifest_sha256",native["manifest"].toObject()["sha256"]},
@@ -94,18 +138,24 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         Need(archive["kind"]==QJsonValue("axone_network_archive") && archive["training_attested"]==QJsonValue(false) &&
             archive["dynamic_checkpoint"]==QJsonValue(false) && lineageSource["training_report_sha256"]==Sha(trainingRaw) &&
             lineageSource["source_input_fingerprint_sha256"]==input["input_fingerprint_sha256"],"main_eval_wrong_frozen_training_graph");
-        const auto analysisRecord=entry["training_analysis"].toObject();const auto analysisRelative=analysisRecord["data_relative_path"].toString();
-        Need(analysisRelative.startsWith("Experiments/") && !analysisRelative.contains("..") && !analysisRelative.contains('\\') &&
-            QDir::cleanPath(analysisRelative)==analysisRelative,"main_eval_training_analysis_path");
-        const auto analysisRaw=Read(data.filePath(analysisRelative));const auto checked=Json(analysisRaw);
-        Need(Sha(analysisRaw)==analysisRecord["sha256"].toString() && analysisRaw.size()==analysisRecord["bytes"].toInt() &&
-            checked["kind"]==QJsonValue("axone_main_training_analysis") && checked["analysis_complete"]==QJsonValue(true) &&
+        const auto analysisRaw=StoredAnalysis(data,entry["training_analysis"].toObject());const auto checked=Json(analysisRaw);
+        if(recoveredParent){
+            const auto evidence=entry["recovery_evidence"].toObject();
+            const auto original=StoredPointer(data,evidence["original_native_pointer"].toObject());
+            const auto readback=ClosedPointer(data,evidence["original_readback_pointer"].toObject(),false);
+            const auto readbackRaw=StoredAnalysis(data,evidence["original_readback_result"].toObject());
+            NmsdkTests::ValidateAxoneMainRecoveredParent(entry,native,analysis,checked,original,readback,Json(readbackRaw),archive);
+        }else Need(checked["kind"]==QJsonValue("axone_main_training_analysis") && checked["analysis_complete"]==QJsonValue(true) &&
             checked["native_execution_verified"]==QJsonValue(true) && checked["case_id"]==QString::fromStdString(GetParam()) &&
             checked["input_manifest_sha256"]==inputs["native_manifest_sha256"] &&
             checked["training"].toObject()["exact"]==entry["training_complete"] &&
             checked["training"].toObject()["state"]==entry["training_state"] &&
             checked["training"].toObject()["presentations"]==entry["training_presentations"] &&
             checked["archive"].toObject()["sha256"]==archive["sha256"],"main_eval_wrong_independent_training_analysis");
+        const auto trainingParents=NmsdkTests::AxoneMainTrainingLineageParents(entry);
+        summary["training_parent_provenance"]=recoveredParent?"physical_reconstruction_v1":"direct_training_v1";
+        summary["original_training_native_manifest_sha256"]=trainingParents["native"];
+        summary["original_training_analysis_manifest_sha256"]=trainingParents["analysis"];
         files.Write("source-training-analysis.json",analysisRaw);
         files.Json("condition.json",condition,false);files.Json("input-condition.json",input,false);files.Json("corpus.json",corpus);
         files.Json("training-inputs.json",entry);files.Write("source-archive.json",archiveRaw);files.Write("source-training.json",trainingRaw);
@@ -116,7 +166,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
             sourceReceiver==archive["physical_identity"].toObject()["receiver_sha256"] && zone->Threshold.GetData()==1.,"main_eval_import_changed_graph");
         const auto target=corpus["target"].toObject();const auto patternHash=NmsdkTools::CanonicalModelDataSha256(Numbers(Isi(target))).toStdString();
         const auto lineage=NmsdkTests::AxoneEvaluationLineage(QString::fromStdString(GetParam()),Sha(trainingRaw),
-            inputs.value("native_manifest_sha256"),inputs.value("analysis_manifest_sha256"));
+            trainingParents.value("native"),trainingParents.value("analysis"));
         // Shared evaluation sequence is copied from the admitted P5/P6 recorder:
         // Cal only, immutable pre-Test lock, all Test/history rows, cold replay.
         QJsonArray calibrationRows;calibrationRows.append(target);for(const auto& value:corpus["calibration_foils"].toArray())calibrationRows.append(value);
