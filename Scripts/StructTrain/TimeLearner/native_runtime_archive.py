@@ -5,6 +5,7 @@ loader dependencies and validate the resulting native process; this export
 does not attest a relocated runtime or libraries loaded later by a process.
 """
 from pathlib import Path
+import os
 import re
 import subprocess
 
@@ -27,17 +28,46 @@ def soname(path):
     return names[0]
 
 
-def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes):
+def resource_source(root):
+    """Pin the actual resource tree separately from the compiled SDK sources."""
+    root = Path(root).resolve(strict=True)
+    env = {**os.environ, 'GIT_OPTIONAL_LOCKS':'0', 'GIT_NO_LAZY_FETCH':'1'}
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(root), *args], env=env).decode().strip()
+    require(Path(git('rev-parse', '--show-toplevel')).resolve(strict=True) == root and
+            not git('status', '--porcelain', '--untracked-files=all', '--ignore-submodules=all'),
+            'runtime_archive_resource_source_not_clean_repository')
+    files = {}
+    for folder, directories, names in os.walk(root):
+        directories[:] = [n for n in directories if n != '.git']
+        for name in names:
+            if name == '.git':
+                continue
+            path = Path(folder)/name
+            require(not path.is_symlink() and path.resolve(strict=True).is_relative_to(root),
+                    'runtime_archive_resource_alias')
+            row = file_record(path)
+            files[path.relative_to(root).as_posix()] = dict(bytes=row['size'], sha256=row['sha256'])
+    result = dict(git_commit=git('rev-parse', 'HEAD'), files=files)
+    return dict(**result, sha256=digest_json(result))
+
+
+def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes, source_roots=None):
     require(type(runtime_paths) is dict and runtime_paths and type(maximum_unique_bytes) is int and
             maximum_unique_bytes > 0, 'runtime_archive_request')
     runtimes = {key:load(Path(path)) for key,path in runtime_paths.items()}
     files = {}
     sources = {}
+    resources = {}
+    require(source_roots is None or set(source_roots) == set(runtime_paths),
+            'runtime_archive_explicit_source_roles')
     for key,runtime in runtimes.items():
         verify_runtime(runtime)
-        sdk = Path(runtime['build_flags']['NMSDK_RESOURCE_ROOT']).parent
+        sdk = (Path(source_roots[key]) if source_roots is not None else
+               Path(runtime['build_flags']['NMSDK_RESOURCE_ROOT']).parent)
         require(source_closure(sdk) == runtime['source_closure'], 'runtime_archive_source_closure_changed')
         sources[key] = sdk
+        resources[key] = resource_source(runtime['build_flags']['NMSDK_RESOURCE_ROOT'])
         for role,records in [('executable',[runtime['executable']]),('app_ini',[runtime['app_ini']]),
                 ('compiler',[runtime['compiler']]),('resolved_library',runtime['resolved_libraries'])]:
             for record in records:
@@ -68,7 +98,10 @@ def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes):
         require(source_closure(sources[key]) == runtimes[key]['source_closure'],
                 'runtime_archive_source_closure_changed_after_copy')
         require(load(Path(path)) == runtimes[key], 'runtime_archive_manifest_changed')
-        manifests[key] = dict(original=runtimes[key], object=store(Path(path),archive_root))
+        require(resource_source(runtimes[key]['build_flags']['NMSDK_RESOURCE_ROOT']) == resources[key],
+                'runtime_archive_resources_changed_after_copy')
+        manifests[key] = dict(original=runtimes[key], object=store(Path(path),archive_root),
+                             compiled_source_root=str(sources[key]), resource_source=resources[key])
     return dict(kind='timelearner_built_native_runtime_archive',schema_version=1,
         manifests=manifests,files=files,unique_bytes=sum(r['size']for r in files.values()),
         original_compiler_bytes_retained=True,deploy_system_loader_and_libc=False,
@@ -76,7 +109,7 @@ def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes):
         new_native_model_execution=False,scientific_verdict=None)
 
 
-def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, executables=None):
+def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, executables=None, resource_root=None):
     """Keep original executable/compiler bytes and pin actual target dependencies.
 
     System libc and its loader stay together. The exported non-libc libraries
@@ -102,6 +135,11 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
     require(type(names) is tuple and names and len(set(names)) == len(names) and
             set(names) <= set(originals) and 'NeuroModelerConsole' in names,
             'runtime_deployment_executable_selection')
+    resources = Path(resource_root).resolve(strict=True) if resource_root is not None else sdk/'Bin'
+    for name in names:
+        archived = archive['manifests'][variant+'/'+name].get('resource_source')
+        if archived is not None:
+            require(resource_source(resources) == archived, 'runtime_deployment_resource_source_changed')
     directory.mkdir()
     library_directory = directory/'lib'
     library_directory.mkdir()
@@ -118,7 +156,7 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
     require(text.count(original_resources) == 4, 'runtime_deployment_unknown_resource_ini')
     ini = directory/'NeuroModelerConsole.ini'
     with ini.open('x',encoding='utf8',newline='\n') as stream:
-        stream.write(text.replace(original_resources,str(sdk/'Bin')))
+        stream.write(text.replace(original_resources,str(resources)))
     compiler = compiler_directory/'original-build-compiler.bin'
     materialize(archive['files'][console['compiler']['sha256']]['object'],compiler,archive_root)
     environment = {'QT_QPA_PLATFORM':'offscreen','LD_LIBRARY_PATH':str(library_directory)}
@@ -148,7 +186,9 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
                 original_executable_sha256=original['executable']['sha256'],
                 original_compiler_is_archived_build_provenance=True,
                 resources_relocated_through_app_ini=True,system_loader_and_libc_not_replaced=True,
-                native_process_admission_pending=True))
+                native_process_admission_pending=True,
+                actual_resource_root=str(resources),
+                archived_resource_source=archive['manifests'][variant+'/'+name].get('resource_source')))
         runtime['runtime_identity'] = runtime_content_identity(runtime)
         runtime['runtime_fingerprint'] = digest_json(runtime['runtime_identity'])
         verify_runtime(runtime)
