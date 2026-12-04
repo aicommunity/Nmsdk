@@ -76,7 +76,7 @@ def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes):
         new_native_model_execution=False,scientific_verdict=None)
 
 
-def deploy_variant(archive, variant, sdk, runtime_directory, archive_root):
+def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, executables=None):
     """Keep original executable/compiler bytes and pin actual target dependencies.
 
     System libc and its loader stay together. The exported non-libc libraries
@@ -95,6 +95,13 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root):
     require(set(originals) == {'NeuroModelerConsole','Test_PulseLib_StorageComponents'} and
             all(r['source_closure'] == closure for r in originals.values()),
             'runtime_deployment_source_profile_changed')
+    # Console-only scientific workers do not need a second large test binary.
+    # Both original manifests remain archived and source-bound; the default
+    # deployment still contains the original two executables.
+    names = tuple(originals) if executables is None else executables
+    require(type(names) is tuple and names and len(set(names)) == len(names) and
+            set(names) <= set(originals) and 'NeuroModelerConsole' in names,
+            'runtime_deployment_executable_selection')
     directory.mkdir()
     library_directory = directory/'lib'
     library_directory.mkdir()
@@ -117,6 +124,8 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root):
     environment = {'QT_QPA_PLATFORM':'offscreen','LD_LIBRARY_PATH':str(library_directory)}
     deployed = {}
     for name, original in originals.items():
+        if name not in names:
+            continue
         require(original['app_ini']['sha256'] == console['app_ini']['sha256'] and
                 original['compiler']['sha256'] == console['compiler']['sha256'],
                 'runtime_deployment_mixed_build_inputs')
