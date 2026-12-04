@@ -3,7 +3,7 @@
 No simulator or Train runs here. Byte restoration, portable consistency and
 visual review are separate claims. All derived outputs remain external caches.
 """
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import json
 import os
 import shutil
@@ -11,6 +11,45 @@ import sys
 import threading
 import time
 import traceback
+
+
+def archived_training_source(restored, catalogue):
+    """Resolve the actual Train role through archived evaluation controls.
+
+    Physical graphs can coincide between roles. A model hash alone cannot
+    identify the controller; follow the original source path and verify bytes.
+    """
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
+    producer = load(restored/'producer/request.json')
+    revisions = {p['source_model_revision'] for p in catalogue['evaluation']['phases'].values()}
+    require(len(revisions) == 1, 'matched_reader_source_revisions_disagree')
+    candidates = []
+    for path in (restored/'controls').glob('*/request.json'):
+        value = load(path)
+        if (value.get('kind') == 'timelearner_matched_full_physical_archive_evaluation_job' and
+                value.get('primary_output') == producer['roots']['evaluation-output'] and
+                value.get('source_model_revision') in revisions):
+            candidates.append(value)
+    require(len(candidates) == 1, 'matched_reader_evaluation_control_ambiguous')
+    evaluation = candidates[0]
+    origin = evaluation['source']['model_archive']
+    relative = PurePosixPath(origin['path']).relative_to(PurePosixPath(producer['roots']['training-output']))
+    require(relative.is_absolute() is False and '..' not in relative.parts, 'matched_reader_source_path')
+    archive_path = restored/'training-output'/relative
+    actual = file_record(archive_path)
+    require((actual['size'], actual['sha256']) == (origin['size'], origin['sha256']), 'matched_reader_source_archive_bytes')
+    archive = load(archive_path); identity = archive['graph']['identity']
+    result_path = archive_path.parent/'result.json'; result = load(result_path)
+    require(identity['valid'] and identity['sha256'] == canonical_model_sha256(identity['model']) and
+            identity['sha256'] == evaluation['source_model_revision'] == result['physical_model_revision'],
+            'matched_reader_source_model_identity')
+    require(result['role'] in ('ordinary_legacy_dispatch', 'native_service'), 'matched_reader_training_role')
+    return dict(role=result['role'], source_model_revision=identity['sha256'],
+                result_archive_member=result_path.relative_to(restored).as_posix(),
+                model_archive_member=archive_path.relative_to(restored).as_posix(),
+                controller_version_property=result['controller_version_property'])
 
 
 def run(request):
@@ -66,9 +105,15 @@ def run(request):
         bundle = load(source/'bundle.json'); restored = W/'restored'
         restored_result = restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
         require(len(bundle['members']) == catalogue['members'] and bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'matched_reader_inventory_mismatch')
+        training_source = archived_training_source(restored, catalogue)
+        require(q.get('expected_training_role', training_source['role']) == training_source['role'], 'matched_reader_expected_role')
+        role_slug, role_title = {'ordinary_legacy_dispatch':('legacy', 'legacy'),
+                                'native_service':('native', 'общий контроллер')}[training_source['role']]
+        phase_names = ('baseline', 'confirmation', 'Test') if catalogue['evaluation']['threshold_really_confirmed'] else ('baseline', 'Test')
+        require(set(catalogue['evaluation']['phases']) == set(phase_names), 'matched_reader_phase_inventory')
         rows = []; thresholds = {}; metrics = {}
         observations = L/'observations'; observations.mkdir()
-        for phase in ('baseline', 'confirmation', 'Test'):
+        for phase in phase_names:
             root = restored/'evaluation-output'/phase/'native/matched-physical-evaluation'
             package = load(root/'physical-archive-data.json'); spec = load(root/'evaluation-spec.json')
             recorded = [load(root/t['observation']) for t in spec['trials']]
@@ -79,14 +124,14 @@ def run(request):
                     package['neuron']['graph']['identity']['model']['nodes'][0]['parameters']['LTMembraneClassName']['data']['value'] == '',
                     'matched_reader_figure_physics_label')
             normalization = {'N0':'Ns', 'N1':'Rs'}[model['normalization']]
-            case = 'classic-'+normalization.lower()+'-legacy'
+            case = 'classic-'+normalization.lower()+'-'+role_slug
             metrics[phase] = actual; phase_case = case+'-'+phase.lower(); thresholds[phase_case] = actual['effective_threshold']
             by_id = {r['trial_id']:r for r in actual['trials']}
             for trial, observation in zip(spec['trials'], recorded):
                 name = phase.lower()+'-'+trial['sample_id']+'.json'; original = root/trial['observation']; shutil.copyfile(original, observations/name)
                 record = file_record(observations/name); require(record['sha256'] == file_record(original)['sha256'], 'matched_reader_observation_copy_changed')
                 rows.append(dict(id=phase.lower()+'-'+trial['sample_id'], case_id=phase_case,
-                    title='Classic · '+normalization+' · legacy · '+phase+'\n'+physical_trial_title(observation),
+                    title='Classic · '+normalization+' · '+role_title+' · '+phase+'\n'+physical_trial_title(observation),
                     response=by_id[trial['trial_id']]['classification'], trial_id=trial['trial_id'], sample_id=trial['sample_id'],
                     reset_policy=trial['reset_policy'], model_revision=package['model_revision'], primary=objects['primary.tar.xz'],
                     archive_member_path=original.relative_to(restored).as_posix(),
@@ -106,13 +151,13 @@ def run(request):
         require(_source_snapshot(A, q['actor_commit']) == before, 'matched_reader_actor_changed')
         receipt = dict(kind='timelearner_matched_primary_independent_reader_and_figures', schema_version=1,
             catalogue=q['catalogue'], bundle_members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
-            all_primary_bytes_restored=True, metrics_recomputed_equal=True, metrics=metrics, observations=24,
+            all_primary_bytes_restored=True, metrics_recomputed_equal=True, metrics=metrics, observations=len(rows),
             figure_sets=len(soma['figures'])+len(lt['figures']), cache=str(cache), cache_files=len(local),
-            source_training_evidence_checked=False, original_native_export_failure_retained=True,
+            source_training_evidence_checked=False, training_role_and_physical_source_bound=training_source,
             visually_reviewed=False, new_Native_calls=0, new_Train=False, scientific_verdict=None)
         write('receipt.json', receipt); ref = store_data2(O/'receipt.json', D)
         write('terminal.json', dict(execution='completed', validity='complete_independent_primary_reader_and_figures',
-            receipt=ref, figures=receipt['figure_sets'], observations=24, visually_reviewed=False, new_Native_calls=0, scientific_verdict=None))
+            receipt=ref, figures=receipt['figure_sets'], observations=len(rows), visually_reviewed=False, new_Native_calls=0, scientific_verdict=None))
     except BaseException as error:
         write('failure.json', dict(reason=repr(error), traceback=traceback.format_exc(), no_automatic_Native_retry=True, new_Native_calls=0)); raise
     finally:
