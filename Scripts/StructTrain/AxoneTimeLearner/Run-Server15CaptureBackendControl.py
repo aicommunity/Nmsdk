@@ -59,10 +59,15 @@ def registered_python(source,commit):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--producer-root',required=True)
-    p.add_argument('--attempt-id',required=True);a=p.parse_args()
+    p.add_argument('--attempt-id',required=True);p.add_argument('--native-group-ticket',type=Path)
+    p.add_argument('--group-contract',type=Path);a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','capture_backend_control_server15')
-    need(a.attempt_id in ('capture-backend-m4-single-191-01','capture-backend-m4-single-191-02'),
-        'capture_backend_control_finite_single_case')
+    group_mode=a.native_group_ticket is not None
+    need(group_mode==(a.group_contract is not None),'capture_backend_control_group_arguments')
+    group_ids=['capture-backend-m4-parallel-191-p'+str(i).zfill(2)+'-01' for i in range(10)]
+    need(a.attempt_id in group_ids if group_mode else a.attempt_id in
+        ('capture-backend-m4-single-191-01','capture-backend-m4-single-191-02'),
+        'capture_backend_control_finite_case')
     sys.dont_write_bytecode=True;source=Path(__file__).resolve().parents[3]
     os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
     registration=registered_python(source,a.producer_root)
@@ -71,14 +76,15 @@ def main():
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record,runtime_content_identity,digest_json
     from Scripts.StructTrain.TimeLearner.native_gate import run_native_gate
     from Scripts.StructTrain.TimeLearner import windows_process
-    from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
+    from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory,admit
     need(Path(windows_process.__file__).resolve()==source/'Scripts/StructTrain/TimeLearner/windows_process.py' and
         record(windows_process.__file__)['sha256']==BACKEND,'capture_backend_actual_registered_module')
     path=source/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py'
     spec=importlib.util.spec_from_file_location('capture_backend_control_seal',path);seal=importlib.util.module_from_spec(spec);spec.loader.exec_module(seal)
     data,_,_=seal.root_identity(DATA,'7d37d9df-beda-4bdd-9cc2-7068e364f154')
     output=data/'NativeChecks'/a.attempt_id;runtime=data/'Runtime'/a.attempt_id
-    need(not output.exists() and not runtime.exists(),'capture_backend_control_no_model_retry');output.mkdir()
+    need(not output.exists() and (runtime.exists() if group_mode else not runtime.exists()),
+        'capture_backend_control_no_model_retry');output.mkdir()
     result=dict(kind='axone_server15_native_gate',schema_version=1,source_commit=ROOT,complete=False,native_checks_passed=False,
         expected_cases=1,selected_test_id=TEST,scientific_verdict=None,
         execution_scope='registered_capture_backend_m4_control_v1',auxiliary_supervision_root=a.producer_root,
@@ -91,7 +97,29 @@ def main():
             closure==inherited['compiled_source_closure'],'capture_backend_compiled_origin_binding')
         template=Path(transport['source_runtime']);before=inventory(template)
         need(before==transport['files'] and shutil.disk_usage(data).free>=64*1024**3,'capture_backend_control_runtime_preflight')
-        shutil.copytree(template,runtime);need(inventory(runtime)==before,'capture_backend_private_runtime_copy')
+        if not group_mode:shutil.copytree(template,runtime)
+        need(inventory(runtime)==before,'capture_backend_private_runtime_copy')
+        group_admission=None
+        def admitted():
+            return admit(a.native_group_ticket.resolve(strict=True),source_root=SDK,source_root_commit=ROOT,data_root=data,
+                archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',runtime=runtime,
+                protocol=SDK/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v3.json',
+                selected_test_id=TEST,output=output,memory_bytes=1024**3,wall_seconds=1800)
+        if group_mode:
+            contract=read(a.group_contract)
+            need(contract['kind']=='axone_registered_capture_group_contract' and contract['compiled_root_commit']==ROOT and
+                contract['producer_root']==a.producer_root and contract['backend_sha256']==BACKEND and
+                contract['attempt_ids']==group_ids,'capture_backend_group_contract')
+            group_admission=admitted();write(output/'native-group-admission-before.json',group_admission)
+            directory=a.native_group_ticket.resolve(strict=True).parent;case=group_admission['case_id']
+            write(directory/('ready-'+case+'.json'),dict(group_id=group_admission['group_id'],case_id=case,
+                worker_binding=group_admission['worker_binding']))
+            deadline=time.monotonic()+300
+            while not (directory/'release.json').exists():
+                need(time.monotonic()<deadline,'capture_backend_group_barrier_timeout');time.sleep(.05)
+            release=read(directory/'release.json')
+            need(release['group_id']==group_admission['group_id'] and release['case_ids']==['p'+str(i).zfill(2) for i in range(10)] and
+                admitted()==group_admission,'capture_backend_group_release_changed')
         compiler_transport=read(Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Tools\compiler-2afbe214-01\transport.json'))
         compiler=Path(compiler_transport['compiler_origin']['path'])
         need(file_record(compiler)==compiler_transport['compiler_origin'],'capture_backend_compiler_origin')
@@ -115,7 +143,7 @@ def main():
         specification=dict(kind='timelearner_native_test_gate',schema_version=7,runtime_manifest=str(output/'runtime.json'),
             source_root=str(SDK),expected_test_ids=[TEST],maximum_wall_seconds=1800,asan_options='',
             cooperative_runtime_capture=True,process_limits=dict(memory_bytes=1024**3,maximum_processes=8),
-            worker_lock=str(data/'Locks/native-worker.lock'),artifact_directories={})
+            worker_lock=group_admission['slot_lock'] if group_mode else str(data/'Locks/native-worker.lock'),artifact_directories={})
         write(output/'gate-specification.json',specification);cancel=output/'resource-cancel.json';last_scan=None
         def monitor(sample):
             nonlocal last_scan
@@ -132,6 +160,9 @@ def main():
             if (total>=62*1024**2 or logs>=1024**2 or shutil.disk_usage(data).free<64*1024**3) and not cancel.exists():
                 write(cancel,dict(reason='capture_backend_control_resource_limit',sample=sample))
         gate=run_native_gate(output/'gate-specification.json',output/'native-gate',monitor=monitor,cancel_file=cancel)
+        if group_mode:
+            checked=admitted();need(checked==group_admission,'capture_backend_group_live_admission_changed')
+            write(output/'native-group-admission-after.json',checked)
         need(source_closure(SDK)==closure and inventory(runtime)==before and registered_python(source,a.producer_root)==registration,
             'capture_backend_control_source_or_runtime_changed')
         write(output/'runtime-files-after.json',inventory(runtime))
