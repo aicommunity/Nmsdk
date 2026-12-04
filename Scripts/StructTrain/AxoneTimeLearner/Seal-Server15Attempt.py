@@ -137,6 +137,7 @@ def terminal(attempt, role):
         document = read(attempt/"result.json")
         require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
+                                        "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
                                         "axone_windows_node_group_control_execution", "axone_windows_node_group_control_analysis",
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
