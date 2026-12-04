@@ -63,8 +63,9 @@ def main():
         label=attempt+'-payload-analysis-01';output=data/'Experiments'/label
         need(not output.exists() and not (data/'Seals'/label).exists(),'capture_failed_dispatch_no_reader_overwrite')
         need(shutil.disk_usage(data).free>=128*GIB,'capture_failed_dispatch_disk_preflight')
-        ticket_path=pool.reserve(label,attempt,a.producer_root,64*GIB,str(uuid.uuid4()),purpose='analysis')
-        admission=pool.admit(ticket_path,case_id=attempt,root_commit=a.producer_root,storage_id=ARCHIVE,
+        case_id=reader.CASES[attempt]
+        ticket_path=pool.reserve(label,case_id,a.producer_root,64*GIB,str(uuid.uuid4()),purpose='analysis')
+        admission=pool.admit(ticket_path,case_id=case_id,root_commit=a.producer_root,storage_id=ARCHIVE,
             minimum_bytes=64*GIB,purpose='analysis');write(out/(attempt+'-disk-admission.json'),admission)
         peak=0;stop=None
         with OwnedWorker(python=sys.executable,entry=own/'Analyze-Server15CaptureFailedTraining.py',
