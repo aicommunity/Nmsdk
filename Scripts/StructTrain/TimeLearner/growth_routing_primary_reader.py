@@ -18,6 +18,111 @@ import time
 import traceback
 
 
+def audit_inhibition_groups(restored, guard):
+    """Independent physical-node/port and CSV review of the declared eight cases."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.native_gate import audit_junit
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
+    groups = {'NextSeg':(True,False,1), 'SegEI':(False,True,2),
+              'BothDistinct':(True,True,2), 'BothCoincident':(True,True,1)}
+    reviewed = []
+    for label,(next_segment,segment_ei,delta) in groups.items():
+        output = restored/(label+'-output')/'regression'
+        ids = ['TimeLearnerLegacyGrowthRouting.Classic'+norm+label for norm in ('Ns','Rs')]
+        junit = audit_junit(output/'native.xml', ids, full_names=True)
+        require(junit['assertion_status']=='passed' and junit['expected']==junit['observed']==2,
+                'inhibition_reader_JUnit_inventory_or_outcome')
+        offsets = ({1} if next_segment else set()) | ({delta} if segment_ei else set())
+        headroom = max(offsets)
+        for norm in ('Ns','Rs'):
+            primary = output/'native/legacy-growth-routing'/(norm+'-'+label)
+            result = load(primary/'result.json'); graphs = []
+            require(result['schema_version']==3 and result['normalization']==norm and
+                    result['inhibition_case']==label and result['next_segment_inhibition'] is next_segment and
+                    result['segment_ei'] is segment_ei and result['segment_ei_delta']==delta and
+                    all(result[k] is True for k in ('ordinary_scheduler','two_tip_moves_observed',
+                        'external_listener_preserved','foreign_input_preserved','following_burst_observed')) and
+                    result['new_scientific_Train_credit'] is False and result['scientific_verdict'] is None,
+                    'inhibition_reader_result_scope')
+            for path in sorted(primary.glob('routing-*.json'),key=lambda p:int(p.stem.split('-')[-1])):
+                record = load(path); identity = record['identity']; model = identity['model']
+                require(identity['valid'] and canonical_model_sha256(model)==identity['sha256'],
+                        'inhibition_reader_model_identity')
+                ends = {}
+                for node in model['nodes']:
+                    match = re.fullmatch(r'\$\.Dendrite([1-4])_([1-9][0-9]*)',node['path'])
+                    if match:
+                        branch,segment=map(int,match.groups());ends[branch]=max(ends.get(branch,0),segment)
+                require(set(ends)=={1,2,3,4} and all(end>headroom for end in ends.values()),
+                        'inhibition_reader_physical_dendrites_or_headroom')
+                tips = {branch:end-headroom for branch,end in ends.items()}
+                expected_exc=set()
+                for node in model['nodes']:
+                    match=re.fullmatch(r'\$\.Dendrite([1-4])_([1-9][0-9]*)\.ExcSynapse([1-9][0-9]*)',node['path'])
+                    if match and tips[int(match[1])]==int(match[2]) and (norm=='Ns' or int(match[3])==1):
+                        expected_exc.add(node['path'][2:])
+                expected_inh={'Dendrite'+str(branch)+'_'+str(tip+offset)+'.InhSynapse1'
+                              for branch,tip in tips.items() for offset in offsets}
+                ports=[b for b in model['bindings'] if b.get('kind')=='stimulus_port' and b.get('source')=='burst']
+                actual_exc={b['target'][2:-6]for b in ports if '.ExcSynapse'in b['target'] and b['target'].endswith(':Input')}
+                actual_inh={b['target'][2:-6]for b in ports if '.InhSynapse'in b['target'] and b['target'].endswith(':Input')}
+                require(expected_exc==actual_exc==set(record['expected'])==set(record['actual']) and
+                        expected_inh==actual_inh==set(record['inhibitory_expected'])==set(record['inhibitory_actual']) and
+                        not record['extra'] and not record['missing'], 'inhibition_reader_actual_port_inventory')
+                foreign=[b for b in model['bindings']if b.get('kind')=='stimulus_port' and b.get('source')=='foreign']
+                require((record['foreign_control_attached'] and len(foreign)==1 and
+                         foreign[0]['target']=='$.Dendrite1_2.ExcSynapse1:Input') or
+                        (not record['foreign_control_attached'] and not foreign), 'inhibition_reader_foreign_port')
+                graphs.append(dict(model_revision=identity['sha256'],model_time=record['model_time'],
+                    physical_ends={str(k):v for k,v in ends.items()},tips={str(k):v for k,v in tips.items()},
+                    exc_targets=sorted(actual_exc),inh_targets=sorted(actual_inh)))
+            require(len(graphs)==result['checkpoints'] and len(graphs)>=3,'inhibition_reader_graph_count')
+            with (primary/'trace.csv').open(newline='',encoding='utf8') as stream:
+                reader=csv.reader(stream)
+                require(next(reader)==['model_time','source_output','listener_input','foreign_output',
+                                      'soma1','soma2','soma3','soma4'],'inhibition_reader_CSV_schema')
+                rows=[list(map(float,row))for row in reader]
+            require(rows and all(len(row)==8 and all(math.isfinite(v)for v in row) and
+                    row[1]==row[2] and row[3]==0 for row in rows) and
+                    all(abs(row[0]-(i+1)/2000.)<=1e-10 for i,row in enumerate(rows)),
+                    'inhibition_reader_CSV_clock_or_controls')
+            previous=0.;edges=[]
+            for row in rows:
+                if row[1]>0 and previous<=0:edges.append(row[0])
+                previous=row[1]
+            following=[t for t in edges if t>result['second_tip_move_model_time']]
+            excursions=result['inhibitory_output_excursions']
+            require(len(following)==len(result['following_burst_onsets'])==4 and
+                    all(abs(a-b)<=1e-10 for a,b in zip(following,result['following_burst_onsets'])) and
+                    all(abs(following[i+1]-following[i]-dt)<=1/2000.+1e-12 for i,dt in enumerate((.08,.16,.24))) and
+                    rows[-1][0]>=following[-1]+.5-1e-10 and
+                    abs(rows[-1][0]-result['final_model_time'])<=1e-10 and
+                    sum(row[1]>0 for row in rows)==result['source_positive_samples'] and
+                    type(excursions)is dict and set(graphs[-1]['inh_targets'])<=set(excursions) and
+                    all(type(v)in(int,float)and math.isfinite(v)and v>1e-12 for v in excursions.values()),
+                    'inhibition_reader_following_burst_window_or_response')
+            reviewed.append(dict(case=label,normalization=norm,graphs=graphs,rows=len(rows),
+                following_burst_onsets=following,final_model_time=rows[-1][0],inhibitory_output_excursions=excursions,
+                independent_inhibitory_waveform_recording=False,scientific_Train_credit=False))
+            guard()
+    return reviewed
+
+
+def audit_runtime_bytes(restored, expected_count, expected_labels=None):
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    runtimes=[]
+    for path in sorted((restored/'runtimes').glob('*/manifest.json')):
+        manifest=load(path);records=[manifest['executable'],manifest['app_ini'],manifest['compiler'],*manifest['resolved_libraries']]
+        for record in records:
+            actual=file_record(path.parent/'sha256'/record['sha256'])
+            require((actual['size'],actual['sha256'])==(record['size'],record['sha256']),'growth_reader_runtime_bytes_mismatch')
+        runtimes.append(dict(label=path.parent.name,declared_files=len(records),relocated_runtime_admitted=False))
+    require(len(runtimes)==expected_count and (expected_labels is None or
+            {r['label']for r in runtimes}==set(expected_labels)),'growth_reader_runtime_inventory')
+    return runtimes
+
+
 def run(request):
     C = Path(request).resolve(strict=True).parent
     q = json.loads((C/'request.json').read_bytes())
@@ -104,6 +209,21 @@ def run(request):
             restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
         require(len(bundle['members']) == catalogue['members'] and
                 bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'growth_reader_inventory_mismatch')
+        review_kind=q.get('review_kind')
+        require(review_kind in (None,'growth_inhibition_v1'),'growth_reader_unknown_review_kind')
+        if review_kind=='growth_inhibition_v1':
+            cases=audit_inhibition_groups(restored,guard)
+            runtimes=audit_runtime_bytes(restored,1,['inhibition'])
+            require(_source_snapshot(A,q['actor_commit'])==before,'growth_reader_actor_changed');guard()
+            receipt=dict(kind='timelearner_growth_inhibition_primary_independent_reader',schema_version=1,
+                catalogue=q['catalogue'],members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],
+                all_primary_bytes_restored=True,cases=cases,declared_runtime_bytes_checked=runtimes,
+                independent_scientific_Train=False,new_Native_calls=0,scientific_verdict=None)
+            write('receipt.json',receipt);ref=store_data2(O/'receipt.json',D)
+            write('terminal.json',dict(execution='completed',validity='valid_independent_growth_inhibition_primary',
+                receipt=ref,members=receipt['members'],cases=len(cases),source_files_unchanged=True,
+                new_Native_calls=0,scientific_verdict=None))
+            return
         expected_ids = ['TimeLearnerLegacyGrowthRouting.ClassicNs', 'TimeLearnerLegacyGrowthRouting.ClassicRs']
         stages = []; traces = {}
         labels = {2:'original_fixture_failure', 3:'original_source_defect',
@@ -188,14 +308,7 @@ def run(request):
                 stage['normalizations'].append(dict(normalization=norm, graphs=graphs, trace=observed))
                 guard()
             stages.append(stage)
-        runtimes = []
-        for path in sorted((restored/'runtimes').glob('*/manifest.json')):
-            manifest = load(path); records = [manifest['executable'], manifest['app_ini'], manifest['compiler'], *manifest['resolved_libraries']]
-            for record in records:
-                actual = file_record(path.parent/'sha256'/record['sha256'])
-                require((actual['size'],actual['sha256']) == (record['size'],record['sha256']), 'growth_reader_runtime_bytes_mismatch')
-            runtimes.append(dict(label=path.parent.name, declared_files=len(records), relocated_runtime_admitted=False))
-        require(len(runtimes) == 4, 'growth_reader_runtime_inventory')
+        runtimes=audit_runtime_bytes(restored,4)
         require(_source_snapshot(A, q['actor_commit']) == before, 'growth_reader_actor_changed'); guard()
         receipt = dict(kind='timelearner_growth_routing_primary_independent_reader', schema_version=1,
             catalogue=q['catalogue'], members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
