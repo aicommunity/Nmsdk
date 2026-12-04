@@ -1,0 +1,154 @@
+{
+  "kind": "timelearner_original_corrected_routing_semantic_AB_readback",
+  "schema_version": 1,
+  "cases": {
+    "Ns": {
+      "graph_comparisons": [
+        {
+          "model_time": 0.0005,
+          "old_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+          "corrected_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 2.581,
+          "old_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+          "corrected_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 4.622,
+          "old_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+          "corrected_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 6.663,
+          "old_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+          "corrected_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 8.704,
+          "old_revision": "002c3ea3eb53850f48039614e32e0b9eb9845b88c1ef5a8bf7fbca99c17011b9",
+          "corrected_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+          "removed": [
+            {
+              "kind": "stimulus_port",
+              "slot": "0",
+              "source": "burst",
+              "target": "$.Dendrite1_9.ExcSynapse1:Input"
+            }
+          ],
+          "added": [],
+          "all_other_model_fields_equal": true
+        }
+      ],
+      "old_trace_prefix_equal_bytes": true,
+      "old_prefix_samples": 17408,
+      "corrected_trace": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns/trace.csv",
+        "sha256": "6c45d1fc5df255977f557c866a7485cbb190a575028df7b1b98f5cdbcca3ef3a",
+        "size": 1283869
+      },
+      "corrected_samples": 19408,
+      "corrected_last_model_time": 9.704,
+      "positive_stimulus_samples": 40,
+      "stimulus_onsets_after_second_move": [],
+      "all_corrected_samples_finite": true,
+      "listener_equal_in_all_samples": true,
+      "foreign_zero_in_all_samples": true,
+      "result": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns/result.json",
+        "sha256": "b6a87a707d5e2711c7c4efcdaf2ce711d59040391f0079fb62afe7489efd4fbe",
+        "size": 387
+      }
+    },
+    "Rs": {
+      "graph_comparisons": [
+        {
+          "model_time": 0.0005,
+          "old_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+          "corrected_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 2.581,
+          "old_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+          "corrected_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 4.622,
+          "old_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+          "corrected_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 6.663,
+          "old_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+          "corrected_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+          "removed": [],
+          "added": [],
+          "all_other_model_fields_equal": true
+        },
+        {
+          "model_time": 8.704,
+          "old_revision": "2f102363608eb1d3524fd0acf65e14a54fb647379c395fa4d6d7f37e7006498e",
+          "corrected_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+          "removed": [
+            {
+              "kind": "stimulus_port",
+              "slot": "0",
+              "source": "burst",
+              "target": "$.Dendrite1_9.ExcSynapse1:Input"
+            }
+          ],
+          "added": [],
+          "all_other_model_fields_equal": true
+        }
+      ],
+      "old_trace_prefix_equal_bytes": true,
+      "old_prefix_samples": 17408,
+      "corrected_trace": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs/trace.csv",
+        "sha256": "f4dc21aa8817360281cff261259066c1b2b0ba23f2fac2ca5086ac37c1819655",
+        "size": 1282784
+      },
+      "corrected_samples": 19408,
+      "corrected_last_model_time": 9.704,
+      "positive_stimulus_samples": 40,
+      "stimulus_onsets_after_second_move": [],
+      "all_corrected_samples_finite": true,
+      "listener_equal_in_all_samples": true,
+      "foreign_zero_in_all_samples": true,
+      "result": {
+        "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-growth-routing-corrected-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs/result.json",
+        "sha256": "957c2e111e14a804f659f0d1a04f02e50ca411a45c1c619ab80544effe2327c9",
+        "size": 387
+      }
+    }
+  },
+  "new_Native_calls": 0,
+  "all_parameters_child_order_and_caches_equal": true,
+  "only_removed_binding": "burst -> $.Dendrite1_9.ExcSynapse1:Input",
+  "primary_archive_published": false,
+  "scientific_verdict": null,
+  "scope": "structural_boundary_only_no_following_burst_in_r1",
+  "following_burst_observed": false,
+  "full_acceptance": false
+}

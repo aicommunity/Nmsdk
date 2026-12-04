@@ -6,6 +6,7 @@ success. Import has no job execution side effects.
 """
 from pathlib import Path
 import sys, os, json, time, traceback, threading, shutil, xml.etree.ElementTree as ET
+import math
 
 def run(request):
     C = Path(request).resolve(strict=True).parent
@@ -135,8 +136,12 @@ def run(request):
             else:
                 require(all((not v['extra'] and (not v['missing']) for v in witnesses)) and (primary / 'result.json').is_file(), 'legacy_growth_corrected_observation_not_complete')
                 result = json.loads((primary / 'result.json').read_bytes())
-                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] == 1 and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
-            rows.append(dict(normalization=mode, witnesses=witnesses))
+                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] == 2 and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
+                onsets=result['following_burst_onsets'];moved=result['second_tip_move_model_time'];end=result['final_model_time']
+                require(type(onsets) is list and len(onsets)==4 and all(type(v) in (int,float) and math.isfinite(v) for v in [moved,end,*onsets]) and result['following_burst_observed'] is True and moved<onsets[0] and end>=onsets[-1]+.5 and all(abs(onsets[i]-onsets[i-1]-[.08,.16,.24][i-1])<=.0005+1e-12 for i in range(1,4)), 'legacy_growth_real_following_burst_incomplete')
+            row=dict(normalization=mode, witnesses=witnesses)
+            if not q['expect_old_defect']:row.update(result=result,result_file=file_record(primary/'result.json'))
+            rows.append(row)
         require(gate['assertion_status'] == ('failed' if q['expect_old_defect'] else 'passed'), 'legacy_growth_assertions_disagree')
         require(_source_snapshot(S, q['sdk_root_commit']) == before and _source_snapshot(A, q['actor_commit']) == actor_before, 'legacy_growth_sources_changed')
         guard()

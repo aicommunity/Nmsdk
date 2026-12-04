@@ -87,8 +87,10 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
     trace<<"model_time,source_output,listener_input,foreign_output,soma1,soma2,soma3,soma4\n";
     std::vector<int> previous(4,1),moves(4,0);std::vector<int> previousCounts(4,1);
     unsigned checkpoints=0,sourcePulses=0;double secondMoveTime=-1.;bool foreignAttached=false;
+    double previousSource=0.;std::vector<double> followingOnsets;
     NPulseSynapseCommon* protectedSynapse=nullptr;
     const double begun=core.environment->GetTime().GetDoubleTime(),wall=NativeTrainingWallTime();
+    double lastObservedTime=begun;
     while(core.environment->GetTime().GetDoubleTime()-begun<25. && NativeTrainingWallTime()-wall<600.) {
         model->Calculate();const double time=core.environment->GetTime().GetDoubleTime();
         auto neuron=owner->GetComponentL<NPulseNeuron>("Neuron",true);
@@ -117,13 +119,20 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
         }
         RequireRouting(source->Output.GetData().GetSize()==1 && listener->Input.GetData().GetSize()==1 &&
             std::isfinite(source->Output(0,0)) && listener->Input(0,0)==source->Output(0,0),"growth_routing_listener_readback");
-        if(source->Output(0,0)>0.)++sourcePulses;
+        const double stimulus=source->Output(0,0);
+        if(stimulus>0.) {
+            ++sourcePulses;
+            if(previousSource<=0. && secondMoveTime>=0. && time>secondMoveTime && followingOnsets.size()<4)
+                followingOnsets.push_back(time);
+        }
+        previousSource=stimulus;
         trace<<time<<','<<source->Output(0,0)<<','<<listener->Input(0,0)<<','<<foreign->Output(0,0);
         for(unsigned i=0;i<4;++i) {
             auto soma=neuron->GetComponentL<NPulseMembrane>("Soma"+std::to_string(i+1),true);
             RequireRouting(soma && std::isfinite(soma->SumPotential(0,0)),"growth_routing_soma");trace<<','<<soma->SumPotential(0,0);
         }
         trace<<'\n';
+        lastObservedTime=time;
         if(lengths!=previous || counts!=previousCounts || checkpoints==0) {
             std::set<std::string> expected,actual,extra,missing;
             for(unsigned i=0;i<4;++i)for(int k=1;k<=(normalization?1:counts[i]);++k)
@@ -154,14 +163,22 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
             previous=lengths;previousCounts=counts;
         }
         core.environment->IncreaseModelTimeByStep();
-        if(secondMoveTime>=0. && time>=secondMoveTime+1.)break;
+        if(followingOnsets.size()==4 && time>=followingOnsets.back()+.5)break;
     }
     trace.flush();RequireRouting(bool(trace),"growth_routing_trace_write");
     RequireRouting(secondMoveTime>=0. && foreignAttached && sourcePulses>0,"growth_routing_required_moves_or_stimulus_not_observed");
-    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",1},
+    RequireRouting(followingOnsets.size()==4 && lastObservedTime>=followingOnsets.back()+.5,
+        "growth_routing_following_burst_not_observed_or_window_incomplete");
+    const std::vector<double> expectedIsi{.08,.16,.24};
+    for(unsigned i=1;i<4;++i)RequireRouting(std::fabs(followingOnsets[i]-followingOnsets[i-1]-expectedIsi[i-1])<=1./frequency+1e-12,
+        "growth_routing_following_burst_pattern_mismatch");
+    QJsonArray onsets;for(double value:followingOnsets)onsets.append(value);
+    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",2},
         {"normalization",normalization?"Rs":"Ns"},{"ordinary_scheduler",true},{"two_tip_moves_observed",true},
         {"checkpoints",int(checkpoints)},{"source_positive_samples",int(sourcePulses)},
         {"external_listener_preserved",true},{"foreign_input_preserved",true},
+        {"second_tip_move_model_time",secondMoveTime},{"following_burst_onsets",onsets},
+        {"following_burst_observed",true},{"final_model_time",lastObservedTime},
         {"new_scientific_Train_credit",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)}});
 }
 
