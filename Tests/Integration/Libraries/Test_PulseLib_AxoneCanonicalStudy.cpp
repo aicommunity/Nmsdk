@@ -13,6 +13,7 @@
 #include "../Support/AxoneLocalEvaluationPlan.h"
 #include "../Support/AxoneJsonIdentitySnapshot.h"
 #include "../Support/AxoneEvaluationLineage.h"
+#include "../Support/AxoneTrainingLineage.h"
 #include "NPulseMembrane.h"
 #include "NPulseChannel.h"
 #include <QJsonArray>
@@ -779,6 +780,9 @@ TEST_P(AxoneMainStudy,TrainAndExportDeclaredCondition){
         const auto input=MainDeclared(root,config["source_condition_record"].toObject(),MainBase+"/P4/main-matrix-inputs-v1/");
         const auto corpus=MainDeclared(root,input["corpus_record"].toObject(),MainBase+"/P6/main-inputs-v1/");
         const auto plan=NmsdkTests::DecodeAxoneMainTrainingPlan(id,config,input,corpus);const QDir data(config["data_root"].toString());
+        // Check the production export policy before constructing or training a model.
+        NmsdkTests::AxoneTrainingLineage(QString::fromStdString(id),QString(64,QLatin1Char('0')),
+            input["input_fingerprint_sha256"]);
         const auto marker=Json(Read(data.filePath("archive.root.json")));
         Need(marker["archive_id"]==config["archive_id"] && marker["computer"]==QJsonValue("AQUA3060") &&
             marker["volume_serial"]==QJsonValue("CC129017") && marker["file_system"]==QJsonValue("NTFS"),"main_archive_marker_changed");
@@ -866,8 +870,10 @@ TEST_P(AxoneMainStudy,TrainAndExportDeclaredCondition){
         const auto before=InspectAxoneNativeModel(b);trainer->CancelSession("main_training_freeze");model->DelComponent("Trainer",true);trainer=0;
         env->GetTime().SetTime(0);model->Init();model->Reset();auto permitted=before;permitted["root_order"]=QJsonArray{"DatasetMatrix","Axon","Neuron"};
         Need(InspectAxoneNativeModel(b)==permitted,"main_detach_changed_physics");CheckReceiverCapacity(plan.capacity);
-        const QJsonObject lineage{{"run_id",QString::fromStdString(id)},{"training_report_sha256",Sha(trainingRaw)},
-            {"source_input_fingerprint_sha256",input["input_fingerprint_sha256"]},{"training_exact",trained}};
+        files.Json("final-model.json",NmsdkTools::IdentifyModel(model.Get()));
+        files.Json("final-feedforward.json",InspectAxoneNativeModel(b));
+        const auto lineage=NmsdkTests::AxoneTrainingLineage(QString::fromStdString(id),Sha(trainingRaw),
+            input["input_fingerprint_sha256"]);
         const auto learned=NmsdkTools::ExportAxoneNetworkArchive(b,lineage);files.Json("learned-archive.json",learned);ColdImport(learned);CheckReceiverCapacity(plan.capacity);
         summary["cold_graph_readback_equal"]=true;summary["training_attestation_transferred"]=false;summary["source_input_fingerprint_sha256"]=input["input_fingerprint_sha256"];
         summary["logger_system_mask"]=double(logger->GetDebugSysEventsMask());summary["logger_debug_enabled"]=logger->GetDebugMode();
