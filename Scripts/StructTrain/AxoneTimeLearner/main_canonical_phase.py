@@ -10,7 +10,7 @@ import subprocess
 import sys
 import traceback
 
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]));sys.path.insert(0,str(Path(__file__).resolve().parent))
 import main_evaluation_lineage as h
 
 NAME=h.SCRIPTS+'main_canonical_phase.py'
@@ -141,6 +141,8 @@ def retained_row(source,root_commit,compiled,parent,result,current,physics_cache
     runtime=h.read(parent['gate']/'runtime.json')
     key=(str(compiled),h.sha((parent['gate']/'source-protocol.json').read_bytes()))
     if key not in physics_cache:
+        checked,_=h.checked_source(parent)
+        h.need(checked==compiled,'main_phase_retained_compiled_source_changed')
         physics_cache[key]=retained_physics(source,root_commit,compiled,parent['protocol'],runtime)
     return dict(provenance_kind=RETAINED,compiled_root_commit=CANONICAL_ROOT,
         analysis_producer_sha256=result['producer_sha256'],auxiliary_analysis_producer=auxiliary,
