@@ -14,6 +14,18 @@ import time
 import traceback
 
 
+def phase_wall_budget(request):
+    """Keep the old default; longer frozen evaluations require an explicit budget."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import require
+    seconds = request.get('maximum_phase_wall_seconds', 2160)
+    require(type(seconds) is int and 0 < seconds <= 7200,
+            'matched_evaluation_phase_wall_budget')
+    total = request['maximum_wall_seconds']
+    require(type(total) is int and total >= 3*seconds+60,
+            'matched_evaluation_phase_wall_exceeds_controller_budget')
+    return seconds
+
+
 def evaluation_source(request):
     """Read the actual archived graph; DATA4 never becomes a learned state."""
     from Scripts.StructTrain.TimeLearner.native_evidence import load, require
@@ -79,6 +91,7 @@ def evaluation_source(request):
 def run(request):
     C = Path(request).resolve(strict=True).parent
     q = json.loads((C/'request.json').read_bytes())
+    phase_wall_seconds = phase_wall_budget(q)
     B, A, S, W = map(Path, (q[k] for k in ('base', 'actor', 'sdk_source', 'primary_output')))
     O = B/'readbacks'/q['job_id']
     if O.exists() or W.exists():
@@ -188,7 +201,7 @@ def run(request):
                       ('source-model-archive.json', archive_input), ('source-dataset-snapshot.json', dataset_input)]
             spec = dict(kind='timelearner_native_test_gate', schema_version=6, runtime_manifest=str(runtime_path),
                 source_root=str(S), expected_test_ids=['TimeLearnerMatchedPhysicalEvaluation.FrozenMatrix'],
-                maximum_wall_seconds=2160, asan_options='', cooperative_runtime_capture=True,
+                maximum_wall_seconds=phase_wall_seconds, asan_options='', cooperative_runtime_capture=True,
                 process_limits=dict(memory_bytes=4*1024**3, tasks=64),
                 data_inputs=[dict(name=label, path=str(path), bytes=file_record(path)['size'],
                                  sha256=file_record(path)['sha256']) for label, path in inputs],
@@ -238,13 +251,15 @@ def run(request):
                 _source_snapshot(A, q['actor_commit']) == actor_before, 'matched_evaluation_frozen_sources_changed')
         guard()
         write('terminal.json', dict(execution='completed', validity='complete_actual_frozen_evaluation', phases=phases,
+            maximum_phase_wall_seconds=phase_wall_seconds,
             protocol='historical_same_matrix', threshold=threshold, threshold_proposal_status=proposal['status'],
             threshold_really_confirmed='confirmation' in phases, new_Train=False,
             source_training_evidence_checked=source_binding is not None,
             training_certificate_transferred=False, independent_holdout=False, independent_restoration_complete=False,
             scientific_verdict=None))
     except BaseException as error:
-        write('failure.json', dict(reason=repr(error), traceback=traceback.format_exc(), no_automatic_Native_retry=True, new_Train=False))
+        write('failure.json', dict(reason=repr(error), traceback=traceback.format_exc(),
+            maximum_phase_wall_seconds=phase_wall_seconds, no_automatic_Native_retry=True, new_Train=False))
         raise
     finally:
         stop.set()
