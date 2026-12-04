@@ -25,7 +25,9 @@ LT-отклик с детализацией раннего события. Сх�
 через11,5 мс после последнего импульса. Порог0,0035194468702345882
 подтверждён реальным прогоном. Исходный Train имеет InvalidObservation
 и незавершённую границу. Полный комплект1027 файлов опубликован снаружи;
-на .4 запущены независимый пересчёт24 наблюдений и48 комплектов графиков.
+на .4 подтверждены все1027 файлов,24 наблюдения и48 комплектов графиков.
+Пять выбранных PNG просмотрены; четыре соматические панели сверены с
+реальными Soma1–Soma4, LT-сигнал показан отдельно.
 Общий эффект добавления LT из этого одного случая не выводится.
 
 На .12 выполняются Branch Ns/Fast3, Branch Ns/LT и новая Classic Ns/LT. Они используют раздельные выходы и общий
@@ -57,7 +59,7 @@ DNS обойдён проверенными Git packs, без изменения
 [Две принятые истории](FinalTwoColdHistoriesAccepted-20261205.json),
 [девятая полная история](FinalNinthColdHistoryAccepted-20261205.json),
 [последний SymInh Test и рисунки](FinalSymInhBranchNsIndependentVisualAcceptance-20261205.ru.md),
-[первая LT-оценка](FinalClassicRsAdditionalLTActualRecognition-20261205.json),
+[первая LT-оценка и рисунки](FinalClassicRsAdditionalLTIndependentVisualAcceptance-20261205.ru.md),
 [состав остатков](PlanStatus-20261205.json),
 [публикация и синхронизация Git](AcceptedRootIntegrationAndWorkerRefs-20261205.ru.md),
 [архив SDK M40](M40CorrectedSDKArchive-20261205.json),
