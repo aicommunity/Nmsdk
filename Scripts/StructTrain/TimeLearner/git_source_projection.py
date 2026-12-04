@@ -11,13 +11,14 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import time
 
 
 POLICY_FILES = {'.gitattributes', '.gitignore', '.gitmodules'}
 
 
 def build_projection(repository, commit, prefixes, output):
-    repository, output = Path(repository).resolve(strict=True), Path(output)
+    repository, output = Path(repository).resolve(strict=True), Path(output).absolute()
     if not re.fullmatch('[0-9a-f]{40}', commit) or not prefixes:
         raise ValueError('source_projection_commit_or_prefixes')
     for prefix in prefixes:
@@ -78,6 +79,31 @@ def build_projection(repository, commit, prefixes, output):
     raw = git('pack-objects', '--stdout', '--threads=1', input=('\n'.join(dict.fromkeys(objects))+'\n').encode())
     with output.open('xb') as stream:
         stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    # This producer knows every byte of its exclusively created pack. Settle
+    # only delayed attributes of this new output; immutable Git source reads
+    # above keep their original strict checks and are never retried here.
+    from .runtime import file_record
+    expected = dict(path=str(output), size=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    def same_bytes():
+        with output.open('rb') as stream:
+            if stream.read(len(raw)+1) != raw:
+                raise ValueError('source_projection_new_pack_bytes_changed')
+    for attempt in range(6):
+        same_bytes()
+        try:
+            record = file_record(output)
+        except RuntimeError as error:
+            same_bytes()
+            if str(error) != 'file changed during provenance capture: '+str(output) or attempt == 5:
+                raise
+            time.sleep(2)
+        else:
+            same_bytes()
+            if record != expected:
+                raise ValueError('source_projection_new_pack_capture_mismatch')
+            break
     return {'kind': 'timelearner_git_source_projection', 'schema_version': 1, 'commit': commit,
             'shallow_root': True, 'prefixes': list(prefixes), 'selected_files': len(selected),
             'git_policy_files': sorted(policies), 'inventory': inventory,
