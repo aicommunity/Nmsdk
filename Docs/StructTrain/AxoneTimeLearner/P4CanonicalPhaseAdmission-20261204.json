@@ -1,0 +1,35 @@
+{
+  "kind": "axone_main_canonical_phase_admission",
+  "schema_version": 1,
+  "complete": true,
+  "root_commit": "11b4de07979ee7cf3f16d844e80a670a31b5f70a",
+  "phase_pointer": {
+    "archive_relative": "Seals/main-canonical-phase-11b4de07-01/pointer.archive.json",
+    "bytes": 806,
+    "sha256": "2af6316bab45abe71ac4329ab6865875cf6830eec44460b98bb99ff495271d4e",
+    "manifest_sha256": "0ba3df8b4a1fdd6feca1ae0a41d405906757a33b044ea31972727def762515aa"
+  },
+  "summary": {
+    "condition_count": 60,
+    "training_exact": 48,
+    "training_not_exact": 12,
+    "presentations": 684,
+    "success_required_to_proceed": false
+  },
+  "metadata_rechecked": true,
+  "raw_csv_reaudited_during_dispatch": false,
+  "external_inputs": [
+    {
+      "name": "main_canonical_phase_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-canonical-phase-11b4de07-01\\pointer.archive.json",
+      "bytes": 806,
+      "sha256": "2af6316bab45abe71ac4329ab6865875cf6830eec44460b98bb99ff495271d4e"
+    },
+    {
+      "name": "main_canonical_phase_result",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-canonical-phase-11b4de07-01\\result.json",
+      "bytes": 409350,
+      "sha256": "01e8ecf7dfa580bb58fd9c16ce73114b4b1d6794a6c55a518458643a58bf623f"
+    }
+  ]
+}
