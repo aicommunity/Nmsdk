@@ -13,7 +13,7 @@ def run(request):
     from Scripts.StructTrain.TimeLearner.archive_retirement import snapshot
     from Scripts.StructTrain.TimeLearner.closed_native_collection import verify_closed_namespace
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
-    main=disk=lease=dl=thread=None;stop=threading.Event();errors=[];begun=time.monotonic()
+    main=disk=lease=dl=thread=None;archive_disk=archive_lease=None;stop=threading.Event();errors=[];begun=time.monotonic()
     def req(v,r):
      if not v:raise ValueError(r)
     def load(p):return json.loads(Path(p).read_bytes())
@@ -22,14 +22,18 @@ def run(request):
      req(not errors and time.monotonic()-begun<7200 and not(C/'cancel.request').exists(),'cold_primary_cancel_wall_or_monitor');req(shutil.disk_usage(B).free>=q.get('minimum_metadata_free_bytes',8*1024**3) and _allocated_output_bytes(O)<=32*1024**2,'cold_primary_metadata_bound');req(shutil.disk_usage(D).free>=32*1024**3 and _allocated_output_bytes(W)<=2*1024**3,'cold_primary_shared_bound')
      if lease:main.heartbeat(lease['token'],ttl_seconds=1200)
      if dl:disk.heartbeat(dl['token'],ttl_seconds=1200)
+     if archive_lease:archive_disk.heartbeat(archive_lease['token'],ttl_seconds=1200)
     try:
      catalogue_name=q.get('named_catalogue','experiments/2026-12-04/M40-matched-ClassicNs-legacy-complete-primary-20261204.json')
      req(type(catalogue_name)is str and catalogue_name.startswith('experiments/') and catalogue_name.endswith('.json') and str(PurePosixPath(catalogue_name))==catalogue_name and '..'not in PurePosixPath(catalogue_name).parts and '\\'not in catalogue_name,'matched_primary_catalogue_name')
-     req(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cold_primary_worker_changed');_data_root(D);before=_source_snapshot(A,q['actor_commit']);roots={k:Path(v)for k,v in q['roots'].items()};gate=load(roots['evaluation-metadata']/'terminal.json');req(gate['execution']=='completed' and gate['validity']=='complete_actual_frozen_evaluation','matched_primary_evaluation_not_complete')
+     req(AR.stat().st_dev==B.stat().st_dev or q.get('archive_registry'),'matched_primary_separate_archive_volume_requires_reservation');req(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cold_primary_worker_changed');_data_root(D);before=_source_snapshot(A,q['actor_commit']);roots={k:Path(v)for k,v in q['roots'].items()};gate=load(roots['evaluation-metadata']/'terminal.json');req(gate['execution']=='completed' and gate['validity']=='complete_actual_frozen_evaluation','matched_primary_evaluation_not_complete')
      for name in q['source_jobs']:
       state=subprocess.check_output(['systemctl','--user','show','tl-'+name,'-p','MainPID','-p','ActiveState'],text=True);req('MainPID=0\n'in state,'cold_primary_controller_live')
      closures=[dict(path=p,state=inspect(Path(p))) for p in q['contained_groups']];req(all(r['state']['all_processes_closed']for r in closures),'matched_primary_Native_live');write('source-closure.json',dict(groups=closures,all_processes_closed=True))
-     main=Reservations.open_existing(B/'resource-reservations.sqlite3');disk=Reservations.open_existing(Path(q['data_registry']));lease=main.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(AR,'write'),(B/'requests','read'),(O,'write')]+[(v,'read')for v in roots.values()]]),ttl_seconds=1200,demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=32*1024**2));dl=disk.reserve(q['job_id'],[dict(path=str(p),access='write')for p in(W,D/'archive')],ttl_seconds=1200,demands=dict(disk_bytes=4*1024**3));write('reservations.json',dict(main=lease,shared=dl));write('owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']))
+     main=Reservations.open_existing(B/'resource-reservations.sqlite3');disk=Reservations.open_existing(Path(q['data_registry']));lease=main.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(AR,'read'if q.get('archive_registry')else'write'),(B/'requests','read'),(O,'write')]+[(v,'read')for v in roots.values()]]),ttl_seconds=1200,demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=(32 if q.get('archive_registry')else 40)*1024**2));dl=disk.reserve(q['job_id'],[dict(path=str(p),access='write')for p in(W,D/'archive')],ttl_seconds=1200,demands=dict(disk_bytes=4*1024**3));
+     if q.get('archive_registry'):
+      archive_disk=Reservations.open_existing(q['archive_registry']);archive_lease=archive_disk.reserve(q['job_id'],[dict(path=str(AR),access='write')],ttl_seconds=1200,demands=dict(disk_bytes=8*1024**2))
+     write('reservations.json',dict(main=lease,shared=dl,archive=archive_lease));write('owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']))
      def watch():
       while not stop.wait(10):
        try:guard()
@@ -52,12 +56,13 @@ def run(request):
      files['producer/worker.py']=C/'worker.py';files['producer/request.json']=C/'request.json';files['producer/source-closure.json']=O/'source-closure.json';req(sum(p.stat().st_size for p in files.values())<=1024**3,'cold_primary_source_bound');bundle=create_native_bundle(files,W/'primary',dictionary_bytes=8*1024**2,deduplicate_content=True);objects={n:store_data2(W/'primary'/n,D)for n in('bundle.json','primary.tar.xz')}
      for ref in objects.values():resolve(ref,AR,data_root=D)
      for R,declarations,links in checks:verify_closed_namespace(R,declarations,links);guard()
-     req(_source_snapshot(A,q['actor_commit'])==before,'cold_primary_actor_changed');cat=dict(kind='timelearner_matched_full_physical_model_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],evaluation=gate,source_training_scope=q['source_training_scope'],runtime_archives_included=True,full_native_Classic_history_available=False,original_export_failure_retained=True,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None);write('catalogue.json',cat);ref=store(O/'catalogue.json',AR);named=AR/catalogue_name;named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity='valid_complete_matched_physical_primary',catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
+     req(_source_snapshot(A,q['actor_commit'])==before,'cold_primary_actor_changed');cat=dict(kind='timelearner_matched_full_physical_model_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],evaluation=gate,source_training_scope=q['source_training_scope'],runtime_archives_included=True,full_native_Classic_history_available=False,original_export_failure_retained=True,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None);write('catalogue.json',cat);req((O/'catalogue.json').stat().st_size<=1024**2,'matched_primary_catalogue_byte_bound');ref=store(O/'catalogue.json',AR);named=AR/catalogue_name;named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity='valid_complete_matched_physical_primary',catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
     except BaseException as e:
      write('failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),no_automatic_retry=True,new_Train=False));raise
     finally:
      stop.set()
      if thread:thread.join(timeout=15)
+     if archive_lease:archive_disk.release(archive_lease['token'],note='Matched primary catalogue publication ended')
      if dl:disk.release(dl['token'],note='Cold physical gate complete primary ended; source retained')
      if lease:main.release(lease['token'],note='Cold physical gate archive ended; no new Native')
 
