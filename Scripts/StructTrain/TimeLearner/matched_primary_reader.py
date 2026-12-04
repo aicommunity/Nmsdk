@@ -66,7 +66,7 @@ def run(request):
         bundle = load(source/'bundle.json'); restored = W/'restored'
         restored_result = restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
         require(len(bundle['members']) == catalogue['members'] and bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'matched_reader_inventory_mismatch')
-        rows = []; thresholds = {}; metrics = {}; case = 'classic-ns-legacy'
+        rows = []; thresholds = {}; metrics = {}
         observations = L/'observations'; observations.mkdir()
         for phase in ('baseline', 'confirmation', 'Test'):
             root = restored/'evaluation-output'/phase/'native/matched-physical-evaluation'
@@ -75,16 +75,18 @@ def run(request):
             actual = score_physical_archive_evaluation(spec, recorded, package)
             require(actual == catalogue['evaluation']['phases'][phase]['metrics'], 'matched_reader_metric_mismatch:'+phase)
             model = package['configuration']['model']
-            require(model['branch'] is False and model['normalization'] == 'N0' and
+            require(model['branch'] is False and model['normalization'] in ('N0', 'N1') and
                     package['neuron']['graph']['identity']['model']['nodes'][0]['parameters']['LTMembraneClassName']['data']['value'] == '',
                     'matched_reader_figure_physics_label')
+            normalization = {'N0':'Ns', 'N1':'Rs'}[model['normalization']]
+            case = 'classic-'+normalization.lower()+'-legacy'
             metrics[phase] = actual; phase_case = case+'-'+phase.lower(); thresholds[phase_case] = actual['effective_threshold']
             by_id = {r['trial_id']:r for r in actual['trials']}
             for trial, observation in zip(spec['trials'], recorded):
                 name = phase.lower()+'-'+trial['sample_id']+'.json'; original = root/trial['observation']; shutil.copyfile(original, observations/name)
                 record = file_record(observations/name); require(record['sha256'] == file_record(original)['sha256'], 'matched_reader_observation_copy_changed')
                 rows.append(dict(id=phase.lower()+'-'+trial['sample_id'], case_id=phase_case,
-                    title='Classic · Ns · Gen · legacy · '+phase+'\n'+physical_trial_title(observation),
+                    title='Classic · '+normalization+' · legacy · '+phase+'\n'+physical_trial_title(observation),
                     response=by_id[trial['trial_id']]['classification'], trial_id=trial['trial_id'], sample_id=trial['sample_id'],
                     reset_policy=trial['reset_policy'], model_revision=package['model_revision'], primary=objects['primary.tar.xz'],
                     archive_member_path=original.relative_to(restored).as_posix(),
