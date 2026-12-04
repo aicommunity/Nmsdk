@@ -53,7 +53,7 @@ inline void ValidateAxoneMainRecoveredParent(const QJsonObject& b,const QJsonObj
         readbackPointer["manifest"].toObject()["sha256"]==QJsonValue("6962506df906232c728c910544940c711fb2f2326fdc70495fdd83eaeb15618d"),
         "main_eval_unaccepted_recovery_archive");
     const auto recovered=AxoneMainParentCase(checked,b["case_id"]),old=AxoneMainParentCase(readback,b["case_id"]);
-    const auto originalManifest=originalNative["manifest"].toObject()["sha256"];
+    const QJsonValue originalManifest=originalNative["manifest"].toObject()["sha256"];
     MainPlanNeed(checked["kind"]==QJsonValue("axone_main_physical_recovery_analysis") && checked["analysis_complete"]==QJsonValue(true) &&
         checked["root_commit"]==recoveryRoot && checked["new_training"]==QJsonValue(false) &&
         checked["original_native_failure_promoted"]==QJsonValue(false) &&
