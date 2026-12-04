@@ -1,0 +1,49 @@
+{
+  "kind": "axone_p4_continuation_controls",
+  "schema_version": 1,
+  "compiled_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+  "producer_root_commit": "d935a748191359c847176556070a22d9932fab1e",
+  "producer_sha256": "fd885bc7b8729d1ec0b1fddd6d007eca653e6848432f622786a26e7b87885590",
+  "finished": true,
+  "complete": false,
+  "primary_training_started": false,
+  "classification_evaluated": false,
+  "actual_nine_cpp_checks_passed": true,
+  "actual_one_ten_process_parity_passed": false,
+  "phase": "one_then_ten_real_native_process_controls",
+  "workers": [
+    {
+      "result_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-continuation-admission-5c2f63ac-job-01\\result.json",
+      "bytes": 810,
+      "sha256": "42975e5027ab06ba5d5623e26d1703b073889e289ef3d34d5cf0735877b237f7"
+    },
+    {
+      "result_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-continuation-parity-execution-5c2f63ac-job-01\\result.json",
+      "bytes": 814,
+      "sha256": "6c4e8241e93a481b3331e2616aebc8b81ccd2173efdb902300a27bb11b5ef2b5"
+    }
+  ],
+  "native_capacity_ticket": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-axone-admission-full-5c2f63ac-01.json",
+    "bytes": 731,
+    "sha256": "b493f6f62fcf272986ba91abbb432e050674a823e9f5a9bf1408a246a49e6630"
+  },
+  "native_quantity_commit": {
+    "reserved_bytes": 51808043008,
+    "committed_bytes": 9466524250,
+    "capacity_bytes": 1500000000000,
+    "exceeded_reservation": false,
+    "over_capacity": false
+  },
+  "native_admission_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-axone-admission-full-5c2f63ac-01\\pointer.archive.json",
+    "bytes": 1068,
+    "sha256": "150f1e6d24c4c2a4096f2b70c07146067c81a82a1f087cce0d84bcc47222f323"
+  },
+  "control_execution_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-execution-01\\pointer.archive.json",
+    "bytes": 825,
+    "sha256": "c59bb3e6bdd7e65b9487a61b884224a17efb535fb9bb83518bc2251525599098"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p4-continuation-producers-179-03\\Run-Server15P4ContinuationControls.py\", line 100, in main\n    h.need(job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0 and\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        h.read(execution/'result.json')['native_controls_complete'] is True,'real_process_control_failed_no_retry')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\5c2f63ac\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 21, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: real_process_control_failed_no_retry\n"
+}
