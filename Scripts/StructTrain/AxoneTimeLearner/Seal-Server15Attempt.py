@@ -122,6 +122,7 @@ def terminal(attempt, role):
                                         "axone_local_evaluation_group_matrix_dispatch",
                                         "axone_interrupted_p6_calibration_analysis",
                                         "axone_interrupted_p4_training_readback",
+                                        "axone_main_physical_recovery_source_preparation",
                                         "axone_archive_lineage_qt_probe",
                                         "axone_compiled_training_lineage_probe",
                                         "axone_regeneration_diagnostic_analysis",

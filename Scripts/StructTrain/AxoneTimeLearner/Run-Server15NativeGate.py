@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_main_physical_recovery_contract": 10,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
@@ -332,6 +333,11 @@ def run(args) -> dict:
             control_admission = admit_control(recipe,args,data,marker)
             study_limits = control_admission['limits']; external_inputs = control_admission['external_data_inputs']
             write_new(output/'capacity-admission.json',control_admission['capacity_admission'])
+        if recipe.get('kind')=='axone_main_physical_recovery_contract':
+            from Scripts.StructTrain.AxoneTimeLearner.main_physical_recovery import admit
+            recovery_admission=admit(recipe,args,data,marker,source)
+            study_limits=recovery_admission['limits'];external_inputs=recovery_admission['external_data_inputs']
+            write_new(output/'capacity-admission.json',recovery_admission['capacity_admission'])
         closure = source_closure(source)
         before = inventory(runtime)
         require(before and "Test_PulseLib_StorageComponents.exe" in before and
@@ -431,6 +437,10 @@ def run(args) -> dict:
             checked_group = admit_group(group_ticket,**group_arguments)
             require(checked_group == group_admission,'native_group_admission_changed_during_execution')
             write_new(output/'native-group-admission-after.json',checked_group)
+        if recipe.get('kind')=='axone_main_physical_recovery_contract':
+            admit(recipe,args,data,marker,source)
+            write_new(output/'physical-recovery-inputs-after.json',{'all_original_inputs_rechecked':True,
+                'original_training_claims_retained':True,'new_training_authorized':False})
         if bundle is not None:
             bundle_after = bundled.verify(bundle, expected_rows=bundle_rows)
             require(bundle_after == bundle_before, 'native_input_bundle_changed_during_execution')
