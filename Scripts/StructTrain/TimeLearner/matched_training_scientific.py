@@ -138,6 +138,10 @@ def run(request):
              (Path(runtime['executable']['path']).parent, 'read'), (O, 'write'))]
         if same_registry:
             resources.append(dict(path=str(W), access='write'))
+        if q.get('recover_closed_export'):
+            recovered = q['recover_closed_export']
+            resources += [dict(path=recovered['directory'], access='read'),
+                          dict(path=str(Path(recovered['native_gate']['path']).parent), access='read')]
         lease = pool.reserve(q['job_id'], resources, ttl_seconds=1200,
             demands=dict(slots=1, memory_bytes=9*1024**3,
                          disk_bytes=32*1024**2+(q['maximum_primary_bytes'] if same_registry else 0)))
@@ -162,6 +166,22 @@ def run(request):
 
         thread = threading.Thread(target=watch, daemon=True)
         thread.start()
+        if q.get('recover_closed_export'):
+            recovered = q['recover_closed_export']; directory = Path(recovered['directory'])
+            gate_path = Path(recovered['native_gate']['path'])
+            require(file_record(gate_path) == recovered['native_gate'], 'recovered_export_gate_changed')
+            gate = load(gate_path)
+            require(gate['validity'] == 'valid' and gate['assertion_status'] == 'passed' and
+                    gate['inventory']['expected'] == gate['inventory']['observed'] == 1 and
+                    inspect(Path(recovered['contained']))['all_processes_closed'], 'recovered_export_not_closed_and_complete')
+            inventory = {str(p):file_record(p) for p in directory.rglob('*') if p.is_file()}
+            result = load(directory/'result.json')
+            audit = audit_native_comparison_history(directory, result)
+            require(inventory == {str(p):file_record(p) for p in directory.rglob('*') if p.is_file()} and
+                    file_record(gate_path) == recovered['native_gate'], 'recovered_export_source_changed')
+            write('recovered-closed-export-regression.json', dict(source=recovered, result=result,
+                inventory=inventory, **audit, new_Native_calls=0, scientific_Train=False,
+                original_postprocessing_failure_retained=True, all_processes_closed=True))
         results = []
         for test_id in q['test_ids']:
             guard()
@@ -206,7 +226,8 @@ def run(request):
         require(_source_snapshot(S, q['sdk_root_commit']) == before and
                 _source_snapshot(A, q['actor_commit']) == actor_before, 'matched_training_frozen_sources_changed')
         guard()
-        write('terminal.json', dict(execution='completed', validity='valid_complete_declared_Train_observations',
+        write('terminal.json', dict(execution='completed', validity=('valid_complete_declared_Train_observations'
+                if any(row['scientific_Train'] for row in results) else 'valid_complete_declared_closed_export_regressions'),
             cases=results, recognition_assessed=False, calibration_assessed=False,
             independent_restoration_complete=False, scientific_verdict=None))
     except BaseException as error:
