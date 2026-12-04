@@ -1,9 +1,9 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T06:15:55.915897+00:00",
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
   "local_status_date": "2026-12-04",
-  "local_status_time": "09:14 Europe/Moscow",
+  "local_status_time": "12:47 Europe/Moscow",
   "whole_plan_complete": false,
   "complete_original_stages": [
     0
@@ -1889,16 +1889,18 @@
   },
   "fleet_verified_at": "2026-12-04T08:45:39.125190+00:00",
   "all_six_hosts_reachable": true,
-  "active_plan_Native_Trains": 1,
+  "active_plan_Native_Trains": 0,
   "active_plan_builds": 0,
-  "polled_analysis_jobs_all_closed": true,
+  "polled_analysis_jobs_all_closed": false,
   "remaining_in_order": [
     {
       "work": "Fix concrete Classic legacy stale generator input links after growth; verify only affected routing",
       "defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
       "general_A_L_audit_reopened": false,
       "runtime_fix_accepted": true,
-      "primary_archive_and_integration_complete": false
+      "primary_archive_and_integration_complete": false,
+      "primary_archive_published": true,
+      "independent_primary_reader_accepted": false
     },
     {
       "work": "matched legacy/V2 science",
@@ -1920,14 +1922,16 @@
       "current_pair": null,
       "new_scorer_corpus_tests_passed": 10,
       "accepted_full_Train_observation_roles": 6,
-      "recognition_assessed_for_models": 3,
-      "remaining_models_to_evaluate": 5,
+      "recognition_assessed_for_models": 5,
+      "remaining_models_to_evaluate": 3,
       "source_routing_defect_requires_targeted_fix": false,
-      "corrected_source_scientific_Trains_running": 1,
+      "corrected_source_scientific_Trains_running": 0,
       "corrected_source_scientific_Trains_queued": 0,
-      "corrected_source_scientific_Trains_completed": 1,
+      "corrected_source_scientific_Trains_completed": 2,
       "corrected_source_scientific_Train_scientific_acceptance": false,
-      "corrected_source_models_frozen_evaluation_pending": 2
+      "corrected_source_models_frozen_evaluation_pending": 2,
+      "actual_live_frozen_evaluation_jobs": 3,
+      "corrected_source_models_frozen_evaluation_jobs_running": 1
     },
     {
       "work": "credit complete required scientific axes; execute confirmed gaps only",
@@ -1955,10 +1959,10 @@
   "success_does_not_require_8_of_8_or_Exact_for_each_Train": true,
   "main_user_checkout_untouched": true,
   "matched_comparison_progress_receipt": "MatchedLegacyV2ScientificProgress-20261204.json",
-  "active_plan_frozen_evaluations": 1,
+  "active_plan_frozen_evaluations": "Four running evaluation controllers; individual phase Native handles checked separately",
   "latest_matched_progress_receipt": "MatchedScientificStatusReadback-20261204.json",
   "native_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
-  "latest_scientific_details_verified_at": "2026-12-04T08:54:41.098987+00:00",
+  "latest_scientific_details_verified_at": "2026-12-04T09:47:09.281913+00:00",
   "new_concrete_legacy_routing_defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
   "corrected_legacy_routing_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
   "corrected_legacy_scientific_Train_launch": "CorrectedClassicLegacyTrainLaunch-20261204.json",
@@ -1974,5 +1978,12 @@
     "extra": 0,
     "missing": 0,
     "scope": "actual completed corrected Ns final model only; not all modes"
-  }
+  },
+  "initial_snapshot_UTC": "2026-12-04T06:15:55.915897+00:00",
+  "active_plan_frozen_evaluation_jobs": 4,
+  "latest_Classic_Rs_native_frozen_result": "MatchedClassicRsNativeFrozenResults-20261204.json",
+  "latest_Branch_Ns_native_frozen_result": "MatchedBranchNsNativeFrozenResults-20261204.json",
+  "corrected_legacy_Train_pair_closed": "CorrectedClassicLegacyTrainClosed-20261204.json",
+  "growth_routing_primary_published": "GrowthRoutingCompletePrimary-20261204.json",
+  "parallel_Branch_frozen_evaluation_launches": "MatchedBranchFrozenLaunches-20261204.json"
 }

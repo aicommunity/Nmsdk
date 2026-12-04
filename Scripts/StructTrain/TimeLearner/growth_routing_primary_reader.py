@@ -151,7 +151,7 @@ def run(request):
                     require(not record['foreign_control_attached'] or len(foreign) == 1 and
                             foreign[0]['target'] == '$.Dendrite1_2.ExcSynapse1:Input', 'growth_reader_foreign_input_changed')
                     graphs.append(dict(model_revision=identity['sha256'], model_time=record['model_time'],
-                        tips=tips, expected=len(expected), actual=len(actual), extra=extra, missing=missing))
+                        tips={str(n):v for n,v in tips.items()}, expected=len(expected), actual=len(actual), extra=extra, missing=missing))
                 require(bool(graphs), 'growth_reader_graphs_missing')
                 if index == 3:
                     require(graphs[-1]['extra'] == ['Dendrite1_9.ExcSynapse1'] and

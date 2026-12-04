@@ -1,0 +1,148 @@
+{
+  "kind": "timelearner_matched_Branch_frozen_evaluation_actual_launches",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "launches": [
+    {
+      "case": "BranchNsLegacy",
+      "job": "Jump12-matched-BranchNs-legacy-frozen8-20261204-r1",
+      "launch": {
+        "control_commit": "aa4bbc2d0575dc059a60761a91cfc1e9c936fc9b",
+        "request_sha256": "5d74a9fd4b926e1e7b8adec6a39b93ecc650f334a58434b703974e656c7f1caa",
+        "unit": "tl-Jump12-matched-BranchNs-legacy-frozen8-20261204-r1",
+        "state": "MainPID=406835\nActiveState=active\nSubState=running\nInvocationID=4fce7133f1314189aceb28308ac04463\n"
+      }
+    },
+    {
+      "case": "BranchNsNative",
+      "job": "Jump12-matched-BranchNs-native-frozen8-20261204-r1",
+      "launch": {
+        "control_commit": "42399a11fec0c7462a59662a7d4efbf1ee25764b",
+        "request_sha256": "5ca009a7bfc5c99c44a3d7ae6c60a076fa94a41aa53e10510ce943d5dfc65027",
+        "unit": "tl-Jump12-matched-BranchNs-native-frozen8-20261204-r1",
+        "state": "MainPID=407104\nActiveState=active\nSubState=running\nInvocationID=406d8618071548c9ace8ad0f7707db0c\n"
+      }
+    },
+    {
+      "case": "BranchRsLegacy",
+      "job": "Jump12-matched-BranchRs-legacy-frozen8-20261204-r1",
+      "launch": {
+        "control_commit": "7fff8e087c37a7406d1a512469f91eb7ce3370e3",
+        "request_sha256": "3fbde8b226d9da9b90bfa3c2cfcd7588c42f34cd5a501c5e98642ecdb4d8c6c6",
+        "unit": "tl-Jump12-matched-BranchRs-legacy-frozen8-20261204-r1",
+        "state": "MainPID=476242\nActiveState=active\nSubState=running\nInvocationID=371d9f28ea7946f3ad363a36f0e85ad5\n"
+      }
+    },
+    {
+      "case": "BranchRsNative",
+      "job": "Jump12-matched-BranchRs-native-frozen8-20261204-r1",
+      "launch": {
+        "control_commit": "6f9f3d8ba5e806e7950514e2fe28e2dc75513d72",
+        "request_sha256": "f39ea615352b7796786d04d1621d4908257e2608e584ad9d22b19f30c4bffb54",
+        "unit": "tl-Jump12-matched-BranchRs-native-frozen8-20261204-r1",
+        "state": "MainPID=528092\nActiveState=active\nSubState=running\nInvocationID=b625b362ec3d427890162b55ca7f8d2e\n"
+      }
+    }
+  ],
+  "parallel_admission": {
+    "completed_parallel_phases": [
+      {
+        "name": "baseline",
+        "observations": 8,
+        "process_scalars": {
+          "kind": "timelearner_process_result",
+          "schema_version": 2,
+          "execution": "completed",
+          "reason": "exit_zero_and_whole_group_closed",
+          "returncode": 0,
+          "wall_seconds": 301.9156744405627,
+          "model_time": null,
+          "runtime_provenance": "loaded_files_captured",
+          "mapping_error": null,
+          "runtime_fingerprint": "e6eb26bc6b75a99296d3fcfca14588c6e8530da68db853006a8ec8587d63f6f7",
+          "ownership_scope": "bound_cgroup",
+          "all_processes_closed": true,
+          "scientific_verdict": null
+        }
+      },
+      {
+        "name": "confirmation",
+        "observations": 8,
+        "process_scalars": {
+          "kind": "timelearner_process_result",
+          "schema_version": 2,
+          "execution": "completed",
+          "reason": "exit_zero_and_whole_group_closed",
+          "returncode": 0,
+          "wall_seconds": 293.08242527768016,
+          "model_time": null,
+          "runtime_provenance": "loaded_files_captured",
+          "mapping_error": null,
+          "runtime_fingerprint": "e6eb26bc6b75a99296d3fcfca14588c6e8530da68db853006a8ec8587d63f6f7",
+          "ownership_scope": "bound_cgroup",
+          "all_processes_closed": true,
+          "scientific_verdict": null
+        }
+      }
+    ],
+    "available_memory": 35314597888,
+    "free_home_bytes": 66737065984,
+    "capacity": {
+      "disk_bytes": 17179869184,
+      "memory_bytes": 17179869184,
+      "slots": 3
+    },
+    "reserved": {
+      "disk_bytes": 4362076160,
+      "memory_bytes": 10737418240,
+      "slots": 2
+    },
+    "available": {
+      "disk_bytes": 12817793024,
+      "memory_bytes": 6442450944,
+      "slots": 1
+    }
+  },
+  "initial_two_process_resource_sample": {
+    "jobs": [
+      {
+        "job": "Jump12-matched-BranchNs-legacy-frozen8-20261204-r1",
+        "parent": "MainPID=406835\nActiveState=active\n",
+        "baseline": {
+          "all_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "MainPID": "407400",
+          "InvocationID": "6fff13acbe01451e93939be66ee6e10e",
+          "observations": 1,
+          "VmRSS": "112356 kB",
+          "VmHWM": "120032 kB",
+          "io": "rchar: 7927051\nwchar: 10507043\nsyscr: 466\nsyscw: 22\nread_bytes: 0\nwrite_bytes: 10526720\ncancelled_write_bytes: 0\n"
+        }
+      },
+      {
+        "job": "Jump12-matched-BranchNs-native-frozen8-20261204-r1",
+        "parent": "MainPID=407104\nActiveState=active\n",
+        "baseline": {
+          "all_closed": false,
+          "reason": "kernel_cgroup_observed",
+          "MainPID": "407583",
+          "InvocationID": "e907db5f0ec44f2dab5379dcc5bfc9ca",
+          "observations": 3,
+          "VmRSS": "86804 kB",
+          "VmHWM": "88464 kB",
+          "io": "rchar: 5979975\nwchar: 7931552\nsyscr: 466\nsyscw: 24\nread_bytes: 0\nwrite_bytes: 7958528\ncancelled_write_bytes: 0\n"
+        }
+      }
+    ],
+    "available_memory": 35267756032,
+    "free_home_bytes": 66779996160,
+    "load": [
+      4.12060546875,
+      3.21533203125,
+      3.40771484375
+    ]
+  },
+  "BranchNsNative_completed": true,
+  "other_three_evaluation_jobs_running_at_last_handle_checks": true,
+  "new_Train": false
+}

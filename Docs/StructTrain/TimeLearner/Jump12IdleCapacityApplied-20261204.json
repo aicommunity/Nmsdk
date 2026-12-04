@@ -1,0 +1,63 @@
+{
+  "kind": "timelearner_idle_capacity_actual_transition",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "launch": {
+    "control_commit": "1971832bea9145088826fa0f3c869d85b381109c",
+    "request_sha256": "666c665eae9ef98255d991bae8e6e37d3d5e8e6de5b7d1b3d5c82ee3af78daa4",
+    "unit": "tl-Jump12-idle-parallel-evaluation-admission-20261204-r1",
+    "state": "MainPID=0\nActiveState=inactive\nSubState=dead\nInvocationID=\n"
+  },
+  "result": {
+    "execution": "completed",
+    "validity": "verified_idle_capacity_change",
+    "change": {
+      "kind": "timelearner_idle_capacity_change",
+      "schema_version": 1,
+      "before": {
+        "disk_bytes": 17179869184,
+        "memory_bytes": 17179869184,
+        "slots": 1
+      },
+      "after": {
+        "disk_bytes": 17179869184,
+        "memory_bytes": 17179869184,
+        "slots": 3
+      },
+      "reason": "All three prior frozen phases and controller closed. Admit independent frozen evaluations:5GiB/2GiB+32MiB per job; capacity16GiB memory/16GiB disk unchanged. Start two, inspect actual load before a third; retain Jump32GiB floor.",
+      "owner": {
+        "pid": 403228,
+        "start_ticks": "701177091",
+        "boot_id": "38f44ace-6bf0-4fa0-951e-42e1a6c52423",
+        "uid": 1000,
+        "executable": "/usr/bin/python3.10"
+      },
+      "recorded": 1796376163.775724,
+      "held_leases": 0,
+      "scientific_verdict": null
+    },
+    "old_production_actor_reopens_new_policy": true,
+    "actual_capacity": {
+      "disk_bytes": 17179869184,
+      "memory_bytes": 17179869184,
+      "slots": 3
+    },
+    "old_schema2_retained": true,
+    "old_controller_closed": "MainPID=0\n",
+    "all_source_groups_closed": true,
+    "source_terminal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-ClassicRs-native-frozen8-20261204-r1/terminal.json",
+      "sha256": "09bdeea16fe4e573732eacea8d0360a68e18adec637060771b6c782179c3f3fb",
+      "size": 23691
+    },
+    "production_Git": {
+      "commit": "8e2f469ec40e2480326cb60a9463d3699e08e3f2",
+      "path": "Scripts/StructTrain/TimeLearner/resource_reservations.py",
+      "sha256": "99427a11db5c6b02cc92fb5fcf90dfb5ff5efd21055998b0249ebd0935fad333"
+    },
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "memory_and_disk_capacity_not_increased": true,
+  "old_SDK_and_actor_files_not_changed": true
+}

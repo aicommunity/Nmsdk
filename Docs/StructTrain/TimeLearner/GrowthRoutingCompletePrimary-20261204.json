@@ -1,0 +1,104 @@
+{
+  "kind": "timelearner_growth_routing_primary_publication",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "launch": {
+    "control_commit": "dcad105c50cfc3c5741897dbb319b6a5d45fdbe1",
+    "request_sha256": "ad278b3b0f30470b8d8f428807ea637e0967d4ada37a3047df9b9720cdf008a1",
+    "unit": "tl-M40-Classic-growth-routing-complete-primary-20261204-r1",
+    "state": "MainPID=3580666\nActiveState=active\nSubState=running\nInvocationID=95619b87fa9943f9a9099523ecb14dbb\n"
+  },
+  "terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 4149,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/00/004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568",
+      "schema_version": 1,
+      "sha256": "004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568"
+    },
+    "compressed_bytes": 82627764,
+    "execution": "completed",
+    "expanded_bytes": 480728104,
+    "independent_restoration_complete": false,
+    "members": 409,
+    "named_catalogue": {
+      "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/M40-Classic-growth-routing-complete-primary-20261204.json",
+      "sha256": "004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568",
+      "size": 4149
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 76426,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/d1/d18ab602b56eaddfbddd15983151c4389b159f395993c3480e02fe6c6b37a164",
+        "schema_version": 2,
+        "sha256": "d18ab602b56eaddfbddd15983151c4389b159f395993c3480e02fe6c6b37a164",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 82627764,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/98/9886e06b9af17e4e99b5655b6588d56219467bdca9010c3fa126449b473aa7a5",
+        "schema_version": 2,
+        "sha256": "9886e06b9af17e4e99b5655b6588d56219467bdca9010c3fa126449b473aa7a5",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_closed_native_regression_primary"
+  },
+  "assessment_corpus": {
+    "kind": "actual_regression_primary_assessment_corpus",
+    "producer": {
+      "commit": "b80987059821dc10d999f1d11cb693c0232f7e2f",
+      "path": "Scripts/StructTrain/TimeLearner/matched_scientific_primary.py",
+      "blob": "f8b7404abd34445ba88a782c9f06fc3f7f41efbd"
+    },
+    "tests": [
+      {
+        "id": "retain_actual_negative_and_positive_outcomes",
+        "passed": true
+      },
+      {
+        "id": "reject_failed_assertions_relabelled_passed",
+        "passed": true,
+        "observed_reason": "regression_primary_gate_outcome_mismatch"
+      },
+      {
+        "id": "reject_duplicate_gate_as_extra_evidence",
+        "passed": true,
+        "observed_reason": "regression_primary_duplicate_assessment"
+      },
+      {
+        "id": "reject_gate_bytes_mismatch",
+        "passed": true,
+        "observed_reason": "regression_primary_gate_changed"
+      },
+      {
+        "id": "reject_gate_outside_declared_source_roots",
+        "passed": true,
+        "observed_reason": "regression_primary_gate_changed"
+      }
+    ],
+    "testsRun": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_files_changed": false,
+    "new_Native_calls": 0
+  },
+  "independent_reader_accepted": false,
+  "new_Native_calls": 0,
+  "source_files_deleted": false,
+  "heavy_bytes_in_Root_Git": false
+}

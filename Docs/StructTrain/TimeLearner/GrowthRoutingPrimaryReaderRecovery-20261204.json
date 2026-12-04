@@ -1,0 +1,322 @@
+{
+  "kind": "timelearner_growth_routing_independent_reader_recovery",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:47:09.281913+00:00",
+  "first_reader": {
+    "parent": "MainPID=0\nActiveState=failed\n",
+    "failure.json": {
+      "no_Native_retry": true,
+      "reason": "EvidenceError('growth_reader_model_identity_invalid')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-growth-routing-independent-primary-20261204-r1/worker.py\", line 106, in run\n    require(identity['valid'] and canonical_model_sha256(model) == identity['sha256'],\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: growth_reader_model_identity_invalid\n"
+    }
+  },
+  "invalid_original_fixture_diagnosis": [
+    {
+      "stage": 2,
+      "file": "routing-0.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "valid"
+      ],
+      "valid": false,
+      "diagnostics": [
+        "unused_boundary_source",
+        "unused_boundary_source"
+      ],
+      "sha256": null,
+      "model_present": true
+    },
+    {
+      "stage": 3,
+      "file": "routing-0.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+      "model_present": true
+    },
+    {
+      "stage": 3,
+      "file": "routing-1.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+      "model_present": true
+    },
+    {
+      "stage": 3,
+      "file": "routing-2.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+      "model_present": true
+    },
+    {
+      "stage": 3,
+      "file": "routing-3.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+      "model_present": true
+    },
+    {
+      "stage": 3,
+      "file": "routing-4.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "002c3ea3eb53850f48039614e32e0b9eb9845b88c1ef5a8bf7fbca99c17011b9",
+      "model_present": true
+    },
+    {
+      "stage": 4,
+      "file": "routing-0.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+      "model_present": true
+    },
+    {
+      "stage": 4,
+      "file": "routing-1.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+      "model_present": true
+    },
+    {
+      "stage": 4,
+      "file": "routing-2.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+      "model_present": true
+    },
+    {
+      "stage": 4,
+      "file": "routing-3.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+      "model_present": true
+    },
+    {
+      "stage": 4,
+      "file": "routing-4.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-0.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-1.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-2.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-3.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-4.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+      "model_present": true
+    },
+    {
+      "stage": 5,
+      "file": "routing-5.json",
+      "keys": [
+        "canonical_encoding",
+        "diagnostics",
+        "kind",
+        "model",
+        "schema_version",
+        "sha256",
+        "valid"
+      ],
+      "valid": true,
+      "diagnostics": [],
+      "sha256": "4bdbfb8e6783ffb7b47485877f7ac783475e03fdf49f216c3d925ac02035af58",
+      "model_present": true
+    }
+  ],
+  "second_reader": {
+    "parent": "MainPID=0\nActiveState=failed\n",
+    "failure.json": {
+      "no_Native_retry": true,
+      "reason": "GeneratedMetadataError('generated_json_lossy_value')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-growth-routing-independent-primary-20261204-r2/worker.py\", line 206, in run\n    write('receipt.json', receipt); ref = store_data2(O/'receipt.json', D)\n  File \"/home/user/timelearner-refactor/requests/Elder-growth-routing-independent-primary-20261204-r2/worker.py\", line 48, in write\n    return write_json_record(O/name, value, output_root=O)\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/generated_metadata.py\", line 60, in write_json_record\n    _require(json.loads(raw) == value, 'generated_json_lossy_value')\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/generated_metadata.py\", line 24, in _require\n    raise GeneratedMetadataError(reason)\nScripts.StructTrain.TimeLearner.generated_metadata.GeneratedMetadataError: generated_json_lossy_value\n"
+    }
+  },
+  "corrections": [
+    "Original invalid fixture is retained with exact unused_boundary_source diagnostics and absent SHA; never accepted as algorithm proof",
+    "Output tip-map keys are strings so the production JSON writer roundtrip is lossless",
+    "Reused closed restoration requires a fresh complete namespace/size/hash check against immutable bundle inventory"
+  ],
+  "source_bytes_changed": false,
+  "new_Native_calls": 0,
+  "independent_reader_accepted": false
+}
