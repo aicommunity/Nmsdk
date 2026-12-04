@@ -1,0 +1,823 @@
+{
+  "kind": "timelearner_growth_routing_primary_independent_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T09:57:24.585831+00:00",
+  "launch": {
+    "control_commit": "2c76f2890dc68634c3041277bcf01d5754a46883",
+    "request_sha256": "a0f2cf93feaae583cbb77f26873ce0f6877aa8ee6ea6250aa2fabe9cd337b23f",
+    "unit": "tl-Elder-growth-routing-independent-primary-20261204-r3",
+    "state": "MainPID=947274\nActiveState=active\nSubState=running\nInvocationID=27c4fde23e174153afed09fc8c0a0abd\n"
+  },
+  "terminal": {
+    "execution": "completed",
+    "members": 409,
+    "new_Native_calls": 0,
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 20978,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/54/54ea0b855078ba7e829522999486a27ee76ba5c347672424938a8f0fdaca25ae",
+      "schema_version": 2,
+      "sha256": "54ea0b855078ba7e829522999486a27ee76ba5c347672424938a8f0fdaca25ae",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "source_files_unchanged": true,
+    "validity": "valid_independent_growth_routing_primary"
+  },
+  "actual_parent_closed": "MainPID=0\nActiveState=inactive\n",
+  "receipt": {
+    "all_primary_bytes_restored": true,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 4149,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/00/004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568",
+      "schema_version": 1,
+      "sha256": "004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568"
+    },
+    "declared_runtime_bytes_checked": [
+      {
+        "declared_files": 30,
+        "label": "runtime2",
+        "relocated_runtime_admitted": false
+      },
+      {
+        "declared_files": 30,
+        "label": "runtime3",
+        "relocated_runtime_admitted": false
+      },
+      {
+        "declared_files": 30,
+        "label": "runtime4",
+        "relocated_runtime_admitted": false
+      },
+      {
+        "declared_files": 30,
+        "label": "runtime5",
+        "relocated_runtime_admitted": false
+      }
+    ],
+    "expanded_bytes": 480728104,
+    "independent_scientific_Train": false,
+    "kind": "timelearner_growth_routing_primary_independent_reader",
+    "members": 409,
+    "new_Native_calls": 0,
+    "original_invalid_fixture_not_algorithm_proof": true,
+    "original_prefix_trace_equal": {
+      "Ns": true,
+      "Rs": true
+    },
+    "reused_restoration_fully_reverified": true,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "stages": [
+      {
+        "assertion_status": "failed",
+        "label": "original_fixture_failure",
+        "normalizations": [
+          {
+            "graphs": [
+              {
+                "diagnostics": [
+                  "unused_boundary_source",
+                  "unused_boundary_source"
+                ],
+                "extra": [],
+                "identity_valid": false,
+                "missing": [],
+                "model_revision": null,
+                "model_time": 0.0005,
+                "semantic_model_validated": false
+              }
+            ],
+            "normalization": "Ns",
+            "trace": {
+              "final_time": 0.0005,
+              "positive_samples": 0,
+              "rows": 1,
+              "stimulus_edges": []
+            }
+          },
+          {
+            "graphs": [
+              {
+                "diagnostics": [
+                  "unused_boundary_source",
+                  "unused_boundary_source"
+                ],
+                "extra": [],
+                "identity_valid": false,
+                "missing": [],
+                "model_revision": null,
+                "model_time": 0.0005,
+                "semantic_model_validated": false
+              }
+            ],
+            "normalization": "Rs",
+            "trace": {
+              "final_time": 0.0005,
+              "positive_samples": 0,
+              "rows": 1,
+              "stimulus_edges": []
+            }
+          }
+        ]
+      },
+      {
+        "assertion_status": "failed",
+        "label": "original_source_defect",
+        "normalizations": [
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 5,
+                "expected": 5,
+                "extra": [],
+                "missing": [],
+                "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 7,
+                "expected": 7,
+                "extra": [],
+                "missing": [],
+                "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 11,
+                "expected": 10,
+                "extra": [
+                  "Dendrite1_9.ExcSynapse1"
+                ],
+                "missing": [],
+                "model_revision": "002c3ea3eb53850f48039614e32e0b9eb9845b88c1ef5a8bf7fbca99c17011b9",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Ns",
+            "trace": {
+              "final_time": 8.704,
+              "positive_samples": 40,
+              "rows": 17408,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654
+              ]
+            }
+          },
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 5,
+                "expected": 4,
+                "extra": [
+                  "Dendrite1_9.ExcSynapse1"
+                ],
+                "missing": [],
+                "model_revision": "2f102363608eb1d3524fd0acf65e14a54fb647379c395fa4d6d7f37e7006498e",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Rs",
+            "trace": {
+              "final_time": 8.704,
+              "positive_samples": 40,
+              "rows": 17408,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "assertion_status": "passed",
+        "label": "corrected_boundary_only",
+        "normalizations": [
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 5,
+                "expected": 5,
+                "extra": [],
+                "missing": [],
+                "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 7,
+                "expected": 7,
+                "extra": [],
+                "missing": [],
+                "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 10,
+                "expected": 10,
+                "extra": [],
+                "missing": [],
+                "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Ns",
+            "trace": {
+              "final_time": 9.704,
+              "positive_samples": 40,
+              "rows": 19408,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654
+              ]
+            }
+          },
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Rs",
+            "trace": {
+              "final_time": 9.704,
+              "positive_samples": 40,
+              "rows": 19408,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "assertion_status": "passed",
+        "label": "corrected_following_burst",
+        "normalizations": [
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 5,
+                "expected": 5,
+                "extra": [],
+                "missing": [],
+                "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 7,
+                "expected": 7,
+                "extra": [],
+                "missing": [],
+                "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 10,
+                "expected": 10,
+                "extra": [],
+                "missing": [],
+                "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 13,
+                "expected": 13,
+                "extra": [],
+                "missing": [],
+                "model_revision": "4bdbfb8e6783ffb7b47485877f7ac783475e03fdf49f216c3d925ac02035af58",
+                "model_time": 10.7455,
+                "tips": {
+                  "1": 17,
+                  "2": 17,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Ns",
+            "trace": {
+              "closed_after_last_stimulus": true,
+              "final_time": 11.195,
+              "following_burst_onsets": [
+                10.215,
+                10.295,
+                10.455,
+                10.695
+              ],
+              "positive_samples": 48,
+              "rows": 22390,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654,
+                10.215,
+                10.295,
+                10.455,
+                10.695
+              ]
+            }
+          },
+          {
+            "graphs": [
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                "model_time": 0.0005,
+                "tips": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                "model_time": 2.581,
+                "tips": {
+                  "1": 9,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                "model_time": 4.622,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 1,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                "model_time": 6.663,
+                "tips": {
+                  "1": 9,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+                "model_time": 8.704,
+                "tips": {
+                  "1": 17,
+                  "2": 9,
+                  "3": 9,
+                  "4": 1
+                }
+              },
+              {
+                "actual": 4,
+                "expected": 4,
+                "extra": [],
+                "missing": [],
+                "model_revision": "ea2be5638118ffd82e381b047e8f667c7c75ca8880c4295ce55a945bf0921029",
+                "model_time": 10.7455,
+                "tips": {
+                  "1": 17,
+                  "2": 17,
+                  "3": 9,
+                  "4": 1
+                }
+              }
+            ],
+            "normalization": "Rs",
+            "trace": {
+              "closed_after_last_stimulus": true,
+              "final_time": 11.195,
+              "following_burst_onsets": [
+                10.215,
+                10.295,
+                10.455,
+                10.695
+              ],
+              "positive_samples": 48,
+              "rows": 22390,
+              "stimulus_edges": [
+                0.01,
+                0.09,
+                0.25,
+                0.49,
+                2.051,
+                2.131,
+                2.291,
+                2.531,
+                4.092,
+                4.172,
+                4.332,
+                4.572,
+                6.133,
+                6.213,
+                6.373,
+                6.613,
+                8.174,
+                8.254,
+                8.414,
+                8.654,
+                10.215,
+                10.295,
+                10.455,
+                10.695
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "original_reader_failures_preserved": "GrowthRoutingPrimaryReaderRecovery-20261204.json",
+  "all409_files_fully_reverified": true,
+  "actual_original_and_corrected_JUnit_and_graphs_checked": true,
+  "four_real_following_edges_and_half_second_closed_window_verified": true,
+  "old_prefix_waveforms_equal": true,
+  "scope": "Classic M4 Gen2000Hz inhibitionOff Ns/Rs; regression correctness and bytes, not certified training convergence or full scientific matrix",
+  "noff_integration_pending": true
+}

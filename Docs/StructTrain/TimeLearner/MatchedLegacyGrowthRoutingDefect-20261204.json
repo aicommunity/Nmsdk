@@ -2,7 +2,7 @@
   "kind": "timelearner_concrete_legacy_growth_routing_defect",
   "schema_version": 1,
   "UTC": "2026-12-04T06:15:55.915897+00:00",
-  "status": "corrected_runtime_accepted_primary_archive_pending",
+  "status": "corrected_runtime_and_primary_accepted_integration_pending",
   "topology": "Classic",
   "normalization": "synapse_count",
   "witness": {
@@ -88,5 +88,6 @@
   "corrected_runtime_acceptance": true,
   "full_corrected_SDK_job": "M40-classic-source-routing-full-SDK-20261204-r1",
   "corrected_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
-  "corrected_acceptance_scope": "Classic Ns/Rs, M4, Gen,2000Hz, inhibition/C-trim/PostTune off; actual multiple growth plus a following full burst. Full historical/current matrix is separate."
+  "corrected_acceptance_scope": "Classic Ns/Rs, M4, Gen,2000Hz, inhibition/C-trim/PostTune off; actual multiple growth plus a following full burst. Full historical/current matrix is separate.",
+  "independent_primary_acceptance": "GrowthRoutingPrimaryIndependentAccepted-20261204.json"
 }
