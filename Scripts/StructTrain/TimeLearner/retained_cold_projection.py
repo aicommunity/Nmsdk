@@ -61,9 +61,10 @@ def run(request):
                              if l.startswith('MemAvailable:')))*1024
         require(available >= q['memory_bytes']+1024**3, 'retained_projection_host_memory')
         lease = main.reserve(q['job_id'], coalesce_resource_requests([dict(path=str(p), access=a) for p,a in
-            ((A,'read'), (C,'read'), (AR,'read'), (D/'archive','write'), (O,'write'))]), ttl_seconds=1200,
+            ((A,'read'), (C,'read'), (AR,'read'), (D/'archive','read'), (O,'write'))]), ttl_seconds=1200,
             demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=32*1024**2))
-        volume = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
+        volume = disk.reserve(q['job_id'], [dict(path=str(W), access='write'),
+            dict(path=str(D/'archive'), access='write')], ttl_seconds=1200,
                               demands=dict(disk_bytes=q['maximum_workspace_bytes']))
         write(O/'reservations.json', dict(main=lease, data=volume))
         write(O/'owner.json', dict(pid=os.getpid(), unit=q['unit'],

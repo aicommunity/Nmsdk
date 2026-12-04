@@ -37,7 +37,8 @@ def run(request):
         return json.loads(Path(path).read_bytes())
 
     require(q['kind'] == 'timelearner_prepared_gallery_renderer' and q['schema_version'] == 1
-            and base == Path('/media/user/Data/TimeLearnerRefactor')
+            and base in (Path('/media/user/Data/TimeLearnerRefactor'),
+                         Path('/home/user/timelearner-refactor'))
             and output_root == Path('/home/user/TimeLearnerCadenceOutputs')
             and base.resolve(strict=True) == base and output_root.resolve(strict=True) == output_root
             and actor.is_relative_to(base) and actor.resolve(strict=True) == actor,
@@ -49,13 +50,19 @@ def run(request):
     require((group/'memory.max').read_text().strip() == str(q['memory_bytes'])
             and (group/'memory.swap.max').read_text().strip() == '0', 'prepared_gallery_renderer_kernel_limits')
     main = Reservations.open_existing(base/'resource-reservations.sqlite3')
-    volume = Reservations.open_existing(base/q['output_registry'])
-    require(not main.disk_only and volume.disk_only, 'prepared_gallery_renderer_ledger_roles')
+    same_volume = base.stat().st_dev == output_root.stat().st_dev
+    volume = main if same_volume else Reservations.open_existing(base/q['output_registry'])
+    require(not main.disk_only and (same_volume or volume.disk_only), 'prepared_gallery_renderer_ledger_roles')
     require(shutil.disk_usage(base).free >= q['minimum_controller_free_bytes']+q['controller_disk_bytes']
             and shutil.disk_usage(output_root).free >= q['minimum_output_free_bytes']+q['maximum_output_bytes'],
             'prepared_gallery_renderer_disk_admission')
+    require(not same_volume or shutil.disk_usage(base).free >=
+            max(q['minimum_controller_free_bytes'], q['minimum_output_free_bytes'])+
+            q['controller_disk_bytes']+q['maximum_output_bytes'],
+            'prepared_gallery_renderer_combined_volume_admission')
     require(q['memory_bytes'] <= main.capacity['memory_bytes'] and main.capacity['slots'] >= 1
-            and q['controller_disk_bytes'] <= main.capacity['disk_bytes']
+            and q['controller_disk_bytes']+(q['maximum_output_bytes'] if same_volume else 0)
+                <= main.capacity['disk_bytes']
             and q['maximum_output_bytes'] <= volume.capacity['disk_bytes'], 'prepared_gallery_renderer_capacity')
     metadata.mkdir()
     log = (metadata/'worker.log').open('x', encoding='utf8', buffering=1)
@@ -83,7 +90,8 @@ def run(request):
             try:
                 guard()
                 main.heartbeat(main_lease['token'], ttl_seconds=300)
-                volume.heartbeat(output_lease['token'], ttl_seconds=300)
+                if output_lease is not None:
+                    volume.heartbeat(output_lease['token'], ttl_seconds=300)
             except BaseException as error:
                 errors.append(repr(error))
                 _thread.interrupt_main()
@@ -93,11 +101,17 @@ def run(request):
         write('owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(') ', 1)[1].split()[19],
             boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), unit=q['unit']))
         before = _source_snapshot(actor, q['actor_commit'])
-        main_lease = main.reserve(q['job_id'], [dict(path=str(p), access=a) for p, a in (
-            (actor, 'read'), (controls, 'read'), (metadata, 'write'))], ttl_seconds=300,
-            demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=q['controller_disk_bytes']))
-        output_lease = volume.reserve(q['job_id'], [dict(path=str(output), access='write')], ttl_seconds=300,
-            demands=dict(disk_bytes=q['maximum_output_bytes']))
+        resources = [dict(path=str(p), access=a) for p, a in (
+            (actor, 'read'), (controls, 'read'), (metadata, 'write'),
+            (Path(q['archive_root']), 'read'), (Path(q['data_root'])/'archive', 'read'))]
+        if same_volume:
+            resources.append(dict(path=str(output), access='write'))
+        main_lease = main.reserve(q['job_id'], resources, ttl_seconds=300,
+            demands=dict(slots=1, memory_bytes=q['memory_bytes'],
+                disk_bytes=q['controller_disk_bytes']+(q['maximum_output_bytes'] if same_volume else 0)))
+        if not same_volume:
+            output_lease = volume.reserve(q['job_id'], [dict(path=str(output), access='write')], ttl_seconds=300,
+                demands=dict(disk_bytes=q['maximum_output_bytes']))
         write('reservations.json', dict(main=main_lease, output=output_lease))
         output.mkdir()
         thread = threading.Thread(target=watched, daemon=True)

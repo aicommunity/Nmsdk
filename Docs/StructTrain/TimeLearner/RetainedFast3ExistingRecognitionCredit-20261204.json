@@ -1,0 +1,273 @@
+{
+  "kind": "timelearner_retained_Fast3_actual_existing_recognition_credit",
+  "schema_version": 1,
+  "UTC": "2026-12-04T16:43:48.688314+00:00",
+  "source_catalogue_sha256": "a8e92ba72c4ba708eda8b0de58703c3c533aeedd5c3563322cb493257eceac9e",
+  "source_members": 393,
+  "source_cases": [
+    {
+      "ID": "Classic-Rs-2000Hz",
+      "completed_boundary": false,
+      "independent_holdout": false,
+      "phases": [
+        {
+          "counts": {
+            "FN": 1,
+            "FP": 0,
+            "TN": 7,
+            "TP": 0,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.0,
+            "foils": 7,
+            "target_hit_rate": 0.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\native\\execution.json",
+            "sha256": "ea89a96019c9828438cc4954d5df8e4f8f3e09a498ad38491d32ac5a9b45f85c",
+            "size": 3363
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Classic-Rs-2000Hz-baseline/native",
+          "phase": "baseline",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Classic-Rs-2000Hz-conversion\\native\\model.json",
+            "sha256": "ab0a4739d5d8f32700b84c371942e87e065b5100147238009dca1a8b65321754",
+            "size": 53845370
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-baseline\\process-result.json",
+            "sha256": "809008bbe3122e168ec354873a221cccce822398c7f2d8a4a0dfc95931e19ec9",
+            "size": 674
+          },
+          "threshold": 100.0
+        },
+        {
+          "counts": {
+            "FN": 0,
+            "FP": 1,
+            "TN": 6,
+            "TP": 1,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.14285714285714285,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-confirmation\\native\\execution.json",
+            "sha256": "568974bf9ce8e359070fc7c6fced65c50de192dda9eb052927d4a989125c27ce",
+            "size": 3367
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Classic-Rs-2000Hz-confirmation/native",
+          "phase": "confirmation",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Classic-Rs-2000Hz-threshold\\native\\model.json",
+            "sha256": "f9bdaff18e1bffc1ec147c4cf6061c908175ef65d3edf58da157548b7bb07f0e",
+            "size": 82910976
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-confirmation\\process-result.json",
+            "sha256": "c8b3dc4f476cfa8b74cfb93036fda8bc80e1a6d47cf1afac0b14aaff42f72333",
+            "size": 675
+          },
+          "threshold": 0.019413808808118632
+        },
+        {
+          "counts": {
+            "FN": 0,
+            "FP": 1,
+            "TN": 6,
+            "TP": 1,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.14285714285714285,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-Test\\native\\execution.json",
+            "sha256": "64e6e3d85f5cb3f185af505154d273d884237d1cc6e2011f853e6a0dd5b0df6d",
+            "size": 3359
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Classic-Rs-2000Hz-Test/native",
+          "phase": "Test",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Classic-Rs-2000Hz-threshold\\native\\model.json",
+            "sha256": "f9bdaff18e1bffc1ec147c4cf6061c908175ef65d3edf58da157548b7bb07f0e",
+            "size": 82910976
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Classic-Rs-2000Hz-Test\\process-result.json",
+            "sha256": "b2ef7c96c5fc3d917489dfa5cca792a16ad5503f5a9278ff6b5501c036c9c0a5",
+            "size": 674
+          },
+          "threshold": 0.019413808808118632
+        }
+      ],
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "ID": "Branch-Rs-2000Hz",
+      "completed_boundary": false,
+      "independent_holdout": false,
+      "phases": [
+        {
+          "counts": {
+            "FN": 1,
+            "FP": 0,
+            "TN": 7,
+            "TP": 0,
+            "accuracy": 0.875,
+            "foil_response_rate": 0.0,
+            "foils": 7,
+            "target_hit_rate": 0.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-baseline\\native\\execution.json",
+            "sha256": "bf71f5f825fc595f6fdc00c966ac45bf43d83cfecbc42c9710a92dacfb9ff5d8",
+            "size": 3359
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Branch-Rs-2000Hz-baseline/native",
+          "phase": "baseline",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Branch-Rs-2000Hz-conversion\\native\\model.json",
+            "sha256": "2566f5be9946ef86fd9ca55f0ed0f9b0860050ff806e2301c6d4567a6e7f413a",
+            "size": 1917992
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-baseline\\process-result.json",
+            "sha256": "de0ad48a0c785a0b6cf043f09a1d74e5449a25f69d0cf42819f5a94ab12462db",
+            "size": 674
+          },
+          "threshold": 100.0
+        },
+        {
+          "counts": {
+            "FN": 0,
+            "FP": 6,
+            "TN": 1,
+            "TP": 1,
+            "accuracy": 0.25,
+            "foil_response_rate": 0.8571428571428571,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-confirmation\\native\\execution.json",
+            "sha256": "01534bac381cef8e3ccd7ecc46bf68f182233e6309d51b409ba82089876c8199",
+            "size": 3363
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Branch-Rs-2000Hz-confirmation/native",
+          "phase": "confirmation",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Branch-Rs-2000Hz-threshold\\native\\model.json",
+            "sha256": "17cd6ba884074b8b84354680f36b970657908111e549a8200cf40b6aa90b9775",
+            "size": 2956829
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-confirmation\\process-result.json",
+            "sha256": "61d6fdf5bbe3586784dd057b19f0c0efa621dc3c13973362a87c3f4f55cf6848",
+            "size": 674
+          },
+          "threshold": 0.02677621381340528
+        },
+        {
+          "counts": {
+            "FN": 0,
+            "FP": 6,
+            "TN": 1,
+            "TP": 1,
+            "accuracy": 0.25,
+            "foil_response_rate": 0.8571428571428571,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+          "native_execution": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-Test\\native\\execution.json",
+            "sha256": "89ffbe7680ff5d953884219835c72c48fe06bb540d1aa4dddfaf97a941f83acd",
+            "size": 3355
+          },
+          "native_member_prefix": "jobs/win8-fast3-retained2-recognition-20261203/Branch-Rs-2000Hz-Test/native",
+          "phase": "Test",
+          "physical_data": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203-Branch-Rs-2000Hz-threshold\\native\\model.json",
+            "sha256": "17cd6ba884074b8b84354680f36b970657908111e549a8200cf40b6aa90b9775",
+            "size": 2956829
+          },
+          "process_result": {
+            "path": "D:\\Projects\\TimeLearnerWorker\\jobs\\win8-fast3-retained2-recognition-20261203\\Branch-Rs-2000Hz-Test\\process-result.json",
+            "sha256": "7c6c33c5cd04be364790953c711adf7f57e57189e32672b95d0c7181ff445cdd",
+            "size": 675
+          },
+          "threshold": 0.02677621381340528
+        }
+      ],
+      "training_outcome": "budget_exhausted"
+    }
+  ],
+  "prepared_gallery_catalogues": [
+    {
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-baseline-prepared-20261203.json",
+        "size": 1900,
+        "sha256": "567119b77125cd3a4372832f181dcfa5929706b9d0679b38bd5355985e238861"
+      },
+      "case_id": "Branch-Rs-2000Hz-baseline",
+      "observations": 8,
+      "model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4"
+    },
+    {
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-recognition-prepared-20261203.json",
+        "size": 1921,
+        "sha256": "2526eb0edb1f5e3fb558426bd3733811b87465ccbab9a2622a6e8d409dbe5c48"
+      },
+      "case_id": "Classic-Rs-2000Hz-recognition",
+      "observations": 16,
+      "model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac"
+    },
+    {
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-Fast3Retained2-branch-rs-2000hz-recognition-prepared-20261203.json",
+        "size": 1918,
+        "sha256": "927a67a66ad6aef73f0b389b594bcd74e94eebdc41892c43661a3babc57793fe"
+      },
+      "case_id": "Branch-Rs-2000Hz-recognition",
+      "observations": 16,
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c"
+    },
+    {
+      "file": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-03/Win14-Fast3Retained2-classic-rs-2000hz-baseline-prepared-20261203.json",
+        "size": 1902,
+        "sha256": "4027ae5a0c8bb27fb5b5352cd3843fa3dd755eae0d99b5e5a572d9f95d18039f"
+      },
+      "case_id": "Classic-Rs-2000Hz-baseline",
+      "observations": 8,
+      "model_revision": "c49b6bea814780ef26e6dad9d00522448e24ab159d80599e678fe7c6281a056a"
+    }
+  ],
+  "new_Train": 0,
+  "new_Test": 0,
+  "evaluation_already_completed": true,
+  "source_manifest_independent_reader_flag_preserved": false,
+  "independent_prepared_audit_and_figure_QA_pending": true,
+  "source_process_ownership_reattested": false,
+  "remaining": "Verify exact existing source/model/protocol bindings, original prepared audits and timing; render and visually review, without repeating Train/Test.",
+  "whole_plan_complete": false
+}
