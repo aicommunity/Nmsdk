@@ -1,3 +1,8 @@
+04.12, дополнение: [Classic Ns и Branch Rs SymInh — независимая проверка и графики](../../../Docs/StructTrain/TimeLearner/FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.ru.md).
+Внешние архивы: [Classic Ns,2501 файл](Progress-20261204/ClassicNs-SymInh-DATA4-primary.json),
+[Branch Rs,1597 файлов](Progress-20261204/BranchRs-SymInh-DATA4-primary.json).
+В Git добавлены только компактные ссылки, метрики и ведомости.
+
 04.12: [новые фактические Test Classic/Branch Rs SymInh](../../../Docs/StructTrain/TimeLearner/FinalSymInhRsActualRecognition-20261204.ru.md).
 Classic1TP/4FP/3TN с единственным целевым выходом+13мс;
 Branch1TP/6FP/1TN с ранним выходом−385,5мс. Historical Same-Matrix;

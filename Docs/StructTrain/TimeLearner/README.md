@@ -1,3 +1,9 @@
+04.12, дополнение: [два новых полных архива,24+24 наблюдения и выбранные временные графики](FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.ru.md).
+Classic Ns1TP/3FP/4TN с ранним выходом; Branch Rs1TP/6FP/1TN.
+[Просмотр прежних Branch Rs AsymRm/Tau](BranchRsProfilePairSelectedVisualQA-20261204.json)
+закрыт без повторения моделей. [Текущий каталог217 свойств и9 общих Rdk-свойств](PropertyCurrentSourceReview-20261204.json)
+обновлён по точным Git blobs; это не полная runtime-приёмка.
+
 04.12: [актуальная ведомость плана](PlanStatus-20261204.ru.md),
 [реальные новые SymInh Rs-Test](FinalSymInhRsActualRecognition-20261204.ru.md).
 Classic:1TP/4FP/3TN, один выход+13мс после последнего импульса;

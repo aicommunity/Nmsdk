@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_final_scientific_finite_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-04T19:06:29.796095+00:00",
+  "UTC": "2026-12-04T20:03:54.678669+00:00",
   "composition": "FinalScientificMatrixComposition-20261204.json",
   "cold_logical_conditions": 10,
   "launched_cold_logical_conditions": 8,
@@ -185,5 +185,25 @@
     "state": "MainPID=1973930\nActiveState=active\nSubState=running\nInvocationID=fcacd2fd5ced49ec9064078f648b8ca7\n"
   },
   "followup_actual_state": "FinalScientificFollowupQueues-20261204.json",
-  "first_new_evaluation_independent_visual_acceptance": "FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json"
+  "first_new_evaluation_independent_visual_acceptance": "FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+  "new_SymInh_ClassicNs_and_BranchRs_independent_visual_acceptance": "FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+  "last_SymInh_BranchNs_evaluation_followup": {
+    "previous_attempt": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r1",
+    "previous_execution": "timeout",
+    "previous_complete_observation_files": 6,
+    "previous_runtime_provenance": "incomplete_loaded_files",
+    "previous_verdict": null,
+    "all_previous_Native_processes_closed": true,
+    "next_attempt": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2",
+    "dispatch": {
+      "control_commit": "e91fab333565b5ca92a531a3c3c53995b969ab13",
+      "request_sha256": "9027cfc7195d08fff639a3ce138e61b66e33f373a177acfbef7be2f4c9137809",
+      "unit": "tl-Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2",
+      "state": "MainPID=2428249\nActiveState=active\nSubState=running\nInvocationID=e04c089e685a4cb9810c4d99e629e309\n"
+    },
+    "maximum_phase_wall_seconds": 3600,
+    "maximum_controller_wall_seconds": 12000,
+    "unchanged_scientific_model_and_protocol": true,
+    "no_new_Train": true
+  }
 }
