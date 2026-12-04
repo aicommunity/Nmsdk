@@ -77,7 +77,7 @@ def generate(source,output):
         SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py',
         SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
     names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py',
-        'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py'))
+        'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py','run_main_evaluation_pipeline.py'))
     names.update(('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',BASE+'P6/recovered-parent-fixture-v1.json'))
     names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]

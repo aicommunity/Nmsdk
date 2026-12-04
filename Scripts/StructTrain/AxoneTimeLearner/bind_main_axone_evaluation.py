@@ -186,7 +186,8 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     names.update(configurations[k]['workspace_path'] for k in bound)
     names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_evaluation_claim.py','main_execution_budget.py',
         'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py',
-        'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py'))
+        'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py',
+        'run_main_evaluation_pipeline.py'))
     names.add('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h')
     names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]
