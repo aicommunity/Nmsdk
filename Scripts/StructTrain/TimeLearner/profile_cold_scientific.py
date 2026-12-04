@@ -250,6 +250,8 @@ def run(request):
             audit = audit_execution('probe', p/'native', probe)
             write(p/'readiness-audit.json', audit)
             if not(audit['observation_complete'] and audit['observation_valid']):
+                if resource_check is not None:
+                    resource_check()
                 write(O/'terminal.json', dict(execution='completed', validity='reference_unresolved',
                     new_Train=0, input_index=i, observation=file_record(p/'readiness-audit.json'),
                     scientific_verdict=None))

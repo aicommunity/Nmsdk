@@ -52,6 +52,11 @@ def resource_source(root):
     return dict(**result, sha256=digest_json(result))
 
 
+def effective_resource_root(runtime):
+    return runtime.get('deployment', {}).get('actual_resource_root',
+                                            runtime['build_flags']['NMSDK_RESOURCE_ROOT'])
+
+
 def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes, source_roots=None):
     require(type(runtime_paths) is dict and runtime_paths and type(maximum_unique_bytes) is int and
             maximum_unique_bytes > 0, 'runtime_archive_request')
@@ -67,7 +72,7 @@ def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes, source
                Path(runtime['build_flags']['NMSDK_RESOURCE_ROOT']).parent)
         require(source_closure(sdk) == runtime['source_closure'], 'runtime_archive_source_closure_changed')
         sources[key] = sdk
-        resources[key] = resource_source(runtime['build_flags']['NMSDK_RESOURCE_ROOT'])
+        resources[key] = resource_source(effective_resource_root(runtime))
         for role,records in [('executable',[runtime['executable']]),('app_ini',[runtime['app_ini']]),
                 ('compiler',[runtime['compiler']]),('resolved_library',runtime['resolved_libraries'])]:
             for record in records:
@@ -98,7 +103,7 @@ def export_runtimes(runtime_paths, archive_root, *, maximum_unique_bytes, source
         require(source_closure(sources[key]) == runtimes[key]['source_closure'],
                 'runtime_archive_source_closure_changed_after_copy')
         require(load(Path(path)) == runtimes[key], 'runtime_archive_manifest_changed')
-        require(resource_source(runtimes[key]['build_flags']['NMSDK_RESOURCE_ROOT']) == resources[key],
+        require(resource_source(effective_resource_root(runtimes[key])) == resources[key],
                 'runtime_archive_resources_changed_after_copy')
         manifests[key] = dict(original=runtimes[key], object=store(Path(path),archive_root),
                              compiled_source_root=str(sources[key]), resource_source=resources[key])
