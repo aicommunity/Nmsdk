@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T20:03:54.678669+00:00",
+  "UTC": "2026-12-04T20:24:34.576306+00:00",
   "local_status_date": "2026-12-04",
   "local_status_time": "04.12.2026, 15:38 МСК",
   "whole_plan_complete": false,
@@ -2115,5 +2115,11 @@
     "maximum_controller_wall_seconds": 12000,
     "unchanged_scientific_model_and_protocol": true,
     "no_new_Train": true
-  }
+  },
+  "latest_LT_followup": "FinalAdditionalLTSecondHistoryAndThirdLaunch-20261204.json",
+  "assigned_cold_logical_conditions": 9,
+  "closed_native_cold_conditions": 6,
+  "remaining_unstarted_LT_conditions": [
+    "Branch/Rs/additional-LT"
+  ]
 }
