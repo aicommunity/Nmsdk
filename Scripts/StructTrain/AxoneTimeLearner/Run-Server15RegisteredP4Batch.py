@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import sys
 import traceback
@@ -18,7 +19,8 @@ PLAN_NAME='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/registered-super
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group',type=int,choices=range(13,20),required=True)
     p.add_argument('--phase',choices=('native','readers'),required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--profile',type=Path,required=True);p.add_argument('--plan',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--profile',type=Path,required=True);p.add_argument('--plan',type=Path,required=True)
+    p.add_argument('--plan-bin-commit',default=PLAN_BIN);a=p.parse_args()
     if os.name!='nt' or socket.gethostname().upper()!='AQUA3060':raise RuntimeError('registered_p4_batch_server15')
     sys.dont_write_bytecode=True;own=Path(__file__).parent
     sys.path[:0]=[str(own.parents[2]),str(own)]
@@ -29,11 +31,13 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
     os.environ['PATH']=str(Path(r.GIT).parent)+os.pathsep+os.environ.get('PATH','')
     import subprocess
-    raw=subprocess.check_output([r.GIT,'-C',str(r.CACHE/'Bin'),'show',PLAN_BIN+':'+PLAN_NAME],creationflags=0x08000000)
+    r.need(re.fullmatch('[0-9a-f]{40}',a.plan_bin_commit),'registered_p4_batch_exact_plan_commit')
+    raw=subprocess.check_output([r.GIT,'-C',str(r.CACHE/'Bin'),'show',a.plan_bin_commit+':'+PLAN_NAME],creationflags=0x08000000)
     r.need(a.plan.read_bytes().replace(b'\r\n',b'\n')==raw,'registered_p4_batch_unpublished_plan')
     plan=json.loads(raw);profile=r.read(a.profile)
-    r.need(plan['runtime_execution_allowed'] is True and plan['new_training_conditions']==70 and
-        plan['profile_template']==profile and profile['actor_root_commit']=='951c8578313babc13955952946e763838ba448b8',
+    r.need(plan['runtime_execution_allowed'] is True and plan['new_training_conditions'] in (60,70) and
+        len(plan['cases'])==plan['new_training_conditions']==10*len(plan['groups']) and
+        plan['profile_template']==profile and plan['actor_root_commit']==profile['actor_root_commit'],
         'registered_p4_batch_exact_admitted_plan')
     group=next(v for v in plan['groups'] if v['ordinal']==a.group);ids=group['condition_ids']
     out=a.output.resolve();r.need(out.is_relative_to(CTL) and not out.exists(),'registered_p4_batch_fresh_controller');out.mkdir()
