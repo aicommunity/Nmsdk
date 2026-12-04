@@ -1,0 +1,47 @@
+{
+  "kind": "axone_node_serial_control_precalculation_failure",
+  "schema_version": 1,
+  "complete": true,
+  "controls_accepted": false,
+  "previous_primary_claims_retained": true,
+  "rows": [
+    {
+      "node": "n08",
+      "native_checks_passed": false,
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "failure": "canonical_input_missing",
+      "artifacts": [
+        "condition.json"
+      ],
+      "full_calculation_windows": 0,
+      "cpp_failure_precedes_receiver_construction": true,
+      "capacity_commit": {
+        "reserved_bytes": 3221225472,
+        "committed_bytes": 669585,
+        "capacity_bytes": 17179869184,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      }
+    },
+    {
+      "node": "n14",
+      "native_checks_passed": false,
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "failure": "canonical_input_missing",
+      "artifacts": [
+        "condition.json"
+      ],
+      "full_calculation_windows": 0,
+      "cpp_failure_precedes_receiver_construction": true,
+      "capacity_commit": {
+        "reserved_bytes": 0,
+        "committed_bytes": 1339200,
+        "capacity_bytes": 17179869184,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      }
+    }
+  ]
+}
