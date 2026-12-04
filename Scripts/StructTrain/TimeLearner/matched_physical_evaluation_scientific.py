@@ -60,8 +60,19 @@ def run(request):
         runtime_path = Path(q['runtime_manifest']['path'])
         require(file_record(runtime_path) == q['runtime_manifest'], 'matched_evaluation_runtime_manifest_changed')
         runtime = load(runtime_path); verify_runtime(runtime)
-        require(runtime['evaluation_fixture_Git'] == q['evaluation_fixture_Git'] and
-                source_closure(S) == runtime['source_closure'], 'matched_evaluation_runtime_source_mismatch')
+        require(source_closure(S) == runtime['source_closure'], 'matched_evaluation_runtime_source_mismatch')
+        scope = q.get('runtime_scope', 'additional_fixture')
+        if scope == 'additional_fixture':
+            require(runtime.get('evaluation_fixture_Git') == q['evaluation_fixture_Git'],
+                    'matched_evaluation_additional_fixture_mismatch')
+        elif scope == 'full_sdk':
+            fixture = q['evaluation_fixture_Git']
+            require(fixture['path'] == 'Tests/Integration/Libraries/Test_PulseLib_MatchedPhysicalEvaluation.cpp' and
+                    fixture['commit'] == q['sdk_root_commit'] == runtime['source_closure']['root']['head'] and
+                    file_record(S/fixture['path'])['sha256'] == fixture['sha256'],
+                    'matched_evaluation_full_SDK_fixture_mismatch')
+        else:
+            require(False, 'matched_evaluation_runtime_scope')
         source_before = _source_snapshot(S, q['sdk_root_commit'])
         actor_before = _source_snapshot(A, q['actor_commit'])
         sources = {key: Path(q['source'][key]['path']) for key in ('model_archive', 'dataset', 'configuration', 'raw_final_state')}

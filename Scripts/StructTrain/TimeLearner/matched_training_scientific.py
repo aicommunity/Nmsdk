@@ -113,8 +113,19 @@ def run(request):
         require(file_record(runtime_path) == q['runtime_manifest'], 'matched_training_runtime_manifest_changed')
         runtime = load(runtime_path)
         verify_runtime(runtime)
-        require(runtime['additional_fixture_Git'] == q['fixture_Git'] and
-                source_closure(S) == runtime['source_closure'], 'matched_training_source_binding_changed')
+        require(source_closure(S) == runtime['source_closure'], 'matched_training_source_binding_changed')
+        scope = q.get('runtime_scope', 'additional_fixture')
+        if scope == 'additional_fixture':
+            require(runtime.get('additional_fixture_Git') == q['fixture_Git'],
+                    'matched_training_additional_fixture_mismatch')
+        elif scope == 'full_sdk':
+            fixture = q['fixture_Git']
+            require(fixture['path'] == 'Tests/Integration/Libraries/Test_PulseLib_MatchedTraining.cpp' and
+                    fixture['commit'] == q['sdk_root_commit'] == runtime['source_closure']['root']['head'] and
+                    file_record(S/fixture['path'])['sha256'] == fixture['sha256'],
+                    'matched_training_full_SDK_fixture_mismatch')
+        else:
+            require(False, 'matched_training_runtime_scope')
         before = _source_snapshot(S, q['sdk_root_commit'])
         actor_before = _source_snapshot(A, q['actor_commit'])
         expected = set('TimeLearnerMatchedTraining.'+topology+normalization+role
