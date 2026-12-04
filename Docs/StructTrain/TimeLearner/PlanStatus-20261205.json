@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_scientific_progress_followup",
   "schema_version": 1,
-  "UTC": "2026-12-04T22:49:05.458309+00:00",
+  "UTC": "2026-12-04T23:01:27.830451+00:00",
   "original_stages": "0-12; full objective active",
   "fixed_new_cold_conditions": 10,
   "started_new_cold_conditions": 10,
@@ -29,9 +29,9 @@
   },
   "accepted_child_integration": "AcceptedChildIntegration-20261205.json",
   "actual_frozen_evaluations_last_confirmed": [
-    "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1",
     "Jump12-final-BranchNs-Fast3-DATA4-frozen8-20261205-r1",
-    "Jump12-final-BranchNs-AdditionalLT-DATA4-frozen8-20261205-r1"
+    "Jump12-final-BranchNs-AdditionalLT-DATA4-frozen8-20261205-r1",
+    "Jump12-final-ClassicNs-AdditionalLT-DATA4-frozen8-20261205-r1"
   ],
   "ninth_cold_history_reader_launch": {
     "control_commit": "26408c1d13d0002c464b7d278f767017901afe27",
@@ -43,12 +43,6 @@
   "root_integration": "AcceptedRootIntegrationAndWorkerRefs-20261205.json",
   "M40_original_SDK_archive": "M40CorrectedSDKArchive-20261205.json",
   "actual_evaluation_launches": {
-    "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1": {
-      "control_commit": "bc4a3ac223d98e035153be5a068ba8e597fdbd96",
-      "request_sha256": "da18ae500a5bc25fee4274ae68f5b4d24ac9b1ad6f294913e8637b8240a9641b",
-      "unit": "tl-Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1",
-      "state": "MainPID=3123681\nActiveState=active\nSubState=running\nInvocationID=f6f4f0476e9a4a9a96d437850f836323\n"
-    },
     "Jump12-final-BranchNs-Fast3-DATA4-frozen8-20261205-r1": {
       "control_commit": "5f2bbb024b6f4f3e4a970d9d35c5aaa6c08dc2f1",
       "request_sha256": "85761c45846c0558b28fe221469e99999adb656a92ec14dd527a808035f11de0",
@@ -60,8 +54,21 @@
       "request_sha256": "303f4cc7eaf6718a18b31efdb6275740ad1c71172b24a86a5e8c9c5ab8de17de",
       "unit": "tl-Jump12-final-BranchNs-AdditionalLT-DATA4-frozen8-20261205-r1",
       "state": "MainPID=3220960\nActiveState=active\nSubState=running\nInvocationID=c0b5fd56664f4c358ccefd84fe31851d\n"
+    },
+    "Jump12-final-ClassicNs-AdditionalLT-DATA4-frozen8-20261205-r1": {
+      "control_commit": "703577eadb6be07ac1c65a19e0bf2c18da69a8d0",
+      "request_sha256": "7230235caf424328f23401d9d23bdceb8ee3cd2f7ade1fde2492266e4a8c7943",
+      "unit": "tl-Jump12-final-ClassicNs-AdditionalLT-DATA4-frozen8-20261205-r1",
+      "state": "MainPID=3388175\nActiveState=active\nSubState=running\nInvocationID=a3a6fb7262dc4a218b53378c837b606c\n"
     }
   },
   "ninth_full_history_acceptance": "FinalNinthColdHistoryAccepted-20261205.json",
-  "source_projection_object_publication": "NativeSDKSourceCataloguesAccepted-20261205.json"
+  "source_projection_object_publication": "NativeSDKSourceCataloguesAccepted-20261205.json",
+  "first_LT_actual_recognition": "FinalClassicRsAdditionalLTActualRecognition-20261205.json",
+  "first_LT_independent_reader_launch": {
+    "control_commit": "26c77c72db591156edb7a9dfd2119cc6703b0594",
+    "request_sha256": "929545c287427791e0040cfa41097253233642fba217cf87bf05ff37aa9475b6",
+    "unit": "tl-Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1",
+    "state": "MainPID=3614902\nActiveState=active\nSubState=running\nInvocationID=8762fdf5ddb84df2a8104309066f2f14\n"
+  }
 }
