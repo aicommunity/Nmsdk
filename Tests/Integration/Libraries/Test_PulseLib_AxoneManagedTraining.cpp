@@ -400,7 +400,8 @@ TEST_F(AxoneCalibrationCheck, ExternalJournalPreservesEveryTraceDecisionAndArchi
         entry.remove("observation");journal.append(entry);
     }
     expected["journal"]=journal;EXPECT_EQ(expected,external);
-    auto parents=lineage;parents["parent_training_manifest_sha256"]=QString(64,QLatin1Char('a'));
+    auto parents=lineage;parents["source_input_fingerprint_sha256"]=QString(64,QLatin1Char('c'));
+    parents["parent_training_manifest_sha256"]=QString(64,QLatin1Char('a'));
     parents["parent_training_analysis_sha256"]=QString(64,QLatin1Char('b'));
     const auto archived=NmsdkTools::ExportAxoneNetworkArchive(physical,parents);
     Save("evaluation-archive.json",QJsonDocument(archived).toJson());ColdImport(archived);
@@ -408,6 +409,10 @@ TEST_F(AxoneCalibrationCheck, ExternalJournalPreservesEveryTraceDecisionAndArchi
     auto invalid=parents;invalid["parent_training_analysis_sha256"]="invalid";
     EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
     invalid=parents;invalid["undeclared_parent"]=QString(64,QLatin1Char('a'));
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+    invalid=parents;invalid["source_input_fingerprint_sha256"]=QString(63,QLatin1Char('a'));
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+    invalid=parents;invalid["training_exact"]=true;
     EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
 }
 TEST_F(AxoneCalibrationCheck, SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation){
