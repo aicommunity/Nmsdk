@@ -23,7 +23,16 @@ ANALYSIS_ROOT='a3d4a8366c637e1d8c81df0806b03cc804af6aa4'
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--groups',nargs='+',required=True)
-    p.add_argument('--output',type=Path,required=True);p.add_argument('--analysis-number',type=int,default=1);a=p.parse_args()
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--analysis-number',type=int,default=1)
+    p.add_argument('--reader-profile',type=Path,help='Published auxiliary reader registration, independent of native actor')
+    a=p.parse_args();reader=READER;analysis_root=ANALYSIS_ROOT
+    if a.reader_profile is not None:
+        profile=json.loads(a.reader_profile.read_bytes())
+        if profile.get('kind')!='axone_node_conduction_reader_registration' or profile.get('schema_version')!=1:
+            raise RuntimeError('node_p1_reader_owner_profile_schema')
+        reader=Path(profile['directory']).resolve(strict=True);analysis_root=profile['root_commit']
+        if not reader.is_relative_to(CTL) or not re.fullmatch('[0-9a-f]{40}',analysis_root):
+            raise RuntimeError('node_p1_reader_owner_profile_scope')
     if os.name!='nt' or socket.gethostname().upper()!='AQUA3060':raise RuntimeError('node_p1_reader_owner_server15')
     if not 1<=a.analysis_number<=99 or len(a.groups)!=len(set(a.groups)) or not 1<=len(a.groups)<=2 or not all(re.fullmatch('p1-node-b[0-9]{3}',g) for g in a.groups):raise RuntimeError('node_p1_reader_owner_finite_scope')
     sys.dont_write_bytecode=True;sys.path[:0]=[str(NATIVE),str(SDK),str(SDK/'Scripts/StructTrain/AxoneTimeLearner')]
@@ -33,12 +42,12 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
     from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
     from Scripts.StructTrain.AxoneTimeLearner.run_main_matrix_case import tree_bytes
-    spec=importlib.util.spec_from_file_location('p1_reader_owner_seal',READER/'Seal-Server15Attempt.py')
+    spec=importlib.util.spec_from_file_location('p1_reader_owner_seal',reader/'Seal-Server15Attempt.py')
     seal=importlib.util.module_from_spec(spec);spec.loader.exec_module(seal)
     data,_,_=seal.root_identity(DATA,x.ARCHIVE);out=a.output.resolve()
     x.need(not out.exists() and out.is_relative_to(CTL),'node_p1_reader_owner_fresh_output');out.mkdir()
     pool=DiskCapacity(CTL/'node-conduction-primary-capacity-v1');state=dict(kind='axone_node_conduction_reader_owner',schema_version=1,
-        finished=False,complete=False,models_executed=False,analysis_producer_root=ANALYSIS_ROOT,cases=[])
+        finished=False,complete=False,models_executed=False,analysis_producer_root=analysis_root,cases=[])
     for group_id in a.groups:
         group=x.read(data/'Dispatch/P1/node-envelope-v1'/group_id/'group.json')
         label=group_id+'-analysis-'+str(a.analysis_number).zfill(2);output=data/'Experiments'/label
@@ -47,8 +56,8 @@ def main():
             previous=x.read(data/'Seals'/(group_id+'-analysis-'+str(a.analysis_number-1).zfill(2))/'pointer.archive.json')
             x.need(previous['status']['analysis_complete'] is False,'node_p1_reader_owner_retry_requires_negative_reader')
         ticket=pool.reserve(label,group_id.replace('-','_')+'_reader',x.ROOT,256*1024**2,str(uuid.uuid4()),purpose='analysis')
-        with OwnedWorker(python=sys.executable,entry=READER/'Finalize-Server15NodeConduction.py',
-            arguments=['--group-id',group_id,'--analysis-producer-root',ANALYSIS_ROOT,'--output',str(output)],
+        with OwnedWorker(python=sys.executable,entry=reader/'Finalize-Server15NodeConduction.py',
+            arguments=['--group-id',group_id,'--analysis-producer-root',analysis_root,'--output',str(output)],
             output=data/'Reviews'/(label+'-job'),memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=14400) as worker:
             stop=None
             while True:

@@ -40,7 +40,10 @@ if action=='prepare':
     print('QUEUE_JSON='+json.dumps(dict(prepared=True,group=g)))
 elif action=='read':
     g=args[0];entry=ctl/'Run-Server15NodeConductionReader-190-01.py'
-    result=subprocess.run([sys.executable,'-I','-S','-B',str(entry),'--groups',g,'--output',str(base/('reader-'+g))])
+    profile=ctl/'node-conduction-current-reader.json'
+    command=[sys.executable,'-I','-S','-B',str(entry),'--groups',g,'--output',str(base/('reader-'+g))]
+    if profile.exists():command+=['--reader-profile',str(profile)]
+    result=subprocess.run(command)
     assert result.returncode==0,'independent reader failed; no native retry'
     print('QUEUE_JSON='+json.dumps(dict(read=True,group=g)))
 else:raise RuntimeError('unknown queue action')

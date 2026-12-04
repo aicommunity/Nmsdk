@@ -47,8 +47,12 @@ def registered_python(source,commit):
         end=packed.index(b'\n',position);header=packed[position:end].split()
         need(len(header)==3 and header[1]==b'blob','capture_backend_auxiliary_git_blob')
         length=int(header[2]);raw=packed[end+1:end+1+length];position=end+length+2
-        need((source/name).read_bytes()==raw,'capture_backend_auxiliary_source_not_published:'+name)
-        rows.append(dict(workspace_path=name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+        physical=(source/name).read_bytes()
+        need(physical.replace(b'\r\n',b'\n')==raw.replace(b'\r\n',b'\n'),
+            'capture_backend_auxiliary_source_not_published:'+name)
+        rows.append(dict(workspace_path=name,bytes=len(physical),sha256=hashlib.sha256(physical).hexdigest(),
+            git_blob_bytes=len(raw),git_blob_sha256=hashlib.sha256(raw).hexdigest(),
+            canonical_lf_equal=True))
     need(position==len(packed),'capture_backend_auxiliary_git_batch')
     return rows
 

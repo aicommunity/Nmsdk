@@ -218,10 +218,15 @@ def main():
                 artifacts=native/'native-gate/native/AxoneBurstDiagnostic'
                 x.need({p.name for p in artifacts.iterdir()}=={case+'.json',case+'.csv'},'node_p1_reader_exact_artifacts')
                 mp=artifacts/(case+'.json');metadata=x.read(mp)
-                x.need(metadata['followup_profile_input_sha256']==x.record(profile_path)['sha256'] and
-                    metadata['followup_capacity_f']==profile_input['selected_profile']['capacity_f'] and
-                    metadata['followup_lt_time_constant_s']==profile_input['selected_profile']['lt_time_constant_s'] and
-                    metadata['operating_envelope']==dict(family=original['family'],cold_repeat_group=original['cold_repeat_group'],
+                if original['carrier']=='NAxoneDelay':
+                    x.need(not any(k.startswith('followup_') for k in metadata),
+                        'node_p1_reader_ideal_fifo_must_not_claim_lt_profile')
+                else:
+                    x.need(metadata['followup_profile_input_sha256']==x.record(profile_path)['sha256'] and
+                        metadata['followup_capacity_f']==profile_input['selected_profile']['capacity_f'] and
+                        metadata['followup_lt_time_constant_s']==profile_input['selected_profile']['lt_time_constant_s'],
+                        'node_p1_reader_effective_regenerative_profile')
+                x.need(metadata['operating_envelope']==dict(family=original['family'],cold_repeat_group=original['cold_repeat_group'],
                     cold_repeat_index=original['cold_repeat_index'],declared_delay_s=original['delay_s'],independent_random_trial=False,
                     physiological_distance_assigned=False),'node_p1_reader_effective_source_and_repeat_metadata')
                 result=audit.diagnostic(original,metadata,mp.with_suffix('.csv'),helper,events,canonical,
