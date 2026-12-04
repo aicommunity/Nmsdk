@@ -56,10 +56,18 @@ def private(path):
 class GroupReservation:
     @classmethod
     def create(cls, directory, lock_file, *, disk_capacity_bytes, memory_capacity_bytes,
-               coordinator_memory_bytes, minimum_free_memory_bytes, minimum_free_disk_bytes,maximum_workers=3):
+               coordinator_memory_bytes, minimum_free_memory_bytes, minimum_free_disk_bytes,maximum_workers=3,
+               local_control_root=None):
         need(os.name == 'nt', 'group_registry_windows_required')
         directory = private(directory); lock_file = private(lock_file)
-        need(not directory.exists() and directory.drive.upper() == 'E:' and lock_file.drive.upper() == 'E:' and
+        if local_control_root is None:
+            location=directory.drive.upper()=='E:' and lock_file.drive.upper()=='E:'
+        else:
+            control=private(local_control_root).resolve(strict=True)
+            location=(control==Path(r'C:\Projects\nmsdk-axone-control') and control.drive.upper()=='C:' and
+                directory.is_relative_to(control) and lock_file.is_relative_to(control) and
+                directory.drive.upper()==lock_file.drive.upper()=='C:')
+        need(not directory.exists() and location and
              len(str(directory)) <= 160,
              'group_registry_fresh_data_volume_required')
         quantities = dict(disk_capacity_bytes=disk_capacity_bytes,memory_capacity_bytes=memory_capacity_bytes,

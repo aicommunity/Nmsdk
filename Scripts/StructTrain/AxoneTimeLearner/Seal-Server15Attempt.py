@@ -101,7 +101,7 @@ def terminal(attempt, role):
                     document.get("expected_cases") == 17 and document.get("selected_test_id") is None,
                     "delegated_metadata_scope_changed")
         if node_control:
-            require(document.get('execution_scope')=='windows_node_serial_m4_v1' and
+            require(document.get('execution_scope') in ('windows_node_serial_m4_v1','windows_node_parallel_m4_v1') and
                     document.get('models_requested') is True and document.get('models_executed') in (True,False,None) and
                     document.get('scientific_matrix_executed') is False and
                     document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and document.get('expected_cases')==1 and
@@ -130,7 +130,7 @@ def terminal(attempt, role):
         if delegated:
             status.update(execution_node=document["execution_node"],execution_scope="cpp_metadata_only",models_executed=False)
         if node_control:
-            status.update(execution_node=document['execution_node'],execution_scope='windows_node_serial_m4_v1',
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False)
         return status
     if role == "analysis":
@@ -138,6 +138,7 @@ def terminal(attempt, role):
         require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
+                                        "axone_windows_node_group_control_execution", "axone_windows_node_group_control_analysis",
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
                                         "axone_main_native_group_execution",
                                         "axone_main_group_matrix_dispatch",
