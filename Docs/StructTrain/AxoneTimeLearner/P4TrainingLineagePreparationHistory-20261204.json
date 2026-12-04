@@ -1,0 +1,158 @@
+{
+  "kind": "axone_training_lineage_preparation_history",
+  "schema_version": 1,
+  "observed_utc": "2026-12-04T06:35:48.380149+00:00",
+  "models_executed_by_this_collection": false,
+  "scientific_verdict": null,
+  "records": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p4-training-lineage-source-176-01\\result.json",
+      "bytes": 1419,
+      "sha256": "3e6737ff738c5ef8bad5f21787f7aa0c315dbb98b9d6ff530a480cf813bb3afc",
+      "record": {
+        "kind": "axone_archive_lineage_qt_probe",
+        "schema_version": 1,
+        "analysis_complete": false,
+        "root_commit": "fa7a4e57a45adcdc08ee15a947b48b6fd48245c9",
+        "models_executed": false,
+        "neuron_models_created": 0,
+        "cpp_sdk_compiled": false,
+        "standalone_cpp_compiled": false,
+        "scientific_verdict": null,
+        "native_job_closure_attested": false,
+        "producer_sha256": "6d3c07f097f66250e8815a6c422f0ac88e988c5aabbfe5ab1df2f5944a91bde7",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p4-lineage-repair-producers-176-01\\Prepare-Server15TrainingLineageProbe.py\", line 53, in main\n    git('fetch','--quiet','--no-recurse-submodules','origin',BRANCH)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p4-lineage-repair-producers-176-01\\Prepare-Server15TrainingLineageProbe.py\", line 36, in git\n    need(q.returncode==0,q.stderr.decode(errors='replace')[-2500:]);return q.stdout\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p4-lineage-repair-producers-176-01\\Prepare-Server15TrainingLineageProbe.py\", line 32, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: fatal: couldn't find remote ref work/axone_timelearner/176-main-training-lineage-repair\n\n"
+      }
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-training-lineage-source-176-job-01\\result.json",
+      "bytes": 810,
+      "sha256": "721d39c6698158c78b60e15356f150f786e7dd0dace1c48e4ee160aa1241c05d",
+      "record": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-69e188cd-d047-476b-ba2d-1f301aa6ff1d",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408390837737239",
+          "exit_filetime": "134408390843910524",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 5.474759800010361
+      }
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-training-lineage-source-176-job-02\\result.json",
+      "bytes": 846,
+      "sha256": "149951f03a52b8165896a46e10e4bd1d503f574191391e092a2e0542d0565bfd",
+      "record": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4dfe0efe-b399-4a48-a6b9-938cd0895a94",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408391574271059",
+          "exit_filetime": "134408391621813457",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        },
+        "job_pids_after_main_signal": [
+          8788
+        ],
+        "descendants_at_main_exit": [
+          8788
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 5.089445999998134
+      }
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p4-lineage-repair-producers-176-01\\acceptance-launch.json",
+      "bytes": 332,
+      "sha256": "72329cf118b9fc998daebfbb8b82b5a16c2c701e6c8ae688607b321cbc1db636",
+      "record": {
+        "producer_sha256": "11c8fc3cb44866a0ab5f419790f349697ab324dbd477c9f62f98e555a09f02e7",
+        "pid": 4924,
+        "creation_filetime": "134408396815806835",
+        "primary_M4_training_started": false,
+        "root_commit": "a08a37e916d8f899f86e66faa23abd04e2c6578a",
+        "creation_utc": "2026-12-04T06:34:41.5806835Z"
+      }
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\main-group-matrix-control-08\\state.json",
+      "bytes": 883,
+      "sha256": "8ad61533ac257ee179cae569f2c668d2679273d82f1abb0c4382f88820cfb22f",
+      "record": {
+        "p6_launch_sha256": "338c65695d323422b2f6b7c5febcc5715e46002c99e39d7d6a1cc8e724e0614e",
+        "process_id": 13084,
+        "error": "Main group matrix stopped; inspect primary claims and archives before any recovery",
+        "p6_execution_root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+        "controller_source_commit": "cac8a8d2c6d55425519497bb6d57e8721fe6b3af",
+        "schema_version": 1,
+        "native_parallelism": 10,
+        "kind": "axone_main_group_matrix_controller_sequence",
+        "reader_parallelism": 1,
+        "training_matrix_complete": false,
+        "finished_utc": "2026-12-04T05:56:16.8765725Z",
+        "complete": false,
+        "root_commit": "5c1638dd29560b806a1d551e2d5d38e741169d99",
+        "finished": true,
+        "scientific_matrix_complete": false,
+        "started_utc": "2026-12-02T19:27:16.5983618Z",
+        "classification_evaluated": false
+      }
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-3aa9e3c8-01\\build-result.json",
+      "bytes": 1112,
+      "sha256": "2f2e6348379ae49db524d9b169ed2ef5ba271ff0ea6d542a1d5caf16b905449d",
+      "record": {
+        "kind": "axone_server15_build_result",
+        "schema_version": 1,
+        "configure_exit": 0,
+        "preflight_exits": [
+          {
+            "target": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj",
+            "exit_code": 0
+          },
+          {
+            "target": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+            "exit_code": 0
+          },
+          {
+            "target": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronAxoneTimeLearner.cpp.obj",
+            "exit_code": 0
+          }
+        ],
+        "build_exit": 0,
+        "deployment_exit": 0,
+        "completed": true,
+        "error": null,
+        "finished_utc": "2026-12-04T05:42:49.8604432Z"
+      }
+    }
+  ]
+}
