@@ -1,0 +1,140 @@
+{
+  "kind": "timelearner_matched_scientific_status_readback",
+  "schema_version": 1,
+  "UTC": "2026-12-04T06:15:55.915897+00:00",
+  "source_readbacks": {
+    "17": {
+      "job": "M40-matched-ClassicNs-native-frozen8-20261204-r1",
+      "verified_UTC": "2026-12-04T06:11:53.166368+00:00",
+      "readback_sha256": "f1eb60da33d26124c0b2dbf65b88d1bcb208dedbdef54eb042e265102b7117d5"
+    },
+    "12": {
+      "job": "Jump12-matched-BranchNs-legacy-native-Train-20261204-r1",
+      "verified_UTC": "2026-12-04T06:11:52.695945+00:00",
+      "readback_sha256": "494d64d62f96f8942f66b896d0162b4a7e05f5fdb1cb70e6b224f947331fb0cb"
+    },
+    "11": {
+      "job": "Elder-matched-ClassicNs-legacy-independent24-gallery48-20261204-r1",
+      "verified_UTC": "2026-12-04T06:11:54.878191+00:00",
+      "readback_sha256": "a1aeb8ce85ed125a26b0c7c38652ef44767bd4bc33790148e94df615f8e946cb"
+    }
+  },
+  "Classic_Ns_native_evaluation": {
+    "job": "M40-matched-ClassicNs-native-frozen8-20261204-r1",
+    "execution": "completed",
+    "all_processes_closed": true,
+    "source_training_full_history_available": false,
+    "threshold": 0.012670215194445819,
+    "threshold_really_confirmed": true,
+    "protocol": "historical_same_matrix",
+    "independent_holdout": false,
+    "training_convergence_proved": false,
+    "phases": {
+      "Test": {
+        "counts": {
+          "FN": 0,
+          "FP": 4,
+          "TN": 3,
+          "TP": 1,
+          "accuracy": 0.5,
+          "foil_response_rate": 0.5714285714285714,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "model_revision": "277c506f1b2653f066ab52533bfa04c301a46aced83395a928f6aa5e14d17b01",
+        "target_spike_lags_from_last_input": [
+          0.013499999999999956
+        ],
+        "early_target_spike_count": 0
+      },
+      "baseline": {
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+        "target_spike_lags_from_last_input": [],
+        "early_target_spike_count": 0
+      },
+      "confirmation": {
+        "counts": {
+          "FN": 0,
+          "FP": 4,
+          "TN": 3,
+          "TP": 1,
+          "accuracy": 0.5,
+          "foil_response_rate": 0.5714285714285714,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "model_revision": "277c506f1b2653f066ab52533bfa04c301a46aced83395a928f6aa5e14d17b01",
+        "target_spike_lags_from_last_input": [
+          0.013499999999999956
+        ],
+        "early_target_spike_count": 0
+      }
+    },
+    "independent_archive_reader_complete": false
+  },
+  "Branch_Ns_Train": {
+    "job": "Jump12-matched-BranchNs-legacy-native-Train-20261204-r1",
+    "execution": "completed",
+    "all_processes_closed": true,
+    "roles": [
+      {
+        "test_id": "TimeLearnerMatchedTraining.BranchNsLegacy",
+        "model_revision": "62a2eec7d9034cf06fa7d5c51a16451b81beaa1372c7f5ff095eaae8e19d1431",
+        "training_status": "legacy_uncertified",
+        "model_elapsed": 50.190000000000005,
+        "wall_elapsed": 1802.0956718456,
+        "recognition_assessed": false
+      },
+      {
+        "test_id": "TimeLearnerMatchedTraining.BranchNsNative",
+        "model_revision": "a721cdb614deb5cba6410428eff7b2d7164e1779a9de7a4251a8cbfbd0e90bef",
+        "training_status": "external_stop",
+        "model_elapsed": 160.0005,
+        "wall_elapsed": 1045.4813757110387,
+        "recognition_assessed": false
+      }
+    ],
+    "training_convergence_proved": false
+  },
+  "Classic_Ns_legacy_independent_reader": {
+    "job": "Elder-matched-ClassicNs-legacy-independent24-gallery48-20261204-r1",
+    "execution": "completed",
+    "observations": 24,
+    "figure_sets": 48,
+    "external_receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 20153,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/19/19f48792a8342a32a3b8afb7418608e8d59cf7e7f296380c131eb95ed7f4b2f8",
+      "schema_version": 2,
+      "sha256": "19f48792a8342a32a3b8afb7418608e8d59cf7e7f296380c131eb95ed7f4b2f8",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "new_Native_calls": 0,
+    "all_48_manually_reviewed": false
+  },
+  "matched_Train_execution_count": 8,
+  "matched_full_Train_observation_acceptances": 6,
+  "matched_Classic_native_history_export_errors": 2,
+  "remaining_matched_models_to_evaluate": 6,
+  "whole_plan_complete": false
+}

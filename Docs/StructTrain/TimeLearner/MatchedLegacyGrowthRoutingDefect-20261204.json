@@ -1,0 +1,85 @@
+{
+  "kind": "timelearner_concrete_legacy_growth_routing_defect",
+  "schema_version": 1,
+  "UTC": "2026-12-04T06:15:55.915897+00:00",
+  "status": "confirmed_not_fixed",
+  "topology": "Classic",
+  "normalization": "synapse_count",
+  "witness": {
+    "legacy": {
+      "revision": "58dd53fce80d2b0f83b648964877d317dc1be064bf4dbeabf91d3126559a2cc1",
+      "lengths": [
+        65,
+        57,
+        49,
+        1
+      ],
+      "synapses": [
+        16,
+        1,
+        1,
+        1
+      ],
+      "expected_final_tip_targets": 19,
+      "actual_excitation_targets": 37,
+      "extra_count": 18,
+      "missing": [],
+      "extra_examples": [
+        "$.Dendrite1_17.ExcSynapse1:Input",
+        "$.Dendrite1_25.ExcSynapse1:Input",
+        "$.Dendrite1_33.ExcSynapse1:Input",
+        "$.Dendrite1_41.ExcSynapse1:Input",
+        "$.Dendrite1_49.ExcSynapse1:Input",
+        "$.Dendrite1_57.ExcSynapse1:Input",
+        "$.Dendrite1_9.ExcSynapse1:Input",
+        "$.Dendrite2_17.ExcSynapse1:Input",
+        "$.Dendrite2_25.ExcSynapse1:Input",
+        "$.Dendrite2_33.ExcSynapse1:Input",
+        "$.Dendrite2_41.ExcSynapse1:Input",
+        "$.Dendrite2_49.ExcSynapse1:Input",
+        "$.Dendrite2_9.ExcSynapse1:Input",
+        "$.Dendrite3_17.ExcSynapse1:Input",
+        "$.Dendrite3_25.ExcSynapse1:Input",
+        "$.Dendrite3_33.ExcSynapse1:Input"
+      ]
+    },
+    "native": {
+      "revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+      "lengths": [
+        52,
+        1,
+        1,
+        1
+      ],
+      "synapses": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_final_tip_targets": 4,
+      "actual_excitation_targets": 4,
+      "extra_count": 0,
+      "missing": [],
+      "extra_examples": []
+    }
+  },
+  "source": {
+    "repository": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+    "commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+    "path": "Core/NNeuronTimeLearner.cpp",
+    "function": "RelinkDendriteSynapsesToDataset",
+    "finding": "Only proximal segment1 is detached; intermediate former tips remain generator-driven after growth."
+  },
+  "scientific_limits": [
+    "The recorded legacy classification describes its actual archived graph and must not be credited as correct nominal tip-only routing.",
+    "The single inspected native graph has4 of4 expected excitation targets; this is not universal proof for all modes.",
+    "Historical August visual observations remain observations of their original conditions; their actual graphs and defect introduction date have not been established."
+  ],
+  "next_acceptance": [
+    "Reproduce multiple tip moves using actual learner and ordinary scheduler, not a copied function.",
+    "Remove obsolete learner-owned generator input bindings at legal structural boundaries while preserving actual physical parameters and unrelated links.",
+    "Verify affected Ns/Rs and inhibition routing with separate immutable corrected runtime."
+  ],
+  "live_or_historical_models_modified": false
+}
