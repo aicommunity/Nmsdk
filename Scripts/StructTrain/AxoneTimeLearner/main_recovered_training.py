@@ -97,7 +97,7 @@ def collect(source,data,seal,analysis_path):
         h.need(file_record(payload)==dict(bytes=item['artifact']['stored_bytes'],sha256=item['artifact']['stored_sha256']),
             'recovered_physical_archive_changed')
         old_path=Path(old['native_pointer']['path']).resolve(strict=True);old_pointer=h.read(old_path)
-        proofs=common+[old_path,Path(config['primary_claim']['path']),Path(config['original_training_report']['path']),
+        proofs=common+[old_path,Path(config['original_training_report']['path']),
             Path(config['observed_identities']['path'])]
         rows.append(dict(case_id=selected,provenance_kind=KIND,original_train_root=r.PARENT,
             state=item['original_training_state'],training_complete=item['original_training_state']=='Exact',
@@ -105,6 +105,7 @@ def collect(source,data,seal,analysis_path):
             dynamic_checkpoint=False,native_case_id=r.PREFIX+selected,
             native_pointer=pointer_record(data,native_path,np),analysis_pointer=pointer_record(data,analysis_path,ap),
             original_native_pointer=pointer_record(data,old_path,old_pointer),scientific_identity=scientific_identity(current),
+            primary_claim=config['primary_claim'],
             physical_archive=dict(archive_relative=payload.relative_to(data).as_posix(),**item['artifact']),
             proof_files=[relative_record(data,p) for p in proofs]))
     validate_rows(rows)
@@ -117,6 +118,7 @@ def admit_rows(source,data,rows):
     ap=h.read(h.member(data,ANALYSIS));np=h.read(h.member(data,NATIVE));gate=h.member(data,np['attempt_relative'])
     result_path=h.member(data,ap['attempt_relative'])/'result.json'
     h.need(file_record(result_path)['sha256']==RESULT_SHA,'recovered_accepted_reader_changed')
+    physical_by_id={v['case_id']:v for v in h.read(result_path)['cases']}
     compiled=Path(r'C:\Projects\nmsdk-axone-sdks')/COMPILED[:8]
     parent,original=r.parents(compiled,data,verify=False);old_by_id={v['case_id']:v for v in original['cases']}
     common=[h.member(data,ANALYSIS),result_path,h.member(data,NATIVE),gate/'result.json',gate/'runtime.json',
@@ -124,10 +126,11 @@ def admit_rows(source,data,rows):
     for row in rows:
         old=old_by_id[row['case_id']];config=r.condition(compiled,data,parent,old)
         old_path=Path(old['native_pointer']['path']).resolve(strict=True)
-        expected=common+[old_path,Path(config['primary_claim']['path']),Path(config['original_training_report']['path']),
+        expected=common+[old_path,Path(config['original_training_report']['path']),
             Path(config['observed_identities']['path'])]
         h.need(row['proof_files']==[relative_record(data,p) for p in expected] and
-            row['original_native_pointer']==pointer_record(data,old_path,h.read(old_path)),
+            row['original_native_pointer']==pointer_record(data,old_path,h.read(old_path)) and
+            row['primary_claim']==config['primary_claim'],
             'recovered_original_evidence_does_not_match_case')
         for rec in row['proof_files']:
             h.need(file_record(h.member(data,rec['archive_relative']))=={k:rec[k] for k in ('bytes','sha256')},
@@ -141,6 +144,10 @@ def admit_rows(source,data,rows):
                     value['status']['process_closure']=='bound_windows_job_closed','recovered_original_failure_promoted')
             else:h.checked_status(value['status'],key=='native_pointer')
         physical=row['physical_archive'];path=h.member(data,physical['archive_relative'])
+        accepted=physical_by_id[row['case_id']]['artifact']
+        expected_path=gate/'native-gate/native/AxoneMainPhysicalRecovery'/row['case_id']/accepted['path']
+        h.need(physical==dict(archive_relative=expected_path.relative_to(data).as_posix(),**accepted),
+            'recovered_physical_archive_does_not_match_case')
         h.need(file_record(path)==dict(bytes=physical['stored_bytes'],sha256=physical['stored_sha256']),
             'recovered_physical_archive_changed')
         config=h.read(h.member(source,index['configurations'][row['case_id']]['workspace_path']))

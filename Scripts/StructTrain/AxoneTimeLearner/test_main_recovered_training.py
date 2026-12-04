@@ -56,7 +56,11 @@ class RecoveredTrainProvenance(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'does_not_match_case'):r.admit_rows(self.source,self.data,rows)
 
     def test_missing_original_claim_proof_is_refused(self):
-        rows=deepcopy(self.rows);rows[0]['proof_files'].pop()
+        rows=deepcopy(self.rows);rows[0]['primary_claim']=rows[1]['primary_claim']
+        with self.assertRaisesRegex(RuntimeError,'does_not_match_case'):r.admit_rows(self.source,self.data,rows)
+
+    def test_physical_archive_cannot_be_substituted(self):
+        rows=deepcopy(self.rows);rows[0]['physical_archive']=rows[1]['physical_archive']
         with self.assertRaisesRegex(RuntimeError,'does_not_match_case'):r.admit_rows(self.source,self.data,rows)
 
     def test_changed_receiver_or_training_limits_are_refused(self):
