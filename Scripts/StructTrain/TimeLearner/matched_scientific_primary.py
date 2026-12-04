@@ -114,7 +114,8 @@ def run(request):
         if n!='.git':req(not p.is_symlink(),'cold_primary_control_alias');files['controls/'+name+'/'+p.relative_to(source).as_posix()]=p
       req(subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==head,'cold_primary_control_Git_changed')
      declared_runtime_bytes=add_declared_runtimes(files,q)
-     files['producer/worker.py']=C/'worker.py';files['producer/request.json']=C/'request.json';files['producer/source-closure.json']=O/'source-closure.json';req(sum(p.stat().st_size for p in files.values())<=1024**3,'cold_primary_source_bound');bundle=create_native_bundle(files,W/'primary',dictionary_bytes=8*1024**2,deduplicate_content=True);objects={n:store_data2(W/'primary'/n,D)for n in('bundle.json','primary.tar.xz')}
+     source_limit=q.get('maximum_source_bytes',1024**3);req(type(source_limit)is int and 0<source_limit<=2*1024**3,'cold_primary_source_budget_invalid')
+     files['producer/worker.py']=C/'worker.py';files['producer/request.json']=C/'request.json';files['producer/source-closure.json']=O/'source-closure.json';req(sum(p.stat().st_size for p in files.values())<=source_limit,'cold_primary_source_bound');bundle=create_native_bundle(files,W/'primary',dictionary_bytes=8*1024**2,deduplicate_content=True);objects={n:store_data2(W/'primary'/n,D)for n in('bundle.json','primary.tar.xz')}
      for ref in objects.values():resolve(ref,AR,data_root=D)
      for R,declarations,links in checks:verify_closed_namespace(R,declarations,links);guard()
      if collection=='closed_native_regression':
