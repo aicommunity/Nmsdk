@@ -1,5 +1,8 @@
 [CmdletBinding()]
-param([string]$ControllerId='node-conduction-190-queue-02')
+param(
+ [string]$ControllerId='node-conduction-190-queue-02',
+ [ValidateSet('p1-node-b042')][string[]]$ReviewedNegativeGroup=@()
+)
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 $PSNativeCommandUseErrorActionPreference=$true
 if($ControllerId -notmatch '^node-conduction-[a-z0-9-]+$'){throw 'invalid controller namespace'}
@@ -98,9 +101,21 @@ $lastReport=[datetime]::MinValue
 while($true){
  $status=@(Invoke-Server15 'status');$accepted=@($status|Where-Object reader_complete)
  if($accepted.Count -eq 47){Write-Output 'QUEUE_COMPLETE 468 independently audited conditions';break}
- # A failed reader needs review. Continue no new work through a changed gate.
+ # Explicit review permits unrelated groups to continue, without accepting,
+ # retrying or hiding the failed group's native execution or reader.
  $negative=@($status|Where-Object reader_negative)
- if($negative.Count){throw ('negative reader requires review: '+($negative.id -join ','))}
+ $unreviewed=@($negative|Where-Object {$_.id -notin $ReviewedNegativeGroup})
+ if($unreviewed.Count){throw ('negative reader requires review: '+($unreviewed.id -join ','))}
+ foreach($reviewed in $ReviewedNegativeGroup){
+  $row=@($status|Where-Object id -eq $reviewed)
+  if($row.Count -ne 1 -or -not $row[0].native_closed -or -not $row[0].reader_negative){
+   throw 'reviewed negative group must have consolidated actual closure and a negative sealed reader'
+  }
+ }
+ if(@($status|Where-Object {-not $_.reader_complete -and $_.id -notin $ReviewedNegativeGroup}).Count -eq 0){
+  Write-Output ('QUEUE_TERMINAL_WITH_FAILURES retained='+($ReviewedNegativeGroup -join ',')+'; no failed case was retried or accepted')
+  break
+ }
  $changed=$false
  foreach($parity in @(0,1)){
   $pending=@($status|Where-Object {($_.index%2 -eq $parity) -and -not $_.native_closed}|Sort-Object index)
