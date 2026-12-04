@@ -46,7 +46,11 @@ def production_records(export,source):
     names=sorted(n for n in names if n.endswith('.py') and '/' not in n[len(PREFIX):])
     need(sorted(p.name for p in (export/PREFIX).glob('*.py'))==[Path(n).name for n in names],
         'registered_supervision_production_namespace_changed')
-    names=['Scripts/__init__.py','Scripts/StructTrain/__init__.py',*names]
+    # Scripts and StructTrain are published namespace packages. Requiring
+    # invented __init__.py blobs would reject their genuine source layout.
+    for name in ('Scripts/__init__.py','Scripts/StructTrain/__init__.py'):
+        need(not (export/name).exists() and not (source/name).exists(),
+            'registered_supervision_namespace_initializer_added')
     request=''.join(SUPERVISION+':'+n+'\n' for n in names).encode()
     batch=subprocess.check_output([GIT,'-C',str(CACHE),'cat-file','--batch'],input=request,creationflags=0x08000000)
     rows=[];position=0
