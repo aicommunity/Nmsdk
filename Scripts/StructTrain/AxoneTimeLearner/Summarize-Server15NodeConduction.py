@@ -29,7 +29,8 @@ def load(name,path):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--summary-reservation',type=Path,required=True);a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','node_p1_summary_server15')
     sys.dont_write_bytecode=True;sys.path.insert(0,str(SDK));os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record
@@ -85,8 +86,12 @@ def main():
         repeated['groups_spanning_multiple_nodes']=sum(len(v)>1 for v in pair_nodes.values())
         repeated['unequal_repeats_must_not_be_interpreted_as_independent_neural_randomness']=True
         pool=DiskCapacity(CTL/'node-conduction-primary-capacity-v1')
+        ticket=read(a.summary_reservation)
+        pool.admit(a.summary_reservation,case_id='p1_full_matrix_summary',root_commit=ROOT,
+            storage_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',minimum_bytes=256*1024**2,purpose='analysis')
+        need(ticket['attempt_id']==out.name,'node_p1_summary_own_reservation')
         with pool.transaction() as db:quantities=pool.quantities(db)
-        need(quantities['reserved_bytes']==0,'node_p1_summary_unresolved_disk_reservations')
+        need(quantities['reserved_bytes']==ticket['reserved_bytes'],'node_p1_summary_unresolved_other_disk_reservations')
         need(source_closure(SDK)==before,'node_p1_summary_sdk_changed')
         (out/'conditions.json').write_text(json.dumps(rows,indent=2)+'\n')
         (out/'cold-repeats.json').write_text(json.dumps(repeated,indent=2)+'\n')
