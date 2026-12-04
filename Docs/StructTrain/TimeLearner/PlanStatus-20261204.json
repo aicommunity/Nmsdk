@@ -1,9 +1,9 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T09:57:24.585831+00:00",
+  "UTC": "2026-12-04T10:55:46.077594+00:00",
   "local_status_date": "2026-12-04",
-  "local_status_time": "12:57 Europe/Moscow",
+  "local_status_time": "13:55 Europe/Moscow",
   "whole_plan_complete": false,
   "complete_original_stages": [
     0
@@ -1915,23 +1915,25 @@
       "actual_live_Native_Trains": 0,
       "recognition_assessed": false,
       "executed_Classic_native_roles_with_failed_history_export": 2,
-      "actual_live_frozen_evaluations": 1,
+      "actual_live_frozen_evaluations": 0,
       "new_short_export_regressions": 2,
       "new_short_regressions_scientific_Train_credit": 0,
       "accepted_full_comparison_pairs": 2,
       "current_pair": null,
       "new_scorer_corpus_tests_passed": 10,
       "accepted_full_Train_observation_roles": 6,
-      "recognition_assessed_for_models": 6,
-      "remaining_models_to_evaluate": 2,
+      "recognition_assessed_for_models": 8,
+      "remaining_models_to_evaluate": 0,
       "source_routing_defect_requires_targeted_fix": false,
       "corrected_source_scientific_Trains_running": 0,
       "corrected_source_scientific_Trains_queued": 0,
       "corrected_source_scientific_Trains_completed": 2,
       "corrected_source_scientific_Train_scientific_acceptance": false,
-      "corrected_source_models_frozen_evaluation_pending": 2,
-      "actual_live_frozen_evaluation_jobs": 2,
-      "corrected_source_models_frozen_evaluation_jobs_running": 1
+      "corrected_source_models_frozen_evaluation_pending": 1,
+      "actual_live_frozen_evaluation_jobs": 0,
+      "corrected_source_models_frozen_evaluation_jobs_running": 1,
+      "captured_snapshots_are_not_completed_training_algorithms": true,
+      "corrected_source_models_frozen_evaluation_completed": 1
     },
     {
       "work": "credit complete required scientific axes; execute confirmed gaps only",
@@ -1959,16 +1961,16 @@
   "success_does_not_require_8_of_8_or_Exact_for_each_Train": true,
   "main_user_checkout_untouched": true,
   "matched_comparison_progress_receipt": "MatchedLegacyV2ScientificProgress-20261204.json",
-  "active_plan_frozen_evaluations": 3,
+  "active_plan_frozen_evaluations": 1,
   "latest_matched_progress_receipt": "MatchedScientificStatusReadback-20261204.json",
   "native_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
-  "latest_scientific_details_verified_at": "2026-12-04T09:57:24.585831+00:00",
+  "latest_scientific_details_verified_at": "2026-12-04T10:47:47.559116+00:00",
   "new_concrete_legacy_routing_defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
   "corrected_legacy_routing_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
   "corrected_legacy_scientific_Train_launch": "CorrectedClassicLegacyTrainLaunch-20261204.json",
   "original_Classic_Rs_frozen_evaluation": "MatchedClassicRsLegacyFrozenResults-20261204.json",
   "other_work_observed": "Latest fleet sample: no recognized build on Win14/Win8; Windows8 frozen SDK native12 acceptance independently located; generic additional evaluation executable not built there yet.",
-  "latest_readback_local_time": "11:54 Europe/Moscow",
+  "latest_readback_local_time": "13:55 Europe/Moscow",
   "original_Classic_Rs_independent_primary_reader": "MatchedClassicRsLegacyIndependentReader-20261204.json",
   "corrected_Classic_Ns_completed_Train_actual_graph": "CorrectedClassicNsTrainIntermediate-20261204.json",
   "original_Classic_Rs_native_frozen_evaluation_launch": "MatchedClassicRsNativeFrozenLaunch-20261204.json",
@@ -1980,7 +1982,7 @@
     "scope": "actual completed corrected Ns final model only; not all modes"
   },
   "initial_snapshot_UTC": "2026-12-04T06:15:55.915897+00:00",
-  "active_plan_frozen_evaluation_jobs": 3,
+  "active_plan_frozen_evaluation_jobs": 1,
   "latest_Classic_Rs_native_frozen_result": "MatchedClassicRsNativeFrozenResults-20261204.json",
   "latest_Branch_Ns_native_frozen_result": "MatchedBranchNsNativeFrozenResults-20261204.json",
   "corrected_legacy_Train_pair_closed": "CorrectedClassicLegacyTrainClosed-20261204.json",
@@ -1989,8 +1991,14 @@
   "latest_Branch_Rs_native_frozen_result": "MatchedBranchRsNativeFrozenResults-20261204.json",
   "growth_routing_primary_independent_acceptance": "GrowthRoutingPrimaryIndependentAccepted-20261204.json",
   "current_other_owned_jobs": {
-    "original_ClassicRs_native_archive": "MatchedClassicRsNativePrimaryLaunch-20261204.json",
+    "original_ClassicRs_native_archive": "closed_published",
+    "original_ClassicRs_native_independent_reader": "closed_24_observations_48_figure_sets_visual_QA_pending",
     "growth_primary_reader": "closed_accepted",
-    "corrected_ClassicRs_frozen_Test": "prepared_not_started"
-  }
+    "corrected_ClassicNs_frozen_Test": "closed_1TP_3FP_4TN",
+    "corrected_ClassicRs_frozen_Test": "baseline_Native_running"
+  },
+  "matched_eight_snapshot_summary": "MatchedEightPhysicalSnapshotResults-20261204.json",
+  "latest_corrected_Classic_Ns_frozen_result": "CorrectedClassicNsFrozenResults-20261204.json",
+  "corrected_Classic_Rs_frozen_launch": "CorrectedClassicRsFrozenLaunch-20261204.json",
+  "original_Classic_Rs_native_independent_reader": "ClassicRsNativeIndependentReaderClosed-20261204.json"
 }
