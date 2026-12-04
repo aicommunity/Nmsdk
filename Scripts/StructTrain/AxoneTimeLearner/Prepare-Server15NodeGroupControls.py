@@ -49,7 +49,7 @@ def main():
     # This list is fixed independently of the unexecuted helper module.
     names=('Run-AxoneNodeGroupControl.py','Run-AxoneNodeGroupSlot.py','node_group_control.py','node_archive_drive.py',
         'windows_group_coordinator.py','windows_group_reservation.py','windows_owned_worker.py','Run-AxoneMetadataWorker.py',
-        'Launch-AxoneNodeGroupControl.ps1','test_node_group_control.py','Seal-Server15Attempt.py')
+        'Launch-AxoneNodeGroupControl.ps1','test_node_group_control.py','Seal-Server15Attempt.py','Finalize-Server15NodeGroupControls.py')
     records={}
     for name in names:
         raw=git(cache,'show',a.producer_root+':'+SCRIPTS+name);(source/name).write_bytes(raw)
