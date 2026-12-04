@@ -1,0 +1,104 @@
+{
+  "kind": "timelearner_script_migration400_server_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-03T06:26:27.871206+00:00",
+  "worker": "user@10.245.1.4 via user@10.245.1.12",
+  "target_root": "cb1e6e8118310d38a340e7744692396874d7fd76",
+  "actual_terminal": {
+    "execution": "completed",
+    "source_records_verified": 400,
+    "retired_records": 396,
+    "moved_records": 4,
+    "tests": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration400-production-cli-20261203/tests.json",
+      "sha256": "7bb5d5810df8c56a3b97babddbb2aaef1d90829f9b9c52c91eecce609f132b95",
+      "size": 189
+    },
+    "positive": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration400-production-cli-20261203/cli/migration-cli-400/positive.json",
+      "sha256": "9b44e32e3142ab1beb68d8c109e25461d3fd3b44c4bb8c3a1e99469705f4a99a",
+      "size": 224644
+    },
+    "negative": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration400-production-cli-20261203/cli/migration-cli-400/restored-path-negative.json",
+      "sha256": "0e2f52a507ac6c4342db1e0df62de599d5ed055aaa242bb331f1813866bb3d55",
+      "size": 236
+    },
+    "proof": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration400-production-cli-20261203/cli/migration-cli-400/result.json",
+      "sha256": "9c702e851497e543ca883d4ca9c962c924ead3d6611adfbac3b7658756fa356e",
+      "size": 433
+    },
+    "process_result": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration400-production-cli-20261203/process/result.json",
+      "sha256": "0db810fd77547493327861c02a6f16d7955d4e965300077cea4eb52a7da1755b",
+      "size": 1967
+    },
+    "source_root": "cb1e6e8118310d38a340e7744692396874d7fd76",
+    "git_metadata_unchanged": true,
+    "archived_scripts_materialized_or_executed": false,
+    "source_record_set_sha256": "53010ba3d0d9d8e3848f8de17b8a77736ff0af26ef649f0a14334af26753e80a",
+    "whole_migration_attested": false,
+    "new_model_execution": false,
+    "scientific_verdict": null
+  },
+  "tests": {
+    "testsRun": 1,
+    "expected_tests": 1,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "source_records_expected": 400,
+    "historical_scripts_executed": false,
+    "new_Native_calls": 0
+  },
+  "main_unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+  "archive_catalogue": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 2,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+    "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+    "bytes": 3535,
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "archive_verification_from_M40": {
+    "all_objects_byte_verified_from_M40": true,
+    "objects": {
+      "catalogue": {
+        "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "bytes": 3535
+      },
+      "bundle.json": {
+        "sha256": "273a454c8577dc332a3aaaa2bc5cf760ec36386933a628fd9788551b6cd81555",
+        "bytes": 8187
+      },
+      "primary.tar.xz": {
+        "sha256": "76b0ddbe676fbe269c5c5753dbeebb98e02ff72e12085a8950d391aad5220344",
+        "bytes": 24399464
+      }
+    },
+    "catalogue": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 2,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+      "bytes": 3535,
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "members": 50,
+    "expanded_bytes": 33438628,
+    "source_control_commit": "f31cabb2e6a39a29f0a6bdc7b359b6513e844a17"
+  },
+  "gate_scope": "All400 source blobs/bytes and current absence; real production history CLI; restored-only-one-path negative; Git metadata unchanged. Source-only guarantee, not full stage9 or runtime equivalence.",
+  "whole_stage9_complete": false,
+  "new_Native_model_runs": 0,
+  "scientific_verdict": null
+}
