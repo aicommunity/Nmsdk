@@ -82,6 +82,7 @@ def run(request):
      req(type(catalogue_name)is str and catalogue_name.startswith('experiments/') and catalogue_name.endswith('.json') and str(PurePosixPath(catalogue_name))==catalogue_name and '..'not in PurePosixPath(catalogue_name).parts and '\\'not in catalogue_name,'matched_primary_catalogue_name')
      req(AR.stat().st_dev==B.stat().st_dev or q.get('archive_registry'),'matched_primary_separate_archive_volume_requires_reservation');req(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cold_primary_worker_changed');_data_root(D);before=_source_snapshot(A,q['actor_commit']);roots={k:Path(v)for k,v in q['roots'].items()}
      collection=q.get('collection_kind','matched_physical_evaluation');req(collection in ('matched_physical_evaluation','closed_native_regression'),'primary_collection_kind')
+     history_contract=q.get('training_history_contract','historical_classic_export_failure');req(history_contract in ('historical_classic_export_failure','bytes_only'),'primary_training_history_contract')
      if collection=='closed_native_regression':
       gate=regression_assessments(q,roots)
      else:
@@ -125,6 +126,8 @@ def run(request):
       cat=dict(kind='timelearner_closed_native_regression_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],regression=gate,manifest_declared_runtime_bytes_included=True,full_process_loaded_library_closure_attested=False,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None)
      else:
       cat=dict(kind='timelearner_matched_full_physical_model_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],evaluation=gate,source_training_scope=q['source_training_scope'],runtime_archives_included=True,full_native_Classic_history_available=False,original_export_failure_retained=True,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None)
+      if history_contract=='bytes_only':
+       del cat['full_native_Classic_history_available'];del cat['original_export_failure_retained'];cat['training_history_audited']=False
      write('catalogue.json',cat);req((O/'catalogue.json').stat().st_size<=1024**2,'matched_primary_catalogue_byte_bound');ref=store(O/'catalogue.json',AR);named=AR/catalogue_name;named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity=('valid_complete_closed_native_regression_primary' if collection=='closed_native_regression' else 'valid_complete_matched_physical_primary'),catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
     except BaseException as e:
      write('failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),no_automatic_retry=True,new_Train=False));raise
