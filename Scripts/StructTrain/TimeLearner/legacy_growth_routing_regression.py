@@ -158,6 +158,11 @@ def run(request):
                     require(expected_inhibitory==actual_inhibitory==set(v['inhibitory_expected'])==set(v['inhibitory_actual']),
                             'legacy_growth_inhibitory_witness_graph_disagrees')
                     witness.update(inhibitory_expected=sorted(expected_inhibitory),inhibitory_actual=sorted(actual_inhibitory))
+                elif 'inhibitory_actual' in v:
+                    require(not v['inhibitory_actual'] and not v['inhibitory_expected'] and
+                            not any(x.get('kind')=='stimulus_port' and x.get('source')=='burst' and
+                                    '.InhSynapse' in x.get('target','') for x in identity['model']['bindings']),
+                            'legacy_growth_off_inhibitory_witness')
                 witnesses.append(witness)
             require(witnesses, 'legacy_growth_no_actual_witnesses')
             if q['expect_old_defect']:
@@ -168,7 +173,7 @@ def run(request):
             else:
                 require(all((not v['extra'] and (not v['missing']) for v in witnesses)) and (primary / 'result.json').is_file(), 'legacy_growth_corrected_observation_not_complete')
                 result = json.loads((primary / 'result.json').read_bytes())
-                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] == (3 if inhibition_case else 2) and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
+                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] in ((3,) if inhibition_case else (2,3)) and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
                 if inhibition_case:
                     next_segment,segment_ei,delta=INHIBITION_CASES[inhibition_case]
                     excursions=result['inhibitory_output_excursions']
@@ -176,6 +181,10 @@ def run(request):
                             result['segment_ei'] is segment_ei and result['segment_ei_delta']==delta and
                             type(excursions) is dict and excursions and all(type(v) in (int,float) and
                             math.isfinite(v) and v>1e-12 for v in excursions.values()), 'legacy_growth_inhibitory_response_scope')
+                elif result['schema_version']==3:
+                    require(result['inhibition_case']=='Off' and result['next_segment_inhibition'] is False and
+                            result['segment_ei'] is False and result['segment_ei_delta']==1 and
+                            result['inhibitory_output_excursions']=={}, 'legacy_growth_off_result_scope')
                 onsets=result['following_burst_onsets'];moved=result['second_tip_move_model_time'];end=result['final_model_time']
                 require(type(onsets) is list and len(onsets)==4 and all(type(v) in (int,float) and math.isfinite(v) for v in [moved,end,*onsets]) and result['following_burst_observed'] is True and moved<onsets[0] and end>=onsets[-1]+.5 and all(abs(onsets[i]-onsets[i-1]-[.08,.16,.24][i-1])<=.0005+1e-12 for i in range(1,4)), 'legacy_growth_real_following_burst_incomplete')
             row=dict(normalization=mode, witnesses=witnesses)
