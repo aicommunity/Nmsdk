@@ -1887,7 +1887,7 @@
     "independent_reader_complete": true,
     "independent_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json"
   },
-  "fleet_verified_at": "2026-12-04T08:20:14.527251+00:00",
+  "fleet_verified_at": "2026-12-04T08:45:39.125190+00:00",
   "all_six_hosts_reachable": true,
   "active_plan_Native_Trains": 1,
   "active_plan_builds": 0,
@@ -1913,7 +1913,7 @@
       "actual_live_Native_Trains": 0,
       "recognition_assessed": false,
       "executed_Classic_native_roles_with_failed_history_export": 2,
-      "actual_live_frozen_evaluations": 0,
+      "actual_live_frozen_evaluations": 1,
       "new_short_export_regressions": 2,
       "new_short_regressions_scientific_Train_credit": 0,
       "accepted_full_comparison_pairs": 2,
@@ -1924,7 +1924,10 @@
       "remaining_models_to_evaluate": 5,
       "source_routing_defect_requires_targeted_fix": false,
       "corrected_source_scientific_Trains_running": 1,
-      "corrected_source_scientific_Trains_queued": 1
+      "corrected_source_scientific_Trains_queued": 0,
+      "corrected_source_scientific_Trains_completed": 1,
+      "corrected_source_scientific_Train_scientific_acceptance": false,
+      "corrected_source_models_frozen_evaluation_pending": 2
     },
     {
       "work": "credit complete required scientific axes; execute confirmed gaps only",
@@ -1952,13 +1955,24 @@
   "success_does_not_require_8_of_8_or_Exact_for_each_Train": true,
   "main_user_checkout_untouched": true,
   "matched_comparison_progress_receipt": "MatchedLegacyV2ScientificProgress-20261204.json",
-  "active_plan_frozen_evaluations": 0,
+  "active_plan_frozen_evaluations": 1,
   "latest_matched_progress_receipt": "MatchedScientificStatusReadback-20261204.json",
   "native_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
-  "latest_scientific_details_verified_at": "2026-12-04T08:22:32.953478+00:00",
+  "latest_scientific_details_verified_at": "2026-12-04T08:54:41.098987+00:00",
   "new_concrete_legacy_routing_defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
   "corrected_legacy_routing_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
   "corrected_legacy_scientific_Train_launch": "CorrectedClassicLegacyTrainLaunch-20261204.json",
   "original_Classic_Rs_frozen_evaluation": "MatchedClassicRsLegacyFrozenResults-20261204.json",
-  "other_work_observed": "Win14 has a build not attributed to this plan; do not modify it."
+  "other_work_observed": "Latest fleet sample: no recognized build on Win14/Win8; Windows8 frozen SDK native12 acceptance independently located; generic additional evaluation executable not built there yet.",
+  "latest_readback_local_time": "11:54 Europe/Moscow",
+  "original_Classic_Rs_independent_primary_reader": "MatchedClassicRsLegacyIndependentReader-20261204.json",
+  "corrected_Classic_Ns_completed_Train_actual_graph": "CorrectedClassicNsTrainIntermediate-20261204.json",
+  "original_Classic_Rs_native_frozen_evaluation_launch": "MatchedClassicRsNativeFrozenLaunch-20261204.json",
+  "pending_graph_verified_corrected_Ns_Exc_targets": {
+    "actual": 61,
+    "expected": 61,
+    "extra": 0,
+    "missing": 0,
+    "scope": "actual completed corrected Ns final model only; not all modes"
+  }
 }

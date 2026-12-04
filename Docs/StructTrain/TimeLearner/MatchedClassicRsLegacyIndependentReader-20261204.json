@@ -1,0 +1,157 @@
+{
+  "kind": "timelearner_matched_ClassicRs_legacy_independent_primary_reader",
+  "schema_version": 1,
+  "UTC": "2026-12-04T08:51:29.539448+00:00",
+  "job": "Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1",
+  "control": {
+    "control_commit": "4e4d63ede838f863b5cf7cce6091f050a5a315dc",
+    "request_sha256": "34d416f7553ce1fa8bee7f7d0bb516dc42c28c36b761a733de02007c7f4dbd68",
+    "unit": "tl-Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1",
+    "state": "MainPID=905579\nActiveState=active\nSubState=running\nInvocationID=5d8dc09c47fa41549554d61b673af984\n"
+  },
+  "archive_publication": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 27585,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/0e/0e909a3941398d9e48b7ba0e0a91202261db13fcf21fe7406eb8b76c65737793",
+      "schema_version": 1,
+      "sha256": "0e909a3941398d9e48b7ba0e0a91202261db13fcf21fe7406eb8b76c65737793"
+    },
+    "compressed_bytes": 38632100,
+    "execution": "completed",
+    "expanded_bytes": 477411285,
+    "independent_restoration_complete": false,
+    "members": 322,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/Jump12-matched-ClassicRs-legacy-complete-primary-20261204.json",
+      "sha256": "0e909a3941398d9e48b7ba0e0a91202261db13fcf21fe7406eb8b76c65737793",
+      "size": 27585
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 59222,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/c2/c2f91354c9c6074bca0d08cc39c9afd98b60b7fa66a41e88cb3c36482ae78d7b",
+        "schema_version": 2,
+        "sha256": "c2f91354c9c6074bca0d08cc39c9afd98b60b7fa66a41e88cb3c36482ae78d7b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 38632100,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/a2/a2a942a0efe64992e79b01ae477c0eb2f1e9f58c8214912d829e07a05a69f360",
+        "schema_version": 2,
+        "sha256": "a2a942a0efe64992e79b01ae477c0eb2f1e9f58c8214912d829e07a05a69f360",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_matched_physical_primary"
+  },
+  "independent_reader": {
+    "execution": "completed",
+    "figures": 48,
+    "new_Native_calls": 0,
+    "observations": 24,
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 20624,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/f7/f7318d85fe3bf901ec88c46427d7e7f0b1f6044d076c2d1e7a12c033fec9e02d",
+      "schema_version": 2,
+      "sha256": "f7318d85fe3bf901ec88c46427d7e7f0b1f6044d076c2d1e7a12c033fec9e02d",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "complete_independent_primary_reader_and_figures",
+    "visually_reviewed": false
+  },
+  "accepted": {
+    "all322_original_primary_files_restored": true,
+    "expanded_bytes": 477411285,
+    "complete_observations": 24,
+    "metric_equality_checked_per_phase": true,
+    "figure_sets": 48,
+    "cache_verified_by_two_full_portable_inventories": true,
+    "selected_visual_qa": [
+      {
+        "path": "cache/timelearner/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1/soma/test-phasea-row-0-positive-full.png",
+        "bytes": 194000,
+        "sha256": "248d5d94ee434033d21d14875f994fee3aed72287e4368cbe5138a0993da6de3",
+        "width": 1371,
+        "height": 1665,
+        "reviewed": true
+      },
+      {
+        "path": "cache/timelearner/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1/lt/test-phasea-row-0.png",
+        "bytes": 109291,
+        "sha256": "c639d7c8da692088dac2e2085b381356abef5580d3806ffe2e30133801a260a1",
+        "width": 1377,
+        "height": 697,
+        "reviewed": true
+      },
+      {
+        "path": "cache/timelearner/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1/lt/test-phasea-row-1.png",
+        "bytes": 110248,
+        "sha256": "d3688fa9d85e764ba6b36acc14606bcba750e1023f1e38715c772c42335c6e49",
+        "width": 1396,
+        "height": 697,
+        "reviewed": true
+      },
+      {
+        "path": "cache/timelearner/Elder-matched-ClassicRs-legacy-independent24-gallery48-20261204-r1/lt/test-phasea-row-3.png",
+        "bytes": 96289,
+        "sha256": "6d54cdb81148f3d1bc6df8833c9d460172784da7b41066efc0faffbdb78b16cf",
+        "width": 1377,
+        "height": 697,
+        "reviewed": true
+      }
+    ],
+    "all48_manually_reviewed": false
+  },
+  "interpretation": {
+    "Test_counts": {
+      "TP": 1,
+      "FP": 4,
+      "FN": 0,
+      "TN": 3
+    },
+    "target_spike_lag_from_last_input_seconds": -0.052,
+    "early_output_explicitly_labelled": true,
+    "nominal_tip_only_routing_valid": false,
+    "actual_excitation_targets": 18,
+    "expected_excitation_targets": 4,
+    "scientific_scope": "Diagnostic actual preserved graph; not acceptance of intended tip-only topology or convergence",
+    "protocol": "historical_same_matrix",
+    "independent_holdout": false
+  },
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "heavy_artifacts_committed": false,
+  "local_derived_duplicate_retirement": {
+    "kind": "verified_derived_local_cache_duplicate_retirement",
+    "job": "Elder-matched-ClassicNs-legacy-independent24-gallery48-20261204-r1",
+    "removed": "/home/user/TimeLearnerCadenceOutputs/Elder-matched-ClassicNs-legacy-independent24-gallery48-20261204-r1",
+    "retained": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-matched-ClassicNs-legacy-independent24-gallery48-20261204-r1",
+    "files": 269,
+    "bytes": 66235384,
+    "full_bytes_equal_before": true,
+    "retained_full_inventory_equal_after": true,
+    "source_primary_untouched": true,
+    "free_before": 1868275712,
+    "free_after": 1935126528
+  }
+}

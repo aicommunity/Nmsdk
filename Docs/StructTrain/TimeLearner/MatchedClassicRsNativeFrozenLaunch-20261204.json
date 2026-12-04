@@ -1,0 +1,85 @@
+{
+  "kind": "timelearner_matched_ClassicRs_native_frozen_evaluation_launch",
+  "schema_version": 1,
+  "UTC": "2026-12-04T08:54:41.098987+00:00",
+  "job": "Jump12-matched-ClassicRs-native-frozen8-20261204-r1",
+  "launch": {
+    "control_commit": "1cd4a455892b65257e38227d1014a23ff79221f2",
+    "request_sha256": "9edd3a462cbeee24e56615f78afa3d2217bf18a4955ededf6b8b9440217ab053",
+    "unit": "tl-Jump12-matched-ClassicRs-native-frozen8-20261204-r1",
+    "state": "MainPID=257570\nActiveState=active\nSubState=running\nInvocationID=5645bf975dd940838fa7790c094813ca\n"
+  },
+  "source_model_revision": "d7ccfd18d435fe18b5a71fa358c099ee0b6b57098e898c6fddef902232b02e08",
+  "source": {
+    "model_archive": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsNative/native/matched-training/Classic-Rs/native/physical-model-archive.json",
+      "sha256": "7e2fc1deff9287fe7761f9189e2174c2aefa4c1b561b408b39b015bd70fb416c",
+      "size": 3133595
+    },
+    "dataset": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsNative/native/matched-training/Classic-Rs/native/dataset-snapshot.json",
+      "sha256": "66877dc739a87754456dd434ed791e056c9cb2b09f9dcee6f2cfe597f5c5caa5",
+      "size": 17202
+    },
+    "configuration": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsNative/native/matched-training/Classic-Rs/native/configuration.json",
+      "sha256": "75ff124ed39fbc3c511b68e69de2be8e9cea6d13d71868ef6351e7cf8ad5198c",
+      "size": 8027
+    },
+    "raw_final_state": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-matched-ClassicRs-legacy-native-Train-20261204-r4/ClassicRsNative/native/matched-training/Classic-Rs/native/raw-final-state.json",
+      "sha256": "62d2cd146a5f175bf7b1704a69067ad18416cb55d3c1968a83a44a2b9e5be6cc",
+      "size": 563
+    }
+  },
+  "runtime_manifest": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-matched-scientific-two-fixtures-build-20261204-r3/test-runtime.json",
+    "sha256": "234fca20dab3840f1a02790b12dfe6b005a02c1a8909b82cb02849d391518ab9",
+    "size": 13941
+  },
+  "evaluation_fixture_Git": {
+    "blob": "5c16d832febf14a77fae97f6b62b16176384e128",
+    "commit": "485c2ee51047cc7fc4931d96ce7c1eb20835f9a1",
+    "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedPhysicalEvaluation.cpp",
+    "repository": "https://github.com/aicommunity/Nmsdk.git",
+    "sha256": "6b43f1fede67b768ee2b395967fd4fb70b8d6545898b5bfd19f13b79e336e2cc"
+  },
+  "controller_Git": {
+    "commit": "afd560d3b8d2dc5e9e09fbde4f50861e6581750a",
+    "path": "Scripts/StructTrain/TimeLearner/matched_physical_evaluation_scientific.py",
+    "blob": "b26dff6fce3868d5d0873e9b149f9af272b5953c"
+  },
+  "purpose": "Evaluate retained Classic Rs native-service physical model with baseline8, real threshold confirmation8 and separate frozen Test8. No new Train, no model repair and no inferred convergence; initial missing native Train history remains explicitly unaccepted. Graph readback is required separately for interpretation.",
+  "declared_trials": 8,
+  "declared_phases": [
+    "baseline",
+    "confirmation_if_candidate",
+    "Test"
+  ],
+  "protocol": "historical_same_matrix",
+  "independent_holdout": false,
+  "training_certificate_transferred": false,
+  "source_missing_native_Train_history_retained": true,
+  "actual_baseline_kernel": {
+    "Type": "exec",
+    "Restart": "no",
+    "RemainAfterExit": "yes",
+    "MainPID": "257901",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f4fcfd8e-92ea-4d0b-9add-8d9795621568.service",
+    "MemoryMax": "4294967296",
+    "TasksMax": "64",
+    "KillMode": "control-group",
+    "Description": "TimeLearner contained attempt f4fcfd8e-92ea-4d0b-9add-8d9795621568",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "7cf6f3a894f443f19c4c0e739384357f"
+  },
+  "actual_baseline_observations": 4,
+  "execution": "running_baseline",
+  "new_Train": false,
+  "scientific_verdict": null
+}
