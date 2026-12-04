@@ -13,6 +13,67 @@ import time
 import traceback
 
 
+def archived_DATA4_training_source(restored, producer, evaluation):
+    """Rebind original source roles to restored members, retaining old paths."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+    from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    names = ('physical_DATA', 'training_job', 'training_execution', 'training_process', 'training_audit')
+    require(set(evaluation['source']) == set(names), 'matched_reader_DATA4_source_roles')
+    originals = {k: PurePosixPath(evaluation['source'][k]['path']) for k in names}
+    train_root = PurePosixPath(producer['roots']['original-training-output'])
+    control_root = PurePosixPath(producer['base'])/'requests'
+    paths = {}
+    for key in names:
+        root = control_root if key == 'training_audit' else train_root
+        prefix = 'controls' if key == 'training_audit' else 'original-training-output'
+        relative = originals[key].relative_to(root)
+        require(not relative.is_absolute() and '..' not in relative.parts, 'matched_reader_DATA4_source_path')
+        path = restored/prefix/relative; record = file_record(path); expected = evaluation['source'][key]
+        require((record['size'], record['sha256']) == (expected['size'], expected['sha256']),
+                'matched_reader_DATA4_original_source_bytes:'+key)
+        paths[key] = path
+    data, job, execution, process, reader = (load(paths[k]) for k in names)
+    physical = audit_physical_model_data(data, frozen=False)
+    require(data['schema_version'] == 4 and
+            data['source_boundary']['kind'] == 'timelearner_closed_physical_snapshot' and
+            job['sha256'] == digest({k:v for k,v in job.items() if k != 'sha256'}) and
+            execution['sha256'] == digest({k:v for k,v in execution.items() if k != 'sha256'}) and
+            execution['job_sha256'] == job['sha256'] and execution['execution'] == 'completed' and
+            process['execution'] == 'completed' and process['all_processes_closed'] is True and
+            process['runtime_provenance'] == 'loaded_files_captured', 'matched_reader_DATA4_source_scope')
+    require(reader['kind'] == 'timelearner_closed_training_audit_result' and reader['schema_version'] == 2 and
+            reader['execution'] == 'completed' and reader['source_and_primary_unchanged'] is True and
+            reader['new_Train'] is False and reader['new_Native_calls'] == 0 and
+            PurePosixPath(reader['source_case']) == originals['physical_DATA'].parent.parent and
+            reader['execution_file_sha256'] == evaluation['source']['training_execution']['sha256'],
+            'matched_reader_DATA4_prior_full_reader_binding')
+    audit = reader['production_audit']
+    require(audit['training_outcome'] == execution['training_outcome'] and
+            audit['completed_boundary'] == execution['completed_boundary'] and
+            audit['training_audit']['model_revision'] == execution['model_revision'] ==
+                data['model_revision'] == evaluation['source_model_revision'] and
+            data['configuration'] == job['configuration'], 'matched_reader_DATA4_model_or_history_changed')
+    for key, name in [('physical_DATA', originals['physical_DATA'].name), ('package', execution['package_path'])]:
+        artifacts = [r for r in execution['artifacts'] if r['path'] == name]
+        require(len(artifacts) == 1, 'matched_reader_DATA4_native_artifact_missing')
+        path = paths['training_execution'].parent/name
+        require(path.parent == paths['training_execution'].parent, 'matched_reader_DATA4_native_artifact_path')
+        record = file_record(path)
+        require((record['size'], record['sha256']) == (artifacts[0]['bytes'], artifacts[0]['sha256']),
+                'matched_reader_DATA4_native_artifact_bytes:'+key)
+        if key == 'package':
+            require(record['sha256'] == reader['package_file_sha256'], 'matched_reader_DATA4_package_reader_mismatch')
+    return dict(role='native_service', source_layout='native_physical_DATA4',
+        source_model_revision=data['model_revision'], physical_audit=physical,
+        model_archive_member=paths['physical_DATA'].relative_to(restored).as_posix(),
+        original_training_outcome=execution['training_outcome'], completed_boundary=execution['completed_boundary'],
+        source_Train_repeated=False, original_process_ownership_reattested=False,
+        prior_full_training_reader_bytes_bound=True, full_training_audit_recomputed_here=False,
+        training_certificate_transferred=False)
+
+
 def archived_training_source(restored, catalogue):
     """Resolve the actual Train role through archived evaluation controls.
 
@@ -34,6 +95,8 @@ def archived_training_source(restored, catalogue):
             candidates.append(value)
     require(len(candidates) == 1, 'matched_reader_evaluation_control_ambiguous')
     evaluation = candidates[0]
+    if evaluation.get('source_layout') == 'native_physical_DATA4':
+        return archived_DATA4_training_source(restored, producer, evaluation)
     origin = evaluation['source']['model_archive']
     relative = PurePosixPath(origin['path']).relative_to(PurePosixPath(producer['roots']['training-output']))
     require(relative.is_absolute() is False and '..' not in relative.parts, 'matched_reader_source_path')
@@ -97,7 +160,7 @@ def run(request):
         require(shutil.disk_usage(B).free >= int(1.5*1024**3)+256*1024**2, 'matched_reader_local_admission')
         _data_root(D); before = _source_snapshot(A, q['actor_commit'])
         pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
-        disk = Reservations.open_existing(B/'resource-reservations-disk2tb.sqlite3')
+        disk = Reservations.open_existing(q.get('data_registry', B/'resource-reservations-disk2tb.sqlite3'))
         lease = pool.reserve(q['job_id'], coalesce_resource_requests([dict(path=str(p), access=a) for p, a in
             [(A, 'read'), (C, 'read'), (AR, 'read'), (D/'archive', 'read'), (O, 'write'), (L, 'write')]]),
             ttl_seconds=1200, demands=dict(slots=1, memory_bytes=2*1024**3, disk_bytes=256*1024**2))
@@ -132,8 +195,11 @@ def run(request):
             actual = score_physical_archive_evaluation(spec, recorded, package)
             require(actual == catalogue['evaluation']['phases'][phase]['metrics'], 'matched_reader_metric_mismatch:'+phase)
             model = package['configuration']['model']
+            nodes = package['neuron']['graph']['identity']['model']['nodes']
+            has_LT = any(n['path'] == '$.LTMembrane' for n in nodes)
             require(type(model['branch']) is bool and model['normalization'] in ('N0', 'N1') and
-                    package['neuron']['graph']['identity']['model']['nodes'][0]['parameters']['LTMembraneClassName']['data']['value'] == '',
+                    has_LT == q.get('expected_additional_LT', False) and
+                    bool(nodes[0]['parameters']['LTMembraneClassName']['data']['value']) == has_LT,
                     'matched_reader_figure_physics_label')
             normalization = {'N0':'Ns', 'N1':'Rs'}[model['normalization']]
             topology = 'Branch' if model['branch'] else 'Classic'
@@ -144,7 +210,9 @@ def run(request):
                 name = phase.lower()+'-'+trial['sample_id']+'.json'; original = root/trial['observation']; shutil.copyfile(original, observations/name)
                 record = file_record(observations/name); require(record['sha256'] == file_record(original)['sha256'], 'matched_reader_observation_copy_changed')
                 rows.append(dict(id=phase.lower()+'-'+trial['sample_id'], case_id=phase_case,
-                    title=topology+' · '+normalization+' · '+role_title+' · '+phase+'\n'+physical_trial_title(observation),
+                    title=topology+' · '+normalization+' · '+role_title+
+                        (' · '+q['physical_profile_label'] if q.get('physical_profile_label') else '')+
+                        ' · '+phase+'\n'+physical_trial_title(observation),
                     response=by_id[trial['trial_id']]['classification'], trial_id=trial['trial_id'], sample_id=trial['sample_id'],
                     reset_policy=trial['reset_policy'], model_revision=package['model_revision'], primary=objects['primary.tar.xz'],
                     archive_member_path=original.relative_to(restored).as_posix(),
@@ -158,14 +226,16 @@ def run(request):
             require(not value['links'][path.name], 'matched_reader_unexpected_report_alias')
             return {name:dict(bytes=record['bytes'], sha256=record['sha256'])
                     for name, record in value['regular'][path.name].items()}
-        local = portable_inventory(L); shutil.copytree(L, cache)
-        def cache_inventory(): return portable_inventory(cache)
-        require(cache_inventory() == local and cache_inventory() == local, 'matched_reader_report_cache_copy_changed')
+        local = portable_inventory(L)
+        from Scripts.StructTrain.TimeLearner.report_cache import publish
+        cache_receipt = publish(L, cache, D, entries=list(local),
+            indexes=[name for name in local if name.endswith('index.html')], maximum_bytes=224*1024**2)
         require(_source_snapshot(A, q['actor_commit']) == before, 'matched_reader_actor_changed')
         receipt = dict(kind='timelearner_matched_primary_independent_reader_and_figures', schema_version=1,
             catalogue=q['catalogue'], bundle_members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
             all_primary_bytes_restored=True, metrics_recomputed_equal=True, metrics=metrics, observations=len(rows),
             figure_sets=len(soma['figures'])+len(lt['figures']), cache=str(cache), cache_files=len(local),
+            cache_receipt=cache_receipt, report_local_link_closure_checked=True,
             source_training_evidence_checked=False, training_role_and_physical_source_bound=training_source,
             visually_reviewed=False, new_Native_calls=0, new_Train=False, scientific_verdict=None)
         write('receipt.json', receipt); ref = store_data2(O/'receipt.json', D)
