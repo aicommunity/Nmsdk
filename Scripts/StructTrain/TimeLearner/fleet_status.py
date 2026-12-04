@@ -22,6 +22,12 @@ WORKERS = (
     ('Worker4', '10.245.1.4', 'linux', 'python3', '/home/user/Nmsdk-experiments', 16),
 )
 
+# User allocation04.12.2026: Windows8/14 belong to another study. Keep their
+# read-only inventory endpoints for retained data, but never default them into
+# the compute fleet or its scheduling priority.
+COMPUTE_WORKER_NAMES = ('Elder', 'M40', 'Jump12', 'Worker4')
+ARCHIVE_ONLY_WORKER_NAMES = ('Win14', 'Win8')
+
 # This standard-library probe writes neither the SDK nor remote metadata.
 PROBE = r'''
 from pathlib import Path
@@ -161,12 +167,14 @@ def main(argv=None):
     parser.add_argument('--workers', nargs='+', choices=[w[0] for w in WORKERS])
     parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
-    selected = [w for w in WORKERS if args.workers is None or w[0] in args.workers]
+    selected_names = COMPUTE_WORKER_NAMES if args.workers is None else args.workers
+    selected = [w for w in WORKERS if w[0] in selected_names]
     with ThreadPoolExecutor(max_workers=len(selected)) as executor:
         rows = list(executor.map(collect, selected))
     report = dict(kind='timelearner_fleet_load', schema_version=1,
                   UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                  workers=rows, priority_order=[w[0] for w in WORKERS],
+                  workers=rows, priority_order=list(COMPUTE_WORKER_NAMES),
+                  archive_only_workers=list(ARCHIVE_ONLY_WORKER_NAMES),
                   starts_or_stops_jobs=False, scientific_verdict=None)
     if args.output:
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2,
