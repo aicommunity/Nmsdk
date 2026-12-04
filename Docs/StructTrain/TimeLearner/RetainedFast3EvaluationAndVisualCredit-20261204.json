@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_retained_Fast3_evaluation_and_selected_visual_credit",
   "schema_version": 1,
-  "UTC": "2026-12-04T17:01:54.374332+00:00",
+  "UTC": "2026-12-04T17:23:19.746430+00:00",
   "original_independent_reader": {
     "file": "RetainedFast3OriginalIndependentReader-20261204.json",
     "bytes": 48736,
@@ -375,10 +375,102 @@
   },
   "remaining_figure_work": [
     "Classic baseline8",
-    "Branch baseline8",
-    "Branch recognition16 and selected visual QA"
+    "Branch baseline8"
   ],
   "not_independent_holdout": true,
   "training_convergence_certified": false,
-  "whole_plan_complete": false
+  "whole_plan_complete": false,
+  "Branch_recognition_gallery": {
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-readable-cache-20261204-r1",
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "receipt": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-retained-Fast3-BranchRs-readable-cache-20261204-r1/cache.json",
+      "sha256": "f660edb9cebdee1714e14ead87f1f550ba341777c7e96b6634402af3fb04fd19",
+      "size": 73243
+    },
+    "source_terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-retained-Fast3-BranchRs-16-recognition-figures-20261204-r1/terminal.json",
+      "sha256": "a19b0aa8bc25132d1c688e68bc9af044d88ee42543a1eab5678aca79fc50f8ba",
+      "size": 1725
+    },
+    "validity": "valid_link_complete_cache"
+  },
+  "Branch_selected_visual_QA": {
+    "accepted": true,
+    "selected": [
+      {
+        "relative_path": "soma/branch-rs-2000hz-test-0-positive-full.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-0-positive-full.png",
+          "bytes": 88765,
+          "sha256": "9ad23c246be6779941f78b228f99e799a9498495462719001bff9e379a29a6c0"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.0835
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-0-native-detail.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-0-native-detail.png",
+          "bytes": 105578,
+          "sha256": "d19fdf0bb8a5211c5422d72395444db13cfc89c3dd8e62ae167708113f14527b"
+        },
+        "response": "TP",
+        "relative_spike_times": [
+          0.0835
+        ],
+        "stimulus": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-1-native-detail.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-1-native-detail.png",
+          "bytes": 106195,
+          "sha256": "7cd6479264f04be860056576dd90a0e3765432065d1f878264004ac8526a9445"
+        },
+        "response": "FP",
+        "relative_spike_times": [
+          0.48350000000000026
+        ],
+        "stimulus": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ]
+      },
+      {
+        "relative_path": "lt_potential/branch-rs-2000hz-test-3-positive-full.png",
+        "file": {
+          "name": "branch-rs-2000hz-test-3-positive-full.png",
+          "bytes": 85408,
+          "sha256": "c4b9a1738e26340733432e951af03798159425b29a22fe8e15b208ccc4413a05"
+        },
+        "response": "TN",
+        "relative_spike_times": [],
+        "stimulus": [
+          0.0,
+          0.16000000000000014,
+          0.3200000000000003,
+          0.4800000000000004
+        ]
+      }
+    ],
+    "all_rendered_figures_manually_reviewed": false,
+    "findings": "Full soma trace includes four actual impulses. Target produces only premature output at83.5ms from onset,396.5ms before last input. Native-detail view confirms threshold crossing; foil false positive and full-window TN remain visible. Negative scientific result; no whole-pattern detection claim."
+  }
 }
