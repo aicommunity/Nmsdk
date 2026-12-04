@@ -23,8 +23,7 @@ def write(path,value):
         json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--contract',required=True,type=Path);a=p.parse_args()
+def run(a):
     node=socket.gethostname().upper();contract_path=a.contract.resolve(strict=True);contract=read(contract_path)
     control.validate(contract,node)
     need=control.need
@@ -41,16 +40,28 @@ def main():
     data=Path(r'Y:\Nmsdk-AxoneTimeLearner-Data').resolve(strict=True);metadata.verify_shared_volume(data)
     need(shutil.disk_usage(data).free>=control.LIMITS['minimum_free_bytes']+control.LIMITS['reserved_bytes'],
         'node_control_disk_preflight')
-    def reference(name):
-        record=contract[name];path=data/record['archive_relative']
+    def reference_record(record,name):
+        path=data/record['archive_relative']
         need(path.stat().st_size==record['bytes'] and sha(path)==record['sha256'],'node_control_changed_reference:'+name)
         return path
+    def reference(name):return reference_record(contract[name],name)
     primary=reference('primary_claim');ticket_path=reference('capacity_ticket');pointer_path=reference('metadata_pointer')
     claim=read(primary);ticket=read(ticket_path);pointer=read(pointer_path)
+    recovery=contract.get('precalculation_recovery')
+    original_attempt=recovery['original_attempt_id']if recovery else contract['attempt_id']
+    primary_producer=recovery['original_primary_producer_root_commit']if recovery else contract['producer_root_commit']
     need(claim['kind']=='axone_windows_node_control_primary_claim' and claim['execution_node']==node and
-        claim['attempt_id']==contract['attempt_id'] and claim['case_id']==contract['case_id'] and
+        claim['attempt_id']==original_attempt and claim['case_id']==contract['case_id'] and
         claim['execution_profile']==control.PROFILE and claim['compiled_root_commit']==control.ROOT and
-        claim['producer_root_commit']==contract['producer_root_commit'],'node_control_primary_claim_identity')
+        claim['producer_root_commit']==primary_producer,'node_control_primary_claim_identity')
+    if recovery:
+        negative=reference_record(recovery['negative_pointer'],'recovery_negative_pointer')
+        admission=read(reference_record(recovery['admission'],'recovery_admission'))
+        need(admission['kind']=='axone_node_control_precalculation_recovery_admission' and
+            admission['execution_node']==node and admission['attempt_id']==contract['attempt_id'] and
+            admission['producer_root_commit']==contract['producer_root_commit'] and admission['model_calculate_called'] is False and
+            admission['primary_claim']==contract['primary_claim'] and admission['negative_pointer']==recovery['negative_pointer'] and
+            read(negative)['status']['native_checks_passed'] is False,'node_control_central_precalculation_recovery')
     need(ticket['kind']=='axone_main_disk_reservation' and ticket['attempt_id']==contract['attempt_id'] and
         ticket['case_id']==contract['case_id'] and ticket['root_commit']==contract['producer_root_commit'] and
         ticket['reserved_bytes']==control.LIMITS['reserved_bytes'] and ticket['purpose']=='native' and
@@ -93,7 +104,7 @@ def main():
     runtime=base.parent/contract['attempt_id'];output=data/'NativeChecks'/contract['attempt_id']
     need(not runtime.exists() and not output.exists(),'node_control_no_retry')
     # A permanent receipt prevents two consumers of the same central assignment.
-    write(primary.with_suffix('.started.json'),dict(kind='axone_node_control_start_receipt',execution_node=node,
+    write(primary.with_suffix('.'+contract['attempt_id'][-2:]+'.started.json'),dict(kind='axone_node_control_start_receipt',execution_node=node,
         attempt_id=contract['attempt_id'],contract_sha256=sha(contract_path),pid=os.getpid()))
     shutil.copytree(base,runtime);need(inventory(runtime)==before,'node_control_runtime_copy_changed');output.mkdir()
     result=dict(kind='axone_windows_node_control_native_gate',schema_version=1,execution_scope=control.PROFILE,
@@ -112,6 +123,7 @@ def main():
                 str(Path(source_git['path']).parent),r'C:\Windows\System32')),QT_PLUGIN_PATH=None,QT_QPA_PLATFORM='offscreen'))
         manifest['runtime_identity']=runtime_content_identity(manifest);manifest['runtime_fingerprint']=digest_json(manifest['runtime_identity'])
         write(output/'runtime.json',manifest);shutil.copy2(contract_path,output/'contract.json');write(output/'runtime-files-before.json',before)
+        write(output/'archive-drive-before.json',a.drive_mapping)
         write(output/'source-protocol.json',dict(kind='axone_local_m4_observer_control_contract',schema_version=1,
             protocol_id='P5-local-m4-observer-control-v3',expected_test_ids=[control.TEST],source_records=protocol['source_records'],
             execution_profile=control.PROFILE,producer_root_commit=contract['producer_root_commit'],compiled_root_commit=control.ROOT))
@@ -121,9 +133,8 @@ def main():
             worker_lock=r'C:\Projects\nmsdk-axone-control\node-serial-control.lock',artifact_directories={})
         write(output/'gate-specification.json',specification);cancel=output/'resource-cancel.json'
         def monitor(state):
-            files=[p for p in output.rglob('*')if p.is_file()]
-            reason=control.guard_reason(sum(p.stat().st_size for p in files),sum(p.stat().st_size for p in files if p.suffix=='.log'),
-                shutil.disk_usage(data).free)
+            primary_bytes,log_bytes=control.output_bytes(output)
+            reason=control.guard_reason(primary_bytes,log_bytes,shutil.disk_usage(data).free)
             if reason and not cancel.exists():write(cancel,dict(reason=reason,observation=state))
         gate=run_native_gate(output/'gate-specification.json',output/'native-gate',monitor=monitor,cancel_file=cancel)
         need(inventory(runtime)==before==inventory(base) and source_closure(source)==closure,'node_control_inputs_changed')
@@ -134,6 +145,26 @@ def main():
         result['models_executed']=True if result['native_checks_passed'] else (False if process['child_resumed'] is False else None)
     except Exception:result['error']=traceback.format_exc()
     write(output/'result.json',result);print(json.dumps(result));return 0 if result['native_checks_passed'] else 1
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--contract',required=True,type=Path);a=p.parse_args()
+    contract=read(a.contract);control.validate(contract,socket.gethostname().upper())
+    own=Path(__file__).resolve().parent
+    for r in contract['producer_records']:
+        raw=(own/Path(r['workspace_path']).name).read_bytes().replace(b'\r\n',b'\n')
+        control.need(len(raw)==r['canonical_lf_bytes'] and hashlib.sha256(raw).hexdigest()==r['canonical_lf_sha256'],
+            'node_control_producer_before_drive_mapping')
+    spec=importlib.util.spec_from_file_location('node_control_drive_metadata',own/'Run-AxoneMetadataWorker.py')
+    metadata=importlib.util.module_from_spec(spec);spec.loader.exec_module(metadata)
+    data=Path(r'Y:\Nmsdk-AxoneTimeLearner-Data').resolve(strict=True);metadata.verify_shared_volume(data)
+    from node_archive_drive import archive_drive
+    with archive_drive(data,metadata.verify_shared_volume)as mapping:
+        a.drive_mapping=mapping;returncode=run(a)
+    output=data/'NativeChecks'/contract['attempt_id']
+    if output.exists():write(output/'archive-drive-after.json',mapping)
+    control.need(mapping['released'] is True,'node_control_temporary_drive_cleanup_failed')
+    return returncode
 
 
 if __name__=='__main__':raise SystemExit(main())

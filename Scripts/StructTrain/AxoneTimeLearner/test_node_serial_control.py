@@ -4,6 +4,7 @@ import socket
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import Mock
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import node_serial_control as c
@@ -18,7 +19,7 @@ def example(node='MINIPC'):
         case_id='node_serial_m4_'+tag,baseline_manifest_sha256='688a2471bab154982bf51297639f981c43f3dae915ae1b9d386ed1baec444eb9',
         producer_root_commit='0'*40,producer_records=[dict(workspace_path='Scripts/StructTrain/AxoneTimeLearner/'+name,
             canonical_lf_bytes=1,canonical_lf_sha256='0'*64)for name in
-            ('Run-AxoneNodeSerialControl.py','node_serial_control.py','Run-AxoneMetadataWorker.py')],
+            ('Run-AxoneNodeSerialControl.py','node_serial_control.py','Run-AxoneMetadataWorker.py','node_archive_drive.py')],
         condition_record=dict(workspace_path='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/aligned_teacher_frozen.json'),
         primary_claim=ref('Claims/NodeSerialControl/'+'0'*64+'.json'),capacity_ticket=ref('Reservations/MainDisk/'+attempt+'.json'),
         metadata_pointer=ref('Seals/main-evaluation-admission-full-2afbe214-'+tag+'-03/pointer.archive.json'))
@@ -78,6 +79,30 @@ class NodeSerialControl(unittest.TestCase):
     def test_disk_guard_and_room(self):
         self.assertEqual(c.guard_reason(0,0,64*c.GIB-1),'node_control_free_disk_threshold')
         self.assertIsNone(c.guard_reason(32*1024**2,1,64*c.GIB))
+
+    def test_only_exact_precalculation_recovery_is_admitted(self):
+        value=example();value.update(contract_revision=2,attempt_id='node-control-2afbe214-n08-02')
+        value['capacity_ticket']['archive_relative']='Reservations/MainDisk/'+value['attempt_id']+'.json'
+        value['precalculation_recovery']=dict(original_attempt_id='node-control-2afbe214-n08-01',model_calculate_called=False,
+            original_primary_producer_root_commit='bd09f593b3f9b177fe7315581e4816224a3c9d58',
+            negative_pointer=dict(archive_relative='Seals/node-control-2afbe214-n08-01/pointer.archive.json',bytes=1,sha256='0'*64),
+            admission=dict(archive_relative='Claims/NodeSerialControl/'+'0'*64+'.recovery-02.json',bytes=1,sha256='0'*64))
+        c.validate(value,'MINIPC');value['precalculation_recovery']['model_calculate_called']=True
+        with self.assertRaises(ValueError):c.validate(value,'MINIPC')
+        value['precalculation_recovery']['model_calculate_called']=False;value['attempt_id']='node-control-2afbe214-n08-03'
+        with self.assertRaises(ValueError):c.validate(value,'MINIPC')
+
+    def test_disappearing_qsavefile_does_not_cancel_the_control(self):
+        temporary=Mock(suffix='.random');temporary.is_file.return_value=True;temporary.stat.side_effect=FileNotFoundError()
+        log=Mock(suffix='.log');log.is_file.return_value=True;log.stat.return_value.st_size=64
+        trace=Mock(suffix='.zlib');trace.is_file.return_value=True;trace.stat.return_value.st_size=1024
+        output=Mock();output.rglob.return_value=[temporary,log,trace]
+        self.assertEqual(c.output_bytes(output),(1088,64))
+
+    def test_output_permission_error_is_not_silently_ignored(self):
+        path=Mock();path.is_file.return_value=True;path.stat.side_effect=PermissionError()
+        output=Mock();output.rglob.return_value=[path]
+        with self.assertRaises(PermissionError):c.output_bytes(output)
 
 
 if __name__=='__main__':unittest.main()
