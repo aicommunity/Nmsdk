@@ -2,7 +2,8 @@
 param(
  [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
  [Parameter(Mandatory=$true)][string]$SourceBranch,
- [ValidatePattern('^[0-9]{2}$')][string]$Attempt='01'
+ [ValidatePattern('^[0-9]{2}$')][string]$Attempt='01',
+ [switch]$FrozenSdk
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -notin @('MINIPC','RYZEN7-5825U')){throw 'Declared additional AX worker required'}
@@ -12,13 +13,14 @@ $env:GIT_CONFIG_COUNT='2';$env:GIT_CONFIG_KEY_0='gc.auto';$env:GIT_CONFIG_VALUE_
 $env:GIT_CONFIG_KEY_1='maintenance.auto';$env:GIT_CONFIG_VALUE_1='false'
 $out=Join-Path $env:LOCALAPPDATA ("Nmsdk-AxoneTimeLearner\Bootstrap\source-copy-$Attempt")
 $destination='C:\Projects\nmsdk-axone-timelearner\184-root'
+if($FrozenSdk){$destination=Join-Path 'C:\Projects\nmsdk-axone-sdks' $RootCommit.Substring(0,8)}
 if((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $destination)){throw 'Fresh AX worker source/output required'}
 $null=New-Item -ItemType Directory -Path $out
 $state=[ordered]@{kind='axone_windows_worker_source_copy';schema_version=1;computer=$env:COMPUTERNAME;
  root_commit=$RootCommit;source_branch=$SourceBranch;destination=$destination;
  started_utc=[DateTime]::UtcNow.ToString('o');user=[Security.Principal.WindowsIdentity]::GetCurrent().Name;
  process_id=$PID;source_complete=$false;finished=$false;models_executed=$false;
- compiler_executed=$false;scientific_execution_authorized=$false;share_access=$null;steps=@();error=$null}
+ compiler_executed=$false;scientific_execution_authorized=$false;frozen_sdk=[bool]$FrozenSdk;share_access=$null;steps=@();error=$null}
 function Save-State {[IO.File]::WriteAllText((Join-Path $out 'result.json'),($state|ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))}
 function Git-Step([string]$Name,[string[]]$Arguments){
  $log=('{0:d3}-{1}.log' -f $state.steps.Count,$Name)
