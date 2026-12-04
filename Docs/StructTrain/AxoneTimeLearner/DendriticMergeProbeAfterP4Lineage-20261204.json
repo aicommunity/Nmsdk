@@ -1,0 +1,42 @@
+{
+  "kind": "axone_dendritic_source_merge_probe",
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "models_executed": false,
+  "executable_tests_run": false,
+  "working_trees_merged": false,
+  "dendritic_root_commit": "a95ea782c641c5f39c886106b803f2b7fa33124d",
+  "axone_root_commit": "b2629b68dac619a41deb3e21db652d7829375802",
+  "command": "git -c gc.auto=0 -c maintenance.auto=false merge-tree --write-tree <axone> <dendritic>",
+  "root": {
+    "exit_code": 1,
+    "result_tree": "1c71a9370b300e72c7fcad4ad2bb71ccd79bafa1",
+    "conflicted_paths": ["Bin", "Libraries/Nmsdk-PulseLib"],
+    "conflict_modes": ["160000", "160000"],
+    "text_conflicts_observed": false
+  },
+  "modules": [
+    {
+      "path": "Bin",
+      "axone_commit": "e9a32bb914f8ef5913207f0e3afbd303ec32c636",
+      "dendritic_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "exit_code": 0,
+      "result_tree": "52970bfee6a31587bd2931343f305cafd0d4b206"
+    },
+    {
+      "path": "Libraries/Nmsdk-PulseLib",
+      "axone_commit": "19a412016ab68fdf8bc1abd573e0075bab187433",
+      "dendritic_commit": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "exit_code": 0,
+      "result_tree": "b69dc21f2c8f4a1d05bd4f84cec6b0ac69bf5da6"
+    },
+    {
+      "path": "Rdk",
+      "axone_commit": "daaf283632517911c08d8544b871b82e5a751945",
+      "dendritic_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "exit_code": 0,
+      "result_tree": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    }
+  ],
+  "scope": "Text integration of pinned commits only. No scientific equivalence, runtime acceptance, new dendritic audit or later-commit compatibility is attested."
+}
