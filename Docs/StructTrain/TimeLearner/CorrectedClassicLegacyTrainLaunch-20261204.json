@@ -1,0 +1,40 @@
+{
+  "kind": "timelearner_post_correction_scientific_Train_launch",
+  "schema_version": 1,
+  "job": "M40-corrected-ClassicNs-Rs-legacy-Train-20261204-r1",
+  "control_commit": "e1e06d527318a88b802019f787cdf7175ca6a3c6",
+  "request_sha256": "f7b747e72702ff7e9e6049c3851e8d748d058e0dff9cd0ecf4f9fd6d553fe906",
+  "source_SDK_root": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+  "PulseLib": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "controller_source": "98c6e64e4441dc03c38ebff24054fbfcd6a8d10f",
+  "roles": [
+    "ClassicNsLegacy",
+    "ClassicRsLegacy"
+  ],
+  "source_condition_changed": true,
+  "reason": "Runtime-accepted correction of obsolete former-tip Dataset activation; not a repeat for publication.",
+  "execution": "running_first_legacy_role",
+  "scientific_verdict": null,
+  "verified_UTC": "2026-12-04T08:18:55.683927+00:00",
+  "actual_parent": "MainPID=3368231\nResult=success\nActiveState=active\n",
+  "active_role": "ClassicNsLegacy",
+  "owned_kernel": {
+    "Type": "exec",
+    "Restart": "no",
+    "RemainAfterExit": "yes",
+    "MainPID": "3368560",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e3e5053b-1cd8-4a58-baf8-9579b7a610be.service",
+    "MemoryMax": "8589934592",
+    "TasksMax": "64",
+    "KillMode": "control-group",
+    "Description": "TimeLearner contained attempt e3e5053b-1cd8-4a58-baf8-9579b7a610be",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "615e7e3cb1354a959f344444ffd38d32"
+  },
+  "all_processes_closed": false
+}

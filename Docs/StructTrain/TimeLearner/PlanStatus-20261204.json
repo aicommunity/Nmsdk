@@ -1887,16 +1887,18 @@
     "independent_reader_complete": true,
     "independent_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json"
   },
-  "fleet_verified_at": "2026-12-04T06:13:35.470007+00:00",
+  "fleet_verified_at": "2026-12-04T08:20:14.527251+00:00",
   "all_six_hosts_reachable": true,
-  "active_plan_Native_Trains": 0,
+  "active_plan_Native_Trains": 1,
   "active_plan_builds": 0,
   "polled_analysis_jobs_all_closed": true,
   "remaining_in_order": [
     {
       "work": "Fix concrete Classic legacy stale generator input links after growth; verify only affected routing",
       "defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
-      "general_A_L_audit_reopened": false
+      "general_A_L_audit_reopened": false,
+      "runtime_fix_accepted": true,
+      "primary_archive_and_integration_complete": false
     },
     {
       "work": "matched legacy/V2 science",
@@ -1918,9 +1920,11 @@
       "current_pair": null,
       "new_scorer_corpus_tests_passed": 10,
       "accepted_full_Train_observation_roles": 6,
-      "recognition_assessed_for_models": 2,
-      "remaining_models_to_evaluate": 6,
-      "source_routing_defect_requires_targeted_fix": true
+      "recognition_assessed_for_models": 3,
+      "remaining_models_to_evaluate": 5,
+      "source_routing_defect_requires_targeted_fix": false,
+      "corrected_source_scientific_Trains_running": 1,
+      "corrected_source_scientific_Trains_queued": 1
     },
     {
       "work": "credit complete required scientific axes; execute confirmed gaps only",
@@ -1951,6 +1955,10 @@
   "active_plan_frozen_evaluations": 0,
   "latest_matched_progress_receipt": "MatchedScientificStatusReadback-20261204.json",
   "native_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
-  "latest_scientific_details_verified_at": "2026-12-04T06:15:55.915897+00:00",
-  "new_concrete_legacy_routing_defect": "MatchedLegacyGrowthRoutingDefect-20261204.json"
+  "latest_scientific_details_verified_at": "2026-12-04T08:22:32.953478+00:00",
+  "new_concrete_legacy_routing_defect": "MatchedLegacyGrowthRoutingDefect-20261204.json",
+  "corrected_legacy_routing_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
+  "corrected_legacy_scientific_Train_launch": "CorrectedClassicLegacyTrainLaunch-20261204.json",
+  "original_Classic_Rs_frozen_evaluation": "MatchedClassicRsLegacyFrozenResults-20261204.json",
+  "other_work_observed": "Win14 has a build not attributed to this plan; do not modify it."
 }

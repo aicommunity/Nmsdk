@@ -2,7 +2,7 @@
   "kind": "timelearner_concrete_legacy_growth_routing_defect",
   "schema_version": 1,
   "UTC": "2026-12-04T06:15:55.915897+00:00",
-  "status": "runtime_reproduced_fix_in_code_pending_acceptance",
+  "status": "corrected_runtime_accepted_primary_archive_pending",
   "topology": "Classic",
   "normalization": "synapse_count",
   "witness": {
@@ -85,6 +85,8 @@
   "regression_original_library": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
   "candidate_correction": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
   "original_runtime_proof": "LegacyClassicGrowthRoutingOriginalProof-20261204.json",
-  "corrected_runtime_acceptance": false,
-  "full_corrected_SDK_job": "M40-classic-source-routing-full-SDK-20261204-r1"
+  "corrected_runtime_acceptance": true,
+  "full_corrected_SDK_job": "M40-classic-source-routing-full-SDK-20261204-r1",
+  "corrected_acceptance": "CorrectedClassicGrowthRoutingAcceptance-20261204.json",
+  "corrected_acceptance_scope": "Classic Ns/Rs, M4, Gen,2000Hz, inhibition/C-trim/PostTune off; actual multiple growth plus a following full burst. Full historical/current matrix is separate."
 }

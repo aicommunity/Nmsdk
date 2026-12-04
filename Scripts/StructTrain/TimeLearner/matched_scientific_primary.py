@@ -1,5 +1,5 @@
 """Archive closed matched physical observations and exact runtimes; never repeat Train."""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import os,sys,json,time,traceback,subprocess,threading,shutil
 
 def run(request):
@@ -19,10 +19,12 @@ def run(request):
     def load(p):return json.loads(Path(p).read_bytes())
     def write(n,v):return write_json_record(O/n,v,output_root=O)
     def guard():
-     req(not errors and time.monotonic()-begun<7200 and not(C/'cancel.request').exists(),'cold_primary_cancel_wall_or_monitor');req(shutil.disk_usage(B).free>=8*1024**3 and _allocated_output_bytes(O)<=32*1024**2,'cold_primary_metadata_bound');req(shutil.disk_usage(D).free>=32*1024**3 and _allocated_output_bytes(W)<=2*1024**3,'cold_primary_shared_bound')
+     req(not errors and time.monotonic()-begun<7200 and not(C/'cancel.request').exists(),'cold_primary_cancel_wall_or_monitor');req(shutil.disk_usage(B).free>=q.get('minimum_metadata_free_bytes',8*1024**3) and _allocated_output_bytes(O)<=32*1024**2,'cold_primary_metadata_bound');req(shutil.disk_usage(D).free>=32*1024**3 and _allocated_output_bytes(W)<=2*1024**3,'cold_primary_shared_bound')
      if lease:main.heartbeat(lease['token'],ttl_seconds=1200)
      if dl:disk.heartbeat(dl['token'],ttl_seconds=1200)
     try:
+     catalogue_name=q.get('named_catalogue','experiments/2026-12-04/M40-matched-ClassicNs-legacy-complete-primary-20261204.json')
+     req(type(catalogue_name)is str and catalogue_name.startswith('experiments/') and catalogue_name.endswith('.json') and str(PurePosixPath(catalogue_name))==catalogue_name and '..'not in PurePosixPath(catalogue_name).parts and '\\'not in catalogue_name,'matched_primary_catalogue_name')
      req(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cold_primary_worker_changed');_data_root(D);before=_source_snapshot(A,q['actor_commit']);roots={k:Path(v)for k,v in q['roots'].items()};gate=load(roots['evaluation-metadata']/'terminal.json');req(gate['execution']=='completed' and gate['validity']=='complete_actual_frozen_evaluation','matched_primary_evaluation_not_complete')
      for name in q['source_jobs']:
       state=subprocess.check_output(['systemctl','--user','show','tl-'+name,'-p','MainPID','-p','ActiveState'],text=True);req('MainPID=0\n'in state,'cold_primary_controller_live')
@@ -50,7 +52,7 @@ def run(request):
      files['producer/worker.py']=C/'worker.py';files['producer/request.json']=C/'request.json';files['producer/source-closure.json']=O/'source-closure.json';req(sum(p.stat().st_size for p in files.values())<=1024**3,'cold_primary_source_bound');bundle=create_native_bundle(files,W/'primary',dictionary_bytes=8*1024**2,deduplicate_content=True);objects={n:store_data2(W/'primary'/n,D)for n in('bundle.json','primary.tar.xz')}
      for ref in objects.values():resolve(ref,AR,data_root=D)
      for R,declarations,links in checks:verify_closed_namespace(R,declarations,links);guard()
-     req(_source_snapshot(A,q['actor_commit'])==before,'cold_primary_actor_changed');cat=dict(kind='timelearner_matched_full_physical_model_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],evaluation=gate,source_training_scope=q['source_training_scope'],runtime_archives_included=True,full_native_Classic_history_available=False,original_export_failure_retained=True,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None);write('catalogue.json',cat);ref=store(O/'catalogue.json',AR);named=AR/'experiments/2026-12-04/M40-matched-ClassicNs-legacy-complete-primary-20261204.json';named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity='valid_complete_matched_physical_primary',catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
+     req(_source_snapshot(A,q['actor_commit'])==before,'cold_primary_actor_changed');cat=dict(kind='timelearner_matched_full_physical_model_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],evaluation=gate,source_training_scope=q['source_training_scope'],runtime_archives_included=True,full_native_Classic_history_available=False,original_export_failure_retained=True,new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None);write('catalogue.json',cat);ref=store(O/'catalogue.json',AR);named=AR/catalogue_name;named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity='valid_complete_matched_physical_primary',catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
     except BaseException as e:
      write('failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),no_automatic_retry=True,new_Train=False));raise
     finally:
