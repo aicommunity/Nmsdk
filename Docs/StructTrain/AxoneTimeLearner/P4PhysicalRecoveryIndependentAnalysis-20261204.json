@@ -1,0 +1,292 @@
+{
+  "kind": "axone_main_physical_recovery_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "new_training": false,
+  "original_native_failure_promoted": false,
+  "model_executed_by_reader": false,
+  "classification_evaluated": false,
+  "scientific_matrix_complete": false,
+  "scientific_verdict": null,
+  "producer_sha256": "0a41d03e3c5ed0451e549cd6f6bffc5da1c5842335f895ffefa5885909ed2b93",
+  "cases": [
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b128",
+      "original_training_state": "InvalidObservation",
+      "original_presentations": 1,
+      "original_native_manifest_sha256": "c27b63eb9ded955a5c8665931d33e1e8487d1240094632f095c908b5ce3fea94",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "206a593bd989ccef9f9fd9369792bc2a48cab2b94c791038916984df490a348d",
+        "typed_graph_sha256": "1c6054275dabe5abd43a3ca416abb6ec6e6fdb84263a98023a4f6b38dd0bf45d",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458321,
+        "raw_sha256": "09b3f652cd34e450311c36d31dd42716786d30d36b4b9854064d45ab4273caa3",
+        "stored_bytes": 85690,
+        "stored_sha256": "17a7e788e134f05655b6ca8393fa7baba99bb33df2699e65629cd78cf983e07d"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b2048",
+      "original_training_state": "InvalidObservation",
+      "original_presentations": 1,
+      "original_native_manifest_sha256": "730c5630b0fe524b955f4313b5437aa5331e472f48b75c77479eaf8f00f5499b",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "853088a6b5b66e1c998d08b79c02820ebc60cb6a5236b4bafdb87b5f8c56607c",
+        "typed_graph_sha256": "1c6054275dabe5abd43a3ca416abb6ec6e6fdb84263a98023a4f6b38dd0bf45d",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458324,
+        "raw_sha256": "241458b4000c90fcf26f8642dd86970948a855fb13a7b3bc85602934af455252",
+        "stored_bytes": 85696,
+        "stored_sha256": "2a12fcf51f65485de920e17294db1d057555bf27f5ffaf0e1f1fca6157ddd74b"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b512",
+      "original_training_state": "InvalidObservation",
+      "original_presentations": 1,
+      "original_native_manifest_sha256": "bf8ab812abee4b93cf586cfe729dc8e1fe7cf8b3f7f53b312cd77e37abcf3c57",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "4ca12b47bad3119b038d4b6cfa4796f79f560e0e8a26836e1e03028ddd66ebfd",
+        "typed_graph_sha256": "1c6054275dabe5abd43a3ca416abb6ec6e6fdb84263a98023a4f6b38dd0bf45d",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458324,
+        "raw_sha256": "341d98debd5659da4fb381e9b8de1e0707816c173a39ff0181e84a02d2db17f1",
+        "stored_bytes": 85688,
+        "stored_sha256": "ebbbb7b6ee95d463bbcc2ee0cd4f23c13f732a990dd7b16d59c1a4dabe4e5e94"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_canonical_b128",
+      "original_training_state": "InvalidObservation",
+      "original_presentations": 1,
+      "original_native_manifest_sha256": "a5b40f0ca0dd178c7216005682f236d495094c959711a9fc3932acdd42307736",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "985c6aa8820b811622c8be066d860b88d78d2656188a912036289edae5c34267",
+        "typed_graph_sha256": "1c6054275dabe5abd43a3ca416abb6ec6e6fdb84263a98023a4f6b38dd0bf45d",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458325,
+        "raw_sha256": "0297ff9f235c7df3f1ab8fe9260a22ba0737283653ec9e201e020abb5bfada89",
+        "stored_bytes": 85677,
+        "stored_sha256": "f052a602c88ec2bf210a0a6f1c589c16d9af9a451ab99fc0c53e50b137b3a103"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b128",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "4c0e5b0ffbc0b54cfd4c8d708fb1a740b8239ee87e78641136f8f9b58470f364",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "aab9088949068962ae6e32e7198fa7e8f51763e997f11647d100bd3a5722f404",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458126,
+        "raw_sha256": "f4a9d8c806e08f5faa7da6b2b8930e2c859d3635cb1a4fb4727e138c09d6b706",
+        "stored_bytes": 85750,
+        "stored_sha256": "aca81a5117072325866d0b77f568a5ffeff61fa64ced19e7305a3be2e116d6a7"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b2048",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "c9a98a8d63847eb7b66bab62448687cf471946ffa9f98cc13d0accf840c129af",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "6f5dff36ab637c957269f041a53c18f90662896f5fd552f8be641bd89a273ed0",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458129,
+        "raw_sha256": "d96bafe2279f59ef3778f4899c2bfd36992429ace9757359dbe5b9dd43d64035",
+        "stored_bytes": 85768,
+        "stored_sha256": "d53d5abf77c8b58c31afea68f7dbaf99f68f82c0a4e262f8accd08d16ea8148e"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b512",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "77d63758f2ea996b7f64c6310c9b4bb10a89b4da8a9b7570d83ef7ac0743385f",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "40aa19bce0b376ebf0e50f33e4ce90895143efc889636c83256139b9f994769c",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458129,
+        "raw_sha256": "5f213a0b7d90d2afe45a588edd070c95a39d4c105491be7fe3b4daa09557097b",
+        "stored_bytes": 85782,
+        "stored_sha256": "ceef4c2c4dc56f8b0d45125dbb525c73a527c524f9781447aa959c14839e9ba0"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b128",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "c8d0b8b8fdf2b14180a4d35c956be186c2089c62f9f3c414b43564102760bdb1",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "3d426bcfb74a519d922ca542d526bb9a866bc55d0d2bfd3105f01e5bed25a20a",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458130,
+        "raw_sha256": "1cd3cc1f4d9a7ab17bd5da6aa88373dbc3050b8dd30669baed17def1caefeda7",
+        "stored_bytes": 85772,
+        "stored_sha256": "577803e376225d46d1062db064fdbe21fec5e99959843492b0ccf864ad8f5d8f"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b2048",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "509bacc86f96b555e1613bb93a07f2e39b8a91f8571df8763d28f4768cbc11fd",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "2e5e0a870a7d4409cc3fa09d50edfb46dec046e3d3eaf767d181cd9510734e7e",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458131,
+        "raw_sha256": "7bd67a238f6e7aa99cdf2e6a3c361dab169652fd9a021194059c69151f4eb0e5",
+        "stored_bytes": 85775,
+        "stored_sha256": "1bc9d7b63e2bf3bd5b031b56ea0b7cce77df7dc0131a28bf0d45f310e0fa3dd7"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b512",
+      "original_training_state": "Exact",
+      "original_presentations": 14,
+      "original_native_manifest_sha256": "d1781bd90574b5f6cce63be8288e941d1c927cd60bb4068e8da50dd16d815db4",
+      "original_train_root": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "reconstructed_archive": {
+        "sha256": "e2eafe6d76aaac81704d22a27cd5728ad468ae480ef0506c0177f25a5b5820e3",
+        "typed_graph_sha256": "6fc9d85e4552308506b4189a733d56c8952c20f8a598fc24d09f0e658804f3b8",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "artifact": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "reconstructed-archive.json.zlib",
+        "raw_bytes": 2458130,
+        "raw_sha256": "66d75b9a56bf5a686e0d61091ad1a116ca2eea244c020840af49716bafdb17c9",
+        "stored_bytes": 85773,
+        "stored_sha256": "89eab01b904b5b3849c65a8769a0e074c65aaa3395a86e6964bc465fcafce6b1"
+      },
+      "reconstruction_native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+      "new_training": false
+    }
+  ],
+  "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\physical-recovery-a11f0976-02\\pointer.archive.json",
+  "native_manifest_sha256": "1bd7260b976034f683e7581a9344b8e3b6912b89dbbfbbeeedc7c4c974fbe40b",
+  "root_commit": "a11f0976b1cb67f5eb0fd626b1f8313591a9de86",
+  "parent_readback_manifest_sha256": "6962506df906232c728c910544940c711fb2f2326fdc70495fdd83eaeb15618d",
+  "recovered_cases": 10,
+  "original_exact_cases": 6,
+  "original_invalid_observation_cases": 4,
+  "scope": "All ten new physical archives and original audited outcomes; no Train, classification or dynamic checkpoint. Native cold import is not an independent numerical replay."
+}
