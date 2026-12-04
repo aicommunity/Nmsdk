@@ -108,8 +108,40 @@ def training_analysis(data,path,seal,parent):
         result['source_domain']['scope']=='main_axone_v2' and result['source_domain']['id']==parent['case_id'] and
         result['training']['case']==parent['case_id'],'main_eval_wrong_training_analysis_scope')
     source,declared=checked_source(parent);name=SCRIPTS+'Analyze-Server15MainTraining.py'
-    need(name in declared and result['producer_sha256']==sha((source/name).read_bytes()),'main_eval_training_analysis_producer_changed')
+    need(name in declared,'main_eval_training_analysis_producer_not_declared')
+    if 'auxiliary_analysis_producer' in result:
+        verify_auxiliary_analysis(source,parent,result)
+    else:
+        need(result['producer_sha256']==sha((source/name).read_bytes()),'main_eval_training_analysis_producer_changed')
     return {'pointer':pointer,'pointer_path':Path(path).resolve(strict=True),'folder':folder,'result':result,'source':source,'declared':declared}
+
+
+def verify_auxiliary_analysis(source,parent,result):
+    """Verify a published auxiliary reader; never substitute its producer hash."""
+    aux=result['auxiliary_analysis_producer'];name=SCRIPTS+'Analyze-Server15MainTraining.py'
+    need(aux.get('kind')=='axone_main_auxiliary_analysis_producer' and aux.get('schema_version')==1 and
+        aux.get('workspace_path')==name and aux.get('sha256')==result['producer_sha256'] and
+        aux.get('original_native_protocol_modified') is False and aux.get('original_failure_promoted') is False,
+        'main_eval_auxiliary_analysis_scope')
+    git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    import subprocess
+    def published(repo,commit,path):return subprocess.check_output([git,'-C',str(repo),'show',commit+':'+path],creationflags=0x08000000)
+    producer=published(source,aux['root_commit'],name)
+    need(len(producer)==aux['bytes'] and sha(producer)==aux['sha256'],'main_eval_auxiliary_analysis_producer_changed')
+    registration_name='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/reader-dependency-registration/e050760b-canonical-v1.json'
+    need(aux['registration_workspace_path']==registration_name,'main_eval_auxiliary_registration_path')
+    raw=published(source/'Bin',aux['registration_bin_commit'],registration_name);registration=json.loads(raw)
+    need(len(raw)==aux['registration_bytes'] and sha(raw)==aux['registration_sha256'] and
+        registration['compiled_root_commit']=='e050760b62cd60c53e6b5825ca2ebc2e5ec919af' and
+        read(parent['gate']/'runtime.json')['source_closure']['root']['head']==registration['compiled_root_commit'] and
+        registration['dependency']==aux['dependency'],'main_eval_auxiliary_registration_changed')
+    dependency=aux['dependency'];codec=SCRIPTS+'Analyze-Server15CanonicalStudy.py'
+    need(dependency['workspace_path']==codec and codec not in {r['workspace_path'] for r in parent['protocol']['source_records']},
+        'main_eval_auxiliary_unexpected_missing_dependency')
+    code=published(source,registration['compiled_root_commit'],codec)
+    need(code==(source/codec).read_bytes() and len(code)==dependency['bytes'] and sha(code)==dependency['sha256'],
+        'main_eval_auxiliary_frozen_dependency_changed')
+    return aux
 
 
 def bound_pointer(data,record,actual):

@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import subprocess
 import sys
 import traceback
 import xml.etree.ElementTree as ET
@@ -28,7 +29,39 @@ def load(name,path):
 def read(path):return json.loads(path.read_bytes())
 
 
-def analyze(data,pointer,archive_id,adapter,output,projection_root=None):
+def registered_codec(source,contract,declared,producer_root,registration_bin):
+    """Explicit auxiliary-reader provenance, preserving the original contract.
+
+    Only the known omitted codec in e050760b is eligible. Its bytes were
+    already present in the frozen published source captured by Native.
+    This does not claim that its inventory entry existed in that protocol.
+    """
+    compiled='e050760b62cd60c53e6b5825ca2ebc2e5ec919af'
+    scripts='Scripts/StructTrain/AxoneTimeLearner/'
+    path='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/reader-dependency-registration/e050760b-canonical-v1.json'
+    git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    def published(repo,commit,name):return subprocess.check_output([git,'-C',str(repo),'show',commit+':'+name],creationflags=0x08000000)
+    need(published(source,producer_root,scripts+Path(__file__).name)==Path(__file__).read_bytes(),
+        'main_training_auxiliary_reader_not_published')
+    raw=published(source/'Bin',registration_bin,path);registration=json.loads(raw)
+    need(registration['compiled_root_commit']==compiled and source.name==compiled[:8] and
+        contract['protocol_id']=='P4-main-axone-training-v3' and registration['native_protocol_modified'] is False and
+        registration['original_reader_failure_promoted'] is False,'main_training_wrong_codec_registration')
+    dependency=registration['dependency'];name=dependency['workspace_path']
+    need(name==scripts+'Analyze-Server15CanonicalStudy.py' and name not in declared,
+        'main_training_auxiliary_scope_is_only_the_omitted_codec')
+    code=(source/name).read_bytes()
+    need(code==published(source,compiled,name) and len(code)==dependency['bytes'] and digest(code)==dependency['sha256'],
+        'main_training_registered_frozen_codec_changed')
+    return dict(kind='axone_main_auxiliary_analysis_producer',schema_version=1,
+        root_commit=producer_root,workspace_path=scripts+Path(__file__).name,
+        bytes=Path(__file__).stat().st_size,sha256=digest(Path(__file__).read_bytes()),
+        registration_bin_commit=registration_bin,registration_workspace_path=path,
+        registration_bytes=len(raw),registration_sha256=digest(raw),dependency=dependency,
+        original_native_protocol_modified=False,original_failure_promoted=False)
+
+
+def analyze(data,pointer,archive_id,adapter,output,projection_root=None,producer_root=None,registration_bin=None):
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     data,_,_=adapter.root_identity(data,archive_id);output=output.resolve()
     need(output.is_relative_to(data/'Experiments') and not output.exists(),'fresh_main_training_analysis_required')
@@ -66,14 +99,20 @@ def analyze(data,pointer,archive_id,adapter,output,projection_root=None):
             need(len(raw)==record['canonical_lf_bytes'] and digest(raw)==record['canonical_lf_sha256'],'main_training_declared_source_changed')
             declared[name]=record
         scripts='Scripts/StructTrain/AxoneTimeLearner/';base='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-        need(all(scripts+n in declared for n in ('Analyze-Server15MainTraining.py','main_training_audit.py',
-            'Analyze-Server15CanonicalStudy.py')),'main_training_reader_not_preregistered')
+        need(all(scripts+n in declared for n in ('Analyze-Server15MainTraining.py','main_training_audit.py')),
+            'main_training_reader_not_preregistered')
+        need((producer_root is None)==(registration_bin is None),'main_training_auxiliary_arguments_required_together')
+        if producer_root is not None:
+            result['auxiliary_analysis_producer']=registered_codec(source,contract,declared,producer_root,registration_bin)
+        else:
+            need(scripts+'Analyze-Server15CanonicalStudy.py' in declared,'main_training_reader_not_preregistered')
         if (gate/'external-inputs.bundle.json').exists():
             need(scripts+'native_input_bundle.py' in declared, 'main_training_bundle_reader_not_preregistered')
             from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
             result['input_bundle'] = verify_gate(gate)
-        need(Path(__file__).read_bytes().replace(b'\r\n',b'\n')==(source/(scripts+Path(__file__).name)).read_bytes().replace(b'\r\n',b'\n'),
-            'main_training_reader_differs_from_declared_source')
+        if producer_root is None:
+            need(Path(__file__).read_bytes().replace(b'\r\n',b'\n')==(source/(scripts+Path(__file__).name)).read_bytes().replace(b'\r\n',b'\n'),
+                'main_training_reader_differs_from_declared_source')
         audit=load('main_training_audit_reader',source/(scripts+'main_training_audit.py'))
         payloads=load('main_training_payload_reader',source/(scripts+'Analyze-Server15CanonicalStudy.py'))
         case_id=selected[len(expected_prefix):]
@@ -157,9 +196,11 @@ def main():
     for name in ('data-root','gate-pointer','archive-adapter','output'):p.add_argument('--'+name,required=True,type=Path)
     for name in ('archive-id','archive-adapter-sha256'):p.add_argument('--'+name,required=True)
     p.add_argument('--projection-root',type=Path)
+    p.add_argument('--producer-root-commit');p.add_argument('--registration-bin-commit')
     a=p.parse_args();sys.dont_write_bytecode=True
     need(digest(a.archive_adapter.read_bytes())==a.archive_adapter_sha256,'main_training_archive_adapter_changed')
-    return analyze(a.data_root,a.gate_pointer,a.archive_id,load('main_training_archive_adapter',a.archive_adapter),a.output,a.projection_root)
+    return analyze(a.data_root,a.gate_pointer,a.archive_id,load('main_training_archive_adapter',a.archive_adapter),a.output,a.projection_root,
+        a.producer_root_commit,a.registration_bin_commit)
 
 
 if __name__=='__main__':raise SystemExit(main())
