@@ -199,7 +199,8 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
                                    'main_group_matrix_publication.py','Validate-Server15MainGroupMatrix.ps1',
                                    'Launch-Server15MainGroupMatrix.ps1',
                                    'main_training_claim.py','run_main_matrix_case.py','run_main_matrix_batch.py','windows_owned_worker.py',
-                                   'Analyze-Server15MainTraining.py', 'Prepare-Server15MainTrainingAudit.py'))
+                                   'Analyze-Server15MainTraining.py','Analyze-Server15CanonicalStudy.py',
+                                   'Prepare-Server15MainTrainingAudit.py'))
     records = []
     for name in sorted(names):
         path = output/name if (output/name).exists() else source/name
