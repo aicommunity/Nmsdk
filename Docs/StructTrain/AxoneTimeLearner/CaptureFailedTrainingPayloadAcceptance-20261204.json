@@ -208,7 +208,14 @@
     "committed_bytes": 208964298,
     "capacity_bytes": 137438953472
   },
-  "normal_native_accepted_cases": 188,
   "unstarted_training_cases": 70,
-  "future_physical_replay_or_classification_not_yet_admitted": true
+  "future_physical_replay_or_classification_not_yet_admitted": true,
+  "accepted_training_cases_with_mixed_provenance": 188,
+  "previously_reconstructed_original_training_failures": 10,
+  "compact_metadata_correction": {
+    "source_path": "C:\\Projects\\nmsdk-axone-control\\capture-failed-189-payload-03\\acceptance.json",
+    "source_sha256": "1200e73c6400864446767d6bc529634eeb1cca27e82abf0609087aa71cd04308",
+    "reason": "The accepted 188 include ten previously physically reconstructed parents; they are not all successful original training Native gates.",
+    "native_or_training_data_changed": false
+  }
 }
