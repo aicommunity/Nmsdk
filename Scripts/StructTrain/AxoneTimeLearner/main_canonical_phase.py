@@ -62,8 +62,19 @@ def checked_configuration(source,index,case_id):
 
 def summary(rows):
     h.need(len(rows)==60 and {r['case_id'] for r in rows}==canonical_ids(),'main_phase_all_sixty_unique_canonical_outcomes_required')
-    h.need(len({r['native_pointer']['sha256'] for r in rows})==60 and
-        len({r['analysis_pointer']['sha256'] for r in rows})==60,'main_phase_reused_parent')
+    recovered=[r for r in rows if r.get('provenance_kind')=='physical_reconstruction_v1']
+    if recovered:
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_training import validate_rows
+        validate_rows(recovered)
+    ordinary=[r for r in rows if r not in recovered]
+    h.need(all(r.get('provenance_kind','direct_training_v1')=='direct_training_v1' for r in ordinary),
+        'main_phase_unknown_provenance')
+    h.need(len({r['native_pointer']['sha256'] for r in ordinary})==len(ordinary) and
+        len({r['analysis_pointer']['sha256'] for r in ordinary})==len(ordinary),'main_phase_reused_parent')
+    if recovered:
+        h.need(not {r['native_pointer']['sha256'] for r in recovered}&{r['native_pointer']['sha256'] for r in ordinary} and
+            not {r['analysis_pointer']['sha256'] for r in recovered}&{r['analysis_pointer']['sha256'] for r in ordinary},
+            'main_phase_reused_parent')
     h.need(all(type(r['training_complete']) is bool and type(r['presentations']) is int and
         0<r['presentations']<=int(r['case_id'].rsplit('_b',1)[1]) and
         r['state'] in ('Exact','OutsideTolerance','BudgetExhausted','InvalidObservation') and
@@ -78,11 +89,15 @@ def pointer_record(data,path,pointer):
         **file_record(path),'manifest_sha256':pointer['manifest']['sha256']}
 
 
-def collect(source,root_commit,data,analysis_paths,seal,output):
+def collect(source,root_commit,data,analysis_paths,seal,output,recovery_analysis_pointer=None):
     h.need(socket.gethostname().upper()=='AQUA3060','main_phase_server15_required')
-    h.need(not output.exists() and len(analysis_paths)==60,'main_phase_fresh_output_and_sixty_analyses_required')
+    h.need(not output.exists() and len(analysis_paths)==(50 if recovery_analysis_pointer is not None else 60),
+        'main_phase_fresh_output_and_sixty_analyses_required')
     h.need(Path(__file__).read_bytes()==(source/NAME).read_bytes(),'main_phase_unregistered_producer')
     index=checked_index(source);rows=[]
+    if recovery_analysis_pointer is not None:
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_training import collect as recover
+        rows=recover(source,data,seal,recovery_analysis_pointer)
     for path in analysis_paths:
         pointer=h.verified_pointer(data,path,seal,False);folder=h.member(data,pointer['attempt_relative']);result=h.read(folder/'result.json')
         case_id=result.get('case_id');h.need(case_id in canonical_ids(),'main_phase_not_a_main_canonical_outcome')
@@ -101,11 +116,11 @@ def collect(source,root_commit,data,analysis_paths,seal,output):
             'analysis_pointer':pointer_record(data,path,pointer),'state':result['training']['state'],
             'training_complete':result['training']['exact'],'presentations':result['training']['presentations'],
             'proof_files':[{'archive_relative':p.relative_to(data).as_posix(),**file_record(p)} for p in proof]})
-    result={'kind':KIND,'schema_version':1,'analysis_complete':True,'models_executed':False,
+    result={'kind':KIND,'schema_version':2 if recovery_analysis_pointer is not None else 1,'analysis_complete':True,'models_executed':False,
         'root_commit':root_commit,'producer_sha256':h.sha((source/NAME).read_bytes()),'index_record':lf_record(source/INDEX),
         'summary':summary(rows),'parents':sorted(rows,key=lambda r:r['case_id']),
         'all_native_and_analysis_archives_fully_verified_at_collection':True,
-        'dispatch_recheck':'sealed phase and six immutable metadata proof files per parent; no repeated CSV audit',
+        'dispatch_recheck':'sealed phase; direct Train metadata or explicit recovered-physics/original-Train proofs; no repeated CSV audit',
         'test_used_for_phase_selection':False}
     output.mkdir(parents=True);(output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return result
@@ -114,13 +129,19 @@ def collect(source,root_commit,data,analysis_paths,seal,output):
 def admit(source,root_commit,data,phase_path,seal):
     pointer=h.verified_pointer(data,phase_path,seal,False);folder=h.member(data,pointer['attempt_relative']);result=h.read(folder/'result.json')
     checked_index(source)
-    h.need(result.get('kind')==KIND and result.get('schema_version')==1 and result.get('analysis_complete') is True and
+    h.need(result.get('kind')==KIND and result.get('schema_version') in (1,2) and result.get('analysis_complete') is True and
         result.get('root_commit')==root_commit and result.get('producer_sha256')==h.sha((source/NAME).read_bytes()) and
         result.get('index_record')==lf_record(source/INDEX) and result.get('models_executed') is False and
         result.get('all_native_and_analysis_archives_fully_verified_at_collection') is True and
         result.get('test_used_for_phase_selection') is False,'main_phase_wrong_or_unregistered_campaign')
     h.need(summary(result['parents'])==result['summary'],'main_phase_changed_summary')
+    recovered=[r for r in result['parents'] if r.get('provenance_kind')=='physical_reconstruction_v1']
+    h.need(bool(recovered)==(result['schema_version']==2),'main_phase_provenance_schema_mismatch')
+    if recovered:
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_training import admit_rows
+        admit_rows(source,data,recovered)
     for row in result['parents']:
+        if row.get('provenance_kind')=='physical_reconstruction_v1':continue
         h.need(len(row['proof_files'])==6 and len({r['archive_relative'] for r in row['proof_files']})==6,
             'main_phase_missing_parent_proof')
         for record in row['proof_files']:
@@ -168,6 +189,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','data-root','output','archive-adapter'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--root-commit',required=True);p.add_argument('--analysis-pointers',type=Path,nargs='+',required=True)
+    p.add_argument('--recovery-analysis-pointer',type=Path)
     a=p.parse_args();source=a.source_root.resolve(strict=True);data=a.data_root.resolve(strict=True)
     git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
     h.need(subprocess.check_output([git,'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(source),'rev-parse','HEAD']).decode().strip()==a.root_commit,
@@ -178,7 +200,7 @@ def main():
     data,_,_=seal.root_identity(data,h.ARCHIVE)
     output=a.output.resolve()
     h.need(output.is_relative_to(data/'Experiments') and not output.exists(),'main_phase_fresh_external_analysis_required')
-    try:result=collect(source,a.root_commit,data,a.analysis_pointers,seal,output)
+    try:result=collect(source,a.root_commit,data,a.analysis_pointers,seal,output,a.recovery_analysis_pointer)
     except Exception:
         output.mkdir(parents=True,exist_ok=True)
         result={'kind':KIND,'schema_version':1,'analysis_complete':False,'models_executed':False,

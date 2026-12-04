@@ -24,9 +24,13 @@ from Scripts.StructTrain.TimeLearner.windows_process import _Windows,exited_proc
 h=phase.h
 
 
-def partitions():
+def partitions(recovered_ids=()):
+    recovered_ids=set(recovered_ids)
+    if recovered_ids:
+        from Scripts.StructTrain.AxoneTimeLearner.main_physical_recovery import IDS
+        h.need(recovered_ids==set(IDS),'main_group_batch_only_accepted_ten_recoveries')
     result=[]
-    for label,ids in (('canonical',phase.canonical_ids()),('heterogeneous',phase.all_ids()-phase.canonical_ids())):
+    for label,ids in (('canonical',phase.canonical_ids()-recovered_ids),('heterogeneous',phase.all_ids()-phase.canonical_ids())):
         ordered=serial.ordered(ids)
         h.need(len(ordered)%10==0,'main_group_batch_declared_complete_groups')
         result.extend((label,i//10,ordered[i:i+10]) for i in range(0,len(ordered),10))
@@ -52,24 +56,32 @@ def run_child(command,stem,c,output,progress,save):
 
 
 def run(a,c,output):
+    recovery_path=getattr(a,'recovery_analysis_pointer',None)
+    recovered=[]
+    if recovery_path is not None:
+        from Scripts.StructTrain.AxoneTimeLearner.main_recovered_training import collect as recover
+        recovered=recover(c.source,c.data,c.seal,recovery_path)
+    recovered_ids={r['case_id'] for r in recovered};groups=partitions(recovered_ids)
     accepted=c.data/'Seals'/output.name/'pointer.archive.json'
     if accepted.exists():
         h.need(a.resume,'main_group_batch_already_sealed')
         ptr=h.verified_pointer(c.data,accepted,c.seal,False);prior=h.read(h.member(c.data,ptr['attempt_relative'])/'result.json')
         h.need(prior['kind']=='axone_main_group_matrix_dispatch' and prior['root_commit']==a.root_commit and
             prior['training_matrix_complete'] is True and len(prior['cases'])==260 and
-            {v['case_id'] for v in prior['cases']}==phase.all_ids() and len(prior['native_groups'])==26,'main_group_batch_sealed_scope')
+            {v['case_id'] for v in prior['cases']}==phase.all_ids() and len(prior['native_groups'])==len(groups) and
+            prior.get('recovered_cases',[])==recovered,'main_group_batch_sealed_scope')
         for group in prior['native_groups']:
             native_group.verify(c.data,Path(group['group_pointer']['path']),c.seal,a.root_commit,c.source)
-        for selected in phase.all_ids():h.need(serial.completed(c,selected,a.root_commit) is not None,'main_group_batch_sealed_case_missing')
+        for selected in phase.all_ids()-recovered_ids:h.need(serial.completed(c,selected,a.root_commit) is not None,'main_group_batch_sealed_case_missing')
         return 0
     progress={'kind':'axone_main_group_matrix_dispatch','schema_version':1,'analysis_complete':False,
         'root_commit':a.root_commit,'training_matrix_complete':False,'scientific_matrix_complete':False,
-        'classification_evaluated':False,'cases':[],'native_groups':[],'finished':False,
+        'classification_evaluated':False,'cases':list(recovered),'recovered_cases':recovered,'native_groups':[],'finished':False,
         'native_groups_started_this_invocation':0,'reader_parallelism':1,'target_native_parallelism':10}
     if a.resume:
         old=h.read(output/'result.json')
-        h.need(old['kind']==progress['kind'] and old['root_commit']==a.root_commit,'main_group_batch_resume_scope')
+        h.need(old['kind']==progress['kind'] and old['root_commit']==a.root_commit and
+            old.get('recovered_cases',[])==recovered,'main_group_batch_resume_scope')
         stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         with (output/('resume-'+stamp+'-previous-result.json')).open('x',encoding='utf-8') as stream:
             json.dump(old,stream,ensure_ascii=False,indent=2);stream.write('\n')
@@ -83,7 +95,7 @@ def run(a,c,output):
     def save():(output/'result.json').write_text(json.dumps(progress,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     save();phase_path=None
     try:
-        for label,ordinal,ids in partitions():
+        for label,ordinal,ids in groups:
             progress.update(phase=label,phase_group=ordinal);save()
             native_id='main-native-'+a.root_commit[:8]+'-'+label[0]+f'{ordinal:02d}-01'
             native_out=c.data/'Experiments'/native_id;native_pointer=c.data/'Seals'/native_id/'pointer.archive.json'
@@ -111,19 +123,21 @@ def run(a,c,output):
                     item=serial.completed(c,selected,a.root_commit)
                     h.need(item is not None,'main_group_batch_no_independent_case_analysis')
                 progress['cases'].append(item);save()
-            if label=='canonical' and ordinal==5:
+            if label=='canonical' and ordinal==sum(label0=='canonical' for label0,_,_ in groups)-1:
                 phase_id='main-canonical-phase-'+a.root_commit[:8]+'-01'
                 phase_path=c.data/'Seals'/phase_id/'pointer.archive.json'
                 if not phase_path.exists():
                     phase_out=c.data/'Experiments'/phase_id
-                    phase.collect(c.source,a.root_commit,c.data,[Path(v['analysis_pointer']) for v in progress['cases']],c.seal,phase_out)
+                    phase.collect(c.source,a.root_commit,c.data,
+                        [Path(v['analysis_pointer']) for v in progress['cases'] if v['case_id'] not in recovered_ids],
+                        c.seal,phase_out,recovery_path)
                     with redirect_stdout(io.StringIO()):
                         c.seal.seal(SimpleNamespace(data_root=c.data,archive_id=h.ARCHIVE,attempt=phase_out,role='analysis',seal_id=phase_id,
                             maximum_bytes=64*1024**2,maximum_files=64))
                 phase.admit(c.source,a.root_commit,c.data,phase_path,c.seal)
                 progress['canonical_phase_pointer']=str(phase_path);save()
         h.need(len(progress['cases'])==260 and {v['case_id'] for v in progress['cases']}==phase.all_ids() and
-            len(progress['native_groups'])==26,'main_group_batch_all_actual_cases_required')
+            len(progress['native_groups'])==len(groups),'main_group_batch_all_actual_cases_required')
         progress.update(analysis_complete=True,training_matrix_complete=True)
     except Exception:progress['error']=traceback.format_exc()
     progress['finished']=True;save()
@@ -140,8 +154,15 @@ def run(a,c,output):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source-root','runtime','cache','data-root','output'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--root-commit',required=True);p.add_argument('--resume',action='store_true');a=p.parse_args()
-    c=case.context(SimpleNamespace(**vars(a),condition_id=serial.ordered(phase.canonical_ids())[0],canonical_phase_pointer=None))
+    p.add_argument('--root-commit',required=True);p.add_argument('--resume',action='store_true')
+    p.add_argument('--recovery-analysis-pointer',type=Path,
+        help='Accepted ten-case physical recovery; excludes those permanent Train claims from the new queue.')
+    a=p.parse_args()
+    excluded=set()
+    if a.recovery_analysis_pointer is not None:
+        from Scripts.StructTrain.AxoneTimeLearner.main_physical_recovery import IDS
+        excluded=set(IDS)
+    c=case.context(SimpleNamespace(**vars(a),condition_id=serial.ordered(phase.canonical_ids()-excluded)[0],canonical_phase_pointer=None))
     output=a.output.resolve();h.need(output.is_relative_to(c.data/'Experiments') and (a.resume or not output.exists()),'main_group_batch_owned_output')
     output.mkdir(parents=True,exist_ok=a.resume)
     with case.exclusive_dispatch(case.CONTROL/('main-matrix-batch-'+a.root_commit+'.lock')):return run(a,c,output)

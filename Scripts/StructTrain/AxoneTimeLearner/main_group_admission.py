@@ -97,8 +97,22 @@ def execution_parent_path(data, proof, *, control_root_commit=TEN_ROOT):
 
 
 def verify_control(data, source, root_commit, seal, pointer_path):
-    """Keep the existing P4/P6 public admission pinned to its original control."""
-    return _verify_control(data, source, root_commit, seal, pointer_path, control_root_commit=TEN_ROOT)
+    """Resolve an explicitly selected control, then verify its actual executions.
+
+    The claimed source alone grants nothing: _verify_control checks the exact
+    archive location, eleven real Native runs, physical traces, frozen source,
+    compiled C++/libraries and (for a new profile) every containment reader.
+    """
+    path=private(pointer_path).resolve(strict=True)
+    need(path.name=='pointer.archive.json' and path.parent.parent==Path(data).resolve(strict=True)/'Seals' and
+        re.fullmatch('native-group-control-[0-9a-f]{8}-analysis-01',path.parent.name),
+        'main_group_pinned_control_pointer')
+    pointer=load(path);folder=private(Path(data)/pointer['attempt_relative']).resolve(strict=True)
+    need(folder.is_relative_to(Path(data).resolve(strict=True)/'Experiments'),'main_group_control_analysis_scope')
+    control_root=load(folder/'result.json').get('source_commit')
+    need(type(control_root) is str and re.fullmatch('[0-9a-f]{40}',control_root),
+         'main_group_control_exact_source_required')
+    return _verify_control(data, source, root_commit, seal, pointer_path, control_root_commit=control_root)
 
 
 # When admitting a new compiled profile, the current verifier must also agree

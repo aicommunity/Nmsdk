@@ -74,7 +74,7 @@ def declaration_admission(source, objects, root_commit, data, pointer_path, seal
     declared, terminal = read(folder/'source-protocol.json'), read(folder/'result.json')
     expected = read(source/BASE/'protocols/P4-main-axone-admission-v1.json')['expected_test_ids']
     need(declared['kind'] == 'axone_main_training_admission_contract' and
-         declared['protocol_id'] in ('P4-main-axone-admission-v4', 'P4-main-axone-admission-v5','P4-main-axone-admission-v6') and declared['expected_test_ids'] == expected and
+         declared['protocol_id'] in ('P4-main-axone-admission-v4', 'P4-main-axone-admission-v5','P4-main-axone-admission-v6','P4-main-axone-admission-v7') and declared['expected_test_ids'] == expected and
          len(expected) == 9 and terminal['native_checks_passed'] is True and terminal['expected_cases'] == 9 and
          terminal['selected_test_id'] is None, 'main_binding_requires_full_nine_case_admission')
     pointer = verified_pointer(seal, data, pointer_path, 'native')
@@ -82,7 +82,7 @@ def declaration_admission(source, objects, root_commit, data, pointer_path, seal
     compared = []
     for item in declared['source_records']:
         name = item['workspace_path']
-        if not (name.endswith(('.cpp', '.h')) or name.endswith('CMakeLists.txt')):
+        if not (name.endswith(('.cpp', '.h', '.inc')) or name.endswith('CMakeLists.txt')):
             continue
         raw = (source/name).read_bytes().replace(b'\r\n', b'\n')
         need(len(raw) == item['canonical_lf_bytes'] and hashlib.sha256(raw).hexdigest() == item['canonical_lf_sha256'],
@@ -120,7 +120,7 @@ def cost_basis(seal, data):
         'basis_amplitude_relative_tolerance': .01, 'main_amplitude_absolute_tolerance': 1e-5}
 
 
-def bind(source, objects, root_commit, data, admission_path, capacity_directory, output, *, ten_workers=False):
+def bind(source, objects, root_commit, data, admission_path, capacity_directory, output, *, ten_workers=False, ten_control_pointer=None):
     need(socket.gethostname().upper() == 'AQUA3060' and re.fullmatch('[0-9a-f]{40}', root_commit), 'main_binding_server15_source')
     need(not output.exists(), 'main_binding_new_output_namespace')
     seal = load('main_binding_archive_adapter', source/SCRIPTS/'Seal-Server15Attempt.py')
@@ -138,7 +138,8 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
     if ten_workers:
         from Scripts.StructTrain.AxoneTimeLearner import main_group_admission as group
         group_admission = group.verify_control(data, source, root_commit, seal,
-            data/'Seals'/group.TEN_ANALYSIS/'pointer.archive.json')
+            ten_control_pointer if ten_control_pointer is not None else data/'Seals'/group.TEN_ANALYSIS/'pointer.archive.json')
+    need(ten_workers or ten_control_pointer is None,'main_binding_control_requires_ten_workers')
     pool = DiskCapacity(capacity_directory)
     need(pool.capability['storage_id'] == ARCHIVE and pool.capability['volume_serial'] == marker['volume_serial'] and
          Path(pool.capability['disk_root']).resolve(strict=True) == data, 'main_binding_capacity_volume')
@@ -190,7 +191,7 @@ def bind(source, objects, root_commit, data, admission_path, capacity_directory,
     names.update(r['workspace_path'] for r in configurations.values())
     names.update(SCRIPTS+n for n in ('main_execution_budget.py', 'main_capacity.py', 'bind_main_axone_training.py',
                                    'run_main_axone_canonical_case.py','run_main_axone_case.py','main_canonical_phase.py',
-                                   'main_evaluation_lineage.py','main_training_audit.py',
+                                   'main_evaluation_lineage.py','main_training_audit.py','main_recovered_training.py',
                                    'main_analysis_storage.py','native_input_bundle.py',
                                    'main_group_admission.py','native_group_admission.py','windows_group_reservation.py',
                                    'run_main_native_group.py','main_native_group_state.py','run_main_group_batch.py',
@@ -223,10 +224,12 @@ def main():
         p.add_argument('--'+name, required=True, type=Path)
     p.add_argument('--root-commit', required=True)
     p.add_argument('--ten-workers', action='store_true', help='Require actual ten-worker parity; publish explicit 1 GiB P4 configurations.')
+    p.add_argument('--ten-control-pointer',type=Path,help='Exact completed control for the current compiled profile; fully reverified.')
     a = p.parse_args()
     sys.path.insert(0,str(a.source_root.resolve()))
     print(json.dumps(bind(a.source_root.resolve(), a.objects_root.resolve(), a.root_commit, a.data_root.resolve(),
-        a.admission_pointer.resolve(), a.capacity_directory.resolve(), a.output_root.resolve(),ten_workers=a.ten_workers)))
+        a.admission_pointer.resolve(), a.capacity_directory.resolve(), a.output_root.resolve(),ten_workers=a.ten_workers,
+        ten_control_pointer=a.ten_control_pointer)))
 
 
 if __name__ == '__main__':
