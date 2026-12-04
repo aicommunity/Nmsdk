@@ -141,7 +141,11 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output)
             }
             std::set_difference(actual.begin(),actual.end(),expected.begin(),expected.end(),std::inserter(extra,extra.end()));
             std::set_difference(expected.begin(),expected.end(),actual.begin(),actual.end(),std::inserter(missing,missing.end()));
-            const auto identity=NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
+            // The identity contract rejects unused boundary declarations. The
+            // foreign port becomes part of the graph only after its attachment.
+            const auto identity=foreignAttached
+                ?NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}})
+                :NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"}});
             WriteRouting(output,"routing-"+QString::number(checkpoints++)+".json",QJsonObject{{"model_time",time},
                 {"expected",Strings(expected)},{"actual",Strings(actual)},{"extra",Strings(extra)},{"missing",Strings(missing)},
                 {"foreign_control_attached",foreignAttached},{"identity",identity}});
