@@ -91,7 +91,15 @@ def inventory(attempt, maximum_bytes, maximum_files):
 def terminal(attempt, role):
     if role == "native":
         document = read(attempt/"result.json")
-        require(document.get("kind") == "axone_server15_native_gate" and
+        delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
+        require(document.get("kind") == "axone_server15_native_gate" or delegated,
+                "unsupported_native_gate_kind")
+        if delegated:
+            require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
+                    document.get("execution_node") in ("AQUA3060", "MINIPC", "RYZEN7-5825U") and
+                    document.get("expected_cases") == 17 and document.get("selected_test_id") is None,
+                    "delegated_metadata_scope_changed")
+        require(
                 (document.get("complete") is True or bool(document.get("error"))),
                 "native_attempt_not_terminal")
         process = attempt/"native-gate/process"
@@ -105,16 +113,20 @@ def terminal(attempt, role):
             closure = "bound_windows_job_closed"
             process_evidence = {name: owned.get(name) for name in
                                 ("execution", "validity", "runtime_provenance", "cooperative_capture")}
-        return {"role": role, "process_closure": closure, "process_evidence": process_evidence,
+        status = {"role": role, "process_closure": closure, "process_evidence": process_evidence,
                 "complete": document.get("complete"),
                 "validity": document.get("gate", {}).get("validity"),
                 "assertion_status": document.get("gate", {}).get("assertion_status"),
                 "native_checks_passed": document.get("native_checks_passed"),
                 "scientific_verdict": None}
+        if delegated:
+            status.update(execution_node=document["execution_node"],execution_scope="cpp_metadata_only",models_executed=False)
+        return status
     if role == "analysis":
         document = read(attempt/"result.json")
         require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
+                                        "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
                                         "axone_main_native_group_execution",
                                         "axone_main_group_matrix_dispatch",
