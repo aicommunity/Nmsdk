@@ -62,7 +62,8 @@ def main():
         tests=subprocess.run([sys.executable,'-I','-S','-B','-c',
             'import sys,unittest;sys.path.insert(0,'+repr(str(source))+');s=unittest.defaultTestLoader.loadTestsFromName("Scripts.StructTrain.AxoneTimeLearner.test_main_physical_recovery");r=unittest.TextTestRunner(verbosity=2).run(s);raise SystemExit(not r.wasSuccessful())'],capture_output=True,timeout=120)
         (out/'tests.stdout.log').write_bytes(tests.stdout);(out/'tests.stderr.log').write_bytes(tests.stderr)
-        need(tests.returncode==0 and b'Ran 10 tests' in tests.stderr and b'\nOK\n' in tests.stderr and b'skipped='not in tests.stderr,'recovery_domain_tests_failed')
+        normalized=tests.stderr.replace(b'\r\n',b'\n')
+        need(tests.returncode==0 and b'Ran 10 tests' in normalized and b'\nOK\n' in normalized and b'skipped='not in normalized,'recovery_domain_tests_failed')
         recipe=recovery.generate(source,out/'generated',DATA/'Experiments'/attempt)
         for r in records:need(hashlib.sha256((source/r['workspace_path']).read_bytes()).hexdigest()==r['sha256'],'qualified_source_changed')
         result.update(analysis_complete=True,source_records=records,module_commits=pins,domain_tests=10,
