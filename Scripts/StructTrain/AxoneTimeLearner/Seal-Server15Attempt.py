@@ -154,6 +154,7 @@ def terminal(attempt, role):
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
                                         "axone_windows_node_group_control_execution", "axone_windows_node_group_control_analysis",
                                         "axone_node_conduction_group_execution", "axone_node_conduction_analysis",
+                                        "axone_node_conduction_matrix_analysis",
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
                                         "axone_main_native_group_execution",
                                         "axone_main_group_matrix_dispatch",
