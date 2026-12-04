@@ -11,6 +11,7 @@ import math
 import os
 import re
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -39,6 +40,7 @@ def run(request):
     from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle, RETAIN_ALIASES
     from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
     from Scripts.StructTrain.TimeLearner.native_gate import audit_junit
+    from Scripts.StructTrain.TimeLearner.closed_native_collection import verify_closed_namespace
     stop = threading.Event(); errors = []; begun = time.monotonic()
     pool = disk = lease = dl = thread = None
 
@@ -65,7 +67,17 @@ def run(request):
             dict(path=str(p), access=a) for p, a in
             [(A, 'read'), (C, 'read'), (AR, 'read'), (D/'archive', 'read'), (O, 'write')]]),
             ttl_seconds=1200, demands=dict(slots=1, memory_bytes=1024**3, disk_bytes=32*1024**2))
-        dl = disk.reserve(q['job_id'], [dict(path=str(W), access='write')], ttl_seconds=1200,
+        reuse = q.get('reuse_restored_primary')
+        reused = None
+        data_resources = [dict(path=str(W), access='write')]
+        if reuse:
+            reused = Path(reuse['directory'])
+            require(reused.resolve(strict=True) == reused and reused.name == 'restored' and
+                    reused.is_relative_to(D/'workspaces/growth-routing-reader'), 'growth_reader_reuse_path')
+            require(subprocess.check_output(['systemctl','--user','show','tl-'+reuse['job_id']+'.service',
+                    '-p','MainPID'], text=True).strip() == 'MainPID=0', 'growth_reader_reuse_owner_live')
+            data_resources.append(dict(path=str(reused), access='read'))
+        dl = disk.reserve(q['job_id'], data_resources, ttl_seconds=1200,
                           demands=dict(disk_bytes=2*1024**3))
         write('reservations.json', dict(main=lease, shared=dl))
         write('owner.json', dict(pid=os.getpid(), unit=q['unit'],
@@ -83,8 +95,13 @@ def run(request):
         source = W/'source'; source.mkdir()
         for name in ('bundle.json', 'primary.tar.xz'):
             materialize(catalogue['objects'][name], source/name, AR, data_root=D)
-        bundle = load(source/'bundle.json'); restored = W/'restored'
-        restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
+        bundle = load(source/'bundle.json'); restored = reused or W/'restored'
+        if reused:
+            verify_closed_namespace(restored, [dict(root=str(restored), relative_path=name,
+                expected_bytes=record['bytes'], expected_sha256=record['sha256'])
+                for name,record in bundle['members'].items()], {})
+        else:
+            restore_native_bundle(source/'bundle.json', restored, compatibility=RETAIN_ALIASES)
         require(len(bundle['members']) == catalogue['members'] and
                 bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'growth_reader_inventory_mismatch')
         expected_ids = ['TimeLearnerLegacyGrowthRouting.ClassicNs', 'TimeLearnerLegacyGrowthRouting.ClassicRs']
@@ -103,6 +120,14 @@ def run(request):
                 graphs = []
                 for path in sorted(directory.glob('routing-*.json'), key=lambda p:int(p.stem.split('-')[-1])):
                     record = load(path); identity = record['identity']; model = identity['model']
+                    if index == 2:
+                        require(identity['valid'] is False and 'sha256' not in identity and
+                                identity['diagnostics'] == ['unused_boundary_source','unused_boundary_source'],
+                                'growth_reader_original_fixture_failure_changed')
+                        graphs.append(dict(model_revision=None, identity_valid=False,
+                            semantic_model_validated=False, diagnostics=identity['diagnostics'],
+                            model_time=record['model_time'], extra=record['extra'], missing=record['missing']))
+                        continue
                     require(identity['valid'] and canonical_model_sha256(model) == identity['sha256'],
                             'growth_reader_model_identity_invalid')
                     tips = {}
@@ -175,6 +200,7 @@ def run(request):
         receipt = dict(kind='timelearner_growth_routing_primary_independent_reader', schema_version=1,
             catalogue=q['catalogue'], members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
             all_primary_bytes_restored=True, stages=stages, declared_runtime_bytes_checked=runtimes,
+            reused_restoration_fully_reverified=bool(reused), original_invalid_fixture_not_algorithm_proof=True,
             original_prefix_trace_equal={norm:traces[(3,norm)] == traces[(5,norm)][:len(traces[(3,norm)])] for norm in ('Ns','Rs')},
             independent_scientific_Train=False, new_Native_calls=0, scientific_verdict=None)
         write('receipt.json', receipt); ref = store_data2(O/'receipt.json', D)
