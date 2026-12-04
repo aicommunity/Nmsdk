@@ -1,0 +1,168 @@
+{
+  "kind": "timelearner_report_examples_routing_review_after_legacy_growth_finding",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:09:12.676774+00:00",
+  "scope": "Actual frozen physical graphs of the two resistance-normalized0.25nF report examples only; not all earlier scientific models or all training routes",
+  "Classic_Rs_Tau": {
+    "UTC": "2026-12-04T12:02:43.521559+00:00",
+    "source_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-TauCquarter-frozen-after-observer-stop-20261201-r2/frozen-test/native/model.json",
+      "bytes": 82046400,
+      "sha256": "07ef94e1ed4f8315d127430a21a4afad924261a39b8b0b5a379feb1d459e86f3"
+    },
+    "schema_version": 3,
+    "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1",
+    "model_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+    "semantic_graph_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+    "expected_tip_targets": [
+      "$.Dendrite1_241.ExcSynapse1:Input",
+      "$.Dendrite2_201.ExcSynapse1:Input",
+      "$.Dendrite3_121.ExcSynapse1:Input",
+      "$.Dendrite4_1.ExcSynapse1:Input"
+    ],
+    "actual_exc_source_bindings": [
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_241.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite2_201.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite3_121.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite4_1.ExcSynapse1:Input"
+      }
+    ],
+    "all_stimulus_bindings": [
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_241.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite2_201.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite3_121.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite4_1.ExcSynapse1:Input"
+      }
+    ],
+    "actual_tip_only_count": 4,
+    "matches_reported_recognition_revision": true,
+    "training_certificate": null,
+    "graph_identity_checked": true,
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "Branch_Rs_Tau": {
+    "UTC": "2026-12-04T12:04:30.956923+00:00",
+    "source_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-tau-cquarter-cadence32-jump12-20261201/long-r0-reset/run/native/model.json",
+      "bytes": 35633555,
+      "sha256": "4c738340dd9620b931ff4039588a9ec5333c17320524424124c9ce9736f039cd"
+    },
+    "schema_version": 3,
+    "implementation_id": "stock-measured-reference-cold7-N4-N1-pilot-v1",
+    "model_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "semantic_graph_revision": "5a9b2e20f3e972d09b9d5c474deb49a153aeca5a5d26c307fae648d2b8696202",
+    "actual_exc_source_bindings": [
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_238.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_199.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_121.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_1.ExcSynapse1:Input"
+      }
+    ],
+    "all_stimulus_bindings": [
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_238.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_199.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_121.ExcSynapse1:Input"
+      },
+      {
+        "kind": "stimulus_port",
+        "slot": "0",
+        "source": "burst",
+        "target": "$.Dendrite1_1.ExcSynapse1:Input"
+      }
+    ],
+    "actual_exc_source_count": 4,
+    "matches_reported_recognition_revision": true,
+    "training_certificate": null,
+    "graph_identity_checked": true,
+    "new_Native_calls": 0,
+    "scientific_verdict": null
+  },
+  "Branch_expected_targets": [
+    "$.Dendrite1_1.ExcSynapse1:Input",
+    "$.Dendrite1_121.ExcSynapse1:Input",
+    "$.Dendrite1_199.ExcSynapse1:Input",
+    "$.Dendrite1_238.ExcSynapse1:Input"
+  ],
+  "earlier_evidence": [
+    "ClassicRsSearchLimits-20261201.json",
+    "BranchRsCadence32Complete-20261201.json",
+    "ScientificProfilePairsEvidenceCredit-20261203.json"
+  ],
+  "conclusion": "The two inspected report models each use exactly four declared stimulus targets. The Classic model has no stale former-tip generator links; the Branch model has all four declared attachment points, unlike the separately evaluated active-input legacy diagnostic snapshots.",
+  "new_Native_calls": 0,
+  "new_scientific_measurement": false,
+  "training_certificate_inferred": false,
+  "all_prior_models_cleared": false
+}

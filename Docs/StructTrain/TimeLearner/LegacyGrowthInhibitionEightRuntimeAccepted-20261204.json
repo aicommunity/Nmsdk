@@ -1,0 +1,1979 @@
+{
+  "kind": "timelearner_eight_actual_legacy_growth_inhibition_cases_accepted",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:29:55.829681+00:00",
+  "all_groups": {
+    "UTC": "2026-12-04T12:24:44.297508+00:00",
+    "rows": [
+      {
+        "job": "M40-growth-routing-nextseg-acceptance-20261204-r1",
+        "case": "NextSeg",
+        "unit": "MainPID=0\nActiveState=inactive\n",
+        "group": {
+          "execution": "unknown",
+          "all_processes_closed": true,
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "9a3f2c60b1faf2176ab8e32796b05932064bd5bc304f0ecd34a0f89cc70334ed",
+            "unit": "timelearner-35e7e193-d0ea-4902-a430-24af971c9919.service",
+            "invocation_id": "3aaced176d544972ad2b6932a93e5a53",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-35e7e193-d0ea-4902-a430-24af971c9919.service",
+            "initial_main_pid": 3934045,
+            "initial_start_ticks": "545934719",
+            "sha256": "e73d360c6d5a747e135cbf65f36ce51a4cf3f741a6a749d8ecfb0499252257ff"
+          },
+          "state": {
+            "Type": "",
+            "Restart": "no",
+            "RemainAfterExit": "no",
+            "MainPID": "0",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "",
+            "MemoryMax": "infinity",
+            "TasksMax": "52862",
+            "KillMode": "control-group",
+            "Description": "timelearner-35e7e193-d0ea-4902-a430-24af971c9919.service",
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "InvocationID": ""
+          }
+        },
+        "terminal": {
+          "all_processes_closed": true,
+          "cases": [
+            {
+              "normalization": "Ns",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "NextSeg",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_18.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-09
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Ns",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": false,
+                "segment_ei_delta": 1,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/result.json",
+                "sha256": "d93f5669cef8bdf53a5581d0086ef06a2cc582bf54c1b49c250a69a004f5bce7",
+                "size": 1235
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "3366d0aa9854a3a28336e61e96291fa8b1d1d41fdc7e54859d731aacbbc4e59d",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-0.json",
+                    "sha256": "3197463026beba2cf98ec986eaad4ff9209248cb6c1f92be4934deaef062ea81",
+                    "size": 321229
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "5f8a63f8a33b98e86e0b062df3052c4a77b4c63db3df88976ea78a2a620851fb",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-1.json",
+                    "sha256": "6e3b5c0b1053bed4fd54c7dc3fc324082b40a6597f59c519ff16fd9b173f37a1",
+                    "size": 518034
+                  }
+                },
+                {
+                  "actual": 5,
+                  "expected": 5,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "482635a45e9e98c3d491fac9af8c96013b53e79eeaebf1ec7d61eab656e60b30",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-2.json",
+                    "sha256": "e41d90bf76bbeae71feaad49d4e493d536041ac1495f5289ad15af832d2f415d",
+                    "size": 720335
+                  }
+                },
+                {
+                  "actual": 7,
+                  "expected": 7,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "b008bbe13cf024a5ba2095e07ccbb07e3049a508dc33f38225269421f6cdfe95",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-3.json",
+                    "sha256": "2d15a148774ed7d2ad5ad85ebf1605d67f117c40a5df6a746d683e67e3c6867f",
+                    "size": 928471
+                  }
+                },
+                {
+                  "actual": 10,
+                  "expected": 10,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "2953d07119b6cb368728195b292e042a44d6191c38e62df1d0b80ae00ce5d266",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-4.json",
+                    "sha256": "81c9f811db6b4fdd71172aa8f4e1e5fff3c0817342dbf4f29a7d1d60e962116f",
+                    "size": 1142616
+                  }
+                },
+                {
+                  "actual": 13,
+                  "expected": 13,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "63b3693f5bb442e20c3daf5da7a311a35409b55db5a837f7e06a5bc65f871bf7",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-NextSeg/routing-5.json",
+                    "sha256": "59c32b29e8a3d251c7fc5e40ee111924863fded45dfab1ddc9e36c5d60f12481",
+                    "size": 1356770
+                  }
+                }
+              ]
+            },
+            {
+              "normalization": "Rs",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "NextSeg",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 1.3010099320294971e-08,
+                  "Dendrite1_18.InhSynapse1": 1.3010099320294971e-08,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_10.InhSynapse1": 1.769365663166895e-08,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_10.InhSynapse1": 1.68966514472989e-08,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-09
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Rs",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": false,
+                "segment_ei_delta": 1,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/result.json",
+                "sha256": "aba87006c8771cc29be23de64c53abe44e7a57eda79acf766e220f7952639096",
+                "size": 1236
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "90eb6ebcfc949535803dbe91c7316e9824d8cf296206a6a84cc60f86138806d6",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-0.json",
+                    "sha256": "ea6d3c72b6382a9456a14fdce27a659f7f4b7c90992e1b5f9edb6b252efb3e36",
+                    "size": 321229
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "2c44563b7e8fe7d15747c0dab9d54a921edca6f8f35e918d7bcb437e61b72d0a",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-1.json",
+                    "sha256": "c2092a2f960b0f6b602aa3fcf0a95bdfaa31ec9a7162c896925cdb31e2ce18d9",
+                    "size": 518034
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "8f5529e498873bbabfa77e97f9abfc550009ae8450e5479d4ee103786b03a5ab",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-2.json",
+                    "sha256": "19d14d316b4e5b07eda6b4d8b55cfa3384317da49d6bba961cec0db878b18a5b",
+                    "size": 714500
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "087cd9df75b867fa6d27e0797aa73af957c4f302033a4f2c9f9ba2fa5ec98611",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-3.json",
+                    "sha256": "5423c7815809f6472dfc9b580d63ac454bd92fe46025c543a3deebcfdc82efba",
+                    "size": 910966
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "f59eeac7421b77195979feaefb1b4fa8835b87b827851254831ccd578949679c",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-4.json",
+                    "sha256": "8f1e8a519d1077051a7601df3f6975e3d404945fd5dffc29ed8fc8843a43f32b",
+                    "size": 1107585
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "6170e1c51ef0f28346a7261664d181da592384d7105d6a7c4d8074bfe350848d",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-NextSeg/routing-5.json",
+                    "sha256": "ac487e2c230880d53bbf67ebcf5dd38855219d57b989099abb4d526ee6aaad67",
+                    "size": 1304206
+                  }
+                }
+              ]
+            }
+          ],
+          "execution": "completed",
+          "inhibition_case": "NextSeg",
+          "new_Native_calls": 1,
+          "new_scientific_Train_credit": false,
+          "scientific_verdict": null,
+          "validity": "accepted_corrected_legacy_growth_routing"
+        },
+        "native_result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-nextseg-acceptance-20261204-r1/native-result.json",
+          "sha256": "eb0a11e90aa125d85619e4cd3170f9be15026970ecf5d2df129fd3dd978ecd2c",
+          "size": 438
+        },
+        "primary_output": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-nextseg-acceptance-20261204-r1",
+        "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-nextseg-acceptance-20261204-r1"
+      },
+      {
+        "job": "M40-growth-routing-segei-acceptance-20261204-r1",
+        "case": "SegEI",
+        "unit": "MainPID=0\nActiveState=inactive\n",
+        "group": {
+          "execution": "unknown",
+          "all_processes_closed": true,
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "16e6819c568000d7fb13f53f1beb2d449dc113aaa954c4cbb3ce56098e472841",
+            "unit": "timelearner-a9528eb8-7901-4080-a59f-91fec1747919.service",
+            "invocation_id": "caf929aa98ed430bbd7c7ff595869646",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a9528eb8-7901-4080-a59f-91fec1747919.service",
+            "initial_main_pid": 3970161,
+            "initial_start_ticks": "545983043",
+            "sha256": "4e70160e8545367b34f8c7de76293d901ee492bcebd16d402952a9793f211628"
+          },
+          "state": {
+            "Type": "",
+            "Restart": "no",
+            "RemainAfterExit": "no",
+            "MainPID": "0",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "",
+            "MemoryMax": "infinity",
+            "TasksMax": "52862",
+            "KillMode": "control-group",
+            "Description": "timelearner-a9528eb8-7901-4080-a59f-91fec1747919.service",
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "InvocationID": ""
+          }
+        },
+        "terminal": {
+          "all_processes_closed": true,
+          "cases": [
+            {
+              "normalization": "Ns",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "SegEI",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_19.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_3.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": false,
+                "normalization": "Ns",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 2,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/result.json",
+                "sha256": "99d43b925f739a599ce95df57327dc319840275825fa13ce924a351194dbb4f6",
+                "size": 1233
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "49917a546ce0c3c70155c0b1b0d99332744af8c7a6ea10b1139271ed4f6c9a62",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-0.json",
+                    "sha256": "d3e2c74ebc762160b285f6135232056aa7969e74977f940c394a96dcf9b2e3a0",
+                    "size": 419447
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "e88571bf315ad683874abe3636169d73a68fd1119d49cd50c3b5cc48730af024",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-1.json",
+                    "sha256": "0602f79f31d24c1064ee66973055d4c309445feb5d19c2e3f4479f91e41ec05c",
+                    "size": 616274
+                  }
+                },
+                {
+                  "actual": 5,
+                  "expected": 5,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "7d4396bd1d100ac309a17449db2352eb78a0a8f33b3fcdae58204f20da15e5b7",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-2.json",
+                    "sha256": "91c512f50f1677f594d3ab92fcad74fd3e22fe6ebd457f4ebde95054e7b5bb3e",
+                    "size": 818597
+                  }
+                },
+                {
+                  "actual": 7,
+                  "expected": 7,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "a37c387e26974396e7788b4bf2c87970946647bcb5dffbb977d0d39b37d2f83a",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-3.json",
+                    "sha256": "f6707dfafe8b9814404156aad73ed5cbe3960d0b789a18f730dbda57acc3285f",
+                    "size": 1026755
+                  }
+                },
+                {
+                  "actual": 10,
+                  "expected": 10,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "baf7191d5680e02fd47a2a763f18b444eb9ff0a70a467a148297262d9871b180",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-4.json",
+                    "sha256": "03b7cd16e8fb0c412ad8f2a873eb79d69e728e0c86e22d2bcbe7122f61607bf6",
+                    "size": 1240900
+                  }
+                },
+                {
+                  "actual": 13,
+                  "expected": 13,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "cb61a5aca6c0eb0b4833bd583a9f3a394a0cb4c9f864f0ce8c76b18e4f3b4c8c",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-SegEI/routing-5.json",
+                    "sha256": "530ea075f469423789871b35caff3ee539c291a118681dbd6382b39cab6043bd",
+                    "size": 1455054
+                  }
+                }
+              ]
+            },
+            {
+              "normalization": "Rs",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "SegEI",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_11.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_19.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_11.InhSynapse1": 1.610818489975465e-09,
+                  "Dendrite2_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_11.InhSynapse1": 1.454627362327605e-09,
+                  "Dendrite3_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_3.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": false,
+                "normalization": "Rs",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 2,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/result.json",
+                "sha256": "e9c4dd4bc82fdf36e38f4e852ab50cb9e81bac517aadea4ea8e8058ecf3c6b4f",
+                "size": 1233
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "df405709b8cf7a79a028c9093aab1d444b0dbeac2ac474438d711a9a40fb8bce",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-0.json",
+                    "sha256": "5b56e6ead1b459dbff2f885d9232c3f3fa7ab887d9339180e65c182def11a0a3",
+                    "size": 419447
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "8a5b6eeef73394cfbc60dfd5c66ef4f2918f2ce7f827ca223a8b8c007e8a0244",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-1.json",
+                    "sha256": "1af4da8c0c57ca9e243e677fc02d71ef1ef81fef057b396946326f6c4f728f01",
+                    "size": 616274
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "52c3b856b0c62cd2b1450a496011593572285b1c84f5137e8e65c4f609f00640",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-2.json",
+                    "sha256": "2e80ee3ed42d484264cbe7f8a58f3ce1f61d8a4516ca616a642ddd5071160483",
+                    "size": 812762
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "96dbbf4cbe79046c4ce758478f345417cada24c583ffd78e1e37b35068ff1e5a",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-3.json",
+                    "sha256": "ca9f86fb6f981e15a68f17b8c87fc67235218d995b43bda0d78e51c8d67b5e8d",
+                    "size": 1009250
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "6f013132126216c4fd482757761074bcf13da2844680eed9b1b9974ae67ca1bc",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-4.json",
+                    "sha256": "f5da45ea2b695c5ae77d9b67cb2fcdbacbc2ed9ef0cef07d7364dad6870ca5de",
+                    "size": 1205869
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "6df60c76b5ece1682fd362ae54a47312115133cf5be6d0a41f57d528f21ae238",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-SegEI/routing-5.json",
+                    "sha256": "75dfc6572cbfc9c68256d37bf2b690b6f289a0d1bbebc4a07655f434351cb468",
+                    "size": 1402490
+                  }
+                }
+              ]
+            }
+          ],
+          "execution": "completed",
+          "inhibition_case": "SegEI",
+          "new_Native_calls": 1,
+          "new_scientific_Train_credit": false,
+          "scientific_verdict": null,
+          "validity": "accepted_corrected_legacy_growth_routing"
+        },
+        "native_result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-segei-acceptance-20261204-r1/native-result.json",
+          "sha256": "6a18291c9699fc00e0967f07daaca1d8f27a9a0416f8dc6aa85036f1a9386996",
+          "size": 438
+        },
+        "primary_output": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-segei-acceptance-20261204-r1",
+        "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-segei-acceptance-20261204-r1"
+      },
+      {
+        "job": "M40-growth-routing-bothdistinct-acceptance-20261204-r1",
+        "case": "BothDistinct",
+        "unit": "MainPID=0\nActiveState=inactive\n",
+        "group": {
+          "execution": "unknown",
+          "all_processes_closed": true,
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "f2f0d22d46bb5de046a2a10b2534fb2b54fd42cca598efb5c2fbc9de91deea79",
+            "unit": "timelearner-7c4953ae-4841-45b2-87a9-361c1c9dbda3.service",
+            "invocation_id": "4e1254b2d3bc4b9aae2ee3ad279aba7b",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7c4953ae-4841-45b2-87a9-361c1c9dbda3.service",
+            "initial_main_pid": 4009770,
+            "initial_start_ticks": "546036126",
+            "sha256": "16b5d7897e8adb37a1317af666ba25122be48c402dfab2ad9f3008166005dbbf"
+          },
+          "state": {
+            "Type": "",
+            "Restart": "no",
+            "RemainAfterExit": "no",
+            "MainPID": "0",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "",
+            "MemoryMax": "infinity",
+            "TasksMax": "52862",
+            "KillMode": "control-group",
+            "Description": "timelearner-7c4953ae-4841-45b2-87a9-361c1c9dbda3.service",
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "InvocationID": ""
+          }
+        },
+        "terminal": {
+          "all_processes_closed": true,
+          "cases": [
+            {
+              "normalization": "Ns",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "BothDistinct",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_18.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_19.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_10.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_11.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite4_3.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Ns",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 2,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/result.json",
+                "sha256": "40d12084ff6fb8f71dc95074f5d5db830b94077e9a231d9a6048a986ab4e5cba",
+                "size": 1707
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "984e72b0b89321566a0a69f433d53eeea9b7856d8ba4a15dfa66c0a702a4aa68",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-0.json",
+                    "sha256": "6162c4dbd52da5820c339a82b2fa1a79f16066777f38f330e680debf1cb147b2",
+                    "size": 420606
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "49aa854448fcc44ba1245bf5591410c789963d9929576501075aa44edfc1b172",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-1.json",
+                    "sha256": "7663b2938e69b5566741aaae2773765a97319015db82e55624eaa45a94003e66",
+                    "size": 617436
+                  }
+                },
+                {
+                  "actual": 5,
+                  "expected": 5,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "9bc71459392afb7b0b775f79c71e29edbc4f388089e19a2085814cafbe6288d1",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-2.json",
+                    "sha256": "4736e3503b5a93942882f10d8a3e774e38a3ee7b7d9c98253094cf3df77afbf6",
+                    "size": 819762
+                  }
+                },
+                {
+                  "actual": 7,
+                  "expected": 7,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "23942dd63161c0fdd23d47a3820d975a79b2a3f597702d3001a1cebf2abd270a",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-3.json",
+                    "sha256": "bc8a8761ff0f6c59ee7458ca8631b770e96273a232ce3f06e435f16060d53ec7",
+                    "size": 1027923
+                  }
+                },
+                {
+                  "actual": 10,
+                  "expected": 10,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "298b05af0ead72948446f084576d6428f39b88b7c77d2a6d9c15e6b3bf971461",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-4.json",
+                    "sha256": "d2042224107ecfe368f5995d1a65baa622af1bd538237b4b24877faab1e93f0d",
+                    "size": 1242068
+                  }
+                },
+                {
+                  "actual": 13,
+                  "expected": 13,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "caba08bb823c8ef1df8f91ef164b2d8102c73252554cc33a2ebe5b8139bd84b3",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothDistinct/routing-5.json",
+                    "sha256": "5fe7383feff085f792490f5f2c7b36b15b9c65538db8e842e3eab60e6c71cd06",
+                    "size": 1456222
+                  }
+                }
+              ]
+            },
+            {
+              "normalization": "Rs",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "BothDistinct",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 1.3010099320294971e-08,
+                  "Dendrite1_11.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_18.InhSynapse1": 1.3010099320294971e-08,
+                  "Dendrite1_19.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite1_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_10.InhSynapse1": 1.8842690391609132e-08,
+                  "Dendrite2_11.InhSynapse1": 1.8842690391609138e-09,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite2_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_10.InhSynapse1": 2.347986159220225e-08,
+                  "Dendrite3_11.InhSynapse1": 2.3479861592202252e-09,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite3_3.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-09,
+                  "Dendrite4_3.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Rs",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 2,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/result.json",
+                "sha256": "0c545252adee707b4ecf039a959a459f4e0db81954b72d097da21864d0b404fd",
+                "size": 1712
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite1_3.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "a398cfd321e252a196d6aa2c6c0cc6d06212146e46931a114ab9c87c54ada96f",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-0.json",
+                    "sha256": "aa9f863df7766b823da22b51b7ea054d7cd5b9e1ca6997fd3d0cf1aa1e900d87",
+                    "size": 420606
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite2_3.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "ce4e5e5675c34b60281dd53a66d076de04b44cff6abdc03bdcd0599de8f3cec2",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-1.json",
+                    "sha256": "6c00ff8eb46710fb1fa50b85d45807b8fd0244eaf63b05d64828602ffbf1f6bf",
+                    "size": 617436
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite3_3.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "1f736edf3a86142b5b48190443db8eceac64cd89f8dec51c5ac6369da7252c80",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-2.json",
+                    "sha256": "3c8aa7e12e8a1731004003fcdf59c851763eef0629b5ca6ca4d9cfec8c9d32ad",
+                    "size": 813927
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite1_11.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "9f5600c570045a8920a2ff4212fdcd837239240dfe48bacbddb0141be5e7b2d8",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-3.json",
+                    "sha256": "d405d5e4542b6e83bd854b7f7edab56e4280c21fee6ac8d4a6339f994a2e526a",
+                    "size": 1010418
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite2_11.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "d708ad53b9f6455bd3d1668d91692b324a47b1eb781d3e2cab7669aecfe21a88",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-4.json",
+                    "sha256": "e4ed7978f22a768828a3d077a1c39fc7ebe4989c975c9fc6f8382a84c436d1b6",
+                    "size": 1207037
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite1_19.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite2_19.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite3_11.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1",
+                    "Dendrite4_3.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "27663a0a572dde70fe053ccf002a4b7a5003b79be28656e3c9d2a91a1aa9dc21",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothDistinct/routing-5.json",
+                    "sha256": "d47939a0c775c6000beb99182e6a455d14af2e145646d497f689c0f78f5495fa",
+                    "size": 1403658
+                  }
+                }
+              ]
+            }
+          ],
+          "execution": "completed",
+          "inhibition_case": "BothDistinct",
+          "new_Native_calls": 1,
+          "new_scientific_Train_credit": false,
+          "scientific_verdict": null,
+          "validity": "accepted_corrected_legacy_growth_routing"
+        },
+        "native_result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-bothdistinct-acceptance-20261204-r1/native-result.json",
+          "sha256": "9f821c3078f9df5c469bb2f8014ce93a75d5061a76ad8ceb940abab10f0a69e7",
+          "size": 438
+        },
+        "primary_output": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothdistinct-acceptance-20261204-r1",
+        "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-bothdistinct-acceptance-20261204-r1"
+      },
+      {
+        "job": "M40-growth-routing-bothcoincident-acceptance-20261204-r1",
+        "case": "BothCoincident",
+        "unit": "MainPID=0\nActiveState=inactive\n",
+        "group": {
+          "execution": "unknown",
+          "all_processes_closed": true,
+          "reason": "bound_unit_and_group_absent",
+          "scientific_verdict": null,
+          "binding": {
+            "kind": "timelearner_contained_binding",
+            "schema_version": 1,
+            "request_sha256": "9a9f9eb00d72c4c467200c77aa08ab1de55950ddfcff9b212a6985dc207f8731",
+            "unit": "timelearner-8971d24d-72a7-432e-874e-325bda026089.service",
+            "invocation_id": "fad7096ccf924996bf114da04d2b9383",
+            "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8971d24d-72a7-432e-874e-325bda026089.service",
+            "initial_main_pid": 4076522,
+            "initial_start_ticks": "546163820",
+            "sha256": "c71161d5e35369e503fbcef5c00d7e06c7e36e4a0c8485e9aa9cc2658ca266cc"
+          },
+          "state": {
+            "Type": "",
+            "Restart": "no",
+            "RemainAfterExit": "no",
+            "MainPID": "0",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "",
+            "MemoryMax": "infinity",
+            "TasksMax": "52862",
+            "KillMode": "control-group",
+            "Description": "timelearner-8971d24d-72a7-432e-874e-325bda026089.service",
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "InvocationID": ""
+          }
+        },
+        "terminal": {
+          "all_processes_closed": true,
+          "cases": [
+            {
+              "normalization": "Ns",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "BothCoincident",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_18.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_10.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_10.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Ns",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 1,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/result.json",
+                "sha256": "95273ed311d4d51b7d19ca90527cc590a30cfb116771f9c53761b0823457ecdc",
+                "size": 1241
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "834a8bed6a25544d7fc1aeab99d8bac06029c9086f12a4f158b8d9e905b8e4b4",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-0.json",
+                    "sha256": "9c0985941cf34aff3f6a4424706f01d0210ca6bbf42fbf681f3fbf9eada485ba",
+                    "size": 321236
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "5c00930a65d6bc871c165b4742cbde294293017af5fafb35b28ec5b7ab71f7ad",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-1.json",
+                    "sha256": "bed97abd01d793d92f9642b6bb721c053a1525c00ff77e3f56d5123c33d8b7b8",
+                    "size": 518041
+                  }
+                },
+                {
+                  "actual": 5,
+                  "expected": 5,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "d529761c045fd8419af5f503bf37c674bcfb6582f43dfabd78c1eb2f965ba151",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-2.json",
+                    "sha256": "6899bb23548fd8f67b09657399e82f5045924da5f9a6afab96d7e54c0432f9b4",
+                    "size": 720342
+                  }
+                },
+                {
+                  "actual": 7,
+                  "expected": 7,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "f7913a10cd871bf75bee0c2a2a54a061d760f9a46ae8d00cf563ae8d667c8d9d",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-3.json",
+                    "sha256": "2a8c67e9c18ddee744f7fb8589b11ed62dc55213b8167fff516d59a92581463c",
+                    "size": 928478
+                  }
+                },
+                {
+                  "actual": 10,
+                  "expected": 10,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "c680a8d3d9cb293e95dd11043de09b651a52a954a44254078ee192f371169782",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-4.json",
+                    "sha256": "5a7e61acd4e8c729072bf7ec5dd1014d3fcda9793a056be7adecad0036c181c1",
+                    "size": 1142623
+                  }
+                },
+                {
+                  "actual": 13,
+                  "expected": 13,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "db1d7bd38e1113b039d958c24ef201e980100cca786e333fd33240d272054ef6",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Ns-BothCoincident/routing-5.json",
+                    "sha256": "e47d3d4da400a7f0a49184184db1d61831fcdf25d493b7b2858aa17417b7faf6",
+                    "size": 1356777
+                  }
+                }
+              ]
+            },
+            {
+              "normalization": "Rs",
+              "result": {
+                "checkpoints": 6,
+                "external_listener_preserved": true,
+                "final_model_time": 11.195,
+                "following_burst_observed": true,
+                "following_burst_onsets": [
+                  10.215,
+                  10.295,
+                  10.455,
+                  10.695
+                ],
+                "foreign_input_preserved": true,
+                "inhibition_case": "BothCoincident",
+                "inhibitory_output_excursions": {
+                  "Dendrite1_10.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_18.InhSynapse1": 1.301009932029497e-09,
+                  "Dendrite1_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite2_10.InhSynapse1": 1.5809885991080874e-09,
+                  "Dendrite2_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite3_10.InhSynapse1": 1.435600801105013e-09,
+                  "Dendrite3_2.InhSynapse1": 8.720930375308364e-10,
+                  "Dendrite4_2.InhSynapse1": 8.720930375308364e-10
+                },
+                "kind": "actual_legacy_growth_routing_regression",
+                "new_scientific_Train_credit": false,
+                "next_segment_inhibition": true,
+                "normalization": "Rs",
+                "ordinary_scheduler": true,
+                "schema_version": 3,
+                "scientific_verdict": null,
+                "second_tip_move_model_time": 8.704,
+                "segment_ei": true,
+                "segment_ei_delta": 1,
+                "source_positive_samples": 48,
+                "two_tip_moves_observed": true
+              },
+              "result_file": {
+                "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/result.json",
+                "sha256": "7c48aabf90bdd07133590e8152b7ddfa6dc5b856556953af08a414686d7fa326",
+                "size": 1242
+              },
+              "witnesses": [
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_2.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "34c572dc1e4ce4983fe98084cb3abec1e4a50c288ab1fe6f2023829b58c855b3",
+                  "model_time": 0.0005,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-0.json",
+                    "sha256": "e971db1898622837c712c8818317b708912e24b2f004eec925c2c24a339b26d1",
+                    "size": 321236
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_2.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "2f00c1e2597ea76971b5a94a94aed85681a4de54eec37b8cb35711f6f8c9faee",
+                  "model_time": 2.581,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-1.json",
+                    "sha256": "4bd1c4c6eef515743e59cbb19d63d6d290e5d571e28dafc251f6d90db483e134",
+                    "size": 518041
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_2.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "312bd6b5826bb66ef3279cb9bf206b8275955b877ce2b807605b37e4185a0fa2",
+                  "model_time": 4.622,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-2.json",
+                    "sha256": "86b91aaf90a9ba86ae04d2dfe9981634164c00d903338975c115347e46668862",
+                    "size": 714507
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_10.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "e6a107a5b8766dc533b12c652b56517eed2e4e8d13c4345fe02fac9dc394c391",
+                  "model_time": 6.663,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-3.json",
+                    "sha256": "94ada72f73b4754c523f1190882342e6cd2833589169973ca15a7b6726eff804",
+                    "size": 910973
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_10.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "125e9f9e32c2bf6e6b2830f3e1bd1ee7ef7b1806cdb1d012fbe10d69f11c35b8",
+                  "model_time": 8.704,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-4.json",
+                    "sha256": "805ae5118daa5c8e157017dab888ce1fe1a9bbe8614ecc45a7ee5d09037c7a3a",
+                    "size": 1107592
+                  }
+                },
+                {
+                  "actual": 4,
+                  "expected": 4,
+                  "extra": [],
+                  "inhibitory_actual": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "inhibitory_expected": [
+                    "Dendrite1_18.InhSynapse1",
+                    "Dendrite2_18.InhSynapse1",
+                    "Dendrite3_10.InhSynapse1",
+                    "Dendrite4_2.InhSynapse1"
+                  ],
+                  "missing": [],
+                  "model_revision": "48448a08da3d60d5060f61cececd65640947acd74eb8b733852431dbe234717a",
+                  "model_time": 10.7455,
+                  "record": {
+                    "path": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1/regression/native/legacy-growth-routing/Rs-BothCoincident/routing-5.json",
+                    "sha256": "91a3f29b6365be165f9456fbc33a0dc1b728c247e7bdcb2d826e38f6d363cf45",
+                    "size": 1304213
+                  }
+                }
+              ]
+            }
+          ],
+          "execution": "completed",
+          "inhibition_case": "BothCoincident",
+          "new_Native_calls": 1,
+          "new_scientific_Train_credit": false,
+          "scientific_verdict": null,
+          "validity": "accepted_corrected_legacy_growth_routing"
+        },
+        "native_result": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-bothcoincident-acceptance-20261204-r1/native-result.json",
+          "sha256": "9d936c8a69b3c751930705fb7802f7f4ed9cff091824cd6ad19f2cc01ba0d09f",
+          "size": 438
+        },
+        "primary_output": "/home/user/TimeLearnerCadenceOutputs/M40-growth-routing-bothcoincident-acceptance-20261204-r1",
+        "metadata": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-growth-routing-bothcoincident-acceptance-20261204-r1"
+      }
+    ]
+  },
+  "complete_primary": {
+    "job": "M40-Classic-growth-inhibition-eight-complete-primary-20261204-r1",
+    "unit": "MainPID=0\nActiveState=inactive\n",
+    "terminal.json": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3726,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/74/74a02f38a09b3620375fcf6f7edd354f441081144506b372a7d04259f4e14606",
+        "schema_version": 1,
+        "sha256": "74a02f38a09b3620375fcf6f7edd354f441081144506b372a7d04259f4e14606"
+      },
+      "compressed_bytes": 39257940,
+      "execution": "completed",
+      "expanded_bytes": 307988968,
+      "independent_restoration_complete": false,
+      "members": 283,
+      "named_catalogue": {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/M40-Classic-growth-inhibition-eight-complete-primary-20261204.json",
+        "sha256": "74a02f38a09b3620375fcf6f7edd354f441081144506b372a7d04259f4e14606",
+        "size": 3726
+      },
+      "new_Train": false,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 52929,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a6/a669ec25c4e54ac5ff052a49f8663701247ba74ea4371dcb0623317cff3a8ff7",
+          "schema_version": 2,
+          "sha256": "a669ec25c4e54ac5ff052a49f8663701247ba74ea4371dcb0623317cff3a8ff7",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 39257940,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/3c/3c978e3fa48d6aebc7696f0ee7aa6be90f7d22cce4d0976f0fa1d0b9514c93cc",
+          "schema_version": 2,
+          "sha256": "3c978e3fa48d6aebc7696f0ee7aa6be90f7d22cce4d0976f0fa1d0b9514c93cc",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "scientific_verdict": null,
+      "validity": "valid_complete_closed_native_regression_primary"
+    }
+  },
+  "declaration": "LegacyGrowthRoutingInhibitionFollowup-20261204.ru.md",
+  "independent_primary_restoration_complete": false,
+  "all_original_algorithm_lifecycle_contracts_reopened": false,
+  "new_scientific_Train_credit": false
+}

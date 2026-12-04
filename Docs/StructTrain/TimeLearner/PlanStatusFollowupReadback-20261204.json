@@ -1,0 +1,1704 @@
+{
+  "kind": "timelearner_verified_plan_status_followup",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:38:05.900551+00:00",
+  "readers": {
+    "UTC": "2026-12-04T12:35:30.790783+00:00",
+    "rows": [
+      {
+        "job": "Elder-growth-routing-reader-compatibility-20261204-r1",
+        "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n",
+        "output_exists": true,
+        "terminal.json": {
+          "execution": "completed",
+          "members": 409,
+          "new_Native_calls": 0,
+          "receipt": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 20978,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/54/54ea0b855078ba7e829522999486a27ee76ba5c347672424938a8f0fdaca25ae",
+            "schema_version": 2,
+            "sha256": "54ea0b855078ba7e829522999486a27ee76ba5c347672424938a8f0fdaca25ae",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "scientific_verdict": null,
+          "source_files_unchanged": true,
+          "validity": "valid_independent_growth_routing_primary"
+        },
+        "receipt.json": {
+          "all_primary_bytes_restored": true,
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 4149,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/00/004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568",
+            "schema_version": 1,
+            "sha256": "004573f07ee24f0d1ff6e385f20c9fa6b1750103e308907f4ac581c2532cf568"
+          },
+          "declared_runtime_bytes_checked": [
+            {
+              "declared_files": 30,
+              "label": "runtime2",
+              "relocated_runtime_admitted": false
+            },
+            {
+              "declared_files": 30,
+              "label": "runtime3",
+              "relocated_runtime_admitted": false
+            },
+            {
+              "declared_files": 30,
+              "label": "runtime4",
+              "relocated_runtime_admitted": false
+            },
+            {
+              "declared_files": 30,
+              "label": "runtime5",
+              "relocated_runtime_admitted": false
+            }
+          ],
+          "expanded_bytes": 480728104,
+          "independent_scientific_Train": false,
+          "kind": "timelearner_growth_routing_primary_independent_reader",
+          "members": 409,
+          "new_Native_calls": 0,
+          "original_invalid_fixture_not_algorithm_proof": true,
+          "original_prefix_trace_equal": {
+            "Ns": true,
+            "Rs": true
+          },
+          "reused_restoration_fully_reverified": true,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "stages": [
+            {
+              "assertion_status": "failed",
+              "label": "original_fixture_failure",
+              "normalizations": [
+                {
+                  "graphs": [
+                    {
+                      "diagnostics": [
+                        "unused_boundary_source",
+                        "unused_boundary_source"
+                      ],
+                      "extra": [],
+                      "identity_valid": false,
+                      "missing": [],
+                      "model_revision": null,
+                      "model_time": 0.0005,
+                      "semantic_model_validated": false
+                    }
+                  ],
+                  "normalization": "Ns",
+                  "trace": {
+                    "final_time": 0.0005,
+                    "positive_samples": 0,
+                    "rows": 1,
+                    "stimulus_edges": []
+                  }
+                },
+                {
+                  "graphs": [
+                    {
+                      "diagnostics": [
+                        "unused_boundary_source",
+                        "unused_boundary_source"
+                      ],
+                      "extra": [],
+                      "identity_valid": false,
+                      "missing": [],
+                      "model_revision": null,
+                      "model_time": 0.0005,
+                      "semantic_model_validated": false
+                    }
+                  ],
+                  "normalization": "Rs",
+                  "trace": {
+                    "final_time": 0.0005,
+                    "positive_samples": 0,
+                    "rows": 1,
+                    "stimulus_edges": []
+                  }
+                }
+              ]
+            },
+            {
+              "assertion_status": "failed",
+              "label": "original_source_defect",
+              "normalizations": [
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 5,
+                      "expected": 5,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 7,
+                      "expected": 7,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 11,
+                      "expected": 10,
+                      "extra": [
+                        "Dendrite1_9.ExcSynapse1"
+                      ],
+                      "missing": [],
+                      "model_revision": "002c3ea3eb53850f48039614e32e0b9eb9845b88c1ef5a8bf7fbca99c17011b9",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Ns",
+                  "trace": {
+                    "final_time": 8.704,
+                    "positive_samples": 40,
+                    "rows": 17408,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654
+                    ]
+                  }
+                },
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 5,
+                      "expected": 4,
+                      "extra": [
+                        "Dendrite1_9.ExcSynapse1"
+                      ],
+                      "missing": [],
+                      "model_revision": "2f102363608eb1d3524fd0acf65e14a54fb647379c395fa4d6d7f37e7006498e",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Rs",
+                  "trace": {
+                    "final_time": 8.704,
+                    "positive_samples": 40,
+                    "rows": 17408,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "assertion_status": "passed",
+              "label": "corrected_boundary_only",
+              "normalizations": [
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 5,
+                      "expected": 5,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 7,
+                      "expected": 7,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 10,
+                      "expected": 10,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Ns",
+                  "trace": {
+                    "final_time": 9.704,
+                    "positive_samples": 40,
+                    "rows": 19408,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654
+                    ]
+                  }
+                },
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Rs",
+                  "trace": {
+                    "final_time": 9.704,
+                    "positive_samples": 40,
+                    "rows": 19408,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "assertion_status": "passed",
+              "label": "corrected_following_burst",
+              "normalizations": [
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "9eaca1ce554406e49aac92d143cba22dbf57f9b793a2aa006443812bbbc2a03d",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "16932d7f3e9e32e04854440f46e38fc39cfd6e86e1053aa52cb62a2528384e51",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 5,
+                      "expected": 5,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "59f5de34f7a0fea76e0c400cb9b1331cb269b0c4868dae0fd23db636ed3f7d85",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 7,
+                      "expected": 7,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "fda7ac29b3cc04d6a302b2dfd8ec17e3ebc1feb4b8858dd5c4fdf58c41299f8b",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 10,
+                      "expected": 10,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "1e80174e7f1c793cc264b2cde88592e735b41822a45ced68bd48efc17967800b",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 13,
+                      "expected": 13,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "4bdbfb8e6783ffb7b47485877f7ac783475e03fdf49f216c3d925ac02035af58",
+                      "model_time": 10.7455,
+                      "tips": {
+                        "1": 17,
+                        "2": 17,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Ns",
+                  "trace": {
+                    "closed_after_last_stimulus": true,
+                    "final_time": 11.195,
+                    "following_burst_onsets": [
+                      10.215,
+                      10.295,
+                      10.455,
+                      10.695
+                    ],
+                    "positive_samples": 48,
+                    "rows": 22390,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654,
+                      10.215,
+                      10.295,
+                      10.455,
+                      10.695
+                    ]
+                  }
+                },
+                {
+                  "graphs": [
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "c0b794d5266a6d730fe72192cbe9d252ebbb2e8591dfed55442dd5a659b699fa",
+                      "model_time": 0.0005,
+                      "tips": {
+                        "1": 1,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "ba9a3ef927e6b09ca0c454ab48674a97e92aa3a4f6d154b4366e95245df697e0",
+                      "model_time": 2.581,
+                      "tips": {
+                        "1": 9,
+                        "2": 1,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "309b46c6c8059b821745048dc8c51767d3131a24cd396846cf4cc48b1350f809",
+                      "model_time": 4.622,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 1,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "2c19ccbfaf947cc882043ec5ce29ab7ddccb3924121489842419579dd859f61e",
+                      "model_time": 6.663,
+                      "tips": {
+                        "1": 9,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "a3eb7507e952984024138c9d582227c24b9e55180e4126c085f4c5cd4997fe1a",
+                      "model_time": 8.704,
+                      "tips": {
+                        "1": 17,
+                        "2": 9,
+                        "3": 9,
+                        "4": 1
+                      }
+                    },
+                    {
+                      "actual": 4,
+                      "expected": 4,
+                      "extra": [],
+                      "missing": [],
+                      "model_revision": "ea2be5638118ffd82e381b047e8f667c7c75ca8880c4295ce55a945bf0921029",
+                      "model_time": 10.7455,
+                      "tips": {
+                        "1": 17,
+                        "2": 17,
+                        "3": 9,
+                        "4": 1
+                      }
+                    }
+                  ],
+                  "normalization": "Rs",
+                  "trace": {
+                    "closed_after_last_stimulus": true,
+                    "final_time": 11.195,
+                    "following_burst_onsets": [
+                      10.215,
+                      10.295,
+                      10.455,
+                      10.695
+                    ],
+                    "positive_samples": 48,
+                    "rows": 22390,
+                    "stimulus_edges": [
+                      0.01,
+                      0.09,
+                      0.25,
+                      0.49,
+                      2.051,
+                      2.131,
+                      2.291,
+                      2.531,
+                      4.092,
+                      4.172,
+                      4.332,
+                      4.572,
+                      6.133,
+                      6.213,
+                      6.373,
+                      6.613,
+                      8.174,
+                      8.254,
+                      8.414,
+                      8.654,
+                      10.215,
+                      10.295,
+                      10.455,
+                      10.695
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "job": "Elder-growth-inhibition-eight-independent-primary-20261204-r1",
+        "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n",
+        "output_exists": false
+      },
+      {
+        "job": "Elder-matched-ClassicNs-native-independent24-gallery48-20261204-r1",
+        "unit": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n",
+        "output_exists": true,
+        "terminal.json": {
+          "execution": "completed",
+          "figures": 48,
+          "new_Native_calls": 0,
+          "observations": 24,
+          "receipt": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 20568,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/e4/e411133b34469a04a9bc6a46484555506eb92c2513d1fdf7daa0acf1d0e914f0",
+            "schema_version": 2,
+            "sha256": "e411133b34469a04a9bc6a46484555506eb92c2513d1fdf7daa0acf1d0e914f0",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "scientific_verdict": null,
+          "validity": "complete_independent_primary_reader_and_figures",
+          "visually_reviewed": false
+        },
+        "receipt.json": {
+          "all_primary_bytes_restored": true,
+          "bundle_members": 360,
+          "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Elder-matched-ClassicNs-native-independent24-gallery48-20261204-r1",
+          "cache_files": 269,
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 26806,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/d5/d526069561da87b5a27086cca54b3c78d07fd3cc612e1ee16eb9aea106bce910",
+            "schema_version": 1,
+            "sha256": "d526069561da87b5a27086cca54b3c78d07fd3cc612e1ee16eb9aea106bce910"
+          },
+          "expanded_bytes": 359730971,
+          "figure_sets": 48,
+          "kind": "timelearner_matched_primary_independent_reader_and_figures",
+          "metrics": {
+            "Test": {
+              "by_reset_policy": {
+                "reset_per_trial": {
+                  "FN": 0,
+                  "FP": 4,
+                  "TN": 3,
+                  "TP": 1,
+                  "accuracy": 0.5,
+                  "criterion_assessed": true,
+                  "criterion_satisfied": false,
+                  "foil_response_rate": 0.5714285714285714,
+                  "foils": 7,
+                  "target_hit_rate": 1.0,
+                  "target_trials_with_outside_spikes": 0,
+                  "targets": 1
+                }
+              },
+              "calibration": {
+                "ltzone_path": "$.LTZone",
+                "protocol": "matched-real-probe-fixed-threshold",
+                "status": "fixed",
+                "threshold": 0.012670215194445819
+              },
+              "calibration_confirmed": false,
+              "calibration_evidence_checked": false,
+              "coverage_policy": "per_trial_windows",
+              "criterion": {
+                "anchor": "onset",
+                "begin_offset": 0.0,
+                "end_offset": null,
+                "id": "post_anchor_target_whole_window_foil_v1",
+                "reject_target_outside_window": true
+              },
+              "data_only": true,
+              "declared_training_outcome": null,
+              "effective_threshold": 0.012670215194445819,
+              "evaluation_spec_digest": "bb0799953059ea529b6493fb356ccf99e9a16630d3911472089f646fba4340b9",
+              "evaluation_verdict": null,
+              "invalid_trial_ids": [],
+              "model_revision": "277c506f1b2653f066ab52533bfa04c301a46aced83395a928f6aa5e14d17b01",
+              "native_execution_verified": false,
+              "pooled_counts": {
+                "FN": 0,
+                "FP": 4,
+                "TN": 3,
+                "TP": 1,
+                "accuracy": 0.5,
+                "foil_response_rate": 0.5714285714285714,
+                "foils": 7,
+                "target_hit_rate": 1.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              },
+              "reason": "complete_declared_evaluation",
+              "run_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test",
+              "schema_version": 1,
+              "source_boundary": {
+                "archive_sha256": "b4429db1f536fe444cc01ded848ba89e90bc0e56d002d2f3d504bad53ac5337f",
+                "kind": "matched_closed_physical_model",
+                "model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+                "schema_version": 1
+              },
+              "source_training_evidence_checked": false,
+              "training_certificate_present": false,
+              "training_completed": null,
+              "trials": [
+                {
+                  "classification": "TP",
+                  "early_spikes": [],
+                  "label": "target",
+                  "late_spikes": [],
+                  "presentation_index": 0,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 0.01,
+                  "response_end": 2.0,
+                  "sample_id": "phasea-row-0",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-0",
+                  "window_spikes": [
+                    0.5035
+                  ]
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 1,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 2.0105,
+                  "response_end": 4.000500000000001,
+                  "sample_id": "phasea-row-1",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-1",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 2,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 4.011,
+                  "response_end": 6.001,
+                  "sample_id": "phasea-row-2",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-2",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 3,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 6.0115,
+                  "response_end": 8.0015,
+                  "sample_id": "phasea-row-3",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-3",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 4,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 8.012,
+                  "response_end": 10.002,
+                  "sample_id": "phasea-row-4",
+                  "spike_count": 2,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-4",
+                  "window_spikes": [
+                    8.035,
+                    8.504
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 5,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 10.0125,
+                  "response_end": 12.0025,
+                  "sample_id": "phasea-row-5",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-5",
+                  "window_spikes": [
+                    10.495
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 6,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 12.013,
+                  "response_end": 14.003,
+                  "sample_id": "phasea-row-6",
+                  "spike_count": 2,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-6",
+                  "window_spikes": [
+                    12.0645,
+                    12.5045
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 7,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 14.0135,
+                  "response_end": 16.003500000000003,
+                  "sample_id": "phasea-row-7",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/Test/phasea-row-7",
+                  "window_spikes": [
+                    14.4635
+                  ]
+                }
+              ],
+              "validity": "valid"
+            },
+            "baseline": {
+              "by_reset_policy": {
+                "reset_per_trial": {
+                  "FN": 1,
+                  "FP": 0,
+                  "TN": 7,
+                  "TP": 0,
+                  "accuracy": 0.875,
+                  "criterion_assessed": true,
+                  "criterion_satisfied": false,
+                  "foil_response_rate": 0.0,
+                  "foils": 7,
+                  "target_hit_rate": 0.0,
+                  "target_trials_with_outside_spikes": 0,
+                  "targets": 1
+                }
+              },
+              "calibration": {
+                "ltzone_path": "$.LTZone",
+                "protocol": "matched-real-probe-fixed-threshold",
+                "status": "fixed",
+                "threshold": 100
+              },
+              "calibration_confirmed": false,
+              "calibration_evidence_checked": false,
+              "coverage_policy": "per_trial_windows",
+              "criterion": {
+                "anchor": "onset",
+                "begin_offset": 0.0,
+                "end_offset": null,
+                "id": "post_anchor_target_whole_window_foil_v1",
+                "reject_target_outside_window": true
+              },
+              "data_only": true,
+              "declared_training_outcome": null,
+              "effective_threshold": 100.0,
+              "evaluation_spec_digest": "182002bb8a540a0579262f842a13d87ebafadff906fed2f0ef1a6692e79ed1e3",
+              "evaluation_verdict": null,
+              "invalid_trial_ids": [],
+              "model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+              "native_execution_verified": false,
+              "pooled_counts": {
+                "FN": 1,
+                "FP": 0,
+                "TN": 7,
+                "TP": 0,
+                "accuracy": 0.875,
+                "foil_response_rate": 0.0,
+                "foils": 7,
+                "target_hit_rate": 0.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              },
+              "reason": "complete_declared_evaluation",
+              "run_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline",
+              "schema_version": 1,
+              "source_boundary": {
+                "archive_sha256": "b4429db1f536fe444cc01ded848ba89e90bc0e56d002d2f3d504bad53ac5337f",
+                "kind": "matched_closed_physical_model",
+                "model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+                "schema_version": 1
+              },
+              "source_training_evidence_checked": false,
+              "training_certificate_present": false,
+              "training_completed": null,
+              "trials": [
+                {
+                  "classification": "FN",
+                  "early_spikes": [],
+                  "label": "target",
+                  "late_spikes": [],
+                  "presentation_index": 0,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 0.01,
+                  "response_end": 2.0,
+                  "sample_id": "phasea-row-0",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-0",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 1,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 2.0105,
+                  "response_end": 4.000500000000001,
+                  "sample_id": "phasea-row-1",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-1",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 2,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 4.011,
+                  "response_end": 6.001,
+                  "sample_id": "phasea-row-2",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-2",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 3,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 6.0115,
+                  "response_end": 8.0015,
+                  "sample_id": "phasea-row-3",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-3",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 4,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 8.012,
+                  "response_end": 10.002,
+                  "sample_id": "phasea-row-4",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-4",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 5,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 10.0125,
+                  "response_end": 12.0025,
+                  "sample_id": "phasea-row-5",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-5",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 6,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 12.013,
+                  "response_end": 14.003,
+                  "sample_id": "phasea-row-6",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-6",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 7,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 14.0135,
+                  "response_end": 16.003500000000003,
+                  "sample_id": "phasea-row-7",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/baseline/phasea-row-7",
+                  "window_spikes": []
+                }
+              ],
+              "validity": "valid"
+            },
+            "confirmation": {
+              "by_reset_policy": {
+                "reset_per_trial": {
+                  "FN": 0,
+                  "FP": 4,
+                  "TN": 3,
+                  "TP": 1,
+                  "accuracy": 0.5,
+                  "criterion_assessed": true,
+                  "criterion_satisfied": false,
+                  "foil_response_rate": 0.5714285714285714,
+                  "foils": 7,
+                  "target_hit_rate": 1.0,
+                  "target_trials_with_outside_spikes": 0,
+                  "targets": 1
+                }
+              },
+              "calibration": {
+                "ltzone_path": "$.LTZone",
+                "protocol": "matched-real-probe-fixed-threshold",
+                "status": "fixed",
+                "threshold": 0.012670215194445819
+              },
+              "calibration_confirmed": false,
+              "calibration_evidence_checked": false,
+              "coverage_policy": "per_trial_windows",
+              "criterion": {
+                "anchor": "onset",
+                "begin_offset": 0.0,
+                "end_offset": null,
+                "id": "post_anchor_target_whole_window_foil_v1",
+                "reject_target_outside_window": true
+              },
+              "data_only": true,
+              "declared_training_outcome": null,
+              "effective_threshold": 0.012670215194445819,
+              "evaluation_spec_digest": "76146cd8fdc9261ceb48ed30c9067f9f49705dbce0c87d8c5a770786cf2cc6e7",
+              "evaluation_verdict": null,
+              "invalid_trial_ids": [],
+              "model_revision": "277c506f1b2653f066ab52533bfa04c301a46aced83395a928f6aa5e14d17b01",
+              "native_execution_verified": false,
+              "pooled_counts": {
+                "FN": 0,
+                "FP": 4,
+                "TN": 3,
+                "TP": 1,
+                "accuracy": 0.5,
+                "foil_response_rate": 0.5714285714285714,
+                "foils": 7,
+                "target_hit_rate": 1.0,
+                "target_trials_with_outside_spikes": 0,
+                "targets": 1
+              },
+              "reason": "complete_declared_evaluation",
+              "run_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation",
+              "schema_version": 1,
+              "source_boundary": {
+                "archive_sha256": "b4429db1f536fe444cc01ded848ba89e90bc0e56d002d2f3d504bad53ac5337f",
+                "kind": "matched_closed_physical_model",
+                "model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74",
+                "schema_version": 1
+              },
+              "source_training_evidence_checked": false,
+              "training_certificate_present": false,
+              "training_completed": null,
+              "trials": [
+                {
+                  "classification": "TP",
+                  "early_spikes": [],
+                  "label": "target",
+                  "late_spikes": [],
+                  "presentation_index": 0,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 0.01,
+                  "response_end": 2.0,
+                  "sample_id": "phasea-row-0",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-0",
+                  "window_spikes": [
+                    0.5035
+                  ]
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 1,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 2.0105,
+                  "response_end": 4.000500000000001,
+                  "sample_id": "phasea-row-1",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-1",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 2,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 4.011,
+                  "response_end": 6.001,
+                  "sample_id": "phasea-row-2",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-2",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "TN",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 3,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 6.0115,
+                  "response_end": 8.0015,
+                  "sample_id": "phasea-row-3",
+                  "spike_count": 0,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-3",
+                  "window_spikes": []
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 4,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 8.012,
+                  "response_end": 10.002,
+                  "sample_id": "phasea-row-4",
+                  "spike_count": 2,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-4",
+                  "window_spikes": [
+                    8.035,
+                    8.504
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 5,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 10.0125,
+                  "response_end": 12.0025,
+                  "sample_id": "phasea-row-5",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-5",
+                  "window_spikes": [
+                    10.495
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 6,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 12.013,
+                  "response_end": 14.003,
+                  "sample_id": "phasea-row-6",
+                  "spike_count": 2,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-6",
+                  "window_spikes": [
+                    12.0645,
+                    12.5045
+                  ]
+                },
+                {
+                  "classification": "FP",
+                  "early_spikes": [],
+                  "label": "foil",
+                  "late_spikes": [],
+                  "presentation_index": 7,
+                  "reset_policy": "reset_per_trial",
+                  "response_begin": 14.0135,
+                  "response_end": 16.003500000000003,
+                  "sample_id": "phasea-row-7",
+                  "spike_count": 1,
+                  "trial_id": "M40-matched-ClassicNs-native-frozen8-20261204-r1/confirmation/phasea-row-7",
+                  "window_spikes": [
+                    14.4635
+                  ]
+                }
+              ],
+              "validity": "valid"
+            }
+          },
+          "metrics_recomputed_equal": true,
+          "new_Native_calls": 0,
+          "new_Train": false,
+          "observations": 24,
+          "schema_version": 1,
+          "scientific_verdict": null,
+          "source_training_evidence_checked": false,
+          "training_role_and_physical_source_bound": {
+            "controller_version_property": 1,
+            "declaration_archive_member": "training-output/ClassicNsNative/native/matched-training/Classic-Ns/native/declaration.json",
+            "final_training_result_available": false,
+            "model_archive_member": "training-output/ClassicNsNative/native/matched-training/Classic-Ns/native/physical-model-archive.json",
+            "result_archive_member": null,
+            "role": "native_service",
+            "source_model_revision": "b4cdb8c05bac3df2d55e0fcbaad0d1b7f85809a7a4ad45eba8a4f332dba43c74"
+          },
+          "visually_reviewed": false
+        }
+      }
+    ]
+  },
+  "inhibition_independent_reader_launch": {
+    "control_commit": "c7e3fb8a05941d3cd0435ecc3b9402fc173be4d5",
+    "request_sha256": "65da06637cb2ea008acdd3f77c15c1c316cb536a3a01eb5c4ededaee92113597",
+    "unit": "tl-Elder-growth-inhibition-eight-independent-primary-20261204-r1",
+    "state": "MainPID=1060330\nActiveState=active\nSubState=running\nInvocationID=6fa0ccda917e4650b98addc63a676c8c\n"
+  },
+  "fleet": {
+    "kind": "timelearner_fleet_load",
+    "schema_version": 1,
+    "UTC": "2026-12-04T12:35:31.071084+00:00",
+    "workers": [
+      {
+        "name": "Elder",
+        "address": "10.245.1.11",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:31.795251+00:00",
+          "cpu": {
+            "logical_cpus": 8,
+            "busy_percent": 13.170731707317072,
+            "used_logical_cores": 1.053658536585366,
+            "sample_seconds": 1.0013684555888176,
+            "load_average": [
+              0.9345703125,
+              0.80859375,
+              0.8310546875
+            ]
+          },
+          "memory": {
+            "total_bytes": 33520996352,
+            "available_bytes": 29228093440
+          },
+          "disk": {
+            "path": "/home/user/timelearner-refactor",
+            "free_bytes": 1863467008,
+            "total_bytes": 502390513664
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.0160000000032596
+      },
+      {
+        "name": "M40",
+        "address": "10.245.1.17",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": false,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:30.143684+00:00",
+          "cpu": {
+            "logical_cpus": 12,
+            "busy_percent": 0.6519967400162999,
+            "used_logical_cores": 0.07823960880195599,
+            "sample_seconds": 1.000644794665277,
+            "load_average": [
+              0.072265625,
+              0.12744140625,
+              0.50634765625
+            ]
+          },
+          "memory": {
+            "total_bytes": 50436325376,
+            "available_bytes": 45169303552
+          },
+          "disk": {
+            "path": "/media/user/Data/TimeLearnerRefactor",
+            "free_bytes": 9738502144,
+            "total_bytes": 3936820731904
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.0939999999827705
+      },
+      {
+        "name": "Win14",
+        "address": "10.245.1.14",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:11.029339+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 9.30316091954023,
+            "used_logical_cores": 1.488505747126437,
+            "sample_seconds": 1.8225465000141412,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 32107872256,
+            "available_bytes": 16909193216
+          },
+          "disk": {
+            "path": "C:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 821283815424,
+            "total_bytes": 2047237681152
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 3.7809999999881256
+      },
+      {
+        "name": "Win8",
+        "address": "10.245.1.8",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:30.152949+00:00",
+          "cpu": {
+            "logical_cpus": 16,
+            "busy_percent": 11.432083589428396,
+            "used_logical_cores": 1.8291333743085434,
+            "sample_seconds": 1.2736840001307428,
+            "load_average": null
+          },
+          "memory": {
+            "total_bytes": 33718480896,
+            "available_bytes": 23522459648
+          },
+          "disk": {
+            "path": "D:\\Projects\\TimeLearnerWorker",
+            "free_bytes": 429228314624,
+            "total_bytes": 510769754112
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.562999999994645
+      },
+      {
+        "name": "Jump12",
+        "address": "10.245.1.12",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 34359738368,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:29.824691+00:00",
+          "cpu": {
+            "logical_cpus": 32,
+            "busy_percent": 10.518814139110605,
+            "used_logical_cores": 3.3660205245153936,
+            "sample_seconds": 1.0005282955244184,
+            "load_average": [
+              3.2431640625,
+              2.34765625,
+              2.29052734375
+            ]
+          },
+          "memory": {
+            "total_bytes": 67253485568,
+            "available_bytes": 35514609664
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk",
+            "free_bytes": 65814999040,
+            "total_bytes": 982818799616
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 1.702999999979511
+      },
+      {
+        "name": "Worker4",
+        "address": "10.245.1.4",
+        "access": "ok",
+        "activity": "no_recognized_task",
+        "minimum_free_bytes": 17179869184,
+        "disk_floor_satisfied": true,
+        "native_processes": 0,
+        "build_processes": 0,
+        "observation": {
+          "schema_version": 1,
+          "UTC": "2026-12-04T12:35:30.007593+00:00",
+          "cpu": {
+            "logical_cpus": 4,
+            "busy_percent": 16.666666666666668,
+            "used_logical_cores": 0.6666666666666667,
+            "sample_seconds": 1.0008225617930293,
+            "load_average": [
+              1.44140625,
+              1.0849609375,
+              1.00048828125
+            ]
+          },
+          "memory": {
+            "total_bytes": 33551585280,
+            "available_bytes": 15093821440
+          },
+          "disk": {
+            "path": "/home/user/Nmsdk-experiments",
+            "free_bytes": 90731274240,
+            "total_bytes": 502392610816
+          },
+          "recognized_processes": [],
+          "live_recorded_controllers": [],
+          "unreadable_owner_records": 0,
+          "process_inventory_is_not_a_reservation_or_SDK_admission": true
+        },
+        "query_wall_seconds": 2.077999999979511
+      }
+    ],
+    "priority_order": [
+      "Elder",
+      "M40",
+      "Win14",
+      "Win8",
+      "Jump12",
+      "Worker4"
+    ],
+    "starts_or_stops_jobs": false,
+    "scientific_verdict": null
+  },
+  "new_Native_calls": 0,
+  "whole_plan_complete": false
+}
