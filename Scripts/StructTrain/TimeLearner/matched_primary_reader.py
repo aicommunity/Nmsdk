@@ -132,6 +132,9 @@ def run(request):
     B, A, D, AR = map(Path, (q[k] for k in ('base', 'actor', 'data', 'archive')))
     O = B/'readbacks'/q['job_id']; W = D/'workspaces/matched-independent-reader'/q['job_id']
     L = Path(q['local_output']); cache = D/'cache/timelearner'/q['job_id']
+    local_limit = q.get('maximum_local_bytes', 224*1024**2)
+    if type(local_limit) is not int or not 64*1024**2 <= local_limit <= 224*1024**2:
+        raise ValueError('matched_reader_local_budget_invalid')
     if any(p.exists() for p in (O, W, L, cache)): raise ValueError('matched_reader_output_exists')
     O.mkdir(); W.mkdir(parents=True); L.mkdir(parents=True)
     log = (O/'worker.log').open('x', encoding='utf8', buffering=1); sys.stdout = sys.stderr = log
@@ -151,19 +154,19 @@ def run(request):
     def guard():
         require(not errors and time.monotonic()-begun < 7200 and not (C/'cancel.request').exists(), 'matched_reader_cancel_wall_or_monitor')
         require(shutil.disk_usage(B).free >= int(1.5*1024**3) and _allocated_output_bytes(O) <= 32*1024**2
-                and _allocated_output_bytes(L) <= 224*1024**2, 'matched_reader_local_bound')
+                and _allocated_output_bytes(L) <= local_limit, 'matched_reader_local_bound')
         require(shutil.disk_usage(D).free >= 32*1024**3 and _allocated_output_bytes(W) <= 2*1024**3, 'matched_reader_shared_bound')
         if lease: pool.heartbeat(lease['token'], ttl_seconds=1200)
         if dl: disk.heartbeat(dl['token'], ttl_seconds=1200)
     try:
         require(file_record(C/'worker.py')['sha256'] == q['worker_sha256'], 'matched_reader_worker_changed')
-        require(shutil.disk_usage(B).free >= int(1.5*1024**3)+256*1024**2, 'matched_reader_local_admission')
+        require(shutil.disk_usage(B).free >= int(1.5*1024**3)+local_limit+32*1024**2, 'matched_reader_local_admission')
         _data_root(D); before = _source_snapshot(A, q['actor_commit'])
         pool = Reservations.open_existing(B/'resource-reservations.sqlite3')
         disk = Reservations.open_existing(q.get('data_registry', B/'resource-reservations-disk2tb.sqlite3'))
         lease = pool.reserve(q['job_id'], coalesce_resource_requests([dict(path=str(p), access=a) for p, a in
             [(A, 'read'), (C, 'read'), (AR, 'read'), (D/'archive', 'read'), (O, 'write'), (L, 'write')]]),
-            ttl_seconds=1200, demands=dict(slots=1, memory_bytes=2*1024**3, disk_bytes=256*1024**2))
+            ttl_seconds=1200, demands=dict(slots=1, memory_bytes=2*1024**3, disk_bytes=local_limit+32*1024**2))
         dl = disk.reserve(q['job_id'], [dict(path=str(p), access='write') for p in (W, cache)],
                           ttl_seconds=1200, demands=dict(disk_bytes=2*1024**3))
         write('reservations.json', dict(main=lease, shared=dl))
@@ -229,7 +232,7 @@ def run(request):
         local = portable_inventory(L)
         from Scripts.StructTrain.TimeLearner.report_cache import publish
         cache_receipt = publish(L, cache, D, entries=list(local),
-            indexes=[name for name in local if name.endswith('index.html')], maximum_bytes=224*1024**2)
+            indexes=[name for name in local if name.endswith('index.html')], maximum_bytes=local_limit)
         require(_source_snapshot(A, q['actor_commit']) == before, 'matched_reader_actor_changed')
         receipt = dict(kind='timelearner_matched_primary_independent_reader_and_figures', schema_version=1,
             catalogue=q['catalogue'], bundle_members=len(bundle['members']), expanded_bytes=bundle['expanded_bytes'],
