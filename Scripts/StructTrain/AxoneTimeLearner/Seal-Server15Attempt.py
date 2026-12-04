@@ -93,7 +93,8 @@ def terminal(attempt, role):
         document = read(attempt/"result.json")
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control,
+        node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control or node_conduction,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
@@ -107,6 +108,15 @@ def terminal(attempt, role):
                     document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and document.get('expected_cases')==1 and
                     document.get('selected_test_id')=='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
                     'node_control_native_scope_changed')
+        if node_conduction:
+            require(document.get('execution_scope')=='windows_node_p1_envelope_v1' and
+                document.get('compiled_root_commit')=='2afbe2145151b9f11f9a93649ec1d3a34cb1ae77' and
+                document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and
+                document.get('models_requested') is True and document.get('models_executed') in (True,False,None) and
+                document.get('learning_performed') is False and document.get('classification_evaluated') is False and
+                document.get('expected_cases')==1 and type(document.get('selected_test_id')) is str and
+                document['selected_test_id']=='P1OperatingEnvelope/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/'+document['case_id'],
+                'node_conduction_native_scope_changed')
         require(
                 (document.get("complete") is True or bool(document.get("error"))),
                 "native_attempt_not_terminal")
@@ -132,6 +142,9 @@ def terminal(attempt, role):
         if node_control:
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False)
+        if node_conduction:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                models_requested=True,models_executed=document['models_executed'],learning_performed=False,classification_evaluated=False)
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
@@ -140,6 +153,7 @@ def terminal(attempt, role):
                                         "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
                                         "axone_windows_node_group_control_execution", "axone_windows_node_group_control_analysis",
+                                        "axone_node_conduction_group_execution", "axone_node_conduction_analysis",
                                         "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
                                         "axone_main_native_group_execution",
                                         "axone_main_group_matrix_dispatch",

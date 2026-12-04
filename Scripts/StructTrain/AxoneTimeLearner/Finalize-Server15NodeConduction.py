@@ -1,0 +1,171 @@
+"""Independently audit closed peer P1 captures and every physical CSV sample."""
+from __future__ import annotations
+import argparse
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path,PureWindowsPath
+import socket
+import subprocess
+import sys
+import traceback
+import xml.etree.ElementTree as ET
+
+SDK=Path(r'C:\Projects\nmsdk-axone-sdks\2afbe214')
+DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
+GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
+
+
+def load(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group-id',required=True)
+    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    if os.name!='nt' or socket.gethostname().upper()!='AQUA3060':raise RuntimeError('node_p1_reader_server15')
+    sys.dont_write_bytecode=True;own=Path(__file__).parent
+    sys.path[:0]=[str(own),str(SDK),str(SDK/'Scripts/StructTrain/AxoneTimeLearner')]
+    os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
+    import node_conduction_execution as x
+    from Scripts.StructTrain.AxoneTimeLearner import conduction_primary_claim as claims
+    from Scripts.StructTrain.AxoneTimeLearner import conduction_envelope_audit as audit
+    from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
+    from Scripts.StructTrain.AxoneTimeLearner.native_input_bundle import verify_gate
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure
+    c=x.common;seal=load('node_p1_reader_seal',own/'Seal-Server15Attempt.py');seal.root_identity(DATA,x.ARCHIVE)
+    out=a.output.resolve();x.need(not out.exists() and out.is_relative_to(DATA/'Experiments'),'node_p1_reader_fresh_output');out.mkdir()
+    report=dict(kind='axone_node_conduction_analysis',schema_version=1,analysis_complete=False,finished=False,
+        models_executed_by_reader=False,learning_performed=False,classification_evaluated=False,rows=[],failed_cases=[],
+        producer_sha256=x.record(__file__)['sha256'])
+    pool=DiskCapacity(r'C:\Projects\nmsdk-axone-control\node-conduction-primary-capacity-v1')
+    def sealed(folder,role):
+        pointer=DATA/'Seals'/folder.name/'pointer.archive.json'
+        with contextlib.redirect_stdout(io.StringIO()):
+            if not pointer.exists():seal.seal(argparse.Namespace(data_root=DATA,archive_id=x.ARCHIVE,attempt=folder,role=role,
+                seal_id=folder.name,maximum_bytes=4*x.binding.GIB,maximum_files=30000))
+            seal.verify(argparse.Namespace(data_root=DATA,archive_id=x.ARCHIVE,verify_pointer=pointer,
+                maximum_bytes=4*x.binding.GIB,maximum_files=30000))
+        return pointer,x.read(pointer)
+    try:
+        group=x.read(DATA/'Dispatch/P1/node-envelope-v1'/a.group_id/'group.json');x.validate_group_schema(group)
+        folder=DATA/'Experiments'/x.group_label(group);execution=x.read(folder/'result.json')
+        x.need(execution['kind']=='axone_node_conduction_group_execution' and execution['execution_profile']==x.SCOPE and
+            execution['compiled_root_commit']==x.ROOT and execution['producer_root_commit']==group['producer_root_commit'] and
+            execution['all_owned_worker_jobs_closed'] is True and execution['archive_drive']['released'] is True and
+            execution['dispatch_document']==group,'node_p1_reader_closed_group_required')
+        for r in group['producer_records']:
+            raw=(folder/'producer'/Path(r['workspace_path']).name).read_bytes().replace(b'\r\n',b'\n')
+            published=subprocess.check_output([str(GIT),'-C',r'C:\Projects\nmsdk-axone-timelearner','show',
+                group['producer_root_commit']+':'+r['workspace_path']],creationflags=0x08000000)
+            x.need(raw==published and __import__('hashlib').sha256(raw).hexdigest()==r['canonical_lf_sha256'],
+                'node_p1_reader_producer_not_published')
+        registry=folder/'registry';cap=x.read(registry/'capability.json');run=execution['group_result'];gid=execution['group_id']
+        x.need(c.files(registry)==execution['registry_capture']['files'],'node_p1_reader_registry_capture_changed')
+        directory=registry/'groups'/gid;manifest=x.read(directory/'manifest.json');state=x.read(directory/'state.json')
+        ledger=x.read(registry/'ledger.json');count=len(group['slots'])
+        x.need(state['state']=='closed' and state['closure']['mode']=='owned_jobs_closed' and
+            len(state['closure']['jobs'])==count and all(v['pids']==[] for v in state['closure']['jobs']) and
+            len(ledger['allocations'])==1 and ledger['allocations'][0]['state']=='closed' and
+            ledger['allocations'][0]['group_id']==gid and run['all_owned_worker_jobs_closed'] is True,
+            'node_p1_reader_actual_job_closure')
+        x.need(ledger['allocations'][0]['actual_output_bytes']==sum(r['bytes'] for r in c.files(directory).values()),
+            'node_p1_reader_registry_byte_debit')
+        group_pointer,_=sealed(folder,'analysis');closure=source_closure(SDK)
+        x.need(closure['root']['head']==x.ROOT,'node_p1_reader_frozen_sdk')
+        protocol=x.read(SDK/x.PROTOCOL)
+        for r in protocol['source_records']:
+            raw=(SDK/r['workspace_path']).read_bytes().replace(b'\r\n',b'\n')
+            x.need(len(raw)==r['canonical_lf_bytes'] and __import__('hashlib').sha256(raw).hexdigest()==r['canonical_lf_sha256'],
+                'node_p1_reader_frozen_dependency_changed:'+r['workspace_path'])
+        limits_helper=load('node_p1_reader_limits',own/'Finalize-Server15NodeGroupControls.py')
+        physics=load('node_p1_reader_physics',SDK/(x.SCRIPTS+'Analyze-Server15RecoveryFollowup.py'))
+        helper=load('node_p1_reader_trace',SDK/(x.SCRIPTS+'Analyze-Server15Conduction.py'))
+        events=load('node_p1_reader_events',SDK/(x.SCRIPTS+'Analyze-Server15Factory.py'))
+        parent=load('node_p1_reader_reference',SDK/(x.SCRIPTS+'Analyze-Server15ConductionEnvelope.py'))
+        intervals={};native_jobs=set()
+        for i,row in enumerate(group['slots']):
+            case=row['case_id'];attempt=row['attempt_id'];native=DATA/'NativeChecks'/attempt
+            try:
+                x.need(c.files(native)==execution['native_copies'][case]['files'],'node_p1_reader_native_copy_changed')
+                pointer,np=sealed(native,'native');status=np['status']
+                ticket_path=DATA/'Reservations/MainDisk'/(attempt+'.json');ticket=x.read(ticket_path)
+                with pool.transaction() as db:allocation=db.execute('SELECT state,closure_record FROM allocations WHERE token=?',(ticket['token'],)).fetchone()
+                if allocation['state']=='reserved':pool.commit_closed(ticket['token'],np['total_bytes'],np)
+                else:x.need(allocation['state']=='committed' and json.loads(allocation['closure_record'])==np,'node_p1_reader_quantity_changed')
+                x.need(status['native_checks_passed'] is True and status['process_closure']=='bound_windows_job_closed' and
+                    status['validity']=='valid','node_p1_reader_native_capture_invalid')
+                config,body=x.scientific_binding(DATA,x.reference(DATA,row['scientific_binding']),group=group,case_id=case,attempt_id=attempt)
+                primary=config['primary_identity'];claim=claims.existing(Path(config['permanent_claim_directory']),config['source_condition'],
+                    primary['production_library_trees'],primary['producer_cpp_sha256'],x.ROOT,attempt)
+                x.need(x.record(claim)==body['central_claim_authority']['record'],'node_p1_reader_actual_central_claim_changed')
+                nv=x.read(native/'result.json');runtime=x.read(native/'runtime.json');process=x.read(native/'native-gate/process/result.json')
+                owned=x.read(native/'native-gate/process/owned-process.json')
+                x.need(nv['selected_test_id']==config['selected_test_id'] and nv['native_checks_passed'] is True and
+                    runtime['source_closure']==closure and runtime['execution_profile']==x.SCOPE and
+                    x.read(native/'runtime-files-before.json')==x.read(native/'runtime-files-after.json') and
+                    x.read(native/'runtime-files-before.json')==x.read(folder/'runtime-copies.json')[case]['inventory'] and
+                    process['execution']=='completed' and process['returncode']==0 and process['all_processes_closed'] is True and
+                    process['cooperative_capture']=='completed' and process['runtime_provenance']=='loaded_files_captured' and
+                    not process['descendants_terminated'],'node_p1_reader_runtime_or_native_closure')
+                registration=x.read(directory/('registration-'+str(i)+'.json'));binding=registration['binding'];worker=manifest['workers'][i]
+                before=x.read(native/'native-group-admission-before.json');after=x.read(native/'native-group-admission-after.json')
+                x.need(before==after and before['execution_scope']==x.SCOPE and before['scientific_execution_authorized'] is True and
+                    before['group_id']==gid and before['case_id']==case and before['worker_binding']==binding and
+                    before['owner']==manifest['owner'] and before['caller_pid']==binding['pid'] and
+                    before['caller_kernel_job_membership_verified'] is True and before['coordinator_lock_observed_held'] is True,
+                    'node_p1_reader_actual_scientific_admission')
+                for r in before['external_data_inputs']:
+                    copied=native/'admission-inputs'/(r['name']+'.json')
+                    relative=PureWindowsPath(r['path']).relative_to(PureWindowsPath(cap['directory']))
+                    x.need(c.record(copied)=={k:r[k] for k in ('bytes','sha256')} and
+                        c.record(registry/relative.as_posix())==c.record(copied),'node_p1_reader_captured_live_binding_changed')
+                x.need(limits_helper.applied_limits_unchanged(x.read(native/'native-gate/process/limits-before-exec.json'),
+                    x.read(native/'native-gate/process/limits-after.json'),x.LIMITS['native_memory_bytes']) and
+                    limits_helper.applied_limits_unchanged(x.read(directory/('w'+str(i))/'limits-before-exec.json'),
+                    x.read(directory/('w'+str(i))/'limits-after.json'),x.LIMITS['worker_memory_bytes']),
+                    'node_p1_reader_applied_limits_changed')
+                outer=run['workers'][case];start,end=(int(process['process_times'][k]) for k in ('creation_filetime','exit_filetime'))
+                x.need(owned['creation_filetime']==process['process_times']['creation_filetime'] and outer['job_name']==worker['job_name'] and
+                    outer['all_processes_closed'] is True and outer['execution']=='completed' and outer['returncode']==0 and
+                    not outer['descendants_terminated'] and outer['process_times']['creation_filetime']==binding['creation_filetime'] and
+                    int(outer['process_times']['creation_filetime'])<=start<end<=int(outer['process_times']['exit_filetime']),
+                    'node_p1_reader_nested_kernel_intervals')
+                tests=list(ET.parse(native/'native-gate/native.xml').iter('testcase'))
+                x.need(len(tests)==1 and tests[0].get('classname')+'.'+tests[0].get('name')==config['selected_test_id'] and
+                    tests[0].get('status')=='run' and tests[0].get('result')=='completed' and not list(tests[0].iter('failure')) and
+                    not list(tests[0].iter('skipped')),'node_p1_reader_exact_test')
+                verify_gate(native);original=config['source_condition'];profile_path=SDK/original['profile_input_record']['workspace_path']
+                profile_input=x.read(profile_path);model,ref=parent.reference(DATA,seal,profile_input,canonical)
+                artifacts=native/'native-gate/native/AxoneBurstDiagnostic'
+                x.need({p.name for p in artifacts.iterdir()}=={case+'.json',case+'.csv'},'node_p1_reader_exact_artifacts')
+                mp=artifacts/(case+'.json');metadata=x.read(mp)
+                x.need(metadata['followup_profile_input_sha256']==x.record(profile_path)['sha256'] and
+                    metadata['followup_capacity_f']==profile_input['selected_profile']['capacity_f'] and
+                    metadata['followup_lt_time_constant_s']==profile_input['selected_profile']['lt_time_constant_s'] and
+                    metadata['operating_envelope']==dict(family=original['family'],cold_repeat_group=original['cold_repeat_group'],
+                    cold_repeat_index=original['cold_repeat_index'],declared_delay_s=original['delay_s'],independent_random_trial=False,
+                    physiological_distance_assigned=False),'node_p1_reader_effective_source_and_repeat_metadata')
+                result=audit.diagnostic(original,metadata,mp.with_suffix('.csv'),helper,events,canonical,
+                    profile_input['selected_profile'],model,physics.node_physics)
+                result.update(cold_repeat_group=original['cold_repeat_group'],cold_repeat_index=original['cold_repeat_index'],
+                    family=original['family'],execution_node=group['execution_node'],native_pointer=str(pointer),
+                    native_manifest_sha256=np['manifest']['sha256'],csv_sha256=x.record(mp.with_suffix('.csv'))['sha256'])
+                report['rows'].append(result);intervals[case]=[start,end];native_jobs.add(process['job_name'])
+            except Exception:report['failed_cases'].append(dict(case_id=case,attempt_id=attempt,error=traceback.format_exc()))
+        x.need(source_closure(SDK)==closure,'node_p1_reader_sdk_changed_after_read')
+        report.update(group_pointer=str(group_pointer),group_id=a.group_id,compiled_root_commit=x.ROOT,
+            native_producer_root_commit=group['producer_root_commit'],native_kernel_intervals=intervals,
+            distinct_native_jobs=len(native_jobs),accepted_conditions=len(report['rows']),declared_conditions=count,
+            source_inputs_and_full_waves_checked=True,original_claims_retained=True,
+            analysis_complete=len(report['rows'])==count and not report['failed_cases'])
+    except Exception:report['error']=traceback.format_exc()
+    report['finished']=True;x.write(out/'result.json',report)
+    print(json.dumps({k:v for k,v in report.items() if k not in ('rows','native_kernel_intervals')}))
+    return 0 if report['analysis_complete'] else 1
+
+
+if __name__=='__main__':raise SystemExit(main())
