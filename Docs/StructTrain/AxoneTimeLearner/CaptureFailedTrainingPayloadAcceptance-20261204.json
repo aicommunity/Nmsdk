@@ -1,0 +1,214 @@
+{
+  "kind": "axone_capture_failed_training_payload_acceptance",
+  "schema_version": 1,
+  "complete": true,
+  "producer_root": "87247e0f0a0e26de7b0ac83597b2523832623dd8",
+  "models_executed": false,
+  "new_training_performed": false,
+  "original_native_failures_promoted": false,
+  "independently_audited_payload_cases": 2,
+  "native_accepted_cases_added": 0,
+  "presentations": 28,
+  "cases": [
+    {
+      "attempt_id": "am-11b4de07-189-01",
+      "case_id": "axone_span200_c25pf_ns_hetero_s04_b2048",
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-189-01-payload-analysis-02\\pointer.archive.json",
+      "analysis_pointer_record": {
+        "bytes": 822,
+        "sha256": "c96007e6ac87bc50fb4642ee942161e20ca3cae755b083894d8735544b848455"
+      },
+      "training": {
+        "state": "Exact",
+        "presentations": 14,
+        "completed_observations": 14,
+        "exact": true,
+        "delay_edits": 3,
+        "normalization_edits": 0,
+        "final_revision": "256588fe2ac49eb7fe154a22e1a7655921a3f93e8025dbc5824f2699df9d30b8",
+        "final_parameters": [
+          {
+            "delay_ticks": 4040,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 3374,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 2040,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 40,
+            "synapses": 1,
+            "resistance": 86000000.0
+          }
+        ]
+      },
+      "archive": {
+        "sha256": "1c53597a7467e884b8f0b22258b292d28460dc0a5fb7ae0550299b92a5f1b967",
+        "typed_graph_sha256": "32985b2790257816ae3be694c8619de1d4c8a16974f116939557b3cd0a633169",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "input_bundle": {
+        "kind": "axone_native_input_bundle_verification",
+        "schema_version": 1,
+        "members": 16,
+        "total_source_bytes": 1515686,
+        "packed_member_bytes_verified": true,
+        "original_sources_rechecked": false,
+        "native_execution_attested": false,
+        "scientific_verdict": null,
+        "saved_staged_copy_equal": true,
+        "original_wrapper_before_after_equal": true,
+        "original_inner_before_present": true,
+        "original_inner_after_present": false,
+        "full_original_inner_input_capture_verified": false
+      },
+      "original_native_status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "process_error",
+          "validity": "invalid_or_incomplete",
+          "runtime_provenance": null,
+          "cooperative_capture": null
+        },
+        "complete": true,
+        "validity": "incomplete_test_observation",
+        "assertion_status": "not_assessed",
+        "native_checks_passed": false,
+        "scientific_verdict": null
+      },
+      "native_execution_verified": false,
+      "original_native_failure_promoted": false
+    },
+    {
+      "attempt_id": "am-11b4de07-190-01",
+      "case_id": "axone_span200_c25pf_ns_hetero_s05_b2048",
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-190-01-payload-analysis-02\\pointer.archive.json",
+      "analysis_pointer_record": {
+        "bytes": 822,
+        "sha256": "72901294362441fe34f293d20fa24797028fdf5e865624cde4b6239fe0e34847"
+      },
+      "training": {
+        "state": "Exact",
+        "presentations": 14,
+        "completed_observations": 14,
+        "exact": true,
+        "delay_edits": 3,
+        "normalization_edits": 0,
+        "final_revision": "256588fe2ac49eb7fe154a22e1a7655921a3f93e8025dbc5824f2699df9d30b8",
+        "final_parameters": [
+          {
+            "delay_ticks": 4040,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 3374,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 2040,
+            "synapses": 1,
+            "resistance": 86000000.0
+          },
+          {
+            "delay_ticks": 40,
+            "synapses": 1,
+            "resistance": 86000000.0
+          }
+        ]
+      },
+      "archive": {
+        "sha256": "5d1ae704f0134ed97736a7af7191fdbbd168637d4a728abcd7bf78e251553c6e",
+        "typed_graph_sha256": "32985b2790257816ae3be694c8619de1d4c8a16974f116939557b3cd0a633169",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "input_bundle": {
+        "kind": "axone_native_input_bundle_verification",
+        "schema_version": 1,
+        "members": 16,
+        "total_source_bytes": 1515685,
+        "packed_member_bytes_verified": true,
+        "original_sources_rechecked": false,
+        "native_execution_attested": false,
+        "scientific_verdict": null,
+        "saved_staged_copy_equal": true,
+        "original_wrapper_before_after_equal": true,
+        "original_inner_before_present": true,
+        "original_inner_after_present": false,
+        "full_original_inner_input_capture_verified": false
+      },
+      "original_native_status": {
+        "role": "native",
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "execution": "process_error",
+          "validity": "invalid_or_incomplete",
+          "runtime_provenance": null,
+          "cooperative_capture": null
+        },
+        "complete": true,
+        "validity": "incomplete_test_observation",
+        "assertion_status": "not_assessed",
+        "native_checks_passed": false,
+        "scientific_verdict": null
+      },
+      "native_execution_verified": false,
+      "original_native_failure_promoted": false
+    }
+  ],
+  "reader_dispatch_outer_job": {
+    "job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-50334633-5046-40a3-9db4-94605c022806",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134408861931559900",
+        "exit_filetime": "134408862632368832",
+        "kernel_time_100ns": "7968750",
+        "user_time_100ns": "7343750"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 70.12660459999461
+    },
+    "source_export_unchanged": true
+  },
+  "quantities": {
+    "reserved_bytes": 0,
+    "committed_bytes": 208964298,
+    "capacity_bytes": 137438953472
+  },
+  "normal_native_accepted_cases": 188,
+  "unstarted_training_cases": 70,
+  "future_physical_replay_or_classification_not_yet_admitted": true
+}
