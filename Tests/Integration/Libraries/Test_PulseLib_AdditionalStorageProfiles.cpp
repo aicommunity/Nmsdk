@@ -47,6 +47,17 @@ StorageProfileSpec Recipe(const char* name,double capacity,bool asymmetric,doubl
     return p;
 }
 
+StorageProfileSpec AdditionalLtRecipe()
+{
+    auto p=Recipe("TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000",1e-9,true,.001);
+    // The body is exactly the declared AsymRm control. Only the optional
+    // downstream membrane is added; no live prototype or parent override.
+    p.ltMembrane=p.body;
+    p.ltMembrane->excChannel.capacity=.3e-9;
+    p.ltMembrane->inhChannel.capacity=.4e-9;
+    return p;
+}
+
 void CheckTreeFrequency(UEPtr<UContainer> node,unsigned expected)
 {
     ASSERT_TRUE(node);
@@ -62,7 +73,7 @@ void CheckPhysics(UEPtr<NPulseNeuron> neuron,const StorageProfileSpec& recipe)
     ASSERT_TRUE(neuron);
     EXPECT_FALSE(neuron->UseElementDefaults.GetData());
     EXPECT_DOUBLE_EQ(neuron->MembraneCapacity.GetData(),0.);
-    EXPECT_FALSE(neuron->GetComponent("LTMembrane",true));
+    EXPECT_EQ(bool(neuron->GetComponent("LTMembrane",true)),bool(recipe.ltMembrane));
     ASSERT_TRUE(neuron->LTZone);
     EXPECT_DOUBLE_EQ(neuron->LTZone->Threshold.GetData(),recipe.initialThreshold);
     CheckTreeFrequency(neuron,recipe.frequencyHz);
@@ -72,12 +83,13 @@ void CheckPhysics(UEPtr<NPulseNeuron> neuron,const StorageProfileSpec& recipe)
         const auto membrane=dynamic_pointer_cast<NPulseMembrane>(neuron->GetComponent(name,true));
         if(!membrane)continue;
         ++membranes;
+        const auto& membraneRecipe=name=="LTMembrane"?recipe.ltMembrane.value():recipe.body;
         EXPECT_TRUE(membrane->UseAveragePotential.GetData());
-        EXPECT_DOUBLE_EQ(membrane->FeedbackGain.GetData(),*recipe.body.feedbackGain);
+        EXPECT_DOUBLE_EQ(membrane->FeedbackGain.GetData(),*membraneRecipe.feedbackGain);
         for(const auto& role:{std::string("Exc"),std::string("Inh")})
         {
-            const auto& cp=role=="Exc"?recipe.body.excChannel:recipe.body.inhChannel;
-            const auto& sp=role=="Exc"?recipe.body.excSynapse:recipe.body.inhSynapse;
+            const auto& cp=role=="Exc"?membraneRecipe.excChannel:membraneRecipe.inhChannel;
+            const auto& sp=role=="Exc"?membraneRecipe.excSynapse:membraneRecipe.inhSynapse;
             const auto channel=membrane->GetComponentL<NPulseChannel>(role+"Channel",true);
             ASSERT_TRUE(channel);
             EXPECT_DOUBLE_EQ(channel->Capacity.GetData(),cp.capacity);
@@ -198,6 +210,8 @@ TEST(NativeAdditionalStorageProfiles,TauH0C25e11F2000)
 {BuildAndExport(Recipe("TLAdditionalTauH0C25e11F2000",2.5e-10,true,.001));}
 TEST(NativeAdditionalStorageProfiles,SymInhC1e9F2000)
 {BuildAndExport(Recipe("TLAdditionalSymInhC1e9F2000",1e-9,false,.005));}
+TEST(NativeAdditionalStorageProfiles,AsymRmC1e9LtExc3e10Inh4e10F2000)
+{BuildAndExport(AdditionalLtRecipe());}
 
 TEST(NativeAdditionalStorageProfileFreshImport,AsymRmD001C1e9F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalAsymRmD001C1e9F2000",1e-9,true,.001));}
@@ -205,6 +219,8 @@ TEST(NativeAdditionalStorageProfileFreshImport,TauH0C25e11F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalTauH0C25e11F2000",2.5e-10,true,.001));}
 TEST(NativeAdditionalStorageProfileFreshImport,SymInhC1e9F2000)
 {ImportIntoFreshStorageAndGrow(Recipe("TLAdditionalSymInhC1e9F2000",1e-9,false,.005));}
+TEST(NativeAdditionalStorageProfileFreshImport,AsymRmC1e9LtExc3e10Inh4e10F2000)
+{ImportIntoFreshStorageAndGrow(AdditionalLtRecipe());}
 
 using ProfileFrame=std::vector<double>;
 

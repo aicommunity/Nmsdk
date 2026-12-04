@@ -1,0 +1,42 @@
+{
+  "kind": "timelearner_matched_Classic_Ns_native_independent_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T12:54:20.220160+00:00",
+  "source_reader_job": "Elder-matched-ClassicNs-native-independent24-gallery48-20261204-r1",
+  "cache": "Y:\\Nmsdk-StructTrainExpData\\cache\\timelearner\\Elder-matched-ClassicNs-native-independent24-gallery48-20261204-r1",
+  "primary_members": 360,
+  "complete_observations": 24,
+  "figure_sets": 48,
+  "selected_images": [
+    {
+      "path": "soma/Test-phasea-row-0-positive-full.png",
+      "bytes": 188078,
+      "sha256": "1e9e083ebb299c57811ecacb4e6aefe884dbc95608d76567f3742e59485b6b13"
+    },
+    {
+      "path": "lt/Test-phasea-row-0-native-detail.png",
+      "bytes": 105672,
+      "sha256": "1f3609eee4d446fcb8d6a5e9e65da533cc90601f35437b7ecf583cdfe3dad6cd"
+    },
+    {
+      "path": "lt/Test-phasea-row-1-positive-full.png",
+      "bytes": 103336,
+      "sha256": "7cd3af4b23dfee5e738117b2323a151d0017d0ffe44e9850651536494421e57b"
+    },
+    {
+      "path": "lt/Test-phasea-row-4-native-detail.png",
+      "bytes": 109007,
+      "sha256": "32e0d7e0792872179d996495a7a7139a16da601096eb9f45c5e1eca83006761f"
+    }
+  ],
+  "selected_visual_QA": {
+    "target_soma": "Four separate soma panels, actual four input pulses and post-final-input event are readable; target event at493.5ms from onset, not early.",
+    "target_LT_detail": "Actual2kHz samples resolve threshold crossing near493.5ms and reset; threshold is visible without compressing positive response.",
+    "foil_TN_full": "Full response and four actual pulses shown; maximum stays below actual threshold.",
+    "foil_FP_detail": "First false event on row4 occurs about23ms after onset, well before full pattern; it remains FP. Two row4 spikes retained in metrics; this selected detail only shows first.",
+    "all_figure_sets_manually_reviewed": false
+  },
+  "source_full_Train_history_available": false,
+  "training_convergence_certified": false,
+  "new_Native_calls": 0
+}

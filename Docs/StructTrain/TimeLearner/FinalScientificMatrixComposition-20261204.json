@@ -1,0 +1,262 @@
+{
+  "kind": "timelearner_finite_scientific_matrix_completion_composition",
+  "schema_version": 1,
+  "UTC": "2026-12-04T13:37:23.902237+00:00",
+  "composition_frozen": true,
+  "original_stages_0_to_12_preserved": true,
+  "new_Cartesian_campaign": false,
+  "current_pattern": {
+    "M": 4,
+    "relative_input_times_ms": [
+      0,
+      80,
+      240,
+      480
+    ],
+    "frequency_hz": 2000,
+    "amplitude_goal": "CapturedPerInput",
+    "training_peak": "maximum assigned impulse; merged remains unresolved",
+    "SyncTolerance_seconds": 0.02,
+    "absolute_amplitude_tolerance": 1e-05,
+    "relative_amplitude_tolerance_enabled": false
+  },
+  "existing_blocks": [
+    {
+      "id": "S-BASE12",
+      "scope": "Classic/Branch xNs/Rs xGen/PSI2.5/PSI10",
+      "source": "MatchedNormalizationMatrix-20261130.ru.md",
+      "credit_and_limits": "12 completed source cases; timing/early outputs remain distinct from coarse TP."
+    },
+    {
+      "id": "S-PROFILES8",
+      "scope": "Classic/Branch xNs/Rs xAsymRm/TauH0",
+      "source": "ScientificProfilePairsEvidenceCredit-20261203.json",
+      "credit_and_limits": "Eight cold sources credited; complete pending publication/readers, do not retrain."
+    },
+    {
+      "id": "S-INHIB20",
+      "scope": "Off/NextSeg/SegEI/Both and used PSI combination",
+      "source": "InhibitionFrozenRecognitionResults-20261203.json",
+      "credit_and_limits": "20Trains/20Tests/160Test observations; all original honest negative outcomes retained."
+    },
+    {
+      "id": "S-LEGACY8",
+      "scope": "actual legacy vs explicit common service, two topologies and normalization modes",
+      "source": "MatchedEightPhysicalSnapshotResults-20261204.json",
+      "credit_and_limits": "All8 evaluated; two missing Classic/native histories and Branch legacy active isolation remain explicit."
+    },
+    {
+      "id": "S-CORRECTED2",
+      "scope": "corrected actual legacy Classic Ns/Rs",
+      "source": "CorrectedClassicLegacyTrainClosed-20261204.json",
+      "credit_and_limits": "Both evaluated and independently read24 observations each; no convergence certificate."
+    },
+    {
+      "id": "S-CNS",
+      "scope": "optional C Ns On/Off",
+      "source": "CapacitanceModeAdmission-20261130.ru.md",
+      "credit_and_limits": "Existing two C-On negative Test results retained; recredit exact external source/figures."
+    },
+    {
+      "id": "S-CRS",
+      "scope": "optional C Rs On/Off",
+      "source": "RsCapacitanceExistingScientificCredit-20261204.json",
+      "credit_and_limits": "Existing sources and real C-On evaluations now credited; do not repeat."
+    },
+    {
+      "id": "S-CLOCK",
+      "scope": "2000/20000Hz",
+      "source": "RetainedFast3FrequencyFullAudit-20261203.json",
+      "credit_and_limits": "Three retained sources fully audited; Classic20k evaluated, Branch20k failed allocation without final state. Two retained2k states still need evaluation/source-alias review."
+    },
+    {
+      "id": "S-ORDER-ITI",
+      "scope": "frozen reset vs continuous, balanced target positions and declared predecessors/ITI",
+      "source": "ReviewedContractCoverage-20261202.ru.md",
+      "credit_and_limits": "Existing full-window experiments credited by original conditions; late+early events and FP retained."
+    },
+    {
+      "id": "S-POSTTUNE",
+      "scope": "all five PostTune modes, commit/rollback/cancel/recovery",
+      "source": "PostTuneNativeModeAcceptance-20261130.ru.md",
+      "credit_and_limits": "Four real M2 learned sources and48 transactions accepted. M4 stopped sources do not acquire a learned certificate; reconcile eligibility before claiming an M4 post-training result."
+    },
+    {
+      "id": "S-AUTO-V2",
+      "scope": "configured ControllerVersion2 actual Build/Init, both topologies xNs/Rs",
+      "source": "ReviewedContractCoverage-20261202.json",
+      "credit_and_limits": "Actual ConfiguredNativeTraining.ClassicN0/ClassicN1/BranchN0/BranchN1 accepted. API-source experiments with ControllerVersion1 are not relabelled configuredV2."
+    },
+    {
+      "id": "S-FUNC",
+      "scope": "remaining required dimensions, lifecycle/storage, growth, numerical bounds, retarget/reset and model transfer axes",
+      "source": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "credit_and_limits": "All16 A/L contracts plusH1 credited only in their reviewed scopes. Dimension tests do not become new scientific-duration research."
+    }
+  ],
+  "remaining_cold_case_slots": [
+    {
+      "id": "S-Classic-Ns-SymInhC1e9-M4-2000",
+      "profile": "SymInhC1e9",
+      "topology": "Classic",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": false,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Classic-Rs-SymInhC1e9-M4-2000",
+      "profile": "SymInhC1e9",
+      "topology": "Classic",
+      "normalization": "Rs",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": false,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Branch-Ns-SymInhC1e9-M4-2000",
+      "profile": "SymInhC1e9",
+      "topology": "Branch",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": false,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Branch-Rs-SymInhC1e9-M4-2000",
+      "profile": "SymInhC1e9",
+      "topology": "Branch",
+      "normalization": "Rs",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": false,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Classic-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "profile": "AsymRmC1e9LtExc3e10Inh4e10",
+      "topology": "Classic",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": true,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Classic-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "profile": "AsymRmC1e9LtExc3e10Inh4e10",
+      "topology": "Classic",
+      "normalization": "Rs",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": true,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Branch-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "profile": "AsymRmC1e9LtExc3e10Inh4e10",
+      "topology": "Branch",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": true,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Branch-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "profile": "AsymRmC1e9LtExc3e10Inh4e10",
+      "topology": "Branch",
+      "normalization": "Rs",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "source_ownership": "immutable native storage profile; no per-tick parent overrides",
+      "expected_LTMembrane": true,
+      "native_profile_generation_prerequisite": "declared profile fixture + complete private class closure + native preflight",
+      "training_result_required": "closed bounded attempt with full observations or explicit execution/configuration/measurement failure; no Exact or8/8 requirement"
+    },
+    {
+      "id": "S-Classic-Ns-Fast3-M4-2000",
+      "profile": "Fast3",
+      "topology": "Classic",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "expected_LTMembrane": false,
+      "training_result_required": "same explicit bounded end-state and later actual model evaluation, if a retained model exists"
+    },
+    {
+      "id": "S-Branch-Ns-Fast3-M4-2000",
+      "profile": "Fast3",
+      "topology": "Branch",
+      "normalization": "Ns",
+      "status": "missing",
+      "requires_new_Train_unless_matching_prior_source_is_verified": true,
+      "expected_LTMembrane": false,
+      "training_result_required": "same explicit bounded end-state and later actual model evaluation, if a retained model exists"
+    }
+  ],
+  "preflight_failure_is_explicit_not_a_pass_or_fictitious_Train": true,
+  "remaining_retained_model_evaluation_slots": [
+    {
+      "id": "S-FREQ-Classic-Rs-2000",
+      "status": "missing",
+      "new_Train_required": false,
+      "action": "verify complete physical/protocol/reset equivalence to already evaluated C-On source; reuse only with an explicit equivalence proof, otherwise perform actual retained-state frozen evaluation",
+      "source": "RetainedFast3FrequencyFullAudit-20261203.json"
+    },
+    {
+      "id": "S-FREQ-Branch-Rs-2000",
+      "status": "missing",
+      "new_Train_required": false,
+      "action": "verify complete physical/protocol/reset equivalence to already evaluated C-On source; reuse only with an explicit equivalence proof, otherwise perform actual retained-state frozen evaluation",
+      "source": "RetainedFast3FrequencyFullAudit-20261203.json"
+    }
+  ],
+  "non_Train_closeout": [
+    "Complete independent frozen inhibition routing proof for exact original8 cases after declared fixture correction.",
+    "Complete remaining external archive/reader/selected-figure checks of existing accepted scientific cases.",
+    "Reconcile M4 PostTune eligibility from real stopped states; no requirement to manufacture Exact in order to finish.",
+    "Finish parameter/runtime evidence mapping, script/publisher closure, both final DOCX, then no-ff integration."
+  ],
+  "worker_allocation": [
+    "Elder",
+    "M40",
+    "Jump12",
+    "Worker4"
+  ],
+  "archive_only_hosts": [
+    "Win14",
+    "Win8"
+  ],
+  "profile_priority": "No extra LT profiles first; explicit additional LT controls last, per user hypothesis.",
+  "run_requirements": [
+    "Before every Train: immutable source/runtime and canonical ConditionSpec; native cold preflight, complete actual graph/frequency/physics readback; actual Ns2 control for Ns mode.",
+    "Fix exact search/process budgets and source job hashes in the prelaunch declaration. Do not import older trained references into a cold source or change tolerances to force success.",
+    "Full native burst protocol and closed observations. Record wall/model clocks and precise stop reasons.",
+    "Retained result -> native import -> declared conversion/calibration with actual threshold confirmation -> frozen Test of8 patterns. Failed Train may only produce a labelled diagnostic evaluation.",
+    "External complete primary and readable all-pattern Soma traces with actual inputs, independent recomputation and selected visual QA."
+  ],
+  "success_not_defined_by_8of8_or_Exact": true,
+  "new_defects_get_targeted_regression_not_new_global_audit": true,
+  "whole_plan_complete": false,
+  "new_cold_logical_conditions": 10,
+  "expected_first_attempt_cold_Trains_before_existing_evidence_credit": 10,
+  "repeat_rule": "Repeat a condition only for a demonstrated defect or invalid attempt, in a new declared attempt; no new scientific condition added without a requirement/counterexample."
+}
