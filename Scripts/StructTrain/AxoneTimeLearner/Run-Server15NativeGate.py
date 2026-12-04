@@ -222,6 +222,7 @@ def run(args) -> dict:
         if supervision_profile is not None:
             # Only the explicitly qualified supervision package changes. All
             # source/protocol/condition checks below still use the frozen SDK.
+            sys.path.insert(0,str(Path(__file__).parent))
             import registered_capture_supervision as registered
             import importlib.util
             adapter_path=source/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py'
