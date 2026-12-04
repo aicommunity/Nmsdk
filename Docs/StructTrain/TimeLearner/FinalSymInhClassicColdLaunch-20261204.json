@@ -1,0 +1,95 @@
+{
+  "kind": "timelearner_final_SymInh_scientific_cold_launch",
+  "schema_version": 1,
+  "UTC": "2026-12-04T16:31:45.081748+00:00",
+  "conditions": [
+    {
+      "job": "M40-final-Classic-Ns-SymInh-cold-20261204-r1",
+      "condition": "S-Classic-Ns-SymInhC1e9-M4-2000",
+      "launch": {
+        "control_commit": "701a2cf14a9472209718f45a8a27fa9475de4d1e",
+        "request_sha256": "24e9c00902ee8809c7582036bfaf3532a691b4343d8013315fb77bf682c74001",
+        "unit": "tl-M40-final-Classic-Ns-SymInh-cold-20261204-r1",
+        "state": "MainPID=48330\nActiveState=active\nSubState=running\nInvocationID=c69b089e2e4445079a976a182913bde0\n"
+      },
+      "job_sha256": "3c45e001605b92291e6b5cec411798ad760dc06e427497bfab87e38afb813917"
+    },
+    {
+      "job": "M40-final-Classic-Rs-SymInh-cold-20261204-r1",
+      "condition": "S-Classic-Rs-SymInhC1e9-M4-2000",
+      "launch": {
+        "control_commit": "d8047f1764861bfa70778b497ef7fd84808b6f59",
+        "request_sha256": "022399f39e61990a42237e6b96beb9a4dec95eeadd01f9f39fdb6f4a74da7606",
+        "unit": "tl-M40-final-Classic-Rs-SymInh-cold-20261204-r1",
+        "state": "MainPID=48632\nActiveState=active\nSubState=running\nInvocationID=36115e5df28a42489fea3d4765d4535d\n"
+      },
+      "job_sha256": "c0f5c9d5dbf0d36dffe4bfa1a3c0003a8000e58757b3f350b43c8a5ba1f6dd35"
+    }
+  ],
+  "current_owned_readback": [
+    {
+      "job": "M40-final-Classic-Ns-SymInh-cold-20261204-r1",
+      "state": "MainPID=48330\nResult=success\nActiveState=active\n",
+      "records": {
+        "progress.json": {
+          "condition_id": "S-Classic-Ns-SymInhC1e9-M4-2000",
+          "phase": "cold-native-Train"
+        }
+      },
+      "phases": [
+        "cold-start-accepted.json",
+        "cold-state",
+        "cold-state-job.json",
+        "positive-control-Ns2",
+        "positive-control-Ns2-job.json",
+        "reference-readiness-0",
+        "reference-readiness-0-job.json",
+        "reference-readiness-1",
+        "reference-readiness-1-job.json",
+        "reference-readiness-2",
+        "reference-readiness-2-job.json",
+        "reference-readiness-3",
+        "reference-readiness-3-job.json",
+        "train",
+        "train-job.json"
+      ]
+    },
+    {
+      "job": "M40-final-Classic-Rs-SymInh-cold-20261204-r1",
+      "state": "MainPID=48632\nResult=success\nActiveState=active\n",
+      "records": {
+        "progress.json": {
+          "condition_id": "S-Classic-Rs-SymInhC1e9-M4-2000",
+          "phase": "cold-native-Train"
+        }
+      },
+      "phases": [
+        "cold-start-accepted.json",
+        "cold-state",
+        "cold-state-job.json",
+        "reference-readiness-0",
+        "reference-readiness-0-job.json",
+        "reference-readiness-1",
+        "reference-readiness-1-job.json",
+        "reference-readiness-2",
+        "reference-readiness-2-job.json",
+        "reference-readiness-3",
+        "reference-readiness-3-job.json",
+        "train",
+        "train-job.json"
+      ]
+    }
+  ],
+  "finite_composition": "FinalScientificMatrixComposition-20261204.json",
+  "profile_admission": "FinalProfileStorageAdmission-20261204.json",
+  "new_logical_conditions": 2,
+  "cold_initial_graphs_and_four_assigned_input_readiness_verified": true,
+  "Ns2_sensitive_control_verified": true,
+  "training_result_pending": true,
+  "calibration_and_frozen_Test_pending": true,
+  "full_plan_complete": false,
+  "workers_released_to_other_study": [
+    "Win8",
+    "Win14"
+  ]
+}
