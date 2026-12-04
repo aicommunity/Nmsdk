@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_whole_plan_verified_status",
   "schema_version": 1,
-  "UTC": "2026-12-04T18:16:03.302467+00:00",
+  "UTC": "2026-12-04T18:34:40.491703+00:00",
   "local_status_date": "2026-12-04",
   "local_status_time": "04.12.2026, 15:38 МСК",
   "whole_plan_complete": false,
@@ -1887,9 +1887,9 @@
     "independent_reader_complete": true,
     "independent_reader_receipt": "ClassicRsNextSegBothTrainArchivesAccepted-20261204.json"
   },
-  "fleet_verified_at": "2026-12-04T12:35:31.071084+00:00",
+  "fleet_verified_at": "2026-12-04T18:24:59.388226+00:00",
   "all_six_hosts_reachable": true,
-  "active_plan_Native_Trains": 0,
+  "active_plan_Native_Trains": 3,
   "active_plan_builds": 0,
   "polled_analysis_jobs_all_closed": true,
   "remaining_in_order": [
@@ -1961,7 +1961,7 @@
   "success_does_not_require_8_of_8_or_Exact_for_each_Train": true,
   "main_user_checkout_untouched": true,
   "matched_comparison_progress_receipt": "MatchedLegacyV2ScientificProgress-20261204.json",
-  "active_plan_frozen_evaluations": 0,
+  "active_plan_frozen_evaluations": 1,
   "latest_matched_progress_receipt": "MatchedScientificStatusReadback-20261204.json",
   "native_export_regressions_receipt": "MatchedNativeExportAcceptance-20261204.json",
   "latest_scientific_details_verified_at": "2026-12-04T10:47:47.559116+00:00",
@@ -2022,7 +2022,7 @@
   "original_matched_models_independent_primary_remaining": [],
   "corrected_Classic_Ns_independent_acceptance": "CorrectedClassicNsIndependentVisualAcceptance-20261204.json",
   "legacy_growth_nextseg_acceptance": "LegacyGrowthRoutingNextSegAccepted-20261204.json",
-  "latest_status_followup": "Four new SymInh full histories accepted; baseline Fast3 figures/cache/selected QA complete;7of10 declared cold conditions assigned. Actual new SymInh frozen evaluation and first LT cold Train running on Jump12. Full original goal remains incomplete.",
+  "latest_status_followup": "Four full SymInh histories accepted; two real new Rs baseline/confirmation/Test sequences completed. Classic1TP/4FP/3TN,+13ms; Branch1TP/6FP/1TN,-385.5ms. New ClassicNs frozen evaluation and first LT cold Train assigned onJump12; two Fast3Ns Trains onM40. Actual first evaluation archive publishing; final original goal remains incomplete.",
   "latest_corrected_Classic_Rs_frozen_result": "CorrectedClassicRsFrozenResults-20261204.json",
   "corrected_Classic_Rs_primary_publication": "CorrectedClassicRsCompletePrimary-20261204.json",
   "original_Classic_Ns_native_primary_publication": "OriginalClassicNsNativeCompletePrimary-20261204.json",
@@ -2082,5 +2082,15 @@
   "retained_models_recognition_selected_visual_QA_accepted": 2,
   "latest_full_history_audit": "FinalSymInhFullHistoryAcceptance-20261204.json",
   "retained_models_full_baseline_and_recognition_figures": "RetainedFast3BaselineVisualCredit-20261204.json",
-  "first_additional_LT_cold_launch": "FinalAdditionalLTColdLaunch-20261204.json"
+  "first_additional_LT_cold_launch": "FinalAdditionalLTColdLaunch-20261204.json",
+  "current_fleet_readback_scope": [
+    "Elder",
+    "M40",
+    "Jump12",
+    "Worker4"
+  ],
+  "new_SymInh_Rs_actual_recognition": "FinalSymInhRsActualRecognition-20261204.json",
+  "new_SymInh_actual_evaluations_completed": 2,
+  "new_SymInh_temporal_figures_pending": true,
+  "Worker4_native_runtime_limit": "Fresh inventory: only old restored runtime/cache candidates; current local development Qt5/Qt6 directories absent and compiler9.5 differs from cached11. Full native build readiness is not established; use bounded independent source/history/report work until admitted."
 }

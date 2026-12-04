@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_final_scientific_finite_block_progress",
   "schema_version": 1,
-  "UTC": "2026-12-04T18:08:58.205093+00:00",
+  "UTC": "2026-12-04T18:34:40.491703+00:00",
   "composition": "FinalScientificMatrixComposition-20261204.json",
   "cold_logical_conditions": 10,
   "launched_cold_logical_conditions": 7,
@@ -165,9 +165,23 @@
       "unit": "tl-Jump12-final-ClassicRs-SymInh-DATA4-frozen8-20261204-r2",
       "state": "MainPID=1758361\nActiveState=active\nSubState=running\nInvocationID=42b90523c08348b59965121013333171\n"
     },
-    "status": "baseline8 complete; actual threshold confirmation running at last owned Native readback",
+    "status": "completed actual baseline8+confirmation8+Test8,1TP/4FP/0FN/3TN, one target event13ms after last input; full source/history bound; archive and independent reader pending",
     "source_model_revision": "c119243d2714cb5176ae8742689070e6c296a1babbc7334a1047d62f3ca93140",
     "source_training_outcome": "invalid_observation",
-    "new_Train": false
+    "new_Train": false,
+    "result": "FinalSymInhRsActualRecognition-20261204.json"
+  },
+  "new_SymInh_Rs_actual_recognition": "FinalSymInhRsActualRecognition-20261204.json",
+  "next_evaluation_launch": {
+    "control_commit": "0a6514faa9e348d6af74b9cd2db8330bf7a29270",
+    "request_sha256": "492d6e1f2cf90506235ef00b6835952a35de6a387c6860fcc00236c0695e2de2",
+    "unit": "tl-Jump12-final-ClassicNs-SymInh-DATA4-frozen8-20261204-r1",
+    "state": "MainPID=1987660\nActiveState=active\nSubState=running\nInvocationID=302eaba7b0724c68864bf786f7efd672\n"
+  },
+  "first_new_evaluation_primary_launch": {
+    "control_commit": "3cf6c2a328092e98c053c48c374ed1d0c5b14a37",
+    "request_sha256": "51bef0ab1f714ce458a9eba0e3ac03cd0a1c8aab5d68bfadae095394ae42807a",
+    "unit": "tl-Jump12-final-ClassicRs-SymInh-DATA4-primary-20261204-r1",
+    "state": "MainPID=1973930\nActiveState=active\nSubState=running\nInvocationID=fcacd2fd5ced49ec9064078f648b8ca7\n"
   }
 }
