@@ -1,0 +1,187 @@
+{
+  "kind": "timelearner_two_new_complete_cold_histories",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:12:16.850576+00:00",
+  "cases": [
+    {
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train",
+      "source_job": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train-job.json",
+        "sha256": "31143dd2db694df028de76966649217b561faf0fd79b9e3622f5a53cc2958c77",
+        "size": 674012
+      },
+      "physical_DATA": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train/native/train_physical_model_data.json",
+        "sha256": "80f53fe2a839ddca775c71aad93820a4faa44218eabe5e8c84244777dda4e01b",
+        "size": 11622629
+      },
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train/native/execution.json",
+        "sha256": "414028989c889eeedb6f4d705bdc76d242a933800d8b3d0c0dbfc88e81b0e308",
+        "size": 437578
+      },
+      "native_process_result": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train/process/result.json",
+        "sha256": "ec2f88ee00b75474297bc53762da305aae1b5c6e2dbaa5d3113e626c61ad55c5",
+        "size": 1177
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "c76ba7286fdc542668b4d18d21e38803dc8d391dec0d352b66f738b3696cef20",
+      "original_Native_closed": true,
+      "original_process": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 15939.569308632985,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "0be93b71ba1929025fc4680cab583e5e375b44429574b6e5ca7e489b4c78250a",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      },
+      "reader_launch": {
+        "control_commit": "ed97ebb4ec810a461f5bbb218b4f9f06d8708615",
+        "request_sha256": "4269bf3d6d36561e92a70454ca491c0a52b6ab58528155112d62a0960707b5de",
+        "unit": "tl-M40-final-BranchNs-Fast3-full-history-audit-20261205-r1",
+        "state": "MainPID=1728204\nActiveState=active\nSubState=running\nInvocationID=a0038f05bef84310b1bf531691c25903\n"
+      },
+      "reader_terminal": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-final-BranchNs-Fast3-full-history-audit-20261205-r1/terminal.json",
+        "size": 122057,
+        "sha256": "b8a2544649ce4e0fb9212bb022fa80fc399e66a70cdc7a7e32b4c6bb74ed9a12"
+      },
+      "reader_closed": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "source_and_primary_unchanged": true,
+      "logical_groups": 116,
+      "native_probes": 696,
+      "sampled_frames": 2506296,
+      "primary_bytes": 102627820,
+      "final_artifacts_rehashed": 2210,
+      "initial_model_revision": "ab751ba723852917588b694d156f1d8c9033b8b0a0ec7b8e93faacec0d747dc4",
+      "final_model_matches_initial": false,
+      "training_certificate_transferred": false,
+      "recognition_complete": false
+    },
+    {
+      "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/train",
+      "source_job": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/train-job.json",
+        "sha256": "414766a0880e7aa34ee28aa2c5e7c6fedf4fbd5c56cc14e3e4cddcb24ea74172",
+        "size": 817084
+      },
+      "physical_DATA": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/train/native/train_physical_model_data.json",
+        "sha256": "d749d7710347db5b03770088fe1dc2ba5c697db08d54ceb688f6bf82f9f9893b",
+        "size": 1104700
+      },
+      "execution_record": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/train/native/execution.json",
+        "sha256": "311c3748a3df1a0925e0be2c86b29e24429669eb0106e4e68616a86c6cbdfccf",
+        "size": 235581
+      },
+      "native_process_result": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1/train/process/result.json",
+        "sha256": "7236d489cb275b7c4bded97f573fd00c5a87156b1f3444602cb5c68c03ac9a41",
+        "size": 1177
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "model_revision": "4df3fa5e99a7175f6631f7be82d5bb659f8b9a70494a5f64192554688eb3c647",
+      "original_Native_closed": true,
+      "original_process": {
+        "kind": "timelearner_process_result",
+        "schema_version": 2,
+        "execution": "completed",
+        "reason": "exit_zero_and_whole_group_closed",
+        "returncode": 0,
+        "wall_seconds": 1260.8723893593997,
+        "model_time": null,
+        "runtime_provenance": "loaded_files_captured",
+        "mapping_error": null,
+        "runtime_fingerprint": "d0e8cc3ff886810ca9168758b72e5ee5c998ac3125e6ce99a9100eea369a44ea",
+        "ownership_scope": "bound_cgroup",
+        "all_processes_closed": true,
+        "scientific_verdict": null,
+        "operational_diagnostics": {
+          "kind": "timelearner_operational_diagnostics",
+          "schema_version": 1,
+          "policy": "owned-streams-v1",
+          "status": "clear",
+          "error_records": 0,
+          "warning_records": 0,
+          "unclassified_stderr_chunks": 0,
+          "reasons": [],
+          "examples": [],
+          "streams": [
+            {
+              "path": "stdout.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "contained_streams_match": true,
+          "scientific_verdict": null
+        }
+      },
+      "reader_launch": {
+        "control_commit": "73060dc30f5fbf46b2b2fb0788560187d857eada",
+        "request_sha256": "8d588d927fe79648684dc799d496a45f81f3def33356c206e74189924d3f5bea",
+        "unit": "tl-Worker4-final-BranchRs-AdditionalLT-full-history-audit-20261205-r1",
+        "state": "MainPID=3585075\nActiveState=active\nSubState=running\nInvocationID=72ca194d30cf454c9498203998e780b0\n"
+      },
+      "reader_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchRs-AdditionalLT-full-history-audit-20261205-r1/terminal.json",
+        "size": 81069,
+        "sha256": "c6c126212b6ad5d185704744cc9b27d24d8f72d29854a3e71e174531f98744b6"
+      },
+      "reader_closed": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "source_and_primary_unchanged": true,
+      "logical_groups": 62,
+      "native_probes": 372,
+      "sampled_frames": 1339572,
+      "primary_bytes": 55424852,
+      "final_artifacts_rehashed": 1184,
+      "initial_model_revision": "4df3fa5e99a7175f6631f7be82d5bb659f8b9a70494a5f64192554688eb3c647",
+      "final_model_matches_initial": true,
+      "training_certificate_transferred": false,
+      "recognition_complete": false
+    }
+  ],
+  "new_Train_for_audit": false,
+  "whole_plan_complete": false
+}
