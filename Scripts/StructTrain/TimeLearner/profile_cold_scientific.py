@@ -19,6 +19,34 @@ from .native_evidence import load, require
 from .runtime import applied_loader_environment, file_record, source_closure
 
 
+def closed_physical_snapshots(native_directory, *, maximum_attempts=5, retry_seconds=1.):
+    """Re-read closed new output without weakening strict provenance capture.
+
+    SMB may expose delayed metadata immediately after the native writer exits.
+    Two complete strict reads must match. A changed successful record or invalid
+    model is terminal; neither the model nor Train is ever restarted here.
+    """
+    from .physical_model_data_evidence import audit_physical_model_data
+    files = sorted(Path(native_directory).glob('train_physical_model_data*.json'))
+    previous = None; attempts = []
+    for attempt in range(maximum_attempts):
+        try:
+            records = [dict(file=file_record(f), audit=audit_physical_model_data(load(f))) for f in files]
+        except RuntimeError as error:
+            if not str(error).startswith('file changed during provenance capture: '):
+                raise
+            attempts.append(dict(attempt=attempt+1, strict_capture_error=repr(error)))
+        else:
+            attempts.append(dict(attempt=attempt+1, strict_capture_complete=True))
+            if previous is not None:
+                require(records == previous, 'profile_cold_closed_snapshot_bytes_or_model_changed')
+                return records, attempts
+            previous = records
+        if attempt+1 < maximum_attempts:
+            time.sleep(retry_seconds)
+    raise RuntimeError('profile_cold_closed_snapshot_stability_unresolved:' + json.dumps(attempts))
+
+
 def audit_profile_graph(initial, archive):
     """Check effective child physics against the imported immutable image."""
     from .model_identity import canonical_model_sha256 as digest
@@ -209,9 +237,9 @@ def run(request):
                 cooperative_capture=True, cancel_file=C/'cancel.request', monitor=guard)
         write(W/'process-result.json', result)
         require(result['all_processes_closed'], 'profile_cold_native_group_live')
-        snapshots = [dict(file=file_record(f), audit=audit_physical_model_data(load(f)))
-                     for f in sorted((p/'native').glob('train_physical_model_data*.json'))]
+        snapshots, snapshot_reads = closed_physical_snapshots(p/'native')
         write(W/'physical-snapshots.json', dict(snapshots=snapshots, source_execution=result['execution'],
+            closed_snapshot_strict_reads=snapshot_reads,
             full_history_audit_complete=False, recognition_complete=False, scientific_verdict=None))
         require(_source_snapshot(A, q['actor_commit']) == before and source_closure(S) == closure and
                 file_record(runtime_path) == q['runtime'] and
