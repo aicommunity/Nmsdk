@@ -27,6 +27,47 @@ class ModuleInventoryError(OSError):
         super().__init__(winerror, 'windows_module_inventory_failed:'+operation)
 
 
+class _CaptureReadyReader:
+    """Retry publication I/O only; the owner loop still checks limits/cancel.
+
+    A ready filename can be visible while its publisher still holds an
+    exclusive Windows handle. Never acknowledge unreadable or malformed data.
+    The deadline starts at the first I/O refusal and is never extended.
+    """
+    maximum_retry_seconds = 2.0
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.first_refusal = None
+        self.last_error = None
+        self.refusals = 0
+        self.errors = []
+
+    def read(self):
+        now = time.monotonic()
+        if self.first_refusal is not None and now-self.first_refusal >= self.maximum_retry_seconds:
+            raise self.last_error
+        try:
+            if not self.path.exists():
+                return None
+            return load(self.path)
+        except (PermissionError, FileNotFoundError) as error:
+            if self.first_refusal is None:
+                self.first_refusal = now
+            self.last_error = error
+            self.refusals += 1
+            if len(self.errors) < 8:
+                self.errors.append({'exception': type(error).__name__, 'errno': error.errno,
+                                    'winerror': getattr(error, 'winerror', None),
+                                    'reason': str(error), 'elapsed_seconds': now-self.first_refusal})
+            return None
+
+    def report(self):
+        return {'maximum_retry_seconds': self.maximum_retry_seconds,
+                'io_refusals': self.refusals, 'first_errors': self.errors,
+                'retries_extend_process_wall_budget': False}
+
+
 def require_no_group_reservation(lock_file):
     """Called under this lock; a lost group owner never silently frees a host."""
     path = Path(lock_file).resolve()
@@ -233,6 +274,7 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
               'returncode': None, 'scientific_verdict': None, 'thread_limit_enforced': False,
               'memory_limit_semantics': 'job_committed_virtual_memory',
               'wall_budget_scope': 'whole_attempt_including_preparation'}
+    ready_reader = _CaptureReadyReader(output/'capture-ready.json')
     start = time.monotonic();name = 'Local\\TimeLearner-'+str(uuid.uuid4())
     try:
         require_no_group_reservation(lock_file)
@@ -291,10 +333,10 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
                         if key not in observed:observed[key] = file_record(path)
                 except (OSError, RuntimeError) as error:
                     if len(module_errors) < 8:module_errors.append(_module_error(error, 'poll'))
-                if cooperative_capture and not captured and (output/'capture-ready.json').exists():
+                ready = ready_reader.read() if cooperative_capture and not captured else None
+                if ready is not None:
                     expected = {'kind': 'native_runtime_capture_ready', 'schema_version': 2,
                                 'pid': int(process.pid), 'creation_filetime': identity['creation_filetime']}
-                    ready = load(output/'capture-ready.json')
                     require(type(ready.get('pid')) is int and type(ready.get('schema_version')) is int and
                             ready == expected and api.identity(process.process) == identity,
                             'windows_cooperative_capture_identity_changed')
@@ -367,7 +409,8 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
         try:
             _write(output/'partial-loaded-files.json', list(observed.values()))
             _write(output/'module-observation-errors.json', module_errors)
-            result.update(wall_seconds=time.monotonic()-start, child_resumed=resumed, job_name=name)
+            result.update(wall_seconds=time.monotonic()-start, child_resumed=resumed, job_name=name,
+                          capture_ready_read=ready_reader.report())
             _write(output/'result.json', result)
         finally:
             try:

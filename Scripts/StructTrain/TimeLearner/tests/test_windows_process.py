@@ -202,6 +202,76 @@ class WindowsProcessTest(unittest.TestCase):
         self.complete(result);self.assertEqual(result['cooperative_capture'], 'completed')
         self.assertTrue((self.root/'cooperative/boundary-loaded-files.json').exists())
 
+    def locked_cooperative_fixture(self, seconds, *, malformed=False):
+        # A real Win32 deny-share handle, not a mocked read or invented errno.
+        return '\n'.join([
+            'import os,sys,json,time,ctypes as C',
+            'from pathlib import Path',
+            'sys.path.insert(0,'+repr(str(Path(__file__).resolve().parents[4]))+')',
+            'from Scripts.StructTrain.TimeLearner.windows_process import _Windows',
+            'a=_Windows(); identity=a.identity(C.c_void_p(-1))',
+            'folder=Path(sys.argv[sys.argv.index("--timelearner-capture-directory")+1])',
+            'ready=dict(kind="native_runtime_capture_ready",schema_version=2,pid=os.getpid(),creation_filetime=identity["creation_filetime"])',
+            'payload='+('b"{"' if malformed else 'json.dumps(ready).encode("utf-8")'),
+            'k=C.WinDLL("kernel32",use_last_error=True)',
+            'k.CreateFileW.argtypes=[C.c_wchar_p,C.c_uint32,C.c_uint32,C.c_void_p,C.c_uint32,C.c_uint32,C.c_void_p]',
+            'k.CreateFileW.restype=C.c_void_p',
+            'k.WriteFile.argtypes=[C.c_void_p,C.c_void_p,C.c_uint32,C.POINTER(C.c_uint32),C.c_void_p]',
+            'k.CloseHandle.argtypes=[C.c_void_p]',
+            'handle=k.CreateFileW(str(folder/"capture-ready.json"),0x40000000,0,None,1,128,None)',
+            'assert handle not in (None,C.c_void_p(-1).value), C.get_last_error()',
+            'written=C.c_uint32(); buffer=C.create_string_buffer(payload)',
+            'assert k.WriteFile(handle,buffer,len(payload),C.byref(written),None) and written.value==len(payload)',
+            'time.sleep('+repr(seconds)+')',
+            'assert k.CloseHandle(handle)',
+            'deadline=time.monotonic()+4',
+            'while not (folder/"capture-ack.json").exists() and time.monotonic()<deadline: time.sleep(.005)',
+            'ack=json.loads((folder/"capture-ack.json").read_bytes())',
+            'assert ack==dict(ready,kind="native_runtime_capture_ack")',
+        ])
+
+    def test_locked_ready_recovers_with_actual_io_refusal(self):
+        result = self.run_fixture('locked-ready', self.locked_cooperative_fixture(.5), wall=10, cooperative=True)
+        self.complete(result)
+        self.assertEqual(result['cooperative_capture'], 'completed')
+        report = result['capture_ready_read']
+        self.assertGreater(report['io_refusals'], 0)
+        self.assertEqual(report['first_errors'][0]['exception'], 'PermissionError')
+        self.assertEqual(report['first_errors'][0]['winerror'], 32)
+        self.assertFalse(report['retries_extend_process_wall_budget'])
+
+    def test_locked_ready_expiry_keeps_negative_capture(self):
+        result = self.run_fixture('locked-expired', self.locked_cooperative_fixture(4), wall=10, cooperative=True)
+        self.assertEqual(result['execution'], 'process_error')
+        self.assertEqual(result['validity'], 'invalid_or_incomplete')
+        self.assertTrue(result['all_processes_closed'])
+        self.assertGreater(result['capture_ready_read']['io_refusals'], 0)
+        self.assertLess(result['wall_seconds'], 6)
+        self.assertFalse((self.root/'locked-expired/capture-ack.json').exists())
+
+    def test_locked_ready_still_obeys_cancel(self):
+        cancel = self.root/'locked-cancel.request'
+        def monitor(sample):
+            if (self.root/'locked-cancel/capture-ready.json').exists() and not cancel.exists():
+                cancel.write_text('cancel')
+        result = self.run_fixture('locked-cancel', self.locked_cooperative_fixture(4), wall=10,
+                                  cooperative=True, cancel=cancel, monitor=monitor)
+        self.stopped(result, 'cancelled')
+        self.assertFalse((self.root/'locked-cancel/capture-ack.json').exists())
+
+    def test_locked_ready_still_obeys_wall_budget(self):
+        result = self.run_fixture('locked-wall', self.locked_cooperative_fixture(4), wall=.7, cooperative=True)
+        self.stopped(result, 'timeout')
+        self.assertLess(result['wall_seconds'], 3)
+        self.assertFalse((self.root/'locked-wall/capture-ack.json').exists())
+
+    def test_readable_malformed_ready_is_not_retried_or_acknowledged(self):
+        result = self.run_fixture('locked-malformed', self.locked_cooperative_fixture(.3, malformed=True),
+                                  wall=10, cooperative=True)
+        self.assertEqual(result['validity'], 'invalid_or_incomplete')
+        self.assertTrue(result['all_processes_closed'])
+        self.assertFalse((self.root/'locked-malformed/capture-ack.json').exists())
+
     def test_wrong_cooperative_identity_closes_the_owned_process(self):
         result = self.run_fixture('wrong-identity', self.cooperative_fixture(True), wall=10, cooperative=True)
         self.assertEqual(result['validity'], 'invalid_or_incomplete')
