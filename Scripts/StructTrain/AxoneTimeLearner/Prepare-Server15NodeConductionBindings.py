@@ -28,7 +28,9 @@ def main():
     e=runtime.e;out=a.output.resolve()
     if out.exists() or not out.is_relative_to(CTL):raise RuntimeError('node_conduction_prepare_fresh_output')
     out.mkdir()
-    path=SDK/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py'
+    # New node-control package kinds belong to the published auxiliary adapter,
+    # not the older sealer frozen with the compiled SDK.
+    path=own/'Seal-Server15Attempt.py'
     spec=importlib.util.spec_from_file_location('node_conduction_prepare_seal',path)
     seal=importlib.util.module_from_spec(spec);spec.loader.exec_module(seal)
     seal.root_identity(DATA,runtime.h.ARCHIVE)
@@ -93,6 +95,7 @@ def main():
         files=len(generated['files']),conditions=468,groups=47,models_executed=False,
         primary_claims_acquired=0,runtime_execution_allowed=False,new_cpp_metadata_executions=0,
         index=binding.record(index),generator=binding.record(own/'node_conduction_binding.py'),
+        auxiliary_archive_adapter=binding.record(path),
         sdk_unchanged=True,source_tests_passed=True)
     (out/'result.json').write_bytes(binding.encoded(result));print(json.dumps(result));return 0
 
