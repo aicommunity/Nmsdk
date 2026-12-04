@@ -74,6 +74,7 @@ def main():
     from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
     import generate_main_axone_evaluation_source as generator
     closure=source_closure(source);need(closure==contract['compiled_source_closure'],'metadata_worker_exact_source_closure')
+    source_git=file_record(Path(r'C:\Program Files\Git\cmd\git.exe'))
     backend=file_record(source/'Scripts/StructTrain/TimeLearner/windows_process.py')
     need(contract['build_flags'].get('windows_backend_sha256')==backend['sha256'],'metadata_worker_preregistered_backend_hash')
     protocol_path=source/(BASE+'protocols/P6-main-axone-evaluation-admission-v4.json')
@@ -114,8 +115,9 @@ def main():
             compiler=file_record(reference),compiler_origin=compiler_transport['compiler_origin'],compiler_executed_on_this_node=False,
             compiled_on='AQUA3060',execution_node=node,build_flags=contract['build_flags'],
             resolved_libraries=[file_record(runtime/name)for name in before if name.lower().endswith('.dll')],
-            loaded_process_files=None,windows_backend=backend,
-            loader_environment=dict(PATH=str(runtime)+os.pathsep+r'C:\Windows\System32',QT_PLUGIN_PATH=None,QT_QPA_PLATFORM='offscreen'))
+            loaded_process_files=None,windows_backend=backend,source_git=source_git,
+            loader_environment=dict(PATH=os.pathsep.join((str(runtime),str(Path(source_git['path']).parent),
+                r'C:\Windows\System32')),QT_PLUGIN_PATH=None,QT_QPA_PLATFORM='offscreen'))
         manifest['runtime_identity']=runtime_content_identity(manifest);manifest['runtime_fingerprint']=digest_json(manifest['runtime_identity'])
         write(output/'runtime.json',manifest);write(output/'source-protocol.json',protocol);shutil.copy2(contract_path,output/'contract.json')
         write(output/'runtime-files-before.json',before)
@@ -129,6 +131,7 @@ def main():
             worker_lock=str(lock),artifact_directories={})
         write(output/'gate-specification.json',specification);gate=run_native_gate(output/'gate-specification.json',output/'native-gate')
         need(inventory(runtime)==before==inventory(base) and source_closure(source)==closure,'metadata_worker_inputs_changed')
+        need(file_record(Path(source_git['path']))==source_git,'metadata_worker_source_git_changed')
         need(sha(contract_path)==contract_hash==sha(output/'contract.json'),'metadata_worker_contract_changed')
         write(output/'runtime-files-after.json',inventory(runtime))
         result.update(complete=True,gate=gate,runtime_fingerprint=manifest['runtime_fingerprint'],
