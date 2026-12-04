@@ -1,0 +1,2402 @@
+{
+  "kind": "axone_node_conduction_matrix_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "learning_performed": false,
+  "classification_evaluated": false,
+  "scientific_matrix_conditions": 468,
+  "producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\node-conduction-192-analysis-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Summarize-Server15NodeConduction.py",
+    "sha256": "672c41ff2e46fe5a9897aab7c80a1e5b21fb1c56e757d5c792bdbc19404b8aad",
+    "size": 12056
+  },
+  "accepted_conditions": 467,
+  "accounted_conditions": 468,
+  "unknown_capture_conditions": 1,
+  "all_native_captures_valid": false,
+  "retained_failures": [
+    {
+      "id": "historical_grid_chain_f40000_n3_span100_d0ms_r2",
+      "attempt_id": "p1n-2afbe214-425-01",
+      "capture_valid": false,
+      "cold_repeat_group": "historical_grid_chain_f40000_n3_span100_d0ms",
+      "cold_repeat_index": 2,
+      "scientific_outcome": "unknown_original_native_process_result_missing",
+      "original_failure_promoted": false,
+      "model_repeated": false,
+      "native_execution_attested": false,
+      "original_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p1n-2afbe214-425-01\\result.json",
+        "sha256": "ad1719ee5668ce635e568ae6806a9035caca721a1db98bb89cf41146d65cfab7",
+        "size": 2638
+      },
+      "permanent_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\conduction-envelope-primary-claims-v1\\f081f3122388d3dd4b5f2686b053e86f64fd9d98c5c6029ff745ffa33ae6fbd1\\claim.json",
+        "sha256": "22cefe9b7a9f553f9c706a34bfb3b97513d22d8f3fe7cdbb3524f2d6319ea9a8",
+        "size": 2430
+      },
+      "group_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-2afbe214-p1-node-b042-01\\pointer.archive.json",
+        "sha256": "d249f206b00276e89f92d690dea74f7e1a2bb10dea0a241ecedadbd7de7e22ae",
+        "size": 810
+      }
+    }
+  ],
+  "failed_native_quantity_reservation_retained": true,
+  "pending_reservations": [
+    {
+      "attempt_id": "p1n-2afbe214-425-01",
+      "requested": 1207959552
+    },
+    {
+      "attempt_id": "p1-node-matrix-2afbe214-summary-192-01",
+      "requested": 268435456
+    }
+  ],
+  "parents": [
+    {
+      "group_id": "p1-node-b000",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b000-analysis-03\\pointer.archive.json",
+        "sha256": "71f394d7bbb0f8e3a326f43202ea3a63d2c569a513814959d5242b23a03334c8",
+        "size": 791
+      },
+      "manifest_sha256": "968dcd9346c6f3f0aa826c3a784a3e3b4609d5dfbc346732ea2581ccc3be83f6",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b001",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b001-analysis-03\\pointer.archive.json",
+        "sha256": "699f2250d838eaf7df6eff6b43f2058d4e4f8a630be85b1ffc41f808d2b34119",
+        "size": 791
+      },
+      "manifest_sha256": "01fdc398cbfcd137b0516c5ce32687388b26ffe2a1b7bedbacc00871282df879",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b002",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b002-analysis-01\\pointer.archive.json",
+        "sha256": "f3eb38b88b52dece58fff2500573da4dbe58adc7d436ea25c2fa53f471202c10",
+        "size": 790
+      },
+      "manifest_sha256": "456a4700b30954fbe1bee3efd6731b946401114e1ddd14c260f396df7ea96639",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b003",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b003-analysis-01\\pointer.archive.json",
+        "sha256": "e4fe024a7a95de8eab0e5c97c24cb76a0316734d901ab39520c2651ef8265a15",
+        "size": 791
+      },
+      "manifest_sha256": "778869bd7b3d12bae4036aa00fd05e6d0ebb61f00496710e9304acd204d67ced",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b004",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b004-analysis-01\\pointer.archive.json",
+        "sha256": "be1a4196e788cc18d37527607553bb48d3161685c308746ea766c01b110a23be",
+        "size": 790
+      },
+      "manifest_sha256": "e97b5b9ec2def83a345c9483fd65f5cdffe03e5cdce590aa382dc785fc343c0e",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b005",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b005-analysis-01\\pointer.archive.json",
+        "sha256": "802e0fa3e283bd61bf390d723cba5f46493f43eb73ab7e49b57ec466fa81ec88",
+        "size": 791
+      },
+      "manifest_sha256": "bd81e82503cce3100b0a20d31c798861eb5d3927013795915c34149a00d84b85",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b006",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b006-analysis-01\\pointer.archive.json",
+        "sha256": "84b297dea9d7ac5d444c403e6261f932cf6195e4a02b0b9a9c1373dadb107bc2",
+        "size": 790
+      },
+      "manifest_sha256": "1e0996f270fffc1040d3940dea356232eb8321ad510dbea30dbd62491a4c70fd",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b007",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b007-analysis-01\\pointer.archive.json",
+        "sha256": "01130f3e96ddc18295b8de0b7f11e1a32a122c68cbe9d81b39341dad5d63b1b3",
+        "size": 790
+      },
+      "manifest_sha256": "7c28793486a27ddf66ba7f9d34a297b10d7a722abf8a751a804376bb5406e70d",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b008",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b008-analysis-01\\pointer.archive.json",
+        "sha256": "596b8c5069987e5549b617eb2cd800309483f0ec52badadd04257f6bcca877df",
+        "size": 790
+      },
+      "manifest_sha256": "4c4ef4dc9bf5ee646ec2bdcefa7b570aa2edf9f510ee31ebe7f405ce85eefe3d",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b009",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b009-analysis-01\\pointer.archive.json",
+        "sha256": "586125f814c16ecb057951cebe971dfab8bd9f5f07eea486191a0fcb022738ca",
+        "size": 790
+      },
+      "manifest_sha256": "72a9c0e2866f717218f15d16e8697dd4de094c0a4f8d31bac244909c3c163768",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b010",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b010-analysis-01\\pointer.archive.json",
+        "sha256": "ee3d3bdce2bab67fe5350fe9e0bbf575fe55e367c74f288ef8d57eaebc5dc453",
+        "size": 790
+      },
+      "manifest_sha256": "2e9c1eed6aa63a47d20d7621c04f69733ff8aba714959a6c12e38264204a552c",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b011",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b011-analysis-01\\pointer.archive.json",
+        "sha256": "4ff82d3b4c50d26871be5243cc19598be1e9e2e9c608e97c7ea6d1cd32a83a39",
+        "size": 791
+      },
+      "manifest_sha256": "c9e01c3b7bebf943ca8f1a945ef60f4399cfaaa067d459285bb4f34a4279578b",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b012",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b012-analysis-01\\pointer.archive.json",
+        "sha256": "4735c7301f5e382667da6cb75d57a8c9faf5792468d11ba406180117ea44b6d5",
+        "size": 791
+      },
+      "manifest_sha256": "741793f214df8c90d5a0b3e6aebb8d1dbbc50e7e6cb1e3a12c170f1efc192976",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b013",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b013-analysis-01\\pointer.archive.json",
+        "sha256": "ed8c5dbc52f942b34330bb820bd6b9eda90bc31b47bb24d1d44b97a2509b45f3",
+        "size": 791
+      },
+      "manifest_sha256": "46a6f60cd46ea6c42ba166411c83f03a9c055464ed1d82db45abe131ff125214",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b014",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b014-analysis-01\\pointer.archive.json",
+        "sha256": "883c28f93457c0a7dac765ca2426358fa7b16d1acd9cdd0792c7f119d36a5bd2",
+        "size": 791
+      },
+      "manifest_sha256": "d327084c23579d451f557256a285536dcdc0f1669320f2f5687f1c50340261dd",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b015",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b015-analysis-01\\pointer.archive.json",
+        "sha256": "3b9e8bdacd14f23d013506bf3c7652f331e66ff1d24d51289b0641a2f037151b",
+        "size": 791
+      },
+      "manifest_sha256": "42fed691bdfcb1a86240f377732a845bc7a1117fd2cd896490ddd8094b495115",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b016",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b016-analysis-01\\pointer.archive.json",
+        "sha256": "eaa8d789ca2aeec54b29ae1711dd00f92f521f70500adfeb0defbd954bbf374e",
+        "size": 790
+      },
+      "manifest_sha256": "667af4d6ad363b9fea77d1911786cd4f1e5c699ae9f055c84f761817a091d6dd",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b017",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b017-analysis-01\\pointer.archive.json",
+        "sha256": "50c2527e359c7cefc59fa06e245c7f825ba3f905c268c17d2fc48905b8fba5bf",
+        "size": 790
+      },
+      "manifest_sha256": "eabdab0ba1e3c82788ff9e4901408dccb068a23ce46bfa8bf8bd125a7189adfb",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b018",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b018-analysis-01\\pointer.archive.json",
+        "sha256": "880b5c962492f12607624cd5c55596058436c1045a4f1a12e41d6981b1e830cc",
+        "size": 790
+      },
+      "manifest_sha256": "46752e18edfb3ce80eae5059fed520e92c2c0cc3506e2ea2006c23ad74ee41ae",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b019",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b019-analysis-01\\pointer.archive.json",
+        "sha256": "14721e2e40fa10905c7f555159cf9d1179d2b15deb438352006309868f6ce54a",
+        "size": 790
+      },
+      "manifest_sha256": "489cbe1631c3ecd788925c8de2d9d055b4093ed3ed7fb99e18f7b7f5a2b13d8d",
+      "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4"
+    },
+    {
+      "group_id": "p1-node-b020",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b020-analysis-01\\pointer.archive.json",
+        "sha256": "e939b81a682627fef7ce48a4ab34325eca70ebefde083fcb3d24d3015a3f52cb",
+        "size": 790
+      },
+      "manifest_sha256": "298c32555ce8875d46c5ee8a703e50ad5a7d75d18fe00ea1d6c2a1f644aec509",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b021",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b021-analysis-02\\pointer.archive.json",
+        "sha256": "08be88517e882275ceb78a6fd6cfce2eb399b49509acf80c9d6a7f317825d7ff",
+        "size": 790
+      },
+      "manifest_sha256": "bace788c3d4376294a0d39aa3b8afefdc6bb2180be8b325a7b06f748e2361c99",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b022",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b022-analysis-01\\pointer.archive.json",
+        "sha256": "2cd45bdf5b81539da98ae0a5c4a7b447673e6710dfdbc52ba5ccb9f9e6ea6c71",
+        "size": 790
+      },
+      "manifest_sha256": "831c72e741480d5efa59f2599a72c2152ea7b256809df5321d6038b09bd76424",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b023",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b023-analysis-01\\pointer.archive.json",
+        "sha256": "58fdd327abe03847a40b8179bfcd1b4d2d6d88dac7e98011d5d6a1336ab192c5",
+        "size": 790
+      },
+      "manifest_sha256": "030bd444954447a0bc3d38b409f60d9fd154f98b19d27d123759fa27c28e4be7",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b024",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b024-analysis-01\\pointer.archive.json",
+        "sha256": "97e9eb9fa890d0127702067bb6c8f00b9a0c674afdb9ab3afeb13f1e914ca175",
+        "size": 790
+      },
+      "manifest_sha256": "77fa7a40c2da545c7fd94764bdf5bce6bda07d5ed86085022d62f1ea5b635a8b",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b025",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b025-analysis-01\\pointer.archive.json",
+        "sha256": "fd9834ded9140e5ba4afdd8581806e58943f7046f9322a52c777367c6e9d768f",
+        "size": 790
+      },
+      "manifest_sha256": "c0ceb94dd0c2ada73641ec693f1c4f86ba5f123c596e96bbc04be6d043e5cfc2",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b026",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b026-analysis-01\\pointer.archive.json",
+        "sha256": "bad4ddcf6d3b1df83cef56643f5a7381668dca7803dc812041d1ef4c22286ab5",
+        "size": 790
+      },
+      "manifest_sha256": "a10c189533138603f441f2a721d62a279b86e15936e4cafb34608412d3d60ed5",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b027",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b027-analysis-01\\pointer.archive.json",
+        "sha256": "0a4e6f280653b2c2929fbf6c2198ff5d305ad680b9ee4027cf9a49c16f74f855",
+        "size": 790
+      },
+      "manifest_sha256": "096b4238c0042d5367867966d385e48d80c6d5150a7ee1fe630b748fe0722110",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b028",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b028-analysis-01\\pointer.archive.json",
+        "sha256": "cc1599003524b588d5c2d4ed5328fb0f40e8e52d56501cfc415fc765aac613cf",
+        "size": 790
+      },
+      "manifest_sha256": "a4dc387ddd2bb3c8c893e17e3613bc68989ba2c427ce7e104bd873ca3ab1c89c",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b029",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b029-analysis-01\\pointer.archive.json",
+        "sha256": "80e6975258c66fd85361d55d42bed593bcc7f63875bd05ccafdbee8c609deebc",
+        "size": 790
+      },
+      "manifest_sha256": "0c279061198f3526149fe661113dad7b2829593ab6c2e9dbe2c7afcec93ac815",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b030",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b030-analysis-01\\pointer.archive.json",
+        "sha256": "e36afbf5c663c230ab0a8f97442e857081d463b7211070d1b57d5fd8810b8641",
+        "size": 790
+      },
+      "manifest_sha256": "defd3fb060d78c2e1994b34662c71e2809e9b2ac8c055e9f4e749231056d692c",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b031",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b031-analysis-01\\pointer.archive.json",
+        "sha256": "8542266ba97bbd8228e65dd4b93261a2a74277086dbab71d0b46eeca90a41c92",
+        "size": 790
+      },
+      "manifest_sha256": "79a48e540ceb2887fb0f8341e00eebea913a88a814a464d6d20787b8231d0681",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b032",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b032-analysis-01\\pointer.archive.json",
+        "sha256": "502b237bc8e951b39f4567b6433fdbdd9ac46a7c0fff6ba583181f14ca9629ea",
+        "size": 790
+      },
+      "manifest_sha256": "ccd20847a116cf32a44bb0719b0f7f55be26b86426d2247d27665c4eb926a4ff",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b033",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b033-analysis-01\\pointer.archive.json",
+        "sha256": "351a831f81ced4e874725f609aa4f89dfeba37b289bb7d4bbe763ad971e0c5a8",
+        "size": 790
+      },
+      "manifest_sha256": "518bb4824ddcabc9c0b8bb275409f20acce713ab02081b9214f720a006a46d37",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b034",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b034-analysis-01\\pointer.archive.json",
+        "sha256": "110b2c67cd9669fd065ab7842598edbd49bdd212cdec4eacb3a20ebf5ad80214",
+        "size": 790
+      },
+      "manifest_sha256": "3107b3f2b5b33fc97f2c6c0b7c320a7c65a2fef05c27593effd4a5bf947a4608",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b035",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b035-analysis-01\\pointer.archive.json",
+        "sha256": "4afe12700a6850909e9be024ad67457775a6b6566baf4354dfb0604358762105",
+        "size": 790
+      },
+      "manifest_sha256": "8003c84c078e6a1baa21c21da998fa2db72621e358c98f8b8ea623883467cee6",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b036",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b036-analysis-01\\pointer.archive.json",
+        "sha256": "da025e5358ac67c2ad11b8730bad82064271624c2cb909bb54e5ab7f0b96912e",
+        "size": 791
+      },
+      "manifest_sha256": "cfcae5ef681e66f17a22467b1a223c487cd4beddf94f700ba4f83005ec83a9dc",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b037",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b037-analysis-01\\pointer.archive.json",
+        "sha256": "1678a0a29c275e4d06eb68f05ff1ab1a80c65cd6dce20f1dac09c8a17ccb4c1d",
+        "size": 791
+      },
+      "manifest_sha256": "b7787a64e91638c678e32f15c49757c390376bac4111ae2a4da3555fab6c4a56",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b038",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b038-analysis-01\\pointer.archive.json",
+        "sha256": "84795abf5749bcd8f7c92603c85e126d65e599c4690bc3b1a930c8def490601f",
+        "size": 790
+      },
+      "manifest_sha256": "f6053f870751a89c22b6390ebf52158e3caf01ef23846d8a098cba0f88443c1b",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b039",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b039-analysis-01\\pointer.archive.json",
+        "sha256": "09c3a398a3606707699d5888776187bc45165aa27ebc976f54aa6b72652b8447",
+        "size": 790
+      },
+      "manifest_sha256": "f9c68eca04b18cf53327d154b48ca97375fcd18d224c81221cff46732c347ea2",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b040",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b040-analysis-01\\pointer.archive.json",
+        "sha256": "146667973083e2eb9813a165bebe3db830eee766eac3f0d50078362685fc4b25",
+        "size": 790
+      },
+      "manifest_sha256": "4c03823459b9ba45a3513efdd3bc72cb69a4c2720c500932b33a64287976bdd1",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b041",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b041-analysis-01\\pointer.archive.json",
+        "sha256": "862d45fe35495034ac56b319e237047e94831e3955615331c3afbec4e6b423d1",
+        "size": 791
+      },
+      "manifest_sha256": "3393813ae78bb63e0696e653bb621436ef1ac0b4a98fceda934d80e620cb4ad8",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b042",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b042-analysis-01\\pointer.archive.json",
+        "sha256": "52d958767981836567e02df06ac76510551453815e02d4303a62979c182b4448",
+        "size": 791
+      },
+      "manifest_sha256": "d5f9b8cc48bc89186f1505834bd8368d1d61bf7a53cd1c8af55517002d37a199",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b043",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b043-analysis-01\\pointer.archive.json",
+        "sha256": "23289c486169ea09e6717f689a0f353b93c53ac2f787ca383ccede5ab7785ee4",
+        "size": 790
+      },
+      "manifest_sha256": "b75dfc890363a9bf6a1806dfe9db5ad9817d3573a0d3d1fa201017e0d024e338",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b044",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b044-analysis-01\\pointer.archive.json",
+        "sha256": "eb2383764fed1a06c380d1fa2ca8d66646f50e1a18e4c6b24e1c44abcbbd6fd4",
+        "size": 791
+      },
+      "manifest_sha256": "e16725aadf2f8c1de1154bbcf9989c03571e141d1c43e4adf86bee2d55c0beb5",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b045",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b045-analysis-01\\pointer.archive.json",
+        "sha256": "d41247178c38ecc5805b8efd743137d4d4996cf5b0faf783c77edbedfc66c0f7",
+        "size": 791
+      },
+      "manifest_sha256": "1d8f860b4628c214c7958b1316d82ce521de0de5949a12f482118eae7e76511b",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    },
+    {
+      "group_id": "p1-node-b046",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b046-analysis-01\\pointer.archive.json",
+        "sha256": "6a8eacfa962454c03807ac84d9d9d714a3c1b2f4523ba727b203009adde475e4",
+        "size": 791
+      },
+      "manifest_sha256": "a859ca3df3fc21c3159d46a0480e8827105c0e8afb09bd6ef2eff28ebb5aa2a4",
+      "analysis_producer_root": "262d37bad9b5a0607ed038b75c2b94e423d96dae"
+    }
+  ],
+  "repeat_summary": {
+    "condition_count": 468,
+    "cold_repeat_groups": 156,
+    "valid_captures": 467,
+    "complete_conduction_conditions": 353,
+    "deterministic_repeat_groups_equal": 155,
+    "inferential_pooling_performed": false,
+    "groups_spanning_multiple_nodes": 31,
+    "unequal_repeats_must_not_be_interpreted_as_independent_neural_randomness": true
+  },
+  "execution_nodes": {
+    "MINIPC": 237,
+    "RYZEN7-5825U": 230
+  },
+  "quantities": {
+    "reserved_bytes": 1476395008,
+    "committed_bytes": 876463758,
+    "capacity_bytes": 1099511627776
+  },
+  "conditions": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p1-node-matrix-2afbe214-summary-192-01\\conditions.json",
+    "sha256": "69bc861c5bd05681b5f81a1024e913a050b3aa243f7945d654b38d1695e13ab5",
+    "size": 24047869
+  },
+  "cold_repeats": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p1-node-matrix-2afbe214-summary-192-01\\cold-repeats.json",
+    "sha256": "23edfeae1c8538f0aa860b3096d6c7ccb4386b97cd4037ceb790cccc9716f2df",
+    "size": 32905
+  },
+  "summary": [
+    {
+      "family": "coarse_dense",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.0,
+      "conditions": 12,
+      "input_events": 90,
+      "output_events": 492,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "coarse_dense",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.002,
+      "conditions": 12,
+      "input_events": 90,
+      "output_events": 480,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 873,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 123,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 870,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 120,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "continuous_history",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": null,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 36,
+      "output_events": 36,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 750,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 750,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 747,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 741,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 726,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 702,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 627,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 501,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 747,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 747,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 741,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 738,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 723,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 696,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 621,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 498,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 2,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 2000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 20000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 25,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.001,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.01,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.02,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.05,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.1,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.25,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "delay_range",
+      "carrier": "NAxoneDelay",
+      "frequency_hz": 40000,
+      "segments": 0,
+      "historical_span_ms": 480,
+      "delay_s": 0.5,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 126,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 375,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 126,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 372,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 126,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.0,
+      "conditions": 2,
+      "input_events": 8,
+      "output_events": 8,
+      "complete_one_to_one_cases": 2
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 123,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 372,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 126,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 369,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 126,
+      "complete_one_to_one_cases": 0
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 100,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 200,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "historical_grid",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "historical_span_ms": 50,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 100,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 200,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 25,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 480,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 50,
+      "delay_s": 0.0,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 100,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 200,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 25,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 480,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    },
+    {
+      "family": "long_chain",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "historical_span_ms": 50,
+      "delay_s": 0.002,
+      "conditions": 3,
+      "input_events": 12,
+      "output_events": 12,
+      "complete_one_to_one_cases": 3
+    }
+  ],
+  "cpp_or_library_source_changed": false,
+  "primary_claims_released": false,
+  "final_carrier_selection_performed": false,
+  "acceptance_kind": "axone_node_conduction_complete_inventory_acceptance",
+  "analysis_producer_root": "7db25cf650bc7e0c9ce2f7cec53e1a14d891988a",
+  "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-matrix-2afbe214-summary-192-01\\pointer.archive.json",
+  "reader_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-a1fe982e-82a9-4892-a8ba-3386e31d7e49",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134408999775535060",
+      "exit_filetime": "134408999837084566",
+      "kernel_time_100ns": "8125000",
+      "user_time_100ns": "10625000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 6.257814700016752
+  },
+  "quantity_after_reader": {
+    "reserved_bytes": 1207959552,
+    "committed_bytes": 900617138,
+    "capacity_bytes": 1099511627776
+  },
+  "pending_reservations_after_reader": [
+    {
+      "attempt_id": "p1n-2afbe214-425-01",
+      "requested": 1207959552
+    }
+  ]
+}
