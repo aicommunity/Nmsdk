@@ -19,6 +19,8 @@ GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\C
 ROOT='2afbe2145151b9f11f9a93649ec1d3a34cb1ae77'
 NATIVE='08c632e035c2945b5aa6b1d5659cd2919dae86c1'
 READERS={'a3d4a8366c637e1d8c81df0806b03cc804af6aa4','262d37bad9b5a0607ed038b75c2b94e423d96dae'}
+FAILED_CASE='historical_grid_chain_f40000_n3_span100_d0ms_r2'
+FAILED_ATTEMPT='p1n-2afbe214-425-01'
 
 
 def need(v,r):
@@ -30,7 +32,10 @@ def load(name,path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--summary-reservation',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--summary-reservation',type=Path,required=True)
+    p.add_argument('--retain-reviewed-b042-failure',action='store_true',
+        help='Keep original missing process result as unknown; never count it as a valid capture or rerun it.')
+    a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','node_p1_summary_server15')
     sys.dont_write_bytecode=True;sys.path.insert(0,str(SDK));os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record
@@ -47,7 +52,7 @@ def main():
     try:
         before=source_closure(SDK);need(before['root']['head']==ROOT,'node_p1_summary_frozen_sdk')
         originals={c['id']:c for c in e.cases(SDK)};need(len(originals)==468,'node_p1_summary_original_inventory')
-        rows=[];parents=[];seen=set();nodes={};summaries={};pair_nodes={}
+        rows=[];parents=[];seen=set();nodes={};summaries={};pair_nodes={};retained_failures=[]
         trees={m:subprocess.check_output([str(GIT),'-C',str(SDK/m),'rev-parse','HEAD^{tree}'],creationflags=0x08000000).decode().strip()
             for m in ('Libraries/Nmsdk-PulseLib','Rdk')}
         cpp=e.source_record(SDK,'Tests/Integration/Libraries/Test_PulseLib_AxoneBurstDiagnostic.cpp')['canonical_lf_sha256']
@@ -56,14 +61,46 @@ def main():
             need(bool(candidates),'node_p1_summary_missing_reader:'+gid);path=candidates[-1]
             with contextlib.redirect_stdout(io.StringIO()):seal.verify(argparse.Namespace(data_root=data,
                 archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',verify_pointer=path,maximum_bytes=256*1024**2,maximum_files=30000))
-            ptr=read(path);need(ptr['status']['analysis_complete'] is True,'node_p1_summary_latest_reader_negative:'+gid)
+            ptr=read(path);reviewed=a.retain_reviewed_b042_failure and gid=='p1-node-b042'
+            need(ptr['status']['analysis_complete'] is (not reviewed),'node_p1_summary_latest_reader_negative:'+gid)
             analysis=read(data/ptr['attempt_relative']/'result.json');group=read(data/'Dispatch/P1/node-envelope-v1'/gid/'group.json')
-            need(analysis['kind']=='axone_node_conduction_analysis' and analysis['analysis_complete'] is True and
+            need(analysis['kind']=='axone_node_conduction_analysis' and analysis['analysis_complete'] is (not reviewed) and
                 analysis['group_id']==gid and analysis['compiled_root_commit']==ROOT and
                 analysis['original_native_producer_root']==NATIVE and analysis['analysis_producer_root'] in READERS and
-                len(analysis['rows'])==len(group['slots'])==(8 if i==46 else 10) and not analysis['failed_cases'],
+                len(analysis['rows'])==(9 if reviewed else (8 if i==46 else 10)) and
+                len(group['slots'])==(8 if i==46 else 10) and
+                (reviewed or not analysis['failed_cases']),
                 'node_p1_summary_reader_scope:'+gid)
             expected={r['case_id'] for r in group['slots']}
+            if reviewed:
+                failures=analysis['failed_cases'];native=data/'NativeChecks'/FAILED_ATTEMPT
+                need(len(failures)==1 and failures[0]['case_id']==FAILED_CASE and
+                    failures[0]['attempt_id']==FAILED_ATTEMPT and 'FileNotFoundError' in failures[0]['error'] and
+                    not (native/'native-gate/process/result.json').exists(), 'node_p1_summary_reviewed_failure_changed')
+                original_result=read(native/'result.json')
+                need(original_result['native_checks_passed'] is False and original_result['complete'] is False and
+                    'incomplete_windows_job_membership' in original_result['error'],
+                    'node_p1_summary_original_native_failure_changed')
+                group_pointer=Path(analysis['group_pointer'])
+                with contextlib.redirect_stdout(io.StringIO()):seal.verify(argparse.Namespace(data_root=data,
+                    archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',verify_pointer=group_pointer,
+                    maximum_bytes=4*1024**3,maximum_files=30000))
+                execution=read(data/read(group_pointer)['attempt_relative']/'result.json')
+                need(execution['all_owned_worker_jobs_closed'] is True and execution['archive_drive']['released'] is True and
+                    execution['complete'] is False, 'node_p1_summary_failed_group_real_closure')
+                # Check every retained byte against the original consolidation inventory.
+                import hashlib
+                actual={p.relative_to(native).as_posix():dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+                    for p in native.rglob('*') if p.is_file()}
+                need(actual==execution['native_copies'][FAILED_CASE]['files'],'node_p1_summary_failed_native_copy_changed')
+                c=originals[FAILED_CASE];claim=claims.existing(CTL/'conduction-envelope-primary-claims-v1',c,trees,cpp,ROOT,FAILED_ATTEMPT)
+                retained_failures.append(dict(id=FAILED_CASE,attempt_id=FAILED_ATTEMPT,capture_valid=False,
+                    cold_repeat_group=c['cold_repeat_group'],cold_repeat_index=c['cold_repeat_index'],
+                    scientific_outcome='unknown_original_native_process_result_missing',
+                    original_failure_promoted=False,model_repeated=False,native_execution_attested=False,
+                    original_native_result=file_record(native/'result.json'),permanent_claim=file_record(claim),
+                    consolidated_inventory=actual,group_pointer=file_record(group_pointer)))
+                expected=expected-{FAILED_CASE}
             need({r['id'] for r in analysis['rows']}==expected and not seen.intersection(expected),'node_p1_summary_duplicate_or_wrong_group')
             parents.append(dict(group_id=gid,analysis_pointer=file_record(path),manifest_sha256=ptr['manifest']['sha256'],
                 analysis_producer_root=analysis['analysis_producer_root']))
@@ -81,7 +118,9 @@ def main():
                 nodes[row['execution_node']]=nodes.get(row['execution_node'],0)+1
                 pair_nodes.setdefault(row['cold_repeat_group'],set()).add(row['execution_node'])
                 rows.append(row);seen.add(row['id'])
-        need(seen==set(originals) and len(rows)==468,'node_p1_summary_complete_unique_inventory')
+        valid_count=len(rows);rows.extend(retained_failures);seen.update(r['id'] for r in retained_failures)
+        need(seen==set(originals) and len(rows)==468 and len(retained_failures)==int(a.retain_reviewed_b042_failure),
+            'node_p1_summary_complete_unique_inventory')
         repeated=repeat_summary(rows)
         repeated['groups_spanning_multiple_nodes']=sum(len(v)>1 for v in pair_nodes.values())
         repeated['unequal_repeats_must_not_be_interpreted_as_independent_neural_randomness']=True
@@ -90,12 +129,19 @@ def main():
         pool.admit(a.summary_reservation,case_id='p1_full_matrix_summary',root_commit=ROOT,
             storage_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',minimum_bytes=256*1024**2,purpose='analysis')
         need(ticket['attempt_id']==out.name,'node_p1_summary_own_reservation')
-        with pool.transaction() as db:quantities=pool.quantities(db)
-        need(quantities['reserved_bytes']==ticket['reserved_bytes'],'node_p1_summary_unresolved_other_disk_reservations')
+        with pool.transaction() as db:
+            quantities=pool.quantities(db)
+            pending=[dict(r) for r in db.execute("SELECT attempt_id,requested FROM allocations WHERE state='reserved'")]
+        allowed={out.name}|({FAILED_ATTEMPT} if retained_failures else set())
+        need({r['attempt_id'] for r in pending}==allowed,'node_p1_summary_unresolved_other_disk_reservations')
         need(source_closure(SDK)==before,'node_p1_summary_sdk_changed')
         (out/'conditions.json').write_text(json.dumps(rows,indent=2)+'\n')
         (out/'cold-repeats.json').write_text(json.dumps(repeated,indent=2)+'\n')
-        result.update(analysis_complete=True,accepted_conditions=468,parents=parents,repeat_summary={k:v for k,v in repeated.items() if k!='groups'},
+        result.update(analysis_complete=True,accepted_conditions=valid_count,accounted_conditions=468,
+            unknown_capture_conditions=len(retained_failures),all_native_captures_valid=not retained_failures,
+            retained_failures=[{k:v for k,v in r.items() if k!='consolidated_inventory'} for r in retained_failures],
+            failed_native_quantity_reservation_retained=bool(retained_failures),pending_reservations=pending,
+            parents=parents,repeat_summary={k:v for k,v in repeated.items() if k!='groups'},
             execution_nodes=nodes,quantities=quantities,conditions=file_record(out/'conditions.json'),cold_repeats=file_record(out/'cold-repeats.json'),
             summary=[dict(family=k[0],carrier=k[1],frequency_hz=k[2],segments=k[3],historical_span_ms=k[4],delay_s=k[5],**v)
                 for k,v in sorted(summaries.items(),key=lambda item:str(item[0]))],
