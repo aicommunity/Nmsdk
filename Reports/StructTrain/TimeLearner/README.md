@@ -1,3 +1,14 @@
+04.12: [новые фактические Test Classic/Branch Rs SymInh](../../../Docs/StructTrain/TimeLearner/FinalSymInhRsActualRecognition-20261204.ru.md).
+Classic1TP/4FP/3TN с единственным целевым выходом+13мс;
+Branch1TP/6FP/1TN с ранним выходом−385,5мс. Historical Same-Matrix;
+исходные остановки Train и отсутствие сертификата сохраняются.
+[Первый внешний архив:1027 файлов,668МБ/51МБ](Progress-20261204/ClassicRs-SymInh-DATA4-primary.json).
+В Git — только ссылки/метрики. Для Classic на.4 независимо проверены
+1027 файлов/24 наблюдения, готовы48 Soma/LT наборов;4 PNG просмотрены.
+Исходный M40 SDK/Console ещё требует отдельной публикации. Общая
+[ведомость](../../../Docs/StructTrain/TimeLearner/PlanStatus-20261204.ru.md)
+отделяет эти результаты от оставшихся этапов.
+
 28.11: [актуальная сводка](../../../Docs/StructTrain/TimeLearner/CurrentStatus-20261128.ru.md),
 [принятые третья и четвёртая серии Classic](Progress-20261128/Classic-third-fourth-independent-accepted-fr682.json).
 Первичные файлы и все рисунки находятся во внешнем архиве; этот раздел
@@ -783,14 +794,3 @@ Frozen8 baseline того же actual terminal state: [frozen-primary/bundle.jso
 - [Branch before primary](N0GeometryBeforeTrain-20261114/primary/bundle.json):32,720,612B,1601 members; [after primary](N0GeometryAfterTrain-20261114/primary/bundle.json):32,932,880B,1623 members. Оба budget_exhausted/0 jointly-ready.31 shared measured candidates; новый поиск нормализует новую геометрию, лучший timing-ready amp residual6.80× меньше, но4.53× выше допуска. [Разбор](../../../Docs/StructTrain/TimeLearner/N0GeometryPhysicalScientificReport-20261114.ru.md).
 
 Все модели, исходные/частичные данные и receipts сохранены literal schema2; full derived galleries — cache M40. Новые3 archives суммарно149,571,336B, отдельный independent restore ещё открыт.
-04.12: [новые фактические Test Classic/Branch Rs SymInh](../../../Docs/StructTrain/TimeLearner/FinalSymInhRsActualRecognition-20261204.ru.md).
-Classic1TP/4FP/3TN с единственным целевым выходом+13мс;
-Branch1TP/6FP/1TN с ранним выходом−385,5мс. Historical Same-Matrix;
-исходные остановки Train и отсутствие сертификата сохраняются.
-[Первый внешний архив:1027 файлов,668МБ/51МБ](Progress-20261204/ClassicRs-SymInh-DATA4-primary.json).
-В Git — только ссылки/метрики. Для Classic на.4 независимо проверены
-1027 файлов/24 наблюдения, готовы48 Soma/LT наборов;4 PNG просмотрены.
-Исходный M40 SDK/Console ещё требует отдельной публикации. Общая
-[ведомость](../../../Docs/StructTrain/TimeLearner/PlanStatus-20261204.ru.md)
-отделяет эти результаты от оставшихся этапов.
-

@@ -1,0 +1,97 @@
+{
+  "kind": "timelearner_new_Classic_Rs_SymInh_source_bound_recognition_primary",
+  "schema_version": 1,
+  "UTC": "2026-12-04T18:54:09.889467+00:00",
+  "published_primary": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 27138,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c8/c8edd3aec92ca26642c6adcb9773e03e6d0e611c7047f24b9ea33d2d16e73d20",
+      "schema_version": 1,
+      "sha256": "c8edd3aec92ca26642c6adcb9773e03e6d0e611c7047f24b9ea33d2d16e73d20"
+    },
+    "compressed_bytes": 51318108,
+    "execution": "completed",
+    "expanded_bytes": 668409899,
+    "independent_restoration_complete": false,
+    "members": 1027,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-04/Jump12-final-ClassicRs-SymInh-DATA4-recognition-primary-20261204.json",
+      "sha256": "c8edd3aec92ca26642c6adcb9773e03e6d0e611c7047f24b9ea33d2d16e73d20",
+      "size": 27138
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 197310,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/c1/c1f36ab598caef2a6927a76414327a284c4487a5fafafe9169320a338ac78d2a",
+        "schema_version": 2,
+        "sha256": "c1f36ab598caef2a6927a76414327a284c4487a5fafafe9169320a338ac78d2a",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 51318108,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/25/2554da3df14f9dcc1527ceca784925120f0a7372b4c7b343b0c11e7b8bceba4a",
+        "schema_version": 2,
+        "sha256": "2554da3df14f9dcc1527ceca784925120f0a7372b4c7b343b0c11e7b8bceba4a",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_matched_physical_primary"
+  },
+  "actual_results": "../../../../Docs/StructTrain/TimeLearner/FinalSymInhRsActualRecognition-20261204.json",
+  "counts": {
+    "TP": 1,
+    "FP": 4,
+    "FN": 0,
+    "TN": 3
+  },
+  "target_single_spike_after_last_input_seconds": 0.013,
+  "protocol": "historical_same_matrix",
+  "training_outcome": "invalid_observation",
+  "training_certificate_transferred": false,
+  "full_evaluation_runtime_bytes_included": true,
+  "original_M40_Console_SDK_byte_archive_pending": true,
+  "independent_reader_launch": {
+    "control_commit": "33f061c50fbec585833e7eaadcdc0adc1ab73b42",
+    "request_sha256": "0d41fda7de0c088d950e806ecc9e66980f08ab7c7230f59ce0cf3fcc0096b69d",
+    "unit": "tl-Worker4-final-ClassicRs-SymInh-DATA4-independent24-gallery48-20261204-r1",
+    "state": "MainPID=3493410\nActiveState=active\nSubState=running\nInvocationID=66b70c41c63249449685c2f0dc361800\n"
+  },
+  "new_Train": false,
+  "whole_plan_complete": false,
+  "independent_reader_complete": true,
+  "all24_observations_and48_figure_sets_complete": true,
+  "selected4_PNG_visually_reviewed": true,
+  "reader_receipt": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 21881,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/27/27c0de4062b8b6fd54c3e7d84aab6544409bd68dfcaa5e96c77438b2805cebf3",
+    "schema_version": 2,
+    "sha256": "27c0de4062b8b6fd54c3e7d84aab6544409bd68dfcaa5e96c77438b2805cebf3",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "cache_receipt": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-SymInh-DATA4-independent24-gallery48-20261204-r1/cache.json",
+    "sha256": "a84b93a4c735b3310cdfe95fc151036dc8e6eac64ba5d2165c78da9459cda92e",
+    "size": 95691
+  },
+  "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-SymInh-DATA4-independent24-gallery48-20261204-r1",
+  "review": "../../../../Docs/StructTrain/TimeLearner/FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json"
+}

@@ -226,3 +226,12 @@ confirmation и Test. Это Same-Matrix, без сертификата сход
 не запускалось. [Приёмка](FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json).
 Отдельная публикация исходного M40 SDK/Console и оставшиеся случаи
 по-прежнему входят в остаток полного плана.
+
+Следующий завершённый Test Classic/Ns/SymInh дал1TP/3FP/4TN, но цель
+вызвала выход на226,5мс раньше последнего импульса. Это отдельное
+ограничение при интерпретации широкого исторического TP. Первый
+Classic/Rs/LT Train завершён с InvalidObservation и корректно сохранённым
+DATA; полная история проверяется на.4. На.12 назначены Branch/Ns/LT
+и последний SymInh-Test Branch/Ns. Всего назначены8 из10 фиксированных
+холодных условий; не начаты только Classic/Ns/LT и Branch/Rs/LT.
+[Состояния, источники и объявления](FinalScientificFollowupQueues-20261204.json).
