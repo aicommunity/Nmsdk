@@ -36,7 +36,8 @@ class RetainedCanonical(unittest.TestCase):
 
     def test_real_compiled_physics_and_complete_library_trees_match(self):
         result=self.physics()
-        self.assertGreater(result['cpp_records_compared'],100)
+        self.assertEqual(result['cpp_records_compared'],29)
+        self.assertGreater(result['root_compilation_files_compared'],result['cpp_records_compared'])
         self.assertEqual(set(result['production_library_trees']),{'Libraries/Nmsdk-PulseLib','Rdk'})
         self.assertFalse(result['scientific_inputs_changed'])
 
@@ -90,6 +91,18 @@ class RetainedCanonical(unittest.TestCase):
             return original(command,**kwargs)
         with patch.object(phase.subprocess,'check_output',side_effect=changed):
             with self.assertRaisesRegex(RuntimeError,'retained_library_changed'):self.physics()
+
+    def test_root_compilation_file_outside_the_protocol_cannot_change(self):
+        original=phase.subprocess.check_output;calls=0
+        def changed(command,**kwargs):
+            nonlocal calls
+            raw=original(command,**kwargs)
+            if 'ls-tree' in command:
+                calls+=1
+                if calls==2:raw+=b'100644 blob '+b'0'*40+b'\tunit-only-added-compiled-source.cpp\n'
+            return raw
+        with patch.object(phase.subprocess,'check_output',side_effect=changed):
+            with self.assertRaisesRegex(RuntimeError,'root_compilation_changed'):self.physics()
 
     def test_retained_phase_queue_contains_exactly_two_hundred_heterogeneous_conditions(self):
         groups=batch.partitions(canonical_complete=True)

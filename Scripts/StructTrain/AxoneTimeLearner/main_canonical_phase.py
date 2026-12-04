@@ -106,6 +106,18 @@ def retained_physics(source,root_commit,compiled,protocol,runtime):
             creationflags=0x08000000).decode().strip()
     h.need(git(source,'rev-parse','HEAD')==root_commit and git(compiled,'rev-parse','HEAD')==CANONICAL_ROOT,
         'main_phase_retained_exact_sources_required')
+    def compilation_inventory(repo,head):
+        rows={}
+        for line in git(repo,'ls-tree','-r',head).splitlines():
+            header,name=line.split('\t',1)
+            if name.endswith(('.c','.cc','.cpp','.cxx','.h','.hpp','.inc','.cmake')) or name.endswith('CMakeLists.txt'):
+                mode,kind,blob=header.split()
+                h.need(kind=='blob','main_phase_retained_compilation_inventory')
+                rows[name]=(mode,blob)
+        return rows
+    original_inventory=compilation_inventory(compiled,CANONICAL_ROOT)
+    current_inventory=compilation_inventory(source,root_commit)
+    h.need(original_inventory==current_inventory,'main_phase_retained_root_compilation_changed')
     compared=[]
     for record in protocol['source_records']:
         name=record['workspace_path']
@@ -124,6 +136,8 @@ def retained_physics(source,root_commit,compiled,protocol,runtime):
         h.need(trees[module]==git(compiled/module,'rev-parse',previous+'^{tree}'),
             'main_phase_retained_library_changed:'+module)
     return dict(compiled_root_commit=CANONICAL_ROOT,cpp_records_compared=len(compared),
+        root_compilation_files_compared=len(original_inventory),
+        root_compilation_inventory_sha256=h.sha(json.dumps(original_inventory,sort_keys=True,separators=(',',':')).encode()),
         production_library_trees=trees,scientific_inputs_changed=False,original_native_protocol_modified=False)
 
 
