@@ -136,6 +136,10 @@ def run(request):
             write(name+'-metrics.json', metrics)
             row = dict(native_gate=file_record(O/(name+'-native-result.json')), source_model_revision=q['source_model_revision'],
                        physical_archive=file_record(primary/'physical-archive-data.json'), metrics=metrics, primary=str(primary))
+            target_observation = next(o for o in observations if o['label'] == 'target')
+            row['target_spike_lags_from_last_input'] = [t-target_observation['stimulus_times'][-1]
+                                                       for t in target_observation['spike_times']]
+            row['early_target_spike_count'] = sum(t < 0 for t in row['target_spike_lags_from_last_input'])
             phases[name] = row
             return package, observations
 

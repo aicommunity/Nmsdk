@@ -12,6 +12,7 @@
 #include "../Support/ConsoleLikeInit.h"
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <cmath>
@@ -34,9 +35,9 @@ void RequireMatched(bool value,const std::string& reason)
 {if(!value)throw std::runtime_error(reason);}
 void WriteMatched(const QString& root,const std::string& name,const QByteArray& data)
 {
-    RequireMatched(QDir().mkpath(root),"matched_training_output_directory");
     QFile file(root+"/"+QString::fromStdString(name));
-    RequireMatched(file.open(QIODevice::WriteOnly|QIODevice::NewOnly),"matched_training_output_exists:"+name);
+    RequireMatched(QDir().mkpath(QFileInfo(file).absolutePath()),"matched_training_output_directory");
+    RequireMatched(file.open(QIODevice::WriteOnly|QIODevice::NewOnly),"matched_training_output_open:"+name+":"+file.errorString().toStdString());
     RequireMatched(file.write(data)==data.size(),"matched_training_output_write:"+name);
 }
 void WriteMatched(const QString& root,const std::string& name,const QJsonObject& value)
