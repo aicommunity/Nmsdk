@@ -41,15 +41,27 @@ def archived_training_source(restored, catalogue):
     actual = file_record(archive_path)
     require((actual['size'], actual['sha256']) == (origin['size'], origin['sha256']), 'matched_reader_source_archive_bytes')
     archive = load(archive_path); identity = archive['graph']['identity']
-    result_path = archive_path.parent/'result.json'; result = load(result_path)
+    declaration_path = archive_path.parent/'declaration.json'; declaration = load(declaration_path)
+    final_identity = load(archive_path.parent/'final-neuron-identity.json')
     require(identity['valid'] and identity['sha256'] == canonical_model_sha256(identity['model']) and
-            identity['sha256'] == evaluation['source_model_revision'] == result['physical_model_revision'],
+            final_identity['valid'] and identity['sha256'] == final_identity['sha256'] ==
+            canonical_model_sha256(final_identity['model']) == evaluation['source_model_revision'],
             'matched_reader_source_model_identity')
-    require(result['role'] in ('ordinary_legacy_dispatch', 'native_service'), 'matched_reader_training_role')
-    return dict(role=result['role'], source_model_revision=identity['sha256'],
-                result_archive_member=result_path.relative_to(restored).as_posix(),
+    require(declaration['role'] in ('ordinary_legacy_dispatch', 'native_service') and
+            declaration['native_training_started'] is False and declaration['stimulus_emitted_before_declaration'] is False,
+            'matched_reader_training_role')
+    result_path = archive_path.parent/'result.json'
+    if result_path.exists():
+        result = load(result_path)
+        require(result['role'] == declaration['role'] and result['physical_model_revision'] == identity['sha256'] and
+                result['controller_version_property'] == declaration['controller_version_property'],
+                'matched_reader_final_training_result_mismatch')
+    return dict(role=declaration['role'], source_model_revision=identity['sha256'],
+                declaration_archive_member=declaration_path.relative_to(restored).as_posix(),
+                result_archive_member=result_path.relative_to(restored).as_posix() if result_path.exists() else None,
+                final_training_result_available=result_path.exists(),
                 model_archive_member=archive_path.relative_to(restored).as_posix(),
-                controller_version_property=result['controller_version_property'])
+                controller_version_property=declaration['controller_version_property'])
 
 
 def run(request):
