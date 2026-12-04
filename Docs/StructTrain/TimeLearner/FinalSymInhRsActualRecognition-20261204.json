@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_two_new_SymInh_Rs_actual_frozen_recognition_results",
   "schema_version": 1,
-  "UTC": "2026-12-04T18:34:40.491703+00:00",
+  "UTC": "2026-12-04T18:54:09.889467+00:00",
   "original_training_history_acceptance": "FinalSymInhFullHistoryAcceptance-20261204.json",
   "cases": [
     {
@@ -689,8 +689,10 @@
         "training_certificate_transferred": false,
         "validity": "complete_actual_frozen_evaluation"
       },
-      "independent_reader_complete": false,
-      "all_pattern_temporal_figures_complete": false
+      "independent_reader_complete": true,
+      "all_pattern_temporal_figures_complete": true,
+      "selected_visual_QA": "FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+      "original_M40_Console_SDK_byte_archive_pending": true
     },
     {
       "case": "BranchRs",
@@ -1395,7 +1397,7 @@
   "limitations": [
     "Actual Same-Matrix confirmation and frozen Test are separate Native phases using the same matrix; not independent positive holdout.",
     "Cold training outcomes are not convergence certificates.",
-    "Full archive, independent restoration and temporal figures remain separate required closeout work.",
+    "Classic primary1027 and24 actual observations independently restored/recomputed;48 figure sets complete and4 selected PNG visually reviewed. Branch publication/figures and original M40 Console/SDK byte reconciliation remain pending.",
     "Branch coarse TP event precedes the final impulse by385.5ms and the user minimum two TN is not met."
   ]
 }
