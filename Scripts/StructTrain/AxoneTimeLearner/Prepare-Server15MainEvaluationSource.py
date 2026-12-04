@@ -18,7 +18,6 @@ CONTROL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-BRANCH='work/axone_timelearner/28-main-evaluation-lineage'
 
 
 def git(repo,*args,payload=None):
@@ -40,10 +39,11 @@ def main():
         'native_build_started':False,'native_cpp_tests_run':False,'source_root_commit':a.root_commit,
         'producer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     try:
-        git(ROOT,'fetch','--no-recurse-submodules','origin',BRANCH)
+        # Inspect the explicitly published commit without switching a worktree or
+        # fetching an unrelated historical preparation branch.
+        assert git(ROOT,'rev-parse',a.root_commit+'^{commit}').decode().strip()==a.root_commit
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--no-recurse-submodules','origin',BRANCH)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         old=BASE+'protocols/P4-main-axone-training-source-v1.json'
         prior=json.loads(git(ROOT/'Bin','show',modules['Bin']+':'+old[4:]))
@@ -53,6 +53,12 @@ def main():
             'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
             SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py',
             SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
+        names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py',
+            'main_physical_recovery.py','bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py',
+            'test_main_recovered_evaluation.py'))
+        names.update('Tests/Integration/Support/'+n for n in ('AxoneMainRecoveredEvaluation.h',
+            'AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
+        names.add(BASE+'P6/recovered-parent-fixture-v1.json')
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
             repo,commit,relative=ROOT,a.root_commit,name
@@ -95,7 +101,8 @@ def main():
                     ('missing_audit',lambda c:c['training_binding'].__setitem__('analysis_complete',False)),
                     ('wrong_parent_case',lambda c:c['training_binding'].__setitem__('case_id','another_case')),
                     ('changed_threshold',lambda c:c.__setitem__('minimum_threshold',0.)),
-                    ('changed_cal_budget',lambda c:c.__setitem__('maximum_calibration_presentations',128))]
+                    ('changed_cal_budget',lambda c:c.__setitem__('maximum_calibration_presentations',128)),
+                    ('unknown_provenance',lambda c:c['training_binding'].__setitem__('provenance_kind','unverified_recovery'))]
                 for label,change in changes:
                     altered=copy.deepcopy(fixture);change(altered)
                     try:generator.validate(altered,inp,corpus)
@@ -106,18 +113,20 @@ def main():
                     try:generator.validate(fixture,inp,altered)
                     except ValueError as error:mutations.append({'name':'missing_'+field,'rejected':True,'reason':str(error)})
                     else:raise AssertionError('incomplete P6 corpus admitted')
-        assert counts=={'ns':130,'rs':130} and len(mutations)==9
+        assert counts=={'ns':130,'rs':130} and len(mutations)==10
         protocol=json.loads((generated/generator.PROTOCOL).read_bytes());admission=json.loads((generated/generator.ADMISSION).read_bytes())
         assert protocol['runtime_execution_allowed'] is False and len(protocol['expected_test_ids'])==260
-        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==9 and admission['model_calculate_called_by_tests'] is False
-        package=out/'main-axone-evaluation-source-v3.zip'
+        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==17 and admission['model_calculate_called_by_tests'] is False
+        assert admission['kind']=='axone_main_evaluation_admission_v4_contract' and admission['protocol_id']=='P6-main-axone-evaluation-admission-v9'
+        assert admission['expected_test_ids']==['P6MainPlan.'+name for name in generator.PLAN_TESTS]
+        package=out/'main-axone-evaluation-source-recovered-v1.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED) as archive:
             for name in files:archive.writestr(name[4:],(generated/name).read_bytes())
         state.update(complete=True,generated_files=263,generated_bytes=sum((generated/n).stat().st_size for n in files),
             maximum_file_bytes=max((generated/n).stat().st_size for n in files),bitwise_replay=True,
             domains=counts,unbound_conditions_rejected=260,synthetic_positive_and_negative_training_domains=520,
             mutation_controls=mutations,source_only_scope='Synthetic in-memory binding tests only; no real parent binding or model execution',
-            source_protocol_tests=260,admission_cpp_tests_declared_not_run=9,
+            source_protocol_tests=260,admission_cpp_tests_declared_not_run=17,
             package={'path':str(package),'bytes':package.stat().st_size,'sha256':hashlib.sha256(package.read_bytes()).hexdigest()})
     except Exception:state['failure']=traceback.format_exc()
     full=out/'preparation.json';full.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
