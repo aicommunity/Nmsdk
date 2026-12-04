@@ -18,7 +18,53 @@ import time
 import traceback
 
 
-def audit_inhibition_groups(restored, guard):
+def audit_frozen_inhibitory_probe(primary, result, graphs, rows):
+    """Bind every final inhibitory bank to actual input/output samples."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load, require
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    revisions=[]
+    for name in ('frozen-graph.json','final-graph.json'):
+        value=load(primary/name);identity=value['identity']
+        require(identity['valid'] and canonical_model_sha256(identity['model'])==identity['sha256'],
+                'inhibition_reader_frozen_identity')
+        revisions.append(identity['sha256'])
+        require(abs(value['model_time']-result['second_tip_move_model_time' if name.startswith('frozen') else 'final_model_time'])<=1e-10,
+                'inhibition_reader_frozen_graph_time')
+    targets=sorted(graphs[-1]['inh_targets'])
+    require(result['frozen_following_probe'] is True and
+            result['control_stop_kind']=='external_stop_after_second_tip_move' and
+            result['training_convergence_certified'] is False and
+            len(set([*revisions,result['frozen_model_revision'],result['final_model_revision'],
+                     graphs[-1]['model_revision']]))==1 and
+            targets==result['frozen_inhibitory_targets'], 'inhibition_reader_frozen_scope_or_final_graph')
+    path=primary/'inhibitory-probe.csv'
+    with path.open(newline='',encoding='utf8') as stream:
+        reader=csv.reader(stream)
+        require(next(reader)==['model_time','source_output',
+                *[p+suffix for p in targets for suffix in (':input',':output')]],
+                'inhibition_reader_frozen_CSV_columns')
+        probe=[list(map(float,row))for row in reader]
+    source=[row for row in rows if row[0]>=result['second_tip_move_model_time']]
+    require(len(probe)==len(source)>1 and
+            all(len(row)==2+2*len(targets) and all(math.isfinite(v)for v in row) and
+                row[:2]==original[:2] and all(row[2+2*i]==row[1] for i in range(len(targets)))
+                for row,original in zip(probe,source)), 'inhibition_reader_frozen_trace_clock_or_inputs')
+    first=next((i for i,row in enumerate(probe)if row[1]>0),None)
+    require(first is not None and first>0,'inhibition_reader_frozen_pre_stimulus_baseline_missing')
+    baseline={p:probe[first-1][3+2*i]for i,p in enumerate(targets)}
+    excursions={p:max(abs(row[3+2*i]-baseline[p])for row in probe[first:])for i,p in enumerate(targets)}
+    declared=result['frozen_inhibitory_output_excursions']
+    require(set(declared)==set(excursions) and all(v>1e-12 and
+            type(declared[p])in(int,float) and math.isfinite(declared[p]) and
+            math.isclose(v,declared[p],rel_tol=1e-12,abs_tol=0.)for p,v in excursions.items()),
+            'inhibition_reader_frozen_outputs_not_measured_or_mismatched')
+    return dict(model_revision=revisions[0],targets=targets,rows=len(probe),baseline=baseline,
+                output_excursions=excursions,source=file_record(path),
+                independent_inhibitory_waveform_recording=True,training_convergence_certified=False)
+
+
+def audit_inhibition_groups(restored, guard, *, frozen=False):
     """Independent physical-node/port and CSV review of the declared eight cases."""
     from Scripts.StructTrain.TimeLearner.native_evidence import load, require
     from Scripts.StructTrain.TimeLearner.native_gate import audit_junit
@@ -37,7 +83,7 @@ def audit_inhibition_groups(restored, guard):
         for norm in ('Ns','Rs'):
             primary = output/'native/legacy-growth-routing'/(norm+'-'+label)
             result = load(primary/'result.json'); graphs = []
-            require(result['schema_version']==3 and result['normalization']==norm and
+            require(result['schema_version']==(4 if frozen else 3) and result['normalization']==norm and
                     result['inhibition_case']==label and result['next_segment_inhibition'] is next_segment and
                     result['segment_ei'] is segment_ei and result['segment_ei_delta']==delta and
                     all(result[k] is True for k in ('ordinary_scheduler','two_tip_moves_observed',
@@ -101,9 +147,13 @@ def audit_inhibition_groups(restored, guard):
                     type(excursions)is dict and set(graphs[-1]['inh_targets'])<=set(excursions) and
                     all(type(v)in(int,float)and math.isfinite(v)and v>1e-12 for v in excursions.values()),
                     'inhibition_reader_following_burst_window_or_response')
-            reviewed.append(dict(case=label,normalization=norm,graphs=graphs,rows=len(rows),
+            observed=dict(case=label,normalization=norm,graphs=graphs,rows=len(rows),
                 following_burst_onsets=following,final_model_time=rows[-1][0],inhibitory_output_excursions=excursions,
-                independent_inhibitory_waveform_recording=False,scientific_Train_credit=False))
+                independent_inhibitory_waveform_recording=False,scientific_Train_credit=False)
+            if frozen:
+                observed['frozen_probe']=audit_frozen_inhibitory_probe(primary,result,graphs,rows)
+                observed['independent_inhibitory_waveform_recording']=True
+            reviewed.append(observed)
             guard()
     return reviewed
 
@@ -210,12 +260,13 @@ def run(request):
         require(len(bundle['members']) == catalogue['members'] and
                 bundle['expanded_bytes'] == catalogue['expanded_bytes'], 'growth_reader_inventory_mismatch')
         review_kind=q.get('review_kind')
-        require(review_kind in (None,'growth_inhibition_v1'),'growth_reader_unknown_review_kind')
-        if review_kind=='growth_inhibition_v1':
-            cases=audit_inhibition_groups(restored,guard)
+        require(review_kind in (None,'growth_inhibition_v1','growth_inhibition_v2'),'growth_reader_unknown_review_kind')
+        if review_kind in ('growth_inhibition_v1','growth_inhibition_v2'):
+            cases=audit_inhibition_groups(restored,guard,frozen=review_kind=='growth_inhibition_v2')
             runtimes=audit_runtime_bytes(restored,1,['inhibition'])
             require(_source_snapshot(A,q['actor_commit'])==before,'growth_reader_actor_changed');guard()
             receipt=dict(kind='timelearner_growth_inhibition_primary_independent_reader',schema_version=1,
+                review_kind=review_kind,
                 catalogue=q['catalogue'],members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],
                 all_primary_bytes_restored=True,cases=cases,declared_runtime_bytes_checked=runtimes,
                 independent_scientific_Train=False,new_Native_calls=0,scientific_verdict=None)

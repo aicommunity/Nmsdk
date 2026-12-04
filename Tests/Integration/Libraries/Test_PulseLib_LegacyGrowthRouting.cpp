@@ -91,12 +91,24 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
     RequireRouting(QDir().mkpath(output),"growth_routing_output_directory");
     std::ofstream trace((output+"/trace.csv").toStdString());trace.imbue(std::locale::classic());trace<<std::setprecision(17);
     trace<<"model_time,source_output,listener_input,foreign_output,soma1,soma2,soma3,soma4\n";
+    std::ofstream inhibitoryTrace;
+    const bool frozenProbe=inhibition.next || inhibition.segment;
+    if(frozenProbe) {
+        inhibitoryTrace.open((output+"/inhibitory-probe.csv").toStdString());
+        inhibitoryTrace.imbue(std::locale::classic());inhibitoryTrace<<std::setprecision(17);
+        RequireRouting(bool(inhibitoryTrace),"growth_routing_inhibitory_trace_open");
+    }
     std::vector<int> previous(4,1),moves(4,0);std::vector<int> previousCounts(4,1);
     unsigned checkpoints=0,sourcePulses=0;double secondMoveTime=-1.;bool foreignAttached=false;
     double previousSource=0.;std::vector<double> followingOnsets;
     NPulseSynapseCommon* protectedSynapse=nullptr;
     std::map<std::string,double> inhibitoryRest,inhibitoryExcursion;
     std::set<std::string> inhibitoryStimulated;
+    bool controlStopped=false,probeHeader=false,probeStimulated=false;
+    std::vector<int> frozenLengths,frozenCounts;std::vector<double> frozenRs;
+    std::set<std::string> frozenInhibitoryTargets;
+    std::map<std::string,double> probeBaseline,probeExcursion;
+    QJsonObject frozenIdentity;
     const double begun=core.environment->GetTime().GetDoubleTime(),wall=NativeTrainingWallTime();
     double lastObservedTime=begun;
     while(core.environment->GetTime().GetDoubleTime()-begun<25. && NativeTrainingWallTime()-wall<600.) {
@@ -110,6 +122,27 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
         for(unsigned i=0;i<4;++i)if(lengths[i]!=previous[i]) {
             ++moves[i];if(moves[i]>=2 && secondMoveTime<0.)secondMoveTime=time;
         }
+        if(frozenProbe && secondMoveTime>=0. && !controlStopped) {
+            // End the finite growth epoch at its declared boundary. Leaving
+            // Training enabled would grow another input after the measured
+            // following burst, so its new banks have never received a pulse.
+            // Mode0 avoids the mode1 setter's ZeroingTrainingPattern path;
+            // children and the original Dataset generator keep native ticks.
+            RequireRouting(source->Output(0,0)==0. && foreignAttached && owner->CalculateMode.GetData()==0,
+                "growth_routing_stop_not_at_declared_boundary");
+            frozenLengths=lengths;frozenCounts=counts;frozenRs=owner->TipSynapseResistance.GetData();
+            frozenIdentity=NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
+            RequireRouting(frozenIdentity["valid"].toBool(),"growth_routing_frozen_identity");
+            owner->IsNeedToTrain=false;controlStopped=true;
+            RequireRouting(!owner->IsNeedToTrain.GetData(),"growth_routing_external_stop_not_applied");
+            const auto after=NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
+            RequireRouting(after["valid"].toBool() && after["sha256"].toString()==frozenIdentity["sha256"].toString(),
+                "growth_routing_stop_changed_physical_model");
+            WriteRouting(output,"frozen-graph.json",QJsonObject{{"model_time",time},{"identity",after}});
+        }
+        if(controlStopped)RequireRouting(!owner->IsNeedToTrain.GetData() && lengths==frozenLengths &&
+            counts==frozenCounts && owner->TipSynapseResistance.GetData()==frozenRs,
+            "growth_routing_following_probe_model_edited");
         // A separate, silent source on an interior synapse must survive cleanup.
         // It is attached after the first real growth and before the next burst.
         if(!foreignAttached && lengths[0]>2) {
@@ -142,6 +175,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
         trace<<'\n';
         lastObservedTime=time;
         std::set<std::string> expectedInhibitory,actualInhibitory;
+        std::map<std::string,std::pair<double,double>> inhibitorySamples;
         for(unsigned i=0;i<4;++i) {
             const auto prefix="Dendrite"+std::to_string(i+1)+"_";
             if(inhibition.next)expectedInhibitory.insert(prefix+std::to_string(lengths[i]+1)+".InhSynapse1");
@@ -163,6 +197,7 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
                     synapse->Input(0,0)==stimulus,"growth_routing_inhibitory_input");
                 RequireRouting(synapse->Output.GetData().GetSize()==1 && std::isfinite(synapse->Output(0,0)),
                     "growth_routing_inhibitory_output");
+                inhibitorySamples[path]={synapse->Input(0,0),synapse->Output(0,0)};
                 if(!inhibitoryStimulated.count(path)) {
                     if(stimulus<=0.)inhibitoryRest[path]=synapse->Output(0,0);
                     else {
@@ -175,6 +210,26 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
             }
         }
         RequireRouting(actualInhibitory==expectedInhibitory,"growth_routing_stale_or_missing_inhibitory_input");
+        if(controlStopped) {
+            if(!probeHeader) {
+                frozenInhibitoryTargets=expectedInhibitory;
+                inhibitoryTrace<<"model_time,source_output";
+                for(const auto& path:frozenInhibitoryTargets)inhibitoryTrace<<','<<path<<":input,"<<path<<":output";
+                inhibitoryTrace<<'\n';probeHeader=true;
+            }
+            RequireRouting(expectedInhibitory==frozenInhibitoryTargets,"growth_routing_probe_inhibitory_targets_changed");
+            inhibitoryTrace<<time<<','<<stimulus;
+            for(const auto& path:frozenInhibitoryTargets) {
+                const auto sample=inhibitorySamples.at(path);
+                inhibitoryTrace<<','<<sample.first<<','<<sample.second;
+                if(!probeStimulated && stimulus<=0.)probeBaseline[path]=sample.second;
+                if(probeStimulated || stimulus>0.) {
+                    RequireRouting(probeBaseline.count(path),"growth_routing_probe_missing_baseline");
+                    probeExcursion[path]=std::max(probeExcursion[path],std::fabs(sample.second-probeBaseline.at(path)));
+                }
+            }
+            inhibitoryTrace<<'\n';if(stimulus>0.)probeStimulated=true;
+        }
         if(lengths!=previous || counts!=previousCounts || checkpoints==0) {
             std::set<std::string> expected,actual,extra,missing;
             for(unsigned i=0;i<4;++i)for(int k=1;k<=(normalization?1:counts[i]);++k)
@@ -217,15 +272,31 @@ void CheckLegacyGrowthRouting(int normalization,const QString& output,Inhibition
         "growth_routing_following_burst_pattern_mismatch");
     QJsonArray onsets;for(double value:followingOnsets)onsets.append(value);
     QJsonObject excursions;for(const auto& value:inhibitoryExcursion)excursions[QString::fromStdString(value.first)]=value.second;
+    QJsonObject probeExcursions;
+    for(const auto& value:probeExcursion)probeExcursions[QString::fromStdString(value.first)]=value.second;
+    QJsonObject finalIdentity;
     if(inhibition.next || inhibition.segment) {
         RequireRouting(!inhibitoryExcursion.empty(),"growth_routing_no_inhibitory_bank_observed");
         RequireRouting(std::all_of(inhibitoryExcursion.begin(),inhibitoryExcursion.end(),
             [](const auto& value){return value.second>1e-12;}),"growth_routing_inhibitory_bank_never_responded");
+        inhibitoryTrace.flush();RequireRouting(bool(inhibitoryTrace),"growth_routing_inhibitory_trace_write");
+        RequireRouting(controlStopped && probeStimulated && probeExcursion.size()==frozenInhibitoryTargets.size() &&
+            std::all_of(probeExcursion.begin(),probeExcursion.end(),[](const auto& value){return value.second>1e-12;}),
+            "growth_routing_frozen_probe_inhibitory_bank_never_responded");
+        const auto neuron=owner->GetComponentL<NPulseNeuron>("Neuron",true);
+        finalIdentity=NmsdkTools::IdentifyModel(neuron,{{&source->Output,"burst"},{&foreign->Output,"foreign"}});
+        RequireRouting(finalIdentity["valid"].toBool() && finalIdentity["sha256"].toString()==frozenIdentity["sha256"].toString(),
+            "growth_routing_final_model_changed");
+        WriteRouting(output,"final-graph.json",QJsonObject{{"model_time",lastObservedTime},{"identity",finalIdentity}});
     }
-    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",3},
+    WriteRouting(output,"result.json",QJsonObject{{"kind","actual_legacy_growth_routing_regression"},{"schema_version",frozenProbe?4:3},
         {"normalization",normalization?"Rs":"Ns"},{"ordinary_scheduler",true},{"two_tip_moves_observed",true},
         {"inhibition_case",inhibition.name},{"next_segment_inhibition",inhibition.next},
         {"segment_ei",inhibition.segment},{"segment_ei_delta",inhibition.delta},{"inhibitory_output_excursions",excursions},
+        {"frozen_following_probe",controlStopped},{"control_stop_kind",controlStopped?"external_stop_after_second_tip_move":"not_applied"},
+        {"training_convergence_certified",false},{"frozen_model_revision",frozenIdentity["sha256"]},
+        {"final_model_revision",finalIdentity["sha256"]},{"frozen_inhibitory_targets",Strings(frozenInhibitoryTargets)},
+        {"frozen_inhibitory_output_excursions",probeExcursions},
         {"checkpoints",int(checkpoints)},{"source_positive_samples",int(sourcePulses)},
         {"external_listener_preserved",true},{"foreign_input_preserved",true},
         {"second_tip_move_model_time",secondMoveTime},{"following_burst_onsets",onsets},

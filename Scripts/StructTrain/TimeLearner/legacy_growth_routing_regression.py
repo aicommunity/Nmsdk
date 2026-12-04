@@ -173,7 +173,7 @@ def run(request):
             else:
                 require(all((not v['extra'] and (not v['missing']) for v in witnesses)) and (primary / 'result.json').is_file(), 'legacy_growth_corrected_observation_not_complete')
                 result = json.loads((primary / 'result.json').read_bytes())
-                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] in ((3,) if inhibition_case else (2,3)) and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
+                require(result['kind'] == 'actual_legacy_growth_routing_regression' and result['schema_version'] in ((3,4) if inhibition_case else (2,3)) and (result['normalization'] == mode) and (result['ordinary_scheduler'] is True) and (result['two_tip_moves_observed'] is True) and (result['external_listener_preserved'] is True) and (result['foreign_input_preserved'] is True) and (result['checkpoints'] == len(witnesses)) and (type(result['source_positive_samples']) is int) and (result['source_positive_samples'] > 0) and (result['new_scientific_Train_credit'] is False) and (result['scientific_verdict'] is None), 'legacy_growth_result_schema_or_scope')
                 if inhibition_case:
                     next_segment,segment_ei,delta=INHIBITION_CASES[inhibition_case]
                     excursions=result['inhibitory_output_excursions']
@@ -181,6 +181,16 @@ def run(request):
                             result['segment_ei'] is segment_ei and result['segment_ei_delta']==delta and
                             type(excursions) is dict and excursions and all(type(v) in (int,float) and
                             math.isfinite(v) and v>1e-12 for v in excursions.values()), 'legacy_growth_inhibitory_response_scope')
+                    if q.get('frozen_following_probe') or result['schema_version']==4:
+                        require(result['schema_version']==4 and result['frozen_following_probe'] is True and
+                                result['control_stop_kind']=='external_stop_after_second_tip_move' and
+                                result['training_convergence_certified'] is False and
+                                result['frozen_model_revision']==result['final_model_revision']==witnesses[-1]['model_revision'] and
+                                set(result['frozen_inhibitory_targets'])==set(witnesses[-1]['inhibitory_actual'])==
+                                set(result['frozen_inhibitory_output_excursions']) and
+                                all(type(v)in(int,float)and math.isfinite(v)and v>1e-12
+                                    for v in result['frozen_inhibitory_output_excursions'].values()) and
+                                (primary/'inhibitory-probe.csv').is_file(), 'legacy_growth_frozen_probe_scope')
                 elif result['schema_version']==3:
                     require(result['inhibition_case']=='Off' and result['next_segment_inhibition'] is False and
                             result['segment_ei'] is False and result['segment_ei_delta']==1 and
