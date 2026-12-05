@@ -94,11 +94,12 @@ def terminal(attempt, role):
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
         bound_metadata = document.get('kind') == 'axone_bound_worker_cpp25_result'
         host_metadata = document.get('kind') == 'axone_host_worker_cpp33_result'
+        host_control = document.get('kind') == 'axone_host_runtime_physical_control'
         bound_control = document.get('kind') == 'axone_bound_runtime_physical_control'
         bound_parallel_control = document.get('kind') == 'axone_bound_runtime_parallel_control'
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
         node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or bound_control or bound_parallel_control or node_control or node_conduction,
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or host_control or bound_control or bound_parallel_control or node_control or node_conduction,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
@@ -117,6 +118,16 @@ def terminal(attempt, role):
                     document.get('expected_cases')==33 and document.get('models_executed') is False and
                     document.get('compiler_executed') is False and document.get('scientific_execution_authorized') is False,
                     'host_metadata_scope_changed')
+        if host_control:
+            require(type(document.get('schema_version'))is int and document['schema_version']==1 and
+                    document.get('execution_scope')=='windows_host_runtime_serial_m4_v1' and
+                    document.get('compiled_root_commit')=='b80d969ba8fdd93227673bb6a48047aa28b70c42' and
+                    document.get('execution_node') in ('AQUA3060','MINIPC','RYZEN7-5825U') and
+                    document.get('expected_cases')==1 and document.get('models_requested')is True and
+                    document.get('models_executed')in(True,False,None) and document.get('plasticity_enabled')is False and
+                    document.get('scientific_matrix_executed')is False and document.get('selected_test_id')==
+                    'P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
+                    'host_runtime_control_scope_changed')
         if bound_control or bound_parallel_control:
             require(type(document.get('schema_version'))is int and document['schema_version']==1 and
                     document.get('execution_scope')==('windows_bound_runtime_parallel_m4_v1'if bound_parallel_control else'windows_bound_runtime_serial_m4_v1') and
@@ -171,6 +182,10 @@ def terminal(attempt, role):
         if host_metadata:
             status.update(execution_node=document['execution_node'],execution_scope='cpp_metadata_only',models_executed=False,
                           compiled_root_commit=document['compiled_root_commit'],expected_cases=33)
+        if host_control:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                          compiled_root_commit=document['compiled_root_commit'],models_requested=True,
+                          models_executed=document['models_executed'],plasticity_enabled=False,scientific_matrix_executed=False)
         if bound_control or bound_parallel_control:
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           compiled_root_commit=document['compiled_root_commit'],models_requested=True,
