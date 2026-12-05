@@ -174,7 +174,7 @@ def terminal(attempt, role):
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_bound_runtime_node_group_execution", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_retained_partial_main_evaluation_analysis", "axone_bound_runtime_node_group_execution", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
                                         "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
@@ -260,6 +260,10 @@ def terminal(attempt, role):
                                         "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
                                         "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
+        if document.get('kind') == 'axone_retained_partial_main_evaluation_analysis':
+            require(all(document.get(k) is False for k in ('model_executed','new_training','new_calibration',
+                'native_execution_verified','complete_test_attested','classification_attested')) and
+                document.get('original_failure_preserved') is True, 'partial_analysis_cannot_promote_failed_native')
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
                 "scientific_verdict": None}
