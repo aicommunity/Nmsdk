@@ -70,6 +70,7 @@ template<class Owner> struct LegacyFixture {
 enum class LegacyFault {BuildStructure,BuildBounds,ResetUntrained,ResetDataset};
 template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operation) {
  LegacyFixture<Owner> f(fault==LegacyFault::ResetDataset?0:1);
+ const double legalRatio=f.owner->MaxSynapseToMembraneResistanceRatio.GetData();
  UEPtr<LegacyIntegerSource> source;
  if(fault==LegacyFault::ResetDataset) {
   source=UEPtr<LegacyIntegerSource>(new LegacyIntegerSource);source->SetStorage(f.core.storage);source->SetEnvironment(f.core.environment);
@@ -97,6 +98,20 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
  QJsonObject result{{"operation",operation},{"lifecycle_return",lifecycle},{"diagnostic",QString::fromStdString(f.owner->NativeModelEditFailure())},
   {"invalid_model",f.owner->NativeTrainingController().Outcome()==TimeLearner::TrainingStatus::InvalidModel},
   {"has_certificate",bool(f.owner->NativeTrainingController().Certificate())},{"pulse_counter_unchanged",f.generator->PulseCounter.GetData()==pulses}};
+ if(source) {
+  ASSERT_TRUE(f.dataset->MaxSpikesPerFeature.ResetPointer(0,&source->Value));
+  ASSERT_TRUE(f.dataset->SetMaxSpikesPerFeature(2));
+ } else f.owner->MaxSynapseToMembraneResistanceRatio.SetDataDirect(legalRatio);
+ f.owner->IsNeedToTrain=true;f.InvalidateForBuild(1);EXPECT_TRUE(f.owner->Build());
+ EXPECT_TRUE(f.owner->NativeModelEditFailure().empty());
+ EXPECT_EQ(f.owner->NativeTrainingController().Outcome(),TimeLearner::TrainingStatus::Searching);
+ EXPECT_FALSE(f.owner->NativeTrainingController().Certificate());
+ f.core.environment->Reset();
+ auto repairedGenerator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(repairedGenerator);
+ for(int i=0;i<80;++i){EXPECT_TRUE(f.model->Calculate());f.core.environment->IncreaseModelTimeByStep();}
+ EXPECT_GT(repairedGenerator->PulseCounter.GetData(),0);
+ result["repaired_build_diagnostic_clear"]=f.owner->NativeModelEditFailure().empty();
+ result["repaired_pulse_counter"]=repairedGenerator->PulseCounter.GetData();
  SaveLegacyLifecycle(std::string(LegacyFixture<Owner>::branch?"Branch-":"Classic-")+operation+".json",QJsonDocument(result).toJson().toStdString());
 }
 template<class Owner> void HealthyLifecycle(int normalization) {
