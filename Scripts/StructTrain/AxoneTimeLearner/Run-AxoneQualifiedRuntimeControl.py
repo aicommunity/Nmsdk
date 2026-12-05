@@ -27,7 +27,7 @@ def main():
         ticket['root_commit']==value.get('reservation_root_commit',value['producer_root_commit'])and ticket['reserved_bytes']==c.LIMITS['reserved_primary_bytes']and
         ticket['purpose']=='native'and ticket['storage_id']==c.ARCHIVE and ticket['volume_serial']=='CC129017','control_central_ticket')
     local=a.local_data.resolve(strict=True);allowed=Path(r'C:\Projects\nmsdk-axone-staging').resolve(strict=True)
-    suffix='-metadata-v2'if value.get('metadata_revision')=='inventory-and-canonical-ticket-v2'else''
+    suffix={'inventory-and-canonical-ticket-v2':'-metadata-v2','archive-role-v3':'-metadata-v3'}.get(value.get('metadata_revision'),'')
     c.need(local.is_relative_to(allowed)and local.name==c.label(value['runtime_profile'],node,'serial').replace('-serial-','-group-')+'-'+('serial'if value['control_role']=='serial'else'parallel')+suffix,'control_private_stage')
     output=local/'NativeChecks'/value['attempt_id'];runtime=local/'Runtime'/value['case_id']
     if 'reservation_root_commit'in value:

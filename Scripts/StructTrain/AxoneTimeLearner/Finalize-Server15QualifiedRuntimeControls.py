@@ -33,7 +33,7 @@ def main():
     save()
     try:
         exemplar=c.read(a.contract_directory/('serial.json'if a.phase=='serial'else'p00.json'))
-        suffix='-metadata-v2'if exemplar.get('metadata_revision')=='inventory-and-canonical-ticket-v2'else''
+        suffix={'inventory-and-canonical-ticket-v2':'-metadata-v2','archive-role-v3':'-metadata-v3'}.get(exemplar.get('metadata_revision'),'')
         group=DATA/'Experiments'/(serial.replace('-serial-','-group-')+'-'+a.phase+suffix);closed=c.read(group/'result.json')
         c.need(closed['finished']is True and closed['all_owned_worker_jobs_closed']is True,'control_finalizer_closed_group')
         for role in roles:

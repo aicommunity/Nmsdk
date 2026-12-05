@@ -58,7 +58,9 @@ def validate(value,node):
     if 'reservation_root_commit'in value:
         need(value['reservation_root_commit']=='7fbf822c4578ddfebb80e93a7cd6ed9d378d5785'and
             value['producer_root_commit']!=value['reservation_root_commit']and 'prestart_recovery'in value and
-            value.get('metadata_revision')=='inventory-and-canonical-ticket-v2','control_finite_prestart_scope')
+            value.get('metadata_revision')in('inventory-and-canonical-ticket-v2','archive-role-v3'),'control_finite_prestart_scope')
+        if value['metadata_revision']=='archive-role-v3':
+            need(role!='serial'and 'parallel_prestart_recovery'in value,'control_only_unstarted_parallel_v3')
     need(value['capacity_ticket']['archive_relative']=='Reservations/MainDisk/'+attempt+'.json'and
         value['primary_claim']['archive_relative'].startswith('Claims/QualifiedRuntimeControl/'),'control_claim_scope')
     r=value.get('condition_record',{})

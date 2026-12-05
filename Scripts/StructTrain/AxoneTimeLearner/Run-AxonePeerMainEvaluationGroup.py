@@ -49,7 +49,8 @@ def main():
             p.need(p.reference_record(raw,row['workspace_path'])==row,'group_published_worker_source')
         values.append((path,v))
     reader=seal if node=='AQUA3060'else SharedArchiveReader(data,guard,seal)
-    q.numerical_admission(context,data,values[0][1]['numerical_admission_pointer'],reader)
+    admission_mapping=contextlib.nullcontext()if node=='AQUA3060'else archive_drive(data,verify)
+    with admission_mapping:q.numerical_admission(context,data,values[0][1]['numerical_admission_pointer'],reader)
     tag={'AQUA3060':'n15','MINIPC':'n08','RYZEN7-5825U':'n14'}[node];name=f'peer-main-b80d969b-g{ordinal:02d}-{tag}-01'
     local=Path(r'C:\Projects\nmsdk-axone-staging')/name;registry=CTL/name;central=data/'Experiments'/name
     def consolidate():

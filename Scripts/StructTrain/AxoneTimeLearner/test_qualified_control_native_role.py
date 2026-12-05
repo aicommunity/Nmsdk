@@ -4,6 +4,7 @@ from pathlib import Path
 sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parent))
 import qualified_runtime_control as c
 import qualified_axone_runtime as q
+from test_qualified_runtime_control import fixture
 spec=importlib.util.spec_from_file_location('role_roundtrip_seal',Path(__file__).with_name('Seal-Server15Attempt.py'))
 seal=importlib.util.module_from_spec(spec);spec.loader.exec_module(seal)
 
@@ -33,5 +34,15 @@ class ArchiveRoles(unittest.TestCase):
     def test_only_the_actual_four_serials_have_recovery_paths(self):
         self.assertEqual(len(q.ROLE_RECOVERY_LABELS),4)
         self.assertTrue(all(x.endswith('-serial-01')for x in q.ROLE_RECOVERY_LABELS))
+    def revised(self,role):
+        value=fixture(role=role);value.update(reservation_root_commit='7fbf822c4578ddfebb80e93a7cd6ed9d378d5785',
+            prestart_recovery=dict(archive_relative='Dispatch/original.json',bytes=1,sha256='a'*64),
+            parallel_prestart_recovery=dict(archive_relative='Dispatch/correction.json',bytes=1,sha256='a'*64),metadata_revision='archive-role-v3')
+        return value
+    def test_v3_cannot_authorize_another_serial(self):
+        with self.assertRaisesRegex(ValueError,'only_unstarted_parallel'):c.validate(self.revised('serial'),'AQUA3060')
+    def test_v3_parallel_requires_its_finite_prestart_record(self):
+        value=self.revised('p00');c.validate(value,'AQUA3060');del value['parallel_prestart_recovery']
+        with self.assertRaisesRegex(ValueError,'only_unstarted_parallel'):c.validate(value,'AQUA3060')
 
 if __name__=='__main__':unittest.main()

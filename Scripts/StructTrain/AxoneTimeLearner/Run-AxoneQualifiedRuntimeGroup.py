@@ -48,7 +48,9 @@ def main():
     if a.phase=='parallel':
         pointer=data/'Seals'/(serial_label+'-analysis-01')/'pointer.archive.json';proof=c.read(pointer)
         c.need(proof['status']['analysis_complete']is True and proof['status']['role']=='analysis','control_group_serial_reader_required')
-        report=c.read(data/proof['attempt_relative']/'result.json');native=c.read(data/'Seals'/serial_label/'pointer.archive.json')
+        report=c.read(data/proof['attempt_relative']/'result.json')
+        native_path=q.control_native_pointer(data,serial_label)if value.get('metadata_revision')=='archive-role-v3'else data/'Seals'/serial_label/'pointer.archive.json'
+        native=c.read(native_path)
         c.need(report['kind']=='axone_local_feedback_m4_control_analysis'and report['analysis_complete']is True and report['windows']==9 and
             report['samples_per_window']==30001 and report['source_commit']==root and
             report['native_manifest_sha256']==native['manifest']['sha256']and len(report['trace_pairs'])==9 and
@@ -60,6 +62,7 @@ def main():
             for name,r in c.read(manifest)['files'].items():c.need(q.record(q.member(folder,name))==r,'control_serial_file')
     group_label=serial_label.replace('-serial-','-group-')+'-'+a.phase
     if value.get('metadata_revision')=='inventory-and-canonical-ticket-v2':group_label+='-metadata-v2'
+    if value.get('metadata_revision')=='archive-role-v3':group_label+='-metadata-v3'
     local=Path(r'C:\Projects\nmsdk-axone-staging')/group_label;registry=CTL/group_label
     central=data/'Experiments'/group_label
     def consolidate():
