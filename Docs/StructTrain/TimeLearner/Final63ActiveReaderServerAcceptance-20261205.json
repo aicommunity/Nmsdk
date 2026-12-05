@@ -156,8 +156,32 @@
   "closed_unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
   "historical_scripts_executed": false,
   "new_Native_calls": 0,
-  "production463_history_CLI_acceptance": false,
-  "primary_archive_publication_complete": false,
+  "production463_history_CLI_acceptance": true,
+  "primary_archive_publication_complete": true,
   "whole_stage9_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5949,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/7c/7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+      "schema_version": 2,
+      "sha256": "7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "expanded_bytes": 151355,
+    "members": 36,
+    "new_Native_calls": 0,
+    "scientific_verdict": null,
+    "source_kind": "active_readers",
+    "source_records_verified": null,
+    "validity": "published_acceptance_objects_byte_verified",
+    "whole_migration_attested": false
+  },
+  "independent_restoration": "ScriptMigration463ServerAcceptance-20261205.json"
 }
