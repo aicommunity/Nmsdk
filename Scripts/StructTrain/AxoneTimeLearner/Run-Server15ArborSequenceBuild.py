@@ -1,4 +1,4 @@
-"""Compile an exact prepared P8 SDK with one compiler; execute no models."""
+"""Compile an exact prepared P8 SDK with a bounded compiler count; no models."""
 import argparse
 import json
 import os
@@ -14,6 +14,7 @@ def main():
     p.add_argument('--root-commit', required=True)
     p.add_argument('--family', choices=('managed_sequence','local_retention','local_sequence'), default='managed_sequence')
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--compiler-jobs', type=int, choices=(1,2,3), default=1)
     a = p.parse_args()
     assert socket.gethostname().upper() == 'AQUA3060'
     ctl = Path(r'C:\Projects\nmsdk-axone-control')
@@ -32,7 +33,7 @@ def main():
     else:
         import generate_arbor_managed_sequence_contract as declaration
     state = dict(kind='axone_arbor_sequence_build', root_commit=a.root_commit, finished=False,
-        complete=False, full_sdk_compiled=False, models_executed=False, compiler_jobs=1, family=a.family, phase='preflight')
+        complete=False, full_sdk_compiled=False, models_executed=False, compiler_jobs=a.compiler_jobs, family=a.family, phase='preflight')
 
     def save():
         (a.output/'result.json').write_text(json.dumps(state, indent=2)+'\n')
@@ -58,7 +59,7 @@ def main():
         settings = dict(Action='all',VcpkgRoot=r'C:\Projects\vcpkg-5cad',QtRoot=r'C:\Qt\5.15.2\msvc2019_64',
             CMakeExecutable=r'C:\Qt\Tools\CMake_64\bin\cmake.exe',NinjaExecutable=r'C:\Qt\Tools\Ninja\ninja.exe',
             BuildRoot=str(build),RuntimeRoot=str(runtime),DependencyRoot=r'C:\Projects\nmsdk-axone-deps\v143-5cad-localqt-tests',
-            EvidenceRoot=str(evidence),PythonExecutable=sys.executable,Jobs=1,
+            EvidenceRoot=str(evidence),PythonExecutable=sys.executable,Jobs=a.compiler_jobs,
             PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/'+{'local_retention':'AxoneLocalTraining','local_sequence':'AxoneArborLocalSequence','managed_sequence':'AxoneArborManagedSequence'}[a.family]+'.cpp.obj',
                 'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
                 'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj'])

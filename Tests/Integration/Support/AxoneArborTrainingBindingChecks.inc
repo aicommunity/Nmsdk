@@ -1,20 +1,31 @@
 // Included after the actual prepared-attachment fixture, inside its namespace.
 class AxoneArborTrainingBindingCheck:public AxoneArborAttachmentCheck {
 protected:
+    unsigned bindingReportSerial=0;
     AxoneArborBindings PrivateArbor(unsigned count){
         const auto donor=Prepared();auto b=Arbor(1);
         for(unsigned i=2;i<=count;++i){
             Reset();auto q=AttachmentConfig(donor);q.prefix="Train"+std::to_string(i);
             q.receiverName="TrainingReceiver"+std::to_string(i);q.receiverId="r"+std::to_string(i);
+            q.onArchive=[this,i](const std::string& stage,const QJsonObject& archive){
+                Save("binding-attach"+std::to_string(i)+"-"+stage+"-archive.json",QJsonDocument(archive).toJson());
+            };
             const auto next=AxoneArborAttachment::Apply(b,q);
-            Need(next.attached && !next.recoveryRequired,"training_binding_fixture_attachment");b=next.bindings;
+            Save("binding-attach"+std::to_string(i)+"-report.json",QJsonDocument(next.report).toJson());
+            if(!next.attached || next.recoveryRequired)
+                throw std::runtime_error("training_binding_fixture_attachment:"+
+                    QJsonDocument(next.report).toJson(QJsonDocument::Compact).toStdString());
+            b=next.bindings;
         }
         Reset();return b;
     }
     AxoneArborTrainingControllerSpec Spec(const AxoneArborBindings& b){
         AxoneArborTrainingControllerSpec q;q.receiverId=b.receivers.back().id;return q;
     }
-    void Record(const AxoneArborTrainingControllerResult& result){Save("training-binding.json",QJsonDocument(result.report).toJson());}
+    void Record(const AxoneArborTrainingControllerResult& result){
+        const auto ordinal=bindingReportSerial++;
+        Save(ordinal?"training-binding-"+std::to_string(ordinal)+".json":"training-binding.json",QJsonDocument(result.report).toJson());
+    }
     void Remove(const AxoneArborTrainingControllerResult& result){
         Need(result.attached && result.controller && result.controller->GetOwner()==model,"training_binding_fixture_controller");
         result.controller->CancelSession("fixture_detach");model->DelComponent(result.controller->GetName(),true);

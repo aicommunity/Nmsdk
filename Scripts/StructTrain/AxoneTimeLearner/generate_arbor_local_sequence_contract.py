@@ -13,6 +13,7 @@ CODE=list(dict.fromkeys(_prior.CODE+[CHECKS,DOC,
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.h',
     'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.cpp',
     SCRIPTS+'generate_arbor_local_sequence_contract.py',SCRIPTS+'Prepare-Server15ArborLocalSequenceSource.py']))
+CODE.append('Docs/StructTrain/AxoneTimeLearner/DistinctArborFixtureArtifacts-20261205.ru.md')
 def need(value,reason):
     if not value:raise ValueError('arbor_local_sequence_'+reason)
 def contracts(source):
@@ -30,6 +31,7 @@ def contracts(source):
         temporary_physical_feedback_owned=True,original_physics_and_clock_retained=True,
         source_pattern_scope='Engineering M=2 at 2000 Hz only. Full five-span M=4 science remains mandatory.',
         interleaving_implemented=False,shared_plasticity_implemented=False,fresh_joint_evaluation_required=True,
+        fixture_artifact_policy='distinct_attachment_ordinal_and_controller_report_ordinal_v1',
         native_execution_performed=False,scientific_result=None,full_P8_completed=False)
     return {OUTPUT:dict(base,kind='axone_arbor_local_sequence_contract',protocol_id='P8-arbor-local-sequence-v1',expected_test_ids=ids),
         FOUNDATIONS:dict(base,kind='axone_arbor_local_sequence_foundations_contract',protocol_id='P8-arbor-local-sequence-foundations-v1',expected_test_ids=combined)}
