@@ -1,0 +1,81 @@
+{
+  "kind": "axone_retained_receiver_observer_full_build_failure",
+  "complete": true,
+  "root_commit": "feb4102c24bcf19c7a0c8f394fa6ccb074c4a3f7",
+  "original_failure_preserved": true,
+  "actual_cpp_errors": [
+    "C:\\Projects\\nmsdk-axone-sdks\\feb4102c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneLocalTraining.cpp(132): error C2664: 'QString NmsdkTools::ModelRevisionObserver::Read(RDK::UEPtr<RDK::UContainer>,const NmsdkTools::ModelBoundarySources &,bool)': cannot convert argument 1 from 'const RDK::UEPtr<NMSDK::NPulseNeuron>' to 'RDK::UEPtr<RDK::UContainer>'",
+    "C:\\Projects\\nmsdk-axone-sdks\\feb4102c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneLocalTraining.cpp(132): error C2088: built-in operator '==' cannot be applied to an operand of type 'QString'"
+  ],
+  "configure_exit": 0,
+  "preflight_exits": [
+    {
+      "target": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborLocalSequence.cpp.obj",
+      "exit_code": 0
+    },
+    {
+      "target": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj",
+      "exit_code": 0
+    },
+    {
+      "target": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+      "exit_code": 0
+    }
+  ],
+  "build_exit": 1,
+  "deployment_exit": null,
+  "full_sdk_compiled": false,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-7f0d93f1-7082-4ca2-9d42-43aadddb2b88",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409453321906661",
+      "exit_filetime": "134409502057128865",
+      "kernel_time_100ns": "25312500",
+      "user_time_100ns": "20468750"
+    },
+    "job_pids_after_main_signal": [
+      11676
+    ],
+    "descendants_at_main_exit": [
+      11676
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 4874.087542900001
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-218-owner-02\\result.json",
+      "bytes": 1626,
+      "sha256": "99846843fee6c81041ffe63e66ab85842a42dbddc6912999ef36a1aaff9d78f1"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-218-owner-02\\build-controller\\result.json",
+      "bytes": 3502,
+      "sha256": "0d7070ccc55c1901b54ab77e31f05ff2ab5196fd2aa6396328bf1769dcb4a779"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-local-sequence-feb4102c-01\\build-result.json",
+      "bytes": 1135,
+      "sha256": "c1088f971e13d13c7c88adece36e8740c44f1f8b5b2808bee5b69090487d05c5"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-local-sequence-feb4102c-01\\build.log",
+      "bytes": 49260,
+      "sha256": "c59012f0583f7377f0cb362eec0a6937df8f098b9fc048d89df33ddfa53b4eaa"
+    }
+  ]
+}
