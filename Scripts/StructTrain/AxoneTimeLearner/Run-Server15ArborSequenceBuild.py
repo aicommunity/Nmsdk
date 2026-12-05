@@ -12,6 +12,7 @@ from pathlib import Path
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root-commit', required=True)
+    p.add_argument('--family', choices=('managed_sequence','local_retention'), default='managed_sequence')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     assert socket.gethostname().upper() == 'AQUA3060'
@@ -24,9 +25,12 @@ def main():
     os.environ['PATH'] = str(Path(git).parent)+os.pathsep+os.environ.get('PATH','')
     sys.path[:0] = [str(sdk), str(sdk/'Scripts/StructTrain/AxoneTimeLearner')]
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
-    import generate_arbor_managed_sequence_contract as declaration
+    if a.family=='local_retention':
+        import generate_arbor_local_retention_contract as declaration
+    else:
+        import generate_arbor_managed_sequence_contract as declaration
     state = dict(kind='axone_arbor_sequence_build', root_commit=a.root_commit, finished=False,
-        complete=False, full_sdk_compiled=False, models_executed=False, compiler_jobs=1, phase='preflight')
+        complete=False, full_sdk_compiled=False, models_executed=False, compiler_jobs=1, family=a.family, phase='preflight')
 
     def save():
         (a.output/'result.json').write_text(json.dumps(state, indent=2)+'\n')
@@ -44,15 +48,16 @@ def main():
         state.update(source_before=before, phase='full_sdk_build')
         save()
         short = a.root_commit[:8]
-        build = Path(r'C:\Projects\nmsdk-axone-builds')/(short+'-arbor-sequence-release-01')
-        runtime = data/'Runtime'/(short+'-arbor-sequence-release-01')
-        evidence = data/'Builds'/('build-arbor-sequence-'+short+'-01')
+        namespace='arbor-local-retention' if a.family=='local_retention' else 'arbor-sequence'
+        build = Path(r'C:\Projects\nmsdk-axone-builds')/(short+'-'+namespace+'-release-01')
+        runtime = data/'Runtime'/(short+'-'+namespace+'-release-01')
+        evidence = data/'Builds'/('build-'+namespace+'-'+short+'-01')
         assert all(not x.exists() for x in (build,runtime,evidence))
         settings = dict(Action='all',VcpkgRoot=r'C:\Projects\vcpkg-5cad',QtRoot=r'C:\Qt\5.15.2\msvc2019_64',
             CMakeExecutable=r'C:\Qt\Tools\CMake_64\bin\cmake.exe',NinjaExecutable=r'C:\Qt\Tools\Ninja\ninja.exe',
             BuildRoot=str(build),RuntimeRoot=str(runtime),DependencyRoot=r'C:\Projects\nmsdk-axone-deps\v143-5cad-localqt-tests',
             EvidenceRoot=str(evidence),PythonExecutable=sys.executable,Jobs=1,
-            PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborManagedSequence.cpp.obj',
+            PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/'+('AxoneLocalTraining' if a.family=='local_retention' else 'AxoneArborManagedSequence')+'.cpp.obj',
                 'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
                 'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj'])
         # A JSON settings file and PowerShell splatting preserve real named
