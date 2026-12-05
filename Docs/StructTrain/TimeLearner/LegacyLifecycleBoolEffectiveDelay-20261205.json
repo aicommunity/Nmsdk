@@ -1,0 +1,307 @@
+{
+  "kind": "timelearner_legacy_lifecycle_second_candidate_observation",
+  "schema_version": 1,
+  "pulse": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+  "root": "fb617d0056336836965cb9b95131810ffe6399ac",
+  "job": "M40-legacy-lifecycle-bool-candidate-native20-20261205-r2",
+  "readback": {
+    "documents": {
+      "native-result.json": {
+        "assertion_status": "failed",
+        "execution": "process_error",
+        "inventory": {
+          "assertion_status": "failed",
+          "expected": 20,
+          "failed_test_ids": [
+            "LegacyLifecycleReturn.ClassicBuildStructureFailureIsTyped",
+            "LegacyLifecycleReturn.ClassicBuildBoundsFailureIsTyped",
+            "LegacyLifecycleReturn.ClassicResetUntrainedFailureIsTyped",
+            "LegacyLifecycleReturn.ClassicResetDatasetFailureIsTyped",
+            "LegacyLifecycleReturn.BranchBuildStructureFailureIsTyped",
+            "LegacyLifecycleReturn.BranchBuildBoundsFailureIsTyped",
+            "LegacyLifecycleReturn.BranchResetUntrainedFailureIsTyped",
+            "LegacyLifecycleReturn.BranchResetDatasetFailureIsTyped"
+          ],
+          "observed": 20,
+          "sha256": "53de3cf351b6be45d248cf825bfa249bd353da036fa4366359fbd1c7ccb4858e"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "terminal.json": {
+        "affected_existing_reset_cases": 8,
+        "all_scoped_contracts_passed": false,
+        "assertion_status": "failed",
+        "execution": "completed",
+        "failed_test_ids": [
+          "LegacyLifecycleReturn.ClassicBuildStructureFailureIsTyped",
+          "LegacyLifecycleReturn.ClassicBuildBoundsFailureIsTyped",
+          "LegacyLifecycleReturn.ClassicResetUntrainedFailureIsTyped",
+          "LegacyLifecycleReturn.ClassicResetDatasetFailureIsTyped",
+          "LegacyLifecycleReturn.BranchBuildStructureFailureIsTyped",
+          "LegacyLifecycleReturn.BranchBuildBoundsFailureIsTyped",
+          "LegacyLifecycleReturn.BranchResetUntrainedFailureIsTyped",
+          "LegacyLifecycleReturn.BranchResetDatasetFailureIsTyped"
+        ],
+        "native_closure": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/native-closure.json",
+          "sha256": "e5f123d48172a312fa8c7ef312eefa0bc553af4b8bd3782c0fc54ba122c39da0",
+          "size": 1300
+        },
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/native-result.json",
+          "sha256": "ad32aebabd1a72d435d7c2e62768fbe273c876f25437d641b443ed372581ed5b",
+          "size": 970
+        },
+        "new_lifecycle_cases": 12,
+        "new_scientific_Train": false,
+        "observed_tests": 20,
+        "operation_artifacts": [
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_structure_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_structure",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-build_structure.json",
+              "sha256": "fb04ab44e4de8ad81e01d1421a99b0f4840d8cacbdc3084b02429bd792c06558",
+              "size": 302
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_bounds_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_bounds",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-build_bounds.json",
+              "sha256": "411cc0b460597caa0829a9bd04da63e2d928c99ff2427f19d55f894b4b13161a",
+              "size": 296
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_untrained_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_untrained",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-reset_untrained.json",
+              "sha256": "943fda10056944a3e7a87a3e061aaa697bec67d16e3e2b4c1b448b6ee90e8290",
+              "size": 302
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_dataset_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_dataset",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-reset_dataset.json",
+              "sha256": "82ef7726d7183d355dc319ee56373818076f0c995e6e17fc397fd0b6d391b544",
+              "size": 298
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_structure_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_structure",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-build_structure.json",
+              "sha256": "fb04ab44e4de8ad81e01d1421a99b0f4840d8cacbdc3084b02429bd792c06558",
+              "size": 302
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_bounds_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_bounds",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-build_bounds.json",
+              "sha256": "411cc0b460597caa0829a9bd04da63e2d928c99ff2427f19d55f894b4b13161a",
+              "size": 296
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_untrained_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_untrained",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-reset_untrained.json",
+              "sha256": "943fda10056944a3e7a87a3e061aaa697bec67d16e3e2b4c1b448b6ee90e8290",
+              "size": 302
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_dataset_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_dataset",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_pulse_counter": 0
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r2/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-reset_dataset.json",
+              "sha256": "82ef7726d7183d355dc319ee56373818076f0c995e6e17fc397fd0b6d391b544",
+              "size": 298
+            }
+          }
+        ],
+        "source_closure": {
+          "Bin": {
+            "head": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "recorded_gitlink": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "head": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+            "recorded_gitlink": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "status": ""
+          },
+          "root": {
+            "head": "fb617d0056336836965cb9b95131810ffe6399ac",
+            "status": ""
+          }
+        },
+        "source_runtime_not_updated": true,
+        "validity": "valid_native_legacy_lifecycle_and_affected_reset_result",
+        "whole_plan_complete": false
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\n"
+  },
+  "actual_failures": [
+    {
+      "test": "ClassicBuildStructureFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "ClassicBuildBoundsFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "ClassicResetUntrainedFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "ClassicResetDatasetFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "BranchBuildStructureFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "BranchBuildBoundsFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "BranchResetUntrainedFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    },
+    {
+      "test": "BranchResetDatasetFailureIsTyped",
+      "failures": [
+        "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r4/source/Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp:120\nExpected: (repairedGenerator->PulseCounter.GetData()) > (0), actual: 0 vs 0\n"
+      ]
+    }
+  ],
+  "all_fault_type_diagnostic_latch_assertions_passed": true,
+  "remaining_failure": "Only recovery pulse>0 at40ms failed in all8 fault cases. EffectiveDatasetDelaySec preserves >=1.55s gap; requested Delay=1ms does not shorten it.",
+  "production_code_changed_after_this_gate": false,
+  "next_fixture_root": "37b1241632608834e8afc6d8c876e237c9be5b4f",
+  "next_check": "Use actual Dataset.Delay plus declared margin for a bounded recovery horizon; replace only test object in new isolated executable, preserve libraries/SDK/runtime.",
+  "accepted": false,
+  "whole_plan_complete": false,
+  "superseding_measured_interpretation": "The accepted first-positive observation found PulseCounter2 at21 ticks, within40ms. The old80-tick endpoint missed transient positive counter state; effective1.55s gap bounds the observation but is not evidence for first-pulse onset.",
+  "successful_observation": "M40-legacy-lifecycle-bool-candidate-native20-20261205-r3"
+}

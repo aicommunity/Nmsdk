@@ -1,0 +1,208 @@
+{
+  "kind": "timelearner_bounded_legacy_lifecycle_bool_baseline",
+  "schema_version": 1,
+  "UTC": "2026-12-05T09:04:39.842635+00:00",
+  "requirement": "LEGACY-LIFECYCLE-BOOL-001",
+  "accepted_baseline_pulse": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+  "measured_baseline_pulse": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "baseline_Core_tree": "0bfc374eeefc5f47bf8816f5ec0f497218c1af18",
+  "measured_and_accepted_baseline_Core_trees_identical": true,
+  "baseline_fixture_root": "c5771691218ab61188ccc551296a37fd3b7e0aec",
+  "baseline": {
+    "actual_failed_test_ids": [
+      "LegacyLifecycleReturn.BranchBuildBoundsFailureIsTyped",
+      "LegacyLifecycleReturn.BranchBuildStructureFailureIsTyped",
+      "LegacyLifecycleReturn.BranchResetDatasetFailureIsTyped",
+      "LegacyLifecycleReturn.BranchResetUntrainedFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicBuildBoundsFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicBuildStructureFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicResetDatasetFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicResetUntrainedFailureIsTyped"
+    ],
+    "all_healthy_controls_passed": true,
+    "baseline_demonstrated": true,
+    "compiled_fixture_Git": {
+      "blob": "e75652026ece5ee7d645e10681a6ed00b1b5a67d",
+      "commit": "c5771691218ab61188ccc551296a37fd3b7e0aec",
+      "path": "Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp",
+      "repository": "https://github.com/aicommunity/Nmsdk.git",
+      "sha256": "9a3d59d79fd325b9f46e7e4e8a513f559cd8f140486d619ee3671520057c7d90"
+    },
+    "execution": "completed",
+    "expected_old_failure_count": 8,
+    "native_assertion_status": "failed",
+    "native_gate": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-baseline-native12-20261205-r1/native-result.json",
+      "sha256": "ac570a5aeb79819d005d0de47f6619ef2451fa87a05b9b6451a31d7d69d9d5c7",
+      "size": 970
+    },
+    "new_Train": false,
+    "observed_test_count": 12,
+    "production_library_source_closure": {
+      "Bin": {
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+        "status": ""
+      }
+    },
+    "scientific_verdict": null,
+    "source_runtime_not_updated": true,
+    "validity": "valid_native_legacy_lifecycle_baseline_observation"
+  },
+  "primary_archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2196,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ad/adffa64245a6da50c3c34fd2dcd29c5a48631005acd1a6756dca201d950a0bfe",
+      "schema_version": 1,
+      "sha256": "adffa64245a6da50c3c34fd2dcd29c5a48631005acd1a6756dca201d950a0bfe"
+    },
+    "compressed_bytes": 82372,
+    "execution": "completed",
+    "expanded_bytes": 2874814,
+    "members": 68,
+    "new_Native_calls": 0,
+    "new_scientific_Train": false,
+    "source_runtime_not_updated": true,
+    "validity": "closed_baseline_primary_archived_on_M40_4TB_and_restored"
+  },
+  "independent_reader": {
+    "actual_JUnit_cases": 12,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2196,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ad/adffa64245a6da50c3c34fd2dcd29c5a48631005acd1a6756dca201d950a0bfe",
+      "schema_version": 1,
+      "sha256": "adffa64245a6da50c3c34fd2dcd29c5a48631005acd1a6756dca201d950a0bfe"
+    },
+    "control_Git": [
+      {
+        "bundle": "M40-legacy-lifecycle-bool-baseline-fixture-build-20261205-r1.bundle",
+        "commit": "5e6d664b99554e7b07d056cb727b9caf6d80e427"
+      },
+      {
+        "bundle": "M40-legacy-lifecycle-bool-baseline-native12-20261205-r1.bundle",
+        "commit": "2e9f536a94827881bdb590f5a9336f9b52141133"
+      },
+      {
+        "bundle": "producer.bundle",
+        "commit": "f51c28484e181cd4bcb7a5ee2fa14f943b0f106a"
+      }
+    ],
+    "execution": "completed",
+    "expected_negative_cases": 8,
+    "healthy_cases": 4,
+    "local_Elder_kernel_not_substituted_for_M40": true,
+    "members_verified": 68,
+    "new_Native_calls": 0,
+    "new_scientific_Train": false,
+    "original_M40_kernel_observation_retained": true,
+    "original_regular_records_verified": 63,
+    "original_symbolic_alias_records_verified": 1,
+    "outer_controller_cgroup_attested": false,
+    "primary_storage": "M40_4TB",
+    "validity": "independent_stdlib_JUnit_CSV_and_Git_baseline_verification",
+    "waveforms": [
+      {
+        "max_abs_difference": 0.0,
+        "maximum": 0.027091985332261537,
+        "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Ns-healthy.csv",
+        "samples": 1000
+      },
+      {
+        "max_abs_difference": 0.0,
+        "maximum": 0.027091985332261537,
+        "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Rs-healthy.csv",
+        "samples": 1000
+      },
+      {
+        "max_abs_difference": 0.0,
+        "maximum": 0.027091985332261537,
+        "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Ns-healthy.csv",
+        "samples": 1000
+      },
+      {
+        "max_abs_difference": 0.0,
+        "maximum": 0.027091985332261537,
+        "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Rs-healthy.csv",
+        "samples": 1000
+      }
+    ],
+    "whole_plan_complete": false
+  },
+  "baseline_assertion_failure_is_expected_negative_evidence": true,
+  "healthy_default_models_not_algorithm_mode_sensitivity_controls": true,
+  "candidate_root": "5002af275dd7c1762988daa07750720aebb20f85",
+  "candidate_pulse": "6ce946b60c656ec52ec21c1c6f04b7cbc4f4bc90",
+  "candidate_fixture_adds_explicit_repair_assertions": true,
+  "declared_candidate_test_count": 12,
+  "affected_existing_reset_test_count": 8,
+  "candidate_build": {
+    "job": "M40-legacy-lifecycle-bool-full-SDK-20261205-r3",
+    "dispatch": {
+      "control_commit": "5b50aee621527b92d219f68a90a39f9acb359268",
+      "request_sha256": "9b9e8f1d744d667452051ade2f9ad85b15d39504b72bb9fcc8d9cd0ec89b1f2b",
+      "unit": "tl-M40-legacy-lifecycle-bool-full-SDK-20261205-r3",
+      "state": "MainPID=2785090\nActiveState=active\nSubState=running\nInvocationID=4f841d0c62fc4cb3b38d064997b0b95a\n"
+    },
+    "source_closure": {
+      ".": "5002af275dd7c1762988daa07750720aebb20f85",
+      "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+      "Libraries/Nmsdk-PulseLib": "6ce946b60c656ec52ec21c1c6f04b7cbc4f4bc90",
+      "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    "status": "last_observed_running_after_successful_configure; completion_not_yet_attested",
+    "home_root": "/home/user/TimeLearnerSdkBuilds/legacy-lifecycle-bool-20261205-r3",
+    "prior_early_failure": {
+      "job": "M40-legacy-lifecycle-bool-full-SDK-20261205-r2",
+      "control_commit": "2116b17c0d444b693bf597ac8c6b5b4683ef765e",
+      "request_sha256": "ca4c3037e1687aaf45915c872c8c7785854964aad31aa8bd97ce5c07a3125f91",
+      "reason": "New own home parent absent; stopped before reservations/source preparation/configure/build. No Native execution. New worker creates its own log parents."
+    }
+  },
+  "candidate_native_acceptance": false,
+  "whole_stage1_accepted": false,
+  "previous_finite_AL_acceptance_reopened": false,
+  "new_scientific_Train": false,
+  "whole_plan_complete": false
+}

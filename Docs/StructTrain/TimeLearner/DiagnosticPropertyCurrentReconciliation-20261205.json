@@ -1,0 +1,2391 @@
+{
+  "kind": "timelearner_current_diagnostic_property_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T08:13:40.862072+00:00",
+  "pulse_commit": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+  "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AmpDtTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 58,
+        "meaning_and_units": "UpdateNormTraces: 1×N, **InitialSomaPotential−MaxIterSomaAmp**, единицы raw potential",
+        "interpretation": "Несмотря на имя, не временная ошибка и не относительный residual. Legacy fallback недостающего элемента — 0. Native proof использует отдельные signed amplitude/timing residuals"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            713
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "DendriteLengthTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 63,
+        "meaning_and_units": "1×N, зеркало DendriteLength как double, сегменты",
+        "interpretation": "Classic lengths и Branch attach positions имеют разные физические смыслы. Не полный morphology graph и не доказательство сохранности connections"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            745
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "DendriteNeuronAmplitude",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3898,
+          "source": "DendriteNeuronAmplitude.Assign(NumInputDendrite + 1, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 55,
+        "meaning_and_units": "Default (N+1)×1. Legacy row0 — сумма sampled input-membrane potentials; rows i+1 — соответствующие membranes. Classic выбирает proximal segment1 с fallback к distal; Branch — membrane точки подключения",
+        "interpretation": "Это текущая выборка, не гарантированно finalized peak. При отсутствующей membrane legacy loop может пропустить запись. Native-owned ACalculate выходит раньше legacy обновления; эти rows нельзя считать новым V2 observation"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3661
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3898
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7616",
+          "lines": [
+            7707,
+            7740,
+            7741
+          ]
+        }
+      ],
+      "role": "legacy_sampled_or_iteration_amplitude",
+      "native_mode_interpretation": "Native control returns before the legacy per-tick update; legacy AAfterReset publication is explicitly excluded for native ownership/recognition/version2/configured initialization. Retained values are not new completed observations.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EffectiveGainTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 62,
+        "meaning_and_units": "1×N, legacy EffectiveResistanceGain, безразмерный gain",
+        "interpretation": "Настройка регулятора/текущее служебное состояние, не наблюдаемый закон физики. Не активный параметр V2 bounded search"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            739
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "LastAbsDtTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 64,
+        "meaning_and_units": "1×N, legacy DendLastAbsDt, секунды",
+        "interpretation": "Абсолютное значение либо unmeasured sentinel; знак потерян. Best-effort ветви могут ограничивать значение допуском. Для Exact нужны свежие измерения и signed residuals"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            751
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "NoImproveResistanceTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 61,
+        "meaning_and_units": "1×N, legacy NoImproveResistanceCount",
+        "interpretation": "Счётчик отсутствия улучшения, не вероятность/число независимых повторов. Нулевой fallback и Reset отличать от измеренной повторяемости"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            732
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "Output",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3900,
+          "source": "Output.Assign(NumInputDendrite, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 57,
+        "meaning_and_units": "Default N×1; фактически копирует текущую Neuron->Output, также в native-owned/native-probe paths",
+        "interpretation": "Смысл и размер определяет дочерний neuron. Это не spike timestamps/count, не training outcome и не classifier verdict. Frozen evaluation требует полной observation schema"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::RelinkDendriteSynapsesToDataset@2151",
+          "lines": [
+            2195
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3900
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::DetectNewImpulseCount@7107",
+          "lines": [
+            7114,
+            7115
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7616",
+          "lines": [
+            7619,
+            7629,
+            7664,
+            7670,
+            7703,
+            7802
+          ]
+        }
+      ],
+      "role": "current_neuron_output",
+      "native_mode_interpretation": "Native training/probe/recognition branches copy current Neuron.Output. The child determines shape; a sampled output is not the complete spike-event observation.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMax",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3921,
+          "source": "ResistanceMax.SetDataDirect(0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 76,
+        "meaning_and_units": "0 до derived readback; итог — min per-input maxima; N0 — 0",
+        "interpretation": "Может оказаться ниже ResistanceMin при допустимых непересекающихся локальных интервалах. Это не автоматический PhysicalInfeasible"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ClampResistance@234",
+          "lines": [
+            236
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::GetResistanceMaxForInput@282",
+          "lines": [
+            285
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            525
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            805
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3143
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3921
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4080
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4702
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMaxByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3919,
+          "source": "ResistanceMaxByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 79,
+        "meaning_and_units": "пустой vector<double>; локальные максимумы, Ом",
+        "interpretation": "Не заменить одним scalar из отчёта. Нужны собственные bounds каждого входа после физического изменения"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ClampResistance@249",
+          "lines": [
+            251
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::GetResistanceMaxForInput@282",
+          "lines": [
+            283
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            544
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            814
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3141
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3919
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4078
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4700
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMin",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3916,
+          "source": "ResistanceMin.SetDataDirect(1.0e6);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 75,
+        "meaning_and_units": "1e6 Ом до derived readback; при N1 итог — max per-input minima, при N0 очищается в 0",
+        "interpretation": "Общая диагностическая сводка. Управлять конкретным Rs по локальному bound; не навязывать пересечение всем входам"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ClampResistance@234",
+          "lines": [
+            235
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::GetResistanceMinForInput@275",
+          "lines": [
+            278
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            522
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            804
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendStage0ScalarFields@898",
+          "lines": [
+            901
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3138
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3916
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4075
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4701
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMinByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3918,
+          "source": "ResistanceMinByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 78,
+        "meaning_and_units": "пустой vector<double>; локальные минимумы, Ом",
+        "interpretation": "Пересчитываются по effective membranes/integrator и применённой политике. Размер нельзя додумывать по одному CSV: legacy может исключать фиксированный anchor, native editor выдаёт свой complete readback"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ClampResistance@249",
+          "lines": [
+            250
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::GetResistanceMinForInput@275",
+          "lines": [
+            276
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            540,
+            543
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            813
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3140
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3918
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4077
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4700
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMinRatio",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3917,
+          "source": "ResistanceMinRatio.SetDataDirect(0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 77,
+        "meaning_and_units": "0; максимальный локальный minimum Rs/Rm",
+        "interpretation": "Безразмерная сводка; мембранная физика конкретного входа остаётся источником Rm"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            524
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            806
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3139
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3917
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4076
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4707
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceMinRatioByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3920,
+          "source": "ResistanceMinRatioByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 80,
+        "meaning_and_units": "пустой vector<double>; локальные minimum Rs/Rm",
+        "interpretation": "Согласовывать с реальной мембраной, частотой, C и conductance model; сохранённый state может устареть после Load/growth"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            545
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            815
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetNormalizationMode@3129",
+          "lines": [
+            3142
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3920
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4079
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyNativeParametersWithCapacitance@4669",
+          "lines": [
+            4706
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResistanceStatusTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 60,
+        "meaning_and_units": "1×N, зеркало внутреннего ResistanceStatus, числовой флаг legacy регулятора",
+        "interpretation": "0 не доказывает точную нормализацию: stall/best-effort и другие ветви также снимают флаг. Нельзя использовать как training certificate"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            725
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SomaNeuronAmplitude",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3899,
+          "source": "SomaNeuronAmplitude.Assign(NumInputDendrite + 1, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 56,
+        "meaning_and_units": "Default (N+1)×1. Classic legacy собирает отдельные soma rows и сумму. Branch row0 — текущая shared soma, rows i+1 — MaxIterSomaAmp предыдущего/текущего измерения отдельных pulses",
+        "interpretation": "Branch row0 не равен сумме rows i+1. Момент выборки и время накопления различны. Native-owned путь не обновляет legacy matrices; нужен ProbeObservation/CSV с timestamps/validity"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3662
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3899
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7616",
+          "lines": [
+            7744,
+            7752,
+            7753
+          ]
+        }
+      ],
+      "role": "legacy_sampled_or_iteration_amplitude",
+      "native_mode_interpretation": "Native control returns before the legacy per-tick update; legacy AAfterReset publication is explicitly excluded for native ownership/recognition/version2/configured initialization. Retained values are not new completed observations.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "StimulusIterTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 65,
+        "meaning_and_units": "**1×1**, CountIteration как double",
+        "interpretation": "Это счётчик legacy iterations, а не N trial IDs. Не заменяет фактические stimulus timestamps и число complete trials"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            755
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TipSynapseResistanceTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 59,
+        "meaning_and_units": "1×N, зеркало публичного TipSynapseResistance, Ом",
+        "interpretation": "Не самостоятельный physical readback. Нужны фактические синапсы и model identity после Build; public vector может отражать входную декларацию"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            719
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TrainingFailureReason",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3873,
+          "source": "TrainingFailureReason = kFailureNone;"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 82,
+        "meaning_and_units": "Default 0. Classic: Rmax1, no-linear-stability2, no-monotone-floor3, invalid-integration4. Branch: Rmax1, segment-order2, invalid-peak-no-recovery3, no-linear-stability4, no-monotone-floor5, invalid-integration6",
+        "interpretation": "Не единая кросс-классовая enum. NativeModelEditFailure/NativeTrainingService::Outcome/Reason — отдельные каналы, legacy поле не является полным зеркалом V2 ошибок. 0 не гарантирует valid или Exact"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            320,
+            322,
+            357,
+            374,
+            396,
+            448
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::CheckResistanceLimitFailure@586",
+          "lines": [
+            622
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            809
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2738
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2859,
+            2867
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3739
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3873
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::NativeProbeModelBindings@4154",
+          "lines": [
+            4160
+          ]
+        }
+      ],
+      "role": "legacy_failure_code",
+      "native_mode_interpretation": "Classic/Branch numeric enums differ; native edit failure and training outcome/reason have separate authority. Zero is not a validity or Exact certificate.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TrainingPhase",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 3872,
+          "source": "TrainingPhase = kPhaseSync;"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 81,
+        "meaning_and_units": "Default sync=0. Classic: sync0, normalize1, done2, postTune3, failed4. Branch: sync0, normalize1, done2, calibrate3, postTune4, failed5",
+        "interpretation": "Один numeric code нельзя читать без класса. Native completion зеркалит Exact в done, любой иной terminal status — в failed. Поэтому failed не различает valid unresolved/budget/external stop/invalid. Использовать typed outcome; Reset может вернуть phase sync, сохранив learned model/certificate"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            323,
+            358,
+            375,
+            397,
+            449
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::CheckResistanceLimitFailure@586",
+          "lines": [
+            587,
+            588,
+            623
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            775
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            1997
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SyncInputPatternToDataset@2404",
+          "lines": [
+            2407
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2737
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2845,
+            2861,
+            2866,
+            2891,
+            2898
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3741,
+            3746
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3872
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::NativeProbeModelBindings@4154",
+          "lines": [
+            4161
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ConstructNativeModel@4191",
+          "lines": [
+            4205
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::InstallNativePreparedModel@4211",
+          "lines": [
+            4221
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AdoptNativeModel@4226",
+          "lines": [
+            4240
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ImportNativeLearnedState@4344",
+          "lines": [
+            4358
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ImportNativeRecognitionStateWithBoundary@4467",
+          "lines": [
+            4484
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginNativeTraining@4519",
+          "lines": [
+            4530
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AReset@4742",
+          "lines": [
+            4746,
+            4752
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MeasureMaxPotentialAndTime@5276",
+          "lines": [
+            5354
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::PatternRecognition@5830",
+          "lines": [
+            5834
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EndOfLearning@6032",
+          "lines": [
+            6033,
+            6035,
+            6037,
+            6048,
+            6099
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6411",
+          "lines": [
+            6456
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6499",
+          "lines": [
+            6501,
+            6502,
+            6681
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6791",
+          "lines": [
+            6903
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginTrainingIteration@7122",
+          "lines": [
+            7144,
+            7175
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinishTrainingIteration@7198",
+          "lines": [
+            7234,
+            7246,
+            7262,
+            7290,
+            7450,
+            7453
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::Training@7520",
+          "lines": [
+            7521,
+            7523,
+            7526,
+            7575
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7616",
+          "lines": [
+            7638,
+            7657,
+            7701,
+            7784,
+            7789,
+            7791
+          ]
+        }
+      ],
+      "role": "compatibility_terminal_phase",
+      "native_mode_interpretation": "Exact maps to legacy Done; other native terminal outcomes map to legacy Failed. Reset/phase cannot replace the typed outcome or scientific evaluation.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AmpDtTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 58,
+        "meaning_and_units": "UpdateNormTraces: 1×N, **InitialSomaPotential−MaxIterSomaAmp**, единицы raw potential",
+        "interpretation": "Несмотря на имя, не временная ошибка и не относительный residual. Legacy fallback недостающего элемента — 0. Native proof использует отдельные signed amplitude/timing residuals"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            768
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DendriteLengthTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 63,
+        "meaning_and_units": "1×N, зеркало DendriteLength как double, сегменты",
+        "interpretation": "Classic lengths и Branch attach positions имеют разные физические смыслы. Не полный morphology graph и не доказательство сохранности connections"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            800
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DendriteNeuronAmplitude",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4628,
+          "source": "DendriteNeuronAmplitude.Assign(NumInputDendrite + 1, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 55,
+        "meaning_and_units": "Default (N+1)×1. Legacy row0 — сумма sampled input-membrane potentials; rows i+1 — соответствующие membranes. Classic выбирает proximal segment1 с fallback к distal; Branch — membrane точки подключения",
+        "interpretation": "Это текущая выборка, не гарантированно finalized peak. При отсутствующей membrane legacy loop может пропустить запись. Native-owned ACalculate выходит раньше legacy обновления; эти rows нельзя считать новым V2 observation"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4366
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4628
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8764",
+          "lines": [
+            8832,
+            8839,
+            8840
+          ]
+        }
+      ],
+      "role": "legacy_sampled_or_iteration_amplitude",
+      "native_mode_interpretation": "Native control returns before the legacy per-tick update; legacy AAfterReset publication is explicitly excluded for native ownership/recognition/version2/configured initialization. Retained values are not new completed observations.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EffectiveGainTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 62,
+        "meaning_and_units": "1×N, legacy EffectiveResistanceGain, безразмерный gain",
+        "interpretation": "Настройка регулятора/текущее служебное состояние, не наблюдаемый закон физики. Не активный параметр V2 bounded search"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            794
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "LastAbsDtTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 64,
+        "meaning_and_units": "1×N, legacy DendLastAbsDt, секунды",
+        "interpretation": "Абсолютное значение либо unmeasured sentinel; знак потерян. Best-effort ветви могут ограничивать значение допуском. Для Exact нужны свежие измерения и signed residuals"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            806
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "NoImproveResistanceTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 61,
+        "meaning_and_units": "1×N, legacy NoImproveResistanceCount",
+        "interpretation": "Счётчик отсутствия улучшения, не вероятность/число независимых повторов. Нулевой fallback и Reset отличать от измеренной повторяемости"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            787
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "Output",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4630,
+          "source": "Output.Assign(NumInputDendrite, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 57,
+        "meaning_and_units": "Default N×1; фактически копирует текущую Neuron->Output, также в native-owned/native-probe paths",
+        "interpretation": "Смысл и размер определяет дочерний neuron. Это не spike timestamps/count, не training outcome и не classifier verdict. Frozen evaluation требует полной observation schema"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildAuditComponentStateSnapshot@1136",
+          "lines": [
+            1162,
+            1213
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4630
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RebuildCableForPostTuneProbes@7356",
+          "lines": [
+            7362
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::DetectNewImpulseCount@8068",
+          "lines": [
+            8075,
+            8076
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8764",
+          "lines": [
+            8767,
+            8777,
+            8812,
+            8818,
+            8828,
+            8885
+          ]
+        }
+      ],
+      "role": "current_neuron_output",
+      "native_mode_interpretation": "Native training/probe/recognition branches copy current Neuron.Output. The child determines shape; a sampled output is not the complete spike-event observation.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMax",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4643,
+          "source": "ResistanceMax.SetDataDirect(0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 76,
+        "meaning_and_units": "0 до derived readback; итог — min per-input maxima; N0 — 0",
+        "interpretation": "Может оказаться ниже ResistanceMin при допустимых непересекающихся локальных интервалах. Это не автоматический PhysicalInfeasible"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ClampResistance@255",
+          "lines": [
+            257
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::GetResistanceMaxForInput@303",
+          "lines": [
+            306
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            524
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            877
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3867
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4643
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4799
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5452
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMaxByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4641,
+          "source": "ResistanceMaxByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 79,
+        "meaning_and_units": "пустой vector<double>; локальные максимумы, Ом",
+        "interpretation": "Не заменить одним scalar из отчёта. Нужны собственные bounds каждого входа после физического изменения"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ClampResistance@270",
+          "lines": [
+            272
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::GetResistanceMaxForInput@303",
+          "lines": [
+            304
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            526
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            886
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3865
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4641
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4797
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5450
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMin",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4638,
+          "source": "ResistanceMin.SetDataDirect(1.0e6);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 75,
+        "meaning_and_units": "1e6 Ом до derived readback; при N1 итог — max per-input minima, при N0 очищается в 0",
+        "interpretation": "Общая диагностическая сводка. Управлять конкретным Rs по локальному bound; не навязывать пересечение всем входам"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ClampResistance@255",
+          "lines": [
+            256
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::GetResistanceMinForInput@296",
+          "lines": [
+            299
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            522
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            876
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendStage0ScalarFields@1066",
+          "lines": [
+            1069
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3862
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4638
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4794
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5451
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMinByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4640,
+          "source": "ResistanceMinByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 78,
+        "meaning_and_units": "пустой vector<double>; локальные минимумы, Ом",
+        "interpretation": "Пересчитываются по effective membranes/integrator и применённой политике. Размер нельзя додумывать по одному CSV: legacy может исключать фиксированный anchor, native editor выдаёт свой complete readback"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ClampResistance@270",
+          "lines": [
+            271
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::GetResistanceMinForInput@296",
+          "lines": [
+            297
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            525
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            885
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3864
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4640
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4796
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5450
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMinRatio",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4639,
+          "source": "ResistanceMinRatio.SetDataDirect(0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 77,
+        "meaning_and_units": "0; максимальный локальный minimum Rs/Rm",
+        "interpretation": "Безразмерная сводка; мембранная физика конкретного входа остаётся источником Rm"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            523
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            878
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3863
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4639
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4795
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5457
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceMinRatioByInput",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4642,
+          "source": "ResistanceMinRatioByInput.SetDataDirect(std::vector<double>());"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 80,
+        "meaning_and_units": "пустой vector<double>; локальные minimum Rs/Rm",
+        "interpretation": "Согласовывать с реальной мембраной, частотой, C и conductance model; сохранённый state может устареть после Load/growth"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            527
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            887
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetNormalizationMode@3853",
+          "lines": [
+            3866
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4642
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4798
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyNativeParametersWithCapacitance@5420",
+          "lines": [
+            5456
+          ]
+        }
+      ],
+      "role": "derived_domain_summary",
+      "native_mode_interpretation": "Successful native edits with nonempty domain results mirror actual local bounds. Empty result does not promise refreshing the old public summary. Use the actual per-input domain assessment; scalar intersection is not required.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResistanceStatusTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 60,
+        "meaning_and_units": "1×N, зеркало внутреннего ResistanceStatus, числовой флаг legacy регулятора",
+        "interpretation": "0 не доказывает точную нормализацию: stall/best-effort и другие ветви также снимают флаг. Нельзя использовать как training certificate"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            780
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SomaNeuronAmplitude",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4629,
+          "source": "SomaNeuronAmplitude.Assign(NumInputDendrite + 1, 1, 0.0);"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 56,
+        "meaning_and_units": "Default (N+1)×1. Classic legacy собирает отдельные soma rows и сумму. Branch row0 — текущая shared soma, rows i+1 — MaxIterSomaAmp предыдущего/текущего измерения отдельных pulses",
+        "interpretation": "Branch row0 не равен сумме rows i+1. Момент выборки и время накопления различны. Native-owned путь не обновляет legacy matrices; нужен ProbeObservation/CSV с timestamps/validity"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4367
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4629
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8764",
+          "lines": [
+            8843,
+            8848,
+            8852
+          ]
+        }
+      ],
+      "role": "legacy_sampled_or_iteration_amplitude",
+      "native_mode_interpretation": "Native control returns before the legacy per-tick update; legacy AAfterReset publication is explicitly excluded for native ownership/recognition/version2/configured initialization. Retained values are not new completed observations.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "StimulusIterTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 65,
+        "meaning_and_units": "**1×1**, CountIteration как double",
+        "interpretation": "Это счётчик legacy iterations, а не N trial IDs. Не заменяет фактические stimulus timestamps и число complete trials"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            810
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TipSynapseResistanceTrace",
+      "type": "MDMatrix<double>",
+      "registration_flags": "ptOutput | ptPubState",
+      "setter": null,
+      "source_defaults": [],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 59,
+        "meaning_and_units": "1×N, зеркало публичного TipSynapseResistance, Ом",
+        "interpretation": "Не самостоятельный physical readback. Нужны фактические синапсы и model identity после Build; public vector может отражать входную декларацию"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateNormTraces@757",
+          "lines": [
+            774
+          ]
+        }
+      ],
+      "role": "legacy_iteration_trace",
+      "native_mode_interpretation": "A legacy regulator/history mirror, not a declared native timing/amplitude residual, trial identifier or final certificate. UpdateNormTraces dimensions and zero fallback do not establish measurement validity.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TrainingFailureReason",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4601,
+          "source": "TrainingFailureReason = kFailureNone;"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 82,
+        "meaning_and_units": "Default 0. Classic: Rmax1, no-linear-stability2, no-monotone-floor3, invalid-integration4. Branch: Rmax1, segment-order2, invalid-peak-no-recovery3, no-linear-stability4, no-monotone-floor5, invalid-integration6",
+        "interpretation": "Не единая кросс-классовая enum. NativeModelEditFailure/NativeTrainingService::Outcome/Reason — отдельные каналы, legacy поле не является полным зеркалом V2 ошибок. 0 не гарантирует valid или Exact"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            338,
+            340,
+            375,
+            392,
+            414,
+            463
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CheckResistanceLimitFailure@565",
+          "lines": [
+            603
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            881
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3477
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3599,
+            3607
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4444
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4601
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4876",
+          "lines": [
+            4882
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ChangeDendriteStatus@6117",
+          "lines": [
+            6158,
+            6304
+          ]
+        }
+      ],
+      "role": "legacy_failure_code",
+      "native_mode_interpretation": "Classic/Branch numeric enums differ; native edit failure and training outcome/reason have separate authority. Zero is not a validity or Exact certificate.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TrainingPhase",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "source_defaults": [
+        {
+          "line": 4600,
+          "source": "TrainingPhase = kPhaseSync;"
+        }
+      ],
+      "effective_after_build_or_load_default_attested": false,
+      "legacy_contract": {
+        "line": 81,
+        "meaning_and_units": "Default sync=0. Classic: sync0, normalize1, done2, postTune3, failed4. Branch: sync0, normalize1, done2, calibrate3, postTune4, failed5",
+        "interpretation": "Один numeric code нельзя читать без класса. Native completion зеркалит Exact в done, любой иной terminal status — в failed. Поэтому failed не различает valid unresolved/budget/external stop/invalid. Использовать typed outcome; Reset может вернуть phase sync, сохранив learned model/certificate"
+      },
+      "current_direct_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            341,
+            376,
+            393,
+            415,
+            464
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CheckResistanceLimitFailure@565",
+          "lines": [
+            566,
+            567,
+            568,
+            569,
+            604
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            840
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDynamicsSample@1240",
+          "lines": [
+            1271
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::IsParallelCalibrationPhase@1459",
+          "lines": [
+            1460
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizeAfterParallelCalibration@1583",
+          "lines": [
+            1585
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2478
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPulseGeneratorMute@2986",
+          "lines": [
+            2991,
+            2992,
+            2993
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RelinkDendriteSynapsesToDataset@3042",
+          "lines": [
+            3065,
+            3066,
+            3067
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SyncInputPatternToDataset@3129",
+          "lines": [
+            3132
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3476
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3585,
+            3601,
+            3606,
+            3638,
+            3644
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4446,
+            4451
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4600
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4876",
+          "lines": [
+            4883
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ConstructNativeModel@4943",
+          "lines": [
+            4957
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::InstallNativePreparedModel@4963",
+          "lines": [
+            4973
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AdoptNativeModel@4978",
+          "lines": [
+            4992
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ImportNativeLearnedState@5096",
+          "lines": [
+            5110
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ImportNativeRecognitionStateWithBoundary@5219",
+          "lines": [
+            5236
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginNativeTraining@5271",
+          "lines": [
+            5282
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AReset@5492",
+          "lines": [
+            5496,
+            5502
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MeasureMaxPotentialAndTime@5975",
+          "lines": [
+            5999,
+            6000,
+            6001,
+            6060,
+            6089
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ChangeDendriteStatus@6117",
+          "lines": [
+            6159,
+            6305
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::PatternRecognition@6745",
+          "lines": [
+            6749
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EndOfLearning@6943",
+          "lines": [
+            6944,
+            6946,
+            6948,
+            6950,
+            6961,
+            7021
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7380",
+          "lines": [
+            7433,
+            7446
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7491",
+          "lines": [
+            7493,
+            7495,
+            7697
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7796",
+          "lines": [
+            7859
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginTrainingIteration@8083",
+          "lines": [
+            8143,
+            8175
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinishTrainingIteration@8200",
+          "lines": [
+            8236,
+            8249,
+            8265,
+            8281,
+            8317,
+            8332,
+            8494,
+            8497,
+            8513
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::Training@8650",
+          "lines": [
+            8651,
+            8653,
+            8657,
+            8719,
+            8720,
+            8721,
+            8740
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8764",
+          "lines": [
+            8786,
+            8805,
+            8826,
+            8867,
+            8872,
+            8874
+          ]
+        }
+      ],
+      "role": "compatibility_terminal_phase",
+      "native_mode_interpretation": "Exact maps to legacy Done; other native terminal outcomes map to legacy Failed. Reset/phase cannot replace the typed outcome or scientific evaluation.",
+      "effective_experiment_factor": false,
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    }
+  ],
+  "sources": [
+    {
+      "commit": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "blob": "06d0c1e5caa7662102f1627d2e50937d630392d3",
+      "sha256": "88fa1da006575ef77bcb01a1b15c6f5f2f00947353edd9e026bb9f59f2fd1bdd"
+    },
+    {
+      "commit": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "blob": "d2d20a41d01e322abec0eaa4bc5f1ce7b978c58a",
+      "sha256": "ba148182a754abdad9ef3543f07a81a43ebb91f4ba48abb0f49c38f1eb6b7c18"
+    },
+    {
+      "commit": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "path": "Core/TimeLearner/LegacyReadout.h",
+      "blob": "98a90afb1afa7d8bd7a6a3cdd3e5a3af26a56a6d",
+      "sha256": "3ddaa57670d92ad7428f3340a97b412eb4f625282dbd14857d0e6be712e6bb45"
+    },
+    {
+      "commit": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "path": "Core/TimeLearner/NativeModelOwner.h",
+      "blob": "2a231f5242891f807ebcc6ca83f503601c7d4903",
+      "sha256": "1232fbd0430d14ac2ed2dc25146e32d3f7cdaae7d063a5ee14db73211950ad8d"
+    }
+  ],
+  "reviewed_methods": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ADefault",
+      "line": 3845,
+      "sha256": "4a1e2decd5026a48d417315111fc7220915e9680820aa020bd798b069e09080b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AReset",
+      "line": 4742,
+      "sha256": "fb563e2287ef09f44a3f6e6290059f05902e3f58bf5ef85a9b6feb74aad6a082"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AAfterReset",
+      "line": 4108,
+      "sha256": "9a8f937436b6b1fc63acd0c71c309f4b54e88d778170e47d3d64b13f838b85dd"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ACalculate",
+      "line": 7616,
+      "sha256": "051711cc58e59a00dc244bbd607055f7c267a88737f0f4cadde9baa679742432"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UpdateNormTraces",
+      "line": 684,
+      "sha256": "7def44705c91414a5ffee67ecc8335f48813e558c1c8ba0eda2080015c786f4b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyNativeParametersWithCapacitance",
+      "line": 4669,
+      "sha256": "dfcde5a3379212828ef733f95801ef267739add267e2f04748d09cd38d043f6f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ADefault",
+      "line": 4555,
+      "sha256": "662b90eb6d3fe4a9d04aee0bcd21184ae705652d77a143aa80fc2b3805b06aab"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AReset",
+      "line": 5492,
+      "sha256": "05f4043cbd955f23f214535c0321e771331a95c1ad557906f446ce985b94fba9"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AAfterReset",
+      "line": 4827,
+      "sha256": "fd92e22a8dc97bc5c09c467aacd67ddf405791abdd0e4bc34f34d677f6345cbf"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ACalculate",
+      "line": 8764,
+      "sha256": "4f025cd1d6870bf773901d04d960d53eebc1580a8e46453701205d9074e42519"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UpdateNormTraces",
+      "line": 757,
+      "sha256": "bbb899cf7236ead68d79127027cdbd7d3baef5e757654e9163d241de89fa9682"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyNativeParametersWithCapacitance",
+      "line": 5420,
+      "sha256": "453222bff0d477ab8680f1eb4eef31495caab8b73be74d24cdedc07c241d2ca3"
+    }
+  ],
+  "transitive_helpers_reviewed": [
+    "LegacyReadout.h",
+    "NativeModelOwner.h"
+  ],
+  "legacy_reset_helper_identical_to_tested_prior": {
+    "commit": "6cfcca0c7970a6f9a9381c9592cfbc8ffcbdea94",
+    "path": "Core/TimeLearner/LegacyReadout.h",
+    "blob": "98a90afb1afa7d8bd7a6a3cdd3e5a3af26a56a6d"
+  },
+  "historical_runtime_evidence": [
+    {
+      "document": "LoadedLearnerReadout.ru.md",
+      "scope": "accepted loaded legacy graph/readout normal and ASan; original numerical source and limits retained"
+    },
+    {
+      "document": "HotLearnerReset.ru.md",
+      "scope": "accepted legacy warm reset; no native-controller telemetry or new classification claim"
+    },
+    {
+      "document": "HotXmlReset.ru.md",
+      "scope": "accepted actual Load/Init/Reset warm/replay, original source and case set retained"
+    }
+  ],
+  "source_semantics_reviewed_own_properties": 38,
+  "source_semantics_reviewed_shared_names": 19,
+  "existing_runtime_results_not_repeated": true,
+  "complete_public_watcher_connected_property_matrix": false,
+  "all_property_runtime_acceptance": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "new_Native_calls": 0,
+  "new_scientific_Train": false
+}

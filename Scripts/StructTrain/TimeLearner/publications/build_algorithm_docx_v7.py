@@ -90,10 +90,12 @@ class Report:
 
     def paragraph(self,text,style=None):
         p=self.doc.add_paragraph(style=style)
-        for part in re.split(r'(\{figure:[a-z0-9_-]+\})',text):
+        for part in re.split(r'(\{figure:[a-z0-9_-]+\}|εₜ|ε_A,i)',text):
             if part.startswith('{figure:'):
                 ident=part[8:-1];require(ident in self.figure_numbers,'report_forward_figure_reference:'+ident)
                 field(p,' REF '+figure_bookmark(ident)+' \\h ',self.figure_numbers[ident])
+            elif part=='εₜ':inline_math(p,sub('ε','t'))
+            elif part=='ε_A,i':inline_math(p,sub('ε','A,i'))
             elif part:
                 text=part.replace('`','')
                 if 't₁, …, tₘ'in text:
@@ -118,11 +120,16 @@ class Report:
         for values in rows[1:]:
             for c,text in zip(t.add_row().cells,values):c.text=text
         self.layout.format_table(t)
+        # All tables in the current reports are compact. Move the entire table
+        # when it does not fit, rather than producing an unlabelled continuation
+        # (GOST 7.32-2017, 6.6.3). Larger future tables still need explicit review.
+        compact=len(rows)<=12 and sum(len(value)for row in rows for value in row)<=2000
         for index,row in enumerate(t.rows):
             row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
             for cell in row.cells:
                 for p in cell.paragraphs:
-                    p.paragraph_format.keep_with_next=index==0
+                    p.paragraph_format.keep_with_next=index==0 or (compact and index<len(rows)-1)
+                    p.alignment=WD_ALIGN_PARAGRAPH.CENTER if index==0 else WD_ALIGN_PARAGRAPH.LEFT
                     p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(2)
         borders=OxmlElement('w:tblBorders')
         for name in ['top','left','bottom','right','insideH','insideV']:

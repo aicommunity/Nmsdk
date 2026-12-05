@@ -180,6 +180,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_ResistanceStepOwnership.cpp
     Test_PulseLib_DelayOwnership.cpp
     Test_PulseLib_HotReadoutReset.cpp
+    Test_PulseLib_LegacyLifecycleReturn.cpp
     Test_PulseLib_LoadedLearnerReadout.cpp
     Test_PulseLib_ModelInspection.cpp
     Test_PulseLib_ModelRoundtrip.cpp
