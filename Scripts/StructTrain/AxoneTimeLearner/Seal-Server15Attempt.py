@@ -95,11 +95,12 @@ def terminal(attempt, role):
         bound_metadata = document.get('kind') == 'axone_bound_worker_cpp25_result'
         host_metadata = document.get('kind') == 'axone_host_worker_cpp33_result'
         host_control = document.get('kind') == 'axone_host_runtime_physical_control'
+        retained_main = document.get('kind') == 'axone_retained_main_native_result'
         bound_control = document.get('kind') == 'axone_bound_runtime_physical_control'
         bound_parallel_control = document.get('kind') == 'axone_bound_runtime_parallel_control'
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
         node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or host_control or bound_control or bound_parallel_control or node_control or node_conduction,
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or host_control or retained_main or bound_control or bound_parallel_control or node_control or node_conduction,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
@@ -128,6 +129,14 @@ def terminal(attempt, role):
                     document.get('scientific_matrix_executed')is False and document.get('selected_test_id')==
                     'P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
                     'host_runtime_control_scope_changed')
+        if retained_main:
+            require(type(document.get('schema_version'))is int and document['schema_version']==1 and document.get('compiled_root_commit')=='63e99adf89d52de7105113ad8878ad35d3f44142' and
+                    document.get('execution_node')=='AQUA3060' and document.get('expected_cases')==1 and type(document.get('case_id'))is str and
+                    document.get('selected_test_id')=='P6Retained/AxoneRetainedMainEvaluation.ImportsFrozenPostCalModelAndMeasuresOnlyMissingWindows/'+document['case_id'] and
+                    document.get('models_requested')is True and type(document.get('models_executed'))in(bool,type(None)) and
+                    document.get('training_executed')is False and document.get('calibration_executed')is False and
+                    document.get('original_native_execution_verified')is False and document.get('original_runtime_uncertainty_preserved')is True,
+                    'retained_main_native_scope_changed')
         if bound_control or bound_parallel_control:
             require(type(document.get('schema_version'))is int and document['schema_version']==1 and
                     document.get('execution_scope')==('windows_bound_runtime_parallel_m4_v1'if bound_parallel_control else'windows_bound_runtime_serial_m4_v1') and
@@ -186,6 +195,10 @@ def terminal(attempt, role):
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           compiled_root_commit=document['compiled_root_commit'],models_requested=True,
                           models_executed=document['models_executed'],plasticity_enabled=False,scientific_matrix_executed=False)
+        if retained_main:
+            status.update(execution_node=document['execution_node'],execution_scope='retained_main_missing_windows_only_v1',
+                compiled_root_commit=document['compiled_root_commit'],models_requested=True,models_executed=document['models_executed'],
+                training_executed=False,calibration_executed=False,original_native_execution_verified=False,original_runtime_uncertainty_preserved=True)
         if bound_control or bound_parallel_control:
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           compiled_root_commit=document['compiled_root_commit'],models_requested=True,
@@ -199,7 +212,7 @@ def terminal(attempt, role):
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_retained_partial_main_evaluation_analysis", "axone_bound_runtime_node_group_execution", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_retained_main_continuation_analysis", "axone_qualified_runtime_numerical_admission", "axone_retained_partial_main_evaluation_analysis", "axone_bound_runtime_node_group_execution", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
                                         "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
@@ -289,6 +302,24 @@ def terminal(attempt, role):
             require(all(document.get(k) is False for k in ('model_executed','new_training','new_calibration',
                 'native_execution_verified','complete_test_attested','classification_attested')) and
                 document.get('original_failure_preserved') is True, 'partial_analysis_cannot_promote_failed_native')
+        if document.get('kind') == 'axone_retained_main_continuation_analysis':
+            require(all(document.get(k)is False for k in ('model_executed','original_native_execution_verified','composite_native_execution_verified','classifier_accepted')) and
+                document.get('diagnostic_evaluation')is True and document.get('original_runtime_uncertainty_preserved')is True and
+                type(document.get('new_native_execution_verified'))is bool,'retained_reader_cannot_promote_original_native')
+            if document['analysis_complete']:
+                require(document['new_native_execution_verified']is True and document.get('sample_audit_complete')is True and
+                    document.get('classification_counts_computed')is True and document.get('composite_windows')==283 and
+                    document.get('original_unknown_runtime_windows',0)>0,'retained_reader_incomplete_data')
+        if document.get('kind') == 'axone_qualified_runtime_numerical_admission':
+            require(document.get('model_executed')is False and document.get('scientific_matrix_executed')is False and
+                document.get('compiled_root_commit')in('b80d969ba8fdd93227673bb6a48047aa28b70c42','63e99adf89d52de7105113ad8878ad35d3f44142') and
+                document.get('execution_node')in('AQUA3060','MINIPC','RYZEN7-5825U'),'qualified_numerical_admission_scope')
+            if document.get('compiled_root_commit')=='63e99adf89d52de7105113ad8878ad35d3f44142':
+                require(document['execution_node']=='AQUA3060','retained_numerical_admission_authority_only')
+            if document['analysis_complete']:
+                require(document.get('serial_windows')==9 and document.get('parallel_windows')==90 and
+                    document.get('samples_per_window')==30001 and len(document.get('cases',[]))==11 and
+                    document.get('common_ten_process_overlap_seconds',0)>0,'qualified_numerical_admission_incomplete')
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",
                 "scientific_verdict": None}
