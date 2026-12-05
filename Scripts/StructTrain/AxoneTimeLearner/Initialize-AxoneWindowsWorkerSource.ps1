@@ -62,7 +62,7 @@ try {
  Git-Step 'root-sparse-init' @('-C',$destination,'sparse-checkout','init','--cone')
  Git-Step 'root-source-scope' @('-C',$destination,'sparse-checkout','set','App','GUI','LLM','Deploy','Installers',
   'Samples','Scripts','Tests','cmake','vcpkg-overlay-ports','vcpkg-overlay-triplets',
-  'Docs/StructTrain/AxoneTimeLearner','Libraries','Rdk','Bin')
+  'Docs','Libraries','Rdk','Bin')
  Git-Step 'fetch-exact-root' @('-C',$destination,'fetch','--no-recurse-submodules','--depth','1','origin',$RootCommit)
  Git-Step 'select-exact-root' @('-C',$destination,'checkout','--detach',$RootCommit)
  $actual=(& $git -C $destination rev-parse HEAD).Trim()
