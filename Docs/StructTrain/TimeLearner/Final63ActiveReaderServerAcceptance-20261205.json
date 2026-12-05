@@ -1,0 +1,187 @@
+{
+  "kind": "timelearner_final63_active_readers_server_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T00:18:36.859753+00:00",
+  "worker": "user@10.245.1.11 via user@10.245.1.12",
+  "target_root": "0a5b0e0c70f92768e444f35b53ccf62dbdf59bcf",
+  "Bin": "4a20778056d520a9b867cace3e70b9da9514dedf",
+  "control_Git": {
+    "control_commit": "a4be8ba7e868033050c6623a3b6dec90218c14fb",
+    "request_sha256": "a3b3ecc2665b2b93a0c7f833b62b55284f426a6b38d54d685cb0aa6fd5ba99d0",
+    "unit": "tl-Elder-final-root-readers8-and-Iris-CLI-20261205-r1",
+    "state": "MainPID=1568886\nActiveState=active\nSubState=running\nInvocationID=42c614e3d63c43c0a3e762d5e56dc19b\n"
+  },
+  "actual_records": {
+    "terminal.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-final-root-readers8-and-Iris-CLI-20261205-r1/terminal.json",
+      "size": 3880,
+      "sha256": "8c177a1b81f5e82f0f2c969a0d7a1048bbd0e33401e71e8303cf776429e89503"
+    },
+    "checks/result.json": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-final-root-readers8-and-Iris-CLI-20261205-r1/checks/result.json",
+      "size": 1519,
+      "sha256": "a5fe4a9bdeb645e087edcaeee6bfed9c2f621482468bfc58bdcda648c038b0a4"
+    }
+  },
+  "actual_terminal": {
+    "archived_scripts_executed": false,
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "result": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-final-root-readers8-and-Iris-CLI-20261205-r1/checks/result.json",
+      "sha256": "a5fe4a9bdeb645e087edcaeee6bfed9c2f621482468bfc58bdcda648c038b0a4",
+      "size": 1519
+    },
+    "scientific_verdict": null,
+    "source_and_actor_unchanged": true,
+    "source_projection_scope": [
+      {
+        "commit": "0a5b0e0c70f92768e444f35b53ccf62dbdf59bcf",
+        "files": [
+          {
+            "bytes": 79,
+            "destination": "source/Scripts/StructTrain/TimeLearner/__init__.py",
+            "sha256": "3ae9d4d5d19fd781ecba11907d899b2383714019aa048fb10c945ad1d7415221",
+            "source_path": "Scripts/StructTrain/TimeLearner/__init__.py"
+          },
+          {
+            "bytes": 24180,
+            "destination": "source/Scripts/StructTrain/TimeLearner/legacy_selectivity_metrics.py",
+            "sha256": "e902be964c9fde2627ca3742ad5320ee0f2489b0f95296b8ff02f0610206f266",
+            "source_path": "Scripts/StructTrain/TimeLearner/legacy_selectivity_metrics.py"
+          },
+          {
+            "bytes": 4656,
+            "destination": "source/Scripts/StructTrain/TimeLearner/tests/test_legacy_selectivity_metrics.py",
+            "sha256": "35a9cca4baade28a09231f9d15cf0e29a723cd2b5b0346a4c85b8fb8660d7caa",
+            "source_path": "Scripts/StructTrain/TimeLearner/tests/test_legacy_selectivity_metrics.py"
+          },
+          {
+            "bytes": 74,
+            "destination": "source/Scripts/StructTrain/Classifier/__init__.py",
+            "sha256": "d547e7a7f54a95bb950265ac0103365cf410ce8abffe1bbaf4e0461bf02aaa3a",
+            "source_path": "Scripts/StructTrain/Classifier/__init__.py"
+          },
+          {
+            "bytes": 5828,
+            "destination": "source/Scripts/StructTrain/Classifier/iris_replay.py",
+            "sha256": "fec11cf963dcae652aae8382cb5987d6427543b6a850d5ea1165157394ac612e",
+            "source_path": "Scripts/StructTrain/Classifier/iris_replay.py"
+          }
+        ],
+        "name": "root-projection",
+        "pack_file": "root-projection.pack",
+        "pack_sha256": "520f9879bde838702aae695e3292a7480631bafa47bf80a0acca10a0a8bfdd98",
+        "scope": "Selected production modules or retained data and their ancestor Git trees; not a full repository clone/closure"
+      },
+      {
+        "commit": "20c044f86286f101f344d3c42b78b6558f105508",
+        "files": [
+          {
+            "bytes": 226,
+            "destination": "iris/iris_test_manifest.csv",
+            "sha256": "accc9fba675c80427e6b21453e4eb6f43acf471301a90f613d73ee3ba7f1714e",
+            "source_path": "Configs/SpikeSamples/StructTrain/_repro/NNeuronTrainingReplay/iris_test_manifest.csv"
+          },
+          {
+            "bytes": 646,
+            "destination": "iris/input_data.txt",
+            "sha256": "0634e13910685a08aaa769bdbd7abc4f5394071eda6d2fced4ad08c59e831d8e",
+            "source_path": "Configs/SpikeSamples/StructTrain/_repro/NNeuronTrainingReplay/SpikeIrisClassifier_EndToEndRecognition_PostSubtreeInitFix_20260927/input_data.txt"
+          },
+          {
+            "bytes": 70,
+            "destination": "iris/output_data.txt",
+            "sha256": "d91b787733a4e81a0d130beebf9e1039cc87c8007d4da60be0c71153dcaf5058",
+            "source_path": "Configs/SpikeSamples/StructTrain/_repro/NNeuronTrainingReplay/SpikeIrisClassifier_EndToEndRecognition_PostSubtreeInitFix_20260927/output_data.txt"
+          }
+        ],
+        "name": "retained-Iris-data",
+        "pack_file": "retained-Iris-data.pack",
+        "pack_sha256": "a484be260a6a1a96e202d17d4b7528a7f20e8966c5b1a8b3182b23d611581a96",
+        "scope": "Selected production modules or retained data and their ancestor Git trees; not a full repository clone/closure"
+      }
+    ],
+    "validity": "eight_CSV_regressions_and_explicit_Iris_CLI_controls",
+    "whole_migration_attested": false
+  },
+  "actual_checks": {
+    "execution": "completed",
+    "testsRun": 8,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "production_CSV_module_sha256": "e902be964c9fde2627ca3742ad5320ee0f2489b0f95296b8ff02f0610206f266",
+    "CLI_checks": {
+      "csv_valid": {
+        "returncode": 0,
+        "stdout_sha256": "40f89d615a84b9f82938e5971617405d94708bfaadbd3254829885579183edd5"
+      },
+      "csv_incomplete": {
+        "returncode": 0,
+        "stdout_sha256": "b865107c956bcf351d4512becbd4959acfdabdf5774d8d74ace5eda067f2a489"
+      },
+      "iris_retained": {
+        "returncode": 2,
+        "stdout_sha256": "837cfbcfd4d86ffa41f1eba34bb9ee72acc96f3046eb7e33e1e62f74cfb8c0da"
+      },
+      "iris_unique": {
+        "returncode": 0,
+        "stdout_sha256": "bc2d0a2a20cf03e7176f937aa8e5544a68a80160caf7b9fe7777b646fade1837"
+      },
+      "iris_other_cwd": {
+        "returncode": 0,
+        "stdout_sha256": "bc2d0a2a20cf03e7176f937aa8e5544a68a80160caf7b9fe7777b646fade1837"
+      },
+      "iris_multibit": {
+        "returncode": 2,
+        "stdout_sha256": "76112c45df2d3bc8ffe4a42f8d219c3cdbc4915ad588d21cb88299fe444fac76"
+      },
+      "iris_nonfinite": {
+        "returncode": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iris_paths_required": {
+        "returncode": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "archived_scripts_executed": false,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "whole_migration_attested": false,
+    "scientific_verdict": null
+  },
+  "closed_unit": "MainPID=0\nActiveState=inactive\nInvocationID=\n",
+  "historical_scripts_executed": false,
+  "new_Native_calls": 0,
+  "production463_history_CLI_acceptance": true,
+  "primary_archive_publication_complete": true,
+  "whole_stage9_complete": false,
+  "scientific_verdict": null,
+  "archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5949,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/7c/7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+      "schema_version": 2,
+      "sha256": "7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "expanded_bytes": 151355,
+    "members": 36,
+    "new_Native_calls": 0,
+    "scientific_verdict": null,
+    "source_kind": "active_readers",
+    "source_records_verified": null,
+    "validity": "published_acceptance_objects_byte_verified",
+    "whole_migration_attested": false
+  },
+  "independent_restoration": "ScriptMigration463ServerAcceptance-20261205.json"
+}

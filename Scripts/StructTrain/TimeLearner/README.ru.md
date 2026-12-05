@@ -9,6 +9,35 @@
 
 Запуск из корневого репозитория: `python -m Scripts.StructTrain.TimeLearner`.
 
+Сохранённые CSV анализатора схем1–4 можно читать модулем
+`python -m Scripts.StructTrain.TimeLearner.legacy_selectivity_metrics CSV --verbose`.
+Его библиотечный интерфейс — `classify`, `evaluate_path`, `format_line`;
+импорт не запускает обработку. Это сохранённый CSV-критерий metrics_version4,
+а не scorer новых native JSON-наблюдений. Поля `acc_legacy`/`ok_legacy`
+сохраняют исторический критерий, включая августовские4/8–6/8.
+`ok_audit` требует собственной полноты CSV и временного критерия; его нельзя
+подменять наличием TP по целому окну в текущем DATA-протоколе. Код завершения0
+означает прочитанный CSV: отрицательные метрики и невалидные наблюдения
+нужно читать из результата, а не превращать returncode в научный PASS.
+Модуль перенесён из Bin без изменения вычислений. Набор
+`Scripts.StructTrain.TimeLearner.tests.test_legacy_selectivity_metrics`
+проверяет перестановки строк, повреждения, полноту и исторический критерий.
+
+Общий Iris-replay вынесен отдельно в
+`Scripts.StructTrain.Classifier.iris_replay`: запуск с обязательными
+`--project-dir` и `--manifest`. Он читает накопленные биты классовых нейронов
+и сохраняет многобитный ответ как неоднозначный. Это контроль классификатора,
+а не дополнительный режим алгоритмов TimeLearner.
+
+`python -m Scripts.StructTrain.TimeLearner.acceptance_primary REQUEST.json`
+сохраняет закрытые проверки Git migration CLI и перенесённых readers во
+внешнем архиве. Декларация задаёт точные source/control commits, тип проверки,
+пределы выходов и действующие Main/Data2 реестры. Коллектор включает повторно
+использованные Git-пакеты из прежнего корпуса, контрольные Git-комплекты и
+исходные квитанции. Это архив метаданных проверки: он не выполняет старые
+скрипты, не меняет источники и не подтверждает целиком этап миграции.
+Фактические Native-опыты сохраняются своими специализированными коллекторами.
+
 Для большого уже проверенного JSON-пакета доступен отдельный транспорт
 `python -m Scripts.StructTrain.TimeLearner.json_transport SOURCE DESTINATION
 --expected-bytes BYTES --expected-sha256 RAW_SHA --manifest MANIFEST`.

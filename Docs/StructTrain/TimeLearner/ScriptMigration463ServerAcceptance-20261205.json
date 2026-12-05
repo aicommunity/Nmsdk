@@ -1,0 +1,393 @@
+{
+  "kind": "timelearner_script_migration463_server_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T01:08:56.514884+00:00",
+  "verified_root": "29dd439efdf007be38f73f6e11df1d9416b18418",
+  "verified_Bin": "4a20778056d520a9b867cace3e70b9da9514dedf",
+  "verified_PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+  "actual_terminal": {
+    "execution": "completed",
+    "source_records_verified": 463,
+    "retired_records": 456,
+    "moved_records": 7,
+    "tests": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/tests.json",
+      "sha256": "fc482d34ca193c00799aea8d460863cffe86dbf7570732b14f900392896945ab",
+      "size": 189
+    },
+    "positive": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/cli/migration-cli-463/positive.json",
+      "sha256": "091f9ecca6c878cfba1c59bb8874f45b0933c17faf6db62e949f480a8dc75c6e",
+      "size": 260564
+    },
+    "negative": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/cli/migration-cli-463/restored-path-negative.json",
+      "sha256": "6b1524f5bda125dfe0139207d276e501f3ab5149d9c2d19e2c3780901dc361a5",
+      "size": 223
+    },
+    "proof": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/cli/migration-cli-463/result.json",
+      "sha256": "7521cca1d0a09903eab0613b983341f799c6c7768d68e1d68565f25f1341ef9c",
+      "size": 433
+    },
+    "process_result": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/process/result.json",
+      "sha256": "6090ed74d72fb8e469fc95c30488e0d9b7adef7eab7b8d760e015e5543fa5689",
+      "size": 1967
+    },
+    "source_root": "29dd439efdf007be38f73f6e11df1d9416b18418",
+    "git_metadata_unchanged": true,
+    "archived_scripts_materialized_or_executed": false,
+    "source_record_set_sha256": "08c7f1076da352afc98fcbf7aaea86ad8ee2f66075e48b64dbd819e6fcd899e4",
+    "whole_migration_attested": false,
+    "new_model_execution": false,
+    "scientific_verdict": null
+  },
+  "actual_tests": {
+    "testsRun": 1,
+    "expected_tests": 1,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "source_records_expected": 463,
+    "historical_scripts_executed": false,
+    "new_Native_calls": 0
+  },
+  "actual_production_proof": {
+    "kind": "production_declared_migration_cli_result",
+    "schema_version": 1,
+    "target_root": "29dd439efdf007be38f73f6e11df1d9416b18418",
+    "source_records_verified": 463,
+    "last_record_verified": true,
+    "restored_last_path_rejected": true,
+    "git_metadata_unchanged": true,
+    "archived_scripts_materialized_or_executed": false,
+    "new_model_execution": false,
+    "whole_migration_attested": false,
+    "scientific_verdict": null
+  },
+  "actual_records": {
+    "terminal.json": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/terminal.json",
+      "size": 1719,
+      "sha256": "3cce57a8a548627919eaa70098986b24ffb9cb407efd126b8098e4edb9b6a554"
+    },
+    "tests.json": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/tests.json",
+      "size": 189,
+      "sha256": "fc482d34ca193c00799aea8d460863cffe86dbf7570732b14f900392896945ab"
+    },
+    "cli/migration-cli-463/result.json": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/cli/migration-cli-463/result.json",
+      "size": 433,
+      "sha256": "7521cca1d0a09903eab0613b983341f799c6c7768d68e1d68565f25f1341ef9c"
+    },
+    "cli/migration-cli-463/restored-path-negative.json": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-production-cli-20261205-r1/cli/migration-cli-463/restored-path-negative.json",
+      "size": 223,
+      "sha256": "6b1524f5bda125dfe0139207d276e501f3ab5149d9c2d19e2c3780901dc361a5"
+    }
+  },
+  "source_record_set_sha256": "08c7f1076da352afc98fcbf7aaea86ad8ee2f66075e48b64dbd819e6fcd899e4",
+  "retired_records": 456,
+  "moved_records": 7,
+  "current_source_reconciliation": {
+    "candidate_root": "c84a9bab636a59715862c0f831659297bf8cf06b",
+    "same_manifest_record_set": true,
+    "current_old_paths_absent": 463,
+    "unchanged_Git_verifier_test_blobs": {
+      "Scripts/StructTrain/TimeLearner/migration.py": "ffbdb8e750df3aeb9efa8d86bef391187fdea0b6",
+      "Scripts/StructTrain/TimeLearner/history.py": "1425d3dbf93fd982b1198006c392a8229dd5d604",
+      "Scripts/StructTrain/TimeLearner/native_evidence.py": "104b048a8e1d2584b732edc66f7f1fa98f7fdcd6",
+      "Scripts/StructTrain/TimeLearner/tests/test_current_script_migration_cli.py": "713755fff39a72e5316e48beeeb1a0c291172f9f"
+    },
+    "scope": "Source reconciliation only; does not create new runtime or whole-migration acceptance"
+  },
+  "primary_archives": {
+    "migration_cli": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 6772,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/43/433a7121f52bf921f0f87eb288a85b19cd72b1a06cc0e9f6e14eed87199dc89e",
+        "schema_version": 2,
+        "sha256": "433a7121f52bf921f0f87eb288a85b19cd72b1a06cc0e9f6e14eed87199dc89e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 35397663,
+      "members": 57,
+      "new_Native_calls": 0,
+      "scientific_verdict": null,
+      "source_kind": "migration_cli",
+      "source_records_verified": 463,
+      "validity": "published_acceptance_objects_byte_verified",
+      "whole_migration_attested": false
+    },
+    "active_readers": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5949,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/7c/7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+        "schema_version": 2,
+        "sha256": "7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 151355,
+      "members": 36,
+      "new_Native_calls": 0,
+      "scientific_verdict": null,
+      "source_kind": "active_readers",
+      "source_records_verified": null,
+      "validity": "published_acceptance_objects_byte_verified",
+      "whole_migration_attested": false
+    }
+  },
+  "independent_archive_restoration": {
+    "terminal": {
+      "archives": 2,
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "receipt": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 5414,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/b4/b43010d54f9a09ca709ea14c1c65952db8589b685201f49b68ce5cd1527741a2",
+        "schema_version": 2,
+        "sha256": "b43010d54f9a09ca709ea14c1c65952db8589b685201f49b68ce5cd1527741a2",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "scientific_verdict": null,
+      "source_records_verified": 463,
+      "validity": "complete_independent_archives_and_rebuilt463_CLI",
+      "whole_migration_attested": false
+    },
+    "terminal_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration463-and-readers8-independent-archive-20261205-r2/terminal.json",
+      "size": 748,
+      "sha256": "117813911a5e8ea30616ce0b5897dc8dab317f872ed1dcb3a368f1ad4ea0915a"
+    },
+    "receipt": {
+      "cases": {
+        "active_readers": {
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 5949,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/7c/7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+            "schema_version": 2,
+            "sha256": "7c20d1484ed2a5cac38de82b6566def58708be9a9b17b49910648ecf56651b9b",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "control_bundles_verified": 2,
+          "expanded_bytes": 151355,
+          "members": 36,
+          "original_tests": {
+            "CLI_checks": {
+              "csv_incomplete": {
+                "returncode": 0,
+                "stdout_sha256": "b865107c956bcf351d4512becbd4959acfdabdf5774d8d74ace5eda067f2a489"
+              },
+              "csv_valid": {
+                "returncode": 0,
+                "stdout_sha256": "40f89d615a84b9f82938e5971617405d94708bfaadbd3254829885579183edd5"
+              },
+              "iris_multibit": {
+                "returncode": 2,
+                "stdout_sha256": "76112c45df2d3bc8ffe4a42f8d219c3cdbc4915ad588d21cb88299fe444fac76"
+              },
+              "iris_nonfinite": {
+                "returncode": 1,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "iris_other_cwd": {
+                "returncode": 0,
+                "stdout_sha256": "bc2d0a2a20cf03e7176f937aa8e5544a68a80160caf7b9fe7777b646fade1837"
+              },
+              "iris_paths_required": {
+                "returncode": 2,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "iris_retained": {
+                "returncode": 2,
+                "stdout_sha256": "837cfbcfd4d86ffa41f1eba34bb9ee72acc96f3046eb7e33e1e62f74cfb8c0da"
+              },
+              "iris_unique": {
+                "returncode": 0,
+                "stdout_sha256": "bc2d0a2a20cf03e7176f937aa8e5544a68a80160caf7b9fe7777b646fade1837"
+              }
+            },
+            "archived_scripts_executed": false,
+            "errors": 0,
+            "execution": "completed",
+            "failures": 0,
+            "new_Native_calls": 0,
+            "new_Train": false,
+            "production_CSV_module_sha256": "e902be964c9fde2627ca3742ad5320ee0f2489b0f95296b8ff02f0610206f266",
+            "scientific_verdict": null,
+            "skipped": 0,
+            "testsRun": 8,
+            "whole_migration_attested": false
+          },
+          "restoration": {
+            "archive_members_verified": 36,
+            "archive_sha256": "c4ffef632f10c8597398de59b48a51e3536bd1724d800f4238b4d965cde1bfcc",
+            "compatibility": null,
+            "kind": "timelearner_native_bundle_restoration",
+            "native_execution_attested": false,
+            "omitted_redundant_aliases": [],
+            "retained_regular_files": 36,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_archive_modified": false
+          }
+        },
+        "migration_cli": {
+          "catalogue": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 6772,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "archive/objects/sha256/43/433a7121f52bf921f0f87eb288a85b19cd72b1a06cc0e9f6e14eed87199dc89e",
+            "schema_version": 2,
+            "sha256": "433a7121f52bf921f0f87eb288a85b19cd72b1a06cc0e9f6e14eed87199dc89e",
+            "storage": {
+              "kind": "nmsdk_structtrain_shared_working_data",
+              "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+            }
+          },
+          "control_bundles_verified": 2,
+          "expanded_bytes": 35397663,
+          "members": 57,
+          "production_CLI_tests": {
+            "errors": 0,
+            "expected_source_records": 463,
+            "failures": 0,
+            "historical_scripts_executed": false,
+            "new_Native_calls": 0,
+            "skipped": 0,
+            "testsRun": 1
+          },
+          "rebuilt_negative": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration463-and-readers8-independent-archive-20261205-r2/cli/migration-cli-463/restored-path-negative.json",
+            "sha256": "6b1524f5bda125dfe0139207d276e501f3ab5149d9c2d19e2c3780901dc361a5",
+            "size": 223
+          },
+          "rebuilt_positive": {
+            "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration463-and-readers8-independent-archive-20261205-r2/cli/migration-cli-463/positive.json",
+            "sha256": "091f9ecca6c878cfba1c59bb8874f45b0933c17faf6db62e949f480a8dc75c6e",
+            "size": 260564
+          },
+          "restoration": {
+            "archive_members_verified": 57,
+            "archive_sha256": "e44accb2ae918c90124ab0fa4295f093779cf3139bbd04bc12bb0f9cf4c9eac3",
+            "compatibility": null,
+            "kind": "timelearner_native_bundle_restoration",
+            "native_execution_attested": false,
+            "omitted_redundant_aliases": [],
+            "retained_regular_files": 57,
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "source_archive_modified": false
+          },
+          "reused_packets_reconstructed": 10,
+          "source_root": "29dd439efdf007be38f73f6e11df1d9416b18418"
+        }
+      },
+      "historical_scripts_executed": false,
+      "kind": "timelearner_acceptance_archives_independent_restoration",
+      "new_Native_calls": 0,
+      "original_source_paths_required": false,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "whole_migration_attested": false
+    },
+    "receipt_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration463-and-readers8-independent-archive-20261205-r2/receipt.json",
+      "size": 5414,
+      "sha256": "b43010d54f9a09ca709ea14c1c65952db8589b685201f49b68ce5cd1527741a2"
+    },
+    "tests": {
+      "testsRun": 1,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "expected_source_records": 463,
+      "historical_scripts_executed": false,
+      "new_Native_calls": 0
+    }
+  },
+  "publisher_negative": {
+    "job_id": "Worker4-migration463-primary-invalid-count-20261205-r1",
+    "dispatch": {
+      "control_commit": "66b614300d9f849a5f618ba1137d0cb5e10f5631",
+      "request_sha256": "0738cc0156fc89da7a450868633c78f402877b3205e6239eaa7d92e0e6764ddc",
+      "unit": "tl-Worker4-migration463-primary-invalid-count-20261205-r1",
+      "state": "MainPID=3669686\nActiveState=active\nSubState=running\nInvocationID=6afcce4f59604d80a7043399cd975803\n"
+    },
+    "request": {
+      "kind": "timelearner_closed_acceptance_primary_request",
+      "schema_version": 1,
+      "job_id": "Worker4-migration463-primary-invalid-count-20261205-r1",
+      "unit": "tl-Worker4-migration463-primary-invalid-count-20261205-r1",
+      "data_root": "/mnt/disk2tb/Nmsdk-StructTrainExpData",
+      "worker_sha256": "af5eb19c1181ce4255795e3c426a290a8af48cab6057adee15f7bd5f79f8df1d",
+      "worker_Git": {
+        "commit": "c84a9bab636a59715862c0f831659297bf8cf06b",
+        "path": "Scripts/StructTrain/TimeLearner/acceptance_primary.py",
+        "blob": "ef5181a1c1a3b7c420ae85980288792856052bbe",
+        "local_tests_run": false
+      },
+      "base": "/home/user/Nmsdk-experiments",
+      "actor": "/home/user/Nmsdk-experiments/operators/migration463-cli-29dd439efdf0-20261205",
+      "actor_commit": "29dd439efdf007be38f73f6e11df1d9416b18418",
+      "source_job": "Worker4-migration463-production-cli-20261205-r1",
+      "source_control_commit": "ae5be3c6a29b31457fd5716194d20ad1236ed28e",
+      "source_kind": "migration_cli",
+      "expected_source_records": 462,
+      "data_registry": "/home/user/Nmsdk-experiments/closed-cadence-data2-volume-20261201.sqlite3",
+      "maximum_output_bytes": 134217728,
+      "minimum_metadata_free_bytes": 34359738368,
+      "purpose": "Negative production collector control: declared462 against completed463-record source must fail before any primary object publication. No source mutation, Native, old script execution, or automatic retry."
+    },
+    "actual_failure": {
+      "no_automatic_retry": true,
+      "reason": "EvidenceError('acceptance_archive_migration_scope')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Worker4-migration463-primary-invalid-count-20261205-r1/worker.py\", line 85, in run\n    require(terminal['source_records_verified'] == declaration['expected_source_records']\n  File \"/home/user/Nmsdk-experiments/operators/migration463-cli-29dd439efdf0-20261205/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: acceptance_archive_migration_scope\n"
+    },
+    "failure_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration463-primary-invalid-count-20261205-r1/failure.json",
+      "size": 672,
+      "sha256": "f852a816e033bbaafc645833532cd5c5a5e0bd0a300730285f43f8df93ea3789"
+    },
+    "observed_output_files": [
+      "failure.json",
+      "worker.log"
+    ],
+    "primary_or_catalogue_created": false
+  },
+  "retained_reader_failure": {
+    "no_automatic_retry": true,
+    "reason": "RuntimeError('file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/acceptance-archive-readers/Elder-migration463-and-readers8-independent-archive-20261205-r1/migration_cli/restored/reused-source-packets/Bin-historical-metadata.pack')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/timelearner-refactor/requests/Elder-migration463-and-readers8-independent-archive-20261205-r1/worker.py\", line 91, in <module>\n    record = file_record(path)\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/runtime.py\", line 72, in file_record\n    return {\"path\": str(path), \"sha256\": digest_file(path), \"size\": path.stat().st_size}\n  File \"/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/runtime.py\", line 61, in digest_file\n    raise RuntimeError(f\"file changed during provenance capture: {path}\")\nRuntimeError: file changed during provenance capture: /mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/acceptance-archive-readers/Elder-migration463-and-readers8-independent-archive-20261205-r1/migration_cli/restored/reused-source-packets/Bin-historical-metadata.pack\n"
+  },
+  "archived_scripts_materialized_or_executed": false,
+  "new_Native_model_runs": 0,
+  "all_generic_related_tools_classified": false,
+  "whole_stage9_complete": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

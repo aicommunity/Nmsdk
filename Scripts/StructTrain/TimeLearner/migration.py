@@ -85,7 +85,12 @@ def verify_migration(root, revision, bin_repository=None, pulselib_repository=No
         else:
             require(action == "moved_to_root" and replacement is not None, "unknown_migration_action")
             replacement = _path(replacement)
-            require(replacement.startswith("Scripts/StructTrain/TimeLearner/"), "migration_replacement_outside_package")
+            # Iris replay belongs to the generic classifier controls, rather
+            # than to either TimeLearner's training algorithm. Both approved
+            # root packages retain strict, traversal-free paths above.
+            require(replacement.startswith(("Scripts/StructTrain/TimeLearner/",
+                                            "Scripts/StructTrain/Classifier/")),
+                    "migration_replacement_outside_package")
             entry = _entry(root, target, replacement)
             require(entry is not None and entry["kind"] == "blob" and entry["mode"] in ("100644", "100755"),
                     "migration_replacement_missing:"+replacement)
