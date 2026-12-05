@@ -65,7 +65,12 @@ template<class Owner> struct LegacyFixture {
   if(!neuron||!generator||!dataset||!owner->NativeModelEditFailure().empty())throw std::runtime_error("legacy_fixture_initial_graph");
  }
  ~LegacyFixture(){core.environment->DestroyModel();}
- void InvalidateForBuild(int mode) {owner->StructureBuildMode=1;owner->StructureBuildMode.SetDataDirect(mode);}
+ void InvalidateForBuild(int mode) {
+  // Equal property assignment may skip the setter: call the native invalidator.
+  if(!owner->SetStructureBuildMode(1))throw std::runtime_error("legacy_fixture_invalidate");
+  owner->StructureBuildMode.SetDataDirect(mode);
+  if(owner->IsReady())throw std::runtime_error("legacy_fixture_still_ready");
+ }
 };
 enum class LegacyFault {BuildStructure,BuildBounds,ResetUntrained,ResetDataset};
 template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operation) {
@@ -77,7 +82,10 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
   source->Default();source->Name="IncompatibleDatasetCount";source->Activity=true;source->SetGlobalTimeStep(2000);
   UEPtr<UContainer> c=source;ASSERT_NE(f.model->AddComponent(c),ForbiddenId);source->Init();source->Value=3;
   ASSERT_TRUE(f.dataset->MaxSpikesPerFeature.SetPointer(0,&source->Value));ASSERT_EQ(f.dataset->MaxSpikesPerFeature.GetData(),3);
- } else f.owner->MaxSynapseToMembraneResistanceRatio.SetDataDirect(.5);
+ } else {
+  f.owner->MaxSynapseToMembraneResistanceRatio.SetDataDirect(.5);
+  ASSERT_DOUBLE_EQ(f.owner->MaxSynapseToMembraneResistanceRatio.GetData(),.5);
+ }
  bool lifecycle;
  if(fault==LegacyFault::BuildStructure||fault==LegacyFault::BuildBounds) {
   f.InvalidateForBuild(fault==LegacyFault::BuildStructure?1:0);lifecycle=f.owner->Build();
@@ -102,7 +110,7 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
   ASSERT_TRUE(f.dataset->MaxSpikesPerFeature.ResetPointer(0,&source->Value));
   ASSERT_TRUE(f.dataset->SetMaxSpikesPerFeature(2));
  } else f.owner->MaxSynapseToMembraneResistanceRatio.SetDataDirect(legalRatio);
- f.owner->IsNeedToTrain=true;f.InvalidateForBuild(1);EXPECT_TRUE(f.owner->Build());
+ f.owner->Delay=.001;f.owner->IsNeedToTrain=true;f.InvalidateForBuild(1);EXPECT_TRUE(f.owner->Build());
  EXPECT_TRUE(f.owner->NativeModelEditFailure().empty());
  EXPECT_EQ(f.owner->NativeTrainingController().Outcome(),TimeLearner::TrainingStatus::Searching);
  EXPECT_FALSE(f.owner->NativeTrainingController().Certificate());
@@ -110,6 +118,7 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
  auto repairedGenerator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(repairedGenerator);
  for(int i=0;i<80;++i){EXPECT_TRUE(f.model->Calculate());f.core.environment->IncreaseModelTimeByStep();}
  EXPECT_GT(repairedGenerator->PulseCounter.GetData(),0);
+ EXPECT_TRUE(f.owner->NativeModelEditFailure().empty());
  result["repaired_build_diagnostic_clear"]=f.owner->NativeModelEditFailure().empty();
  result["repaired_pulse_counter"]=repairedGenerator->PulseCounter.GetData();
  SaveLegacyLifecycle(std::string(LegacyFixture<Owner>::branch?"Branch-":"Classic-")+operation+".json",QJsonDocument(result).toJson().toStdString());
