@@ -39,9 +39,11 @@ def main():
             ready=[]
             for tag in tags:
                 path=DATA/'NativeChecks'/('bound-control-0af2f8e0-'+tag+'-01')/'result.json'
-                try:value=read(path)
+                try:
+                    value=read(path)
+                    mapping=read(path.parent/'archive-drive-after.json')
                 except(FileNotFoundError,json.JSONDecodeError):continue
-                if value.get('complete')or value.get('error'):ready.append(tag)
+                if(value.get('complete')or value.get('error'))and type(mapping.get('released'))is bool:ready.append(tag)
             summary['terminal_native_results_observed']=ready;save()
             if len(ready)==3:break
             assert time.monotonic()<deadline,'control_observation_deadline_no_retry_authorized'
