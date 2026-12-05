@@ -89,6 +89,12 @@ def inventory(attempt, maximum_bytes, maximum_files):
 
 
 def terminal(attempt, role):
+    if role == 'analysis' and read(attempt/'result.json').get('kind') == 'axone_completed_distributed_main_evaluation_matrix':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('distributed_completion_terminal',Path(__file__).with_name('distributed_main_completion.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        document=read(attempt/'result.json');module.inventory(document)
+        return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',scientific_verdict=None)
     if role == "native":
         document = read(attempt/"result.json")
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"

@@ -1,0 +1,252 @@
+"""Read260 actual main P6 outcomes without promoting the old g00 provenance."""
+import argparse,contextlib,hashlib,io,json,math,re,subprocess
+from pathlib import Path,PurePosixPath
+KIND='axone_completed_distributed_main_evaluation_matrix'
+MAIN='b80d969ba8fdd93227673bb6a48047aa28b70c42'
+TAIL='63e99adf89d52de7105113ad8878ad35d3f44142'
+ORIGINAL='0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e'
+ARCHIVE='7d37d9df-beda-4bdd-9cc2-7068e364f154'
+CTL=Path(r'C:\Projects\nmsdk-axone-control');SDKS=Path(r'C:\Projects\nmsdk-axone-sdks')
+BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
+SPANS=(25,50,100,200,480)
+
+def need(value,reason):
+    if not value:raise ValueError('distributed_main_completion_'+reason)
+def read(path):return json.loads(Path(path).read_bytes())
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def record(path):
+    path=Path(path)
+    with path.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
+    return dict(bytes=path.stat().st_size,sha256=digest)
+def universe():
+    from main_canonical_phase import all_ids
+    result=sorted(all_ids());need(len(result)==260,'original260_universe');return result
+def span(case):
+    found=re.fullmatch(r'axone_span(25|50|100|200|480)_[a-z0-9_]+',case or '')
+    need(found is not None,'case_duration');return int(found[1])
+def natural(job):
+    return job.get('execution')=='completed'and job.get('validity')=='valid'and type(job.get('returncode'))is int and job['returncode']==0 and job.get('all_processes_closed')is True and job.get('descendants_terminated')is False
+def member(root,name):
+    need(type(name)is str and name and '\\'not in name and ':'not in name and not PurePosixPath(name).is_absolute()and all(s not in ('','..','.')for s in name.split('/')),'relative_member')
+    root=Path(root).resolve(strict=True);path=root/name
+    need(path.resolve(strict=True).is_relative_to(root)and not any(p.is_symlink()or p.is_junction()for p in(path,*path.parents)if p!=root.parent),'member_alias')
+    return path
+def pointer_ref(data,path):
+    path=Path(path);value=read(path);return dict(archive_relative=path.relative_to(data).as_posix(),**record(path),manifest_sha256=value['manifest']['sha256'])
+def file_ref(data,path):return dict(data_relative_path=Path(path).relative_to(data).as_posix(),**record(path))
+def artifact_member(data,proof,ref):
+    path=member(data,ref['data_relative_path']);folder=member(data,proof['attempt_relative'])
+    need(path.is_relative_to(folder),'artifact_parent_scope')
+    manifest=read(member(data,proof['manifest_relative']));stored=dict(bytes=ref['stored_bytes'],sha256=ref['stored_sha256'])
+    need(manifest['files'][path.relative_to(folder).as_posix()]==stored and record(path)==stored and
+        ref['encoding']in('identity','qt-qcompress-zlib-v1')and type(ref['raw_bytes'])is int and ref['raw_bytes']>0 and
+        re.fullmatch('[0-9a-f]{64}',ref['raw_sha256']),'artifact_manifest_membership')
+    return ref
+def study_references(data,proof,case):
+    folder=member(data,proof['attempt_relative'])/'native-gate/native/AxoneMainEvaluation'/case
+    study=read(folder/'study.json');refs=dict(native_study=file_ref(data,folder/'study.json'));artifacts=study['artifacts']
+    need(len({r['path']for r in artifacts})==len(artifacts)and study['complete']is True and study['id']==case,'actual_parent_study')
+    for key,name in [('post_cal_archive','evaluation-archive.json'),('pre_test_lock','pre-test-lock.json'),('evaluation_corpus','corpus.json')]:
+        selected=[r for r in artifacts if r['path']in(name,name+'.zlib')];need(len(selected)==1,'unique_parent_artifact')
+        ref=dict(selected[0],data_relative_path=(folder/selected[0]['path']).relative_to(data).as_posix());ref.pop('path')
+        refs[key]=artifact_member(data,proof,ref)
+    return refs
+def pointer(data,ref,adapter,role,full=True):
+    need(set(ref)=={'archive_relative','bytes','sha256','manifest_sha256'},'pointer_shape')
+    path=member(data,ref['archive_relative']);need(record(path)=={k:ref[k]for k in('bytes','sha256')},'pointer_bytes')
+    value=read(path);need(value['archive_id']==ARCHIVE and value['volume_serial']=='CC129017'and value['manifest']['sha256']==ref['manifest_sha256'],'pointer_identity')
+    if full:
+        with contextlib.redirect_stdout(io.StringIO()):adapter.verify(argparse.Namespace(data_root=Path(data),archive_id=ARCHIVE,verify_pointer=path,maximum_bytes=64*1024**3,maximum_files=1000000))
+    status=value['status']
+    if role=='analysis':need(status['role']=='analysis'and status['analysis_complete']is True,'complete_analysis_pointer')
+    else:
+        need(status['role']=='native'and status['process_closure']=='bound_windows_job_closed','closed_native_pointer')
+        if role=='accepted_native':
+            evidence=status['process_evidence'];need(status['complete']is True and status['native_checks_passed']is True and status['validity']=='valid'and
+                evidence['execution']=='completed'and evidence['runtime_provenance']=='loaded_files_captured'and evidence['cooperative_capture']=='completed','accepted_native_pointer')
+        elif role=='original_failed_native':
+            need(status['native_checks_passed']is False and status['process_evidence']['runtime_provenance']!='loaded_files_captured','original_unknown_must_remain_unknown')
+        else:need(False,'pointer_role')
+    return value
+def source_document(source,ref):
+    raw=member(source,ref['workspace_path']).read_bytes().replace(b'\r\n',b'\n')
+    need(len(raw)==ref['canonical_lf_bytes']and sha(raw)==ref['canonical_lf_sha256'],'frozen_source_document');return json.loads(raw)
+def counts(value):
+    need(type(value)is dict and all(type(value.get(k))is int and value[k]>=0 for k in('TP','FN','FP','TN'))and value['TP']+value['FN']==1 and value['FP']+value['TN']==256,'independent_counts')
+
+def original_prefix(condition,partial):
+    """Metadata of an already audited prefix is not an accepted full P6 run."""
+    old=partial['checked_windows'];planned=condition['windows']
+    need(partial['analysis_complete']is True and partial['numeric_identity_audit_complete']is True and partial['native_execution_verified']is False and
+        partial['complete_test_attested']is False and partial['classification_attested']is False and partial['original_runtime_provenance_status_unchanged']is True,'original_partial_scope')
+    need(condition['original_runtime_root']==ORIGINAL and condition['training_repeated']is False and condition['calibration_repeated']is False and
+        condition['complete_old_windows_repeated']is False and condition['original_native_execution_verified']is False and condition['classifier_accepted']is False,'continuation_scope')
+    need(condition['id']==partial['case_id']and len(old)==partial['actual_windows']==condition['completed_prefix_windows']and
+        len(planned)==condition['maximum_new_presentations']and len(old)+len(planned)==283,'original_partition_counts')
+    need([(r['id'],r['phase'])for r in old]==[(r['id'],r['phase'])for r in partial['derived_window_ledger']]and
+        [{k:r[k]for k in('id','phase','corpus_id')}for r in planned]==partial['missing_windows']and
+        len({r['id']for r in [*old,*planned]})==283,'partition_original_ledgers')
+    need(partial['calibration']['confirmed']is False and partial['calibration']['state']=='NoMeasuredGap'and
+        partial['calibration']['threshold']==condition['threshold']==1. and condition['completed_calibration_windows']==17 and
+        partial['actual_samples']==len(old)*30001,'unchanged_original_calibration')
+    return dict(case_id=condition['id'],original_windows=len(old),missing_windows=len(planned),original_native_execution_verified=False,full_p6_accepted=False)
+
+def partition(condition,partial,tail):
+    """The old complete prefix and only new missing windows must cover283 once."""
+    original_prefix(condition,partial);old=partial['checked_windows'];new=tail['checked_new_windows'];planned=condition['windows']
+    need(tail['analysis_complete']is True and tail['new_native_execution_verified']is True and tail['original_native_execution_verified']is False and
+        tail['composite_native_execution_verified']is False and tail['classifier_accepted']is False and tail['diagnostic_evaluation']is True and
+        tail['sample_audit_complete']is True and tail['classification_counts_computed']is True,'tail_scope')
+    need(condition['id']==partial['case_id']==tail['case_id']and len(old)==partial['actual_windows']==condition['completed_prefix_windows']and
+        len(new)==len(planned)==condition['maximum_new_presentations']==tail['new_windows']and len(old)+len(new)==tail['composite_windows']==283,'exact_partition_counts')
+    need([(r['id'],r['phase'])for r in new]==[(r['id'],r['phase'])for r in planned]and
+        len({r['id']for r in [*old,*new]})==283,'partition_overlap_or_order')
+    need([(r['id'],r['phase'])for r in old]==[(r['id'],r['phase'])for r in partial['derived_window_ledger']]and
+        [{k:r[k]for k in('id','phase','corpus_id')}for r in planned]==partial['missing_windows'],'partition_original_ledgers')
+    need(partial['calibration']['confirmed']is False and partial['calibration']['state']=='NoMeasuredGap'and
+        partial['calibration']['threshold']==condition['threshold']==1. and condition['completed_calibration_windows']==17,'unchanged_original_calibration')
+    need(partial['actual_samples']==len(old)*30001 and tail['new_samples']==len(new)*30001 and tail['composite_samples']==283*30001,'partition_samples')
+    counts(tail['independent_counts']);return dict(original_windows=len(old),new_windows=len(new),complete_windows=283,
+        original_samples=partial['actual_samples'],new_samples=tail['new_samples'],complete_samples=tail['composite_samples'])
+
+def direct_row(case,analysis,refs,group,node):
+    need(analysis.get('kind')=='axone_main_evaluation_analysis'and analysis.get('analysis_complete')is True and
+        analysis.get('native_execution_verified')is True and analysis.get('classification_evaluated')is True and analysis['case_id']==case,'direct_complete_reader')
+    need(analysis['native_manifest_sha256']==refs['native_pointer']['manifest_sha256'],'direct_reader_bound_native')
+    counts(analysis['independent_counts'])
+    return dict(case_id=case,span_ms=span(case),evidence_kind='direct_main',compiled_root_commit=MAIN,group_ordinal=group,execution_node=node,
+        original_native_execution_verified=True,complete_numeric_observations=True,classifier_accepted_before_test=analysis['classifier_accepted_before_test'],
+        diagnostic_evaluation=analysis['diagnostic_evaluation'],source_training_complete=analysis['source_training_complete'],
+        source_training_native_execution_verified=analysis['source_training_native_execution_verified'],training_parent_provenance=analysis['training_parent_provenance'],
+        actual_windows=analysis['actual_windows'],actual_samples=analysis['actual_samples'],calibration=analysis['calibration'],
+        independent_counts=analysis['independent_counts'],historical_counts=analysis['historical_counts'],references=refs)
+
+def retained_row(condition,original_config,partial,tail,refs):
+    quantities=partition(condition,partial,tail);binding=original_config['training_binding']
+    return dict(case_id=condition['id'],span_ms=span(condition['id']),evidence_kind='retained_composite',original_root_commit=ORIGINAL,
+        continuation_root_commit=TAIL,original_native_execution_verified=False,new_tail_native_execution_verified=True,
+        composite_native_execution_verified=False,original_runtime_uncertainty_preserved=True,complete_numeric_observations=True,
+        classifier_accepted_before_test=False,diagnostic_evaluation=True,source_training_complete=binding['training_complete'],
+        source_training_native_execution_verified=binding.get('provenance_kind')!='retained_training_payload_v1',
+        training_parent_provenance=binding.get('provenance_kind','direct_training_v1'),actual_windows=283,actual_samples=tail['composite_samples'],
+        calibration=partial['calibration'],independent_counts=tail['independent_counts'],historical_counts=tail['historical_counts'],
+        quantities=quantities,references=refs)
+
+def inventory(value,expected=None):
+    expected=universe()if expected is None else expected;old=set(expected[:10])
+    need(type(expected)is list and len(expected)==260 and expected==sorted(set(expected)),'expected_case_universe')
+    need(value.get('kind')==KIND and type(value.get('schema_version'))is int and value['schema_version']==1 and
+        value.get('analysis_complete')is True and value.get('evaluation_matrix_complete')is True and
+        value.get('models_executed_by_reader')is False and value.get('training_repeated')is False and value.get('original_g00_repeated')is False and
+        value.get('complete_original_runtime_attestation')is False and value.get('original_runtime_uncertainty_preserved')is True,'catalog_scope')
+    rows=value['cases'];need(len(rows)==260 and [r['case_id']for r in rows]==expected,'exact260_cases')
+    groups=value['groups'];need(len(groups)==25 and [g['group_ordinal']for g in groups]==list(range(1,26))and
+        all(g['all_owned_jobs_closed']is True and g['cases']==expected[g['group_ordinal']*10:(g['group_ordinal']+1)*10]for g in groups),'exact25_new_closed_groups')
+    for row in rows:
+        need(row['span_ms']==span(row['case_id'])and row['complete_numeric_observations']is True and
+            all(type(row.get(k))is bool for k in('classifier_accepted_before_test','diagnostic_evaluation','source_training_complete','source_training_native_execution_verified'))and
+            row['diagnostic_evaluation']is(not row['classifier_accepted_before_test']),'outcome_types')
+        need(row['training_parent_provenance']in('direct_training_v1','physical_reconstruction_v1','retained_training_payload_v1'),'known_training_provenance')
+        counts(row['independent_counts'])
+        need(type(row['actual_windows'])is int and row['actual_windows']in(283,300,317)and type(row['actual_samples'])is int and
+            row['actual_samples']==row['actual_windows']*30001,'all_window_samples')
+        calibration=row['calibration'];need(type(calibration.get('confirmed'))is bool and type(calibration.get('threshold'))in(int,float)and
+            math.isfinite(calibration['threshold'])and calibration['threshold']>0,'calibration_types')
+        need(row['classifier_accepted_before_test']is(row['source_training_complete']and row['source_training_native_execution_verified']and calibration['confirmed']),'no_classifier_promotion')
+        historical=row['historical_counts'];need(all(type(historical.get(k))is int and historical[k]>=0 for k in('TP','FN','FP','TN'))and sum(historical[k]for k in('TP','FN','FP','TN'))==8,'historical_counts')
+        if row['case_id']in old:
+            need(row['evidence_kind']=='retained_composite'and row['original_root_commit']==ORIGINAL and row['continuation_root_commit']==TAIL and
+                row['original_native_execution_verified']is False and row['composite_native_execution_verified']is False and
+                row['new_tail_native_execution_verified']is True and row['original_runtime_uncertainty_preserved']is True and
+                row['classifier_accepted_before_test']is False and row['actual_windows']==283 and row['calibration']['confirmed']is False and
+                row['calibration']['state']=='NoMeasuredGap'and row['quantities']['original_windows']+row['quantities']['new_windows']==283,'retained_unknown_not_promoted')
+        else:need(row['evidence_kind']=='direct_main'and row['compiled_root_commit']==MAIN and row['original_native_execution_verified']is True and
+            type(row['group_ordinal'])is int and row['group_ordinal']==expected.index(row['case_id'])//10 and
+            row['execution_node']==groups[row['group_ordinal']-1]['execution_node']and row['execution_node']in('AQUA3060','MINIPC','RYZEN7-5825U'),'direct_runtime_scope')
+    need(sum(r['quantities']['original_windows']for r in rows if r['evidence_kind']=='retained_composite')==2283 and
+        sum(r['quantities']['new_windows']for r in rows if r['evidence_kind']=='retained_composite')==547,'retained2283_plus547')
+
+def prerequisites(control=CTL):
+    paths=[control/'peer-main-queue236-authority-n15-01/result.json',control/'qualified-science235-retained-first-owner-01/result.json']
+    queue,retained=[read(p)for p in paths]
+    need(queue.get('kind')=='axone_peer_main_dynamic_queue'and queue.get('finished')is True and queue.get('complete')is True and
+        queue.get('compiled_root_commit')==MAIN and len(queue['groups'])==25 and all(r['phase']=='complete'for r in queue['groups']),'full_main_queue_not_closed')
+    need(retained.get('kind')=='axone_retained_main_group_owner'and retained.get('finished')is True and retained.get('complete')is True and
+        retained.get('all_owned_worker_jobs_closed')is True and len(retained['cases'])==10 and all(r['native_checks_passed']is True and r['reader_complete']is True and natural(r['reader_owned_job'])for r in retained['cases']),'all_ten_tail_readers_not_closed')
+    return queue,retained,paths
+
+def collect(data,adapter,control=CTL):
+    """Full archive inventories once; existing independent numerical readers remain authoritative."""
+    queue,retained,control_paths=prerequisites(control);data=Path(data).resolve(strict=True);adapter.root_identity(data,ARCHIVE)
+    before=[record(p)for p in control_paths];source=SDKS/MAIN[:8];tail_source=SDKS/TAIL[:8]
+    original_plan=read(source/(BASE+'P6/main-matrix-26x10-v1/plan.json'));expected=[case for g in original_plan['groups']for case in g['condition_ids']]
+    need(expected==universe(),'actual_original_plan')
+    rows=[];groups=[]
+    for group in sorted(queue['groups'],key=lambda r:r['group_ordinal']):
+        ordinal=group['group_ordinal'];final_path=Path(group['finalizer']['path']);need(record(final_path)=={k:group['finalizer'][k]for k in('bytes','sha256')},'finalizer_record')
+        final=read(final_path);need(final['finished']is True and final['complete']is True and final['all_owned_native_jobs_closed']is True and
+            natural(group['finalizer_owned_job'])and [r['case_id']for r in final['cases']]==original_plan['groups'][ordinal]['condition_ids'],'actual_closed_group')
+        groups.append(dict(group_ordinal=ordinal,execution_node=group['execution_node'],cases=[r['case_id']for r in final['cases']],all_owned_jobs_closed=True,
+            finalizer=dict(path=str(final_path),**record(final_path))))
+        for case in final['cases']:
+            need(all(case[k]is True for k in('native_accounted','transport_audit_complete','reader_complete','native_checks_passed'))and natural(case['reader_owned_job']),'actual_completed_case')
+            refs={}
+            for key,role in [('native_pointer','accepted_native'),('analysis_pointer','analysis')]:
+                path=member(data,case[key]['archive_relative']);need(record(path)=={k:case[key][k]for k in('bytes','sha256')},'pinned_case_pointer_changed')
+                refs[key]=pointer_ref(data,path);proof=pointer(data,refs[key],adapter,role)
+                if key=='analysis_pointer':analysis=read(member(data,proof['attempt_relative'])/'result.json')
+                else:
+                    native_proof=proof
+                    native_folder=member(data,proof['attempt_relative']);actual=read(native_folder/'result.json');runtime=read(native_folder/'runtime.json')
+                    need(actual['compiled_root_commit']==MAIN and actual['execution_node']==group['execution_node']and
+                        runtime['source_closure']['root']['head']==MAIN and actual['selected_test_id']=='P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'+case['case_id'],'direct_actual_compiled_recorder')
+            audit=Path(case['transport_audit']['path']);need(record(audit)=={k:case['transport_audit'][k]for k in('bytes','sha256')}and read(audit)['complete']is True,'actual_transport_audit')
+            refs['transport_audit']=dict(path=str(audit),**record(audit));refs.update(study_references(data,native_proof,case['case_id']))
+            rows.append(direct_row(case['case_id'],analysis,refs,ordinal,group['execution_node']))
+    index=read(tail_source/(BASE+'P6/retained-main-continuation-v1/index.json'));declarations={Path(r['workspace_path']).stem:r for r in index['configurations']}
+    for case in retained['cases']:
+        name=case['case_id'];condition=source_document(tail_source,declarations[name]);original=source_document(tail_source,condition['original_configuration_record']);refs={}
+        for key,path,role in [('original_native_pointer',member(data,condition['original_native_pointer']['archive_relative']),'original_failed_native'),
+            ('partial_analysis_pointer',member(data,condition['partial_analysis_pointer']['archive_relative']),'analysis'),
+            ('tail_native_pointer',Path(case['native_pointer']),'accepted_native'),('tail_analysis_pointer',Path(case['analysis_pointer']),'analysis')]:
+            refs[key]=pointer_ref(data,path);proof=pointer(data,refs[key],adapter,role)
+            if key=='original_native_pointer':original_proof=proof
+            if key=='partial_analysis_pointer':partial=read(member(data,proof['attempt_relative'])/'result.json')
+            if key=='tail_analysis_pointer':tail=read(member(data,proof['attempt_relative'])/'result.json')
+            if key=='tail_native_pointer':
+                actual=read(member(data,proof['attempt_relative'])/'result.json')
+                need(actual['kind']=='axone_retained_main_native_result'and actual['compiled_root_commit']==TAIL and actual['case_id']==name and
+                    actual['training_executed']is False and actual['calibration_executed']is False,'tail_actual_compiled_recorder')
+        need(partial['native_pointer_sha256']==refs['original_native_pointer']['sha256']and tail['source_commit']==TAIL and
+            tail['native_pointer']['sha256']==refs['tail_native_pointer']['sha256']and tail['original_native_pointer']['sha256']==refs['original_native_pointer']['sha256']and
+            tail['partial_pointer']['sha256']==refs['partial_analysis_pointer']['sha256'],'retained_readers_bound_to_the_same_three_parents')
+        refs.update(post_cal_archive=condition['post_cal_archive'],pre_test_lock=condition['pre_test_lock'],original_configuration_record=condition['original_configuration_record'],corpus_record=condition['corpus_record'])
+        for key in('post_cal_archive','pre_test_lock'):artifact_member(data,original_proof,refs[key])
+        rows.append(retained_row(condition,original,partial,tail,refs))
+    need(before==[record(p)for p in control_paths],'closed_controls_changed')
+    value=dict(kind=KIND,schema_version=1,analysis_complete=True,evaluation_matrix_complete=True,models_executed_by_reader=False,
+        training_repeated=False,original_g00_repeated=False,complete_original_runtime_attestation=False,original_runtime_uncertainty_preserved=True,
+        cases=sorted(rows,key=lambda r:r['case_id']),groups=groups,control_records=[dict(path=str(p),**r)for p,r in zip(control_paths,before)])
+    inventory(value,expected);return value
+
+def handoff(data,specification,output_adapter,input_adapter):
+    """Recheck compact immutable references; P7 must fully verify its selected parent."""
+    need(specification.get('kind')=='axone_distributed_main_completion_reference'and specification.get('complete_original_runtime_attestation')is False,'typed_handoff_reference')
+    proof=pointer(data,specification['pointer'],output_adapter,'analysis');value=read(member(data,proof['attempt_relative'])/'result.json');inventory(value)
+    need(value['reader_producer_root']==specification['reader_producer_root']and
+        re.fullmatch('[0-9a-f]{40}',value['reader_producer_root'])and
+        Path(input_adapter.__file__).resolve(strict=True)==Path(value['input_archive_adapter']['path']).resolve(strict=True)and
+        record(Path(value['input_archive_adapter']['path']))=={k:value['input_archive_adapter'][k]for k in('bytes','sha256')},'handoff_published_reader_or_input_adapter')
+    git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    published=subprocess.check_output([git,'-c','gc.auto=0','-c','maintenance.auto=false','-C',r'C:\Projects\nmsdk-axone-timelearner',
+        'show',value['reader_producer_root']+':Scripts/StructTrain/AxoneTimeLearner/distributed_main_completion.py'],creationflags=0x08000000)
+    need(sha(published)==value['reader_canonical_lf_sha256'],'published_catalog_reader')
+    for control in value['control_records']:
+        path=Path(control['path']);need(path.resolve(strict=True).is_relative_to(CTL)and record(path)=={k:control[k]for k in('bytes','sha256')},'closed_control_changed')
+    for row in value['cases']:
+        kinds=[('native_pointer','accepted_native'),('analysis_pointer','analysis')]if row['evidence_kind']=='direct_main'else[
+            ('original_native_pointer','original_failed_native'),('partial_analysis_pointer','analysis'),('tail_native_pointer','accepted_native'),('tail_analysis_pointer','analysis')]
+        for key,role in kinds:pointer(data,row['references'][key],input_adapter,role,full=False)
+    return dict(matrix_pointer=specification['pointer'],manifest_sha256=proof['manifest']['sha256'],cases=260,direct_native_cases=250,
+        retained_composite_cases=10,complete_original_runtime_attestation=False,original_runtime_uncertainty_preserved=True,
+        control_records=value['control_records'],selected_parent_still_requires_full_archive_verification=True,training_repeated=False)
