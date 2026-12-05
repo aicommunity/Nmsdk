@@ -1,0 +1,86 @@
+{
+  "kind": "axone_full_main_p6_publication_acceptance",
+  "schema_version": 1,
+  "source_root_commit": "65eecce87c4d5c05554723ed060e53f581ebc362",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "training_repeated": false,
+  "jobs": [
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-a06db429-65f5-49ec-9c22-28ec8013c07e",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134409220583989043",
+        "exit_filetime": "134409220592802913",
+        "kernel_time_100ns": "2031250",
+        "user_time_100ns": "1250000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 0.926677200011909
+    },
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-6b5bfbc5-97d8-4426-8311-cb5ffe750c83",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134409220593338881",
+        "exit_filetime": "134409220602150702",
+        "kernel_time_100ns": "1875000",
+        "user_time_100ns": "1406250"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 0.9382337999995798
+    }
+  ],
+  "generated_files": 263,
+  "bound_conditions": 260,
+  "parent_provenance_counts": {
+    "direct_training_v1": 248,
+    "retained_training_payload_v1": 2,
+    "physical_reconstruction_v1": 10
+  },
+  "all_files_byte_equal_on_regeneration": true,
+  "scientific_protocol_unchanged": true,
+  "cpp_and_library_sources_unchanged": true,
+  "publication_result": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-publication-203-01\\release-result.json",
+    "bytes": 71869,
+    "sha256": "68ebb27effabf1719d5df8c707a1ecadbf114d343c054dbef81a71172b458753"
+  },
+  "original_binding_controller": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p6-full-binding-202-01\\result.json",
+    "bytes": 2865,
+    "sha256": "885fd4536865fdb8a34650a17fb7542abe5e19685693ecb52143cd10e3b01d88"
+  },
+  "matrix_shutdown_guards": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-shutdown-203-source-01\\result.json",
+    "bytes": 1320,
+    "sha256": "dc1792a15e6943e1c1dea728058f5ba8dfa32c155ad62f36a37aba0cf6d3e0fc"
+  }
+}

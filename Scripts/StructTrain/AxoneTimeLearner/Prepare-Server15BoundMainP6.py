@@ -13,6 +13,8 @@ BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 PROTOCOL=BASE+'protocols/P6-main-axone-evaluation-v3.json'
 INDEX=BASE+'P6/main-axone-evaluation-index.json'
 REQUEST=BASE+'P6/main-all-parent-binding-v1/request.json'
+ADMISSION_SOURCE=BASE+'protocols/P6-main-axone-evaluation-admission-v5.json'
+BOUND_ADMISSION=BASE+'protocols/P6-main-bound-admission-v1.json'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 EXTRA=[SCRIPTS+n for n in ('Run-Server15MainEvaluationMatrix.py','Run-Server15MainEvaluationBatch.py',
     'main_evaluation_matrix.py','main_evaluation_shutdown.py','test_main_evaluation_shutdown.py',
@@ -48,6 +50,12 @@ def prepare(objects,commit,binding,output):
         return subprocess.check_output([GIT,'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(repo),*args],
             input=payload,creationflags=0x08000000)
     modules={name:git(objects,'ls-tree',commit,name).decode().split()[2]for name in ('Bin','Libraries/Nmsdk-PulseLib','Rdk')}
+    admission=json.loads(git(objects/'Bin','show',modules['Bin']+':'+ADMISSION_SOURCE[len('Bin/'):]))
+    need(admission.get('kind')=='axone_main_evaluation_admission_v5_contract'and
+        admission.get('protocol_id')=='P6-main-axone-evaluation-admission-v10'and
+        len(admission.get('expected_test_ids',[]))==25,'full_25_case_admission_template')
+    admission_names={r['workspace_path']for r in admission['source_records']}
+    need(PROTOCOL not in admission_names and BOUND_ADMISSION not in admission_names,'acyclic_admission_records')
     physical_changes=git(objects,'diff','--name-only',state['root_commit'],commit,'--','Tests','Libraries','Rdk').strip()
     need(not physical_changes,'cpp_and_library_sources_unchanged')
     generated=binding/'generated';index=read(generated/INDEX);old=read(generated/PROTOCOL)
@@ -68,11 +76,11 @@ def prepare(objects,commit,binding,output):
         'all_three_provenance_kinds')
     projected={name:(generated/name).read_bytes().replace(b'\r\n',b'\n')for name in paths if name!=PROTOCOL}
     projected[REQUEST]=encoded(request)
-    names={r['workspace_path']for r in old['source_records']}|set(EXTRA)|{REQUEST}
+    names={r['workspace_path']for r in old['source_records']}|set(EXTRA)|{REQUEST,BOUND_ADMISSION}
     need(PROTOCOL not in names and all(not n.startswith(('/', '\\'))and '..'not in n.split('/')for n in names),
         'nonrecursive_relative_source_records')
     contents=dict(projected);groups={}
-    for name in sorted(names-set(contents)):
+    for name in sorted((names|admission_names)-set(contents)-{BOUND_ADMISSION}):
         repo,head,relative=objects,commit,name
         for prefix,revision in modules.items():
             if name.startswith(prefix+'/'):repo,head,relative=objects/prefix,revision,name[len(prefix)+1:];break
@@ -85,6 +93,12 @@ def prepare(objects,commit,binding,output):
             size=int(header[2]);payload=raw[end+1:end+1+size];offset=end+size+2
             need(len(payload)==size and raw[offset-1:offset]==b'\n','source_batch_truncated')
             contents[name]=payload.replace(b'\r\n',b'\n')
+    fresh_admission=deepcopy(admission)
+    fresh_admission['source_records']=[dict(workspace_path=name,canonical_lf_bytes=len(contents[name]),
+        canonical_lf_sha256=sha(contents[name]))for name in sorted(admission_names)]
+    need({k:v for k,v in fresh_admission.items()if k!='source_records'}==
+        {k:v for k,v in admission.items()if k!='source_records'},'admission_tests_and_criteria_unchanged')
+    projected[BOUND_ADMISSION]=encoded(fresh_admission);contents[BOUND_ADMISSION]=projected[BOUND_ADMISSION]
     new=deepcopy(old)
     new['source_records']=[dict(workspace_path=name,canonical_lf_bytes=len(contents[name]),
         canonical_lf_sha256=sha(contents[name]))for name in sorted(names)]
