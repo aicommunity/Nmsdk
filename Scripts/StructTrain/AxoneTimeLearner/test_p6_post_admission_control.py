@@ -88,5 +88,24 @@ class PostAdmission(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'natural_owned_job'):
             self.p.admission_ready(controller,job,self.p.ADMISSION_PRODUCER)
 
+    def prestart(self):
+        value=json.loads(Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Experiments\native-group-control-3b311fbe-execution-01\result.json').read_bytes())
+        path=self.p.DATA/'Experiments/native-group-control-3b311fbe-execution-01';path.mkdir(parents=True)
+        (path/'result.json').write_text(json.dumps(value));return path,value
+
+    def test_actual_prestart_disk_refusal_allows_only_a_fresh_second_execution(self):
+        self.prestart();self.assertIsNone(self.p.prestart_second_execution(self.p.DATA))
+
+    def test_started_native_cannot_be_repeated_under_second_execution(self):
+        self.prestart();path=self.p.DATA/'NativeChecks/ngc-3b311fbe-s0-01';path.mkdir(parents=True)
+        with self.assertRaisesRegex(RuntimeError,'no_prior_control_native'):
+            self.p.prestart_second_execution(self.p.DATA)
+
+    def test_another_failure_or_extra_control_output_is_not_prestart(self):
+        path,value=self.prestart();(path/'other.json').write_text('{}')
+        with self.assertRaisesRegex(RuntimeError,'finite_prestart_disk'):self.p.prestart_second_execution(self.p.DATA)
+        (path/'other.json').unlink();value['error']='different failure';(path/'result.json').write_text(json.dumps(value))
+        with self.assertRaisesRegex(RuntimeError,'finite_prestart_disk'):self.p.prestart_second_execution(self.p.DATA)
+
 
 if __name__=='__main__':unittest.main()

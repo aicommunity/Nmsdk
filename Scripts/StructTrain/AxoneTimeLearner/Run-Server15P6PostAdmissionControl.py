@@ -57,11 +57,26 @@ def admission_ready(controller=None,owned_job=None,producer=ADMISSION_PRODUCER):
     return not (DATA/'Locks/native-worker.lock.group-active.json').exists()
 
 
+def prestart_second_execution(data):
+    prior=data/'Experiments/native-group-control-3b311fbe-execution-01'
+    value=read(prior/'result.json')
+    need({p.name for p in prior.iterdir()}=={'result.json'} and
+        value.get('kind')=='axone_native_group_control_execution' and value.get('root_commit')==ROOT and
+        value.get('analysis_complete') is False and value.get('native_controls_complete') is False and value.get('cases')=={} and
+        value.get('error','').endswith('RuntimeError: native_control_aggregate_disk_preflight\n'),
+        'finite_prestart_disk_refusal_required')
+    for suffix in ['s0',*['p'+str(i)for i in range(10)]]:
+        name='ngc-3b311fbe-'+suffix+'-01'
+        need(not (data/'NativeChecks'/name).exists() and not (data/'Seals'/name).exists() and
+            not (data/'Runtime'/('ngc-3b311fbe-'+suffix)).exists(),'no_prior_control_native_or_runtime_allowed')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--producer-root',required=True)
     p.add_argument('--admission-controller',type=Path);p.add_argument('--admission-owned-job',type=Path)
-    p.add_argument('--admission-producer-root');a=p.parse_args()
+    p.add_argument('--admission-producer-root');p.add_argument('--runtime',type=Path)
+    p.add_argument('--execution-number',type=int,choices=(1,2),default=1);a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     need(re.fullmatch('[0-9a-f]{40}',a.producer_root),'exact_published_producer')
     supplied=[a.admission_controller,a.admission_owned_job,a.admission_producer_root]
@@ -90,16 +105,26 @@ def main():
         seal=binder.h.load('post_p6_admission_archive',sdk/binder.SCRIPTS/'Seal-Server15Attempt.py')
         admission=DATA/'Seals/p6-main-admission-3b311fbe-01/pointer.archive.json'
         binder.declaration_admission(prototype,prototype,PROTOTYPE,DATA,admission,seal,generator)
-        control=DATA/'Experiments/native-group-control-3b311fbe-execution-01'
+        if a.execution_number==2:prestart_second_execution(DATA)
+        control=DATA/'Experiments'/f'native-group-control-3b311fbe-execution-{a.execution_number:02}'
         analysis=DATA/'Experiments/native-group-control-3b311fbe-analysis-01'
         need(not control.exists() and not analysis.exists(),'existing_control_must_not_be_replayed')
-        runtime=DATA/'Runtime/3b311fbe-release-01';cache=Path(r'C:\Projects\nmsdk-axone-builds\3b311fbe-release-01\CMakeCache.txt')
+        runtime=DATA/'Runtime/3b311fbe-release-01'
+        if a.runtime is not None:
+            from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
+            selected=a.runtime.resolve(strict=True)
+            need(selected.is_relative_to(DATA/'Runtime') and selected!=runtime,'separate_runtime_projection_required')
+            original=inventory(runtime)
+            expected={k:v for k,v in original.items()if not (k.startswith('Lib.CMake/') and k.lower().endswith('.lib'))}
+            need(len(expected)<len(original) and inventory(selected)==expected,'exact_runtime_projection_required')
+            runtime=selected
+        cache=Path(r'C:\Projects\nmsdk-axone-builds\3b311fbe-release-01\CMakeCache.txt')
         args=['--source-root',str(sdk),'--runtime',str(runtime),'--cache',str(cache),
             '--data-root',str(DATA),'--output',str(control),'--root-commit',ROOT,
             '--plan-workspace-path',binder.BASE+'P5/native-group-ten-control-v1/plan.json']
         state['phase']='serial_plus_ten_native_controls';save()
         with OwnedWorker(python=sys.executable,entry=sdk/binder.SCRIPTS/'Run-Server15NativeGroupControl.py',
-            arguments=args,output=DATA/'Reviews/p6-control-3b311fbe-native-01',memory_bytes=14*1024**3,
+            arguments=args,output=DATA/'Reviews'/f'p6-control-3b311fbe-native-{a.execution_number:02}',memory_bytes=14*1024**3,
             maximum_processes=64,maximum_wall_seconds=86400) as w:job=w.wait()
         state['native_control_job']=job;save();natural(job)
         verdict=read(control/'result.json')
@@ -115,7 +140,7 @@ def main():
         args=['--data-root',str(DATA),'--execution-pointer',str(execution),'--archive-adapter',str(adapter),
             '--archive-adapter-sha256',binder.h.sha(adapter.read_bytes()),'--output',str(analysis)]
         with OwnedWorker(python=sys.executable,entry=sdk/binder.SCRIPTS/'Analyze-Server15NativeGroupControl.py',
-            arguments=args,output=DATA/'Reviews/p6-control-3b311fbe-reader-01',memory_bytes=4*1024**3,
+            arguments=args,output=DATA/'Reviews'/f'p6-control-3b311fbe-reader-{a.execution_number:02}',memory_bytes=4*1024**3,
             maximum_processes=16,maximum_wall_seconds=15000) as w:job=w.wait()
         state['independent_reader_job']=job;save();natural(job)
         verdict=read(analysis/'result.json')
