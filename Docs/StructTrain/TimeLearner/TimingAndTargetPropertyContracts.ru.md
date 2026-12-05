@@ -1,5 +1,12 @@
 # Семантика исходных свойств: цель, структура и время
 
+Текущая сверка29 записей по PulseLib70198e9 и Rdk33e9b66:
+[setters, владельцы, defaults, прямые и общие потребители](TimingTargetPropertyCurrentReconciliation-20261205.json).
+Зафиксированы native retarget с инвалидированием, guarded Delay,
+индивидуальные Rs/bank readback и различия requested gap/actual gap/первого
+onset. Реальные A1–A6/L2–L7 проверки зачитываются по своим assertions;
+ниже сохранены исходный обзор и прежние ограничения его охвата.
+
 Уточнение09.11 для timing/peak policy по Pulsef7/Rdkd6:
 [ControlPeakPropertyReconciliation](ControlPeakPropertyReconciliation-20261109.ru.md).
 Это source-сверка выбранных полей; прежние runtime evidence не повышены.

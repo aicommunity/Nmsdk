@@ -1,0 +1,1163 @@
+{
+  "kind": "timelearner_configured_and_inherited_current_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T11:57:59.056787+00:00",
+  "pulse_commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+  "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "configured_own_properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ControllerVersion",
+      "type": "int",
+      "flags": "ptPubParameter",
+      "declaration_line": 58,
+      "registration_line": 2449,
+      "registered_name": "ControllerVersion",
+      "setter": "SetControllerVersion",
+      "setter_line": 2623,
+      "setter_source_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "default_mentions": [
+        {
+          "line": 3846,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ControllerConfiguration",
+      "type": "std::string",
+      "flags": "ptPubParameter",
+      "declaration_line": 59,
+      "registration_line": 2450,
+      "registered_name": "ControllerConfiguration",
+      "setter": "SetControllerConfiguration",
+      "setter_line": 2629,
+      "setter_source_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "default_mentions": [
+        {
+          "line": 3846,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ConfiguredModelInitialized",
+      "type": "bool",
+      "flags": "ptPubParameter | ptPubState",
+      "declaration_line": 60,
+      "registration_line": 2451,
+      "registered_name": "ConfiguredModelInitialized",
+      "setter": null,
+      "setter_line": null,
+      "setter_source_sha256": null,
+      "default_mentions": [
+        {
+          "line": 3846,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ControllerVersion",
+      "type": "int",
+      "flags": "ptPubParameter",
+      "declaration_line": 58,
+      "registration_line": 3173,
+      "registered_name": "ControllerVersion",
+      "setter": "SetControllerVersion",
+      "setter_line": 3360,
+      "setter_source_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ControllerConfiguration",
+      "type": "std::string",
+      "flags": "ptPubParameter",
+      "declaration_line": 59,
+      "registration_line": 3174,
+      "registered_name": "ControllerConfiguration",
+      "setter": "SetControllerConfiguration",
+      "setter_line": 3366,
+      "setter_source_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ConfiguredModelInitialized",
+      "type": "bool",
+      "flags": "ptPubParameter | ptPubState",
+      "declaration_line": 60,
+      "registration_line": 3175,
+      "registered_name": "ConfiguredModelInitialized",
+      "setter": null,
+      "setter_line": null,
+      "setter_source_sha256": null,
+      "default_mentions": [
+        {
+          "line": 4556,
+          "source": "ControllerVersion.SetDataDirect(1);ControllerConfiguration.SetDataDirect(\"\");ConfiguredModelInitialized.SetDataDirect(false);"
+        }
+      ]
+    }
+  ],
+  "configured_selected_method_continuity": [
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetControllerVersion",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "current_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetControllerConfiguration",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "current_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetDelay",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d",
+      "current_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "ABuild",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "9323f570c1c8a354cb27f0fccdb286905a899431f017b39c8df10dd2e1e51944",
+      "current_sha256": "2948bdf5c96fb7d292bc94b58fe344c14cb4057dea6c336eb637d12456d195fb",
+      "unchanged": false,
+      "native_configured_prefix_unchanged": true,
+      "reviewed_delta": [
+        "--- \n",
+        "+++ \n",
+        "@@ -32,4 +32,5 @@\n",
+        "   return true;",
+        "  }",
+        "+ const bool retry_legacy_lifecycle = TimeLearner::NativeLearnerLifecycle::HasLegacyLifecycleFailure(*this);",
+        "  bool res(true);",
+        "  CapApplyPending = true;",
+        "@@ -38,12 +39,18 @@\n",
+        "   res = BuildStructure();",
+        "   if(!res)",
+        "-   return false;",
+        "+  {",
+        "+   TrainingPhase.SetDataDirect(kPhaseFailed);",
+        "+   return TimeLearner::NativeLearnerLifecycle::RecordLegacyLifecycleFailure(*this,\"legacy_lifecycle_build_structure_failed\");",
+        "+  }",
+        "  }",
+        "  TimeLearner::InitializeLegacyReadouts(*this,NativeEditFailure);",
+        "- if(!NativeEditFailure.empty())return true;",
+        "+ if(!NativeEditFailure.empty() && !TimeLearner::NativeLearnerLifecycle::HasLegacyLifecycleFailure(*this))return true;",
+        "  if(IsParametricNormalization())",
+        "  {",
+        "   if(Neuron && !UpdateResistanceBoundsFromMembranes())",
+        "-   return false;",
+        "+  {",
+        "+   TrainingPhase.SetDataDirect(kPhaseFailed);",
+        "+   return TimeLearner::NativeLearnerLifecycle::RecordLegacyLifecycleFailure(*this,\"legacy_lifecycle_build_bounds_failed\");",
+        "+  }",
+        "  }",
+        "  else",
+        "@@ -64,4 +71,5 @@\n",
+        "     && Dataset)",
+        "   Dataset->StateGeneration = 0;",
+        "+ if(retry_legacy_lifecycle){NativeEditFailure.clear();NativeTrainingControl.ResetControl();}",
+        "  return true;",
+        " }"
+      ],
+      "delta_scope": "Legacy-only typed failure latch/retry after native early branches. Accepted latest20 actual lifecycle cases; configured native construction prefix unchanged."
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetControllerVersion",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "current_sha256": "7616431e11a3f7f76b117ddfd275586569916a3f937171dd525ead5193c533ce",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetControllerConfiguration",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "current_sha256": "687c6bc0c9f6ec8ce9d6ad265c5f2daab8063f2b9f73cced79204587fa0eadbc",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetDelay",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d",
+      "current_sha256": "f398892c44e479b702a4feb8495cf17cabd93aa10bd8d54ab52bc6ee3004973d",
+      "unchanged": true
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "ABuild",
+      "before": "aff4a110f98ed760cedb5aa772f797137981eb60",
+      "current": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "before_sha256": "3f3ce7d4b80e92447b426d548baf284834924ad7bc8a2cb7a54c8172b338785a",
+      "current_sha256": "acc6d4293c1b89cddf21a6325a0357623c9fe46c1bc26a6026ead6cd641b8553",
+      "unchanged": false,
+      "native_configured_prefix_unchanged": true,
+      "reviewed_delta": [
+        "--- \n",
+        "+++ \n",
+        "@@ -32,4 +32,5 @@\n",
+        "   return true;",
+        "  }",
+        "+ const bool retry_legacy_lifecycle = TimeLearner::NativeLearnerLifecycle::HasLegacyLifecycleFailure(*this);",
+        "  bool res(true);",
+        "  CapApplyPending = true;",
+        "@@ -40,9 +41,10 @@\n",
+        "   {",
+        "    AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_structure_failed\");",
+        "-   return false;",
+        "+   TrainingPhase.SetDataDirect(kPhaseFailed);",
+        "+   return TimeLearner::NativeLearnerLifecycle::RecordLegacyLifecycleFailure(*this,\"legacy_lifecycle_build_structure_failed\");",
+        "   }",
+        "  }",
+        "  TimeLearner::InitializeLegacyReadouts(*this,NativeEditFailure);",
+        "- if(!NativeEditFailure.empty())return true;",
+        "+ if(!NativeEditFailure.empty() && !TimeLearner::NativeLearnerLifecycle::HasLegacyLifecycleFailure(*this))return true;",
+        "  if(IsParametricNormalization())",
+        "  {",
+        "@@ -50,5 +52,6 @@\n",
+        "   {",
+        "    AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_bounds_failed\");",
+        "-   return false;",
+        "+   TrainingPhase.SetDataDirect(kPhaseFailed);",
+        "+   return TimeLearner::NativeLearnerLifecycle::RecordLegacyLifecycleFailure(*this,\"legacy_lifecycle_build_bounds_failed\");",
+        "   }",
+        "  }",
+        "@@ -70,4 +73,5 @@\n",
+        "   Dataset->StateGeneration = 0;",
+        "  AppendTrainingIterationAudit(DendriteLength.GetData(), \"build_complete\");",
+        "+ if(retry_legacy_lifecycle){NativeEditFailure.clear();NativeTrainingControl.ResetControl();}",
+        "  return true;",
+        " }"
+      ],
+      "delta_scope": "Legacy-only typed failure latch/retry after native early branches. Accepted latest20 actual lifecycle cases; configured native construction prefix unchanged."
+    }
+  ],
+  "configured_contract": {
+    "file": "ConfiguredPropertyContracts.ru.md",
+    "bytes": 13255,
+    "sha256": "c9a7f729fff2f0f0ab097c433ed4aea390d083c4017869b94577c266d9afdb42"
+  },
+  "prior_configured_review": {
+    "file": "ConfiguredPropertyReview-20261203.json",
+    "bytes": 23667,
+    "sha256": "4c047b5c78641413209cd559b5e15b8522968845c8c20091778634978290e7b8"
+  },
+  "configured_interpretation": [
+    "ControllerVersion, cold codec schema and model schema are distinct version axes",
+    "Active Train rejects ControllerConfiguration assignments; accepted same-value assignment still sets Ready=false",
+    "ConfiguredModelInitialized is a persisted ownership marker, not training convergence evidence",
+    "Declared C search and typed target invalidation supersede old blanket unsupported statements; accepted cold declaration remains immutable",
+    "Legacy Delay uses incoming candidate and preserves connected/external ownership; fixed defect not reopened"
+  ],
+  "inherited_catalog": {
+    "kind": "timelearner_inherited_property_source_catalog",
+    "schema_version": 1,
+    "producer_sha256": "ecf46b62e6286b125a58217d8ba4205c216b36cea36da2d84a337596003a9370",
+    "helper_sha256": "e7444b3a4381cb8c8fc787fd6da5fd1529e08dc1138b5442be0e44fb85d6f4ea",
+    "pulse_commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+    "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+    "sources": [
+      {
+        "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+        "path": "Core/NNeuronTimeLearner.h",
+        "blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+        "sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1"
+      },
+      {
+        "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+        "path": "Core/NNeuronTimeLearnerBranch.h",
+        "blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+        "sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UNet.h",
+        "blob": "7a39aac0999817dbd83643e2ccf5fd9e894cea6a",
+        "sha256": "a762f15b1d90a0798892e100f9bac26b4e1ca7494910f4747c67b99c16b22542"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UItem.h",
+        "blob": "64cc16faf310168fa5c853d221c1d12bb222b090",
+        "sha256": "72860eb6bb5cccb08908ad0053005fc18263452c2a4234b9b8d4c92d834ef0d4"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UConnector.h",
+        "blob": "f15b8408772fe267c6881389853f12c9947ced47",
+        "sha256": "6feb12078b7ff4b4ba8a0e6302f75e4e81f4480ed5f3687209246a970b1fa659"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UContainer.h",
+        "blob": "711866f3c3652d27c93cd8cfb4666f2fc176226a",
+        "sha256": "007ec624e8c38e2005d27143d5f07cc10e8840ac661d37a5ff60217e913d769b"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UComponent.h",
+        "blob": "92d786aaf7f7dec4629744d24b69cd9fec9ed03c",
+        "sha256": "af82ed97b1c35d17aace887e9c5979299f41efbbb897afaa6894d06d0f366e2a"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UModule.h",
+        "blob": "9c9df7f626fef1bf27d2bc2a94f68366c184a13c",
+        "sha256": "39fb703eb6a1d784e56b0e580702822d0834b756835978c5e303080219443e7d"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UContainer.cpp",
+        "blob": "e6fa34097a000820d624ea97cff7200ea43b81e7",
+        "sha256": "aed1b5e1781edfba942c16b846ae3c711b9bb116a7d3c15b48042dca8c1c8c8f"
+      },
+      {
+        "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "path": "Core/Engine/UTime.h",
+        "blob": "75d62b104ebf40ec68f722719cf859f30668b4c0",
+        "sha256": "f3af3e1779633e962b5ca0384768bb7b902fe21afc4d7bfcff659bc1d717f96d"
+      }
+    ],
+    "hierarchy": [
+      {
+        "class": "NNeuronTimeLearner",
+        "parent": "UNet",
+        "line": 49
+      },
+      {
+        "class": "NNeuronTimeLearnerBranch",
+        "parent": "UNet",
+        "line": 49
+      },
+      {
+        "class": "UNet",
+        "parent": "UItem",
+        "line": 28
+      },
+      {
+        "class": "UItem",
+        "parent": "UConnector",
+        "line": 22
+      },
+      {
+        "class": "UConnector",
+        "parent": "UContainer",
+        "line": 154
+      },
+      {
+        "class": "UContainer",
+        "parent": "UComponent",
+        "line": 88
+      },
+      {
+        "class": "UComponent",
+        "parent": "UModule",
+        "line": 169
+      },
+      {
+        "class": "UModule",
+        "parent": null,
+        "line": 47
+      }
+    ],
+    "shared_records": [
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "Name",
+        "type": "NameT",
+        "flags": "ptSysParameter",
+        "setter": "SetName",
+        "declaration_line": 125,
+        "lifecycle_source_mentions": {
+          "constructor": [],
+          "Default": [
+            {
+              "line": 2027,
+              "source": "NameT name=Name;"
+            },
+            {
+              "line": 2030,
+              "source": "SetName(name);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetName",
+            "line": 656,
+            "body_sha256": "a7e0d5b26a56114d52967702dec08fdf43bc1b325cfbfc2d8c67239f98d6d639"
+          },
+          {
+            "method": "GetFullName",
+            "line": 680,
+            "body_sha256": "d047c9be4ab4c30f2252aab0fefa50be373294d98fe2042e2b4c9fe9bd4335da"
+          },
+          {
+            "method": "GetFullName",
+            "line": 695,
+            "body_sha256": "55e26405f38b5de5b88d2686d615c9e20ad0ecfd4febca88a38425ea1645296d"
+          },
+          {
+            "method": "Copy",
+            "line": 1062,
+            "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "Id",
+        "type": "UId",
+        "flags": "ptSysParameter",
+        "setter": "SetId",
+        "declaration_line": 128,
+        "lifecycle_source_mentions": {
+          "constructor": [
+            {
+              "line": 95,
+              "source": "Id = 0;"
+            }
+          ],
+          "Default": [
+            {
+              "line": 2068,
+              "source": "if(id_error && id_error->Id == 0)"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetId",
+            "line": 955,
+            "body_sha256": "48397a0ffe036cb9f7835a0f1630e93e070ceadee9d7621e237c1f82fac91e5b"
+          },
+          {
+            "method": "GetComponentId",
+            "line": 759,
+            "body_sha256": "84a9ea1fe9e95b86a34ba3054712be94fb41e4d10b009f4c3b5df254c3060011"
+          },
+          {
+            "method": "Copy",
+            "line": 1062,
+            "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "Activity",
+        "type": "bool",
+        "flags": "ptPubParameter",
+        "setter": "SetActivity",
+        "declaration_line": 132,
+        "lifecycle_source_mentions": {
+          "constructor": [
+            {
+              "line": 96,
+              "source": "Activity = false;"
+            }
+          ],
+          "Default": [
+            {
+              "line": 2028,
+              "source": "bool activity=Activity;"
+            },
+            {
+              "line": 2031,
+              "source": "SetActivity(activity);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetActivity",
+            "line": 926,
+            "body_sha256": "c5a2c39023558e54561200c78d864d5d9fb860c8b186ff5bef482da8fbd82c1d"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "Reset",
+            "line": 2394,
+            "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+          },
+          {
+            "method": "Default",
+            "line": 2001,
+            "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "TimeStep",
+        "type": "UTime",
+        "flags": "ptSysParameter",
+        "setter": "SetTimeStep",
+        "declaration_line": 135,
+        "lifecycle_source_mentions": {
+          "constructor": [],
+          "Default": [
+            {
+              "line": 2019,
+              "source": "SetTimeStep(2000);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetTimeStep",
+            "line": 866,
+            "body_sha256": "f5d0144bacb10186203a658a4a421f8d41e295d3aba6bae3fb4a975419537c35"
+          },
+          {
+            "method": "SetGlobalTimeStep",
+            "line": 907,
+            "body_sha256": "e9c5acb963d643dbb849715b8e31963833691c18ce062f5fa31a3368cf6a65e1"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "Reset",
+            "line": 2394,
+            "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+          },
+          {
+            "method": "Default",
+            "line": 2001,
+            "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "MaxCalculationDuration",
+        "type": "long long",
+        "flags": "ptPubParameter",
+        "setter": "SetMaxCalculationDuration",
+        "declaration_line": 141,
+        "lifecycle_source_mentions": {
+          "constructor": [
+            {
+              "line": 101,
+              "source": "MaxCalculationDuration = -1;"
+            }
+          ],
+          "Default": [
+            {
+              "line": 2020,
+              "source": "SetMaxCalculationDuration(-1);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetMaxCalculationDuration",
+            "line": 985,
+            "body_sha256": "3fae23f84f8d32d21211b02fc334c5021d1d7342566bdf1a56a704feb16fc588"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "CheckDurationAndSkipComponentCalculation",
+            "line": 2908,
+            "body_sha256": "1d093e6d6603595e71c5ec4f09a1ba7f8fa39b05f339d4bb223480c3581fb413"
+          },
+          {
+            "method": "Default",
+            "line": 2001,
+            "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "CalculationDurationThreshold",
+        "type": "long long",
+        "flags": "ptPubParameter",
+        "setter": "SetCalculationDurationThreshold",
+        "declaration_line": 145,
+        "lifecycle_source_mentions": {
+          "constructor": [
+            {
+              "line": 100,
+              "source": "CalculationDurationThreshold= -1;"
+            }
+          ],
+          "Default": [
+            {
+              "line": 2021,
+              "source": "SetCalculationDurationThreshold(-1);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetCalculationDurationThreshold",
+            "line": 999,
+            "body_sha256": "26f65449c1c0c0ac26d10c6e9b3d1a031bb6dcc44d8d241ea875beea08aca384"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "Default",
+            "line": 2001,
+            "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "Coord",
+        "type": "RDK::MVector<double,3>",
+        "flags": "ptPubParameter",
+        "setter": "SetCoord",
+        "declaration_line": 148,
+        "lifecycle_source_mentions": {
+          "constructor": [],
+          "Default": []
+        },
+        "consumers": [
+          {
+            "method": "SetCoord",
+            "line": 476,
+            "body_sha256": "479ec4786d841ba4975126cf702ab37e0da1165c364a4f8a918b2a0a3ce5b785"
+          },
+          {
+            "method": "Copy",
+            "line": 1062,
+            "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "StepDuration",
+        "type": "unsigned long long",
+        "flags": "ptPubSysState",
+        "setter": null,
+        "declaration_line": 151,
+        "lifecycle_source_mentions": {
+          "constructor": [],
+          "Default": []
+        },
+        "consumers": [
+          {
+            "method": "SetActivity",
+            "line": 926,
+            "body_sha256": "c5a2c39023558e54561200c78d864d5d9fb860c8b186ff5bef482da8fbd82c1d"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "GetStepDuration",
+            "line": 489,
+            "body_sha256": "329f155decd85acc4b41aa94b2adabe65281e677e4434dcdb2d76722a77ad155"
+          },
+          {
+            "method": "GetFullStepDuration",
+            "line": 500,
+            "body_sha256": "dc750c5d6a89ac54b1d6665ab01e2c3b6a9cb917561ce585089dedcfcbf2593b"
+          }
+        ]
+      },
+      {
+        "owner": "UContainer",
+        "applies_to": [
+          "NNeuronTimeLearner",
+          "NNeuronTimeLearnerBranch"
+        ],
+        "name": "DebugSysEventsMask",
+        "type": "unsigned int",
+        "flags": "ptPubParameter | static_cast<unsigned int>(pgSystem)",
+        "setter": "SetDebugSysEventsMask",
+        "declaration_line": 154,
+        "lifecycle_source_mentions": {
+          "constructor": [],
+          "Default": [
+            {
+              "line": 2022,
+              "source": "SetDebugSysEventsMask(0xFFFFFFFF);"
+            }
+          ]
+        },
+        "consumers": [
+          {
+            "method": "SetDebugSysEventsMask",
+            "line": 1012,
+            "body_sha256": "b12925fae43b86c599215438361cd08bbf69ef581f915be1d08563848ee132f1"
+          },
+          {
+            "method": "Calculate",
+            "line": 2496,
+            "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+          },
+          {
+            "method": "LogDebugSysMessage",
+            "line": 327,
+            "body_sha256": "2e0889316f7c84e2ab7f1643160c9b761d6a2a5ac6a117a73ee4d1f670de875c"
+          },
+          {
+            "method": "Default",
+            "line": 2001,
+            "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+          }
+        ]
+      }
+    ],
+    "shared_count": 9,
+    "runtime_test": false,
+    "runtime_aliases_inventoried": false,
+    "semantic_equivalence_attested": false,
+    "lifecycle_mentions_are_evaluated_defaults": false,
+    "scientific_verdict": null
+  },
+  "inherited_contract": {
+    "file": "InheritedPropertyContracts.ru.md",
+    "bytes": 10273,
+    "sha256": "7d370aaa31ef110b1a25e81faf1930746155042ad9158e87e1d9db6f86b79fb9"
+  },
+  "inherited_prior_body_delta": [
+    {
+      "name": "Name",
+      "current_consumers": [
+        {
+          "method": "SetName",
+          "line": 656,
+          "body_sha256": "a7e0d5b26a56114d52967702dec08fdf43bc1b325cfbfc2d8c67239f98d6d639"
+        },
+        {
+          "method": "GetFullName",
+          "line": 680,
+          "body_sha256": "d047c9be4ab4c30f2252aab0fefa50be373294d98fe2042e2b4c9fe9bd4335da"
+        },
+        {
+          "method": "GetFullName",
+          "line": 695,
+          "body_sha256": "55e26405f38b5de5b88d2686d615c9e20ad0ecfd4febca88a38425ea1645296d"
+        },
+        {
+          "method": "Copy",
+          "line": 1062,
+          "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+        }
+      ],
+      "changed_bodies": []
+    },
+    {
+      "name": "Id",
+      "current_consumers": [
+        {
+          "method": "SetId",
+          "line": 955,
+          "body_sha256": "48397a0ffe036cb9f7835a0f1630e93e070ceadee9d7621e237c1f82fac91e5b"
+        },
+        {
+          "method": "GetComponentId",
+          "line": 759,
+          "body_sha256": "84a9ea1fe9e95b86a34ba3054712be94fb41e4d10b009f4c3b5df254c3060011"
+        },
+        {
+          "method": "Copy",
+          "line": 1062,
+          "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+        }
+      ],
+      "changed_bodies": []
+    },
+    {
+      "name": "Activity",
+      "current_consumers": [
+        {
+          "method": "SetActivity",
+          "line": 926,
+          "body_sha256": "c5a2c39023558e54561200c78d864d5d9fb860c8b186ff5bef482da8fbd82c1d"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Reset",
+          "line": 2394,
+          "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Reset",
+          "line": 2394,
+          "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ]
+    },
+    {
+      "name": "TimeStep",
+      "current_consumers": [
+        {
+          "method": "SetTimeStep",
+          "line": 866,
+          "body_sha256": "f5d0144bacb10186203a658a4a421f8d41e295d3aba6bae3fb4a975419537c35"
+        },
+        {
+          "method": "SetGlobalTimeStep",
+          "line": 907,
+          "body_sha256": "e9c5acb963d643dbb849715b8e31963833691c18ce062f5fa31a3368cf6a65e1"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Reset",
+          "line": 2394,
+          "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Reset",
+          "line": 2394,
+          "body_sha256": "e683cc3b5e8ab7cfb00c3490ea5a38782675b7a3d98d8b208fe2833823f12ac4"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ]
+    },
+    {
+      "name": "MaxCalculationDuration",
+      "current_consumers": [
+        {
+          "method": "SetMaxCalculationDuration",
+          "line": 985,
+          "body_sha256": "3fae23f84f8d32d21211b02fc334c5021d1d7342566bdf1a56a704feb16fc588"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "CheckDurationAndSkipComponentCalculation",
+          "line": 2908,
+          "body_sha256": "1d093e6d6603595e71c5ec4f09a1ba7f8fa39b05f339d4bb223480c3581fb413"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ]
+    },
+    {
+      "name": "CalculationDurationThreshold",
+      "current_consumers": [
+        {
+          "method": "SetCalculationDurationThreshold",
+          "line": 999,
+          "body_sha256": "26f65449c1c0c0ac26d10c6e9b3d1a031bb6dcc44d8d241ea875beea08aca384"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ]
+    },
+    {
+      "name": "Coord",
+      "current_consumers": [
+        {
+          "method": "SetCoord",
+          "line": 476,
+          "body_sha256": "479ec4786d841ba4975126cf702ab37e0da1165c364a4f8a918b2a0a3ce5b785"
+        },
+        {
+          "method": "Copy",
+          "line": 1062,
+          "body_sha256": "1f7abedec2d26317bac9ca67638e7071253bdf8492cb8cb730c90ae4e581682c"
+        }
+      ],
+      "changed_bodies": []
+    },
+    {
+      "name": "StepDuration",
+      "current_consumers": [
+        {
+          "method": "SetActivity",
+          "line": 926,
+          "body_sha256": "c5a2c39023558e54561200c78d864d5d9fb860c8b186ff5bef482da8fbd82c1d"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "GetStepDuration",
+          "line": 489,
+          "body_sha256": "329f155decd85acc4b41aa94b2adabe65281e677e4434dcdb2d76722a77ad155"
+        },
+        {
+          "method": "GetFullStepDuration",
+          "line": 500,
+          "body_sha256": "dc750c5d6a89ac54b1d6665ab01e2c3b6a9cb917561ce585089dedcfcbf2593b"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        }
+      ]
+    },
+    {
+      "name": "DebugSysEventsMask",
+      "current_consumers": [
+        {
+          "method": "SetDebugSysEventsMask",
+          "line": 1012,
+          "body_sha256": "b12925fae43b86c599215438361cd08bbf69ef581f915be1d08563848ee132f1"
+        },
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "LogDebugSysMessage",
+          "line": 327,
+          "body_sha256": "2e0889316f7c84e2ab7f1643160c9b761d6a2a5ac6a117a73ee4d1f670de875c"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ],
+      "changed_bodies": [
+        {
+          "method": "Calculate",
+          "line": 2496,
+          "body_sha256": "dd885de44b404fb57310f0c70bcd5ef22ea43798f39a660352078aa462790898"
+        },
+        {
+          "method": "Default",
+          "line": 2001,
+          "body_sha256": "fbbd2bbed7a4e46bd2ea4e91683ad600446048ab5708e8757b101b620110adfa"
+        }
+      ]
+    }
+  ],
+  "extra_Rdk_sources": [
+    {
+      "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "path": "Core/Engine/UProperty.h",
+      "blob": "3576a7a8bdd92503d46ef50a985b565a9cec172b",
+      "sha256": "9855ff9af7408ad50b062dd51075697c4de1ec0378c1467a364871fe316c80ce"
+    },
+    {
+      "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "path": "Core/Engine/UContainer.cpp",
+      "blob": "e6fa34097a000820d624ea97cff7200ea43b81e7",
+      "sha256": "aed1b5e1781edfba942c16b846ae3c711b9bb116a7d3c15b48042dca8c1c8c8f"
+    },
+    {
+      "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "path": "Core/Engine/UModule.cpp",
+      "blob": "919c0f6df2236db85374378f4a62b46beb8079f3",
+      "sha256": "7947258bb7b1cdbfe1bafdb737cf705a4c7890f4ba3fa3d143467555f172ef0d"
+    }
+  ],
+  "reviewed_current_Rdk_delta": "Against inherited source0a1c1d05: UProperty.h unchanged; UContainer.cpp adds exception operation-ledger propagation to Default/Reset/Calculate/Build and makes Build bool unconditionally true instead of build_success. Setters, Copy, Activity scheduling, TimeStep, timing limits and logging happy-path logic in this selected catalog are unchanged. Latest lifecycle tests separately exercise typed failure/recovery; source equivalence of failures is not claimed.",
+  "inherited_runtime_credit": [
+    {
+      "file": "InheritedPropertyNormalGateValidation.json",
+      "bytes": 8778,
+      "sha256": "e75ab506ecbdc7947fe88aa11dc435bba38a79b2e87f41536c5c44cbf3ccf824"
+    },
+    {
+      "file": "InheritedPropertyNormalAsanComparison.json",
+      "bytes": 13485,
+      "sha256": "1f8453b7fc774891535be82ef7bbb95801c19ba820b0888467f173dc1665545e"
+    },
+    {
+      "file": "InheritedPropertyCorrectedVisualQA.json",
+      "bytes": 10186,
+      "sha256": "664e7272445bf0a7ac1dcc2a7e06645a399373f86b9ab36f40c099e502571020"
+    },
+    {
+      "file": "PooledPropertyBindings.ru.md",
+      "bytes": 7296,
+      "sha256": "613ecce7d8a3512046b2440c57b1256bf98de6417532a8bbf5a376df585fa3fd"
+    },
+    {
+      "file": "ReviewedContractCoverage-20261202.json",
+      "bytes": 161079,
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b"
+    },
+    {
+      "file": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "bytes": 11123,
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9"
+    },
+    {
+      "file": "LegacyLifecycleBoolAccepted-20261205.json",
+      "bytes": 20651,
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb"
+    }
+  ],
+  "limitations": [
+    "Inherited runtime.progress.full_acceptance=false is an old broader campaign snapshot, not automatically changed by this source reconciliation. Its tests and unresolved historical visual/debug scope are credited separately.",
+    "No claim that every connected/external assignment, every XML/Copy/reuse combination or all2651 historical PNG were manually examined. Current finite L1-L7 scope remains explicit.",
+    "Default mentions are not evaluated effective storage defaults; Copy is not a recursive physical-dynamics checkpoint.",
+    "Current217 own members and9 shared names(18 effective inherited rows) are counted separately."
+  ],
+  "new_Native_calls": 0,
+  "source_only_reconciliation": true,
+  "runtime_property_matrix_complete": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false
+}

@@ -1,0 +1,2252 @@
+{
+  "kind": "timelearner_Physics_property_current_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T11:44:33.821184+00:00",
+  "pulse_commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+  "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "DendriteCapacitance",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubParameter | ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3936,
+          "source": "DendriteCapacitance = std::vector<double>();"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "DendriteCapacitance",
+        "vector<double>, пустой; Фарады; **ptParameter",
+        "ptState**",
+        "Classic ck пишется всем ExcChannel/InhChannel сегментов соответствующего пути. Branch ck пишется интервалу max(1,L[k+1])+1..L[k] общего кабеля. Empty/<=0 legacy entries пропускаются или заполняются scalar C0 при trim"
+      ],
+      "role": "legacy_parameter_state",
+      "current_meaning_and_mode": "Legacy vector writes one ck to both Exc/Inh along a Classic path or a Branch cable interval; no heterogeneous baseline preserved.",
+      "native_mode_interpretation": "Native learned capacitance state stores absolute scales relative to actual per-channel C0, including dormant paths; this public vector is not its archive or checkpoint.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::DendriteCapacitanceAuditString@1938",
+          "lines": [
+            1940
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyDendriteCapacitances@1950",
+          "lines": [
+            1954
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2007,
+            2025,
+            2091
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2697
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3936
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnableNextSegmentInhibition",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3912,
+          "source": "EnableNextSegmentInhibition = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableNextSegmentInhibition",
+        "bool, false",
+        "Legacy создаёт InhSynapse1 в L+1, добавляет headroom и связывает с тем же stimulus. Branch mute должен учитывать Exc и Inh. В комбинации с SegEI при delta==1 NextSeg link пропускается, чтобы не дублировать один узел"
+      ],
+      "role": "legacy_structural_flag_and_undeclared_adoption_input",
+      "current_meaning_and_mode": "Legacy contact at attachment+1, same stimulus and required cable headroom; delta1 overlap gives SegEI priority.",
+      "native_mode_interpretation": "A present NativeModelSpec owns explicit inhibition entries. Branch NextSeg fixed Rs differs from follow-input ratio; actual contact/routes are authoritative.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8",
+        "L4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::InhHeadroomSegments@2231",
+          "lines": [
+            2233
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::RelinkNextSegInhToDataset@2291",
+          "lines": [
+            2292
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::WireAllInhForDendrite@2364",
+          "lines": [
+            2365,
+            2371
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3912
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnableSegExcInh",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3913,
+          "source": "EnableSegExcInh = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableSegExcInh",
+        "bool, false",
+        "Legacy создаёт Inh в attach+delta и задаёт сопротивление через alpha. Требует actual synapse class, inhibitory type, cable extent и связи; включение bool без реальной связи не доказывает вмешательство"
+      ],
+      "role": "legacy_structural_flag_and_undeclared_adoption_input",
+      "current_meaning_and_mode": "Legacy creates inhibitory contact at attachment+delta and scales Rs by alpha; flag alone does not prove a connected inhibitory node.",
+      "native_mode_interpretation": "Native explicit entry/policy owns routing and ratio. Joined positions and NextSeg overlap require effective graph and observed mute/release, not N times expected contacts.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8",
+        "L4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::InhHeadroomSegments@2231",
+          "lines": [
+            2235
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnsureSegExcInhOnDendrite@2315",
+          "lines": [
+            2316
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::WireAllInhForDendrite@2364",
+          "lines": [
+            2365,
+            2368,
+            2370
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3913
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "OverrideExcMembraneResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3853,
+          "source": "OverrideExcMembraneResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideExcMembraneResistance",
+        "double, 0 Ом",
+        "То же для Neuron.ExcMembraneResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.ExcMembraneResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3466
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3853
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "OverrideExcSynapseResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3855,
+          "source": "OverrideExcSynapseResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideExcSynapseResistance",
+        "double, 0 Ом",
+        "То же для Neuron.ExcSynapseResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.ExcSynapseResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3467
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3855
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "OverrideInhMembraneResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3854,
+          "source": "OverrideInhMembraneResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideInhMembraneResistance",
+        "double, 0 Ом",
+        "То же для Neuron.InhMembraneResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.InhMembraneResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3466
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3854
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "OverrideInhSynapseResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3856,
+          "source": "OverrideInhSynapseResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideInhSynapseResistance",
+        "double, 0 Ом",
+        "То же для Neuron.InhSynapseResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.InhSynapseResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3467
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3856
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "OverrideMembraneCapacity",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3852,
+          "source": "OverrideMembraneCapacity = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideMembraneCapacity",
+        "double, 0 Ф",
+        "Legacy ApplyNeuronClassOverrides пишет Neuron.MembraneCapacity до Build"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.MembraneCapacity before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3465
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3852
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SegExcInhAlpha",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3915,
+          "source": "SegExcInhAlpha = 1.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SegExcInhAlpha",
+        "double, 1.0; безразмерный",
+        "InhResistance=ExcTipRs/max(alpha,1e-12) с фактическими topology-specific clamps; <=0 не эквивалентно явному отключению свойства. NaN/Inf не отсекаются setter"
+      ],
+      "role": "legacy_inhibition_ratio_conditional",
+      "current_meaning_and_mode": "Legacy Rs uses max(alpha,1e-12) with topology-specific clipping; no dedicated finite setter.",
+      "native_mode_interpretation": "Native declaration owns finite positive resistance/ratio and readback. With declaration present, owner flags do not silently replace its edit policy.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::EnsureSegExcInhOnDendrite@2315",
+          "lines": [
+            2328
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3915
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SegExcInhDelta",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3914,
+          "source": "SegExcInhDelta = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SegExcInhDelta",
+        "int, 8; сегменты",
+        "Consumers ограничивают delta снизу 1. Значение1 совпадает с NextSeg; нельзя анализировать комбинацию как два независимых inhibitory contacts без graph readback"
+      ],
+      "role": "legacy_geometry_conditional",
+      "current_meaning_and_mode": "Legacy minimum effective offset1, default8. Offset1 can collide with NextSeg.",
+      "native_mode_interpretation": "Native declaration stores the actual offset and precedence; no inference of two independent contacts from two true flags.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::InhHeadroomSegments@2231",
+          "lines": [
+            2237
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnsureSegExcInhOnDendrite@2315",
+          "lines": [
+            2321
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::WireAllInhForDendrite@2364",
+          "lines": [
+            2370
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3914
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimCount",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3937,
+          "source": "SyncCapTrimCount = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimCount",
+        "int, 0; **ptPubState**",
+        "Число фактических изменённых C, а не всех попыток. Reset/cold reset очищают; сам по себе не хранит временные ошибки, revisions или стабильность"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Counts actual legacy C modifications, not attempts; successful legacy reset/cold reset clears it.",
+      "native_mode_interpretation": "Not native edit history, revision or proof of stability. Failed lifecycle reset preserves its diagnostic latch.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            802
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2086
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2693
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3937
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimGain",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3934,
+          "source": "SyncCapTrimGain = 0.8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimGain",
+        "double, 0.8; безразмерный",
+        "Consumer использует >0 gain, иначе 1; положительные >1 не отвергаются. Коррекция C_old+gain*timing_error/interval_length/R. Требуются finite и ограничение шага"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy uses a positive configured gain or fallback1, default0.8; values>1 are accepted.",
+      "native_mode_interpretation": "No automatic mapping into native measured capacitance candidate search. Old scalar P-step is not the new C policy.",
+      "reviewed_acceptance_contracts": [
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2021
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3934
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimMaxRel",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3932,
+          "source": "SyncCapTrimMaxRel = 0.3;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMaxRel",
+        "double, 0.3; относительное отклонение C/C0",
+        "Consumer max(0,configured) задаёт C0*(1±max_rel). Finite/range setter отсутствует; нужны допустимость обеих границ и фактический clamp"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy clamp C0*(1 +/- max(0,value)), default0.3; no finite/range setter.",
+      "native_mode_interpretation": "Native correction stores explicit maximumRelativeChange and immutable per-channel baseline; active/dormant scales are validated.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2019
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3932
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimMaxSteps",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3935,
+          "source": "SyncCapTrimMaxSteps = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMaxSteps",
+        "int, 8",
+        "Ограничение попыток на dendrite/pulse; попытка увеличивает скрытый CapTrimSteps даже если C не изменилось. При <=0 попытки блокируются сравнением. Не путать с SyncCapTrimCount"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy per-input attempt cap8; attempt counter can increase without an actual C change.",
+      "native_mode_interpretation": "Different from native candidate/probe/time budgets; do not infer applied edits or convergence from this scalar.",
+      "reviewed_acceptance_contracts": [
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2022
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3935
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimMinTau",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3933,
+          "source": "SyncCapTrimMinTau = 0.00075;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMinTau",
+        "double, 0.00075 секунды",
+        "Legacy lower C bound выводится из tau_floor=max(configured,dt*1.000001) и одной effective membrane resistance. Это локальное правило не является полной проверкой численного интегратора, суммарных conductances/PSI/Ns"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy lower floor uses max(configured,dt*1.000001) and a scalar membrane resistance, default0.00075s.",
+      "native_mode_interpretation": "This is not the native integrator test. Native edits validate actual channel/conductance domains with current frequency; no universal tau>=2dt substitution.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2020
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3933
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapTrimTolerance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3931,
+          "source": "SyncCapTrimTolerance = 0.0005;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimTolerance",
+        "double, 0.0005 секунды",
+        "При abs(arrival error)<=tolerance trim не делается. Не заменяет SyncTolerance и не подтверждает законченный timing certificate"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy timing deadband, default0.0005s; trim is skipped within it.",
+      "native_mode_interpretation": "Not native search.tolerances.sync or a convergence certificate. Native C-search and final all-input gate keep their explicit original tolerances.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "A6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            2018
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3931
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncCapacitanceTrim",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3930,
+          "source": "SyncCapacitanceTrim = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapacitanceTrim",
+        "int, 0",
+        "Значение>0 включает trim и повторное ApplyDendriteCapacitances после Build/relink; любой positive int ведёт себя как On. Native training сейчас отклоняет >0. База нового алгоритма должна завершаться честно при Off"
+      ],
+      "role": "legacy_trim_control",
+      "current_meaning_and_mode": "Positive int enables legacy scalar trim and reapplication after rebuild. No setter enum/range validation.",
+      "native_mode_interpretation": "BeginNativeTraining rejects>0; live finalization requires0. Native C-search uses its explicit typed policy, not these legacy trim fields.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "A8"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            801
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyDendriteCapacitances@1950",
+          "lines": [
+            1952
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::TrimSyncCapacitances@1994",
+          "lines": [
+            1995
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::DelayLenOf@2098",
+          "lines": [
+            2103
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2696
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3930
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::NativeProbeModelBindings@4163",
+          "lines": [
+            4168
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginNativeTraining@4528",
+          "lines": [
+            4544
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinishTrainingIteration@7215",
+          "lines": [
+            7507
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7633",
+          "lines": [
+            7716
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DendriteCapacitance",
+      "type": "std::vector<double>",
+      "registration_flags": "ptPubParameter | ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4572,
+          "source": "DendriteCapacitance = std::vector<double>();"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "DendriteCapacitance",
+        "vector<double>, пустой; Фарады; **ptParameter",
+        "ptState**",
+        "Classic ck пишется всем ExcChannel/InhChannel сегментов соответствующего пути. Branch ck пишется интервалу max(1,L[k+1])+1..L[k] общего кабеля. Empty/<=0 legacy entries пропускаются или заполняются scalar C0 при trim"
+      ],
+      "role": "legacy_parameter_state",
+      "current_meaning_and_mode": "Legacy vector writes one ck to both Exc/Inh along a Classic path or a Branch cable interval; no heterogeneous baseline preserved.",
+      "native_mode_interpretation": "Native learned capacitance state stores absolute scales relative to actual per-channel C0, including dormant paths; this public vector is not its archive or checkpoint.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::DendriteCapacitanceAuditString@2419",
+          "lines": [
+            2421
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyDendriteCapacitances@2431",
+          "lines": [
+            2435
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2495,
+            2558
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3433
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4572
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnableNextSegmentInhibition",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetEnableNextSegmentInhibition",
+      "setter_body_sha256": "628a2b8f35debcf753ae29ca06cf20ac3d19ee118feea3fb6c5380997c60ece5",
+      "source_defaults": [
+        {
+          "line": 4715,
+          "source": "EnableNextSegmentInhibition = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableNextSegmentInhibition",
+        "bool, false",
+        "Legacy создаёт InhSynapse1 в L+1, добавляет headroom и связывает с тем же stimulus. Branch mute должен учитывать Exc и Inh. В комбинации с SegEI при delta==1 NextSeg link пропускается, чтобы не дублировать один узел"
+      ],
+      "role": "legacy_structural_flag_and_undeclared_adoption_input",
+      "current_meaning_and_mode": "Legacy contact at attachment+1, same stimulus and required cable headroom; delta1 overlap gives SegEI priority.",
+      "native_mode_interpretation": "A present NativeModelSpec owns explicit inhibition entries. Branch NextSeg fixed Rs differs from follow-input ratio; actual contact/routes are authoritative.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8",
+        "L4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ChainLengthMax@656",
+          "lines": [
+            664
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizeAfterParallelCalibration@1583",
+          "lines": [
+            1591
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RelinkNextSegInhToDataset@2701",
+          "lines": [
+            2702
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnsureNextSegInhSynapsesForAllTips@2724",
+          "lines": [
+            2727
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::WireAllInhForPulse@2764",
+          "lines": [
+            2765,
+            2770
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CountGeneratorToBranchInhSynapseLinks@2840",
+          "lines": [
+            2841
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RebuildGeneratorSynapseLinks@2879",
+          "lines": [
+            2884
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPulseGeneratorMute@2986",
+          "lines": [
+            2996
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RelinkDendriteSynapsesToDataset@3042",
+          "lines": [
+            3095
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4715
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4881",
+          "lines": [
+            4916
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPendingDendriteLengthChanges@5676",
+          "lines": [
+            5790,
+            5797
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnableSegExcInh",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4716,
+          "source": "EnableSegExcInh = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableSegExcInh",
+        "bool, false",
+        "Legacy создаёт Inh в attach+delta и задаёт сопротивление через alpha. Требует actual synapse class, inhibitory type, cable extent и связи; включение bool без реальной связи не доказывает вмешательство"
+      ],
+      "role": "legacy_structural_flag_and_undeclared_adoption_input",
+      "current_meaning_and_mode": "Legacy creates inhibitory contact at attachment+delta and scales Rs by alpha; flag alone does not prove a connected inhibitory node.",
+      "native_mode_interpretation": "Native explicit entry/policy owns routing and ratio. Joined positions and NextSeg overlap require effective graph and observed mute/release, not N times expected contacts.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8",
+        "L4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ChainLengthMax@656",
+          "lines": [
+            666
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnsureNextSegInhSynapsesForAllTips@2724",
+          "lines": [
+            2727
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnsureSegExcInhOnPulse@2734",
+          "lines": [
+            2735
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::WireAllInhForPulse@2764",
+          "lines": [
+            2765,
+            2767,
+            2769
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RebuildGeneratorSynapseLinks@2879",
+          "lines": [
+            2885
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RelinkDendriteSynapsesToDataset@3042",
+          "lines": [
+            3095
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4716
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4881",
+          "lines": [
+            4908
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPendingDendriteLengthChanges@5676",
+          "lines": [
+            5792
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "NextSegInhResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4719,
+          "source": "NextSegInhResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "Branch NextSegInhResistance",
+        "double, 0 Ом",
+        "При >0 заменяет NextSeg inhibitory Rs через ClampResistance; иначе берётся SynapseResistanceBase/fallback. Не применяется к произвольным SegEI contacts или PSI kinetics"
+      ],
+      "role": "legacy_Branch_fixed_resistance_conditional",
+      "current_meaning_and_mode": "Branch-only positive override for NextSeg, clipped by legacy bounds; otherwise baseline fallback. Not a general SegEI/PSI control.",
+      "native_mode_interpretation": "Native explicit fixed resistance and per-rule policy preserve NextSeg independence from input Rs; do not reapply legacy scalar over an imported native graph.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::RelinkNextSegInhToDataset@2701",
+          "lines": [
+            2710,
+            2711
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NNeuronTimeLearnerBranch@3284",
+          "lines": [
+            3286
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4719
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "OverrideExcMembraneResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4578,
+          "source": "OverrideExcMembraneResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideExcMembraneResistance",
+        "double, 0 Ом",
+        "То же для Neuron.ExcMembraneResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.ExcMembraneResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4204
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4578
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "OverrideExcSynapseResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4580,
+          "source": "OverrideExcSynapseResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideExcSynapseResistance",
+        "double, 0 Ом",
+        "То же для Neuron.ExcSynapseResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.ExcSynapseResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4205
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4580
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "OverrideInhMembraneResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4579,
+          "source": "OverrideInhMembraneResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideInhMembraneResistance",
+        "double, 0 Ом",
+        "То же для Neuron.InhMembraneResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.InhMembraneResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4204
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4579
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "OverrideInhSynapseResistance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4581,
+          "source": "OverrideInhSynapseResistance = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideInhSynapseResistance",
+        "double, 0 Ом",
+        "То же для Neuron.InhSynapseResistance"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.InhSynapseResistance before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4205
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4581
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "OverrideMembraneCapacity",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4577,
+          "source": "OverrideMembraneCapacity = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "OverrideMembraneCapacity",
+        "double, 0 Ф",
+        "Legacy ApplyNeuronClassOverrides пишет Neuron.MembraneCapacity до Build"
+      ],
+      "role": "legacy_parent_override",
+      "current_meaning_and_mode": "Positive legacy scalar changes Neuron.MembraneCapacity before Build;<=0 keeps the class value. Actual propagation depends on UseElementDefaults and child images.",
+      "native_mode_interpretation": "CheckNativeOwnerOverrides requires every one of the five values exactly0, rejecting negative and nonfinite values too. New uniform physics belongs to immutable storage image closure and full actual readback.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4203
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4577
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SegExcInhAlpha",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4718,
+          "source": "SegExcInhAlpha = 1.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SegExcInhAlpha",
+        "double, 1.0; безразмерный",
+        "InhResistance=ExcTipRs/max(alpha,1e-12) с фактическими topology-specific clamps; <=0 не эквивалентно явному отключению свойства. NaN/Inf не отсекаются setter"
+      ],
+      "role": "legacy_inhibition_ratio_conditional",
+      "current_meaning_and_mode": "Legacy Rs uses max(alpha,1e-12) with topology-specific clipping; no dedicated finite setter.",
+      "native_mode_interpretation": "Native declaration owns finite positive resistance/ratio and readback. With declaration present, owner flags do not silently replace its edit policy.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A4"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::EnsureSegExcInhOnPulse@2734",
+          "lines": [
+            2746
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4718
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SegExcInhDelta",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4717,
+          "source": "SegExcInhDelta = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SegExcInhDelta",
+        "int, 8; сегменты",
+        "Consumers ограничивают delta снизу 1. Значение1 совпадает с NextSeg; нельзя анализировать комбинацию как два независимых inhibitory contacts без graph readback"
+      ],
+      "role": "legacy_geometry_conditional",
+      "current_meaning_and_mode": "Legacy minimum effective offset1, default8. Offset1 can collide with NextSeg.",
+      "native_mode_interpretation": "Native declaration stores the actual offset and precedence; no inference of two independent contacts from two true flags.",
+      "reviewed_acceptance_contracts": [
+        "H1",
+        "A8"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ChainLengthMax@656",
+          "lines": [
+            668
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnsureSegExcInhOnPulse@2734",
+          "lines": [
+            2739
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::WireAllInhForPulse@2764",
+          "lines": [
+            2769
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::RebuildGeneratorSynapseLinks@2879",
+          "lines": [
+            2886,
+            2917
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4717
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4881",
+          "lines": [
+            4911,
+            4916
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPendingDendriteLengthChanges@5676",
+          "lines": [
+            5794
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimCount",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4573,
+          "source": "SyncCapTrimCount = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimCount",
+        "int, 0; **ptPubState**",
+        "Число фактических изменённых C, а не всех попыток. Reset/cold reset очищают; сам по себе не хранит временные ошибки, revisions или стабильность"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Counts actual legacy C modifications, not attempts; successful legacy reset/cold reset clears it.",
+      "native_mode_interpretation": "Not native edit history, revision or proof of stability. Failed lifecycle reset preserves its diagnostic latch.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            866
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2557
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3429
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4573
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimGain",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4570,
+          "source": "SyncCapTrimGain = 0.8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimGain",
+        "double, 0.8; безразмерный",
+        "Consumer использует >0 gain, иначе 1; положительные >1 не отвергаются. Коррекция C_old+gain*timing_error/interval_length/R. Требуются finite и ограничение шага"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy uses a positive configured gain or fallback1, default0.8; values>1 are accepted.",
+      "native_mode_interpretation": "No automatic mapping into native measured capacitance candidate search. Old scalar P-step is not the new C policy.",
+      "reviewed_acceptance_contracts": [
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2529
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4570
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimMaxRel",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4568,
+          "source": "SyncCapTrimMaxRel = 0.3;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMaxRel",
+        "double, 0.3; относительное отклонение C/C0",
+        "Consumer max(0,configured) задаёт C0*(1±max_rel). Finite/range setter отсутствует; нужны допустимость обеих границ и фактический clamp"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy clamp C0*(1 +/- max(0,value)), default0.3; no finite/range setter.",
+      "native_mode_interpretation": "Native correction stores explicit maximumRelativeChange and immutable per-channel baseline; active/dormant scales are validated.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "L5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2528
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4568
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimMaxSteps",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4571,
+          "source": "SyncCapTrimMaxSteps = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMaxSteps",
+        "int, 8",
+        "Ограничение попыток на dendrite/pulse; попытка увеличивает скрытый CapTrimSteps даже если C не изменилось. При <=0 попытки блокируются сравнением. Не путать с SyncCapTrimCount"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy per-input attempt cap8; attempt counter can increase without an actual C change.",
+      "native_mode_interpretation": "Different from native candidate/probe/time budgets; do not infer applied edits or convergence from this scalar.",
+      "reviewed_acceptance_contracts": [
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2505
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4571
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimMinTau",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4569,
+          "source": "SyncCapTrimMinTau = 0.00075;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimMinTau",
+        "double, 0.00075 секунды",
+        "Legacy lower C bound выводится из tau_floor=max(configured,dt*1.000001) и одной effective membrane resistance. Это локальное правило не является полной проверкой численного интегратора, суммарных conductances/PSI/Ns"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy lower floor uses max(configured,dt*1.000001) and a scalar membrane resistance, default0.00075s.",
+      "native_mode_interpretation": "This is not the native integrator test. Native edits validate actual channel/conductance domains with current frequency; no universal tau>=2dt substitution.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "A7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2531
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4569
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapTrimTolerance",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4567,
+          "source": "SyncCapTrimTolerance = 0.0005;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapTrimTolerance",
+        "double, 0.0005 секунды",
+        "При abs(arrival error)<=tolerance trim не делается. Не заменяет SyncTolerance и не подтверждает законченный timing certificate"
+      ],
+      "role": "legacy_trim_conditional",
+      "current_meaning_and_mode": "Legacy timing deadband, default0.0005s; trim is skipped within it.",
+      "native_mode_interpretation": "Not native search.tolerances.sync or a convergence certificate. Native C-search and final all-input gate keep their explicit original tolerances.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "A6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2513
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4567
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncCapacitanceTrim",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4566,
+          "source": "SyncCapacitanceTrim = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "SyncCapacitanceTrim",
+        "int, 0",
+        "Значение>0 включает trim и повторное ApplyDendriteCapacitances после Build/relink; любой positive int ведёт себя как On. Native training сейчас отклоняет >0. База нового алгоритма должна завершаться честно при Off"
+      ],
+      "role": "legacy_trim_control",
+      "current_meaning_and_mode": "Positive int enables legacy scalar trim and reapplication after rebuild. No setter enum/range validation.",
+      "native_mode_interpretation": "BeginNativeTraining rejects>0; live finalization requires0. Native C-search uses its explicit typed policy, not these legacy trim fields.",
+      "reviewed_acceptance_contracts": [
+        "A7",
+        "A8"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            865
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyDendriteCapacitances@2431",
+          "lines": [
+            2433
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::TrimSyncCapacitanceForPulse@2475",
+          "lines": [
+            2476
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::DelayLenOf@2565",
+          "lines": [
+            2570
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3432
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4566
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::NativeProbeModelBindings@4881",
+          "lines": [
+            4886
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginNativeTraining@5276",
+          "lines": [
+            5292
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinishTrainingIteration@8213",
+          "lines": [
+            8554
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8777",
+          "lines": [
+            8837
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    }
+  ],
+  "sources": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.h",
+      "blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "blob": "80a1d96a8f338cae54d8771a61d059f09134697b",
+      "sha256": "434e4781018d8929e2f3185f8c1f7852fe8411e4be143942936636a389cd239b"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.h",
+      "blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "blob": "28f289641106f69623745f1634ea22c58f89917f",
+      "sha256": "048d49ab5ee32532abc15559a7503054556510c90c9f17136c3ecc8503fb5a22"
+    }
+  ],
+  "reviewed_cpp_methods": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "InhHeadroomSegments",
+      "line": 2231,
+      "sha256": "2366abaf8d65fff081926f5f03b7784bc410ae73f0b5ebe0019e4f02f5010176"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "RelinkNextSegInhToDataset",
+      "line": 2291,
+      "sha256": "14729c5df73b533bda4206784727f73a0b57581f9a63db6f3e2c31d97ac3e0ab"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "WireAllInhForDendrite",
+      "line": 2364,
+      "sha256": "09943ce4e2e86a0d6a1c69130096c1ed76393b45160e529d8b472bb3276e7364"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ADefault",
+      "line": 3845,
+      "sha256": "4a1e2decd5026a48d417315111fc7220915e9680820aa020bd798b069e09080b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnsureSegExcInhOnDendrite",
+      "line": 2315,
+      "sha256": "2d73ab3e2c07d0a797708e600db2411b42788585f50212747b75ff5973dc3a10"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AppendTrainingIterationAudit",
+      "line": 761,
+      "sha256": "f93509fd7c61efb1174352a713769909c7d837a87678454526909d88a41a3f9e"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyDendriteCapacitances",
+      "line": 1950,
+      "sha256": "dff2e604c61e3683c52d9de7cab3aeb86966f734d2a5813d1fbe229e0bf45594"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TrimSyncCapacitances",
+      "line": 1994,
+      "sha256": "310c590585888c5f0e9688b5983189217a04d2af3daeaa5ca133576579fa5d71"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "DelayLenOf",
+      "line": 2098,
+      "sha256": "e79824721b7a11df5ee30134385ff31d6c3e97b6608a2ca8d04a8b9c44f1055a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResetToUntrained",
+      "line": 2690,
+      "sha256": "d1c0d9a87daf9e465b458d38f897d1d9e24fd755818117e8ea72db6d5dd0a2d1"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "NativeProbeModelBindings",
+      "line": 4163,
+      "sha256": "635e42991c4a0a6fbb081f4af68790eb9dfe36aa5feb801caf01a76338350c4a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "BeginNativeTraining",
+      "line": 4528,
+      "sha256": "adf432a39dc747b67b656e24659a94a118c5ca248ee6631367bf3d8816036c63"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FinishTrainingIteration",
+      "line": 7215,
+      "sha256": "3b0508b99d336b1d9c0045b4e3c393c9714123e7b25b114c1681ecd57f6ef356"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ACalculate",
+      "line": 7633,
+      "sha256": "051711cc58e59a00dc244bbd607055f7c267a88737f0f4cadde9baa679742432"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "DendriteCapacitanceAuditString",
+      "line": 1938,
+      "sha256": "d0839ac89c894b6381ab0e5c3e582a4ec9a9190cf17fc55c8b1dd41df435ea36"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "BuildStructure",
+      "line": 3449,
+      "sha256": "e6361a87176dd6f05fa2b208148db09dd73e090c025ce27aeb42c85a923b55fb"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AppendTrainingIterationAudit",
+      "line": 816,
+      "sha256": "57b1fbc4db0ad41fd943633a89087917dd79b5f20cb85dd35ecca5864f22fa27"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyDendriteCapacitances",
+      "line": 2431,
+      "sha256": "1f4f94ab09b4f82165c63b4090c1fc5ebedfee225473abc333781872c87332ed"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TrimSyncCapacitanceForPulse",
+      "line": 2475,
+      "sha256": "1575b49ec88ff57c21081c2019406ab2bd1c361d6b22b90699cf5746a1d8113d"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DelayLenOf",
+      "line": 2565,
+      "sha256": "64834fc9a7264fe7e8c04195b830b80a0cf5a6202fdc011b07a6a07c869bf376"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResetToUntrained",
+      "line": 3427,
+      "sha256": "87e4f01a20065641b3f16b803ccec43c50f6bd067c94653eea5cdcebc190a84c"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ADefault",
+      "line": 4555,
+      "sha256": "662b90eb6d3fe4a9d04aee0bcd21184ae705652d77a143aa80fc2b3805b06aab"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "NativeProbeModelBindings",
+      "line": 4881,
+      "sha256": "52eead90e1289799dc8a644469bd7b56ff8c2f3ceae16c226533f92e03d65e2f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "BeginNativeTraining",
+      "line": 5276,
+      "sha256": "bc2e5ade7df8b5da8dc3825e553db9527e0a9cb4f8570a1d98cf9e9eaab6e7af"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinishTrainingIteration",
+      "line": 8213,
+      "sha256": "9a9cb7dca28f386b92e3c5461826604102d1eeb71d829f947de8c5cd4b65cfa7"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ACalculate",
+      "line": 8777,
+      "sha256": "4f025cd1d6870bf773901d04d960d53eebc1580a8e46453701205d9074e42519"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DendriteCapacitanceAuditString",
+      "line": 2419,
+      "sha256": "d0839ac89c894b6381ab0e5c3e582a4ec9a9190cf17fc55c8b1dd41df435ea36"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "BuildStructure",
+      "line": 4177,
+      "sha256": "c526f9a758b0f9fcd03437a022394d78842d3205265c52447950909ee0c63fb2"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ChainLengthMax",
+      "line": 656,
+      "sha256": "d82e1eda62d089bb38f8e384d0ece569a3470a29af72ac335738201239fd140c"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinalizeAfterParallelCalibration",
+      "line": 1583,
+      "sha256": "b6a20496cf6cb6b90330a76b19934fb63d8df4fc97f712ded07dc5aff136aa53"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "RelinkNextSegInhToDataset",
+      "line": 2701,
+      "sha256": "94f8e5cd6e29d04454cd42a02f17607a9dff9fe590c70d4a7d9ed21e8db08f60"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnsureNextSegInhSynapsesForAllTips",
+      "line": 2724,
+      "sha256": "af629b8f52184abddefbf5f7fed86e2b132eef6bdc91fe11a07fd1bd4d75b9b6"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "WireAllInhForPulse",
+      "line": 2764,
+      "sha256": "ae8a0009841ac193b7c3708b3b291afca0a9f35c6165b249b61ae89427ae4b02"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CountGeneratorToBranchInhSynapseLinks",
+      "line": 2840,
+      "sha256": "a26e8ca057a2484a334b56867a43b06d6f0b4e1002103f84c0e8c4bfa9c1e53b"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "RebuildGeneratorSynapseLinks",
+      "line": 2879,
+      "sha256": "0eaf9164c24747e3e02098a7f6de54e67d92a27f21d9953bf7983e8185c53b8a"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyPulseGeneratorMute",
+      "line": 2986,
+      "sha256": "f28a121e5777cc0bec4e0d702924d4b3e5f7190f874db5aa2de16b9a992f9105"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "RelinkDendriteSynapsesToDataset",
+      "line": 3042,
+      "sha256": "f091cc8ceff7f610b482f7dc57471e109d9b912417a228d6969ac8d047d710fd"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyPendingDendriteLengthChanges",
+      "line": 5676,
+      "sha256": "92264d8a79cc8d56b9dc7595f932f75af849a49bbc67e29edbb647240fb8f460"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnsureSegExcInhOnPulse",
+      "line": 2734,
+      "sha256": "d78535d6ffb952c3959f6bcfa86130f06e498ed69ca3f873a622e7251a0d2fe6"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "NNeuronTimeLearnerBranch",
+      "line": 3284,
+      "sha256": "6976b4554b139afe0eb7a548addcf26b08741cb5b79fb3df663b42b1656f1e49"
+    }
+  ],
+  "sources_of_reviewed_shared_contracts": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeModelOwner.h",
+      "blob": "2a231f5242891f807ebcc6ca83f503601c7d4903",
+      "sha256": "1232fbd0430d14ac2ed2dc25146e32d3f7cdaae7d063a5ee14db73211950ad8d"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeCapacitanceOwner.h",
+      "blob": "cfbd3f632a04627aedd4d19f1a96e614c4a504a6",
+      "sha256": "ccf87e3ebb7e39520973faa1553b7fb5ac1f94eed31c6866c28bae5e316c33d9"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeCapacitanceEdit.h",
+      "blob": "e8d0bb0b30cf9ab1187afb22b717f3f29dcd2c37",
+      "sha256": "e79e9d31cf8aa27e29146c57f5b9db2f41fa4cae79bca00c9984de94b4f3408c"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/TrainingCapacitance.cpp",
+      "blob": "5b3da86027061cbad82bba38dd470d5f2837ca69",
+      "sha256": "0e350190e13b74345f2b831127f3d1b510fa76b68ec24ee0dbd8cb5509c0e5af"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/ConfiguredNativeOwner.h",
+      "blob": "30cc3c53b0a9e5b3eac33f19a7e8408b96f2608e",
+      "sha256": "25c57045c60e72fb07e2f726af4fd64fb4b3f5b035f9dc3366e039c8972f5924"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeLearnerLifecycle.h",
+      "blob": "f937e5cf487192311f8730992672b32e8f48d59b",
+      "sha256": "e1a9d0a0be2fe64fa443c2b445f1909336ef88be4f021155731ee50ca39397fb"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerScopedDefaults.h",
+      "blob": "a125083dfd32209dc4e5c482185191017f67c447",
+      "sha256": "6da33f9b2f4ca6b20564295ada5ed668ba3c4b6fc03d5e2bd6e9756556ef2beb"
+    }
+  ],
+  "reviewed_shared_contracts": [
+    "NativeOwnerEditSpec returns declared model policy before any legacy fallback. Parent override admission is separate.",
+    "ResolveOwnedNativeCapacitance rejects rebasing immutable baseline and preserves active/dormant per-membrane scales. Joint native edits validate requested physics before publication.",
+    "Legacy scalar C0 and per-path uniform writes are documented as compatibility behavior; accepted native C uses actual per-channel/storage baseline and never1nF fallback.",
+    "H1 fixed/follow ratio ownership and duplicate attachment precedence are distinct from public bool presence."
+  ],
+  "historical_and_current_runtime_evidence": [
+    {
+      "document": "ReviewedContractCoverage-20261202.json",
+      "bytes": 161079,
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b",
+      "scope": "Reviewed real assertions and exact evidence for finite A1-A8/L1-L8; not all217 connected/external assignment combinations."
+    },
+    {
+      "document": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "bytes": 11123,
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9",
+      "scope": "All16 finite contracts plus H1 completed in their stated scopes; no remaining A/L checks."
+    },
+    {
+      "document": "LegacyLifecycleBoolAccepted-20261205.json",
+      "bytes": 20651,
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb",
+      "scope": "Latest20 actual storage/lifecycle cases on current production Core; failure latch/recovery and4 healthy waveform preservation controls."
+    },
+    {
+      "document": "MixedInhibitionLinuxAcceptance-20261203.json",
+      "bytes": 19015,
+      "sha256": "38431ceb1e7bf16c1b5082415d7ab5460f93188c6d38b4a776ce3f9dc6213cb7",
+      "scope": "Actual12 mixed inhibition/native cases plus4 independent readers; fixed Branch NextSeg versus following SegEI, clipping/growth and imports."
+    },
+    {
+      "document": "LegacyGrowthFrozenInhibitionAcceptance-20261204.json",
+      "bytes": 11558,
+      "sha256": "b7de1aeb94ef247181a5997b437c6104b3f4328ef49e434076a3679b4d7fae7a",
+      "scope": "Original8 saved legacy models: real frozen inhibition routing/readout controls; not a new cold Train."
+    },
+    {
+      "document": "CapacitanceFullAsanK1Verification.json",
+      "bytes": 2084,
+      "sha256": "a694fa1964843d675b33860b2eec902ebdbb3dd89958ca7638593cbbb64b7547",
+      "scope": "Accepted native capacitance ownership/search/history/transport gate; original ASan scope and leak policy preserved."
+    }
+  ],
+  "source_semantics_reviewed_own_properties": 35,
+  "source_semantics_reviewed_shared_names": 18,
+  "existing_runtime_results_not_repeated": true,
+  "complete_public_watcher_connected_property_matrix": false,
+  "all_property_runtime_acceptance": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "new_Native_calls": 0,
+  "new_scientific_Train": 0,
+  "limitations": [
+    "Source catalog/direct lexical uses are not a complete C++ call graph or native execution proof. Shared helpers and mode/owner precedence are reviewed separately.",
+    "Source ADefault assignments do not attest effective defaults after storage/Copy/XML/Build. Existing native graph/response evidence retains its original scope.",
+    "Accepted finite A/L/H1 controls are credited by their explicit case assertions, not a Cartesian product or independent sweep of every property assignment.",
+    "Legacy compatibility fields without a native policy mapping must not be used as if they were active factors in a new typed native condition."
+  ]
+}
