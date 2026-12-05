@@ -79,3 +79,31 @@ Python239 уже проверил полное равенство разобра
 external input bundle. В handoff добавлена обязательная повторная проверка
 реальных терминальных владельцев P6 и точного списка двух control records.
 Эти новые функции ещё не приняты сервером и не подключены к Native.
+
+## Срез после241
+
+Python маршруты binding/parent/batch/claim/external inputs приняты212 source
+проверками; реальный незавершённый P6 блокирует admission до чтения fixture
+указателя. Исправление корпусов отдельно принято200/60/39/270. Это не
+положительное чтение полного каталога и не приёмка CPP Native schema2.
+
+Для оставшегося C++ Setup необходимо прочитать genuine tail pointer/study,
+tail analysis, continuation/original configuration, copied partial analysis,
+настоящий partial analysis через отдельный pointer, original failed pointer
+и tail Native result. Сравнить tuple из четырёх ссылок с выбранной строкой
+sealed глобального каталога. Plain result.json каталога читать только через
+его analysis manifest и проверенный member; форму будущей ссылки из fixture
+не использовать как подтверждение.
+
+Источник физического импорта — tail post-cal-archive/pre-test-lock/corpus;
+его raw/stored хеши должны совпасть с condition-ссылками на исходный0af.
+Старого полного study нет. Исходные Train pointers и lock-lineage проверяются
+отдельно; неизвестный P6 capture не переносится на Train. Затем вызывается
+проверенный Semantic239 и общая проверка всех P7 batch/окон. NModel создавать
+после всех этих проверок. Schema1 должна сохранить прежние негативные
+сценарии, включая два retained P4 Train с неизвестным capture.
+
+В additional external inputs добавить также два фактических control файла
+из handoff.control_records; сейчас проверяются их ссылки/хеши в каталоге и
+повторном admission, но сами control файлы ещё не перечислены как отдельные
+bundle members. Scientific group whitelist до C++ интеграции не расширять.
