@@ -1,3 +1,10 @@
+05.12.2026: [Branch/Ns/Fast3:1 TP/2 FP/5 TN, целевой выход+3мс](FinalBranchNsFast3ScientificResult-20261205.ru.md).
+[Последняя Classic/Ns/Fast3 модель сохранена и импортирована после timeout](FinalClassicNsFast3InterruptedExport-20261205.ru.md).
+[Приёмка467 записей миграции и16 PostTune/GUI cases](Final467ScriptRetirementServerAcceptance-20261205.ru.md),
+[контракт metadata primary collector](AcceptancePrimaryArchive.ru.md).
+[Текущее состояние полного плана](ImplementationStatus.ru.md). Датированные записи
+ниже сохраняют свои прежние условия и статусы; они не описывают живые задания05.12.
+
 26.11.2026: [Classic, лимит 24: TP1/FP1/FN0/TN6 и временные реакции](ClassicCandidateCap24RecognitionResults-20261126.ru.md).
 Все первичные данные распознавания независимо восстановлены; исход Train по бюджету сохраняется.
 [Матрица порядка/пауз Classic q3](ClassicQ3CadenceMatrix-20261126.ru.md) допущена 33/33 проверками и выполняется на Elder.

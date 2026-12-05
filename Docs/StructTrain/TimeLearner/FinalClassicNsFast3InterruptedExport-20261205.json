@@ -1,0 +1,362 @@
+{
+  "kind": "timelearner_final_ClassicNsFast3_interrupted_publication_and_native_recovery",
+  "schema_version": 1,
+  "UTC": "2026-12-05T02:56:16.240230+00:00",
+  "source_job": "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+  "source_records": {
+    "physical-snapshots.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/physical-snapshots.json",
+      "sha256": "3bcc02a2fa93450157ee6094ae70262cc940ba3c0a1a0c6980c0c2507513b949",
+      "size": 1244
+    },
+    "process-result.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/process-result.json",
+      "sha256": "164cfe261f72e5eeb29648d787dc6e92975f585cdd2e46509d075372e7d6ed6b",
+      "size": 4329
+    },
+    "cold-start-accepted.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/cold-start-accepted.json",
+      "sha256": "97ce5fbc839d3007f32df65590312c013f75db81fc1bae12d2b605e0a3fae4ce",
+      "size": 777304
+    },
+    "train-job.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train-job.json",
+      "sha256": "d9ef9a62bda00554eaffb3a6880d55ebac95b76a8b05f2435fd2e136de5cb06e",
+      "size": 674042
+    },
+    "train/native/train_physical_model_data.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/native/train_physical_model_data.json",
+      "sha256": "2f61fe0fb68c653075481141f4fbf683dff083c7c34e4bd2b15585ce55ca41c9",
+      "size": 20788697
+    },
+    "train/process/result.json": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/process/result.json",
+      "sha256": "568b871d9c835f913853c4231bd017193e0f26ab1f79ff15ac45fab569093f63",
+      "size": 4329
+    }
+  },
+  "source_execution": {
+    "all_processes_closed": true,
+    "execution": "timeout",
+    "kind": "timelearner_process_result",
+    "mapping_error": "cooperative_capture_not_ready",
+    "model_time": null,
+    "operational_diagnostics": {
+      "contained_streams_match": true,
+      "error_records": 0,
+      "examples": [
+        {
+          "chunk": 1,
+          "excerpt": "*** Aborted at 1796437172 (unix time) try \"date -d @1796437172\" if you are using GNU date ***",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 2,
+          "excerpt": "PC: @                0x0 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 3,
+          "excerpt": "*** SIGTERM (@0x3e800000d3d) received by PID 376782 (TID 0x73ffc1489fc0) from PID 3389; stack trace: ***",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 4,
+          "excerpt": "    @     0x73ffc1c88206 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 5,
+          "excerpt": "    @     0x73ffc0e45330 (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 6,
+          "excerpt": "    @     0x73ffc1844fbe (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 7,
+          "excerpt": "    @     0x73ffc1979ccd (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 8,
+          "excerpt": "    @     0x73ffc184bfee (unknown)",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 9,
+          "excerpt": "    @     0x73ffc1853241 QCryptographicHash::hash()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 10,
+          "excerpt": "    @     0x5af216c92283 NmsdkWorker::Write()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 11,
+          "excerpt": "    @     0x5af216cc1e92 NmsdkWorker::PublishCheckedNativeCompositeArchive()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 12,
+          "excerpt": "    @     0x5af216cc0a0d NmsdkWorker::PublishCheckedNativeCompositeArchive()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 13,
+          "excerpt": "    @     0x5af216c9ce4e _ZZN12_GLOBAL__N_17ExecuteIN5NMSDK18NNeuronTimeLearnerEEEiRKNS_3JobERK7QStringbENKUlT_T0_T1_T2_E_clIN3RDK5UEPtrINSF_8UStorageEEENSG_INSF_12UEnvironmentEEENSG_INSF_10UContainerEEENSG_IS2_EEEEDaS9_SA_SB_SC_.isra.0",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 14,
+          "excerpt": "    @     0x5af216c9f3e2 (anonymous namespace)::Execute<>()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 15,
+          "excerpt": "    @     0x5af216ca71c5 RunTimeLearnerTrainingJob()",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        },
+        {
+          "chunk": 16,
+          "excerpt": "    @     0x5af216c65a38 main",
+          "severity": "unclassified",
+          "stream": "stderr.log"
+        }
+      ],
+      "kind": "timelearner_operational_diagnostics",
+      "policy": "owned-streams-v1",
+      "reasons": [
+        "stream_changed_during_review:stderr.log"
+      ],
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": "needs_review",
+      "streams": [
+        {
+          "bytes": 0,
+          "path": "stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 1151,
+          "path": "stderr.log",
+          "sha256": "9debb49944fd1158dabb3bde817c14275144c49912f58c66314306d6f0b2a250"
+        }
+      ],
+      "unclassified_stderr_chunks": 19,
+      "warning_records": 0
+    },
+    "ownership_scope": "bound_cgroup",
+    "reason": "wall_budget_exhausted",
+    "returncode": null,
+    "runtime_fingerprint": "0be93b71ba1929025fc4680cab583e5e375b44429574b6e5ca7e489b4c78250a",
+    "runtime_provenance": "incomplete_loaded_files",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "wall_seconds": 33000.83118823636
+  },
+  "physical_audit": {
+    "kind": "physical_model_data_audit",
+    "schema_version": 1,
+    "data_only": true,
+    "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+    "pattern_size": 4,
+    "branch": false,
+    "frequency_hz": 2000.0,
+    "threshold_path": "$.LTZone",
+    "threshold_classes": [
+      "TLNativeFast3F2000_LTZone"
+    ],
+    "effective_threshold": 100.0,
+    "source_training_evidence_checked": false,
+    "native_import_verified": false,
+    "training_certificate_transferred": false,
+    "calibration_confirmed": false,
+    "evaluation_verdict": null,
+    "explicit_conversion_data": false,
+    "native_conversion_verified": false
+  },
+  "physical_source_boundary": {
+    "kind": "timelearner_closed_physical_snapshot",
+    "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+    "schema_version": 1,
+    "sha256": "25a7db700b6e8f6981d488e10d62d73f216852b6f2444aed86164532cd500eb4",
+    "state_kind": "diagnostic"
+  },
+  "actual_parameters": [
+    {
+      "length": 241,
+      "resistance": 86000000,
+      "synapses": 13
+    },
+    {
+      "length": 201,
+      "resistance": 86000000,
+      "synapses": 11
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "observed_probes": 434,
+  "full_history_audit_complete": false,
+  "source_training_outcome": "budget_exhausted",
+  "interruption_location_observation": "Captured SIGTERM stack includes QCryptographicHash::hash, NmsdkWorker::Write and PublishCheckedNativeCompositeArchive; stage durations and root IO cause are not inferred.",
+  "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+  "native_import": {
+    "terminal": {
+      "native_process_completed": true,
+      "physical_roundtrip_verified": true,
+      "portable_model_audit": {
+        "kind": "physical_model_data_audit",
+        "schema_version": 1,
+        "data_only": true,
+        "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+        "pattern_size": 4,
+        "branch": false,
+        "frequency_hz": 2000.0,
+        "threshold_path": "$.LTZone",
+        "threshold_classes": [
+          "TLNativeFast3F2000_LTZone"
+        ],
+        "effective_threshold": 100.0,
+        "source_training_evidence_checked": false,
+        "native_import_verified": false,
+        "training_certificate_transferred": false,
+        "calibration_confirmed": false,
+        "evaluation_verdict": null,
+        "explicit_conversion_data": true,
+        "native_conversion_verified": false
+      },
+      "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+      "model_sha256": "fa86c03e7b1a12d4362db23d77e5730f2071a9a21439f0da39eb7c3d013ba1d8",
+      "source_package_sha256": "25a7db700b6e8f6981d488e10d62d73f216852b6f2444aed86164532cd500eb4",
+      "source_evidence_included": false,
+      "explicit_conversion": true,
+      "explicit_threshold_candidate": false,
+      "training_certificate_transferred": false,
+      "calibration_confirmed": false,
+      "original_execution_reclassified": false,
+      "scientific_verdict": null,
+      "resource_reservation": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-native-identity-import-20261205-r1/resource-reservation.json",
+        "sha256": "c5ba9c6f389d05b70e7b7aebfafb30504d92e46ade70db16b995aee5528d0e31",
+        "size": 2263
+      }
+    },
+    "terminal_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-native-identity-import-20261205-r1/terminal.json",
+      "sha256": "0e1f927de3141158334b4bc0eea2256cfeb40a330622230ea50b5189e0c80283",
+      "size": 1588
+    },
+    "model": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-native-identity-import-20261205-r1/native/model.json",
+      "sha256": "b66962a965eb8eafc3fb3498b7d82a57b7aefcc3aa3d5dbd4c7636848861f117",
+      "size": 42727050
+    }
+  },
+  "import_controller": {
+    "kind": "timelearner_final_ClassicNsFast3_closed_snapshot_native_import",
+    "schema_version": 1,
+    "job_id": "Jump12-final-ClassicNs-Fast3-DATA4-audit-and-native-import-20261205-r2",
+    "unit": "tl-Jump12-final-ClassicNs-Fast3-DATA4-audit-and-native-import-20261205-r2",
+    "base": "/home/user/Nmsdk-experiments",
+    "actor": "/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204",
+    "actor_commit": "485c2ee51047cc7fc4931d96ce7c1eb20835f9a1",
+    "sdk_source": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/source",
+    "runtime_manifest": {
+      "path": "/home/user/Nmsdk-builds/Jump12-H1-native-SDK-20261203-r2/logs/NeuroModelerConsole-runtime.json",
+      "sha256": "fa37f0f3125ba07cdad37ca4f9fab24fe2cb6cf45db992646b3314e69dbd6951",
+      "size": 12578
+    },
+    "source_output": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+    "source_records": {
+      "physical": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/native/train_physical_model_data.json",
+        "sha256": "2f61fe0fb68c653075481141f4fbf683dff083c7c34e4bd2b15585ce55ca41c9",
+        "size": 20788697
+      },
+      "job": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train-job.json",
+        "sha256": "d9ef9a62bda00554eaffb3a6880d55ebac95b76a8b05f2435fd2e136de5cb06e",
+        "size": 674042
+      },
+      "process": {
+        "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/process/result.json",
+        "sha256": "568b871d9c835f913853c4231bd017193e0f26ab1f79ff15ac45fab569093f63",
+        "size": 4329
+      }
+    },
+    "source_closure_sha256": "5c087093f28318ac61c75639b4505c941a6d1fc5c73b9ad01ea864f7b4a109ac",
+    "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+    "conversion_job_id": "Jump12-final-ClassicNs-Fast3-DATA4-native-identity-import-20261205-r1",
+    "worker_sha256": "b5195245c711d6a5026fa794e2352dc961cbe3e08ad2d0fb3b69a68348de31c1",
+    "purpose": "Audit exact20.8MB physical snapshot from closed M40 Classic/Ns/Fast3 timeout,434 observed probes, then production native identity conversion/import on frozen H1 Console. Original33000s timeout/incomplete_loaded_files/incomplete history remain negative; no Train/certificate/recognition claims. Preparation6GiB/256MiB lease ends before production8GiB Native reservation;32GiB disk floor."
+  },
+  "import_controls_commit": "4ba1a71974eae20a84309665e9c18f7cbef4f98a",
+  "original_cross_host_inspection_failure": "r1 import preparation rejected contained_worker_epoch_changed before any Native. r2 binds fresh closure observed on original M40; original inspector was not weakened.",
+  "baseline_job": "Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1",
+  "baseline_control_commit": "e69e32f646929768f11ee923d23f8400eb91b323",
+  "baseline_last_observed": {
+    "unit": "MainPID=94136\nActiveState=active\nInvocationID=54e1ab4fcec94a97bba42fdaa265c29b\n"
+  },
+  "auxiliary_baseline_controller_ceiling_correction": {
+    "before": {
+      "MainPID": "94136",
+      "MemoryCurrent": "336547840",
+      "MemoryMax": "15032385536",
+      "ActiveState": "active",
+      "InvocationID": "54e1ab4fcec94a97bba42fdaa265c29b"
+    },
+    "Native_policy_changed": false,
+    "sources_changed": false,
+    "after": {
+      "MainPID": "94136",
+      "MemoryCurrent": "336326656",
+      "MemoryMax": "4294967296",
+      "ActiveState": "active",
+      "InvocationID": "54e1ab4fcec94a97bba42fdaa265c29b"
+    },
+    "reason": "Correct oversized auxiliary Python owner ceiling to the4GiB coordinator allowance within the declared12GiB Main reserve; contained Native remains8GiB. No model or Native source/runtime mutation."
+  },
+  "source_primary_job": "M40-final-ClassicNs-Fast3-interrupted-source-primary-20261205-r1",
+  "source_primary_control_commit": "720ac2f98234a2d3c1b03e373daa82d78012ac54",
+  "source_primary_dispatch": {
+    "control_commit": "720ac2f98234a2d3c1b03e373daa82d78012ac54",
+    "request_sha256": "c842030fd8f7b2414f8d5251ecb5b9f45863255b0d82f7b400f422e0a617e88b",
+    "unit": "tl-M40-final-ClassicNs-Fast3-interrupted-source-primary-20261205-r1",
+    "state": "MainPID=2506694\nActiveState=active\nSubState=running\nInvocationID=9df73aa406ed4a2a8d98cb2309d0a74f\n"
+  },
+  "new_Train": false,
+  "source_original_failure_preserved": true,
+  "training_certificate_created": false,
+  "classification_result_available": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
