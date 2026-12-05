@@ -48,7 +48,7 @@
   "requirement": "Build/Calculate/Reset return true; semantic configuration and training failures remain explicit typed diagnostics, never Exact or a successful scientific result.",
   "new_mathematical_goal": false,
   "previous_finite_AL_acceptance_reopened": false,
-  "status": "source_confirmed_not_runtime_fixed",
+  "status": "baseline_reproduced_and_independently_archived; candidate_build_in_progress",
   "scope": [
     "Classic and Branch legacy BuildStructure failure",
     "Classic and Branch legacy resistance-bounds failure",
@@ -79,5 +79,19 @@
   ],
   "whole_stage1_accepted": false,
   "whole_plan_complete": false,
-  "new_scientific_Train_required": false
+  "new_scientific_Train_required": false,
+  "baseline": "LegacyLifecycleBoolBaseline-20261205.json",
+  "candidate_pulse": "6ce946b60c656ec52ec21c1c6f04b7cbc4f4bc90",
+  "candidate_root": "5002af275dd7c1762988daa07750720aebb20f85",
+  "declared_existing_affected_test_ids": [
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/0",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/1",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/2",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/3",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/4",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/5",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/6",
+    "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/7"
+  ],
+  "candidate_native_acceptance": false
 }
