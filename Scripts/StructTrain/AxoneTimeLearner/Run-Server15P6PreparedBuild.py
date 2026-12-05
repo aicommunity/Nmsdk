@@ -30,6 +30,9 @@ def p4_closed():
         path=CTL/f'p4-last-four-195-h{ordinal}-native-01/controller/result.json'
         try:value=read(path)
         except (FileNotFoundError,json.JSONDecodeError):return False
+        need(value.get('kind')=='axone_registered_p4_batch_controller' and value.get('schema_version')==1 and
+            value.get('group')==ordinal and value.get('phase')=='native' and value.get('previous_training_repeated') is False,
+            'p4_controller_scope_changed')
         if not value.get('finished'):return False
         need(value.get('complete') is True,'p4_native_controller_failed_no_build')
         job=value['native_group_owned_job']
