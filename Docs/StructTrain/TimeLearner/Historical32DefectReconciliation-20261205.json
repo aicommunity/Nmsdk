@@ -1,0 +1,913 @@
+{
+  "kind": "timelearner_historical_32_defect_current_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T12:32:24.326184+00:00",
+  "source_report": {
+    "repository": "root",
+    "read_snapshot_commit": "d63f7eced53eeb7a7620e5589b81ed4520acefe7",
+    "path": "Docs/Audit/TimeLearner-2026-09-26-review/SYSTEMATIZATION_2026-10-25.md",
+    "git_blob": "bdd70f0d33961a6c793b8097b28c3d1a54089e49",
+    "bytes": 46226,
+    "sha256": "2e7fcee36e22c58361da05ef7f5fb29af1c8c9abf74a08ff8f27656b120fb71d",
+    "reported_date": "2026-10-25T11:30:00+03:00",
+    "reported_code_baseline": "38b9b32651ee2a670b5d4d829645d4a5c897d953",
+    "code_baseline_resolution": {
+      "kind": "nmsdk_root_revision_resolution",
+      "schema_version": 1,
+      "original_revision": "38b9b32651ee2a670b5d4d829645d4a5c897d953",
+      "resolved_revision": "11f06e4c31f2d945e17c37d5060d4bfdd5bab93b",
+      "rewritten": true,
+      "scientific_verdict": null
+    },
+    "actual_original_runtime_heads_not_inferred_from_root_gitlinks": true
+  },
+  "current_scope": {
+    "root": "d63f7eced53eeb7a7620e5589b81ed4520acefe7",
+    "PulseLib": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+    "Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "records": [
+    {
+      "ID": "ERR-01",
+      "historical_source_line": 64,
+      "historical_source_row": "| ERR-01 | скрипт (e05_job) | `NMSDK_CONSOLE` выставлялся после импорта `repro_cold_lib`. Train шёл на Console диспетчера (e05b), а Console из spec получал только Test | smoke NSR показал, что spec-Console в Train не используется (NS 7.3; коммит `6cefd37de`) | A1 ×5 (09:10–09:18 МСК) и NSR smoke ×3 (09:23) невалидны (CS; NS) | исправлено `5c8f25124` + TRAIN_GATE; перезапуск `_r2` | один источник бинарника на задачу; readback sha Console в Train и Test |",
+      "historical_component": "скрипт (e05_job)",
+      "historical_claim": "`NMSDK_CONSOLE` выставлялся после импорта `repro_cold_lib`. Train шёл на Console диспетчера (e05b), а Console из spec получал только Test",
+      "historical_status": "исправлено `5c8f25124` + TRAIN_GATE; перезапуск `_r2`",
+      "current_treatment": "retired_launcher_replaced",
+      "current_review": "Оригинальный wrong-binary инцидент сохраняется. Новый runner разрешает immutable runtime до запуска и связывает фактически загруженные файлы; import старого launcher больше не выбирает Console.",
+      "current_evidence_ids": [
+        "ST9",
+        "RUNTIME",
+        "LIFE"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-02",
+      "historical_source_line": 65,
+      "historical_source_row": "| ERR-02 | скрипт (e05_job) / методика | Если Classic отказал (`cpp_training_failure_1`), Test запускался на необученном шаблоне (L 52 48 27 1, Capacity 1e-9, NPMembraneBio) | метрики Classic совпадали между вариантами (E4_c == E4off_c, E5_c == E5off_c) | все ранние метрики Classic E1–E5 (CS, аудит B) | исправлено `626e1944c` (train_valid, test_is_trained, metrics_basis, пропуск тестов на шаблоне) | обязательный гейт «Test обучен» до любой метрики |",
+      "historical_component": "скрипт (e05_job) / методика",
+      "historical_claim": "Если Classic отказал (`cpp_training_failure_1`), Test запускался на необученном шаблоне (L 52 48 27 1, Capacity 1e-9, NPMembraneBio)",
+      "historical_status": "исправлено `626e1944c` (train_valid, test_is_trained, metrics_basis, пропуск тестов на шаблоне)",
+      "current_treatment": "transfer_and_outcome_contract_verified",
+      "current_review": "Train failure не превращается в успех шаблонного Test. Завершённый экспорт и stopped diagnostic evaluation различаются; перенос проверяет полную фактическую модель.",
+      "current_evidence_ids": [
+        "L5",
+        "L8",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L5",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-03",
+      "historical_source_line": 66,
+      "historical_source_row": "| ERR-03 | скрипт (be_transfer) | Перенос best-effort структуры в Test не проверялся: анализатор be_Test давал 0 строк | DL11/DL17 `AGENT_KILL … be_Test analyzer gives 0 rows` (03:21–03:22) | задачи `*_BE`, `*_BE2` | временный обход: be_transfer по умолчанию выключен (`ff536f60e`); диагностический BE3 с проверкой be_check L/C/tips (CS) | штатная операция «экспорт обученной/BE структуры в Test» с readback |",
+      "historical_component": "скрипт (be_transfer)",
+      "historical_claim": "Перенос best-effort структуры в Test не проверялся: анализатор be_Test давал 0 строк",
+      "historical_status": "временный обход: be_transfer по умолчанию выключен (`ff536f60e`); диагностический BE3 с проверкой be_check L/C/tips (CS)",
+      "current_treatment": "transfer_and_outcome_contract_verified",
+      "current_review": "Ноль строк или неполный перенос не дают положительный verdict. Native versioned transfer и complete observations заменяют best-effort XML overlay; исходный обход не объявлен новым научным результатом.",
+      "current_evidence_ids": [
+        "L5",
+        "L8",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L5",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-04",
+      "historical_source_line": 67,
+      "historical_source_row": "| ERR-04 | скрипт (e05_job) / методика | При `metrics_basis=be_transfer_rejected_structure` и `test_is_trained=False` метрики всё равно считаются и пишутся, хотя Test идёт на шаблоне L 52 48 27 1 | SNAP: 7 задач D_c100 с m_S4 −0.40…−0.41 и m8_iti6 −0.57…−0.66 при final_L 1 1 1 1. Для сравнения, NS_E5_c_N0 те же метрики корректно пропускает | значения D c100 all/nextseg/preinh_nextseg/nextseg_segei в CS (например «nextseg n0/n1 −0.575») | **открыто** | единое правило: при test_is_trained=False метрики = null |",
+      "historical_component": "скрипт (e05_job) / методика",
+      "historical_claim": "При `metrics_basis=be_transfer_rejected_structure` и `test_is_trained=False` метрики всё равно считаются и пишутся, хотя Test идёт на шаблоне L 52 48 27 1",
+      "historical_status": "**открыто**",
+      "current_treatment": "transfer_and_outcome_contract_verified",
+      "current_review": "Метрики шаблона не выдаются за результат обучения. Diagnostic Test разрешён только с явным источником остановленного состояния и маркировкой исхода.",
+      "current_evidence_ids": [
+        "L5",
+        "L8",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L5",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-05",
+      "historical_source_line": 68,
+      "historical_source_row": "| ERR-05 | PulseLib (SoftCold) / методика | SoftCold канонизирует TipR последнего отвода до 86000000 (TipResistanceCanonLast). Джиттер-сид не действует, Console детерминирован | пары s0/s1/s2 побитно совпадают; W0 — все 5 results.csv md5 f82febbc; W1 simk2 j0/jp01/jm01 md5 ab162e0a (CS); `W0_BR25_NEXTSEG_LAUNCH.tsv`: `SoftCold_train_overwrote_post_reset_TipR` | все «реплики» E05, W0, W1 и тройка W08/br480_nextseg/h0_b480 (одна структура) | **открыто**; лишние реплики сняты AGENT_KILL (DL11 03:16, DL17 03:18) | явный параметр Seed с проверкой расхождения реплик |",
+      "historical_component": "PulseLib (SoftCold) / методика",
+      "historical_claim": "SoftCold канонизирует TipR последнего отвода до 86000000 (TipResistanceCanonLast). Джиттер-сид не действует, Console детерминирован",
+      "historical_status": "**открыто**; лишние реплики сняты AGENT_KILL (DL11 03:16, DL17 03:18)",
+      "current_treatment": "historical_replication_claim_requalified",
+      "current_review": "Совпавшие deterministic seed-варианты остаются одной структурой. Не обещается случайность без реального источника и сохранения seed через Reset; новый отчёт не требует различия любых повторов.",
+      "current_evidence_ids": [
+        "PROPERTIES",
+        "SCI"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-06",
+      "historical_source_line": 69,
+      "historical_source_row": "| ERR-06 | PulseLib (Branch) | NoImprove-стоп на Rmin (kNoImproveLimit = 2) срабатывает рано, ещё до набора длины | E2_b / E3off_b / A1_E2_b / A1_E5_b все останавливаются на L 73 57 41 1 при ожидаемых 400/334/200/1 и 200/166/100/1 (DL11; SNAP) | все выводы Branch E2/E3/E5 | исправлено в коде: `02cc0c7` RminNoImproveMinProgress (по умолчанию 0 = старое поведение). Прогоном **не подтверждено**: A1 невалиден (ERR-01), A1_r2 в процессе | критерий остановки в спецификации; тест «L растёт до L_expect» |",
+      "historical_component": "PulseLib (Branch)",
+      "historical_claim": "NoImprove-стоп на Rmin (kNoImproveLimit = 2) срабатывает рано, ещё до набора длины",
+      "historical_status": "исправлено в коде: `02cc0c7` RminNoImproveMinProgress (по умолчанию 0 = старое поведение). Прогоном **не подтверждено**: A1 невалиден (ERR-01), A1_r2 в процессе",
+      "current_treatment": "legacy_control_retained_native_search_separate",
+      "current_review": "RminNoImproveMinProgress остаётся conditional legacy control. Его старый A1 не доказывает runtime effect; новый bounded measured search использует свежий rank и честные budgets, не старый latch как Exact.",
+      "current_evidence_ids": [
+        "A2",
+        "A4",
+        "A6",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "A2",
+        "A4",
+        "A6"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-07",
+      "historical_source_line": 70,
+      "historical_source_row": "| ERR-07 | скрипт (e05_job) | Ключ spec `L_expect` нигде не применяется (CS, аудит E05 C) | итоговая L не связана с ожиданием | Branch E2–E5 | **открыто** | либо применять как начальную/целевую L, либо удалить ключ |",
+      "historical_component": "скрипт (e05_job)",
+      "historical_claim": "Ключ spec `L_expect` нигде не применяется (CS, аудит E05 C)",
+      "historical_status": "**открыто**",
+      "current_treatment": "retired_prediction_not_convergence_requirement",
+      "current_review": "Неактивный L_expect старого launcher не введён как обязательное совпадение обученных длин. Аналитическая длина — гипотеза/порядок кандидатов; успех определяется измеренным остатком.",
+      "current_evidence_ids": [
+        "A2",
+        "A6",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "A2",
+        "A6"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-08",
+      "historical_source_line": 71,
+      "historical_source_row": "| ERR-08 | PulseLib (Branch) | При τ = 0.75 мс фиксированный EstDelayPerSeg 0.005 даёт взаимную блокировку окна пика d2 | E2_b smoke: L 1/1/9/1 на протяжении 300 итераций (CS) | E4_b_s0 на старом бинарнике только диагностический (L 18/17/11/1) | исправлено `a327676` InitEstDelayPerSeg (bump Nmsdk `2aef2cfe0`) | стартовая оценка из τ − dt (FM K7) |",
+      "historical_component": "PulseLib (Branch)",
+      "historical_claim": "При τ = 0.75 мс фиксированный EstDelayPerSeg 0.005 даёт взаимную блокировку окна пика d2",
+      "historical_status": "исправлено `a327676` InitEstDelayPerSeg (bump Nmsdk `2aef2cfe0`)",
+      "current_treatment": "legacy_predictor_retained_native_measurement_separate",
+      "current_review": "Legacy InitEstDelayPerSeg сохранён; его прогноз не доказывает пик. Native assignment использует реальные закрытые окна и отличает отдельную вершину от истинного слияния.",
+      "current_evidence_ids": [
+        "A1",
+        "A2",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "A1",
+        "A2"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-09",
+      "historical_source_line": 72,
+      "historical_source_row": "| ERR-09 | Bin (phase8_tiprmin_gate.py) | Гейт PostTune принудительно ставил в Test GlobalTimeStep 20000 (dt 0.05 мс), а Train и XT-тесты шли на 2000 | m8_gate, срабатывания gate ROW и C++-порог inference-mid во всех E05 считались при dt 0.05 (CS стр. 265) | m8_phase8_gate E2_b_s2 +0.0004, E4_b_s2_r −0.1510, E5_b_s2_r −0.0324; флаги XT `neuron_fired` (CS). m_S4, m8_gate05 и m8_iti6 не затронуты | исправлено Bin `78bcb00f` / Nmsdk `d0bdf11b5`; ключи переименованы `626e1944c` | один источник шага; readback шага в каждом тесте |",
+      "historical_component": "Bin (phase8_tiprmin_gate.py)",
+      "historical_claim": "Гейт PostTune принудительно ставил в Test GlobalTimeStep 20000 (dt 0.05 мс), а Train и XT-тесты шли на 2000",
+      "historical_status": "исправлено Bin `78bcb00f` / Nmsdk `d0bdf11b5`; ключи переименованы `626e1944c`",
+      "current_treatment": "frequency_and_runtime_contract_verified",
+      "current_review": "Forced Test20k launcher выведен из текущего дерева. Новая оценка связывает частоту модели, дерева, protocol и runtime; fresh(f)/retime(f) имеют реальные waveform controls.",
+      "current_evidence_ids": [
+        "L3",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L3"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "Bin",
+          "old_path": "Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase8_tiprmin_gate.py",
+          "archive_commit": "20c044f86286f101f344d3c42b78b6558f105508",
+          "blob_sha1": "02e8a6f3825a082e7f1b74c085301fb57dcb2684",
+          "content_sha256": "0200c4125429ec2907ba411afc20aed1a830a7520c37de8dcddcb2a0377a3a52"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-10",
+      "historical_source_line": 73,
+      "historical_source_row": "| ERR-10 | скрипт / Nmsdk (BuildStructure) | XML-патчи синапсов торможения (флаги PSI в Model_00.xml) не действуют: BuildStructure пересобирает нейрон из `NeuronClassName` | «inh off» и «on» совпадают (PL F2; PADE) | A1 `*_off` (PADE: игнорировать); ранние D; любые XML-переключатели торможения | исправлено для PSI: включение и выключение через класс `e706927c4`. Проверка: on −0.3416 против off −0.2748 (CS) | переключатели только через параметры, которые переживают пересборку; readback built_neuron_class |",
+      "historical_component": "скрипт / Nmsdk (BuildStructure)",
+      "historical_claim": "XML-патчи синапсов торможения (флаги PSI в Model_00.xml) не действуют: BuildStructure пересобирает нейрон из `NeuronClassName`",
+      "historical_status": "исправлено для PSI: включение и выключение через класс `e706927c4`. Проверка: on −0.3416 против off −0.2748 (CS)",
+      "current_treatment": "effective_storage_and_inhibition_contract_verified",
+      "current_review": "Physical PSI определяется storage-образами и реальными дочерними классами. XML-флаг без применения не считается вмешательством; текущий native graph/readback отделён от исторических заявлений.",
+      "current_evidence_ids": [
+        "L1",
+        "L4",
+        "H1",
+        "INH",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L1",
+        "L4"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-11",
+      "historical_source_line": 74,
+      "historical_source_row": "| ERR-11 | скрипт (clone_inh_grid.py) | `NEURON=SymInhC1e9` вместо AsymRmD001C1e9 (PL F1). Во всей сетке InhGrid PSI не был активен | IG: «NeuronModel во всех строках NSPNeuronGenSymInhC1e9» | InhGrid SoftCold 72 случая (PASS 0/72), выводы о вкладе торможения из IG | **открыто** (исправление скрипта **не подтверждено**; D обходил его через e05_job) | генерация сетки из spec с readback класса |",
+      "historical_component": "скрипт (clone_inh_grid.py)",
+      "historical_claim": "`NEURON=SymInhC1e9` вместо AsymRmD001C1e9 (PL F1). Во всей сетке InhGrid PSI не был активен",
+      "historical_status": "**открыто** (исправление скрипта **не подтверждено**; D обходил его через e05_job)",
+      "current_treatment": "retired_invalid_grid_preserved_as_invalid",
+      "current_review": "Неверный профиль InhGrid не исправляется задним числом в старых результатах. Старый clone tool удалён; новые профили объявлены и проверены по эффективной физике и actual stimulus.",
+      "current_evidence_ids": [
+        "L1",
+        "L4",
+        "INH",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L1",
+        "L4"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "Bin",
+          "old_path": "Configs/SpikeSamples/StructTrain/SelectivityInhGrid/clone_inh_grid.py",
+          "archive_commit": "11ad066eac74d26c3e71e471c8a5998323e79176",
+          "blob_sha1": "25c875f6fb550f575c801a9702616476e45a19c0",
+          "content_sha256": "4fe605ed365b31ec1d60c8fcf4ab2fc08458097268cac1888dfd17c3c539880d"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-12",
+      "historical_source_line": 75,
+      "historical_source_row": "| ERR-12 | скрипт (C1 launcher) + PulseLib | В C1 `set_tag` для SegEI ничего не делал (тегов SegEI в gen XML нет). Вес nextseg w0..w4 менял InhR, но результат не менялся | 16 segei-случаев = psi_k0 (md5 c4165040); nextseg w0..w4 — одинаковые results md5 a443fbfb (CS) | C1 sweep segei/nextseg-weight | исправлено `7d7651cf9` (вставка SegEI), `8953725b7` + PulseLib `d8add9a` (NextSegInhResistance); ensure_tag_after (CS) | тест «параметр меняет XML и меняет отклик» |",
+      "historical_component": "скрипт (C1 launcher) + PulseLib",
+      "historical_claim": "В C1 `set_tag` для SegEI ничего не делал (тегов SegEI в gen XML нет). Вес nextseg w0..w4 менял InhR, но результат не менялся",
+      "historical_status": "исправлено `7d7651cf9` (вставка SegEI), `8953725b7` + PulseLib `d8add9a` (NextSegInhResistance); ensure_tag_after (CS)",
+      "current_treatment": "effective_storage_and_inhibition_contract_verified",
+      "current_review": "В новых контрактах проверяются фактические contacts/routes, fixed NextSeg и follow-input SegEI, clipping и совпадающие offsets; одного присутствия тега недостаточно.",
+      "current_evidence_ids": [
+        "H1",
+        "INH",
+        "L4",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L4"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-13",
+      "historical_source_line": 76,
+      "historical_source_row": "| ERR-13 | PulseLib (F4) | Для genasym `Resistance bounds could not be derived` → exit_1 | ERROR при target_count = 0 (PL F4; CS) | genasym c25 | исправлено `2e5308e` | — |",
+      "historical_component": "PulseLib (F4)",
+      "historical_claim": "Для genasym `Resistance bounds could not be derived` → exit_1",
+      "historical_status": "исправлено `2e5308e`",
+      "current_treatment": "per_input_numeric_domain_verified",
+      "current_review": "Ns/Rs domains выводятся из каждого реального входа. Отсутствие общего пересечения не запрещает независимые Rs; ошибки допустимости не передаются lifecycle bool.",
+      "current_evidence_ids": [
+        "A4",
+        "LIFE"
+      ],
+      "current_contract_ids": [
+        "A4"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-14",
+      "historical_source_line": 77,
+      "historical_source_row": "| ERR-14 | методика / e05_job / PulseLib | В D nextseg и segei не влияют на результат. Readback_test `Enable*` = None; UsePresyn_n1 = 0 против 140/196 в Model | preinh_nextseg_n1 ≡ preinh_segei_n1 побитно; у nextseg_segei_n1 inh-on m8_iti6 == off (−0.00668) (CS 11:05; SNAP) | вся D c50 | **открыто**; D остановлена 25.10 в 11:22 | readback Enable* и числа синапсов в Test обязателен |",
+      "historical_component": "методика / e05_job / PulseLib",
+      "historical_claim": "В D nextseg и segei не влияют на результат. Readback_test `Enable*` = None; UsePresyn_n1 = 0 против 140/196 в Model",
+      "historical_status": "**открыто**; D остановлена 25.10 в 11:22",
+      "current_treatment": "historical_invalid_series_not_resumed",
+      "current_review": "D сохраняется остановленной. Неактивное торможение и неизвестный readback не становятся научным отрицанием механизма; новые реальные routing/intervention controls имеют отдельные источники.",
+      "current_evidence_ids": [
+        "H1",
+        "INH",
+        "SCI"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-15",
+      "historical_source_line": 78,
+      "historical_source_row": "| ERR-15 | Nmsdk/PulseLib (NormalizationMode) или методика | N0 и N1 побитно совпадают | D c100 all_n0 == all_n1, nextseg_n0 == n1, preinh_nextseg_n0 == n1 (CS; SNAP) | вся D c100 | **открыто** (вероятно, следствие ERR-16/ERR-04: обучения нет, Test идёт на шаблоне; **не подтверждено**) | readback NormalizationMode в Train и Test; приёмочный тест «N0 ≠ N1» |",
+      "historical_component": "Nmsdk/PulseLib (NormalizationMode) или методика",
+      "historical_claim": "N0 и N1 побитно совпадают",
+      "historical_status": "**открыто** (вероятно, следствие ERR-16/ERR-04: обучения нет, Test идёт на шаблоне; **не подтверждено**)",
+      "current_treatment": "historical_equivalence_claim_requalified",
+      "current_review": "Равные L/счётчики N0/N1 сами по себе не доказывают no-op. Проверяется реально применённый Ns bank и Rs; шаблонный Test исключён. Нормализации именуются Ns/Rs отдельно от Classic/Branch.",
+      "current_evidence_ids": [
+        "A3",
+        "A4",
+        "A8",
+        "L5",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "A3",
+        "A4",
+        "A8",
+        "L5"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-16",
+      "historical_source_line": 79,
+      "historical_source_row": "| ERR-16 | PulseLib (Classic) / методика | D c50 Classic: final_L = test_L = 25 22 14 1, совпадает с начальным шаблоном, хотя `converged_posttune_finalized` и train_valid true | L не растёт (CS флаг 1; SNAP) | D c50 gen/preinh_*/nextseg_segei | **открыто** | тест «Train меняет структуру либо явно пишет no-op» |",
+      "historical_component": "PulseLib (Classic) / методика",
+      "historical_claim": "D c50 Classic: final_L = test_L = 25 22 14 1, совпадает с начальным шаблоном, хотя `converged_posttune_finalized` и train_valid true",
+      "historical_status": "**открыто**",
+      "current_treatment": "unchanged_model_not_automatically_rejected",
+      "current_review": "Равенство final и initial допустимо, но не доказывает улучшение обучением. Cold/source identity, training certificate и Test различаются; необходимость любого L>1 не вводится.",
+      "current_evidence_ids": [
+        "A6",
+        "L5",
+        "L8",
+        "SCI"
+      ],
+      "current_contract_ids": [
+        "A6",
+        "L5",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-17",
+      "historical_source_line": 80,
+      "historical_source_row": "| ERR-17 | PulseLib (Classic + nextseg) | В D c100 с nextseg обучение не выходит из soft-cold: final_L 1 1 1 1 (nextseg_segei: 9 1 1 1), `not_converged_at_stop` | SNAP (.17, 7 задач) | D c100 all/nextseg/preinh_nextseg/nextseg_segei | **открыто** (новое наблюдение этого документа; причина **не подтверждена**) | разобрать, блокирует ли пассивный головной сегмент nextseg (PL Q2) поиск пика |",
+      "historical_component": "PulseLib (Classic + nextseg)",
+      "historical_claim": "В D c100 с nextseg обучение не выходит из soft-cold: final_L 1 1 1 1 (nextseg_segei: 9 1 1 1), `not_converged_at_stop`",
+      "historical_status": "**открыто** (новое наблюдение этого документа; причина **не подтверждена**)",
+      "current_treatment": "honest_search_outcome_not_old_cause_claim",
+      "current_review": "Незавершённый legacy Train не объявлен исправленным повторением D. Новый поиск ограничен явным бюджетом; stall/bounds не доказывают физическую невозможность, а diagnostic Test не создаёт сходимость.",
+      "current_evidence_ids": [
+        "A2",
+        "A4",
+        "A6",
+        "L8"
+      ],
+      "current_contract_ids": [
+        "A2",
+        "A4",
+        "A6",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-18",
+      "historical_source_line": 81,
+      "historical_source_row": "| ERR-18 | PulseLib (Classic N0) / Bin | NumSynapse в N0 упирается в kMaxSynapsesPerDend = 128 (c25 N0 [128,128,128,x]), а Ns == kMax отчитывается как «converged». NumSynapse в Test не переносится (phase9_preinh_bc_gate.py overlay_train_params) | PL F3 | Classic N0 c25 и все phase9-тесты | **открыто** | Ns == kMax — отдельный статус; перенос NumSynapse в Test с readback |",
+      "historical_component": "PulseLib (Classic N0) / Bin",
+      "historical_claim": "NumSynapse в N0 упирается в kMaxSynapsesPerDend = 128 (c25 N0 [128,128,128,x]), а Ns == kMax отчитывается как «converged». NumSynapse в Test не переносится (phase9_preinh_bc_gate.py overlay_train_params)",
+      "historical_status": "**открыто**",
+      "current_treatment": "measured_integer_and_full_transfer_verified",
+      "current_review": "Ns cap оценивается по остатку, а не равенству128. Quantized/BestEffort не Exact. Полное versioned состояние переносит реальный bank всех синапсов, не только L/несколько Rs.",
+      "current_evidence_ids": [
+        "A3",
+        "A6",
+        "L5",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "A3",
+        "A6",
+        "L5"
+      ],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "Bin",
+          "old_path": "Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py",
+          "archive_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "blob_sha1": "6728a64d8eea542b12ea1785c33be758c8294228",
+          "content_sha256": "edcbf2e69a37d15eed0f20eb5c875a7370a6a1ee7413f7ff76ffe8295bae29f2"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-19",
+      "historical_source_line": 82,
+      "historical_source_row": "| ERR-19 | методика (Train/Test) | Расхождение LTZ между Train и Test примерно ×2–4: в R0 gold Train LTZ 0.0115 ≠ Test 0.0476 | PL F5 | сравнения порогов Train и Test | **открыто**, причина **не подтверждена** | readback LTZ и порога в обоих |",
+      "historical_component": "методика (Train/Test)",
+      "historical_claim": "Расхождение LTZ между Train и Test примерно ×2–4: в R0 gold Train LTZ 0.0115 ≠ Test 0.0476",
+      "historical_status": "**открыто**, причина **не подтверждена**",
+      "current_treatment": "threshold_and_model_phases_separated",
+      "current_review": "Не требуется равенство Train и Test порогов разных фаз. Фиксируются реальная физика, conversion/calibration, её данные и actual chosen-threshold run; происхождение старого расхождения остаётся неизвестным.",
+      "current_evidence_ids": [
+        "L5",
+        "L6",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "L5",
+        "L6"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-20",
+      "historical_source_line": 83,
+      "historical_source_row": "| ERR-20 | методика / скрипты (шаг) | Шаг интегрирования задан в нескольких местах по-разному: `library.py` 0.05; в линии br25/W1/W2 Train 0.05, а Test 0.5; H0b — 20000 и в Train, и в Test; phase8 — 20000 (ERR-09) | TH стр. 9 и 31; FM §0 п.4, §1, K8 | E1_1* (TIMING/FASTSPAN/NEXTSEG_PSI_LIBRARY, 22.10) строились по `library.py`; W1/W2 и br25 обучались на одном ядре, а тестировались на другом; H0b | **открыто** (кроме ERR-09) | один источник шага; гейт «шаг Train == шаг Test» |",
+      "historical_component": "методика / скрипты (шаг)",
+      "historical_claim": "Шаг интегрирования задан в нескольких местах по-разному: `library.py` 0.05; в линии br25/W1/W2 Train 0.05, а Test 0.5; H0b — 20000 и в Train, и в Test; phase8 — 20000 (ERR-09)",
+      "historical_status": "**открыто** (кроме ERR-09)",
+      "current_treatment": "frequency_and_runtime_contract_verified",
+      "current_review": "Declared/actual frequency и dt входят в физический/protocol fingerprint. Старые смешанные шаги сохраняются отдельными условиями; текущие проверенные частотные цепочки не переименовывают исторический бинарник.",
+      "current_evidence_ids": [
+        "L3",
+        "RUNTIME",
+        "SCI"
+      ],
+      "current_contract_ids": [
+        "L3"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-21",
+      "historical_source_line": 84,
+      "historical_source_row": "| ERR-21 | PulseLib (Branch PostTune Rebuild) | Rebuild берёт ёмкость из текущего нейрона, а при неудаче откатывается на 1e-9. Доходит ли параметр класса до Test-модели, не проверено | FM §1 (NNeuronTimeLearner.cpp ≈6311–6345) | все Branch на переопределённой τ | частично: в `29c7ead` overrides учитываются и в PostTune rebuild (pulselib log); readback в Test **не подтверждён** | readback Capacity/Rm/Rs после PostTune |",
+      "historical_component": "PulseLib (Branch PostTune Rebuild)",
+      "historical_claim": "Rebuild берёт ёмкость из текущего нейрона, а при неудаче откатывается на 1e-9. Доходит ли параметр класса до Test-модели, не проверено",
+      "historical_status": "частично: в `29c7ead` overrides учитываются и в PostTune rebuild (pulselib log); readback в Test **не подтверждён**",
+      "current_treatment": "storage_preserving_transaction_verified",
+      "current_review": "Branch PostTune реконструирует действительный storage/import graph без1nF fallback. Native C0 хранит реальные неоднородные каналы; кандидат проходит commit/rollback и конечную проверку.",
+      "current_evidence_ids": [
+        "A7",
+        "L5",
+        "L6",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "A7",
+        "L5",
+        "L6"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-22",
+      "historical_source_line": 85,
+      "historical_source_row": "| ERR-22 | PulseLib (схема интегрирования) | При τ < dt/2 схема Гаусса–Зейделя неустойчива; при τ = dt задержки нет | Rmi 5e6 при C 7.5e-11 (τ_inh 0.375 мс) даёт разлёт до 1e56–1e117 (FM §2, строго); AsymRm C25e12 (τ 0.25) неустойчив; TauH0_S25 (τ = dt) не даёт задержки (FM §3) | классы AsymRm C25e12, TauH0_S25, варианты с Rm_inh < 1e7 | **открыто** (в коде защиты нет; **не подтверждено**, что она есть) | валидация параметров при загрузке: τ ≥ 2·dt |",
+      "historical_component": "PulseLib (схема интегрирования)",
+      "historical_claim": "При τ < dt/2 схема Гаусса–Зейделя неустойчива; при τ = dt задержки нет",
+      "historical_status": "**открыто** (в коде защиты нет; **не подтверждено**, что она есть)",
+      "current_treatment": "integrator_specific_numeric_domain_verified",
+      "current_review": "Рекомендация прежнего аудита tau>=2dt не принята как универсальное правило. Допустимость учитывает реальный интегратор, C/Rm, проводимости/Ns/PSI и текущий timestep; invalid model не маскируется как обучение.",
+      "current_evidence_ids": [
+        "A4",
+        "A7",
+        "PROPERTIES"
+      ],
+      "current_contract_ids": [
+        "A4",
+        "A7"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-23",
+      "historical_source_line": 86,
+      "historical_source_row": "| ERR-23 | PulseLib (нормализация → синхронизация) | После нормализации окно ищет argmax пика, и в него попадают соседние импульсы. Синхронизация сдвигается пропорционально c = τ/S, у N1 сильнее, чем у N0 (NNeuronTimeLearner.cpp ~4290–4340) | NS §2; Branch stale sync: W03 6.95 мс при tol 2.08 (N0, `c8a0a89`); E1_b на 21-й итерации теряет синхронизацию после правки TipR ×1.15 (NS) | отказы Classic E1; Branch W03 | **открыто**: stage1 `10f0e6d` ResyncAfterNormalization и stage2 `24d3e45` SyncCapacitanceTrim (+`652e094` лог) на smoke исход не изменили (NS 7.5; SNAP) | измерять пик по ядру отвода, а не по максимуму суммы |",
+      "historical_component": "PulseLib (нормализация → синхронизация)",
+      "historical_claim": "После нормализации окно ищет argmax пика, и в него попадают соседние импульсы. Синхронизация сдвигается пропорционально c = τ/S, у N1 сильнее, чем у N0 (NNeuronTimeLearner.cpp ~4290–4340)",
+      "historical_status": "**открыто**: stage1 `10f0e6d` ResyncAfterNormalization и stage2 `24d3e45` SyncCapacitanceTrim (+`652e094` лог) на smoke исход не изменили (NS 7.5; SNAP)",
+      "current_treatment": "assigned_peak_and_revision_verification_verified",
+      "current_review": "При Train выбирается максимум закреплённого импульса, не общий максимум пачки. Отдельная ранняя вершина допустима, слитая неоднозначна; edits инвалидируют измерения и нужен fresh all-input gate.",
+      "current_evidence_ids": [
+        "A1",
+        "A5",
+        "A6"
+      ],
+      "current_contract_ids": [
+        "A1",
+        "A5",
+        "A6"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-24",
+      "historical_source_line": 87,
+      "historical_source_row": "| ERR-24 | PulseLib (Classic) | Classic отказывает с `cpp_training_failure_1`, отводы упираются в Rmax 1e10. На быстрых τ отказывают все E1–E5 | CS аудит B; DL11 E1/E2/E3off/E4off_c без метрик; SNAP NSR/NSC | весь Classic E05 | **открыто** (вопрос к Тиму в CS: поднять rmax, принять отказную структуру или сделать правильный перенос) | см. §5 |",
+      "historical_component": "PulseLib (Classic)",
+      "historical_claim": "Classic отказывает с `cpp_training_failure_1`, отводы упираются в Rmax 1e10. На быстрых τ отказывают все E1–E5",
+      "historical_status": "**открыто** (вопрос к Тиму в CS: поднять rmax, принять отказную структуру или сделать правильный перенос)",
+      "current_treatment": "honest_bounds_outcome_and_transfer_verified",
+      "current_review": "Rmax/no-improve не считаются сходимостью; предел не повышается ради Done. Сохраняются точные допуски, измеренный лучший кандидат и причина остановки; Test относится к перенесённой модели.",
+      "current_evidence_ids": [
+        "A4",
+        "A6",
+        "L5",
+        "L8"
+      ],
+      "current_contract_ids": [
+        "A4",
+        "A6",
+        "L5",
+        "L8"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-25",
+      "historical_source_line": 88,
+      "historical_source_row": "| ERR-25 | методика (тестовый протокол) | Цель идёт первой без паузы, состояние предыдущего паттерна переносится (ITI carry-over) | §1.1 п.4; при ITI 6 с у psi2.5 остаётся смещение первого предъявления ≈1.5% (CS) | C1, W0, W01, W04, simk2, combo; любые «PASS» с целью на первой позиции | временный обход: в e05_job добавлены тесты qA/qB, iti6 (перестановка, 6 с) и target-pos7 (`1ec0ac2ca`); REPASS_ITI6 | порядок и пауза в протоколе, см. §5 |",
+      "historical_component": "методика (тестовый протокол)",
+      "historical_claim": "Цель идёт первой без паузы, состояние предыдущего паттерна переносится (ITI carry-over)",
+      "historical_status": "временный обход: в e05_job добавлены тесты qA/qB, iti6 (перестановка, 6 с) и target-pos7 (`1ec0ac2ca`); REPASS_ITI6",
+      "current_treatment": "protocol_dependence_preserved",
+      "current_review": "Исходный order/ITI не отменяется новым robustness-тестом. Reset-per-trial и continuous stream, target position и predecessor проверяются раздельно; августовские визуальные4/8–6/8 сохраняют свой протокол.",
+      "current_evidence_ids": [
+        "HIST",
+        "ORDER",
+        "SCI"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-26",
+      "historical_source_line": 89,
+      "historical_source_row": "| ERR-26 | скрипт (REPASS launcher) | Запуск идёт пакетами, ядра простаивают. Для inh_c50/c100 не создан `posttune_complete.flag`; inh_c25_genasym_n0 упал по тайм-ауту rc124 | RI; CS | 32 случая REPASS inh_c50/c100 VOID | **открыто** | общая очередь с поштучным запуском, см. §5 |",
+      "historical_component": "скрипт (REPASS launcher)",
+      "historical_claim": "Запуск идёт пакетами, ядра простаивают. Для inh_c50/c100 не создан `posttune_complete.flag`; inh_c25_genasym_n0 упал по тайм-ауту rc124",
+      "historical_status": "**открыто**",
+      "current_treatment": "retired_queue_replaced",
+      "current_review": "Новый scheduler использует реальные owned process handles и resource reservations; timeout/пропуск наблюдений не становятся PASS. Старый VOID/rc124 сохранён как выполнение/валидность, не качество модели.",
+      "current_evidence_ids": [
+        "ST9",
+        "L8",
+        "SCI"
+      ],
+      "current_contract_ids": [
+        "L8"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-27",
+      "historical_source_line": 90,
+      "historical_source_row": "| ERR-27 | скрипт (диспетчер .17) | У диспетчера не было `NMSDK_ROOT`: 22 задачи завершились с rc = 2, диспетчер простаивал 01:48–02:14 МСК | DL17 (22 строки `rc=2`); CS | E05 на .17 (перезапущены как `_r`) | исправлено (окружение диспетчера, перезапуск 02:14, DL17 `DISPATCH_START … 02:14:31`) | проверка окружения при старте очереди |",
+      "historical_component": "скрипт (диспетчер .17)",
+      "historical_claim": "У диспетчера не было `NMSDK_ROOT`: 22 задачи завершились с rc = 2, диспетчер простаивал 01:48–02:14 МСК",
+      "historical_status": "исправлено (окружение диспетчера, перезапуск 02:14, DL17 `DISPATCH_START … 02:14:31`)",
+      "current_treatment": "historically_repaired_new_preflight_scope",
+      "current_review": "Исходный rc2 из-за среды остаётся setup failure. Новая декларация проверяет sources/runtime/resources до Native; более поздние действительные результаты имеют собственную closure.",
+      "current_evidence_ids": [
+        "ST9",
+        "RUNTIME",
+        "LIFE"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [
+        {
+          "repository": "root",
+          "old_path": "Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e05_job.py",
+          "archive_commit": "cb0bb0c322736406d9e73a0b5542b3b3a5ba33ec",
+          "blob_sha1": "dbeb4e60f2440885dbb601c1c737fa6144834c98",
+          "content_sha256": "297edc12b8cb1245420259acc457a30eac2bf9719f00ebd39b1f68c58f7c182b"
+        }
+      ],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-28",
+      "historical_source_line": 91,
+      "historical_source_row": "| ERR-28 | скрипт (диспетчер .11) | Диспетчер резервировал 6 слотов под REPASS, хотя шли только 2 | CS | недозагрузка .11 | исправлено (RESERVE_N = 2) | резерв по факту живых процессов |",
+      "historical_component": "скрипт (диспетчер .11)",
+      "historical_claim": "Диспетчер резервировал 6 слотов под REPASS, хотя шли только 2",
+      "historical_status": "исправлено (RESERVE_N = 2)",
+      "current_treatment": "historically_repaired_new_reservation_scope",
+      "current_review": "Старые RESERVE_N не перенесены в новый admission. Учёт Main и фактических owned groups отделён от видимой CPU-загрузки; дисковые/RAM лимиты проверяются по фазе.",
+      "current_evidence_ids": [
+        "ST9",
+        "SCI"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-29",
+      "historical_source_line": 92,
+      "historical_source_row": "| ERR-29 | скрипты запуска W0/W1/W2 | ошибка подсчёта `running_consoles` через pgrep | коммит `f217ca388` «fix running_consoles pgrep bug»; суть ошибки (лишние или недостающие запуски) **не подтверждена** | W0/W1/W2 launch | исправлено `f217ca388` | одна очередь вместо самописных ожиданий |",
+      "historical_component": "скрипты запуска W0/W1/W2",
+      "historical_claim": "ошибка подсчёта `running_consoles` через pgrep",
+      "historical_status": "исправлено `f217ca388`",
+      "current_treatment": "retired_name_based_process_counting",
+      "current_review": "Имя процесса/pgrep не является достаточным владением. Новый runner связывает PID, epoch/handle и actual executable/runtime; прежний fix не перепроверяет исходные остановленные задания.",
+      "current_evidence_ids": [
+        "ST9",
+        "L8",
+        "LIFE"
+      ],
+      "current_contract_ids": [
+        "L8"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-30",
+      "historical_source_line": 93,
+      "historical_source_row": "| ERR-30 | Bin / тестовые входы (A15) | Проводка Test-входов повреждена: synapse_fanout и дубли генератора | аудит 10-20, стр. 210 и 317 | 45 Test-входов матрицы; Classic S25 (H0) унаследовал повреждённую проводку из `SelectivityAsymRm/EXP_span25ms_packA_gen` | частично (B1/B2 исправили только `TimeLearnerMatrix/inputs`) | проверка проводки каждого Model_00.xml перед запуском |",
+      "historical_component": "Bin / тестовые входы (A15)",
+      "historical_claim": "Проводка Test-входов повреждена: synapse_fanout и дубли генератора",
+      "historical_status": "частично (B1/B2 исправили только `TimeLearnerMatrix/inputs`)",
+      "current_treatment": "effective_graph_transfer_and_stimulus_verified",
+      "current_review": "Проводка проверяется как фактический граф и предъявленный pattern hash. Повреждённые старые45 inputs не объявлены исправленными задним числом; новый ModelSpec/import и frozen routing имеют отдельные проверки.",
+      "current_evidence_ids": [
+        "L4",
+        "L5",
+        "INH",
+        "ST9"
+      ],
+      "current_contract_ids": [
+        "L4",
+        "L5"
+      ],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-31",
+      "historical_source_line": 94,
+      "historical_source_row": "| ERR-31 | инфраструктура .17 | Console под Elder на .17 падал (`stack smashing` в EmitToGlog, child_rc −6) | `evidence/DEBT_17_GLOG_ABI_FIX_2026-10-22.ru.md` | phase9/H2/W33 на .17 до 22.10 | исправлено (loader path, тот же документ) | — |",
+      "historical_component": "инфраструктура .17",
+      "historical_claim": "Console под Elder на .17 падал (`stack smashing` в EmitToGlog, child_rc −6)",
+      "historical_status": "исправлено (loader path, тот же документ)",
+      "current_treatment": "historically_repaired_isolated_runtime_scope",
+      "current_review": "ABI/loader инцидент прошлой машины сохранён. Новые runtime/build и actual loaded sets изолированы; это не ретроспективное подтверждение карты загрузки старого процесса.",
+      "current_evidence_ids": [
+        "RUNTIME",
+        "LIFE"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    },
+    {
+      "ID": "ERR-32",
+      "historical_source_line": 95,
+      "historical_source_row": "| ERR-32 | инфраструктура | Сборка normsync на .17 перезаписала основной `Bin/NeuroModelerConsole` (25.10 ок. 09:05 МСК) | Подтверждено Тимом 25.10 11:35. Испорченный бинарник сохранён в `~/normsync/incident17/NeuroModelerConsole.bad_0905` (23621344 байт, mtime 09:05; `ls`, .17, 11:36 МСК). Восстановлен из копии pre_e05 (sha256 начинается с `10bcd5db`, со слов Тима; sha сам не перепроверял). Сборкам запрещено писать в `Bin/`, теперь они идут в отдельные каталоги: `~/normsync/build_rs2` существует (`ls`, .17). E05 работает на своих копиях `~/e05_bin/...` (DL11/DL17) | Прогоны с основным `Bin/NeuroModelerConsole` на .17 примерно с 09:05 до восстановления (окно точно не установлено) | **исправлено, обход процедурный** | Собирать только вне дерева `Bin/`. Бинарник задачи — неизменяемая копия, её sha записывать в manifest |",
+      "historical_component": "инфраструктура",
+      "historical_claim": "Сборка normsync на .17 перезаписала основной `Bin/NeuroModelerConsole` (25.10 ок. 09:05 МСК)",
+      "historical_status": "**исправлено, обход процедурный**",
+      "current_treatment": "isolated_build_and_immutable_runtime_scope",
+      "current_review": "Новые сборки и runtime разделены, работающий SDK не обновляется. Старый reported hash восстановленного Console не объявлен заново измеренным; новые exact executable/source/provenance имеют собственные квитанции.",
+      "current_evidence_ids": [
+        "RUNTIME",
+        "LIFE"
+      ],
+      "current_contract_ids": [],
+      "obsolete_tool_history_records": [],
+      "original_run_replayed_for_this_review": false,
+      "original_scientific_success_reclassified": false,
+      "legacy_behavior_equivalence_claimed": false
+    }
+  ],
+  "evidence": {
+    "AL": {
+      "path": "Docs/StructTrain/TimeLearner/ReviewedContractCoverage-20261202.json",
+      "bytes": 161079,
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b"
+    },
+    "FINITE": {
+      "path": "Docs/StructTrain/TimeLearner/FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "bytes": 11123,
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9"
+    },
+    "PROPERTIES": {
+      "path": "Docs/StructTrain/TimeLearner/CurrentPropertyLedger-20261205.json",
+      "bytes": 354586,
+      "sha256": "6403570f96ac715e1853835e797f8e2edf42f013728128b46902cb0687bf35b6"
+    },
+    "ST9": {
+      "path": "Docs/StructTrain/TimeLearner/Stage09Accepted-20261205.json",
+      "bytes": 10407,
+      "sha256": "4929e1d44fbbbabe1cc989878d5e29a92eef36f49ad8310eb82619fe2088b67e"
+    },
+    "L8": {
+      "path": "Docs/StructTrain/TimeLearner/LargeConsoleL8Accepted-20261203.json",
+      "bytes": 7132,
+      "sha256": "7d4fcd6c7c7c09b3a2529272def7dbeec6235fd64e602fa57d0d37c789625bbe"
+    },
+    "H1": {
+      "path": "Docs/StructTrain/TimeLearner/MixedInhibitionLinuxAcceptance-20261203.json",
+      "bytes": 19015,
+      "sha256": "38431ceb1e7bf16c1b5082415d7ab5460f93188c6d38b4a776ce3f9dc6213cb7"
+    },
+    "INH": {
+      "path": "Docs/StructTrain/TimeLearner/LegacyGrowthFrozenInhibitionAcceptance-20261204.json",
+      "bytes": 11558,
+      "sha256": "b7de1aeb94ef247181a5997b437c6104b3f4328ef49e434076a3679b4d7fae7a"
+    },
+    "SCI": {
+      "path": "Docs/StructTrain/TimeLearner/FinalScientificAdditionalProfiles-20261205.json",
+      "bytes": 10291,
+      "sha256": "572e89113c2d1d2e575f716f851177e18acdaa04a74bed23b9681c6f5d033428"
+    },
+    "HIST": {
+      "path": "Docs/StructTrain/TimeLearner/HistoricalCompletedEvidenceRevalidation-20261107.json",
+      "bytes": 6637,
+      "sha256": "715268cb89ba4db641a2bf7a92dda5914236ea2aeabc5e464d7fd99cb5b33e79"
+    },
+    "ORDER": {
+      "path": "Docs/StructTrain/TimeLearner/HistoricalProtocolCompletionVerification.json",
+      "bytes": 1209,
+      "sha256": "07a6247318d6f1e480162913f62d6bed616abf5a8517f1e5a675e6b878d14395"
+    },
+    "RUNTIME": {
+      "path": "Docs/StructTrain/TimeLearner/NativeRuntimeInterfaceAcceptanceVerification.json",
+      "bytes": 1037,
+      "sha256": "16515922200f02d5dae56562eb8bcda07c7c1a2dbc817e71ce8e306cee49f89e"
+    },
+    "LIFE": {
+      "path": "Docs/StructTrain/TimeLearner/LegacyLifecycleBoolAccepted-20261205.json",
+      "bytes": 20651,
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb"
+    }
+  },
+  "algorithm_contract_evidence": "AL",
+  "closed_finite_contract_evidence": "FINITE",
+  "reviewed_historical_rows": 32,
+  "all_historical_defects_claimed_fixed": false,
+  "new_Native_calls": 0,
+  "new_Train": 0,
+  "SeriesD_resumed": false,
+  "full_history_registry_complete": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "limits": [
+    "This reconciles one explicit32-row audit, not all August-through-current campaigns.",
+    "Current typed native/pipeline contract evidence does not retroactively repair legacy outputs or prove old loaded binaries.",
+    "Historical failures, partial fixes, changed criteria and source-only versus runtime evidence remain distinct."
+  ]
+}
