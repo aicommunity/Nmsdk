@@ -118,3 +118,33 @@ TEST_F(AxoneArborLocalSequenceCheck, AnUnchangedCallerPacketCannotMasqueradeAsAn
     AxoneArborLocalSequence sequence("wrong_packet",b,items);EXPECT_THROW(sequence.StartNextReceiver(),std::invalid_argument);
     sequence.Stop("fixture_complete");EXPECT_EQ(model->GetNumComponents(),3);EXPECT_FALSE(sequence.Complete());
 }
+TEST_F(AxoneArborLocalSequenceCheck, OwnFeedbackInputPropertiesUseColonSeparatedIdentityPaths){
+    const auto b=PrivateArbor(1);AxoneArborLocalSequence sequence("property_paths",b,LocalItems(b));
+    sequence.StartNextReceiver();const auto identity=NmsdkTools::IdentifyModel(model.Get());ASSERT_TRUE(identity["valid"].toBool());
+    unsigned feedbackInputs=0;
+    for(const auto& value:identity["model"].toObject()["bindings"].toArray()){
+        const auto row=value.toObject();const auto target=row["target"].toString();
+        if(target=="$.ArborLocal_Feedback0:Input"||target=="$.ArborLocal_Feedback1:Input"){
+            ++feedbackInputs;EXPECT_EQ(row["source"].toString(),QString("$.ArborLocal_Teacher.Generator1:Output"));
+        }
+    }
+    EXPECT_EQ(feedbackInputs,2u);sequence.Stop("fixture_complete");EXPECT_EQ(model->GetNumComponents(),3);
+    EXPECT_EQ(sequence.Report()["temporary_helpers_remaining"].toInt(),0);
+}
+TEST_F(AxoneArborLocalSequenceCheck, ATemporaryOutputCannotDisappearWhileDrivingAnOriginalSynapse){
+    const auto b=PrivateArbor(1);AxoneArborLocalSequence sequence("foreign_output",b,LocalItems(b));sequence.StartNextReceiver();
+    const auto& selected=b.receivers.front();const auto& path=selected.paths.front();
+    const auto resolved=tree->ResolvePortPath(path.port);const auto dot=resolved.rfind('.');ASSERT_NE(dot,std::string::npos);
+    const auto from=tree->GetName()+"."+resolved.substr(0,dot);const auto property=resolved.substr(dot+1);
+    const auto destination=selected.receiver->GetName()+"."+path.membranePath+".ExcSynapse1";
+    auto synapse=model->GetComponentL<NPulseSynapseCommon>(destination,true);ASSERT_TRUE(synapse);
+    ASSERT_TRUE(model->BreakLink(from,property,destination,"Input"));synapse->Input.DetachFrom();
+    ASSERT_TRUE(model->CreateLink("ArborLocal_Feedback0","Output",destination,"Input"));
+    EXPECT_THROW(sequence.Stop("foreign_feedback_destination"),std::invalid_argument);EXPECT_TRUE(sequence.RecoveryRequired());
+    EXPECT_TRUE(model->GetComponent("ArborLocal_Feedback0",true));EXPECT_TRUE(model->GetComponent("ArborLocal_Teacher",true));
+    // Explicit caller repair of this test's deliberate mutation. No automatic
+    // rollback is claimed by the coordinator, and no physical time advances.
+    ASSERT_TRUE(model->BreakLink("ArborLocal_Feedback0","Output",destination,"Input"));synapse->Input.DetachFrom();
+    ASSERT_TRUE(model->CreateLink(from,property,destination,"Input"));sequence.Stop("caller_repaired_fixture");
+    EXPECT_EQ(model->GetNumComponents(),3);EXPECT_EQ(sequence.Report()["temporary_helpers_remaining"].toInt(),0);
+}

@@ -81,7 +81,7 @@ def main():
                 else:raise ValueError('arbor_sequence_source_semantic_mutation_accepted:'+label)
         need(snapshot(source)==before,'immutable_source_export')
         result.update(analysis_complete=True,module_commits=modules,source_records=list(records.values()),source_files=len(records),
-            python_AST_files=sum(name.endswith('.py')for name in records),native_cases_declared=15,foundation_cases_declared=113,
+            python_AST_files=sum(name.endswith('.py')for name in records),native_cases_declared=17,foundation_cases_declared=115,
             semantic_mutations_rejected=negatives,contracts=[dict(workspace_path=name,bytes=len(gen.encoded(value)),
                 sha256=hashlib.sha256(gen.encoded(value)).hexdigest())for name,value in one.items()],
             production_status='Uncompiled source. Real M2 Native checks and full five-span M4 studies remain pending.')

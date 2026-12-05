@@ -17,10 +17,10 @@ def need(value,reason):
     if not value:raise ValueError('arbor_local_sequence_'+reason)
 def contracts(source):
     ids=['AxoneArborLocalSequenceCheck.'+name for name in re.findall(r'TEST_F\(AxoneArborLocalSequenceCheck,\s*(\w+)\)',(source/CHECKS).read_text(encoding='utf-8'))]
-    need(len(ids)==len(set(ids))==15,'fifteen_real_fixtures')
+    need(len(ids)==len(set(ids))==17,'seventeen_real_fixtures')
     cpp=(source/'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp').read_text(encoding='utf-8')
     need('#include "../Support/AxoneArborLocalSequenceChecks.inc"'in cpp and '#include "TimeLearner/AxoneArborLocalSequence.h"'in cpp,'real_translation_unit')
-    old=_prior.contracts(source)[_prior.FOUNDATIONS];combined=list(dict.fromkeys(old['expected_test_ids']+ids));need(len(combined)==113,'complete_regression_inventory')
+    old=_prior.contracts(source)[_prior.FOUNDATIONS];combined=list(dict.fromkeys(old['expected_test_ids']+ids));need(len(combined)==115,'complete_regression_inventory')
     records=[]
     for name in dict.fromkeys(CODE+[r['workspace_path']for r in old['source_records']]):
         raw=(source/name).read_bytes().replace(b'\r\n',b'\n');records.append(dict(workspace_path=name,canonical_lf_bytes=len(raw),canonical_lf_sha256=hashlib.sha256(raw).hexdigest()))
