@@ -1,0 +1,23 @@
+digraph measured_length {
+  graph [rankdir=TB, bgcolor="white", ranksep=0.24, nodesep=0.25, pad=0.08];
+  node [shape=box, fontname="Times New Roman", fontsize=16, color="black", margin="0.12,0.07"];
+  edge [fontname="Times New Roman", fontsize=14, color="black"];
+  measured [label="Не менее трёх различных измеренных длин\nв одной области применимости наблюдений"];
+  eligible [shape=diamond, label="Повторы согласованы,\nошибки монотонны,\nвременной допуск ещё не достигнут?"];
+  bracket [shape=diamond, label="Есть соседние длины\nс ошибками разных знаков\nи свободной целой длиной между ними?"];
+  midpoint [label="Предложить целую середину\nLнов = Lₐ + floor((Lᵦ − Lₐ)/2)"];
+  onesided [shape=diamond, label="Все интервалы ошибок\nстрого одного знака?"];
+  secant [label="По ближайшей к нулю ошибке и её соседу\nвычислить односторонний прогноз секущей\nограничить областью и округлить длину"];
+  fallback [label="Нет измеренного уточнения\nвыбрать ещё не проверенную длину\nпо конечной политике поиска"];
+  probe [label="Отказаться от уже проверенного кандидата\nприменить допустимое изменение между пробами\nизмерить закреплённый отклик заново"];
+  measured -> eligible;
+  eligible -> bracket [label="да"];
+  eligible -> fallback [label="нет"];
+  bracket -> midpoint [label="да"];
+  bracket -> onesided [label="нет"];
+  onesided -> secant [label="да"];
+  onesided -> fallback [label="нет"];
+  midpoint -> probe;
+  secant -> probe;
+  fallback -> probe;
+}
