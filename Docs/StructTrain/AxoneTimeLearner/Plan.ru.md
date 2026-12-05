@@ -1,3 +1,13 @@
+Срез241: [исправление сравнения source/Native корпусов принято](ParentCorpusFidelityAcceptance-20261206.ru.md):
+200 source тестов, все60 настоящих корпусов,39 C++ metadata проверок
+на270 batch. 50 локальных Native-копий канонические,10 основных
+переформатированы Qt; полное содержание совпало во всех случаях.
+Отказ CPP cleanup сохранён, компиляция/probe не повторялись.
+[Python schema2 binding/reader/claim/external inputs принят212 проверками](RetainedP7PythonIntegration-20261206.ru.md),
+включая отказ на настоящей незавершённой P6 до чтения fixture указателя.
+C++ schema2 Setup/Runtime, полная сборка и1+10 всё ещё нужны; научный
+P7 не открыт. Живые P6 продолжаются без изменения условий.
+
 Срез239/240: [reader составного родителя P7 проверен на настоящих данных](P7RetainedParentAcceptance-20261206.ru.md).
 Приняты58 Python source тестов, полные inventories десяти родителей и26
 C++ metadata проверок; исходный auxiliary-отказ владельца сохранён,
