@@ -132,7 +132,8 @@ def main():
             compiled_source_closure=serial['source_closure'],build_flags=serial['build_flags'],
             protocol_sha256=record(sdk/(BASE+'protocols/P6-main-bound-admission-v1.json'))['sha256'],
             runtime_transport_sha256=record(transport_path)['sha256'],compiler_transport_sha256=transport['compiler_transport_sha256'])
-        inherited_path=directory/'runtime-context.json';write(inherited_path,context)
+        inherited_path=directory/'runtime-context.json'
+        publish(BASE+'execution/bound-node-group-control-v1/'+tag+'/runtime-context.json',context,inherited_path)
         for i in range(10):
             case='p'+str(i).zfill(2);attempt=c.label(tag,i)
             identity=dict(execution_node=node,execution_profile=c.PROFILE,parallel_index=i,condition_record=condition_record,
