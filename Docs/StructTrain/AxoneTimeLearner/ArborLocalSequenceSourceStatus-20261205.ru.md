@@ -39,3 +39,19 @@ Configure и два объекта библиотеки прошли, а тес�
 Чередование отдельных предъявлений и общая пластичность не реализованы
 этим координатором и также остаются необходимыми. Основная P6 на SDK0af
 продолжает работу; её исходник, условия и лимиты не менялись.
+
+Запущен `AX214-Arbor-Local-Sequence-Build-01` для точного root
+`d4bd4bea44b3b29f1e97b5d99fcd6fe6570067ad`, Bin
+`dae7075482fc10f7a44ae1d200842f89efad93f4`, Pulse696bbe0f и Rdkd59225a7.
+Сначала подготавливается отдельный чистый SDK
+`C:\Projects\nmsdk-axone-sdks\d4bd4bea`, затем сверяются декларации15/113
+и выполняется сборка с одним компилятором. Три object preflight проверяют
+новый локальный координатор, привязку тренера и настоящий translation unit
+NativeProbe. Предыдущий отказ должен быть сохранён, его Job — закрыт.
+
+Контрольный результат:
+`C:\Projects\nmsdk-axone-control\arbor-local-sequence-build-214-owner-01\result.json`.
+Build/runtime namespace — `d4bd4bea-arbor-local-sequence-release-01`,
+свидетельства — `Builds/build-arbor-local-sequence-d4bd4bea-01` подE:-root.
+Точные оператор и pack records включены в `Operations/arbor-local-sequence-214`.
+Владелец только собирает; настоящий набор113 после этого ещё необходим.
