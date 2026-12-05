@@ -1,0 +1,125 @@
+{
+  "kind": "timelearner_scientific_report_format_profile",
+  "schema_version": 1,
+  "applies_to": [
+    "Classic",
+    "Branch"
+  ],
+  "standards": [
+    {
+      "designation": "ГОСТ 7.32-2017",
+      "role": "research_report_structure_and_presentation",
+      "catalog_status_on_checked_date": "active",
+      "catalog": "https://protect.gost.ru/gost/details/7d280e43-7036-4a69-8e6e-d15867028343",
+      "official_imprint_text_copy": "https://iriran.ru/sites/default/files/gost_7.32-2017.pdf",
+      "catalog_corrections": [
+        "ИУС 2-2019",
+        "ИУС 3-2020",
+        "ИУС 1-2022"
+      ],
+      "full_correction_text_review_complete": true
+    },
+    {
+      "designation": "ГОСТ Р 7.0.100-2018",
+      "role": "bibliographic_description_only_not_citation_rules",
+      "catalog_status_on_checked_date": "active",
+      "catalog": "https://protect.gost.ru/gost/details/389dfd5a-535a-458a-81c3-14b729b1cee1",
+      "catalog_corrections": [
+        "ИУС 3-2020"
+      ],
+      "full_text_review_complete": false,
+      "full_correction_text_review_complete": true,
+      "applicable_clauses_reviewed": [
+        "1",
+        "5.10.4.8",
+        "5.10.4.9",
+        "5.10.8.10",
+        "7.6.7.1",
+        "7.6.7.2",
+        "7.6.7.3"
+      ],
+      "source_text": "https://library.istu.edu/content/gost-r-7-0-100-2018.pdf"
+    }
+  ],
+  "page": {
+    "width_mm": 210,
+    "height_mm": 297,
+    "margins_mm": {
+      "left": 30,
+      "right": 15,
+      "top": 20,
+      "bottom": 20
+    },
+    "clause": "7.32-2017:6.1.1"
+  },
+  "body": {
+    "font": "Times New Roman",
+    "project_font_size_pt": 14,
+    "standard_minimum_font_size_pt": 12,
+    "line_spacing": 1.5,
+    "first_line_indent_mm": 12.5,
+    "color": "000000",
+    "clause": "7.32-2017:6.1.1"
+  },
+  "headings": {
+    "main_sections_start_new_page": true,
+    "numbered_headings_bold_initial_capital_no_terminal_dot": true,
+    "structural_headings_centered_uppercase": true,
+    "clauses": [
+      "7.32-2017:6.2",
+      "7.32-2017:6.4"
+    ]
+  },
+  "page_numbers": {
+    "position": "bottom_center",
+    "format": "arabic_digits_only",
+    "title_counted_but_number_hidden": true,
+    "clause": "7.32-2017:6.3"
+  },
+  "figures": {
+    "caption": "Рисунок {number} — {title}",
+    "caption_alignment": "center_below_explanatory_text",
+    "first_mention_cross_reference_required": true,
+    "clause": "7.32-2017:6.5"
+  },
+  "equations": {
+    "editable_format": "OMML",
+    "alignment": "center",
+    "number": "right_parenthesized_arabic",
+    "symbols_explained_immediately_below": true,
+    "clause": "7.32-2017:6.8"
+  },
+  "tables": {
+    "caption": "Таблица {number} — {title}",
+    "caption_alignment": "left_above_table_without_indent",
+    "continued_table_caption_required": true,
+    "clause": "7.32-2017:6.6",
+    "compact_tables_keep_together": true,
+    "compact_table_max_rows": 12,
+    "compact_table_max_text_characters": 2000,
+    "header_alignment": "center",
+    "body_alignment": "left"
+  },
+  "prepared_at": "2026-12-05",
+  "edition": 7,
+  "status": "scoped_requirements_applied_candidate_not_yet_released",
+  "previous_format_profile": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/gost-format-profile.json",
+    "bytes": 4693,
+    "sha256": "092c2c2aac3ec776bc431ca951bdcb872bf58a8baca9fa730ef73a236fc20ce5",
+    "text_newlines": "LF"
+  },
+  "administrative_scope": "Тематические научные описания; реквизиты зарегистрированного отчёта НИР, сведения об организации и подписи не вымышляются.",
+  "bibliography": {
+    "source_ids": "stable technical identifiers",
+    "presentation_numbers": "first appearance separately per document",
+    "body_references": "square brackets",
+    "list_label": "Arabic number followed by full stop",
+    "first_line_indent_mm": 12.5,
+    "uncited_source_groups_not_listed": true,
+    "report_clause": "ГОСТ7.32-2017:5.10.2,6.16"
+  },
+  "standards_compliance_accepted": false,
+  "scientific_acceptance": false,
+  "final_visual_acceptance": false
+}
