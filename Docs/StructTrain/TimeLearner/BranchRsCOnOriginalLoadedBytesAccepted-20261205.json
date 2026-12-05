@@ -1,0 +1,1089 @@
+{
+  "kind": "timelearner_Branch_Rs_COn_COff_original_loaded_bytes_accepted",
+  "schema_version": 1,
+  "UTC": "2026-12-05T14:04:57.480808+00:00",
+  "prior_immutable_evidence": [
+    {
+      "path": "Docs/StructTrain/TimeLearner/RsCapacitanceExistingScientificCredit-20261204.json",
+      "commit": "389c013728d20e808241172b2e4dfa0f46912dec",
+      "blob_sha1": "b9d64680a16a41cbdf7ea404d289e83175d7c18f",
+      "bytes": 52736,
+      "sha256": "d478e597248e9ccdae240caa91474e991d37817fb8d9fe21fc8f7e0770a1d5bf"
+    },
+    {
+      "path": "Docs/StructTrain/TimeLearner/BranchRsCOnReportRestorationAndVisualCredit-20261204.json",
+      "commit": "389c013728d20e808241172b2e4dfa0f46912dec",
+      "blob_sha1": "a3d07290f6eeefdaeff19caaecd65d05bb9b2f02",
+      "bytes": 6922,
+      "sha256": "e92454d05d0b44b9cab7df658c8aa8a43ddfb0341761ca4db584fa830e1740a9"
+    }
+  ],
+  "scope": "Original four preflight/Train captures: twoCOn/COff phases each,112 phase-file bindings,28 distinct binaries. Byte preservation, not a reconstruction of past execution.",
+  "producer_launch": {
+    "control_commit": "450b307235dc58cd52600397e881106055d6ace8",
+    "request_sha256": "a6c3a6bea5a17fdd2ac0dd47428655620c20d613ba64eecd609ab2e69a4f171d",
+    "unit": "tl-Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r2",
+    "state": "MainPID=1716098\nActiveState=active\nSubState=running\nInvocationID=7e0b93913fd84241b98a823572bbcf80\n"
+  },
+  "producer_terminal": {
+    "already_in_source_archive": 1,
+    "archived_loaded_files": 27,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2343,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/07/07d46ac4fadef997ef378caa5563b5b730751f16d41ea85f71223179dcabf10b",
+      "schema_version": 1,
+      "sha256": "07d46ac4fadef997ef378caa5563b5b730751f16d41ea85f71223179dcabf10b"
+    },
+    "execution": "completed",
+    "independent_restoration_complete": false,
+    "members": 44,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r2.json",
+      "sha256": "07d46ac4fadef997ef378caa5563b5b730751f16d41ea85f71223179dcabf10b",
+      "size": 2343
+    },
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_training_outcome_unchanged": true,
+    "scientific_verdict": null,
+    "unique_loaded_records": 28,
+    "validity": "original_loaded_bytes_complete"
+  },
+  "producer_catalogue": {
+    "already_present_in_original_archive": 1,
+    "bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 9038,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/68/68ca894f23e84c82db278044f8e987f24869a904673b6b7fcedf45c1b78e7d1e",
+      "schema_version": 1,
+      "sha256": "68ca894f23e84c82db278044f8e987f24869a904673b6b7fcedf45c1b78e7d1e"
+    },
+    "expanded_bytes": 53443315,
+    "independent_restoration_complete": false,
+    "kind": "timelearner_Branch_Rs_COn_COff_loaded_byte_archive_supplement",
+    "members": 44,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "new_loaded_file_members": 27,
+    "original_capture_byte_coverage_complete": true,
+    "original_capture_phase_bindings": 112,
+    "original_process_execution_not_recreated": true,
+    "original_source_bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1662374,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/0d/0dec398b9009e4f4111ff4dea8ac05e559236d57ccbc08a71c2d244843b30a7f",
+      "schema_version": 1,
+      "sha256": "0dec398b9009e4f4111ff4dea8ac05e559236d57ccbc08a71c2d244843b30a7f"
+    },
+    "original_source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/Jump12-BranchRs-COn-COff-cold-full-primary-20261130.json",
+      "sha256": "96292e4674a44551f5e453385832cd0d79ad553e6c33326cbba474c935eebc36",
+      "size": 1707
+    },
+    "original_source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 61430856,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/32/329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6",
+      "schema_version": 1,
+      "sha256": "329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6"
+    },
+    "original_training_outcome": "budget_exhausted",
+    "primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 15654192,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1a/1abd5cd9d2dcd60a2c1ef3be5f5cd1b74d673ad9cbe45edded173e83a67190cc",
+      "schema_version": 1,
+      "sha256": "1abd5cd9d2dcd60a2c1ef3be5f5cd1b74d673ad9cbe45edded173e83a67190cc"
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "unique_actual_loaded_records": 28
+  },
+  "producer_current_unit": "MainPID=0\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n",
+  "independent_reader_launch": {
+    "control_commit": "49dde70b8eef9be9760f68103a31361358fb909c",
+    "request_sha256": "a6badd6e082001b1d23f7ca6bcfab72d083cdbd1825b48cea245cc2d53f19253",
+    "unit": "tl-Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1",
+    "state": "MainPID=4116484\nActiveState=active\nSubState=running\nInvocationID=5f0938ddbee14fbc9a9d761735b0001d\n"
+  },
+  "independent_reader_terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1432,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/3c/3c8cbeb2ee1401dd44071b6121134d4ff64a4f80ad380d4dcf4f223477bf4c54",
+      "schema_version": 1,
+      "sha256": "3c8cbeb2ee1401dd44071b6121134d4ff64a4f80ad380d4dcf4f223477bf4c54"
+    },
+    "execution": "completed",
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1.json",
+      "sha256": "3c8cbeb2ee1401dd44071b6121134d4ff64a4f80ad380d4dcf4f223477bf4c54",
+      "size": 1432
+    },
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_Train_loaded_byte_archive_gap_closed": true,
+    "original_capture_bindings": 112,
+    "scientific_verdict": null,
+    "source_code_manifest_and_commit_closure_not_reviewed": true,
+    "unique_loaded_records": 28,
+    "validity": "independent_original_loaded_byte_archive_coverage",
+    "verified_supplement_members": 44
+  },
+  "independent_reader_catalogue": {
+    "all112_original_capture_bindings_covered": true,
+    "bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1167,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/60/60031def4be56150a3486a7e2d28a893fc5881f9f6be5200cda2626db61437fe",
+      "schema_version": 1,
+      "sha256": "60031def4be56150a3486a7e2d28a893fc5881f9f6be5200cda2626db61437fe"
+    },
+    "expanded_bytes": 36295,
+    "kind": "timelearner_Branch_Rs_COn_COff_loaded_byte_supplement_independent_reader",
+    "members": 5,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_Train_loaded_byte_archive_gap_closed": true,
+    "primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 10408,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/15/150a1c09d07373278c5f0163c8427f746162354da1abc37db4f677bf56de8a8b",
+      "schema_version": 1,
+      "sha256": "150a1c09d07373278c5f0163c8427f746162354da1abc37db4f677bf56de8a8b"
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r2.json",
+      "sha256": "07d46ac4fadef997ef378caa5563b5b730751f16d41ea85f71223179dcabf10b",
+      "size": 2343
+    },
+    "source_code_manifest_and_commit_closure_not_reviewed": true,
+    "unique_loaded_records": 28
+  },
+  "independent_reader_current_unit": "MainPID=0\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n",
+  "independent_byte_coverage": {
+    "Train_runtime_validity_not_automatically_upgraded": true,
+    "all112_original_capture_bindings_covered": true,
+    "capture_bindings": {
+      "C-Off-preflight": 28,
+      "C-Off-train": 28,
+      "C-On-preflight": 28,
+      "C-On-train": 28
+    },
+    "kind": "timelearner_Branch_Rs_COn_COff_loaded_bytes_independent_acceptance",
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_Train_loaded_byte_archive_gap_closed": true,
+    "original_executable_independently_rehashed_from_retained_full_restore": true,
+    "original_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 61430856,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/32/329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6",
+      "schema_version": 1,
+      "sha256": "329602bb3d7243bc103f71d2c5fe709dda290b017367b91048302623e9dd14d6"
+    },
+    "original_process_execution_not_recreated": true,
+    "original_source_members": 8909,
+    "original_training_outcome_unchanged": true,
+    "restoration": {
+      "archive_members_verified": 44,
+      "archive_sha256": "1abd5cd9d2dcd60a2c1ef3be5f5cd1b74d673ad9cbe45edded173e83a67190cc",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 44,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 9038,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/68/68ca894f23e84c82db278044f8e987f24869a904673b6b7fcedf45c1b78e7d1e",
+      "schema_version": 1,
+      "sha256": "68ca894f23e84c82db278044f8e987f24869a904673b6b7fcedf45c1b78e7d1e"
+    },
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r2.json",
+      "sha256": "07d46ac4fadef997ef378caa5563b5b730751f16d41ea85f71223179dcabf10b",
+      "size": 2343
+    },
+    "source_code_manifest_and_commit_closure_not_reviewed_by_this_byte_only_check": true,
+    "source_groups_not_reinspected_on_wrong_host": true,
+    "source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 15654192,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1a/1abd5cd9d2dcd60a2c1ef3be5f5cd1b74d673ad9cbe45edded173e83a67190cc",
+      "schema_version": 1,
+      "sha256": "1abd5cd9d2dcd60a2c1ef3be5f5cd1b74d673ad9cbe45edded173e83a67190cc"
+    },
+    "unique_loaded_records": 28,
+    "verified_loaded_records": [
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a",
+          "size": 240936
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a/ld-linux-x86-64.so.2",
+          "sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a",
+          "size": 240936
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.2.4",
+          "sha256": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+          "size": 5405392
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc/libQt6Core.so.6.2.4",
+          "sha256": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+          "size": 5405392
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.2.4"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libQt6SerialPort.so.6.2.4",
+          "sha256": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+          "size": 126232
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381/libQt6SerialPort.so.6.2.4",
+          "sha256": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+          "size": 126232
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libQt6SerialPort.so.6.2.4"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+          "sha256": "18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c",
+          "size": 117064
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c/libb2.so.1.0.4",
+          "sha256": "18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c",
+          "size": 117064
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0",
+          "sha256": "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+          "size": 125112
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59/libboost_filesystem.so.1.74.0",
+          "sha256": "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+          "size": 125112
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0",
+          "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+          "size": 276664
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482/libboost_program_options.so.1.74.0",
+          "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+          "size": 276664
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.74.0",
+          "sha256": "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+          "size": 133312
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0/libboost_thread.so.1.74.0",
+          "sha256": "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+          "size": 133312
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.74.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+          "size": 2220400
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e/libc.so.6",
+          "sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+          "size": 2220400
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+          "sha256": "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+          "size": 79952
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb/libdouble-conversion.so.3.1",
+          "sha256": "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+          "size": 79952
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+          "size": 125488
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a/libgcc_s.so.1",
+          "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+          "size": 125488
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+          "sha256": "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+          "size": 162808
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400/libgflags.so.2.2.2",
+          "sha256": "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+          "size": 162808
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.7200.4",
+          "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+          "size": 1281808
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c/libglib-2.0.so.0.7200.4",
+          "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+          "size": 1281808
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.7200.4"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libglog.so.0.4.0",
+          "sha256": "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+          "size": 146776
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194/libglog.so.0.4.0",
+          "sha256": "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+          "size": 146776
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libglog.so.0.4.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+          "sha256": "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc",
+          "size": 298776
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc/libgomp.so.1.0.0",
+          "sha256": "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc",
+          "size": 298776
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.70.1",
+          "sha256": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+          "size": 29476472
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8/libicudata.so.70.1",
+          "sha256": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+          "size": 29476472
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libicudata.so.70.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.70.1",
+          "sha256": "24fa78caa9b66c10c90711c51089f45273b643f132031172d54a3e98d711d48e",
+          "size": 3328472
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/24fa78caa9b66c10c90711c51089f45273b643f132031172d54a3e98d711d48e/libicui18n.so.70.1",
+          "sha256": "24fa78caa9b66c10c90711c51089f45273b643f132031172d54a3e98d711d48e",
+          "size": 3328472
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.70.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.70.1",
+          "sha256": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+          "size": 2062664
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a/libicuuc.so.70.1",
+          "sha256": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+          "size": 2062664
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.70.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5",
+          "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+          "size": 170456
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037/liblzma.so.5.2.5",
+          "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+          "size": 170456
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+          "size": 940560
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca/libm.so.6",
+          "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+          "size": 940560
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libm.so.6"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3",
+          "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+          "size": 477296
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93/libpcre.so.3.13.3",
+          "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+          "size": 477296
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.10.4",
+          "sha256": "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+          "size": 559816
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4/libpcre2-16.so.0.10.4",
+          "sha256": "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+          "size": 559816
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.10.4"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+          "size": 21448
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78/libpthread.so.0",
+          "sha256": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+          "size": 21448
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30",
+          "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+          "size": 2260296
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128/libstdc++.so.6.0.30",
+          "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+          "size": 2260296
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.2",
+          "sha256": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+          "size": 166240
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda/libudev.so.1.7.2",
+          "sha256": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+          "size": 166240
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.2"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+          "sha256": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+          "size": 63744
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382/libunwind.so.8.0.1",
+          "sha256": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+          "size": 63744
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+          "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+          "size": 108936
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370/libz.so.1.2.11",
+          "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+          "size": 108936
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11"
+      },
+      {
+        "expected": {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8",
+          "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+          "size": 841808
+        },
+        "origin": "new_supplement",
+        "restored": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-BranchRs-COn-COff-loaded-byte-independent-20261205-r1/restored/loaded-bytes/5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667/libzstd.so.1.4.8",
+          "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+          "size": 841808
+        },
+        "source_path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8"
+      },
+      {
+        "expected": {
+          "path": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+          "sha256": "c616c249348d60c16508f551d07b85c04b88da84af129e8ab5c7c7d7d55dc348",
+          "size": 27224272
+        },
+        "origin": "previously_restored_original_primary",
+        "original_source_members": [
+          "source-4/NeuroModelerConsole"
+        ],
+        "retained_original_restore": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-COn-COff-independent-full-audit4-20261130/restored-primary/source-4/NeuroModelerConsole",
+          "sha256": "c616c249348d60c16508f551d07b85c04b88da84af129e8ab5c7c7d7d55dc348",
+          "size": 27224272
+        },
+        "source_path": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole"
+      }
+    ]
+  },
+  "verified_original_phase_file_bindings": 112,
+  "distinct_loaded_records": 28,
+  "new_archived_libraries": 27,
+  "Console_already_in_original_8909_member_primary": true,
+  "supplement_members_independently_restored": 44,
+  "original_Train_loaded_byte_archive_gap_closed": true,
+  "original_training_outcome_unchanged": "budget_exhausted",
+  "original_COn_Test_unchanged": {
+    "TP": 1,
+    "FP": 6,
+    "FN": 0,
+    "TN": 1
+  },
+  "original_COn_response_before_final_input_seconds": 0.3965,
+  "original_COn_user_working_example": false,
+  "source_Train_SDK_source_code_and_commit_publication_reconciliation_still_required": true,
+  "source_byte_closure_does_not_upgrade_original_execution_or_training_certificate": true,
+  "first_collection_refusal": {
+    "launch": {
+      "control_commit": "ca0167e47e91d5b0a963e3ea91488a5472fb188e",
+      "request_sha256": "4c4bb20b7641e5d331bdbd93fa740fd718a722c362c9d9fe297287ddceec7bca",
+      "unit": "tl-Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r1",
+      "state": "MainPID=0\nActiveState=failed\nSubState=failed\nInvocationID=52ee158291344d21902d2d7c60d2db6e\n"
+    },
+    "observed": {
+      "unit": "MainPID=0\nExecMainStatus=1\nActiveState=failed\nSubState=failed\n",
+      "log_tail": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-BranchRs-COn-COff-loaded-byte-supplement-20261205-r1/worker.py\", line 14, in <module>\n    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record\nModuleNotFoundError: No module named 'Scripts.StructTrain.TimeLearner.generated_metadata'\n"
+    },
+    "reason": "Old bookkeeping actor lacked generated_metadata; refused before reservation/capture. Exact old request,worker and log retained in the accepted primary.",
+    "corrected_by": "Existing newer actor485c2ee was preflight-imported and source-snapshot checked; original Native SDK unchanged."
+  },
+  "archive_location": "M40 4TB /media/user/Data/Nmsdk-StructTrainExpArchive",
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "whole_scientific_matrix_complete": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "source_code_review_discovery": {
+    "original_runtime_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/branch-rs-capacitance-matched-cold-pair-jump12-20261130/C-On/train/process/runtime.json",
+      "size": 12598,
+      "sha256": "a05ae9204a29494e7488b2a870e80d6dc78df8aab9b900aca10475f23e0bc986",
+      "value": {
+        "schema_version": 2,
+        "source_closure": {
+          "root": {
+            "head": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+            "status": ""
+          },
+          "Bin": {
+            "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+            "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "status": ""
+          }
+        },
+        "executable": {
+          "path": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole",
+          "sha256": "c616c249348d60c16508f551d07b85c04b88da84af129e8ab5c7c7d7d55dc348",
+          "size": 27224272
+        },
+        "app_ini": {
+          "path": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime/NeuroModelerConsole.ini",
+          "sha256": "00b1526aa6c4b355eab9d6a9799788eade075f1dc9a57a27a9a210502ec55a1b",
+          "size": 538
+        },
+        "build_flags": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+          "CMAKE_CXX_FLAGS": "",
+          "CMAKE_CXX_FLAGS_DEBUG": "-g",
+          "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+          "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+          "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+          "CMAKE_C_COMPILER": "/usr/bin/cc",
+          "CMAKE_EXE_LINKER_FLAGS": "",
+          "CMAKE_EXE_LINKER_FLAGS_DEBUG": "",
+          "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "",
+          "CMAKE_EXE_LINKER_FLAGS_RELEASE": "",
+          "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "",
+          "CMAKE_MODULE_LINKER_FLAGS": "",
+          "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "",
+          "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "",
+          "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "",
+          "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "",
+          "CMAKE_SHARED_LINKER_FLAGS": "",
+          "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "",
+          "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "",
+          "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "",
+          "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "",
+          "CMAKE_STATIC_LINKER_FLAGS": "",
+          "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+          "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+          "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+          "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+          "NMSDK_DEPLOY_ROOT": "/home/user/Nmsdk-builds/Jump12-observer-profiles-sdk-20261130/runtime",
+          "NMSDK_RESOURCE_ROOT": "/home/user/Nmsdk-operators/observer-recorded-phase-Pulse0d-20261130/Bin",
+          "NO_MOTION_CONTROL": "ON",
+          "RDK_LLM_BUILD_EMBEDDED": "OFF"
+        },
+        "resolved_libraries": [
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.2.4",
+            "sha256": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+            "size": 5405392
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libQt6SerialPort.so.6.2.4",
+            "sha256": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+            "size": 126232
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+            "sha256": "18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c",
+            "size": 117064
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0",
+            "sha256": "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+            "size": 125112
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0",
+            "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+            "size": 276664
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.74.0",
+            "sha256": "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+            "size": 133312
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+            "size": 2220400
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+            "sha256": "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+            "size": 79952
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+            "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+            "size": 125488
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+            "sha256": "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+            "size": 162808
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.7200.4",
+            "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+            "size": 1281808
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libglog.so.0.4.0",
+            "sha256": "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+            "size": 146776
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+            "sha256": "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc",
+            "size": 298776
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.70.1",
+            "sha256": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+            "size": 29476472
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.70.1",
+            "sha256": "24fa78caa9b66c10c90711c51089f45273b643f132031172d54a3e98d711d48e",
+            "size": 3328472
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.70.1",
+            "sha256": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+            "size": 2062664
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5",
+            "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+            "size": 170456
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+            "size": 940560
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3",
+            "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+            "size": 477296
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.10.4",
+            "sha256": "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+            "size": 559816
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+            "sha256": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+            "size": 21448
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30",
+            "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+            "size": 2260296
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.2",
+            "sha256": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+            "size": 166240
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+            "sha256": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+            "size": 63744
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+            "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+            "size": 108936
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8",
+            "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+            "size": 841808
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a",
+            "size": 240936
+          }
+        ],
+        "loader_environment": {},
+        "compiler": {
+          "path": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+          "size": 932680,
+          "version": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+        },
+        "loaded_process_files": null,
+        "runtime_identity": {
+          "kind": "timelearner_runtime_content",
+          "schema_version": 2,
+          "executable": "c616c249348d60c16508f551d07b85c04b88da84af129e8ab5c7c7d7d55dc348",
+          "app_ini": "00b1526aa6c4b355eab9d6a9799788eade075f1dc9a57a27a9a210502ec55a1b",
+          "resolved_libraries": [
+            "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+            "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+            "18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c",
+            "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+            "24fa78caa9b66c10c90711c51089f45273b643f132031172d54a3e98d711d48e",
+            "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+            "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+            "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+            "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+            "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+            "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+            "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+            "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+            "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+            "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+            "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+            "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a",
+            "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+            "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+            "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+            "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+            "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc",
+            "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+            "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+            "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+            "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+            "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128"
+          ],
+          "build_flags": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CXX_FLAGS": "",
+            "CMAKE_CXX_FLAGS_DEBUG": "-g",
+            "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+            "CMAKE_EXE_LINKER_FLAGS": "",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_MODULE_LINKER_FLAGS": "",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_SHARED_LINKER_FLAGS": "",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_STATIC_LINKER_FLAGS": "",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "NO_MOTION_CONTROL": "ON",
+            "RDK_LLM_BUILD_EMBEDDED": "OFF"
+          },
+          "compiler": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+          "loaded_process_files": null
+        },
+        "runtime_fingerprint": "e487add7a13df83f2230f00cdaec47062391e44461233c46a6b489a7574fbe82"
+      }
+    },
+    "manifest_matches_original_primary_capture_members": [
+      {
+        "name": "source-0/C-Off/preflight/process/runtime.json",
+        "record": {
+          "bytes": 12598,
+          "sha256": "a05ae9204a29494e7488b2a870e80d6dc78df8aab9b900aca10475f23e0bc986"
+        }
+      },
+      {
+        "name": "source-0/C-Off/train/process/runtime.json",
+        "record": {
+          "bytes": 12598,
+          "sha256": "a05ae9204a29494e7488b2a870e80d6dc78df8aab9b900aca10475f23e0bc986"
+        }
+      },
+      {
+        "name": "source-0/C-On/preflight/process/runtime.json",
+        "record": {
+          "bytes": 12598,
+          "sha256": "a05ae9204a29494e7488b2a870e80d6dc78df8aab9b900aca10475f23e0bc986"
+        }
+      },
+      {
+        "name": "source-0/C-On/train/process/runtime.json",
+        "record": {
+          "bytes": 12598,
+          "sha256": "a05ae9204a29494e7488b2a870e80d6dc78df8aab9b900aca10475f23e0bc986"
+        }
+      }
+    ],
+    "archived_CPP_related_members_across_source_roots": 2312,
+    "source_revision_ancestry_against_published_accepted_closure": [
+      {
+        "repository": "root",
+        "path": "/home/user/Nmsdk",
+        "source_commit": "4e82bc644b9e8447c5714e8c76cb145710ef7848",
+        "accepted_target": "389c013728d20e808241172b2e4dfa0f46912dec",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Bin",
+        "path": "/home/user/Nmsdk/Bin",
+        "source_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+        "accepted_target": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Libraries/Nmsdk-MotionControlLib",
+        "path": "/home/user/Nmsdk/Libraries/Nmsdk-MotionControlLib",
+        "source_commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "accepted_target": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Libraries/Nmsdk-PulseLib",
+        "path": "/home/user/Nmsdk/Libraries/Nmsdk-PulseLib",
+        "source_commit": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+        "accepted_target": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Libraries/Rdk-BasicLib",
+        "path": "/home/user/Nmsdk/Libraries/Rdk-BasicLib",
+        "source_commit": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "accepted_target": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Libraries/Rdk-CvBasicLib",
+        "path": "/home/user/Nmsdk/Libraries/Rdk-CvBasicLib",
+        "source_commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "accepted_target": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Libraries/Rdk-HardwareLib",
+        "path": "/home/user/Nmsdk/Libraries/Rdk-HardwareLib",
+        "source_commit": "de40b008e990105856726e01230dde19f42a90a9",
+        "accepted_target": "de40b008e990105856726e01230dde19f42a90a9",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      },
+      {
+        "repository": "Rdk",
+        "path": "/home/user/Nmsdk/Rdk",
+        "source_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "accepted_target": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "ancestor": true,
+        "returncode": 0,
+        "diagnostic": ""
+      }
+    ],
+    "all_eight_source_revisions_reachable_from_published_accepted_targets": true,
+    "materialized_source_code_to_Git_blob_comparison_still_pending": true,
+    "source_manifest_ancestry_does_not_replace_physical_file_comparison": true
+  }
+}
