@@ -1,6 +1,7 @@
 """One Native group and one reader group at a time; first group is reviewed first."""
 from __future__ import annotations
 import argparse
+from contextlib import ExitStack
 import ctypes as C
 from ctypes import wintypes as W
 import json
@@ -15,6 +16,7 @@ import traceback
 sys.path[:0]=[str(Path(__file__).resolve().parents[3]),str(Path(__file__).parent)]
 from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_matrix as matrix
 from Scripts.StructTrain.AxoneTimeLearner import run_main_evaluation_pipeline as pipeline
+from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_shutdown import drain_started_children
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 
 CTL=Path(r'C:\Projects\nmsdk-axone-control')
@@ -67,8 +69,9 @@ def main():
         finally:
             if handle:api.close(handle)
         state['current_'+phase]=dict(group=ordinal,pid=child.pid,identity=identity,result=str(folder/'controller/result.json'));save()
-    try:
-        with pipeline.exclusive_dispatch(CTL/('main-evaluation-matrix-'+a.root_commit[:8]+'.lock')):
+    with ExitStack() as ownership:
+        try:
+            ownership.enter_context(pipeline.exclusive_dispatch(CTL/('main-evaluation-matrix-'+a.root_commit[:8]+'.lock')))
             while True:
                 for item,record in list(children.items()):
                     code=record['child'].poll()
@@ -100,8 +103,12 @@ def main():
                 if len(state['native_finished'])==len(state['readers_finished'])==a.last_group+1:
                     state.update(complete=True,full_matrix_complete=a.last_group==25);break
                 time.sleep(2)
-    except Exception:state['error']=traceback.format_exc()
-    # An observation/reader failure never cancels a still-running scientific child.
+        except Exception:
+            state['error']=traceback.format_exc()
+            # Keep both the owner and dispatch lock alive until its started
+            # children finish. Returning would let the outer Job wrapper kill
+            # a Native batch that overlaps a failed independent reader.
+            drain_started_children(children,state,save)
     state['finished']=True;save();return 0 if state['complete'] else 1
 
 

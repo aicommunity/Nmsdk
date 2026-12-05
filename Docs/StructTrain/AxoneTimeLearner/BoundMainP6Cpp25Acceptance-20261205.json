@@ -1,0 +1,76 @@
+{
+  "kind": "axone_bound_main_p6_cpp25_acceptance",
+  "schema_version": 1,
+  "root_commit": "0e7b1271b5339578553c04e29d41995f4ad7f8fa",
+  "bin_commit": "552278c42bfce4ccde6b05bd70a5d0ba923fe7a6",
+  "guards_passed": 6,
+  "cpp_tests_passed": 25,
+  "skipped": 0,
+  "source_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\bound-p6-artifacts-205-source-01\\result.json",
+    "bytes": 2772,
+    "sha256": "cfdda944591db3bbd9f55829111c71f4789072ea17136bb5c3b274ed8fe3818c"
+  },
+  "accepted_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-evaluation-admission-full-0e7b1271-01\\pointer.archive.json",
+    "bytes": 1077,
+    "sha256": "c5aed4fdd5698c52751f2fc93adc4b5b34aaeace253f66e3c7b3d56cc19a2b79"
+  },
+  "manifest_sha256": "f98cc6d01419022a10b63559a1342f1c14773f3a997c6318d33da757dbb2aad6",
+  "xml": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\main-evaluation-admission-full-0e7b1271-01\\native-gate\\native.xml",
+    "bytes": 7194,
+    "sha256": "198a9d45906f4a1dddad2e08b8960772bb704560d302d43d0d288ce04300d095"
+  },
+  "source_proof": {
+    "compiled_cpp_records_compared": [
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.h",
+      "Tests/Integration/Libraries/CMakeLists.txt",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "Tests/Integration/Support/AxoneMainEvaluation.inc",
+      "Tests/Integration/Support/AxoneMainEvaluationEvidence.h",
+      "Tests/Integration/Support/AxoneMainEvaluationPlan.h",
+      "Tests/Integration/Support/AxoneMainPlanPrimitives.h",
+      "Tests/Integration/Support/AxoneMainRecoveredEvaluation.h",
+      "Tests/Integration/Support/AxoneMainRetainedTrainingParent.h",
+      "Tests/Integration/Support/AxoneMainTrainingPlan.h",
+      "Tests/Integration/Support/AxoneStudyArtifacts.h"
+    ],
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5f73547e0cc58d4980916d0005d53ea05171369d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "scope": "declaration_admission_not_model_evaluation"
+  },
+  "original_failed_build_promoted": false,
+  "build_repeated": false,
+  "training_repeated": false,
+  "actual_new_binary_admission_executed": true,
+  "main_p6_evaluation_accepted": false,
+  "original_cleanup_descendant_identity_known": false,
+  "scope": "CPP25 declaration admission, distinct from scientific main P6"
+}
