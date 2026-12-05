@@ -18,6 +18,13 @@ RECOVERY_FILES = {'p6_frozen_reader_bootstrap.py','Resume-Server15P6FrozenMatrix
 
 def contract(value):
     """Check the published request shape only; this never admits execution."""
+    if type(value.get('schema_version')) is int and value['schema_version'] == 4:
+        need('completed_main_evaluation' not in value, 'ambiguous_main_handoff')
+        previous = dict(value,schema_version=2);previous.pop('completed_distributed_main_evaluation',None)
+        contract(previous)
+        import distributed_main_completion as distributed
+        distributed.reference_contract(value['completed_distributed_main_evaluation'])
+        return
     if type(value.get('schema_version')) is int and value['schema_version'] == 3:
         previous = dict(value,schema_version=2); previous.pop('completed_main_evaluation',None)
         contract(previous)
@@ -196,6 +203,14 @@ def ready(data, specification, seal):
     pointer_path = h.member(data, p6['matrix_pointer_relative'])
     pointer = h.verified_pointer(data, pointer_path, seal, False)
     matrix = h.read(h.member(data, pointer['attempt_relative'])/'result.json');matrix_valid(matrix, p6['root_commit'])
+    if specification['schema_version'] == 4:
+        main = distributed_readback(data,specification['completed_distributed_main_evaluation'],seal)
+        return {'kind':'axone_robustness_engineering_handoff_observation','schema_version':3,
+                'P6_manifest_sha256':pointer['manifest']['sha256'],'P6_owner_instance_closed':True,
+                'P6_recovery_owner':closure,'P4_terminal_readback':main,
+                'P4_barrier_mode':'completed_distributed_main_evaluation_read_back',
+                'actual_process_inventory':rows,'models_or_builds_observed':0,
+                'this_snapshot_is_not_a_global_future_launch_lease':True}
     if specification['schema_version'] == 3:
         from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_completed as completed
         main = completed.handoff(data,specification['completed_main_evaluation'],seal)
@@ -229,9 +244,22 @@ def ready(data, specification, seal):
             'this_snapshot_is_not_a_global_future_launch_lease': True}
 
 
+def distributed_readback(data,specification,seal):
+    """Use the published input adapter; retain the old Native uncertainty."""
+    import distributed_main_completion as distributed
+    adapter_path = CONTROL/'qualified-science234-source-01/Seal-Server15Attempt.py'
+    producer = '2d04f864c50668c291dc60a165a0fe94d2f7835a'
+    git = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    published = subprocess.check_output([git,'-c','gc.auto=0','-c','maintenance.auto=false','-C',
+        r'C:\Projects\nmsdk-axone-timelearner','show',producer+':'+h.SCRIPTS+'Seal-Server15Attempt.py'],creationflags=0x08000000)
+    need(adapter_path.read_bytes().replace(b'\r\n',b'\n') == published, 'distributed_input_adapter_not_published')
+    adapter = h.load('P7_distributed_main_input_adapter',adapter_path)
+    return distributed.handoff(data,specification,seal,adapter)
+
+
 def handoff_changed(observation):
     """Stop our own P7 work if its actual predecessor boundary changes."""
-    if observation['P4_barrier_mode'] == 'completed_main_evaluation_read_back':
+    if observation['P4_barrier_mode'] in ('completed_main_evaluation_read_back','completed_distributed_main_evaluation_read_back'):
         from main_capacity import record
         value = observation['P4_terminal_readback']
         rows = [value['matrix_pointer'],*value['control_records']]

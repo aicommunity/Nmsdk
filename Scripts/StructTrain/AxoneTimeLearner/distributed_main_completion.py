@@ -232,9 +232,23 @@ def collect(data,adapter,control=CTL):
         cases=sorted(rows,key=lambda r:r['case_id']),groups=groups,control_records=[dict(path=str(p),**r)for p,r in zip(control_paths,before)])
     inventory(value,expected);return value
 
+def reference_contract(specification):
+    """Shape only: a declaration never attests a complete scientific matrix."""
+    need(specification.get('kind')=='axone_distributed_main_completion_reference'and
+        type(specification.get('schema_version'))is int and specification['schema_version']==1 and
+        specification.get('complete_original_runtime_attestation')is False and
+        specification.get('original_runtime_uncertainty_preserved')is True and
+        type(specification.get('reader_producer_root'))is str and re.fullmatch('[0-9a-f]{40}',specification['reader_producer_root']),'typed_handoff_reference')
+    ref=specification.get('pointer');need(type(ref)is dict and set(ref)=={'archive_relative','bytes','sha256','manifest_sha256'},'handoff_pointer_shape')
+    name=ref['archive_relative']
+    need(type(name)is str and name.startswith('Seals/')and name.endswith('/pointer.archive.json')and
+        '\\'not in name and ':'not in name and all(s not in('','..','.')for s in name.split('/'))and
+        type(ref['bytes'])is int and 0<ref['bytes']<=1024**2 and
+        all(type(ref[k])is str and re.fullmatch('[0-9a-f]{64}',ref[k])for k in('sha256','manifest_sha256')),'handoff_pointer_identity')
+
 def handoff(data,specification,output_adapter,input_adapter):
     """Recheck compact immutable references; P7 must fully verify its selected parent."""
-    need(specification.get('kind')=='axone_distributed_main_completion_reference'and specification.get('complete_original_runtime_attestation')is False,'typed_handoff_reference')
+    reference_contract(specification)
     proof=pointer(data,specification['pointer'],output_adapter,'analysis');value=read(member(data,proof['attempt_relative'])/'result.json');inventory(value)
     need(value['reader_producer_root']==specification['reader_producer_root']and
         re.fullmatch('[0-9a-f]{40}',value['reader_producer_root'])and
@@ -250,6 +264,6 @@ def handoff(data,specification,output_adapter,input_adapter):
         kinds=[('native_pointer','accepted_native'),('analysis_pointer','analysis')]if row['evidence_kind']=='direct_main'else[
             ('original_native_pointer','original_failed_native'),('partial_analysis_pointer','analysis'),('tail_native_pointer','accepted_native'),('tail_analysis_pointer','analysis')]
         for key,role in kinds:pointer(data,row['references'][key],input_adapter,role,full=False)
-    return dict(matrix_pointer=specification['pointer'],manifest_sha256=proof['manifest']['sha256'],cases=260,direct_native_cases=250,
+    return dict(matrix_pointer=dict(path=str(member(data,specification['pointer']['archive_relative'])),**specification['pointer']),manifest_sha256=proof['manifest']['sha256'],cases=260,direct_native_cases=250,
         retained_composite_cases=10,complete_original_runtime_attestation=False,original_runtime_uncertainty_preserved=True,
         control_records=value['control_records'],selected_parent_still_requires_full_archive_verification=True,training_repeated=False)
