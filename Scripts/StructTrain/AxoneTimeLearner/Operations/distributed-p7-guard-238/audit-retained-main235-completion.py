@@ -1,5 +1,5 @@
 """Join actual ten completed tails to retained prefixes; no model or numeric replay."""
-import importlib.util,json,socket,sys,traceback
+import importlib.util,json,socket,subprocess,sys,traceback
 from pathlib import Path
 sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
@@ -12,6 +12,14 @@ state=dict(kind='axone_retained_main_completion_catalog_join',finished=False,com
 def save():(out/'result.json').write_text(json.dumps(state,indent=2,allow_nan=False)+'\n')
 save()
 try:
+    publication=c.read(CTL/'retained-main235-catalog-join-publication-01.json');pack=CTL/publication['pack']['name']
+    assert c.record(pack)=={k:publication['pack'][k]for k in('bytes','sha256')}
+    git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    command=[git,'-c','gc.auto=0','-c','maintenance.auto=false','-C',r'C:\Projects\nmsdk-axone-timelearner']
+    with pack.open('rb')as f:done=subprocess.run(command+['index-pack','--stdin'],stdin=f,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x08000000)
+    assert done.returncode==0,done.stderr.decode(errors='replace')
+    published=subprocess.check_output(command+['show',publication['producer_root']+':Scripts/StructTrain/AxoneTimeLearner/Operations/distributed-p7-guard-238/'+Path(__file__).name],creationflags=0x08000000)
+    assert published==Path(__file__).read_bytes().replace(b'\r\n',b'\n')
     manifest=c.read(OWN/'source.json');source_record=next(r for r in manifest['files']if r['name']=='distributed_main_completion.py')
     assert manifest['producer_source_commit']=='bb4861e4e007a1b00aa13e10f4d4a5c122181285'and c.record(Path(c.__file__))=={k:source_record[k]for k in('bytes','sha256')}
     owner_path=CTL/'qualified-science235-retained-first-owner-01/result.json';owner_record=c.record(owner_path);owner=c.read(owner_path)
@@ -44,6 +52,6 @@ try:
     assert c.record(owner_path)==owner_record
     totals={key:sum(r['quantities'][key]for r in rows)for key in('original_windows','new_windows','complete_windows','original_samples','new_samples','complete_samples')}
     assert totals['original_windows']==2283 and totals['new_windows']==547 and totals['complete_windows']==2830
-    state.update(complete=True,cases=rows,totals=totals,source_reader_producer=manifest['producer_source_commit'],owner=dict(path=str(owner_path),**owner_record))
+    state.update(complete=True,cases=rows,totals=totals,producer_root=publication['producer_root'],source_reader_producer=manifest['producer_source_commit'],owner=dict(path=str(owner_path),**owner_record))
 except Exception:state['error']=traceback.format_exc()
 state['finished']=True;save();raise SystemExit(0 if state['complete']else 1)
