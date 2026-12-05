@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_scientific_progress_followup",
   "schema_version": 1,
-  "UTC": "2026-12-05T16:44:05.661368+00:00",
+  "UTC": "2026-12-05T17:05:39.978624+00:00",
   "original_stages": "0-12; full objective active",
   "fixed_new_cold_conditions": 10,
   "started_new_cold_conditions": 10,
@@ -155,12 +155,16 @@
   "november_december_late_followup_links": 14,
   "november_december_counts_are_not_independent_Train_totals": true,
   "CNs_original_pair_independent_reader": {
-    "job_id": "Worker4-CNs-On-original-pair-independent-20261205-r2",
-    "control_commit": "8868396867801d01c6383afe8780805ac310d74f",
-    "request_sha256": "32400888beca616e088446c0cc499f876bd79391009aded50dd6d804eb1c26c7",
-    "last_confirmed": "live MainPID4190134; Classic original Train production audit, no Native call",
-    "selected_visual_QA_pending": true,
-    "source_Train_not_repeated": true
+    "job_id": "Worker4-CNs-On-original-pair-independent-20261205-r3",
+    "control_commit": "fc721adce856311979422f77cb70b3ba41455cdb",
+    "request_sha256": "2c409063ac60170105d979dca5f8f2e7f2a6c7e93fa507979b95c3decc063e8f",
+    "last_confirmed": "completed; MainPID0/Resultsuccess; all original Train/Test and48 observations read; selected10 PNGs actually viewed",
+    "selected_visual_QA_pending": false,
+    "source_Train_not_repeated": true,
+    "source_outcomes_preserved": true
   },
-  "historical_registry_sources_joined_but_final_provenance_acceptance_pending": true
+  "historical_registry_sources_joined_but_final_provenance_acceptance_pending": true,
+  "CNs_original_pair_independent_visual_accepted": "CNsOriginalPairIndependentVisualAccepted-20261205.json",
+  "CNs_original_pair_archive_and_selected_visual_gap_closed": true,
+  "active_archive_readers_last_confirmed": []
 }
