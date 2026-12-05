@@ -93,15 +93,23 @@ def copy_runtime(context,target,git):
 
 def numerical_admission(context,data,admission_reference,seal):
     """Require real sealed serial + ten-worker traces, not a green source test."""
+    pointer_path=reference(data,admission_reference)
+    pointer=_verified_pointer(data,pointer_path,seal)
+    need(pointer['status']['role']=='analysis'and pointer['status']['analysis_complete']is True,'numerical_analysis_pointer')
+    value=read(member(data,pointer['attempt_relative'])/'result.json')
+    validate_numerical_evidence(context,data,value,seal)
+    _verified_pointer(data,pointer_path,seal)
+    return value
+
+def _verified_pointer(data,path,seal):
     import contextlib,io
     from types import SimpleNamespace
-    pointer_path=reference(data,admission_reference)
-    def verified(path):
-        with contextlib.redirect_stdout(io.StringIO()):seal.verify(SimpleNamespace(data_root=Path(data),archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',
-            verify_pointer=path,maximum_bytes=4*1024**3,maximum_files=20000))
-        return read(path)
-    pointer=verified(pointer_path);need(pointer['status']['role']=='analysis'and pointer['status']['analysis_complete']is True,'numerical_analysis_pointer')
-    value=read(member(data,pointer['attempt_relative'])/'result.json')
+    with contextlib.redirect_stdout(io.StringIO()):seal.verify(SimpleNamespace(data_root=Path(data),archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',
+        verify_pointer=path,maximum_bytes=4*1024**3,maximum_files=20000))
+    return read(path)
+
+def validate_numerical_evidence(context,data,value,seal):
+    """Re-read all 22 real pointers before a new admission can be sealed."""
     need(value['kind']=='axone_qualified_runtime_numerical_admission'and value['analysis_complete']is True and
         value['compiled_root_commit']==context['root']and value['execution_node']==context['node']and
         value['runtime_fingerprint']==context['runtime']['runtime_fingerprint']and value['samples_per_window']==30001 and
@@ -110,14 +118,20 @@ def numerical_admission(context,data,admission_reference,seal):
         len({r['native_pointer']['archive_relative']for r in cases})==len({r['analysis_pointer']['archive_relative']for r in cases})==11,'unique_one_plus_ten_outputs')
     starts=[];ends=[]
     expected='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen'
-    for row in cases:
-        native_pointer=verified(reference(data,row['native_pointer']));reader_pointer=verified(reference(data,row['analysis_pointer']))
+    tag={'AQUA3060':'n15','MINIPC':'n08','RYZEN7-5825U':'n14'}[context['node']]
+    for ordinal,row in enumerate(cases):
+        label='qc-'+context['root'][:8]+'-'+tag+'-'+('serial'if ordinal==0 else'p'+str(ordinal-1).zfill(2))+'-01'
+        need(row['native_pointer']['archive_relative']=='Seals/'+label+'/pointer.archive.json'and
+            row['analysis_pointer']['archive_relative']=='Seals/'+label+'-analysis-01/pointer.archive.json','fixed_control_pointer_identity')
+        native_pointer=_verified_pointer(data,reference(data,row['native_pointer']),seal);reader_pointer=_verified_pointer(data,reference(data,row['analysis_pointer']),seal)
         status=native_pointer['status'];p=status['process_evidence']
         need(status['native_checks_passed']is True and status['process_closure']=='bound_windows_job_closed'and
             p['runtime_provenance']=='loaded_files_captured'and p['cooperative_capture']=='completed'and reader_pointer['status']['analysis_complete']is True,'captured_physical_case')
         native=member(data,native_pointer['attempt_relative']);actual=read(native/'result.json');rt=read(native/'runtime.json');job=read(native/'native-gate/process/result.json')
         reader=read(member(data,reader_pointer['attempt_relative'])/'result.json')
-        need(actual['selected_test_id']==expected and actual['expected_cases']==1 and actual['execution_node']==context['node']and
+        need(actual['kind']=='axone_qualified_runtime_physical_control'and actual['plasticity_enabled']is False and
+            actual['scientific_matrix_executed']is False and actual['models_executed']is True and
+            actual['selected_test_id']==expected and actual['expected_cases']==1 and actual['execution_node']==context['node']and
             rt['runtime_fingerprint']==context['runtime']['runtime_fingerprint']and rt['source_closure']['root']['head']==context['root']and
             job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']is True and
             job['descendants_terminated']is False,'natural_physical_control')
@@ -130,5 +144,4 @@ def numerical_admission(context,data,admission_reference,seal):
             starts.append(int(job['process_times']['creation_filetime']));ends.append(int(job['process_times']['exit_filetime']))
     overlap=(min(ends)-max(starts))/10000000
     need(overlap>0 and abs(overlap-value['common_ten_process_overlap_seconds'])<=1e-6,'real_ten_process_common_overlap')
-    verified(pointer_path)
     return value

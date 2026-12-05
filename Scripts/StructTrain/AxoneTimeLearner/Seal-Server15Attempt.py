@@ -95,12 +95,13 @@ def terminal(attempt, role):
         bound_metadata = document.get('kind') == 'axone_bound_worker_cpp25_result'
         host_metadata = document.get('kind') == 'axone_host_worker_cpp33_result'
         host_control = document.get('kind') == 'axone_host_runtime_physical_control'
+        qualified_control = document.get('kind') == 'axone_qualified_runtime_physical_control'
         retained_main = document.get('kind') == 'axone_retained_main_native_result'
         bound_control = document.get('kind') == 'axone_bound_runtime_physical_control'
         bound_parallel_control = document.get('kind') == 'axone_bound_runtime_parallel_control'
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
         node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or host_control or retained_main or bound_control or bound_parallel_control or node_control or node_conduction,
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or host_metadata or host_control or qualified_control or retained_main or bound_control or bound_parallel_control or node_control or node_conduction,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
@@ -129,6 +130,17 @@ def terminal(attempt, role):
                     document.get('scientific_matrix_executed')is False and document.get('selected_test_id')==
                     'P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
                     'host_runtime_control_scope_changed')
+        if qualified_control:
+            profile=document.get('runtime_profile');node=document.get('execution_node');role=document.get('control_role')
+            roots={'main_peers':'b80d969ba8fdd93227673bb6a48047aa28b70c42','retained_main':'63e99adf89d52de7105113ad8878ad35d3f44142'}
+            require(profile in roots and document.get('compiled_root_commit')==roots[profile] and
+                node in (('AQUA3060',)if profile=='retained_main'else('AQUA3060','MINIPC','RYZEN7-5825U')) and
+                type(role)is str and (role=='serial'or re.fullmatch('p0[0-9]',role)) and
+                type(document.get('schema_version'))is int and document['schema_version']==1 and document.get('expected_cases')==1 and
+                document.get('selected_test_id')=='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen' and
+                document.get('models_requested')is True and type(document.get('models_executed'))in(bool,type(None)) and
+                document.get('plasticity_enabled')is False and document.get('scientific_matrix_executed')is False,
+                'qualified_runtime_control_scope_changed')
         if retained_main:
             require(type(document.get('schema_version'))is int and document['schema_version']==1 and document.get('compiled_root_commit')=='63e99adf89d52de7105113ad8878ad35d3f44142' and
                     document.get('execution_node')=='AQUA3060' and document.get('expected_cases')==1 and type(document.get('case_id'))is str and
@@ -195,6 +207,10 @@ def terminal(attempt, role):
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           compiled_root_commit=document['compiled_root_commit'],models_requested=True,
                           models_executed=document['models_executed'],plasticity_enabled=False,scientific_matrix_executed=False)
+        if qualified_control:
+            status.update(execution_node=document['execution_node'],execution_scope='qualified_runtime_m4_control_v1',
+                runtime_profile=document['runtime_profile'],control_role=document['control_role'],compiled_root_commit=document['compiled_root_commit'],
+                models_requested=True,models_executed=document['models_executed'],plasticity_enabled=False,scientific_matrix_executed=False)
         if retained_main:
             status.update(execution_node=document['execution_node'],execution_scope='retained_main_missing_windows_only_v1',
                 compiled_root_commit=document['compiled_root_commit'],models_requested=True,models_executed=document['models_executed'],
