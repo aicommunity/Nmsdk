@@ -8,7 +8,8 @@ PREFIX='P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/
 PROFILE='P6-main-unstarted-three-node-v1'
 NODES=('AQUA3060','RYZEN7-5825U','MINIPC')
 PRODUCERS=('Run-AxonePeerMainEvaluationWorker.py','peer_main_evaluation.py','peer_main_group_admission.py',
-    'qualified_axone_runtime.py','node_archive_drive.py','shared_archive_reader.py','Seal-Server15Attempt.py')
+    'qualified_axone_runtime.py','node_archive_drive.py','shared_archive_reader.py','Seal-Server15Attempt.py',
+    'Run-AxonePeerMainEvaluationGroup.py','peer_main_transport_audit.py')
 
 def need(v,reason):
     if not v:raise ValueError('peer_main_evaluation_'+reason)
