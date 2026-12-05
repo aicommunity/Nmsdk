@@ -11,7 +11,8 @@ CHECKS='Tests/Integration/Support/AxoneRetainedEvaluationChecks.inc'
 CPP=[UNIT,'Tests/Integration/Support/AxoneRetainedMainEvaluation.inc',
     'Tests/Integration/Support/AxoneRetainedEvaluationPlan.h',CHECKS]
 OWN=CPP+[SCRIPTS+'generate_retained_main_continuation.py',SCRIPTS+'retained_main_contract.py',
-    SCRIPTS+'Run-Server15NativeGate.py','Docs/StructTrain/AxoneTimeLearner/RetainedMainContinuation-20261205.ru.md']
+    SCRIPTS+'Run-Server15NativeGate.py',SCRIPTS+'Run-Server15RetainedMainBuild.py',SCRIPTS+'Seal-Server15Attempt.py',
+    'Docs/StructTrain/AxoneTimeLearner/RetainedMainContinuation-20261205.ru.md']
 
 def need(v,reason):
     if not v:raise ValueError('retained_main_contract_'+reason)
