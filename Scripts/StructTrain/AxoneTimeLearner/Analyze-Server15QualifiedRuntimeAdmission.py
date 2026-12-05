@@ -23,7 +23,7 @@ def main():
         for role in roles:
             contract=c.read(a.contract_directory/(role+'.json'));c.validate(contract,node)
             c.need(q.record(a.contract_directory/(role+'.json'))==index['contracts'][role],'numerical_reader_contract')
-            label=c.label(profile,node,role);native=DATA/'Seals'/label/'pointer.archive.json';analysis=DATA/'Seals'/(label+'-analysis-01')/'pointer.archive.json'
+            label=c.label(profile,node,role);native=q.control_native_pointer(DATA,label);analysis=DATA/'Seals'/(label+'-analysis-01')/'pointer.archive.json'
             cases.append(dict(role='serial'if role=='serial'else'parallel',native_pointer=ref(native),analysis_pointer=ref(analysis)))
             if role!='serial':
                 process=c.read(q.member(DATA,c.read(native)['attempt_relative'])/'native-gate/process/result.json')

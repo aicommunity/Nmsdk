@@ -131,11 +131,11 @@ def terminal(attempt, role):
                     'P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
                     'host_runtime_control_scope_changed')
         if qualified_control:
-            profile=document.get('runtime_profile');node=document.get('execution_node');role=document.get('control_role')
+            profile=document.get('runtime_profile');node=document.get('execution_node');control_role=document.get('control_role')
             roots={'main_peers':'b80d969ba8fdd93227673bb6a48047aa28b70c42','retained_main':'63e99adf89d52de7105113ad8878ad35d3f44142'}
             require(profile in roots and document.get('compiled_root_commit')==roots[profile] and
                 node in (('AQUA3060',)if profile=='retained_main'else('AQUA3060','MINIPC','RYZEN7-5825U')) and
-                type(role)is str and (role=='serial'or re.fullmatch('p0[0-9]',role)) and
+                type(control_role)is str and (control_role=='serial'or re.fullmatch('p0[0-9]',control_role)) and
                 type(document.get('schema_version'))is int and document['schema_version']==1 and document.get('expected_cases')==1 and
                 document.get('selected_test_id')=='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen' and
                 document.get('models_requested')is True and type(document.get('models_executed'))in(bool,type(None)) and

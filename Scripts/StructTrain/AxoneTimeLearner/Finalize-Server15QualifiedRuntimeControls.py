@@ -39,7 +39,13 @@ def main():
         for role in roles:
             contract=c.read(a.contract_directory/(role+'.json'));c.validate(contract,node);c.need(q.record(a.contract_directory/(role+'.json'))==index['contracts'][role],'control_finalizer_contract')
             label=c.label(profile,node,role);native=DATA/'NativeChecks'/label
-            native_pointer,proof=sealed(native,'native');ticket=c.read(q.reference(DATA,contract['capacity_ticket']))
+            if label in q.ROLE_RECOVERY_LABELS:
+                native_pointer=q.control_native_pointer(DATA,label)
+                with contextlib.redirect_stdout(io.StringIO()):seal.verify(argparse.Namespace(data_root=DATA,archive_id=c.ARCHIVE,
+                    verify_pointer=native_pointer,maximum_bytes=4*c.GIB,maximum_files=20000))
+                proof=c.read(native_pointer)
+            else:native_pointer,proof=sealed(native,'native')
+            ticket=c.read(q.reference(DATA,contract['capacity_ticket']))
             pool.commit_closed(ticket['token'],proof['total_bytes'],proof)
             row=dict(role=role,native_pointer=ref(native_pointer),analysis_complete=False);state['cases'].append(row);save()
             process=c.read(native/'native-gate/process/result.json');value=c.read(native/'result.json');c.native_scope(value)

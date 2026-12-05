@@ -120,6 +120,29 @@ def _verified_pointer(data,path,seal):
         verify_pointer=path,maximum_bytes=4*1024**3,maximum_files=20000))
     return read(path)
 
+ROLE_RECOVERY_LABELS=frozenset(('qc-b80d969b-n15-serial-01','qc-b80d969b-n08-serial-01',
+    'qc-b80d969b-n14-serial-01','qc-63e99adf-n15-serial-01'))
+ROLE_RECOVERY_PROOF='Dispatch/QualifiedRuntimeControl/native-role-recovery-v1.json'
+
+def control_native_pointer(data,label):
+    """Four immutable malformed seals have explicit successors, never replacements."""
+    standard='Seals/'+label+'/pointer.archive.json'
+    if label not in ROLE_RECOVERY_LABELS:return Path(data)/standard
+    proof=read(member(data,ROLE_RECOVERY_PROOF))
+    need(proof.get('kind')=='axone_qualified_control_native_role_recovery'and proof.get('complete')is True and
+        proof.get('models_executed')is False and set(proof.get('cases',{}))==ROLE_RECOVERY_LABELS,'role_recovery_scope')
+    row=proof['cases'][label];old=reference(data,row['original_pointer']);new=reference(data,row['corrected_pointer'])
+    need(row['original_pointer']['archive_relative']==standard and
+        row['corrected_pointer']['archive_relative']=='Seals/'+label+'-native-role-v2/pointer.archive.json','role_recovery_fixed_paths')
+    left=read(old);right=read(new)
+    need(left['attempt_relative']==right['attempt_relative']=='NativeChecks/'+label and
+        left['file_count']==right['file_count']and left['total_bytes']==right['total_bytes'],'role_recovery_same_attempt')
+    lm=read(member(data,left['manifest_relative']));rm=read(member(data,right['manifest_relative']))
+    need(record(member(data,left['manifest_relative']))==left['manifest']and
+        record(member(data,right['manifest_relative']))==right['manifest']and lm['files']==rm['files'],'role_recovery_same_inventory')
+    before=dict(left['status']);need(before.pop('role')=='serial'and right['status']==dict(before,role='native'),'role_recovery_only_archive_role')
+    return new
+
 def validate_numerical_evidence(context,data,value,seal):
     """Re-read all 22 real pointers before a new admission can be sealed."""
     need(value['kind']=='axone_qualified_runtime_numerical_admission'and value['analysis_complete']is True and
@@ -133,7 +156,7 @@ def validate_numerical_evidence(context,data,value,seal):
     tag={'AQUA3060':'n15','MINIPC':'n08','RYZEN7-5825U':'n14'}[context['node']]
     for ordinal,row in enumerate(cases):
         label='qc-'+context['root'][:8]+'-'+tag+'-'+('serial'if ordinal==0 else'p'+str(ordinal-1).zfill(2))+'-01'
-        need(row['native_pointer']['archive_relative']=='Seals/'+label+'/pointer.archive.json'and
+        need(row['native_pointer']['archive_relative']==control_native_pointer(data,label).relative_to(data).as_posix()and
             row['analysis_pointer']['archive_relative']=='Seals/'+label+'-analysis-01/pointer.archive.json','fixed_control_pointer_identity')
         native_pointer=_verified_pointer(data,reference(data,row['native_pointer']),seal);reader_pointer=_verified_pointer(data,reference(data,row['analysis_pointer']),seal)
         status=native_pointer['status'];p=status['process_evidence']
