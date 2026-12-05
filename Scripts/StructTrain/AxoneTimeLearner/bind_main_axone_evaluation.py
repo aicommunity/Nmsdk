@@ -39,11 +39,21 @@ def pointer_record(data,actual):
             'manifest_sha256':actual['pointer']['manifest']['sha256']}
 
 
+def full_admission_attempt(relative,compiled_root):
+    # One published waiter used this name before the binder's historical prefix
+    # check was reconciled. This changes naming only; all 25 tests, XML, captured
+    # runtime, exact C++ records and library trees are still checked below.
+    return type(relative) is str and (relative.startswith('NativeChecks/main-evaluation-admission-full-') or
+        (relative=='NativeChecks/p6-main-admission-3b311fbe-01' and
+         compiled_root=='3b311fbefe3e79be936a25271cb6a2340bc5e0f7'))
+
+
 def declaration_admission(source,objects,commit,data,path,seal,generator):
     pointer=h.verified_pointer(data,path,seal,True);folder=h.member(data,pointer['attempt_relative'])
     protocol=h.read(folder/'source-protocol.json');result=h.read(folder/'result.json')
+    runtime=h.read(folder/'runtime.json')
     expected=['P6MainPlan.'+name for name in generator.PLAN_TESTS]
-    h.need(pointer['attempt_relative'].startswith('NativeChecks/main-evaluation-admission-full-') and
+    h.need(full_admission_attempt(pointer['attempt_relative'],runtime['source_closure']['root']['head']) and
         protocol['kind']=='axone_main_evaluation_admission_v5_contract' and
         protocol['protocol_id']=='P6-main-axone-evaluation-admission-v10' and
         protocol['expected_test_ids']==expected and result['expected_cases']==len(expected)==25 and result['selected_test_id'] is None,
@@ -63,7 +73,7 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
         'Tests/Integration/Support/AxoneMainRetainedTrainingParent.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
         'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'}.issubset(compared),
         'main_eval_binding_admission_source_scope')
-    runtime=h.read(folder/'runtime.json');trees={}
+    trees={}
     for module in ('Libraries/Nmsdk-PulseLib','Rdk'):
         previous=runtime['source_closure'][module]['head'];current=git(objects,'ls-tree',commit,module).split()[2]
         old_tree,new_tree=(git(objects/module,'rev-parse',head+'^{tree}') for head in (previous,current))
