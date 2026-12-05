@@ -1,0 +1,155 @@
+{
+  "UTC": "2026-12-05T19:52:57.565514+00:00",
+  "confirmed_normalization": "Rs",
+  "confirmed_topology": "Classic",
+  "current_V2_implementation_or_measurement_equivalence_claimed": false,
+  "existing_saved_replay_and_native_cold_retrain_have_separate_evidence": true,
+  "historical_Bin": "1c1464e248f8744e858bd66df0be99e39969fd65",
+  "historical_NormalizationMode": 1,
+  "historical_PulseLib": "cbf76fbe077a7003dccf72b142d7136721fa1afb",
+  "historical_amplitude_error_expression": "InitialSomaPotential[i] - MaxIterSomaAmp[i]",
+  "historical_enum_label": "N1",
+  "historical_root": "de02a3809395dd0bbd11e2ba792bfc04a51c89f3",
+  "issued_reports_and_older_review_snapshot_modified": false,
+  "kind": "timelearner_historical_PhaseA_algorithm_identity",
+  "last_input_is_excluded_from_Rs_tuning": true,
+  "new_Native_calls": 0,
+  "new_Train": 0,
+  "new_scientific_measurement": false,
+  "original_Train_config_layers": [
+    {
+      "file": "Model_00.xml",
+      "learner_class": "NNeuronTimeLearner",
+      "normalization_mode": 1,
+      "parameters": {
+        "DendriteLength": "49 41 25 1",
+        "InputPattern": "0.01\n0.08\n0.16\n0.24",
+        "IsNeedToTrain": "0",
+        "NormalizationMode": "1",
+        "NumInputDendrite": "4",
+        "SynapseResistanceBase": "86000000",
+        "SyncTolerance": "0.02",
+        "TipSynapseResistance": "25847870.609006591 27187579.449722447 21906874.888395157 86000000"
+      },
+      "parsed_training_pattern": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ]
+    },
+    {
+      "file": "Parameters_00.xml",
+      "learner_class": "NNeuronTimeLearner",
+      "normalization_mode": 1,
+      "parameters": {
+        "DendriteLength": "49 41 25 1",
+        "InputPattern": "0.01\n0.08\n0.16\n0.24",
+        "IsNeedToTrain": "0",
+        "NormalizationMode": "1",
+        "NumInputDendrite": "4",
+        "SynapseResistanceBase": "86000000",
+        "SyncTolerance": "0.02",
+        "TipSynapseResistance": "25847870.609006591 27187579.449722447 21906874.888395157 86000000"
+      },
+      "parsed_training_pattern": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ]
+    }
+  ],
+  "original_manual_4of8_to6of8_preserved": true,
+  "previous_normalization": "unknown until original effective configuration reviewed",
+  "previous_review": "AlgorithmDescriptionEvidenceReview-20261122.json",
+  "qualifying_example_id": "classic-phasea-saved6of8",
+  "remaining_for_next_scientific_edition": [
+    "Describe the confirmed historical geometry-plus-Rs method as its own implementation variant, without importing V2 measurement/search guarantees.",
+    "Complete the full qualifying-family/mathematical review before setting the v7 family inventory acceptance flag."
+  ],
+  "reviewed_historical_methods": [
+    {
+      "body_sha256": "f1991345561957691abe15470d44c68acf6d56edfa9259f9002b00e27c3d67b8",
+      "line": 132,
+      "method": "IsParametricNormalization"
+    },
+    {
+      "body_sha256": "3f146b6f24b778b70b794b8c6b0abb4fd1845d3fdc0532f0a1473adb400f7ae2",
+      "line": 2768,
+      "method": "ChangeSynapseStatus"
+    },
+    {
+      "body_sha256": "b14ab5939da1604b5ae0b12d79a05f7ee46a7da388a83f73946e9416b8cf4d07",
+      "line": 521,
+      "method": "ChangeSynapseResistanceStatus"
+    },
+    {
+      "body_sha256": "802db897d4665158b51c06c231b0116791265ec83d09abe5d67d428e0f0cc573",
+      "line": 408,
+      "method": "ComputeDampedTipResistance"
+    }
+  ],
+  "saved_Train_directory_is_not_a_cold_start": true,
+  "saved_need0_is_not_V2_convergence": true,
+  "schema_version": 1,
+  "sources": [
+    {
+      "blob": "a43ce81feb34f692aba9ae6bc352e96e6c13fa90",
+      "bytes": 949728,
+      "commit": "1c1464e248f8744e858bd66df0be99e39969fd65",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/EXP00_baseline/Train/Model_00.xml",
+      "repository": "Bin",
+      "sha256": "034c956d061839f4433c051855914ce3a3de3e850d0535df2acfe54149132032"
+    },
+    {
+      "blob": "aeafa0a107d2125d7b37a79311236469903c74cd",
+      "bytes": 817240,
+      "commit": "1c1464e248f8744e858bd66df0be99e39969fd65",
+      "path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/EXP00_baseline/Train/Parameters_00.xml",
+      "repository": "Bin",
+      "sha256": "3da95aec3b06c2911956eaf3bc5c5ab48be33791f45650a0dd843844d18e35e9"
+    },
+    {
+      "blob": "fb366877d90cb062f3c6713a57b5f1b6d1d8d5e4",
+      "bytes": 109563,
+      "commit": "cbf76fbe077a7003dccf72b142d7136721fa1afb",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "repository": "PulseLib",
+      "sha256": "c56fadf66976e6fe79a993a5603a0652c58551e31f817e8a328b7c9f4e9785d0"
+    },
+    {
+      "blob": "4f7f946b4ad7c7839811622241a97d1152929123",
+      "bytes": 16216,
+      "commit": "cbf76fbe077a7003dccf72b142d7136721fa1afb",
+      "path": "Core/NNeuronTimeLearner.h",
+      "repository": "PulseLib",
+      "sha256": "b4c575a6620dbdbe67de1635f4738013d870dc67ed3adbbd6a6c9ad7b3932ac2"
+    },
+    {
+      "blob": "8d0a6df7e75aab65828ce30d7cfc6b5902c19311",
+      "bytes": 10992,
+      "commit": "ec90f3bceeab6baef646b67207bfa9fbe95f0771",
+      "path": "Docs/StructTrain/TimeLearner/HistoricalAugustReplay.ru.md",
+      "repository": "root",
+      "sha256": "5770304802049a3bf325860d2ec4f10bb74cff374266a626365b0193e3dde5e0"
+    },
+    {
+      "blob": "e17107b90b3533060acb5fe91b2cb4cf5cf821ce",
+      "bytes": 17327,
+      "commit": "ec90f3bceeab6baef646b67207bfa9fbe95f0771",
+      "path": "Docs/StructTrain/TimeLearner/HistoricalAugustColdStart.ru.md",
+      "repository": "root",
+      "sha256": "faee8301cf14111fe1ff0d171f50b9f004b54fcbe0d979cd07a8d36664c80394"
+    },
+    {
+      "blob": "b11cff56a7bca12cbc8008044a9faf13dc2c01df",
+      "bytes": 29043,
+      "commit": "ec90f3bceeab6baef646b67207bfa9fbe95f0771",
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptionEvidenceReview-20261122.json",
+      "repository": "root",
+      "sha256": "36195eb115e6dd461116b7f86c905a21e0afe4790785de6549a1cf0632e8314f"
+    }
+  ],
+  "whole_plan_complete": false
+}
