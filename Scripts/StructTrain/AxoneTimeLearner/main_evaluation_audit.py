@@ -13,9 +13,8 @@ def require(value,reason):
 def audit_acceptance(study,lock,training_complete,calibration,*,training_native_verified=True):
     require(type(training_complete) is bool and type(calibration['confirmed']) is bool and
             type(training_native_verified) is bool,'main_eval_boolean_outcome_required')
-    if not training_native_verified:
-        require(study['source_training_native_execution_verified'] is False and
-                lock['training_native_execution_verified'] is False,'main_eval_parent_capture_status_changed')
+    require(study.get('source_training_native_execution_verified',True) is training_native_verified and
+            lock.get('training_native_execution_verified',True) is training_native_verified,'main_eval_parent_capture_status_changed')
     accepted=training_complete and training_native_verified and calibration['confirmed']
     require(study['classifier_accepted_before_test'] is lock['classifier_accepted_before_test'] is accepted and
             study['diagnostic_evaluation'] is lock['diagnostic_evaluation'] is (not accepted) and

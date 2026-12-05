@@ -73,5 +73,19 @@ class RetainedParents(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'false_pretest_acceptance'):
             audit.audit_acceptance(study,lock,True,dict(confirmed=True),training_native_verified=False)
 
+    def test_all_training_capture_calibration_acceptance_states(self):
+        for trained in (False,True):
+            for captured in (False,True):
+                for confirmed in (False,True):
+                    accepted=trained and captured and confirmed
+                    lock=dict(training_complete=trained,training_native_execution_verified=captured,calibration_complete=confirmed,
+                        classifier_accepted_before_test=accepted,diagnostic_evaluation=not accepted)
+                    study=dict(lock,source_training_complete=trained,source_training_native_execution_verified=captured)
+                    self.assertIs(audit.audit_acceptance(study,lock,trained,dict(confirmed=confirmed),
+                        training_native_verified=captured),accepted)
+                    study['source_training_native_execution_verified']=not captured
+                    with self.assertRaisesRegex(RuntimeError,'parent_capture_status_changed'):
+                        audit.audit_acceptance(study,lock,trained,dict(confirmed=confirmed),training_native_verified=captured)
+
 
 if __name__=='__main__':unittest.main()
