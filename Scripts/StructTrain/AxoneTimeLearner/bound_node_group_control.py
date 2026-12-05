@@ -54,3 +54,23 @@ def validate_group(value,node):
         record_value=value.get(name,{})
         expected='Seals/bound-control-0af2f8e0-'+NODES[node]+'-01'+(''if name=='serial_native_pointer'else'-analysis-01')+'/pointer.archive.json'
         need(record_value.get('archive_relative')==expected,'bound_group_exact_serial_reference')
+def runtime_context(group,data,path):
+    need(record(path)==group['runtime_context_record'],'bound_group_context_changed')
+    value=read(path)
+    need(value.get('kind')=='axone_bound_runtime_group_context' and value.get('compiled_root_commit')==ROOT and
+        value.get('runtime_fingerprint')==FINGERPRINT,'bound_group_context_identity')
+    need(value['serial_native_pointer']==group['serial_native_pointer'] and
+        value['serial_analysis_pointer']==group['serial_analysis_pointer'],'bound_group_context_references')
+    native=read(reference(data,group['serial_native_pointer']));analysis=read(reference(data,group['serial_analysis_pointer']))
+    for pointer in(native,analysis):
+        manifest=data/pointer['manifest_relative'];need(record(manifest)['sha256']==pointer['manifest']['sha256'],'bound_group_serial_manifest')
+    need(native['status']['native_checks_passed']is True and native['status']['process_closure']=='bound_windows_job_closed' and
+        analysis['status']['analysis_complete']is True,'bound_group_real_serial_admission')
+    directory=data/native['attempt_relative'];runtime=read(directory/'runtime.json')
+    need(runtime['source_closure']==value['compiled_source_closure'] and runtime['build_flags']==value['build_flags'] and
+        runtime['runtime_fingerprint']==FINGERPRINT and runtime['source_closure']['root']['head']==ROOT,'bound_group_runtime_from_actual_serial')
+    report=read(data/analysis['attempt_relative']/'result.json')
+    need(report['windows']==9 and report['samples_per_window']==30001 and report['analysis_complete'] and
+        report['native_manifest_sha256']==native['manifest']['sha256'] and
+        all(pair[key]['bytewise_equal']for pair in report['trace_pairs']for key in('trace','feedback_trace')),'bound_group_all_serial_samples')
+    return value

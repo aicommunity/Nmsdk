@@ -94,9 +94,10 @@ def terminal(attempt, role):
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
         bound_metadata = document.get('kind') == 'axone_bound_worker_cpp25_result'
         bound_control = document.get('kind') == 'axone_bound_runtime_physical_control'
+        bound_parallel_control = document.get('kind') == 'axone_bound_runtime_parallel_control'
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
         node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or bound_control or node_control or node_conduction,
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or bound_metadata or bound_control or bound_parallel_control or node_control or node_conduction,
                 "unsupported_native_gate_kind")
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
@@ -109,11 +110,11 @@ def terminal(attempt, role):
                     document.get('expected_cases')==25 and document.get('models_executed') is False and
                     document.get('compiler_executed') is False and document.get('scientific_execution_authorized') is False,
                     'bound_metadata_scope_changed')
-        if bound_control:
+        if bound_control or bound_parallel_control:
             require(type(document.get('schema_version'))is int and document['schema_version']==1 and
-                    document.get('execution_scope')=='windows_bound_runtime_serial_m4_v1' and
+                    document.get('execution_scope')==('windows_bound_runtime_parallel_m4_v1'if bound_parallel_control else'windows_bound_runtime_serial_m4_v1') and
                     document.get('compiled_root_commit')=='0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e' and
-                    document.get('execution_node') in ('AQUA3060','MINIPC','RYZEN7-5825U') and
+                    document.get('execution_node') in (('MINIPC','RYZEN7-5825U')if bound_parallel_control else('AQUA3060','MINIPC','RYZEN7-5825U')) and
                     document.get('expected_cases')==1 and document.get('models_requested')is True and
                     document.get('models_executed')in(True,False,None) and document.get('plasticity_enabled')is False and
                     document.get('scientific_matrix_executed')is False and document.get('selected_test_id')==
@@ -160,7 +161,7 @@ def terminal(attempt, role):
         if bound_metadata:
             status.update(execution_node=document['execution_node'],execution_scope='cpp_metadata_only',models_executed=False,
                           compiled_root_commit=document['compiled_root_commit'],expected_cases=25)
-        if bound_control:
+        if bound_control or bound_parallel_control:
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                           compiled_root_commit=document['compiled_root_commit'],models_requested=True,
                           models_executed=document['models_executed'],plasticity_enabled=False,scientific_matrix_executed=False)
@@ -173,7 +174,7 @@ def terminal(attempt, role):
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_bound_runtime_node_group_execution", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
                                         "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
