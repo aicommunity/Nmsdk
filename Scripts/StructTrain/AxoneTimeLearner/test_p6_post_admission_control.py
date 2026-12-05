@@ -74,5 +74,38 @@ class PostAdmission(unittest.TestCase):
         self.all();(self.p.DATA/'Locks/native-worker.lock.group-active.json').write_text('{}')
         self.assertFalse(self.p.admission_ready())
 
+    def test_explicit_new_admission_keeps_its_actual_producer_and_job(self):
+        self.all();self.state['producer_root']='f'*40
+        controller=self.write('new-admission/controller/result.json',self.state)
+        job=self.write('new-admission/owner.json',self.job)
+        self.assertTrue(self.p.admission_ready(controller,job,'f'*40))
+        with self.assertRaisesRegex(RuntimeError,'exact_admission_controller'):
+            self.p.admission_ready(controller,job,self.p.ADMISSION_PRODUCER)
+
+    def test_explicit_admission_cannot_borrow_a_failed_owner(self):
+        self.all();controller=self.write('new-admission/controller/result.json',self.state)
+        job=self.write('new-admission/owner.json',dict(self.job,returncode=1))
+        with self.assertRaisesRegex(RuntimeError,'natural_owned_job'):
+            self.p.admission_ready(controller,job,self.p.ADMISSION_PRODUCER)
+
+    def prestart(self):
+        value=json.loads(Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Experiments\native-group-control-3b311fbe-execution-01\result.json').read_bytes())
+        path=self.p.DATA/'Experiments/native-group-control-3b311fbe-execution-01';path.mkdir(parents=True)
+        (path/'result.json').write_text(json.dumps(value));return path,value
+
+    def test_actual_prestart_disk_refusal_allows_only_a_fresh_second_execution(self):
+        self.prestart();self.assertIsNone(self.p.prestart_second_execution(self.p.DATA))
+
+    def test_started_native_cannot_be_repeated_under_second_execution(self):
+        self.prestart();path=self.p.DATA/'NativeChecks/ngc-3b311fbe-s0-01';path.mkdir(parents=True)
+        with self.assertRaisesRegex(RuntimeError,'no_prior_control_native'):
+            self.p.prestart_second_execution(self.p.DATA)
+
+    def test_another_failure_or_extra_control_output_is_not_prestart(self):
+        path,value=self.prestart();(path/'other.json').write_text('{}')
+        with self.assertRaisesRegex(RuntimeError,'finite_prestart_disk'):self.p.prestart_second_execution(self.p.DATA)
+        (path/'other.json').unlink();value['error']='different failure';(path/'result.json').write_text(json.dumps(value))
+        with self.assertRaisesRegex(RuntimeError,'finite_prestart_disk'):self.p.prestart_second_execution(self.p.DATA)
+
 
 if __name__=='__main__':unittest.main()

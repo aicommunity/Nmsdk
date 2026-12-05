@@ -1,0 +1,137 @@
+{
+  "kind": "axone_compiled_full_admission_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "compiled_source_root": "3b311fbefe3e79be936a25271cb6a2340bc5e0f7",
+  "actual_cpp_tests_passed": 25,
+  "actual_native_manifest_sha256": "46d5e50b66cc2ff76bbf84e9a5986ffcd9f27886a5fceaa6e8c7d0f49d61833e",
+  "full_archive_and_xml_reverified": true,
+  "accepted_owner_closed_naturally": true,
+  "build_repeated": false,
+  "admission_repeated": false,
+  "original_failed_build_supervisor_promoted": false,
+  "p4_last_queue_complete": true,
+  "main_p6_models_executed": false,
+  "ten_worker_control_accepted": false,
+  "declaration_readback": {
+    "compiled_cpp_records_compared": [
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.h",
+      "Tests/Integration/Libraries/CMakeLists.txt",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "Tests/Integration/Support/AxoneMainEvaluation.inc",
+      "Tests/Integration/Support/AxoneMainEvaluationEvidence.h",
+      "Tests/Integration/Support/AxoneMainEvaluationPlan.h",
+      "Tests/Integration/Support/AxoneMainPlanPrimitives.h",
+      "Tests/Integration/Support/AxoneMainRecoveredEvaluation.h",
+      "Tests/Integration/Support/AxoneMainRetainedTrainingParent.h",
+      "Tests/Integration/Support/AxoneMainTrainingPlan.h",
+      "Tests/Integration/Support/AxoneStudyArtifacts.h"
+    ],
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5f73547e0cc58d4980916d0005d53ea05171369d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "scope": "declaration_admission_not_model_evaluation"
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p6-retained-build-3b311fbe-01\\state.json",
+      "bytes": 522,
+      "sha256": "7e55f1bd20bd5b2b56ca13b92202956944c1e057cb6872adb651b741d26c64c2"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p6-prepared-build-196-01\\controller\\result.json",
+      "bytes": 1093,
+      "sha256": "27e52513a5b75df37b672ddb95f084177ada1ae561be14dce769167a51cfe0e5"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p6-prepared-build-196-01\\owned-worker.json",
+      "bytes": 887,
+      "sha256": "2d36c3a13cb69c411a31d94e689997752f22400df853f82290f3ee1ca7bca2de"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-3b311fbe-01\\build-result.json",
+      "bytes": 1117,
+      "sha256": "f4b717b948dfbfe7db79c01cb60b46f9a4f52f1ba6071827d4df1631b52f8f67"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-3b311fbe-01\\build-attempt.json",
+      "bytes": 2708,
+      "sha256": "a6289189a99889fa5f44fc844fc16dba2e90ef05bfc467e69d7a50982b76fec0"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\compiled-p6-admission-201-01\\controller\\result.json",
+      "bytes": 3160,
+      "sha256": "c2af312fc89d5fc6320f4d6ec2bf6d6284e5c5044036dacb3633a0b9e53e0ea5"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\compiled-p6-201-source-01\\admission-owned-worker.json",
+      "bytes": 833,
+      "sha256": "201fec6a709322f472c06d8e5148600ef2a8e5f96f5ae855b47a81cea3877053"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p6-main-admission-3b311fbe-01\\pointer.archive.json",
+      "bytes": 1051,
+      "sha256": "75a646f06d55991787ed18c40bf0ace60d95556d71fdda17f0689c9548c47bd7"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p4-last-four-195-queue-01\\controller\\result.json",
+      "bytes": 463,
+      "sha256": "cd7e02b003b5f18ed79da3cede7e7c7e6168463b67271a833d332cff97351d6f"
+    }
+  ],
+  "failed_control_attempts": [
+    {
+      "execution": 1,
+      "result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-3b311fbe-execution-01\\result.json",
+        "bytes": 1382,
+        "sha256": "064c6c3d89d31dc127bb4950ced74554fdbac6b780286d9915632936675ba377"
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3b311fbe\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGroupControl.py\", line 84, in main\n    need(total*runtime_bytes<=plan['maximum_runtime_copy_bytes'] and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         shutil.disk_usage(data).free>=plan['minimum_free_bytes']+total*amount+total*runtime_bytes+plan['group_metadata_reserved_bytes'],\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'native_control_aggregate_disk_preflight')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3b311fbe\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_group_reservation.py\", line 22, in need\n    raise RuntimeError(reason)\nRuntimeError: native_control_aggregate_disk_preflight\n",
+      "native_controls_complete": false,
+      "preserved_without_rewrite": true
+    },
+    {
+      "execution": 2,
+      "result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-3b311fbe-execution-02\\result.json",
+        "bytes": 5508,
+        "sha256": "d85270bdddeffa27a6c90797f00d54bd9b79db1285014b3b0325129ee288ec4f"
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3b311fbe\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGroupControl.py\", line 135, in main\n    need(serial_result['all_processes_closed'] is True and serial_result['validity']=='valid' and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         serial_result['execution']=='completed','native_control_serial_outer_job_failed')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3b311fbe\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_group_reservation.py\", line 22, in need\n    raise RuntimeError(reason)\nRuntimeError: native_control_serial_outer_job_failed\n",
+      "native_controls_complete": false,
+      "preserved_without_rewrite": true,
+      "serial_slot": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\native-group-control-3b311fbe-execution-02\\serial-process\\slot-result.json",
+        "bytes": 935,
+        "sha256": "32b0064e76ca4a61e7662d01b95dc77cd3a38f4b5005b9f2b8c2c146c5e568ed"
+      },
+      "native_model_started": false
+    }
+  ]
+}
