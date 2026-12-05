@@ -1,0 +1,109 @@
+{
+  "kind": "axone_arbor_local_sequence_source_preparation",
+  "schema_version": 1,
+  "root_commit": "6ff8bc772a0feb5066151552ae0afc8b138fab69",
+  "analysis_complete": true,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "native_tests_executed": false,
+  "scientific_matrix_complete": false,
+  "local_sequential_implemented": true,
+  "interleaving_implemented": false,
+  "shared_plasticity_implemented": false,
+  "module_commits": {
+    "Bin": "5d79f90773bcd2af291defb0537d59610230007f",
+    "Libraries/Nmsdk-PulseLib": "93c094393766300a2e2670d9b9223543689834dd",
+    "Rdk": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+  },
+  "source_files": 2297,
+  "python_AST_files": 863,
+  "native_cases_declared": 17,
+  "foundation_cases_declared": 115,
+  "semantic_mutations_rejected": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json:missing_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json:duplicate_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json:wrong_controller",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json:false_interleaving",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json:source_digest",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json:missing_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json:duplicate_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json:wrong_controller",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json:false_interleaving",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json:source_digest"
+  ],
+  "contracts": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-v1.json",
+      "bytes": 627061,
+      "sha256": "2cf578c5073072d28c37ad0f74788b03cefed8099abac99b233d3bac5f0c3ef2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-sequence-foundations-v1.json",
+      "bytes": 635226,
+      "sha256": "04611534280b25f8d32377974eb12e89e1813100ef5b35df5161743b110d3fd5"
+    }
+  ],
+  "production_status": "Uncompiled source. Real M2 Native checks and full five-span M4 studies remain pending.",
+  "complete_source_record_count": 2297,
+  "full_source_result": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-218-source-01\\result.json",
+    "bytes": 719212,
+    "sha256": "9a944e3aa71d7356f77f96cb104b7606cf4aa584c620e5bac33b9d1f7e69e884"
+  },
+  "owner_result": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-218-owner-02\\result.json",
+    "bytes": 1151,
+    "sha256": "706001096e07d9b487889b7b93a6c3bb9fbea477d86eefe4950fc503704e5f5e"
+  },
+  "source_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-7c3e35ca-af5e-4d25-a31c-e9fbe42fcb70",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409445634093470",
+      "exit_filetime": "134409446091943305",
+      "kernel_time_100ns": "90781250",
+      "user_time_100ns": "101093750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 45.86002889997326
+  },
+  "source_records": [
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/ArborLocalSequenceProtocol-20261205.ru.md",
+      "commit": "6ff8bc772a0feb5066151552ae0afc8b138fab69",
+      "bytes": 5576,
+      "sha256": "0f497b956c99574c2dc1723a67b50f1f3e6039535768814e6333c5e72f3ccf20"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborLocalSequenceChecks.inc",
+      "commit": "6ff8bc772a0feb5066151552ae0afc8b138fab69",
+      "bytes": 13120,
+      "sha256": "b80d8ef73e93a226ca9b2b9fe6a828a51e9b8620c5028c4278e5332f665a4d39"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.cpp",
+      "commit": "93c094393766300a2e2670d9b9223543689834dd",
+      "bytes": 22180,
+      "sha256": "4f666cd58db437b21963a8d65dba77b476778bc1e5511044382bfa39c2e9eaf5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.h",
+      "commit": "93c094393766300a2e2670d9b9223543689834dd",
+      "bytes": 1977,
+      "sha256": "cfcd0c6faa8e6212f8e79e094084e7598ff00a2dc1744d86b73c7e271d93222a"
+    }
+  ]
+}
