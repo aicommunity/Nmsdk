@@ -1,0 +1,72 @@
+{
+  "kind": "axone_host_runtime_control_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "tests": [
+    {
+      "name": "test_host_runtime_control.py",
+      "tests_passed": 12,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-62c8098e-b52a-4e98-bd77-9a028e49fa3b",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409635070104362",
+          "exit_filetime": "134409635071389695",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "625000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.18902100005652755
+      }
+    },
+    {
+      "name": "test_host_runtime_control_seal.py",
+      "tests_passed": 7,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-fc8734da-de5b-4a05-b60d-c53c97a0fc25",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409635072259371",
+          "exit_filetime": "134409635074377432",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "937500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2849560999311507
+      }
+    }
+  ],
+  "source_hashes_verified": true,
+  "syntax_files": 7,
+  "tests_passed": 19,
+  "producer_source_commit": "b6610b85921e134e415c2e91be70d3af559da987",
+  "physical_control_executed": false,
+  "scientific_execution_authorized": false
+}
