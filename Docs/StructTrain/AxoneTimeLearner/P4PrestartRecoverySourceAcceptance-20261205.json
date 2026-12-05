@@ -1,0 +1,116 @@
+{
+  "kind": "axone_p4_prestart_recovery_source_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "tests_run": 54,
+  "tests": [
+    {
+      "test_file": "test_prestart_training_recovery.py",
+      "tests_run": 12,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4d5b13a8-3296-4930-9e1b-98340a365e0c",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409031810305768",
+          "exit_filetime": "134409032144486230",
+          "kernel_time_100ns": "14218750",
+          "user_time_100ns": "10312500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 33.49366180005018
+      }
+    },
+    {
+      "test_file": "test_registered_capture_supervision.py",
+      "tests_run": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-494a05f6-c9df-482e-a209-663dd5f834ef",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409034843217662",
+          "exit_filetime": "134409034968955215",
+          "kernel_time_100ns": "2968750",
+          "user_time_100ns": "3750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 12.661129100015387
+      }
+    },
+    {
+      "test_file": "test_main_native_group.py",
+      "tests_run": 33,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-e3189f28-bcd8-431d-9369-2487c68d6003",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409034828586341",
+          "exit_filetime": "134409034842202000",
+          "kernel_time_100ns": "2031250",
+          "user_time_100ns": "2031250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.432279400061816
+      }
+    }
+  ],
+  "models_executed_by_tests": false,
+  "original_training_repeated": false,
+  "primary_claims_released": false,
+  "no_start_proof_actor_root": "7fcc4a721034d23fa34e23480d7743012e0d100d",
+  "profile_and_reader_actor_root": "a74b618a6a614ae46e50a3b482c4204cce6fc211",
+  "execution_controller_root": "72b045f969637fbd891cac79ad871dd77be1ac4c",
+  "recovery_plan_bin_commit": "3741a7aa2df6ee6571c4303bac48090e1011dae9",
+  "original_attempts_preserved": 10,
+  "maximum_successors_per_condition": 1,
+  "original_cpp_started": false,
+  "actual_successor_execution_performed": false,
+  "scope": "Source/real predecessor admission only; actual h13 successor and its independent readers remain required."
+}
