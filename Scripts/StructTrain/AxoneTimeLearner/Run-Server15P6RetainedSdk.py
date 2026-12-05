@@ -27,7 +27,7 @@ def main():
     p.add_argument('--output',type=Path,required=True);p.add_argument('--own-job-name',required=True);a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15')
     need(re.fullmatch('[0-9a-f]{40}',a.root_commit),'exact_source')
-    sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+    sys.dont_write_bytecode=True;sys.path.insert(0,r'C:\Projects\nmsdk-axone-sdks\2afbe214')
     from Scripts.StructTrain.TimeLearner.windows_process import _Windows
     out=a.output.resolve();need(out.is_relative_to(CTL) and not out.exists(),'fresh_output');out.mkdir()
     state=dict(kind='axone_retained_p6_sdk_controller',schema_version=1,root_commit=a.root_commit,finished=False,
