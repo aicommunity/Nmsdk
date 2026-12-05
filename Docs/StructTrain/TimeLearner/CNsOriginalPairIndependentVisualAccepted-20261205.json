@@ -1,0 +1,766 @@
+{
+  "kind": "timelearner_original_CNs_On_pair_independent_and_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T17:02:35.737733+00:00",
+  "block": "S-CNS",
+  "scope": "Independent archive-only closure of original Classic/Branch Ns C-On Train/Test and all8 frozen-Test Soma/LT views per model; not a new experiment or universal C-trim causal conclusion.",
+  "reader": {
+    "job_id": "Worker4-CNs-On-original-pair-independent-20261205-r3",
+    "actor_commit": "b2d52260cf6a5ca1f2065a961424c8129088e785",
+    "control_commit": "fc721adce856311979422f77cb70b3ba41455cdb",
+    "request_sha256": "2c409063ac60170105d979dca5f8f2e7f2a6c7e93fa507979b95c3decc063e8f",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 61768,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/38/382a124ce076b5e431ae4750e799ed0c2b73cbb7536673e3747647d8f886e252",
+      "schema_version": 1,
+      "sha256": "382a124ce076b5e431ae4750e799ed0c2b73cbb7536673e3747647d8f886e252"
+    },
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Worker4-CNs-On-original-pair-independent-20261205-r3.json",
+      "sha256": "382a124ce076b5e431ae4750e799ed0c2b73cbb7536673e3747647d8f886e252",
+      "size": 61768
+    },
+    "unit_state": "MainPID=0\nResult=success\nActiveState=inactive\nSubState=dead\n",
+    "receipt_bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 12172,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6b/6b4d1b26c2f964190d1078c6c95bf4fbc17df3f9c5aa2ca651ad6bbbb018b123",
+      "schema_version": 1,
+      "sha256": "6b4d1b26c2f964190d1078c6c95bf4fbc17df3f9c5aa2ca651ad6bbbb018b123"
+    },
+    "receipt_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 45872,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/5c/5c0b72400d111b6c2425bbcabfd634a09786bf919e5ce935d951ffd51e7d6368",
+      "schema_version": 1,
+      "sha256": "5c0b72400d111b6c2425bbcabfd634a09786bf919e5ce935d951ffd51e7d6368"
+    },
+    "receipt_members": 67,
+    "receipt_expanded_bytes": 772815
+  },
+  "cases": [
+    {
+      "topology": "Classic",
+      "normalization": "Ns",
+      "C_search": "On",
+      "original_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-Train-actual-Test-complete-primary-12-20261130-r2.json",
+        "sha256": "b52fa8bff333555c4fe777724ce4e54e2a6ccdb117b25f4ae59d8031668b7f45",
+        "size": 3318
+      },
+      "restored_original_members": 8005,
+      "original_Train": {
+        "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+        "native_execution_counts": {
+          "native_trials": 372,
+          "sampled_frames": 1339572
+        }
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "loaded_byte_bindings": [
+        {
+          "member": "source-1/train/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/baseline/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/confirmation/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/frozen-test/process/loaded-files.json",
+          "records": 28
+        }
+      ],
+      "all_captured_loaded_records_have_archived_bytes": true,
+      "phase_counts": {
+        "baseline": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0
+        },
+        "confirmation": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1
+        },
+        "frozen-test": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1
+        }
+      },
+      "Test_model_revision": "d934fc34560c38ae85fd68e3efb6c9f471348903a5bef4d946786d884d78b476",
+      "Test_threshold": 0.015805019498043027,
+      "target_actual_input_times": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "target_actual_spike_times": [
+        0.1045
+      ],
+      "target_lag_from_last_input_seconds": -0.3855,
+      "early_target": true,
+      "user_TP1_TN2_criterion": false,
+      "figure_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "sha256": "79fdf341b6c2b1e51feabd8373451a63933b461ddfbf43454f883dbd73d134dc",
+        "size": 1837
+      },
+      "figure_members_verified": 152,
+      "Test_Soma_LT_bindings_verified": 8,
+      "selected_original_PNGs_actually_viewed": 5,
+      "all_images_manually_viewed": false,
+      "completed_previous_audit_credit": {
+        "all_prior_receipt_identities_bound_in_request": true,
+        "reader_directory": "/home/user/Nmsdk-experiments/readbacks/Worker4-CNs-On-original-pair-independent-20261205-r2",
+        "scope": "Completed production Classic Train and all24 evaluation observation audits are reused only after every source8005 member and exact prior receipt bytes are reverified; no redundant numerical audit."
+      }
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Ns",
+      "C_search": "On",
+      "original_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-Train-actual-Test-complete-primary-17-20261130-r2.json",
+        "sha256": "c6b97a7fceef62f5518002a7343d87bf5e1e6864675974015ff96f7d1b9d0d47",
+        "size": 3493
+      },
+      "restored_original_members": 7976,
+      "original_Train": {
+        "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+        "native_execution_counts": {
+          "native_trials": 372,
+          "sampled_frames": 1339572
+        }
+      },
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "loaded_byte_bindings": [
+        {
+          "member": "source-1/train/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/baseline/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/confirmation/process/loaded-files.json",
+          "records": 28
+        },
+        {
+          "member": "source-20/frozen-test/process/loaded-files.json",
+          "records": 28
+        }
+      ],
+      "all_captured_loaded_records_have_archived_bytes": true,
+      "phase_counts": {
+        "baseline": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0
+        },
+        "confirmation": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1
+        },
+        "frozen-test": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 1,
+          "TP": 1
+        }
+      },
+      "Test_model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+      "Test_threshold": 0.015805019498043027,
+      "target_actual_input_times": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "target_actual_spike_times": [
+        0.1045
+      ],
+      "target_lag_from_last_input_seconds": -0.3855,
+      "early_target": true,
+      "user_TP1_TN2_criterion": false,
+      "figure_catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "sha256": "2b2dcf06e2758a93b06fcd02fb6db95e1446c8678eeac14a6bef380ba05d894d",
+        "size": 1870
+      },
+      "figure_members_verified": 152,
+      "Test_Soma_LT_bindings_verified": 8,
+      "selected_original_PNGs_actually_viewed": 5,
+      "all_images_manually_viewed": false,
+      "completed_previous_audit_credit": null
+    }
+  ],
+  "original_Train_Test_members_verified": 15981,
+  "original_figure_members_verified": 304,
+  "complete_observations_independently_audited": 48,
+  "Test_trials_with_all_Soma_LT_bindings_verified": 16,
+  "figure_semantic_bindings": [
+    {
+      "host": "12",
+      "topology": "Classic",
+      "observations": 8,
+      "model_revision": "d934fc34560c38ae85fd68e3efb6c9f471348903a5bef4d946786d884d78b476",
+      "threshold": 0.015805019498043027,
+      "all_Soma_and_LT_figure_bindings_match_actual_source": true,
+      "trials": [
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-0",
+          "sample_id": "phasea-row-0",
+          "response": "TP",
+          "actual_input_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "actual_spike_times": [
+            0.1045
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 209,
+            "time": 0.1045,
+            "value": 0.015828572406203167
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-1",
+          "sample_id": "phasea-row-1",
+          "response": "FP",
+          "actual_input_times": [
+            2.0105,
+            2.2505,
+            2.4105,
+            2.4905
+          ],
+          "actual_spike_times": [
+            2.505
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 1009,
+            "time": 2.505,
+            "value": 0.015828572415962028
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-2",
+          "sample_id": "phasea-row-2",
+          "response": "FP",
+          "actual_input_times": [
+            4.011,
+            4.171,
+            4.251,
+            4.491
+          ],
+          "actual_spike_times": [
+            4.2655
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 529,
+            "time": 4.2655,
+            "value": 0.015828572415962028
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-3",
+          "sample_id": "phasea-row-3",
+          "response": "TN",
+          "actual_input_times": [
+            6.0115,
+            6.1715,
+            6.3315,
+            6.4915
+          ],
+          "actual_spike_times": [],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 689,
+            "time": 6.346,
+            "value": 0.015781466589882887
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-4",
+          "sample_id": "phasea-row-4",
+          "response": "FP",
+          "actual_input_times": [
+            8.012,
+            8.032,
+            8.252,
+            8.492
+          ],
+          "actual_spike_times": [
+            8.034
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 65,
+            "time": 8.0345,
+            "value": 0.016433003714383387
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-5",
+          "sample_id": "phasea-row-5",
+          "response": "FP",
+          "actual_input_times": [
+            10.0125,
+            10.2525,
+            10.4725,
+            10.4925
+          ],
+          "actual_spike_times": [
+            10.4945
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 985,
+            "time": 10.495,
+            "value": 0.016433003747200248
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-6",
+          "sample_id": "phasea-row-6",
+          "response": "FP",
+          "actual_input_times": [
+            12.013,
+            12.053,
+            12.093,
+            12.493
+          ],
+          "actual_spike_times": [
+            12.0625
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 120,
+            "time": 12.063,
+            "value": 0.016295447409482966
+          },
+          "Soma_components": 4
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-7",
+          "sample_id": "phasea-row-7",
+          "response": "FP",
+          "actual_input_times": [
+            14.0135,
+            14.4135,
+            14.4535,
+            14.4935
+          ],
+          "actual_spike_times": [
+            14.463
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 920,
+            "time": 14.4635,
+            "value": 0.016295447409483077
+          },
+          "Soma_components": 4
+        }
+      ]
+    },
+    {
+      "host": "17",
+      "topology": "Branch",
+      "observations": 8,
+      "model_revision": "cf40edd74f8839f378d4219ef0aaf9653ac8a322ebdd67e9619305c60cbbe1d7",
+      "threshold": 0.015805019498043027,
+      "all_Soma_and_LT_figure_bindings_match_actual_source": true,
+      "trials": [
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-0",
+          "sample_id": "phasea-row-0",
+          "response": "TP",
+          "actual_input_times": [
+            0.01,
+            0.09,
+            0.25,
+            0.49
+          ],
+          "actual_spike_times": [
+            0.1045
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 209,
+            "time": 0.1045,
+            "value": 0.015828572406203167
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-1",
+          "sample_id": "phasea-row-1",
+          "response": "FP",
+          "actual_input_times": [
+            2.0105,
+            2.2505,
+            2.4105,
+            2.4905
+          ],
+          "actual_spike_times": [
+            2.505
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 1009,
+            "time": 2.505,
+            "value": 0.015828572415962028
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-2",
+          "sample_id": "phasea-row-2",
+          "response": "FP",
+          "actual_input_times": [
+            4.011,
+            4.171,
+            4.251,
+            4.491
+          ],
+          "actual_spike_times": [
+            4.2655
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 529,
+            "time": 4.2655,
+            "value": 0.015828572415962028
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-3",
+          "sample_id": "phasea-row-3",
+          "response": "TN",
+          "actual_input_times": [
+            6.0115,
+            6.1715,
+            6.3315,
+            6.4915
+          ],
+          "actual_spike_times": [],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 689,
+            "time": 6.346,
+            "value": 0.015781466589882887
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-4",
+          "sample_id": "phasea-row-4",
+          "response": "FP",
+          "actual_input_times": [
+            8.012,
+            8.032,
+            8.252,
+            8.492
+          ],
+          "actual_spike_times": [
+            8.034
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 65,
+            "time": 8.0345,
+            "value": 0.016433003714383387
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-5",
+          "sample_id": "phasea-row-5",
+          "response": "FP",
+          "actual_input_times": [
+            10.0125,
+            10.2525,
+            10.4725,
+            10.4925
+          ],
+          "actual_spike_times": [
+            10.4945
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 985,
+            "time": 10.495,
+            "value": 0.016433003747200248
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-6",
+          "sample_id": "phasea-row-6",
+          "response": "FP",
+          "actual_input_times": [
+            12.013,
+            12.053,
+            12.093,
+            12.493
+          ],
+          "actual_spike_times": [
+            12.0625
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 120,
+            "time": 12.063,
+            "value": 0.016295447409482966
+          },
+          "Soma_components": 1
+        },
+        {
+          "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-7",
+          "sample_id": "phasea-row-7",
+          "response": "FP",
+          "actual_input_times": [
+            14.0135,
+            14.4135,
+            14.4535,
+            14.4935
+          ],
+          "actual_spike_times": [
+            14.463
+          ],
+          "LT_peak": {
+            "at_recording_boundary": false,
+            "sample_index": 920,
+            "time": 14.4635,
+            "value": 0.016295447409483077
+          },
+          "Soma_components": 1
+        }
+      ]
+    }
+  ],
+  "selected_visual_QA": {
+    "original_PNGs_actually_viewed": 10,
+    "images": [
+      {
+        "host": "12",
+        "role": "Soma_target_full",
+        "member": "report/figures/con-12-0.png",
+        "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-0",
+        "bytes": 255048,
+        "sha256": "6af53c2be8c121e8a96bfa17a22f0f186f679a3a936ec644381f3d1566c5ba92",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "12",
+        "role": "LT_target_full",
+        "member": "report/LT/trial-0000-lt-decision/overview.png",
+        "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-0",
+        "bytes": 142527,
+        "sha256": "6a03a11bf4a1afda9de3fdf5ad507cf7d4b88f45632dffa61af7e973b9ebe70e",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "12",
+        "role": "LT_target_positive_peak_detail",
+        "member": "report/LT/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00209-detail.png",
+        "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-0",
+        "bytes": 169712,
+        "sha256": "be3ba045242cfe6d477159cc7a81007976d273dcb1c6e3cb5391b841abfe452b",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "12",
+        "role": "LT_false_positive_positive_full",
+        "member": "report/LT/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+        "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-1",
+        "bytes": 179450,
+        "sha256": "be67d48b8a4d94c05127caf8d2af8e7b938b58deeb638b061560103721d2c919",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "12",
+        "role": "LT_true_negative_positive_full",
+        "member": "report/LT/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+        "trial_id": "COn-same-matrix-recognition-12-20261130-frozen-test-3",
+        "bytes": 175086,
+        "sha256": "7bd6a2eed1664bc8785357655d39532b5043a6a5eb429efa1aded1b0abdf5e64",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "17",
+        "role": "Soma_target_full",
+        "member": "report/figures/con-17-0.png",
+        "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-0",
+        "bytes": 116002,
+        "sha256": "55335d66619475cdd6ca5803cc1d7ee573d6908e0c545154cee131e2ae2f35c1",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "17",
+        "role": "LT_target_full",
+        "member": "report/LT/trial-0000-lt-decision/overview.png",
+        "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-0",
+        "bytes": 141163,
+        "sha256": "83372d1f5b1f38effc4cf54e3ce67943c2c4e6a80f6cefa95e9af643eae254d3",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "17",
+        "role": "LT_target_positive_peak_detail",
+        "member": "report/LT/trial-0000-lt-decision/positive-lobe-detail/measured-peak-00209-detail.png",
+        "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-0",
+        "bytes": 168202,
+        "sha256": "ca63144de8234dd60a32963f6e0af214a368c2f0db23e5c5abf00334f970f3de",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "17",
+        "role": "LT_false_positive_positive_full",
+        "member": "report/LT/trial-0001-lt-decision/positive-lobe-detail/overview.png",
+        "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-1",
+        "bytes": 178641,
+        "sha256": "b09b4e2f8d6acc023af2fa5034f035e375bd5fd7ce8711e01d4484b5aa552eba",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "actually_viewed": true
+      },
+      {
+        "host": "17",
+        "role": "LT_true_negative_positive_full",
+        "member": "report/LT/trial-0003-lt-decision/positive-lobe-detail/overview.png",
+        "trial_id": "COn-same-matrix-recognition-17-20261130-frozen-test-3",
+        "bytes": 173800,
+        "sha256": "a9ed1dd9371bcee4f924b7c8b46874fcab0d5ef0eb10a3b2ee68ec6f84aedd54",
+        "original_figure_catalogue": "experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "actually_viewed": true
+      }
+    ],
+    "all_images_manually_viewed": false,
+    "readability_accepted": true,
+    "source_Soma_compartments_and_LT_decision_separated": true,
+    "actual_inputs_threshold_and_spikes_visible": true,
+    "positive_ranges_explicit_full_recovery_retained": true,
+    "historical_TP_label_is_window_response_not_full_pattern_timing": true
+  },
+  "preserved_reader_failures": [
+    {
+      "attempt": "r1",
+      "control_commit": "7808cee89115e122bc02dff1ff6f23719b666028",
+      "reason": "Completed Classic8005 restoration then exclusive progress file overwrite refused.",
+      "reused_only_after_full_exact_SHA_member_readback": true
+    },
+    {
+      "attempt": "r2",
+      "control_commit": "8868396867801d01c6383afe8780805ac310d74f",
+      "reason": "Completed Classic Train+24 observations/152 figures, then list-shaped partial summary refused by dict-only generated JSON writer.",
+      "successful_audits_reused_only_with_exact_original_source_and_receipt_hashes": true
+    }
+  ],
+  "all3_control_Git_bundles_and_prior_failure_files_preserved_in_reader_primary": true,
+  "original_process_ownership_reattested": false,
+  "source_missing_attestation_not_fabricated": true,
+  "calibration_protocol": "historical_same_matrix",
+  "independent_positive_holdout": false,
+  "training_certificate_Exact_created": false,
+  "causal_C_benefit_or_physical_infeasibility_claimed": false,
+  "new_Native_calls": 0,
+  "new_Train": 0,
+  "new_Test": 0,
+  "new_scientific_measurement": false,
+  "declared_CNs_archive_and_selected_visual_gap_closed": true,
+  "whole_scientific_matrix_complete": false,
+  "whole_plan_complete": false,
+  "published_reference_M40_readback": {
+    "all_declared_refs_verified": true,
+    "files": [
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/38/382a124ce076b5e431ae4750e799ed0c2b73cbb7536673e3747647d8f886e252",
+        "size": 61768,
+        "sha256": "382a124ce076b5e431ae4750e799ed0c2b73cbb7536673e3747647d8f886e252"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/6b/6b4d1b26c2f964190d1078c6c95bf4fbc17df3f9c5aa2ca651ad6bbbb018b123",
+        "size": 12172,
+        "sha256": "6b4d1b26c2f964190d1078c6c95bf4fbc17df3f9c5aa2ca651ad6bbbb018b123"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/objects/sha256/5c/5c0b72400d111b6c2425bbcabfd634a09786bf919e5ce935d951ffd51e7d6368",
+        "size": 45872,
+        "sha256": "5c0b72400d111b6c2425bbcabfd634a09786bf919e5ce935d951ffd51e7d6368"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-Train-actual-Test-complete-primary-12-20261130-r2.json",
+        "size": 3318,
+        "sha256": "b52fa8bff333555c4fe777724ce4e54e2a6ccdb117b25f4ae59d8031668b7f45"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-closed-figure-publication-12-20261130.json",
+        "size": 1837,
+        "sha256": "79fdf341b6c2b1e51feabd8373451a63933b461ddfbf43454f883dbd73d134dc"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-Train-actual-Test-complete-primary-17-20261130-r2.json",
+        "size": 3493,
+        "sha256": "c6b97a7fceef62f5518002a7343d87bf5e1e6864675974015ff96f7d1b9d0d47"
+      },
+      {
+        "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/COn-closed-figure-publication-17-20261130.json",
+        "size": 1870,
+        "sha256": "2b2dcf06e2758a93b06fcd02fb6db95e1446c8678eeac14a6bef380ba05d894d"
+      }
+    ],
+    "reader_receipt_members": 67,
+    "control_Git_bundles": [
+      "earlier/Worker4-CNs-On-original-pair-independent-20261205-r1/control.bundle",
+      "earlier/Worker4-CNs-On-original-pair-independent-20261205-r2/control.bundle",
+      "producer/control.bundle"
+    ],
+    "preserved_failure_members": [
+      "earlier/Worker4-CNs-On-original-pair-independent-20261205-r1/reader/failure.json",
+      "earlier/Worker4-CNs-On-original-pair-independent-20261205-r2/reader/failure.json"
+    ],
+    "independent_reader_execution": "completed",
+    "new_Native_calls": 0
+  }
+}
