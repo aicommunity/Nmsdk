@@ -1,0 +1,311 @@
+{
+  "kind": "timelearner_migration463_root_noff_and_allocated_worker_refs",
+  "schema_version": 1,
+  "UTC": "2026-12-05T02:03:22.631439+00:00",
+  "root": {
+    "previous_develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+    "retirement_source": "7e522bf91b1a90139376656b0ec5ff7b99e3ac9c",
+    "scientific_source": "101d608128a99837e2c7b9a70d09115d29d5136a",
+    "merges": [
+      {
+        "merge": "9af774eb1a849a15965819a1887a3bfa2cb3bd11",
+        "parents": [
+          "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+          "7e522bf91b1a90139376656b0ec5ff7b99e3ac9c"
+        ]
+      },
+      {
+        "merge": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "parents": [
+          "9af774eb1a849a15965819a1887a3bfa2cb3bd11",
+          "101d608128a99837e2c7b9a70d09115d29d5136a"
+        ]
+      }
+    ],
+    "current_develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+    "gitlinks": {
+      "Bin": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+    },
+    "whole_plan_complete": false,
+    "live_scientific_checkouts_changed": false,
+    "remote_heads": "101d608128a99837e2c7b9a70d09115d29d5136a\trefs/heads/codex/timelearner-final-science-20261205\n7e522bf91b1a90139376656b0ec5ff7b99e3ac9c\trefs/heads/codex/timelearner-final-script-retirement-20261205\nadf4fa7a9f14d59b1a223b45dab825690ece449f\trefs/heads/dendr_timelearner\nadf4fa7a9f14d59b1a223b45dab825690ece449f\trefs/heads/develop\n",
+    "published": true,
+    "local_dendr_synchronized": true
+  },
+  "Bin": {
+    "repository": "Bin",
+    "previous_develop": "20c044f86286f101f344d3c42b78b6558f105508",
+    "source": "4a20778056d520a9b867cace3e70b9da9514dedf",
+    "merge": "caee178328f5ed934c961093de2a28e10cc9b326",
+    "parents": [
+      "20c044f86286f101f344d3c42b78b6558f105508",
+      "4a20778056d520a9b867cace3e70b9da9514dedf"
+    ],
+    "accepted_tree_unchanged": true,
+    "remote_heads": "caee178328f5ed934c961093de2a28e10cc9b326\trefs/heads/dendr_timelearner\ncaee178328f5ed934c961093de2a28e10cc9b326\trefs/heads/develop\n",
+    "live_source_checkouts_changed": false
+  },
+  "updated_databases": 10,
+  "worker_references": [
+    {
+      "host": "10.245.1.17",
+      "path": "/home/user/tl-agent/Nmsdk",
+      "role": "",
+      "expected": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2"
+      },
+      "local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "remote_tracking": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.17",
+      "path": "/home/user/tl-agent/Nmsdk/Bin",
+      "role": "Bin",
+      "expected": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508"
+      },
+      "local": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "remote_tracking": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "HEAD_unchanged": "78bcb00fe0ca1575ba3c9627b7c8c247d7c901de",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.12",
+      "path": "/home/user/Nmsdk",
+      "role": "",
+      "expected": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2"
+      },
+      "local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "remote_tracking": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "HEAD_unchanged": "cc081c8c3a9f8524fdb462153a13b016bdaee8a8",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.12",
+      "path": "/home/user/Nmsdk/Bin",
+      "role": "Bin",
+      "expected": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508"
+      },
+      "local": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "remote_tracking": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "HEAD_unchanged": "2c285cb472134fc92394153c089603a830a03f70",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.4",
+      "path": "/home/user/Nmsdk",
+      "role": "",
+      "expected": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2"
+      },
+      "local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "remote_tracking": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "HEAD_unchanged": "eab050bdaa969bc9fdfd36e0a4e6f33cad0e1c2c",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.4",
+      "path": "/home/user/Nmsdk/Bin",
+      "role": "Bin",
+      "expected": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508"
+      },
+      "local": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "remote_tracking": {
+        "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+      },
+      "HEAD_unchanged": "2c285cb472134fc92394153c089603a830a03f70",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "host": "10.245.1.11",
+      "path": "/home/user/Nmsdk",
+      "role": "root",
+      "execution": "completed",
+      "target": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "previous": {
+        "refs/heads/develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/heads/dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/remotes/origin/develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/remotes/origin/dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2"
+      },
+      "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "transport": "verified complete incremental Git object pack via jump; no DNS change"
+    },
+    {
+      "host": "10.245.1.11",
+      "path": "/home/user/Nmsdk/Bin",
+      "role": "Bin",
+      "execution": "completed",
+      "target": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "previous": {
+        "refs/heads/develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/heads/dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/remotes/origin/develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/remotes/origin/dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508"
+      },
+      "HEAD_unchanged": "78bcb00fe0ca1575ba3c9627b7c8c247d7c901de",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "transport": "verified complete incremental Git object pack via jump; no DNS change"
+    },
+    {
+      "host": "10.245.1.11",
+      "path": "/home/user/tl-agent/Nmsdk",
+      "role": "root",
+      "execution": "completed",
+      "target": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "previous": {
+        "refs/heads/develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/heads/dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/remotes/origin/develop": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+        "refs/remotes/origin/dendr_timelearner": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2"
+      },
+      "HEAD_unchanged": "0389b529b4ae4976d6e92c1288a5a938d28edf9e",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "transport": "verified complete incremental Git object pack via jump; no DNS change"
+    },
+    {
+      "host": "10.245.1.11",
+      "path": "/home/user/tl-agent/Nmsdk/Bin",
+      "role": "Bin",
+      "execution": "completed",
+      "target": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "previous": {
+        "refs/heads/develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/heads/dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/remotes/origin/develop": "20c044f86286f101f344d3c42b78b6558f105508",
+        "refs/remotes/origin/dendr_timelearner": "20c044f86286f101f344d3c42b78b6558f105508"
+      },
+      "HEAD_unchanged": "af2b292b5da6b90154d75d55662885da84853cc2",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "transport": "verified complete incremental Git object pack via jump; no DNS change"
+    }
+  ],
+  "original_Elder_DNS_failure": {
+    "rows": [
+      {
+        "path": "/home/user/Nmsdk",
+        "role": "",
+        "expected": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "execution": "refused_or_failed",
+        "error": "RuntimeError(\"git ('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/heads/develop:refs/remotes/origin/develop', 'refs/heads/dendr_timelearner:refs/remotes/origin/dendr_timelearner'): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\\nfatal: Could not read from remote repository.\\n\\nPlease make sure you have the correct access rights\\nand the repository exists.\\n\")"
+      },
+      {
+        "path": "/home/user/Nmsdk/Bin",
+        "role": "Bin",
+        "expected": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "execution": "refused_or_failed",
+        "error": "RuntimeError(\"git ('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/heads/develop:refs/remotes/origin/develop', 'refs/heads/dendr_timelearner:refs/remotes/origin/dendr_timelearner'): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\\nfatal: Could not read from remote repository.\\n\\nPlease make sure you have the correct access rights\\nand the repository exists.\\n\")"
+      },
+      {
+        "path": "/home/user/tl-agent/Nmsdk",
+        "role": "",
+        "expected": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "execution": "refused_or_failed",
+        "error": "RuntimeError(\"git ('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/heads/develop:refs/remotes/origin/develop', 'refs/heads/dendr_timelearner:refs/remotes/origin/dendr_timelearner'): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\\nfatal: Could not read from remote repository.\\n\\nPlease make sure you have the correct access rights\\nand the repository exists.\\n\")"
+      },
+      {
+        "path": "/home/user/tl-agent/Nmsdk/Bin",
+        "role": "Bin",
+        "expected": "caee178328f5ed934c961093de2a28e10cc9b326",
+        "execution": "refused_or_failed",
+        "error": "RuntimeError(\"git ('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/heads/develop:refs/remotes/origin/develop', 'refs/heads/dendr_timelearner:refs/remotes/origin/dendr_timelearner'): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\\nfatal: Could not read from remote repository.\\n\\nPlease make sure you have the correct access rights\\nand the repository exists.\\n\")"
+      }
+    ],
+    "declared_paths": 4,
+    "unique_git_databases": 4,
+    "checkouts_changed": false,
+    "scientific_runtimes_changed": false
+  },
+  "Elder_verified_transport": {
+    "root_pack_bytes": 364310,
+    "root_pack_sha256": "64edd61f47d3b1aea17e17a59b01b172367274159b5b27824199a53a5e92b3c9",
+    "Bin_pack_bytes": 213250,
+    "Bin_pack_sha256": "7ec0adea6f7dbfaeb9b3af9b458b700950573b717df40f12f23096eb317c2fd5"
+  },
+  "unchanged_children": {
+    "PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "Windows8_14_accessed": false,
+  "user_E_Science_Repo_nmsdk_git_accessed": false,
+  "live_source_checkouts_changed": false,
+  "scientific_runtime_changed": false,
+  "whole_stage9_complete": false,
+  "whole_plan_complete": false
+}
