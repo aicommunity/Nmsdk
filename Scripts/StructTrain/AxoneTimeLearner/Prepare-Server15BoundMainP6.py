@@ -18,7 +18,8 @@ BOUND_ADMISSION=BASE+'protocols/P6-main-bound-admission-v1.json'
 SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 EXTRA=[SCRIPTS+n for n in ('Run-Server15MainEvaluationMatrix.py','Run-Server15MainEvaluationBatch.py',
     'main_evaluation_matrix.py','main_evaluation_shutdown.py','test_main_evaluation_shutdown.py',
-    'Prepare-Server15BoundMainP6.py')]
+    'Prepare-Server15BoundMainP6.py','native_input_bundle.py','main_evaluation_input_contract.py',
+    'test_main_evaluation_input_contract.py')]
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 
 

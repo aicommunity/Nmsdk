@@ -85,7 +85,8 @@ def generate(source,output):
         SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
     names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_retained_training_parent.py','main_recovered_training.py','main_physical_recovery.py',
         'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py','run_main_evaluation_pipeline.py',
-        'main_evaluation_group_admission.py','main_evaluation_group_state.py','run_main_evaluation_native_group.py'))
+        'main_evaluation_group_admission.py','main_evaluation_group_state.py','run_main_evaluation_native_group.py',
+        'native_input_bundle.py','main_evaluation_input_contract.py','test_main_evaluation_input_contract.py'))
     names.update(('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',BASE+'P6/recovered-parent-fixture-v1.json'))
     names.add('Tests/Integration/Support/AxoneMainRetainedTrainingParent.h')
     names.add('Docs/StructTrain/AxoneTimeLearner/P6RetainedTrainingParentProtocol-20261205.ru.md')

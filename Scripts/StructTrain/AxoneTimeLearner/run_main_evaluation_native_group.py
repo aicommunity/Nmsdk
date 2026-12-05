@@ -23,6 +23,7 @@ from Scripts.StructTrain.AxoneTimeLearner import main_canonical_phase as matrix
 from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_group_admission as admission
 from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_state import KIND
 from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
+from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_input_contract import verify as verify_input_contract
 from windows_group_reservation import GroupReservation,record,write
 from windows_group_coordinator import GroupRun
 
@@ -71,6 +72,7 @@ def run(a):
             h.need(not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_eval_native_group_unresolved_predecessor')
             case.CLAIMS.mkdir(exist_ok=True)
             protocol=c.source/case.binder.PROTOCOL;recipe=h.read(protocol)
+            state['input_dependencies_before_claims']=verify_input_contract(recipe,c.source);save()
             requests=[];bindings={};specs={};workers=[];copies={};amount=0
             for selected,item in contexts.items():
                 h.need(item.pool.directory==c.pool.directory and item.data==c.data,'main_eval_native_group_one_quantity_registry')
