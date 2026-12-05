@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_retained_main_continuation_admission_contract": 51,
     "axone_main_peer_host_admission_contract": 33,
     "axone_main_physical_recovery_contract": 10,
     "axone_archive_lineage_journal_contract": 2,
@@ -257,6 +258,9 @@ def run(args) -> dict:
         if recipe.get('kind')=='axone_main_peer_host_admission_contract':
             from Scripts.StructTrain.AxoneTimeLearner import main_peer_host_contract as host_contract
             host_contract.validate(recipe,source)
+        if recipe.get('kind')=='axone_retained_main_continuation_admission_contract':
+            from Scripts.StructTrain.AxoneTimeLearner import retained_main_contract
+            retained_main_contract.validate(recipe,source)
         if args.case_id is not None:
             require(args.case_id in expected, "selected_case_not_in_declared_partition")
             expected = [args.case_id]
