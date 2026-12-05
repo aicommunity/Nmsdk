@@ -43,6 +43,7 @@ def main(canonical_only=False):
     p.add_argument('--canonical-phase-pointer',type=Path)
     p.add_argument('--native-group-ticket',type=Path)
     p.add_argument('--registered-supervision-profile',type=Path)
+    p.add_argument('--prestart-recovery-plan',type=Path);p.add_argument('--prestart-recovery-bin-commit')
     p.add_argument('--capacity-reservation',type=Path,help='Preallocated group ticket; never allocate a second native reservation.')
     a = p.parse_args()
     need((a.native_group_ticket is None)==(a.capacity_reservation is None),'main_case_group_requires_preallocated_capacity')
@@ -67,6 +68,12 @@ def main(canonical_only=False):
     from main_canonical_phase import require_phase
     phase=require_phase(source,a.root_commit,data,a.condition_id,a.canonical_phase_pointer,seal,canonical_only)
     attempt_id = f'am-{a.root_commit[:8]}-{ordinal:03d}-01'
+    recovery=None
+    if a.prestart_recovery_plan is not None or a.prestart_recovery_bin_commit is not None:
+        need(a.native_group_ticket is not None and a.registered_supervision_profile is not None,
+            'main_case_prestart_recovery_requires_registered_owned_group')
+        import prestart_training_recovery as prestart
+        attempt_id,recovery=prestart.select_attempt(a,data=data,source=source,config=config,condition=condition,seal=seal,normal_attempt=attempt_id)
     attempt = data/'NativeChecks'/attempt_id
     control = data/'Experiments'/('dispatch-'+attempt_id)
     need(not attempt.exists() and not control.exists() and not (data/'Seals'/attempt_id).exists(), 'main_case_attempt_already_exists_no_retry')
@@ -108,6 +115,10 @@ def main(canonical_only=False):
             state['native_group_ticket']={'path':str(a.native_group_ticket.resolve(strict=True)),**record(a.native_group_ticket)}
         if a.registered_supervision_profile is not None:
             arguments+=['--registered-supervision-profile',str(a.registered_supervision_profile.resolve(strict=True))]
+        if recovery is not None:
+            arguments+=['--prestart-recovery-plan',str(a.prestart_recovery_plan.resolve(strict=True)),
+                '--prestart-recovery-bin-commit',a.prestart_recovery_bin_commit]
+            state['prestart_recovery']=recovery
         (control/'request.json').write_text(json.dumps({'arguments': arguments, 'limits': limits}, indent=2)+'\n', encoding='utf-8')
         state['native_controller_started'] = True
         (control/'state.json').write_text(json.dumps(state, indent=2)+'\n', encoding='utf-8')

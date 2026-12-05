@@ -68,8 +68,12 @@ def context(a):
     h.need(record(pool.directory/'capability.json')==config['capacity_policy']['capability_record'] and
         pool.capability['storage_id']==h.ARCHIVE and pool.capability['volume_serial']==marker['volume_serial'],'main_pipeline_quantity_registry')
     attempt=f'am-{a.root_commit[:8]}-{list(index["configurations"]).index(a.condition_id):03d}-01'
+    recovery=None
+    if getattr(a,'prestart_recovery_plan',None) is not None or getattr(a,'prestart_recovery_bin_commit',None) is not None:
+        import prestart_training_recovery as prestart
+        attempt,recovery=prestart.select_attempt(a,data=data,source=source,config=config,condition=condition,seal=seal,normal_attempt=attempt)
     return SimpleNamespace(source=source,index=index,config=config,condition=condition,seal=seal,data=data,pool=pool,env=env,
-        phase=admitted,attempt=attempt,runtime=a.runtime.resolve(strict=True),cache=a.cache.resolve(strict=True))
+        phase=admitted,attempt=attempt,prestart_recovery=recovery,runtime=a.runtime.resolve(strict=True),cache=a.cache.resolve(strict=True))
 
 def reader_guard(analysis_bytes,metadata_bytes,free_bytes,minimum_free):
     if analysis_bytes>=ANALYSIS_BYTES-STOP_MARGIN:return 'analysis_output_threshold'
@@ -113,12 +117,14 @@ def run(a):
         reference=c.config['receiver_reference']['archive_sha256']
         group_admission=None
         if a.analysis_only or preexecuted:
-            claim=claims.existing(CLAIMS,c.condition,reference,c.attempt)
+            claim=claims.existing(CLAIMS,c.condition,reference,
+                c.prestart_recovery['original_attempt_id'] if c.prestart_recovery else c.attempt)
             verified_native(c,native_path,a.root_commit,a.condition_id)
             if preexecuted:
                 from Scripts.StructTrain.AxoneTimeLearner.main_native_group_state import verify
                 group_admission=verify(c.data,a.native_group_pointer,c.seal,a.root_commit,c.source,a.condition_id)
         else:
+            h.need(c.prestart_recovery is None,'main_pipeline_prestart_recovery_requires_preexecuted_group')
             h.need(not native_path.exists() and not (c.data/'NativeChecks'/c.attempt).exists() and
                 not (c.data/'Experiments'/('dispatch-'+c.attempt)).exists(),'main_pipeline_native_attempt_already_exists')
             claim=claims.acquire(CLAIMS,c.condition,reference,a.root_commit,c.attempt)
@@ -128,6 +134,7 @@ def run(a):
             'analysis_complete':False,'native_controller_started':False,'new_model_executed_by_reader':False,
             'claim_record':{'path':str(claim),**record(claim)},'metadata_reservation_automatically_released':False,
             'scientific_matrix_complete':False,'finished':False}
+        if c.prestart_recovery:state['prestart_recovery']=c.prestart_recovery
         def save():
             (control/'result.json').write_text(json.dumps(state,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         try:
@@ -209,7 +216,9 @@ def main():
     p.add_argument('--canonical-phase-pointer',type=Path);p.add_argument('--analysis-only',action='store_true')
     p.add_argument('--native-preexecuted',action='store_true',help='First reader after a genuinely closed ten-case group; launch no native model.')
     p.add_argument('--native-group-pointer',type=Path)
-    p.add_argument('--analysis-number',type=int,default=1);a=p.parse_args();state=run(a)
+    p.add_argument('--analysis-number',type=int,default=1)
+    p.add_argument('--prestart-recovery-plan',type=Path);p.add_argument('--prestart-recovery-bin-commit')
+    a=p.parse_args();state=run(a)
     print(json.dumps({k:state.get(k) for k in ('condition_id','analysis_complete','training_complete','error')}))
     return 0 if state['analysis_complete'] else 1
 if __name__=='__main__':raise SystemExit(main())

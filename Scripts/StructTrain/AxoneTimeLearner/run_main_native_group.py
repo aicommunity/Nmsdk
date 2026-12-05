@@ -67,6 +67,13 @@ def run(a):
     base=dict(vars(a));base['canonical_phase_pointer']=a.canonical_phase_pointer
     contexts={i:case.context(SimpleNamespace(**{**base,'condition_id':i})) for i in a.condition_ids}
     c=contexts[a.condition_ids[0]];out=a.output.resolve()
+    recovering=c.prestart_recovery is not None
+    h.need(all((v.prestart_recovery is not None)==recovering for v in contexts.values()),'main_native_group_one_prestart_mode')
+    if recovering:
+        import prestart_training_recovery as prestart
+        import prestart_group_admission as recovery_group
+        h.need(set(contexts)==set(prestart.IDS),'main_native_group_prestart_fixed_ten')
+        key+='-prestart02'
     profile=getattr(a,'registered_supervision_profile',None)
     if profile is not None:
         import registered_capture_supervision as registered
@@ -85,6 +92,10 @@ def run(a):
             workspace_path=h.SCRIPTS+'run_main_native_group.py',**case.record(Path(__file__)),
             registered_supervision_profile=dict(path=str(profile.resolve(strict=True)),**case.record(profile)),
             original_compiled_source_changed=False)
+    if recovering:
+        h.need(profile is not None,'main_native_group_prestart_requires_registered_supervision')
+        state['prestart_recovery']=dict(plan=record(a.prestart_recovery_plan.resolve(strict=True)),
+            bin_commit=a.prestart_recovery_bin_commit,original_cpp_started=False,primary_claims_released=False)
     registry=None;registry_acquired=False
     def save():write(out/'result.json',state,replace=True)
     try:
@@ -101,14 +112,20 @@ def run(a):
                 admission.condition_valid(recipe,item.config,test,limits['maximum_memory_bytes'],limits['maximum_wall_seconds'])
                 claim_key,_=case.claims.identity(item.condition,item.config['receiver_reference']['archive_sha256'])
                 runtime=c.data/'Runtime'/('p4-'+item.attempt[3:])
-                h.need(not (case.CLAIMS/claim_key).exists() and not runtime.exists() and
+                if recovering:
+                    original_claim=case.claims.existing(case.CLAIMS,item.condition,item.config['receiver_reference']['archive_sha256'],
+                        item.prestart_recovery['original_attempt_id'])
+                    h.need(record(original_claim)==item.prestart_recovery['original_primary_claim'] and
+                        not prestart.successor_guard_path(item.prestart_recovery).parent.exists(),
+                        'main_native_group_prestart_original_claim_or_successor_changed')
+                h.need((recovering or not (case.CLAIMS/claim_key).exists()) and not runtime.exists() and
                     not (c.data/'NativeChecks'/item.attempt).exists() and not (c.data/'Seals'/item.attempt).exists() and
                     not (c.data/'Experiments'/('dispatch-'+item.attempt)).exists(),'main_native_group_existing_attempt_no_retry')
                 n=limits['maximum_primary_bytes']+GIB;amount+=n
                 requests.append(dict(attempt_id=item.attempt,case_id=selected,root_commit=a.root_commit,amount=n,
                     owner_nonce=str(uuid.uuid4()),purpose='native'))
                 copies[selected]={'directory':str(runtime)}
-            meta_id=key+'-meta-01'
+            meta_id=out.name if recovering else key+'-meta-01'
             requests.append(dict(attempt_id=meta_id,case_id='main_native_group',root_commit=a.root_commit,amount=META,
                 owner_nonce=str(uuid.uuid4()),purpose='analysis'))
             # Keep capacity for one heavy reader and all ten retained reader metadata allocations.
@@ -137,7 +154,11 @@ def run(a):
             wait_for_group_memory(available_memory,observe_memory('resources_before_claims'))
             tickets=c.pool.reserve_many(requests);state['metadata_ticket']={'path':str(tickets[meta_id]),**case.record(tickets[meta_id])}
             for ordinal,(selected,item) in enumerate(contexts.items()):
-                claim=case.claims.acquire(case.CLAIMS,item.condition,item.config['receiver_reference']['archive_sha256'],a.root_commit,item.attempt)
+                if recovering:
+                    successor_claim=prestart.acquire_successor(item.prestart_recovery)
+                    claim=Path(item.prestart_recovery['original_primary_claim']['path'])
+                else:
+                    claim=case.claims.acquire(case.CLAIMS,item.condition,item.config['receiver_reference']['archive_sha256'],a.root_commit,item.attempt)
                 runtime=Path(copies[selected]['directory']);shutil.copytree(a.runtime,runtime)
                 h.need(inventory(runtime)==base_inventory,'main_native_group_runtime_copy_changed')
                 copies[selected]['inventory']=base_inventory
@@ -147,6 +168,9 @@ def run(a):
                     'primary_claim':record(claim),'capacity_ticket':record(tickets[item.attempt]),
                     'ten_control_pointer':item.config['group_control_admission']['control_pointer'],
                     'canonical_phase_pointer':phase_record}
+                if recovering:
+                    bindings[selected]['prestart_recovery']=dict(plan=record(a.prestart_recovery_plan.resolve(strict=True)),
+                        bin_commit=a.prestart_recovery_bin_commit,successor_claim=record(successor_claim))
                 limits=item.config['execution_limits'];test='P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'+selected
                 specs[selected]=dict(source_root=str(c.source),source_root_commit=a.root_commit,data_root=str(c.data),archive_id=h.ARCHIVE,
                     runtime=str(runtime),protocol=str(native_protocol),test_id=test,output=str(c.data/'NativeChecks'/item.attempt),
@@ -156,6 +180,8 @@ def run(a):
                     '--capacity-reservation',str(tickets[item.attempt]),'--native-group-ticket','../native-'+str(ordinal)+'.json']
                 if a.canonical_phase_pointer is not None:arguments+=['--canonical-phase-pointer',str(a.canonical_phase_pointer.resolve(strict=True))]
                 if profile is not None:arguments+=['--registered-supervision-profile',str(profile.resolve(strict=True))]
+                if recovering:arguments+=['--prestart-recovery-plan',str(a.prestart_recovery_plan.resolve(strict=True)),
+                    '--prestart-recovery-bin-commit',a.prestart_recovery_bin_commit]
                 workers.append(dict(case_id=selected,python=str(Path(sys.executable).resolve()),
                     entry=str(Path(__file__).parent/'run_main_axone_case.py' if profile is not None else c.source/(h.SCRIPTS+'run_main_axone_case.py')),
                     arguments=arguments,memory_bytes=5*GIB//4,
@@ -168,7 +194,7 @@ def run(a):
             wait_for_group_memory(available_memory,observe_memory('resources_before_workers'))
             state['native_execution_status']='worker_start_pending';save()
             with GroupRun(registry,workers,META,before_workers=lambda r,m:
-                admission.prepare_tickets(r,m,specs,bindings,c.seal)) as group:
+                (recovery_group if recovering else admission).prepare_tickets(r,m,specs,bindings,c.seal)) as group:
                 while True:
                     stop=metadata_guard(case.tree_bytes(metadata),shutil.disk_usage(c.data).free,minimum)
                     report=group.cancel() if stop else group.poll()
@@ -222,7 +248,9 @@ def main():
     for name in ('source-root','runtime','cache','data-root','output'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-ids',nargs=10,required=True)
     p.add_argument('--canonical-phase-pointer',type=Path)
-    p.add_argument('--registered-supervision-profile',type=Path);a=p.parse_args();value=run(a)
+    p.add_argument('--registered-supervision-profile',type=Path)
+    p.add_argument('--prestart-recovery-plan',type=Path);p.add_argument('--prestart-recovery-bin-commit')
+    a=p.parse_args();value=run(a)
     print(json.dumps({k:value.get(k) for k in ('analysis_complete','native_group_complete','all_ten_native_processes_overlapped','error')}))
     return 0 if value['native_group_complete'] else 1
 if __name__=='__main__':raise SystemExit(main())

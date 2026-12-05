@@ -83,7 +83,8 @@ def admit(profile_path,*,source,protocol,selected_test_id,data,seal):
     actor_root=profile['actor_root_commit'];need(re.fullmatch('[0-9a-f]{40}',actor_root),'registered_supervision_actor_commit')
     actors=[]
     for name in ('registered_capture_supervision.py','Run-Server15NativeGate.py','run_main_axone_case.py',
-                 'run_main_native_group.py','main_native_group_state.py','Seal-Server15Attempt.py'):
+                 'run_main_native_group.py','main_native_group_state.py','Seal-Server15Attempt.py',
+                 'prestart_training_recovery.py','prestart_group_admission.py','run_main_matrix_case.py'):
         path=Path(__file__).parent/name;raw=path.read_bytes()
         need(raw.replace(b'\r\n',b'\n')==published(actor_root,'Scripts/StructTrain/AxoneTimeLearner/'+name).replace(b'\r\n',b'\n'),
             'registered_supervision_actor_not_published:'+name)

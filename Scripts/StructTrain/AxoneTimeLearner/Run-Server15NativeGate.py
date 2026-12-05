@@ -429,6 +429,11 @@ def run(args) -> dict:
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py'
                             for r in recipe['source_records']), 'main_group_verifier_not_declared')
                 group_arguments.update(main_condition=condition_path,canonical_phase=phase_path)
+                if getattr(args,'prestart_recovery_plan',None) is not None:
+                    require(supervision is not None,'prestart_recovery_requires_registered_supervision')
+                    from prestart_group_admission import admit as admit_group
+                    group_arguments.update(prestart_plan=args.prestart_recovery_plan,
+                        prestart_bin_commit=args.prestart_recovery_bin_commit)
             elif main_condition is not None and recipe.get('kind')=='axone_main_evaluation_contract':
                 from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_admission import admit as admit_group
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_evaluation_group_admission.py'
@@ -524,8 +529,15 @@ def main() -> int:
         help='Live owned slot: M4 qualification, or separately admitted P4 with full ten-worker parity and binding.')
     parser.add_argument('--registered-supervision-profile',type=Path,
         help='Explicit qualified Python supervisor, separate from the unchanged compiled SDK.')
+    parser.add_argument('--prestart-recovery-plan',type=Path)
+    parser.add_argument('--prestart-recovery-bin-commit')
     args = parser.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.expected_root_commit) is not None, "invalid_expected_source_commit")
+    require((args.prestart_recovery_plan is None)==(args.prestart_recovery_bin_commit is None),
+        'prestart_recovery_arguments_required_together')
+    require(args.prestart_recovery_plan is None or (args.native_group_ticket is not None and
+        args.registered_supervision_profile is not None and args.main_condition is not None),
+        'prestart_recovery_requires_registered_guarded_native_group')
     require(1 <= args.wall_seconds <= 86400 and 32*1024**2 <= args.memory_bytes <= 64*1024**3,
             "invalid_native_gate_resource_limits")
     result = run(args)

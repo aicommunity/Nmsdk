@@ -71,6 +71,13 @@ def verify(data,pointer_path,seal,root_commit,source,case_id=None):
             before['case_id']==selected and before['scientific_condition_admitted'] is True and
             before['caller_kernel_job_membership_verified'] is True and before['coordinator_lock_observed_held'] is True,
             'main_native_group_actual_slot_admission_required')
+        if value.get('prestart_recovery'):
+            proof=before['prestart_recovery'];declared=value['prestart_recovery']
+            h.need(proof['case_id']==selected and proof['plan']==declared['plan'] and proof['plan_bin_commit']==declared['bin_commit'] and
+                proof['successor_attempt_id']==Path(path).parent.name and proof['original_cpp_started'] is False and
+                proof['previous_training_repeated'] is False and proof['primary_claim_released'] is False and
+                {k:proof['original_primary_claim'][k] for k in ('bytes','sha256')}==row['claim_record'],
+                'main_native_group_prestart_proof_changed')
     return {'kind':'axone_main_preexecuted_group_admission','schema_version':1,'group_pointer':record(pointer_path),
         'root_commit':root_commit,'group_id':value['group_id'],'native_cases':10,'all_owned_jobs_closed':True,
         'new_model_executed':False,'independent_training_audit_attested':False}
