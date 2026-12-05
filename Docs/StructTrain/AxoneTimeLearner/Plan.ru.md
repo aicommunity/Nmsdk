@@ -3,7 +3,8 @@
 на270 batch всех пяти длительностей. Первоначальный отказ CPP cleanup
 сохранён; конечный reader не повторял компиляцию или probe. В241
 [Python schema2 подключён к binding/reader/claim/external inputs](RetainedP7PythonIntegration-20261206.ru.md),
-212 source проверок исполняются на .15. C++ schema2, полный runtime,
+212 source проверок приняты на .15, реальная незавершённая P6 отклонена
+до доступа к fixture указателю. C++ schema2, полный runtime,
 1+10 и положительное чтение каталога всех260 по-прежнему нужны.
 
 Срез239: [Python reader настоящего составного родителя P7 принят](RetainedP7ParentSource-20261206.ru.md):

@@ -28,5 +28,10 @@ Bin0546be69a3ec72cf252cea4e993f397c3f701caa подготовлена серве�
 212 source тестов, включая12 новых; отдельный случай использует настоящий
 незавершённый P6 owner и требует отказа до доступа к in-memory fixture
 указателю. Никакая fake Native evidence не записывается и модель не создаётся.
-Проверка ещё ожидается. Scientific group whitelist не расширялся:
+Серверная [проверка принята](Attempts/p7-retained-python241-qualification-01.json):
+[212/212 без ошибок и пропусков](Attempts/p7-retained-python241-source-tests-01.json).
+Отказ на настоящей незавершённой P6 произошёл до чтения fixture указателя.
+Job закрылся естественно, прежняя source проекция240 и SDK20be1689 не
+изменились. Положительный admission полного каталога260 ещё не выполнен.
+Scientific group whitelist не расширялся:
 C++ schema2 Setup/Runtime, сборка и1+10 остаются обязательными.
