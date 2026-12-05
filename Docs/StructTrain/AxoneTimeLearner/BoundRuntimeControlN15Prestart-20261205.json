@@ -1,0 +1,35 @@
+{
+    "kind":  "axone_bound_control_first_execution_after_source_preflight",
+    "complete":  true,
+    "execution_node":  "AQUA3060",
+    "attempt_id":  "bound-control-0af2f8e0-n15-01",
+    "compiled_root_commit":  "0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e",
+    "original_failed_owner_preserved":  true,
+    "original_task_result":  1,
+    "native_output_absent":  true,
+    "private_runtime_absent":  true,
+    "start_receipt_absent":  true,
+    "live_control_models":  0,
+    "native_repeated":  false,
+    "original_primary_claim_preserved":  true,
+    "original_contract_sha256":  "4dd5d29102f038f19dd77d7de85ec8aa5c6199184ccb411dd11df20275d1b0f8",
+    "evidence":  [
+                     {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-219-01\\stderr.log",
+                         "sha256":  "69b82f6ab8d4cb8cf6d11a41e247a5192341cfe7c995929f397209af38798e21",
+                         "bytes":  2514
+                     },
+                     {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-219-01\\stdout.log",
+                         "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "bytes":  0
+                     },
+                     {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-219-01\\process-result.json",
+                         "sha256":  "3e507a2f858619d007a10c29570ed25c7abb052346e215d54d14758359783952",
+                         "bytes":  16
+                     }
+                 ],
+    "correction":  "Use the existing elevated interactive execution context; no Git ownership or safe.directory changes",
+    "observed_utc":  "2026-12-05T12:28:49.4889612Z"
+}
