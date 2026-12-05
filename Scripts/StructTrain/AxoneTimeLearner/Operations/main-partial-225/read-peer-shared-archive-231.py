@@ -1,5 +1,5 @@
 """Verify three existing real seals on each actual peer; no model is started."""
-import contextlib,hashlib,importlib.util,json,os,socket,sys,traceback
+import ast,contextlib,hashlib,importlib.util,json,os,socket,sys,traceback
 from pathlib import Path
 CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'peer-main231-runtime-source-01';out=CTL/'peer-main231-shared-archive-read-01'
 node=socket.gethostname().upper();assert os.name=='nt'and node in('MINIPC','RYZEN7-5825U')and not out.exists();out.mkdir()
@@ -20,7 +20,7 @@ try:
     for r in manifest['files']:
         raw=(SOURCE/r['name']).read_bytes();assert len(raw)==r['bytes']and hashlib.sha256(raw).hexdigest()==r['sha256']
     child=CTL/'read-peer-shared-archive-child231.py'
-    assert child.is_file()
+    assert child.is_file();ast.parse(child.read_bytes(),filename=child.name)
     with OwnedWorker(python=sys.executable,entry=child,arguments=[],output=out/'worker',memory_bytes=1024**3,maximum_processes=8,maximum_wall_seconds=1800)as worker:job=worker.wait()
     state['reader_owned_job']=job;save()
     assert job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']and not job['descendants_terminated']

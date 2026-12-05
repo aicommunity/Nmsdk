@@ -1,0 +1,51 @@
+{
+  "kind": "axone_peer_shared_archive_authority_acceptance",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "nodes": [
+    {
+      "execution_node": "MINIPC",
+      "real_pointers_verified": 3,
+      "owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n08\\owner.json",
+        "bytes": 1253,
+        "sha256": "713cfc53133b4c213663c7fdd5be4657627d751cdf44865f4185cce5de139618"
+      },
+      "reading": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n08\\reading.json",
+        "bytes": 1681,
+        "sha256": "a7b6e0177c971806d57f878ae912723fbb07140486af4fbca15b0574cfee23a8"
+      },
+      "closed_owned_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n08\\owned-job.json",
+        "bytes": 809,
+        "sha256": "5f7117c3a215d6d8d0bc2673b22dd68e8470d5897f8fee89eccec62c6978a701"
+      }
+    },
+    {
+      "execution_node": "RYZEN7-5825U",
+      "real_pointers_verified": 3,
+      "owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n14\\owner.json",
+        "bytes": 1258,
+        "sha256": "3d1a4f26a2a89ea2462e4d764afc8150add84d24ec186612ebc72d2d47d7969b"
+      },
+      "reading": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n14\\reading.json",
+        "bytes": 1687,
+        "sha256": "7c7a2b9154aff0fd263764c440efff64b42824ac9fdea387e99d15acacd4a682"
+      },
+      "closed_owned_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-shared231-n14\\owned-job.json",
+        "bytes": 808,
+        "sha256": "152621b57e6bda33e410d6bdd11f25a7cc4e5c13bc607bcefad3a45d3e8a749f"
+      }
+    }
+  ],
+  "verified_real_pointers": 6,
+  "compiled_source_unchanged": true,
+  "scientific_execution_authorized": false,
+  "old_0af_admission_transferred_to_b80": false,
+  "scope": "Actual shared-volume read-only verifier, not qualification of new model execution"
+}
