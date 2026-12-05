@@ -10,8 +10,10 @@ def record(p):
 def payload(p):
     raw=Path(p).read_bytes()
     if str(p).endswith('.zlib'):
-        d=zlib.decompressobj();raw=d.decompress(raw,64*1024**2+1)
-        assert len(raw)<=64*1024**2 and d.eof and not d.unused_data and not d.unconsumed_tail,'payload_decode_budget_or_truncation'
+        assert len(raw)>4,'qt_compression_header_missing'
+        size=int.from_bytes(raw[:4],'big');assert 0<=size<=64*1024**2,'qt_raw_size_budget'
+        d=zlib.decompressobj();raw=d.decompress(raw[4:],size+1)
+        assert len(raw)==size and d.eof and not d.unused_data and not d.unconsumed_tail,'payload_decode_budget_or_truncation'
     return raw
 def json_member(folder,name):
     paths=[folder/name,folder/(name+'.zlib')];paths=[p for p in paths if p.exists()]
