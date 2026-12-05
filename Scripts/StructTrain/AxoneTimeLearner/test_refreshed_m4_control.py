@@ -1,7 +1,10 @@
 """Source refresh and compiled-origin refusal rules; execute on .15 only."""
 from copy import deepcopy
+from pathlib import Path
 import socket
+import sys
 import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from refresh_native_group_control_source import refresh,compiled_equivalence,OWN,PROTOCOL
 
 
