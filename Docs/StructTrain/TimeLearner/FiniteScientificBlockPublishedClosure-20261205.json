@@ -25,10 +25,201 @@
     "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
     "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
   },
-  "Linux_ref_sync_status": "unknown_after_VPN_loss; observer stopped; reread remote state before retry",
+  "Linux_ref_sync_status": "verified_all_five_root_Git_databases",
   "local_sync_observer_terminated": true,
   "local_sync_observer_root_pid": 4328,
   "Windows8_14_not_touched": true,
   "remote_scientific_jobs_restarted": false,
-  "goal_active": true
+  "goal_active": true,
+  "Linux_ref_sync": {
+    "kind": "timelearner_root_final_science_primary_ref_sync",
+    "UTC": "2026-12-05T08:22:34.763351+00:00",
+    "root": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+    "prior": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+    "hosts": [
+      {
+        "host": "17",
+        "access": "ok",
+        "rows": [
+          {
+            "path": "/home/user/tl-agent/Nmsdk",
+            "execution": "completed",
+            "previous": {
+              "refs/heads/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/heads/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "after": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "head_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+            "index_unchanged": true,
+            "source_checkout_changed": false,
+            "scientific_runtimes_changed": false,
+            "free_before": 36934918144,
+            "free_after": 36934918144,
+            "floor": 8589934592,
+            "transport": "git_fetch",
+            "pack_bytes": null,
+            "pack_sha256": null,
+            "origin_witness": null
+          }
+        ],
+        "children_changed": false
+      },
+      {
+        "host": "12",
+        "access": "ok",
+        "rows": [
+          {
+            "path": "/home/user/Nmsdk",
+            "execution": "completed",
+            "previous": {
+              "refs/heads/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/heads/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "after": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "head_unchanged": "cc081c8c3a9f8524fdb462153a13b016bdaee8a8",
+            "index_unchanged": true,
+            "source_checkout_changed": false,
+            "scientific_runtimes_changed": false,
+            "free_before": 61866815488,
+            "free_after": 61866803200,
+            "floor": 34359738368,
+            "transport": "git_fetch",
+            "pack_bytes": null,
+            "pack_sha256": null,
+            "origin_witness": null
+          }
+        ],
+        "children_changed": false
+      },
+      {
+        "host": "4",
+        "access": "ok",
+        "rows": [
+          {
+            "path": "/home/user/Nmsdk",
+            "execution": "completed",
+            "previous": {
+              "refs/heads/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/heads/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "after": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "head_unchanged": "eab050bdaa969bc9fdfd36e0a4e6f33cad0e1c2c",
+            "index_unchanged": true,
+            "source_checkout_changed": false,
+            "scientific_runtimes_changed": false,
+            "free_before": 89620951040,
+            "free_after": 89620951040,
+            "floor": 25769803776,
+            "transport": "git_fetch",
+            "pack_bytes": null,
+            "pack_sha256": null,
+            "origin_witness": null
+          }
+        ],
+        "children_changed": false
+      },
+      {
+        "host": "11",
+        "access": "ok",
+        "rows": [
+          {
+            "path": "/home/user/Nmsdk",
+            "execution": "completed",
+            "previous": {
+              "refs/heads/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/heads/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+            },
+            "after": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "head_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+            "index_unchanged": true,
+            "source_checkout_changed": false,
+            "scientific_runtimes_changed": false,
+            "free_before": 1675472896,
+            "free_after": 1675317248,
+            "floor": 1610612736,
+            "transport": "bounded_git_pack",
+            "pack_bytes": 148037,
+            "pack_sha256": "0e1d88b8e30baafa8c6402989c45667c3a65a20ece71fe405ee14b0b153e74e1",
+            "origin_witness": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            }
+          },
+          {
+            "path": "/home/user/tl-agent/Nmsdk",
+            "execution": "completed",
+            "previous": {
+              "refs/heads/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/heads/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+              "refs/remotes/origin/dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+            },
+            "after": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            },
+            "head_unchanged": "0389b529b4ae4976d6e92c1288a5a938d28edf9e",
+            "index_unchanged": true,
+            "source_checkout_changed": false,
+            "scientific_runtimes_changed": false,
+            "free_before": 1675317248,
+            "free_after": 1675161600,
+            "floor": 1610612736,
+            "transport": "bounded_git_pack",
+            "pack_bytes": 148037,
+            "pack_sha256": "0e1d88b8e30baafa8c6402989c45667c3a65a20ece71fe405ee14b0b153e74e1",
+            "origin_witness": {
+              "refs/heads/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/heads/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/develop": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee",
+              "refs/remotes/origin/dendr_timelearner": "41b70ea7855335e36bcf37cd266fdeeebc37c5ee"
+            }
+          }
+        ],
+        "children_changed": false
+      }
+    ],
+    "root_only": true,
+    "submodules_changed": false,
+    "Windows8_14_not_touched": true,
+    "scientific_jobs_restarted": false,
+    "goal_active": true
+  },
+  "prior_observer_failure_preserved": {
+    "attempt": "r2",
+    "scope": "Git origin fetch completed on .17/.12/.4; subsequent observer used a ref name without rev-parse and stopped before local-head updates. r3 reread/CAS accepted only old or accepted new refs.",
+    "scientific_calculations_repeated": false
+  }
 }

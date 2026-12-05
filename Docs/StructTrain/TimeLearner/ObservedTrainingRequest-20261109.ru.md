@@ -1,6 +1,20 @@
 # Наблюдённый повторный запрос IsNeedToTrain
 
-Статус: **source candidate, не runtime acceptance**. Pulse768ff93c5b02796783a59f69ffcdbfa3fe0ed892 основан на C0 holder candidate f1; оба изменения требуют фактической приёмки. Работающие SDK22ac на M40 и4eb на Windows не меняются и не содержат этого нового исправления.
+Текущий статус05.12.2026: **13 адресных NativeObservedRequest приняты**
+в SDK Root`f22cc7115d7b00d7154f9b577415efe736d78c09` /
+Pulse`e685563db13be0204510f3da99c666b323513a30`.
+[Полный сохранённый результат](RestObserved18Preservation-20261110.ru.md)
+разделяет13 PASS этого семейства и отдельный FAIL rest-storage-image
+roundtrip. У текущего Pulse`025652b1fbe94094edd2a44328c46ed02aeac9b9`
+тело ObserveTrainingRequestAtBoundary совпадает с проверенным.
+[Текущая сверка](LegacyControlPropertyCurrentReconciliation-20261205.json)
+не подменяет этим полную runtime-матрицу свойств или новую проверку всей
+изменившейся службы. Повторный запуск тех же13 случаев без конкретного
+противоречия не требуется.
+
+Ниже сохранена постановка исходного кандидата09.11:
+Pulse768ff93c5b02796783a59f69ffcdbfa3fe0ed892 был основан на C0 holder f1;
+в тот момент приёмки ещё не было, рабочие SDK22ac/4eb не изменялись.
 
 PROPERTY-CONTROL-RISING-001: локальный setter при V2 false→true переводил service в Idle, а connected GetData и SetDataDirect обходили setter. После внешней остановки Finished service не проходил configured autostart predicate. Rdk property implementation не изменяется: Attach/SetPointer остаётся connected-read, не ExternalDataSource writable alias.
 
@@ -28,4 +42,10 @@ ResetControl/InvalidateTarget снимают transient latch; freshly restored c
 
 В production integration TU добавлены13 cases NativeObservedRequest: один guard test настоящего service; Classic/Branch × connected/direct × CalculateMode0/1; четыре stop-on-first-sample/restart controls. Используются реальные storage profiles, configured cold7, model scheduler и реальные probes. Проверяются отсутствие бесконечного restart при постоянном true, unobserved ABA, новый session number, сохранение исходных source/family/capture epoch, targets после полного capture, байтов первого raw trial и продолжение после частичной отмены. Off не должен создавать C0. Пакеты cold/stopped/warm и request-boundary.json сохраняются через production serializers.
 
-Эти13 cases пока **не собраны и не выполнены**. Перед приёмкой нужны также C0 present/asymmetric, lifecycle Reset/Default/import/retarget, raw callback reentrancy/authority regressions и полный native119 на согласованной версии. Один guard test и source review не заменяют runtime матрицу. Кандидат не закрывает export/import mismatch, scorer16, Console Train→Test, scientific N4 или весь этап6/7.
+На дату исходной постановки эти13 cases ещё **не были собраны и выполнены**;
+их последующая приёмка указана выше. Они не подтверждают сами по себе
+C0 present/asymmetric, все Reset/Default/import/retarget и callback/authority
+сочетания. Остальные механизмы засчитываются по собственным принятым
+[A/L/H1-контрактам](AlgorithmLifecycleAccepted-20261203.ru.md), а не по
+одному этому семейству. Исторический кандидат сам по себе не закрывал
+export/import mismatch, scorer16, Console Train→Test или научную матрицу.
