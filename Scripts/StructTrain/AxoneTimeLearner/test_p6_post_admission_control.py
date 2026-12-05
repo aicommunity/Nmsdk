@@ -74,5 +74,19 @@ class PostAdmission(unittest.TestCase):
         self.all();(self.p.DATA/'Locks/native-worker.lock.group-active.json').write_text('{}')
         self.assertFalse(self.p.admission_ready())
 
+    def test_explicit_new_admission_keeps_its_actual_producer_and_job(self):
+        self.all();self.state['producer_root']='f'*40
+        controller=self.write('new-admission/controller/result.json',self.state)
+        job=self.write('new-admission/owner.json',self.job)
+        self.assertTrue(self.p.admission_ready(controller,job,'f'*40))
+        with self.assertRaisesRegex(RuntimeError,'exact_admission_controller'):
+            self.p.admission_ready(controller,job,self.p.ADMISSION_PRODUCER)
+
+    def test_explicit_admission_cannot_borrow_a_failed_owner(self):
+        self.all();controller=self.write('new-admission/controller/result.json',self.state)
+        job=self.write('new-admission/owner.json',dict(self.job,returncode=1))
+        with self.assertRaisesRegex(RuntimeError,'natural_owned_job'):
+            self.p.admission_ready(controller,job,self.p.ADMISSION_PRODUCER)
+
 
 if __name__=='__main__':unittest.main()

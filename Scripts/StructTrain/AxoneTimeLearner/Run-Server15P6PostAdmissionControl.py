@@ -36,16 +36,18 @@ def natural(job):
         'natural_owned_job_required')
 
 
-def admission_ready():
-    try:state=read(CTL/'p6-after-build-197-02/controller/result.json')
+def admission_ready(controller=None,owned_job=None,producer=ADMISSION_PRODUCER):
+    controller=controller or CTL/'p6-after-build-197-02/controller/result.json'
+    owned_job=owned_job or CTL/'p6-admission-197-source-02/controller-owned-worker.json'
+    try:state=read(controller)
     except (FileNotFoundError,json.JSONDecodeError):return False
     need(state.get('kind')=='axone_p6_after_build_admission_controller' and state.get('root_commit')==ROOT and
-        state.get('producer_root')==ADMISSION_PRODUCER,'exact_admission_controller_required')
+        state.get('producer_root')==producer,'exact_admission_controller_required')
     if state.get('finished') is not True:return False
     need(state.get('complete') is True and state.get('native_checks_passed')==25 and
         state.get('phase')=='25_cpp_admission_complete_main_p6_pending','admission_failed_no_control')
     try:
-        job=read(CTL/'p6-admission-197-source-02/controller-owned-worker.json')
+        job=read(owned_job)
         prepared=read(CTL/'p6-binding-prototype-199-01/source-after.json')
         prepare_job=read(CTL/'p6-binding-prototype-199-01/owned-worker.json')
     except (FileNotFoundError,json.JSONDecodeError):return False
@@ -57,9 +59,16 @@ def admission_ready():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--producer-root',required=True);a=p.parse_args()
+    p.add_argument('--producer-root',required=True)
+    p.add_argument('--admission-controller',type=Path);p.add_argument('--admission-owned-job',type=Path)
+    p.add_argument('--admission-producer-root');a=p.parse_args()
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_required')
     need(re.fullmatch('[0-9a-f]{40}',a.producer_root),'exact_published_producer')
+    supplied=[a.admission_controller,a.admission_owned_job,a.admission_producer_root]
+    need(all(v is None for v in supplied) or all(v is not None for v in supplied),'explicit_admission_arguments_together')
+    if a.admission_controller is not None:
+        need(all(p.resolve().is_relative_to(CTL) for p in (a.admission_controller,a.admission_owned_job)) and
+            re.fullmatch('[0-9a-f]{40}',a.admission_producer_root),'explicit_published_admission_scope')
     sys.dont_write_bytecode=True;os.environ['PATH']=str(Path(GIT).parent)+os.pathsep+os.environ.get('PATH','')
     raw=subprocess.check_output([GIT,'-C',str(CACHE),'show',a.producer_root+':Scripts/StructTrain/AxoneTimeLearner/'+Path(__file__).name],creationflags=0x08000000)
     need(raw==Path(__file__).read_bytes().replace(b'\r\n',b'\n'),'published_controller_required')
@@ -70,7 +79,7 @@ def main():
     def save():(out/'result.json').write_text(json.dumps(state,indent=2)+'\n')
     save()
     try:
-        while not admission_ready():time.sleep(10)
+        while not admission_ready(a.admission_controller,a.admission_owned_job,a.admission_producer_root or ADMISSION_PRODUCER):time.sleep(10)
         sdk=Path(r'C:\Projects\nmsdk-axone-sdks')/ROOT[:8]
         prototype=Path(r'C:\Projects\nmsdk-axone-sdks')/PROTOTYPE[:8]
         sys.path[:0]=[str(prototype),str(prototype/'Scripts/StructTrain/AxoneTimeLearner')]
