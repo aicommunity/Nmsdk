@@ -249,7 +249,9 @@ def reference_contract(specification):
 def handoff(data,specification,output_adapter,input_adapter):
     """Recheck compact immutable references; P7 must fully verify its selected parent."""
     reference_contract(specification)
+    _,_,control_paths=prerequisites()
     proof=pointer(data,specification['pointer'],output_adapter,'analysis');value=read(member(data,proof['attempt_relative'])/'result.json');inventory(value)
+    need(value['control_records']==[dict(path=str(path),**record(path))for path in control_paths],'exact_closed_authoritative_controls')
     need(value['reader_producer_root']==specification['reader_producer_root']and
         re.fullmatch('[0-9a-f]{40}',value['reader_producer_root'])and
         Path(input_adapter.__file__).resolve(strict=True)==Path(value['input_archive_adapter']['path']).resolve(strict=True)and

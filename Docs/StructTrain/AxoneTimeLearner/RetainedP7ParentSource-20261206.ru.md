@@ -42,3 +42,22 @@ Bin26190eab29b9b785aebbc4e1859c0162e7ff5562. SDK20be1689 не изменился
 для проверки формы, не для Native. Новый probe не создаёт NModel.
 Сборка и исполнение вынесены в отдельную ограниченную задачу .15;
 компилятор и Qt берутся из принятого b80 CMakeCache, исходные SDK не меняются.
+
+C++ скомпилирован MSVC14.40.33807 и завершил26/26 на всех десяти
+настоящих родителях. Проверены реальные manifest/member/raw хеши входных
+документов и фактически загруженная Qt5Core.dll. Probe создал0 моделей.
+[Готовый результат worker](Attempts/retained-p7-parent239-cpp-completed-worker-01.json)
+имеет compiler/probe returncode0. Но [первый владелец](Attempts/retained-p7-parent239-cpp-owner-failure-01.json)
+завершился descendants_remaining: после выхода основного worker в его
+Job остались два вспомогательных процесса, закрытые оболочкой. Его
+natural closure не подтверждена; исходный отказ не переименовывается.
+
+Отдельное конечное [чтение готовых результатов](Attempts/retained-p7-parent239-cpp-review-01.json)
+проверило опубликованный rootb9f6d95e16fc0b0a0cadbf23fd4fff3d0e497e90,
+Bin40d4e2a428b9f4a9bab31a1eebb115084abc9739, точные26 имён проверок,
+байты компилятора/Qt/exe/исходников и закрытие прежнего Job после завершения
+вспомогательных процессов. [Владелец чтения](Attempts/retained-p7-parent239-cpp-review-owner-01.json)
+закрылся естественно. Компиляция и C++ probe не повторялись. Приёмка
+относится к metadata reader; Native-аттестация не создавалась, научный
+P7 и его полный runtime по-прежнему не приняты. Точный конечный протокол
+повторён в Bin/Configs как P7-retained-parent-CPP-owner-review-v1.json.

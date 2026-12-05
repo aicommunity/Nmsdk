@@ -4,7 +4,7 @@ Every model file comes from the captured continuation. Its bytes remain tied
 to the failed original, the independently read prefix and the exact missing
 windows. This layer does not close the global P6 matrix or launch P7.
 """
-import json,re
+import json,re,subprocess
 from pathlib import Path
 import distributed_main_completion as c
 import main_evaluation_lineage as h
@@ -123,3 +123,66 @@ def binding(context,catalog_reference):
             original_native_execution_verified=False,composite_native_execution_verified=False,new_tail_native_execution_verified=True,original_runtime_uncertainty_preserved=True,
             pointers=pointers,completed_main_catalog=catalog_reference,**{k:refs[k]for k in('continuation_configuration','original_configuration','copied_partial_analysis','partial_analysis_result','evaluation_native_result')}))
     shape(value);return value
+
+def input_adapter():
+    """Pin the archive family independently of the current output sealer."""
+    path=c.CTL/'qualified-science234-source-01/Seal-Server15Attempt.py'
+    git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    published=subprocess.check_output([git,'-c','gc.auto=0','-c','maintenance.auto=false','-C',r'C:\Projects\nmsdk-axone-timelearner',
+        'show','2d04f864c50668c291dc60a165a0fe94d2f7835a:'+h.SCRIPTS+'Seal-Server15Attempt.py'],creationflags=0x08000000)
+    need(path.read_bytes().replace(b'\r\n',b'\n')==published,'published_input_adapter')
+    return h.load('P7_retained_parent_input_archive',path)
+
+def catalog_case(value,name,pointers):
+    """Require the actual complete260 matrix and this exact four-pointer row."""
+    c.inventory(value);selected=[r for r in value['cases']if r['case_id']==name]
+    need(len(selected)==1 and selected[0]['evidence_kind']=='retained_composite'and
+        {k:selected[0]['references'][k]for k in REFS}==pointers,'selected_catalog_parent')
+    return selected[0]
+
+def admitted_outcome(row,context,p7corpus):
+    """Join observations and the physical model; never manufacture P6 analysis."""
+    summary=context['summary'];partial=context['partial'];tail=context['tail']
+    need(row['case_id']==summary['case_id']and row['source_training_complete']is summary['training_complete']and
+        row['source_training_native_execution_verified']is summary['training_native_execution_verified']and
+        row['training_parent_provenance']==summary['training_parent_provenance']and row['classifier_accepted_before_test']is False and
+        row['diagnostic_evaluation']is True and row['calibration']==partial['calibration']and row['quantities']==summary['quantities']and
+        row['independent_counts']==tail['independent_counts']and row['historical_counts']==tail['historical_counts']and
+        row['actual_windows']==283 and row['actual_samples']==283*30001,'same_catalog_outcomes')
+    source=context['original']['corpus_record'];expected=dict(workspace_path=source['workspace_path'],bytes=source['canonical_lf_bytes'],sha256=source['canonical_lf_sha256'])
+    need(p7corpus['span_ms']==100 and p7corpus['frequency_hz']==20000 and p7corpus['parent_corpus_record']==expected and
+        p7corpus['nominal_target_exact']==context['corpus']['target']and
+        p7corpus['historical_matrix_exact']==context['corpus']['historical_matrix'],'exact_P7_corpus')
+
+def admit(data,declaration,p7corpus,output_adapter,codec):
+    """Full actual admission; no file creation or model execution."""
+    shape(declaration);data=Path(data).resolve(strict=True);evidence=declaration['retained_parent_evidence'];adapter=input_adapter()
+    handoff=c.handoff(data,evidence['completed_main_catalog'],output_adapter,adapter)
+    catalog_proof=c.pointer(data,evidence['completed_main_catalog']['pointer'],output_adapter,'analysis',full=False)
+    catalog_path=c.member(data,catalog_proof['attempt_relative'])/'result.json';before=c.record(catalog_path)
+    value=c.read(catalog_path);row=catalog_case(value,declaration['model_id'],evidence['pointers'])
+    context=read_parent(data,evidence['pointers'],adapter,codec,full=True)
+    need(binding(context,evidence['completed_main_catalog'])==declaration,'exact_derived_binding')
+    admitted_outcome(row,context,p7corpus)
+    need(c.record(catalog_path)==before,'catalog_changed_during_admission')
+    paths={}
+    all_proofs={**context['proofs'],'original_training_native_pointer':context['training_proofs']['native_pointer'],
+        'original_training_analysis_pointer':context['training_proofs']['analysis_pointer']}
+    all_refs={**context['pointers'],'original_training_native_pointer':context['original']['training_binding']['native_pointer'],
+        'original_training_analysis_pointer':context['original']['training_binding']['analysis_pointer']}
+    for key,proof in all_proofs.items():
+        paths[key]=c.member(data,all_refs[key]['archive_relative']);paths[key+'_manifest']=c.member(data,proof['manifest_relative'])
+    paths.update(completed_main_catalog_pointer=c.member(data,evidence['completed_main_catalog']['pointer']['archive_relative']),
+        completed_main_catalog_manifest=c.member(data,catalog_proof['manifest_relative']),completed_main_catalog_result=catalog_path)
+    for key,ref in context['artifacts'].items():paths[key]=c.member(data,ref['data_relative_path'])
+    for key,ref in [('original_post_cal_archive',context['condition']['post_cal_archive']),('original_pre_test_lock',context['condition']['pre_test_lock'])]:
+        paths[key]=c.member(data,ref['data_relative_path'])
+    paths['original_training_analysis_result']=c.member(data,context['original']['training_binding']['training_analysis']['data_relative_path'])
+    for key,ref in [('published_original_configuration',context['condition']['original_configuration_record']),('published_original_corpus',context['original']['corpus_record'])]:
+        paths[key]=c.member(c.SDKS/c.TAIL[:8],ref['workspace_path'])
+    parents=dict(native_pointer=paths['tail_native_pointer'],native=context['proofs']['tail_native_pointer'],
+        analysis_pointer=paths['tail_analysis_pointer'],analysis=context['proofs']['tail_analysis_pointer'],
+        trained=context['summary']['training_complete'],calibration_confirmed=False,evidence_kind=EVIDENCE,
+        original_native_execution_verified=False,composite_native_execution_verified=False,new_tail_native_execution_verified=True,
+        original_runtime_uncertainty_preserved=True,additional_external_inputs=paths,completed_main_handoff=handoff)
+    return context['lock'],context['archive'],parents
