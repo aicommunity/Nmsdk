@@ -35,6 +35,8 @@ class CurrentScriptMigrationCliTest(unittest.TestCase):
         spec=load(controls/'declaration.json')
         count=spec['expected_source_records']if current else 357
         repository=spec['last_retired_repository']if current else'root'
+        expected_complete=spec.get('expected_manifest_complete',False)if current else False
+        self.assertIs(type(expected_complete),bool)
         if current:
             self.assertEqual(spec['kind'],'timelearner_script_migration_cli_controls')
             self.assertIs(type(spec['schema_version']),int);self.assertEqual(spec['schema_version'],2)
@@ -63,7 +65,7 @@ class CurrentScriptMigrationCliTest(unittest.TestCase):
         self.assertEqual(proof,parse_json_bytes(stdout.encode()))
         self.assertEqual(proof['source_records_verified'],count)
         self.assertEqual(len(proof['checks']),count)
-        self.assertFalse(proof['manifest_declares_complete'])
+        self.assertEqual(proof['manifest_declares_complete'],expected_complete)
         self.assertFalse(proof['whole_migration_attested'])
         self.assertFalse(proof['runtime_equivalence_attested'])
         self.assertTrue(all(r['old_path_absent'] for r in proof['checks']))

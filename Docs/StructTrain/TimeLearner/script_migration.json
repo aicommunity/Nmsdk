@@ -1,8 +1,8 @@
 {
   "kind": "timelearner_script_migration",
   "schema_version": 1,
-  "complete": false,
-  "scope": "27 historical root Docs shell tools,9 normsync Python/C tools,4 historical Docs SoftCold/W1/W2 Python tools and6 historical Bin Phase12 shell launchers retired; active Bin Branch analyzer and six tests migrated. Full active analysis/CLI migration remains incomplete.; sixteen historical 20 October plan tools retired (seven exact evidence copies and nine campaign-specific utilities); no analytical/runtime equivalence inferred; seventeen historical AsymRm pilot/finish/scale/sweep shell launchers retired with full Git retrieval; active analyzers and generic legacy runner remain pending; thirteen historical Reports job.py/runner.sh launch receipts retired with exact Git retrieval; no primary data, models or metrics removed; eleven historical SoftCold/OpenGaps/T2/T4 shell launchers/monitors retired, current skills point to root production CLI; no experiment resumed; two historical Branch br480 Phase9/Phase10 retry entrypoints retired after source and caller review; Phase8 remains pending with real consumers; fourteen historical theory/sim Python and standalone C sources retired after full source/import/caller review; all theory outputs retained; cable/E05 tools remain pending; twenty historical cable_model and E1 tools retired together; standalone Euler/proxy/XML-overlay assumptions remain historical, all primary outputs retained; E05 and other remaining tools pending; nine remaining path-selected historical root tools retired with Git retrieval; no active production callers found, historical measurements retained, broader untagged scripts and Bin remain pending; eight historical untagged audit/probe Python tools retired after source and literal-caller review; two dependent extraction CMake targets removed; general GUI/component probes retained for separate review, no native equivalence or complete migration claim; eight historical PhaseA shell/Python tools retired after full source and literal caller review; all August configurations and observations preserved; active scientific replay/remaining Bin migration incomplete; eighteen historical FastResponse/FastSpan tools retired after full source/helper-diff/caller review; raw configuration/model/CSV and report bodies retained, exact two-worker metadata gates pending; two historical BranchFastSpan/InhGrid generators retired without wrappers; storage-aware production preparation is separate, existing generated experiment data unchanged; nineteen historical PSI campaign tools retired as one dependency group; adaptive tolerance/Test selection remains explicitly historical, no model/data/report body changed; ten remaining historical AsymRm shell drivers retired; Python analyses remain under review; no logs/models/data removed; five reviewed historical AsymRm XML overlay/cold/warm tools retired together, remaining24 Python files pending; two historical AsymRm pattern-scale/UWatch patchers retired without changing archived configuration/model/data or runtime physics; four historical AsymRm initial/TipR seed and pathological-reset tools retired as one dependency group; all historical observations retained, eighteen AsymRm Python tools remain under review; three historical AsymRm adaptive L rollback/floor/step and wall-time heuristic helpers retired; native bounded search and owned wall limits replace operational roles without preserving old model-delay/floor assumptions; common analytical helpers remain pending; 109 historical fixed-run loose Reports producer/publisher/launcher/worker/ASan queue source snapshots retired with exact Git retrieval; original checksum-bound report bodies, manifests, primary archives and all non-script Report blobs retained byte-for-byte; no historical code executed; complete migration remains pending; two active declared time-scale configuration auditors moved to root after exact143 Python checks on each required Linux worker; historical results and all configs remain unchanged; completed Elder tracked Reports cache producer text retired from current Docs tree with exact Git retrieval; no model/primary measurement data removed; 2026-11-23 four historical SelectivityAsymRm leaf tools, 361-record four-path source scope, two-worker verification recorded separately; other LtzCalibrate duplicate and remaining active tools stay open.; the byte-identical standalone LTZ verify_pattern_span.py copy is retired in the 20261201 source candidate, with exact retrieval and no executable callers in the reviewed scopes.; thirty-eight historical AsymRm/legacy matrix dependency files retired together, including5 direct callers and22 recursive dependents; exact archived sources retained, matrix/configurations/data unchanged.; final63 reviewed files:60 historical sources retired and3 reusable sources moved, including CSV schema1–4 reader with its8 regression tests and generic Iris replay. Root generated launchers are covered. Final global migration and runtime acceptance remain explicit separate requirements.; four remaining historical Analyzer method-extraction sources retired (two generators and two generated standalone C++ programs); direct production PostTune and GUI targets preserved without generated extraction. Final runtime/global inventory/CLI closure remains unproven.",
+  "complete": true,
+  "scope": "Reviewed tracked TimeLearner experiment/configuration/analysis sources in root, Bin, PulseLib and Rdk:460 historical files retired and7 active readers/tests moved to root packages.233 generic tools retained in their documented unrelated subsystems. This declares catalog/migration scope; current-candidate production CLI acceptance is recorded separately.",
   "source_snapshot": "b62127538694a3442771598420fd78fa7e405c8b",
   "retired_files": [
     {
@@ -9184,65 +9184,36 @@
     }
   ],
   "reference_review": {
-    "method": "literal names in tracked root and initialized submodule trees, git grep --recurse-submodules; core.longpaths=true",
-    "excluded": [
-      "Reports/**"
+    "method": "Four Git trees, exact467 source/blob/byte bindings,63 related source candidates and235 generic candidate classifications;5438 tracked Markdown files scanned for inline/reference/HTML relative links and55 historical destinations repaired.",
+    "evidence": [
+      "GenericScriptScopeReview-20261205.json",
+      "Final63ScriptSourceReview-20261205.json",
+      "HistoricalScriptLinkRepair-20261205.json",
+      "ScriptRetrievalRevisionRefresh-20261205.json"
     ],
-    "matched_paths": [
-      "Docs/Audit/TimeLearner-2026-09-26-review/evidence/S2_SMOKE_RESULT.md",
-      "Docs/Audit/TimeLearner-2026-09-26-review/evidence/S3_QUEUE_RESULT.md",
-      "Docs/Audit/TimeLearner-2026-09-26-review/evidence/SOFTCOLD_FIX_THEN_RETEST.plan.md",
-      "Docs/StructTrain/TimeLearner/source_inventory.json"
-    ],
-    "limitations": [
-      "No claim of general dynamic call-graph completeness. Each retired file was read and classified as a one-off historical launcher.",
-      "The source inventory is an immutable older snapshot, not a current migration status."
-    ]
+    "dynamic_external_caller_completeness_attested": false,
+    "nonextension_100755_executable_candidates": 0
   },
   "verification": {
-    "source_records_declared": 400,
-    "prior_362_server_acceptance": "ScriptMigration362ServerAcceptance-20261202.json",
-    "new_source_review": true,
-    "server400_acceptance_pending": false,
+    "source_records_declared": 467,
+    "retired_records": 460,
+    "moved_records": 7,
+    "prior_real_467_source_and_negative_acceptance": "Final467ScriptRetirementServerAcceptance-20261205.json",
+    "current_CLI_17_and_independent_primary": "CurrentExperimentEntryPointsAcceptance-20261205.json",
+    "current_manifest_server_acceptance_pending": true,
+    "source_byte_identity_changed": false,
+    "new_Native_model_calls": 0,
     "whole_migration_attested": false,
-    "native_models_executed": false,
-    "source_root": "cb1e6e8118310d38a340e7744692396874d7fd76",
-    "source_records_verified": 400,
-    "server_acceptance": "ScriptMigration400ServerAcceptance-20261203.json",
-    "restored_one_path_rejected": true,
-    "git_metadata_unchanged": true,
-    "source_record_set_sha256": "53010ba3d0d9d8e3848f8de17b8a77736ff0af26ef649f0a14334af26753e80a",
-    "source_records_unchanged_after_verification": true,
-    "archive_catalogue": {
-      "kind": "nmsdk_structtrain_external_object",
-      "schema_version": 2,
-      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-      "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
-      "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
-      "bytes": 3535,
-      "storage": {
-        "kind": "nmsdk_structtrain_shared_working_data",
-        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
-      }
-    }
+    "scientific_verdict": null
   },
-  "not_completed": [
-    "Final four-tree classification of remaining related generic tools and active CLI/documentation closure remain pending.",
-    "Whole stage9 is not attested by463 exact-history records; do not infer runtime equivalence of retired campaigns."
-  ],
+  "not_completed": [],
   "last_batch": {
-    "id": "AsymRm11-and-recursive-matrix-caller-closure-20261203",
-    "retired_historical": 38,
-    "moved_to_root": 0,
-    "archive_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
-    "Bin_commit": "dadb31d49800ce6684a432b0e031b649e7f409b5",
-    "source_review": "AsymRm38DependencyRetirement-20261203.ru.md",
-    "records_declared": 400,
-    "whole_migration_attested": false,
-    "scientific_verdict": null,
-    "state": "source_gate_and_external_archive_complete",
-    "records_verified": 400,
-    "verification": "ScriptMigration400ServerAcceptance-20261203.json"
+    "id": "final-source-role-CLI-and-historical-link-closure-20261205",
+    "new_retired_or_moved_files": 0,
+    "retired_Markdown_links_repaired": 55,
+    "Root_retrieval_revisions_refreshed": 230,
+    "source_byte_bindings_unchanged": 467,
+    "candidate_final_manifest_declares_complete": true
   },
   "moved_files": [
     {
@@ -9497,5 +9468,69 @@
     "whole_migration_attested": false,
     "scientific_verdict": null,
     "verification_scope": "local production Git source check and negative; not server acceptance"
+  },
+  "historical_status_fields_before_20261205": {
+    "scope": "27 historical root Docs shell tools,9 normsync Python/C tools,4 historical Docs SoftCold/W1/W2 Python tools and6 historical Bin Phase12 shell launchers retired; active Bin Branch analyzer and six tests migrated. Full active analysis/CLI migration remains incomplete.; sixteen historical 20 October plan tools retired (seven exact evidence copies and nine campaign-specific utilities); no analytical/runtime equivalence inferred; seventeen historical AsymRm pilot/finish/scale/sweep shell launchers retired with full Git retrieval; active analyzers and generic legacy runner remain pending; thirteen historical Reports job.py/runner.sh launch receipts retired with exact Git retrieval; no primary data, models or metrics removed; eleven historical SoftCold/OpenGaps/T2/T4 shell launchers/monitors retired, current skills point to root production CLI; no experiment resumed; two historical Branch br480 Phase9/Phase10 retry entrypoints retired after source and caller review; Phase8 remains pending with real consumers; fourteen historical theory/sim Python and standalone C sources retired after full source/import/caller review; all theory outputs retained; cable/E05 tools remain pending; twenty historical cable_model and E1 tools retired together; standalone Euler/proxy/XML-overlay assumptions remain historical, all primary outputs retained; E05 and other remaining tools pending; nine remaining path-selected historical root tools retired with Git retrieval; no active production callers found, historical measurements retained, broader untagged scripts and Bin remain pending; eight historical untagged audit/probe Python tools retired after source and literal-caller review; two dependent extraction CMake targets removed; general GUI/component probes retained for separate review, no native equivalence or complete migration claim; eight historical PhaseA shell/Python tools retired after full source and literal caller review; all August configurations and observations preserved; active scientific replay/remaining Bin migration incomplete; eighteen historical FastResponse/FastSpan tools retired after full source/helper-diff/caller review; raw configuration/model/CSV and report bodies retained, exact two-worker metadata gates pending; two historical BranchFastSpan/InhGrid generators retired without wrappers; storage-aware production preparation is separate, existing generated experiment data unchanged; nineteen historical PSI campaign tools retired as one dependency group; adaptive tolerance/Test selection remains explicitly historical, no model/data/report body changed; ten remaining historical AsymRm shell drivers retired; Python analyses remain under review; no logs/models/data removed; five reviewed historical AsymRm XML overlay/cold/warm tools retired together, remaining24 Python files pending; two historical AsymRm pattern-scale/UWatch patchers retired without changing archived configuration/model/data or runtime physics; four historical AsymRm initial/TipR seed and pathological-reset tools retired as one dependency group; all historical observations retained, eighteen AsymRm Python tools remain under review; three historical AsymRm adaptive L rollback/floor/step and wall-time heuristic helpers retired; native bounded search and owned wall limits replace operational roles without preserving old model-delay/floor assumptions; common analytical helpers remain pending; 109 historical fixed-run loose Reports producer/publisher/launcher/worker/ASan queue source snapshots retired with exact Git retrieval; original checksum-bound report bodies, manifests, primary archives and all non-script Report blobs retained byte-for-byte; no historical code executed; complete migration remains pending; two active declared time-scale configuration auditors moved to root after exact143 Python checks on each required Linux worker; historical results and all configs remain unchanged; completed Elder tracked Reports cache producer text retired from current Docs tree with exact Git retrieval; no model/primary measurement data removed; 2026-11-23 four historical SelectivityAsymRm leaf tools, 361-record four-path source scope, two-worker verification recorded separately; other LtzCalibrate duplicate and remaining active tools stay open.; the byte-identical standalone LTZ verify_pattern_span.py copy is retired in the 20261201 source candidate, with exact retrieval and no executable callers in the reviewed scopes.; thirty-eight historical AsymRm/legacy matrix dependency files retired together, including5 direct callers and22 recursive dependents; exact archived sources retained, matrix/configurations/data unchanged.; final63 reviewed files:60 historical sources retired and3 reusable sources moved, including CSV schema1–4 reader with its8 regression tests and generic Iris replay. Root generated launchers are covered. Final global migration and runtime acceptance remain explicit separate requirements.; four remaining historical Analyzer method-extraction sources retired (two generators and two generated standalone C++ programs); direct production PostTune and GUI targets preserved without generated extraction. Final runtime/global inventory/CLI closure remains unproven.",
+    "verification": {
+      "source_records_declared": 400,
+      "prior_362_server_acceptance": "ScriptMigration362ServerAcceptance-20261202.json",
+      "new_source_review": true,
+      "server400_acceptance_pending": false,
+      "whole_migration_attested": false,
+      "native_models_executed": false,
+      "source_root": "cb1e6e8118310d38a340e7744692396874d7fd76",
+      "source_records_verified": 400,
+      "server_acceptance": "ScriptMigration400ServerAcceptance-20261203.json",
+      "restored_one_path_rejected": true,
+      "git_metadata_unchanged": true,
+      "source_record_set_sha256": "53010ba3d0d9d8e3848f8de17b8a77736ff0af26ef649f0a14334af26753e80a",
+      "source_records_unchanged_after_verification": true,
+      "archive_catalogue": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 2,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "archive/objects/sha256/ab/ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "sha256": "ab0d9602b0c573cdb995ebf21c0d2517e2f90aff88eba5000a3fc665075e3cd3",
+        "bytes": 3535,
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "not_completed": [
+      "Final four-tree classification of remaining related generic tools and active CLI/documentation closure remain pending.",
+      "Whole stage9 is not attested by463 exact-history records; do not infer runtime equivalence of retired campaigns."
+    ],
+    "last_batch": {
+      "id": "AsymRm11-and-recursive-matrix-caller-closure-20261203",
+      "retired_historical": 38,
+      "moved_to_root": 0,
+      "archive_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "Bin_commit": "dadb31d49800ce6684a432b0e031b649e7f409b5",
+      "source_review": "AsymRm38DependencyRetirement-20261203.ru.md",
+      "records_declared": 400,
+      "whole_migration_attested": false,
+      "scientific_verdict": null,
+      "state": "source_gate_and_external_archive_complete",
+      "records_verified": 400,
+      "verification": "ScriptMigration400ServerAcceptance-20261203.json"
+    },
+    "reference_review": {
+      "method": "literal names in tracked root and initialized submodule trees, git grep --recurse-submodules; core.longpaths=true",
+      "excluded": [
+        "Reports/**"
+      ],
+      "matched_paths": [
+        "Docs/Audit/TimeLearner-2026-09-26-review/evidence/S2_SMOKE_RESULT.md",
+        "Docs/Audit/TimeLearner-2026-09-26-review/evidence/S3_QUEUE_RESULT.md",
+        "Docs/Audit/TimeLearner-2026-09-26-review/evidence/SOFTCOLD_FIX_THEN_RETEST.plan.md",
+        "Docs/StructTrain/TimeLearner/source_inventory.json"
+      ],
+      "limitations": [
+        "No claim of general dynamic call-graph completeness. Each retired file was read and classified as a one-off historical launcher.",
+        "The source inventory is an immutable older snapshot, not a current migration status."
+      ]
+    }
   }
 }
