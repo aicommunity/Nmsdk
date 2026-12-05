@@ -1,0 +1,114 @@
+{
+  "kind": "axone_P7_corpus_fidelity_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "source_projection_is_not_compiled_SDK": true,
+  "stages": [
+    {
+      "stage": "source-tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-2ede0a29-5359-466a-a54a-27c7f10630c8",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409866025210181",
+          "exit_filetime": "134409866702891806",
+          "kernel_time_100ns": "10625000",
+          "user_time_100ns": "406875000"
+        },
+        "job_pids_after_main_signal": [
+          11616
+        ],
+        "descendants_at_main_exit": [
+          11616
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 67.96008770004846
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "real-parents",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-7c22345b-2318-4d7d-9e08-a4c596d8641e",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409866705139499",
+          "exit_filetime": "134409866884349927",
+          "kernel_time_100ns": "11093750",
+          "user_time_100ns": "30937500"
+        },
+        "job_pids_after_main_signal": [
+          16124
+        ],
+        "descendants_at_main_exit": [
+          16124
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 18.114868900040165
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "cpp",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-5bf18674-9cfe-46f4-b691-217e22504491",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409866886376798",
+          "exit_filetime": "134409867380199341",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "3281250"
+        },
+        "job_pids_after_main_signal": [
+          14200,
+          7252
+        ],
+        "descendants_at_main_exit": [
+          7252,
+          14200
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 49.8561707000481
+      },
+      "naturally_closed": false
+    }
+  ],
+  "producer_source_commit": "c3c36147f5dd3bdc859ab1c6178a19167c67193b",
+  "bin_commit": "2d18851237300183a054e9418bc6919ca309fd81",
+  "source_files_verified": 564,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p7-corpus240.py\", line 44, in <module>\n    assert all(r['naturally_closed']for r in state['stages'])\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

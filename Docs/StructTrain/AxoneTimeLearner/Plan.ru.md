@@ -1,3 +1,11 @@
+Срез240/241: [исправление сравнения source/Native корпусов принято](ParentCorpusFidelityAcceptance-20261206.ru.md):
+200 source тестов, все60 настоящих корпусов,39 C++ metadata проверок
+на270 batch всех пяти длительностей. Первоначальный отказ CPP cleanup
+сохранён; конечный reader не повторял компиляцию или probe. В241
+[Python schema2 подключён к binding/reader/claim/external inputs](RetainedP7PythonIntegration-20261206.ru.md),
+212 source проверок исполняются на .15. C++ schema2, полный runtime,
+1+10 и положительное чтение каталога всех260 по-прежнему нужны.
+
 Срез239: [Python reader настоящего составного родителя P7 принят](RetainedP7ParentSource-20261206.ru.md):
 58/58 source тестов и все десять настоящих родителей с полными inventories
 и отдельным подтверждением Train. Итоговый study старого0af не создаётся;

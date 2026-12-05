@@ -1,0 +1,109 @@
+{
+  "kind": "axone_P7_corpus_completed_readback",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilation_repeated": false,
+  "CPP_probe_repeated": false,
+  "original_CPP_owner_natural_closure": false,
+  "terminated_auxiliary_images": "unknown; images not recorded before original refusal",
+  "Native_attestation_produced": false,
+  "P7_native_binding_and_CPP_runtime_integration_accepted": false,
+  "source_tests_passed": 200,
+  "actual_parent_corpora": 60,
+  "CPP_checks_passed": 39,
+  "CPP_source_batches": 270,
+  "canonical_native_copies": 50,
+  "reformatted_native_copies": 10,
+  "original_failures_preserved": true,
+  "all_owned_processes_closed_after_auxiliary_termination": true,
+  "source_producer": "c3c36147f5dd3bdc859ab1c6178a19167c67193b",
+  "source_bin": "2d18851237300183a054e9418bc6919ca309fd81",
+  "results": {
+    "original_owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-corpus240-qualification-01\\result.json",
+      "bytes": 4096,
+      "sha256": "f24e27eddbd30aba5da1db033cb125c813cb444bbed6a6a97a50f162bec0a985"
+    },
+    "tests": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-corpus240-source-tests-owner-01\\source-tests.json",
+      "bytes": 632,
+      "sha256": "9013f7a4e3f98237c394377fe220fd36836c3ed4459bb84754bd11aee6a9193c"
+    },
+    "actual": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-corpus240-real-parents-01\\result.json",
+      "bytes": 62743,
+      "sha256": "3f2da19e74ff969b6d655a066e64d8a3c1453fd469d06817e5cd4f482569127b"
+    },
+    "CPP_worker_failure": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-corpus240-cpp-01\\result.json",
+      "bytes": 1170,
+      "sha256": "dec004fdddb7663ecb579981810b1aab6f7d0f1813c57da816039fcf5113ac2f"
+    },
+    "CPP_stdout": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-corpus240-cpp-01\\probe.stdout.log",
+      "bytes": 1718,
+      "sha256": "ccc10260611264da144487ddf73eec0e0ed0bb3fc146fbb58f1eac92f8bb0023"
+    },
+    "source_manifest": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-corpus240-source-01\\source.json",
+      "bytes": 235259,
+      "sha256": "fb65e4ef52267fb46ffcb2efc4bfe28a964d6355b0f759f7982ad64370fb1689"
+    }
+  },
+  "CPP_probe": {
+    "actual_source_batches_checked": 270,
+    "checks": [
+      "all_five_spans_every_complete_batch",
+      "source_and_native_corpus_have_separate_fingerprints",
+      "reformatted_native_corpus_preserves_full_inputs",
+      "full_corpus_change_rejected_even_with_same_patterns",
+      "native_boolean_not_equal_to_source_number",
+      "canonical_source_bytes_remain_exact",
+      "unbound_runtime_rejected",
+      "promoted_source_kind_rejected",
+      "missing_parent_identity_rejected",
+      "different_duration_rejected",
+      "incomplete_P6_rejected",
+      "unverified_P6_native_rejected",
+      "changed_threshold_rejected",
+      "negative_training_not_promoted",
+      "changed_training_lineage_rejected",
+      "different_P6_target_rejected",
+      "dropped_group_rejected",
+      "reordered_group_rejected",
+      "changed_absolute_clock_rejected",
+      "changed_parent_family_rejected",
+      "unknown_corpus_pointer_rejected",
+      "P4_specific_parent_schema_supported",
+      "reconstruction_keeps_original_training_lineage",
+      "reconstruction_cannot_replace_original_train",
+      "unknown_parent_provenance_rejected",
+      "nonstring_parent_provenance_rejected",
+      "retained_seed4_remains_diagnostic",
+      "retained_diagnostic_cannot_be_promoted",
+      "retained_capture_must_match_lock",
+      "retained_capture_reason_required",
+      "retained_exact_original_hash_required",
+      "retained_seed5_remains_diagnostic",
+      "retained_diagnostic_cannot_be_promoted",
+      "retained_capture_must_match_lock",
+      "retained_capture_reason_required",
+      "retained_exact_original_hash_required",
+      "uncaptured_native_pointer_rejected",
+      "unfinished_analysis_pointer_rejected",
+      "metadata_checks_do_not_supply_runtime_files"
+    ],
+    "checks_passed": 39,
+    "kind": "axone_robustness_window_metadata_probe",
+    "loaded_qt_core": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+    "metadata_fixtures_only": true,
+    "native_window_tests_executed": 0,
+    "neuron_models_created": 0
+  },
+  "executable_at_readback": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p7-corpus240-qualification-01\\cpp-artifacts\\p7_corpus_probe.exe",
+    "bytes": 132608,
+    "sha256": "c316cf705b4b7b8b3f4b761140784a0ca93fddb9e969eb337fd4580638411f6a"
+  }
+}
