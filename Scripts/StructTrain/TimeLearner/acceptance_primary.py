@@ -89,15 +89,28 @@ def run(request):
             groups.append(inspect(source/'process/contained'))
             require(groups[0]['all_processes_closed'], 'acceptance_archive_source_child_live')
             controls = json.loads((source_control/'declaration.json').read_bytes())
-            old_control = Path(source_request['reused400_controls'])
-            require(old_control.parent == base/'requests' and old_control.resolve(strict=True) == old_control,
-                    'acceptance_archive_reused_control_alias')
+            # A later corpus may reuse packets from several accepted control
+            # sets. Pin every allowed parent explicitly; never infer permission
+            # from an arbitrary absolute path in the packet declaration.
+            declared_controls = declaration.get('reused_control_directories',
+                                                 [source_request['reused400_controls']])
+            require(type(declared_controls) is list and declared_controls and
+                    all(type(path) is str for path in declared_controls),
+                    'acceptance_archive_reused_control_declaration')
+            old_controls = [Path(path) for path in declared_controls]
+            require(len(set(old_controls)) == len(old_controls) and all(
+                    path.parent == base/'requests' and not path.is_symlink() and
+                    path.resolve(strict=True) == path and (path/'.git').is_dir()
+                    for path in old_controls), 'acceptance_archive_reused_control_alias')
+            used_controls = set()
             for spec in controls['packets'].values():
                 for packet in spec['packets']:
                     path = Path(packet['path'])
                     if path.is_absolute():
-                        require(path.parent == old_control, 'acceptance_archive_reused_packet_path')
+                        require(path.parent in old_controls, 'acceptance_archive_reused_packet_path')
+                        used_controls.add(path.parent)
                         reused.append((path, packet))
+            require(used_controls == set(old_controls), 'acceptance_archive_unused_reused_control')
         elif kind == 'active_readers':
             checks = json.loads((source/'checks/result.json').read_bytes())
             require(checks['execution'] == 'completed' and checks['testsRun'] == declaration['expected_tests']
