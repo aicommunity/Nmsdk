@@ -8,8 +8,12 @@ from pathlib import Path
 
 CTL=Path(r'C:\Projects\nmsdk-axone-control')
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
-CONTEXT=CTL/'arbor-compiler-context-215-01/result.json'
-FILES=['Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.cpp',
+CONTEXT=CTL/'arbor-compiler-context-221-01/result.json'
+FILES=['Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp',
+       'Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp',
+       'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborManagedSequence.cpp',
+       'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.cpp',
+       'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborLocalSequence.cpp',
        'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp']
 
 def record(path):
@@ -42,7 +46,7 @@ def main():
         before=source_closure(source);assert before['root']['head']==a.root_commit
         context=json.loads(CONTEXT.read_bytes());old=Path(context['source_root']).resolve(strict=True)
         assert context['complete'] and not context['compiler_executed'] and not context['models_executed']
-        assert context['context_root']=='d4bd4bea44b3b29f1e97b5d99fcd6fe6570067ad'
+        assert context['context_root']=='feb4102c24bcf19c7a0c8f394fa6ccb074c4a3f7'
         old_before=source_closure(old);assert old_before['root']['head']==context['context_root']
         assert all(before[k]==v for k,v in old_before.items()if k not in ('root','Bin','Libraries/Nmsdk-PulseLib'))
         assert record(context['cache']['path'])==context['cache'] and [r['workspace_path']for r in context['commands']]==FILES
