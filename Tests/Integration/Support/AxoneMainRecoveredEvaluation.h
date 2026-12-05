@@ -5,7 +5,8 @@ namespace NmsdkTests {
 inline bool AxoneMainRecoveredParent(const QJsonObject& binding){
     const auto kind=binding["provenance_kind"];
     MainPlanNeed(kind.isUndefined() || kind==QJsonValue("direct_training_v1") ||
-        kind==QJsonValue("physical_reconstruction_v1"),"main_eval_unknown_parent_provenance");
+        kind==QJsonValue("physical_reconstruction_v1") || kind==QJsonValue("retained_training_payload_v1"),
+        "main_eval_unknown_parent_provenance");
     return kind==QJsonValue("physical_reconstruction_v1");
 }
 inline QJsonObject AxoneMainParentCase(const QJsonObject& document,const QJsonValue& id){

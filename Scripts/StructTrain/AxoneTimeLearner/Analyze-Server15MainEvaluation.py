@@ -27,7 +27,8 @@ def analyze(data,pointer,seal,output):
         native=h.native_case(data,pointer,seal,'evaluation');source,declared=h.checked_source(native);case_id=native['case_id']
         for name in ('Analyze-Server15MainEvaluation.py','main_evaluation_lineage.py','main_evaluation_audit.py',
                      'main_training_audit.py','generate_main_axone_evaluation_source.py','Analyze-Server15CanonicalStudy.py','Seal-Server15Attempt.py',
-                     'bind_main_axone_evaluation.py','main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py'):
+                     'bind_main_axone_evaluation.py','main_recovered_evaluation.py','main_retained_training_parent.py',
+                     'main_recovered_training.py','main_physical_recovery.py'):
             h.need(h.SCRIPTS+name in declared,'main_eval_reader_not_preregistered:'+name)
         for name in ('Analyze-Server15MainEvaluation.py','main_evaluation_lineage.py'):
             h.need(Path(__file__).with_name(name).read_bytes().replace(b'\r\n',b'\n')==
@@ -48,6 +49,8 @@ def analyze(data,pointer,seal,output):
         binder=h.load('main_eval_bound_parent',source/(h.SCRIPTS+'bind_main_axone_evaluation.py'))
         from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import lineage_parents
         resolved=binder.bound_parent(source,data,case_id,binding,seal)
+        retained_parent=binding.get('provenance_kind')=='retained_training_payload_v1'
+        training_native_verified=not retained_parent
         parent=resolved['parent'];analysis=resolved['analysis']
         archive_raw=resolved['archive_raw'];training_raw=resolved['training_raw']
         learned=json.loads(archive_raw);trained=json.loads(training_raw)
@@ -85,24 +88,34 @@ def analyze(data,pointer,seal,output):
                 study['original_training_native_manifest_sha256']==training_manifest and
                 study['original_training_analysis_manifest_sha256']==training_analysis_manifest,
                 'main_eval_missing_recovered_parent_provenance')
+        if retained_parent:
+            h.need(study['training_parent_provenance']=='retained_training_payload_v1' and
+                study['source_training_native_execution_verified'] is False and
+                study['diagnostic_due_to_parent_capture'] is True and
+                study['original_training_native_manifest_sha256']==training_manifest and
+                study['original_training_analysis_manifest_sha256']==training_analysis_manifest,
+                'main_eval_missing_retained_parent_provenance')
         frames=checker.audit_frames(folder,records,study['index'],corpus,document('calibration.json'),imported,lock['identity'],
             study['evaluation_threshold'],codec,canonical,legacy_label_correction=False)
         h.need(study['actual_source_presentations']==study['complete_sample_windows']==frames['actual_windows'] and
             study['calibration_presentations']==frames['actual_windows']-266<=51 and lock['threshold']==study['evaluation_threshold'],
             'main_eval_actual_window_count_or_threshold')
-        accepted=checker.audit_acceptance(study,lock,binding['training_complete'],frames['calibration'])
+        accepted=checker.audit_acceptance(study,lock,binding['training_complete'],frames['calibration'],
+            training_native_verified=training_native_verified)
         archive_checks=[];case={'source_isi_s':corpus['target']['isi_s']}
         for archive,physical in [(learned,frames['initial_physical']),(evaluated,frames['first_test_physical'])]:
             graph={'final_identity':physical['identity'],'final_tree':physical['tree_model_identity'],'final_receiver':physical['receiver_model_identity']}
             archive_checks.append(graphs.audit_archive(archive,training_raw,graph,case,canonical))
         # Do not publish success until the final input-integrity check passes.
-        for resolved,is_native in [(native,True),(parent,True),(analysis,False)]:
+        for resolved,is_native in [(native,True),(analysis,False)]+([] if retained_parent else [(parent,True)]):
             h.verified_pointer(data,resolved['pointer_path'],seal,is_native)
-        if binding.get('provenance_kind')=='physical_reconstruction_v1':binder.bound_parent(source,data,case_id,binding,seal)
+        if binding.get('provenance_kind') in ('physical_reconstruction_v1','retained_training_payload_v1'):
+            binder.bound_parent(source,data,case_id,binding,seal)
         result.update(analysis_complete=True,native_execution_verified=True,classification_evaluated=True,case_id=case_id,
             native_manifest_sha256=native['pointer']['manifest']['sha256'],parent_native_manifest_sha256=parent['pointer']['manifest']['sha256'],
             parent_analysis_manifest_sha256=analysis['pointer']['manifest']['sha256'],source_input_fingerprint_sha256=condition['input_fingerprint_sha256'],
             source_training_complete=binding['training_complete'],source_training_state=binding['training_state'],
+            source_training_native_execution_verified=training_native_verified,diagnostic_due_to_parent_capture=retained_parent,
             training_parent_provenance=binding.get('provenance_kind','direct_training_v1'),
             original_training_native_manifest_sha256=training_manifest,
             original_training_analysis_manifest_sha256=training_analysis_manifest,

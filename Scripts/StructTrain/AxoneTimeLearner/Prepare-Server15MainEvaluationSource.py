@@ -53,13 +53,16 @@ def main():
             'Docs/StructTrain/AxoneTimeLearner/MainAxoneEvaluationProtocol.ru.md',
             SCRIPTS+'main_evaluation_audit.py',SCRIPTS+'main_training_audit.py',SCRIPTS+'Prepare-Server15MainEvaluationAudit.py',
             SCRIPTS+'main_evaluation_lineage.py',SCRIPTS+'Analyze-Server15MainEvaluation.py',SCRIPTS+'Test-Server15MainEvaluationLineage.py'])
-        names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_recovered_training.py',
+        names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_retained_training_parent.py','main_recovered_training.py',
             'main_physical_recovery.py','bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py',
             'test_main_recovered_evaluation.py','run_main_evaluation_pipeline.py','main_evaluation_group_admission.py',
             'main_evaluation_group_state.py','run_main_evaluation_native_group.py'))
         names.update('Tests/Integration/Support/'+n for n in ('AxoneMainRecoveredEvaluation.h',
             'AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
         names.add(BASE+'P6/recovered-parent-fixture-v1.json')
+        names.add('Tests/Integration/Support/AxoneMainRetainedTrainingParent.h')
+        names.add('Docs/StructTrain/AxoneTimeLearner/P6RetainedTrainingParentProtocol-20261205.ru.md')
+        names.update(BASE+'P6/retained-parent-fixtures-v1/s'+seed+'.json' for seed in ('04','05'))
         source=out/'source';source.mkdir();groups={}
         for name in sorted(names):
             repo,commit,relative=ROOT,a.root_commit,name
@@ -117,8 +120,8 @@ def main():
         assert counts=={'ns':130,'rs':130} and len(mutations)==10
         protocol=json.loads((generated/generator.PROTOCOL).read_bytes());admission=json.loads((generated/generator.ADMISSION).read_bytes())
         assert protocol['runtime_execution_allowed'] is False and len(protocol['expected_test_ids'])==260
-        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==17 and admission['model_calculate_called_by_tests'] is False
-        assert admission['kind']=='axone_main_evaluation_admission_v4_contract' and admission['protocol_id']=='P6-main-axone-evaluation-admission-v9'
+        assert admission['runtime_execution_allowed'] is True and len(admission['expected_test_ids'])==25 and admission['model_calculate_called_by_tests'] is False
+        assert admission['kind']=='axone_main_evaluation_admission_v5_contract' and admission['protocol_id']=='P6-main-axone-evaluation-admission-v10'
         assert admission['expected_test_ids']==['P6MainPlan.'+name for name in generator.PLAN_TESTS]
         package=out/'main-axone-evaluation-source-recovered-v1.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED) as archive:
@@ -127,7 +130,7 @@ def main():
             maximum_file_bytes=max((generated/n).stat().st_size for n in files),bitwise_replay=True,
             domains=counts,unbound_conditions_rejected=260,synthetic_positive_and_negative_training_domains=520,
             mutation_controls=mutations,source_only_scope='Synthetic in-memory binding tests only; no real parent binding or model execution',
-            source_protocol_tests=260,admission_cpp_tests_declared_not_run=17,
+            source_protocol_tests=260,admission_cpp_tests_declared_not_run=25,
             package={'path':str(package),'bytes':package.stat().st_size,'sha256':hashlib.sha256(package.read_bytes()).hexdigest()})
     except Exception:state['failure']=traceback.format_exc()
     full=out/'preparation.json';full.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -1,6 +1,7 @@
 #pragma once
 #include "AxoneMainTrainingPlan.h"
 #include "AxoneMainEvaluationEvidence.h"
+#include "AxoneMainRetainedTrainingParent.h"
 
 namespace NmsdkTests {
 // Pure declaration check. File membership and real closed process evidence
@@ -22,8 +23,10 @@ inline void ValidateAxoneMainEvaluationPlan(const QJsonObject& c,const QJsonObje
         c["training_attestation_transferred"]==QJsonValue(false),"main_eval_scope_or_threshold_policy_changed");
     const auto b=c["training_binding"].toObject();
     const auto kind=b["provenance_kind"];
-    MainPlanNeed(kind.isUndefined() || kind==QJsonValue("direct_training_v1") || kind==QJsonValue("physical_reconstruction_v1"),
+    MainPlanNeed(kind.isUndefined() || kind==QJsonValue("direct_training_v1") || kind==QJsonValue("physical_reconstruction_v1") ||
+        kind==QJsonValue("retained_training_payload_v1"),
         "main_eval_unknown_parent_provenance");
+    if(AxoneMainRetainedParent(b))ValidateAxoneMainRetainedParentScope(b);
     MainPlanNeed(b["analysis_complete"]==QJsonValue(true) && b["case_id"]==c["id"] && b["training_complete"].isBool() &&
         b["source_input_fingerprint_sha256"]==input["input_fingerprint_sha256"],"main_eval_independent_training_audit_required");
 }

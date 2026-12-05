@@ -10,9 +10,13 @@ def require(value,reason):
     if not value:raise RuntimeError(reason)
 
 
-def audit_acceptance(study,lock,training_complete,calibration):
-    require(type(training_complete) is bool and type(calibration['confirmed']) is bool,'main_eval_boolean_outcome_required')
-    accepted=training_complete and calibration['confirmed']
+def audit_acceptance(study,lock,training_complete,calibration,*,training_native_verified=True):
+    require(type(training_complete) is bool and type(calibration['confirmed']) is bool and
+            type(training_native_verified) is bool,'main_eval_boolean_outcome_required')
+    if not training_native_verified:
+        require(study['source_training_native_execution_verified'] is False and
+                lock['training_native_execution_verified'] is False,'main_eval_parent_capture_status_changed')
+    accepted=training_complete and training_native_verified and calibration['confirmed']
     require(study['classifier_accepted_before_test'] is lock['classifier_accepted_before_test'] is accepted and
             study['diagnostic_evaluation'] is lock['diagnostic_evaluation'] is (not accepted) and
             study['source_training_complete'] is lock['training_complete'] is training_complete and

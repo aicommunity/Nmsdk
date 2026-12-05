@@ -74,6 +74,43 @@ TEST(P6MainPlan,RejectsChangedRecoveryManifest){auto f=RecoveredEvaluationFixtur
 TEST(P6MainPlan,RejectsNewTrainingRecovery){auto f=RecoveredEvaluationFixture(),b=f["binding"].toObject(),e=b["recovery_evidence"].toObject();
     e["new_training"]=true;b["recovery_evidence"]=e;f["binding"]=b;EXPECT_THROW(CheckRecoveredEvaluationFixture(f),std::runtime_error);}
 
+std::vector<QJsonObject> RetainedEvaluationFixtures(){
+    const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));std::vector<QJsonObject> result;
+    for(const auto seed:{"04","05"}){
+        const auto f=Json(Read(root.filePath(MainBase+"/P6/retained-parent-fixtures-v1/s"+seed+".json")));
+        Need(f["kind"]==QJsonValue("axone_retained_training_parent_fixture") && f["models_executed"]==QJsonValue(false) &&
+            f["scientific_execution_authorized"]==QJsonValue(false),"main_eval_actual_retained_metadata_required");result.push_back(f);
+    }return result;
+}
+void CheckRetainedEvaluationFixture(const QJsonObject& f){
+    NmsdkTests::ValidateAxoneMainRetainedParent(f["binding"].toObject(),f["native"].toObject(),f["analysis"].toObject(),
+        f["checked"].toObject(),f["archive"].toObject());
+}
+TEST(P6MainPlan,AdmitsBothRetainedParents){for(const auto& f:RetainedEvaluationFixtures())EXPECT_NO_THROW(CheckRetainedEvaluationFixture(f));}
+TEST(P6MainPlan,RejectsPromotedRetainedNative){for(auto f:RetainedEvaluationFixtures()){
+    auto n=f["native"].toObject(),s=n["status"].toObject();s["native_checks_passed"]=true;n["status"]=s;f["native"]=n;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RejectsRetainedCaptureClaim){for(auto f:RetainedEvaluationFixtures()){
+    auto b=f["binding"].toObject();b["training_native_execution_verified"]=true;f["binding"]=b;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RejectsChangedRetainedArchive){for(auto f:RetainedEvaluationFixtures()){
+    auto a=f["archive"].toObject();a["sha256"]=QString(64,'0');f["archive"]=a;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RejectsNewTrainingRetained){for(auto f:RetainedEvaluationFixtures()){
+    auto b=f["binding"].toObject(),e=b["retained_evidence"].toObject();e["new_training"]=true;b["retained_evidence"]=e;f["binding"]=b;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RejectsUnknownRetainedCase){for(auto f:RetainedEvaluationFixtures()){
+    auto b=f["binding"].toObject();b["case_id"]="another_case";f["binding"]=b;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RejectsChangedRetainedReadback){for(auto f:RetainedEvaluationFixtures()){
+    auto c=f["checked"].toObject(),i=c["input_bundle"].toObject();i["original_inner_after_present"]=true;c["input_bundle"]=i;f["checked"]=c;
+    EXPECT_THROW(CheckRetainedEvaluationFixture(f),std::runtime_error);}}
+TEST(P6MainPlan,RetainedLineageUsesOriginalFailedTraining){for(const auto& f:RetainedEvaluationFixtures()){
+    const auto b=f["binding"].toObject(),parents=NmsdkTests::AxoneMainTrainingLineageParents(b);
+    EXPECT_EQ(parents["native"],b["native_pointer"].toObject()["manifest_sha256"]);
+    EXPECT_EQ(parents["analysis"],b["analysis_pointer"].toObject()["manifest_sha256"]);
+    EXPECT_FALSE(NmsdkTests::AxoneMainRecoveredParent(b));}}
+
 class AxoneMainEvaluation:public AxoneLocalM4Evaluation {
 protected:
     unsigned actualSourcePresentations=0,completeSampleWindows=0;
@@ -122,8 +159,8 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         const auto condition=example.config,corpus=example.corpus,input=example.input;
         NmsdkTests::ValidateAxoneMainEvaluationPlan(condition,input,corpus);const QDir data(condition["data_root"].toString());
         const auto entry=condition["training_binding"].toObject();
-        const bool recoveredParent=NmsdkTests::AxoneMainRecoveredParent(entry);
-        const auto native=ClosedPointer(data,entry["native_pointer"].toObject(),true);
+        const bool recoveredParent=NmsdkTests::AxoneMainRecoveredParent(entry),retainedParent=NmsdkTests::AxoneMainRetainedParent(entry);
+        const auto native=retainedParent?StoredPointer(data,entry["native_pointer"].toObject()):ClosedPointer(data,entry["native_pointer"].toObject(),true);
         const auto analysis=ClosedPointer(data,entry["analysis_pointer"].toObject(),false);
         const QJsonObject inputs{{"native_manifest_sha256",native["manifest"].toObject()["sha256"]},
             {"analysis_manifest_sha256",analysis["manifest"].toObject()["sha256"]}};
@@ -145,7 +182,8 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
             const auto readback=ClosedPointer(data,evidence["original_readback_pointer"].toObject(),false);
             const auto readbackRaw=StoredAnalysis(data,evidence["original_readback_result"].toObject());
             NmsdkTests::ValidateAxoneMainRecoveredParent(entry,native,analysis,checked,original,readback,Json(readbackRaw),archive);
-        }else Need(checked["kind"]==QJsonValue("axone_main_training_analysis") && checked["analysis_complete"]==QJsonValue(true) &&
+        }else if(retainedParent)NmsdkTests::ValidateAxoneMainRetainedParent(entry,native,analysis,checked,archive);
+        else Need(checked["kind"]==QJsonValue("axone_main_training_analysis") && checked["analysis_complete"]==QJsonValue(true) &&
             checked["native_execution_verified"]==QJsonValue(true) && checked["case_id"]==QString::fromStdString(GetParam()) &&
             checked["input_manifest_sha256"]==inputs["native_manifest_sha256"] &&
             checked["training"].toObject()["exact"]==entry["training_complete"] &&
@@ -153,7 +191,9 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
             checked["training"].toObject()["presentations"]==entry["training_presentations"] &&
             checked["archive"].toObject()["sha256"]==archive["sha256"],"main_eval_wrong_independent_training_analysis");
         const auto trainingParents=NmsdkTests::AxoneMainTrainingLineageParents(entry);
-        summary["training_parent_provenance"]=recoveredParent?"physical_reconstruction_v1":"direct_training_v1";
+        summary["training_parent_provenance"]=retainedParent?"retained_training_payload_v1":(recoveredParent?"physical_reconstruction_v1":"direct_training_v1");
+        summary["source_training_native_execution_verified"]=!retainedParent;
+        summary["diagnostic_due_to_parent_capture"]=retainedParent;
         summary["original_training_native_manifest_sha256"]=trainingParents["native"];
         summary["original_training_analysis_manifest_sha256"]=trainingParents["analysis"];
         files.Write("source-training-analysis.json",analysisRaw);
@@ -197,8 +237,9 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         const auto evaluationArchive=NmsdkTools::ExportAxoneNetworkArchive(b,lineage);files.Json("evaluation-archive.json",evaluationArchive);ColdImport(evaluationArchive);
         const auto frozen=InspectAxoneNativeModel(b);const double threshold=zone->Threshold.GetData();
         Need(frozen["tree_sha256"]==sourceTree,"main_eval_calibration_changed_axon");
-        const bool trainingComplete=entry["training_complete"].toBool(),accepted=trainingComplete && confirmed;
+        const bool trainingComplete=entry["training_complete"].toBool(),accepted=trainingComplete && !retainedParent && confirmed;
         files.Json("pre-test-lock.json",QJsonObject{{"identity",frozen},{"threshold",threshold},{"training_complete",trainingComplete},
+            {"training_native_execution_verified",!retainedParent},
             {"calibration_complete",confirmed},{"classifier_accepted_before_test",accepted},{"diagnostic_evaluation",!accepted},
             {"parent_native_manifest_sha256",inputs["native_manifest_sha256"]},{"parent_analysis_manifest_sha256",inputs["analysis_manifest_sha256"]}});
         QByteArray firstTarget;QJsonArray testRows;testRows.append(target);for(const auto& row:corpus["independent_test_foils"].toArray())testRows.append(row);

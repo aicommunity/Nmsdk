@@ -44,12 +44,12 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
     protocol=h.read(folder/'source-protocol.json');result=h.read(folder/'result.json')
     expected=['P6MainPlan.'+name for name in generator.PLAN_TESTS]
     h.need(pointer['attempt_relative'].startswith('NativeChecks/main-evaluation-admission-full-') and
-        protocol['kind']=='axone_main_evaluation_admission_v4_contract' and
-        protocol['protocol_id']=='P6-main-axone-evaluation-admission-v9' and
-        protocol['expected_test_ids']==expected and result['expected_cases']==len(expected)==17 and result['selected_test_id'] is None,
-        'main_eval_binding_full_seventeen_case_admission_required')
+        protocol['kind']=='axone_main_evaluation_admission_v5_contract' and
+        protocol['protocol_id']=='P6-main-axone-evaluation-admission-v10' and
+        protocol['expected_test_ids']==expected and result['expected_cases']==len(expected)==25 and result['selected_test_id'] is None,
+        'main_eval_binding_full_twenty_five_case_admission_required')
     tests=list(ET.parse(folder/'native-gate/native.xml').iter('testcase'))
-    h.need(len(tests)==17 and {t.get('classname')+'.'+t.get('name') for t in tests}==set(expected) and
+    h.need(len(tests)==len(expected) and {t.get('classname')+'.'+t.get('name') for t in tests}==set(expected) and
         all(t.get('status')=='run' and t.get('result')=='completed' and not list(t.iter('failure')) and
             not list(t.iter('skipped')) for t in tests),'main_eval_binding_admission_xml')
     compared=[]
@@ -59,7 +59,8 @@ def declaration_admission(source,objects,commit,data,path,seal,generator):
             raw=h.member(source,name).read_bytes().replace(b'\r\n',b'\n')
             h.need(len(raw)==r['canonical_lf_bytes'] and h.sha(raw)==r['canonical_lf_sha256'],
                    'main_eval_binding_admitted_cpp_changed:'+name);compared.append(name)
-    h.need({'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainRecoveredEvaluation.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
+    h.need({'Tests/Integration/Support/AxoneMainEvaluationPlan.h','Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',
+        'Tests/Integration/Support/AxoneMainRetainedTrainingParent.h','Tests/Integration/Support/AxoneMainEvaluation.inc',
         'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'}.issubset(compared),
         'main_eval_binding_admission_source_scope')
     runtime=h.read(folder/'runtime.json');trees={}
@@ -108,6 +109,9 @@ def bound_parent(source,data,case_id,binding,seal):
     if kind=='physical_reconstruction_v1':
         from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import resolve
         return resolve(source,data,seal,case_id,binding)
+    if kind=='retained_training_payload_v1':
+        from Scripts.StructTrain.AxoneTimeLearner.main_retained_training_parent import resolve
+        return resolve(source,data,seal,case_id,binding)
     h.need(kind=='direct_training_v1','main_eval_unknown_parent_provenance')
     actual=parent_binding(data,h.member(data,binding['native_pointer']['archive_relative']),
         h.member(data,binding['analysis_pointer']['archive_relative']),seal)
@@ -116,9 +120,9 @@ def bound_parent(source,data,case_id,binding,seal):
 
 
 def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,output,*,recovery_analysis_pointer=None,
-         group_control_pointer=None):
+         group_control_pointer=None,retained_payload_parents=False):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',commit),'main_eval_binding_server_and_source')
-    count=len(pairs)+(10 if recovery_analysis_pointer is not None else 0)
+    count=len(pairs)+(10 if recovery_analysis_pointer is not None else 0)+(2 if retained_payload_parents else 0)
     h.need(not output.exists() and 1<=count<=260,'main_eval_binding_new_namespace_and_batch')
     seal=h.load('main_eval_binding_seal',source/(SCRIPTS+'Seal-Server15Attempt.py'))
     data,marker,_=seal.root_identity(data,h.ARCHIVE)
@@ -131,6 +135,10 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     if recovery_analysis_pointer is not None:
         from Scripts.StructTrain.AxoneTimeLearner.main_recovered_evaluation import collect
         for case_id,item in collect(source,data,seal,recovery_analysis_pointer).items():
+            h.need(case_id not in resolved,'main_eval_binding_duplicate_parent_case');resolved[case_id]=item
+    if retained_payload_parents:
+        from Scripts.StructTrain.AxoneTimeLearner.main_retained_training_parent import collect
+        for case_id,item in collect(source,data,seal).items():
             h.need(case_id not in resolved,'main_eval_binding_duplicate_parent_case');resolved[case_id]=item
     cost=h.load('main_eval_binding_cost',source/(SCRIPTS+'bind_main_axone_training.py'))
     basis=cost.cost_basis(seal,data);limits=evaluation_resource_limits(basis)
@@ -194,10 +202,11 @@ def bind(source,objects,commit,data,admission_path,pairs,capacity_directory,outp
     names.update(configurations[k]['workspace_path'] for k in bound)
     names.update(SCRIPTS+n for n in ('bind_main_axone_evaluation.py','run_main_axone_evaluation_case.py','main_evaluation_claim.py','main_execution_budget.py',
         'main_capacity.py','bind_main_axone_training.py','main_evaluation_lineage.py','Run-Server15NativeGate.py',
-        'main_recovered_evaluation.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py',
+        'main_recovered_evaluation.py','main_retained_training_parent.py','main_recovered_training.py','main_physical_recovery.py','Analyze-Server15CanonicalStudy.py',
         'run_main_evaluation_pipeline.py','main_evaluation_group_admission.py','main_evaluation_group_state.py',
         'run_main_evaluation_native_group.py'))
     names.add('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h')
+    names.add('Tests/Integration/Support/AxoneMainRetainedTrainingParent.h')
     names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]
     for name in sorted(names):
@@ -222,12 +231,13 @@ def main():
         p.add_argument('--'+name,required=True,type=Path)
     p.add_argument('--root-commit',required=True);p.add_argument('--training-native-pointer',type=Path,action='append',default=[])
     p.add_argument('--training-analysis-pointer',type=Path,action='append',default=[])
-    p.add_argument('--recovery-analysis-pointer',type=Path);p.add_argument('--group-control-pointer',type=Path);a=p.parse_args()
+    p.add_argument('--recovery-analysis-pointer',type=Path);p.add_argument('--group-control-pointer',type=Path)
+    p.add_argument('--retained-payload-parents',action='store_true');a=p.parse_args()
     h.need(len(a.training_native_pointer)==len(a.training_analysis_pointer),'main_eval_binding_parent_pair_count')
     print(json.dumps(bind(a.source_root.resolve(),a.objects_root.resolve(),a.root_commit,a.data_root.resolve(),
         a.admission_pointer.resolve(),list(zip(a.training_native_pointer,a.training_analysis_pointer)),
         a.capacity_directory.resolve(),a.output_root.resolve(),recovery_analysis_pointer=a.recovery_analysis_pointer,
-        group_control_pointer=a.group_control_pointer)))
+        group_control_pointer=a.group_control_pointer,retained_payload_parents=a.retained_payload_parents)))
 
 
 if __name__=='__main__':main()

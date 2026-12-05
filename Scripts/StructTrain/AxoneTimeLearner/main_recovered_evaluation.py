@@ -104,7 +104,8 @@ def lineage_parents(binding):
             e['original_native_pointer']['manifest_sha256']!=binding['native_pointer']['manifest_sha256'],
             'recovered_eval_original_training_lineage_required')
         return (e['original_native_pointer']['manifest_sha256'],e['original_readback_pointer']['manifest_sha256'])
-    h.need(binding.get('provenance_kind','direct_training_v1')=='direct_training_v1','main_eval_unknown_parent_provenance')
+    h.need(binding.get('provenance_kind','direct_training_v1') in ('direct_training_v1','retained_training_payload_v1'),
+        'main_eval_unknown_parent_provenance')
     return binding['native_pointer']['manifest_sha256'],binding['analysis_pointer']['manifest_sha256']
 
 
