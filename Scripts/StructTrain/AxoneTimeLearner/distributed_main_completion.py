@@ -83,8 +83,15 @@ def original_prefix(condition,partial):
         condition['complete_old_windows_repeated']is False and condition['original_native_execution_verified']is False and condition['classifier_accepted']is False,'continuation_scope')
     need(condition['id']==partial['case_id']and len(old)==partial['actual_windows']==condition['completed_prefix_windows']and
         len(planned)==condition['maximum_new_presentations']and len(old)+len(planned)==283,'original_partition_counts')
-    need([(r['id'],r['phase'])for r in old]==[(r['id'],r['phase'])for r in partial['derived_window_ledger']]and
-        [{k:r[k]for k in('id','phase','corpus_id')}for r in planned]==partial['missing_windows']and
+    expected=[('cal'+str(i),'Characterization')for i in range(17)]+[('test'+str(i),'independent_Test')for i in range(condition['completed_test_windows'])]
+    need([(r['id'],r['phase'])for r in old]==expected,'original_chronological_prefix')
+    ledger=partial['derived_window_ledger'];by_id={r['id']:r for r in ledger}
+    need(len(by_id)==len(ledger)==len(old)and set(by_id)=={r['id']for r in old},'original_ledger_members')
+    for row in old:
+        for field,artifact in [('raw_sha256','trace'),('observation_sha256','observation'),('physical_sha256','physical')]:
+            digest=row[field]
+            need(type(digest)is str and re.fullmatch('[0-9a-f]{64}',digest)and by_id[row['id']][artifact]['raw_sha256']==digest,'original_ledger_raw_identity')
+    need([{k:r[k]for k in('id','phase','corpus_id')}for r in planned]==partial['missing_windows']and
         len({r['id']for r in [*old,*planned]})==283,'partition_original_ledgers')
     need(partial['calibration']['confirmed']is False and partial['calibration']['state']=='NoMeasuredGap'and
         partial['calibration']['threshold']==condition['threshold']==1. and condition['completed_calibration_windows']==17 and
@@ -101,10 +108,6 @@ def partition(condition,partial,tail):
         len(new)==len(planned)==condition['maximum_new_presentations']==tail['new_windows']and len(old)+len(new)==tail['composite_windows']==283,'exact_partition_counts')
     need([(r['id'],r['phase'])for r in new]==[(r['id'],r['phase'])for r in planned]and
         len({r['id']for r in [*old,*new]})==283,'partition_overlap_or_order')
-    need([(r['id'],r['phase'])for r in old]==[(r['id'],r['phase'])for r in partial['derived_window_ledger']]and
-        [{k:r[k]for k in('id','phase','corpus_id')}for r in planned]==partial['missing_windows'],'partition_original_ledgers')
-    need(partial['calibration']['confirmed']is False and partial['calibration']['state']=='NoMeasuredGap'and
-        partial['calibration']['threshold']==condition['threshold']==1. and condition['completed_calibration_windows']==17,'unchanged_original_calibration')
     need(partial['actual_samples']==len(old)*30001 and tail['new_samples']==len(new)*30001 and tail['composite_samples']==283*30001,'partition_samples')
     counts(tail['independent_counts']);return dict(original_windows=len(old),new_windows=len(new),complete_windows=283,
         original_samples=partial['actual_samples'],new_samples=tail['new_samples'],complete_samples=tail['composite_samples'])

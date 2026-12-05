@@ -22,10 +22,18 @@ def catalog():
         groups=[dict(group_ordinal=i,execution_node='AQUA3060',cases=ids[i*10:(i+1)*10],all_owned_jobs_closed=True)for i in range(1,26)])
 
 def split():
-    name=c.universe()[0];old=[dict(id='old'+str(i),phase='old')for i in range(229)];new=[dict(id='new'+str(i),phase='new',corpus_id='input'+str(i))for i in range(54)]
+    name=c.universe()[0];old=[dict(id='cal'+str(i),phase='Characterization')for i in range(17)]+[dict(id='test'+str(i),phase='independent_Test')for i in range(212)]
+    ledger=[]
+    for row in old:
+        entry=dict(id=row['id'])
+        for field,artifact in [('raw_sha256','trace'),('observation_sha256','observation'),('physical_sha256','physical')]:
+            digest=c.sha((row['id']+artifact).encode());row[field]=digest;entry[artifact]=dict(raw_sha256=digest)
+        ledger.append(entry)
+    ledger.sort(key=lambda r:r['id'])
+    new=[dict(id='new'+str(i),phase='new',corpus_id='input'+str(i))for i in range(54)]
     condition=dict(id=name,windows=new,original_runtime_root=c.ORIGINAL,training_repeated=False,calibration_repeated=False,complete_old_windows_repeated=False,
-        original_native_execution_verified=False,classifier_accepted=False,completed_prefix_windows=229,maximum_new_presentations=54,threshold=1.,completed_calibration_windows=17)
-    partial=dict(case_id=name,checked_windows=old,derived_window_ledger=copy.deepcopy(old),missing_windows=copy.deepcopy(new),analysis_complete=True,
+        original_native_execution_verified=False,classifier_accepted=False,completed_prefix_windows=229,maximum_new_presentations=54,threshold=1.,completed_calibration_windows=17,completed_test_windows=212)
+    partial=dict(case_id=name,checked_windows=old,derived_window_ledger=ledger,missing_windows=copy.deepcopy(new),analysis_complete=True,
         numeric_identity_audit_complete=True,native_execution_verified=False,complete_test_attested=False,classification_attested=False,
         original_runtime_provenance_status_unchanged=True,actual_windows=229,actual_samples=229*30001,calibration=dict(confirmed=False,state='NoMeasuredGap',threshold=1.))
     tail=dict(case_id=name,checked_new_windows=copy.deepcopy(new),analysis_complete=True,new_native_execution_verified=True,original_native_execution_verified=False,
@@ -69,11 +77,22 @@ class CatalogScope(unittest.TestCase):
             assert folder.resolve().parent==Path(tempfile.gettempdir()).resolve()and folder.name.startswith('axone-catalog-terminal237-')and not folder.is_junction()
             tmp.cleanup()
     def test_full283_partition_keeps_original_runtime_false(self):
-        condition,partial,tail=split();r=c.partition(condition,partial,tail);self.assertEqual((r['original_windows'],r['new_windows']),(229,54))
+        condition,partial,tail=split();self.assertNotIn('phase',partial['derived_window_ledger'][0])
+        self.assertNotEqual([r['id']for r in partial['checked_windows']],[r['id']for r in partial['derived_window_ledger']])
+        r=c.partition(condition,partial,tail);self.assertEqual((r['original_windows'],r['new_windows']),(229,54))
+        for artifact in ('trace','observation','physical'):
+            changed=copy.deepcopy(partial);changed['derived_window_ledger'][0][artifact]['raw_sha256']='0'*64
+            with self.assertRaises(ValueError):c.original_prefix(condition,changed)
+        for variant in ('duplicate','missing','chronology'):
+            changed=copy.deepcopy(partial)
+            if variant=='duplicate':changed['derived_window_ledger'][1]=copy.deepcopy(changed['derived_window_ledger'][0])
+            elif variant=='missing':changed['derived_window_ledger'].pop()
+            else:changed['checked_windows'].reverse()
+            with self.assertRaises(ValueError):c.original_prefix(condition,changed)
     def test_repeated_dropped_or_reordered_missing_windows_are_rejected(self):
         for variant in ('duplicate','dropped','order','runtime','samples'):
             condition,partial,tail=split()
-            if variant=='duplicate':tail['checked_new_windows'][0]['id']='old0'
+            if variant=='duplicate':tail['checked_new_windows'][0]['id']='cal0'
             elif variant=='dropped':tail['checked_new_windows'].pop()
             elif variant=='order':tail['checked_new_windows'].reverse()
             elif variant=='runtime':tail['original_native_execution_verified']=True
