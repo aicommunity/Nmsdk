@@ -32,6 +32,12 @@ def main():
         first=original_plan['groups'][0]['condition_ids'];selector=q.read(SDK/(p.BASE+'P6/main-axone-evaluation-index.json'));allids=sorted(selector['configurations'])
         technical_path=CTL/'main-p6-timeout-technical-review-225-01/technical-review.json';review=q.read(technical_path);p.review_valid(review,first)
         handoff_path=a.legacy_handoff.resolve(strict=True);handoff=q.read(handoff_path)
+        pub.handoff_valid(handoff)
+        for r in [handoff['legacy_owner'],handoff['source_producer'],handoff['task_probe_producer'],
+            *[v['source']for v in handoff['owned_job_closures']],*[v['record']for v in handoff['original_native_closures']]]:pub.checked_file_record(r)
+        for key,name in (('source_producer','Read-Server15PeerMainLegacyHandoff.py'),('task_probe_producer','Read-Server15PeerMainLegacyTasks.ps1')):
+            raw=pub.checked_file_record(handoff[key]).read_bytes().replace(b'\r\n',b'\n')
+            p.need(raw==git(CACHE,'show',a.producer_root+':Scripts/StructTrain/AxoneTimeLearner/'+name),'publisher_actual_handoff_code')
         p.need(handoff_path.is_relative_to(CTL)and handoff['kind']=='axone_peer_main_exclusive_legacy_handoff'and handoff['finished']is True and handoff['complete']is True and
             handoff['legacy_waiter_terminal']is True and handoff['original_group_jobs_closed']is True and handoff['legacy_claims_released']is False,'publisher_real_handoff')
         context,metadata,numerical=pub.node_evidence(DATA,a.node,seal)

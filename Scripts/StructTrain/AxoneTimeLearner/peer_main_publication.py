@@ -11,6 +11,22 @@ DECLARATION_BIN='5f70c04e2683d2b3af0788197fd08933ef4582a0'
 
 def reference(data,path):return dict(archive_relative=Path(path).relative_to(data).as_posix(),**q.record(path))
 
+def handoff_valid(value):
+    p.need(value.get('kind')=='axone_peer_main_exclusive_legacy_handoff'and value.get('finished')is True and value.get('complete')is True and
+        value.get('models_executed')is False and value.get('legacy_waiter_terminal')is True and value.get('original_group_jobs_closed')is True and
+        value.get('legacy_claims_released')is False and value.get('no_process_stopped')is True,'publication_legacy_handoff_scope')
+    tasks=value['tasks'];p.need(len(tasks)==2 and {t['task']for t in tasks}==
+        {'AX211-Compiled-Bound-P6-Continuation-01','AX211-Main-P6-After-First-Group-01'}and
+        all(t['state']==3 and t['last_result']==1 and t['running_instances']==0 and t['trigger_count']==0 for t in tasks),'publication_actual_terminal_tasks')
+    jobs=value['owned_job_closures'];p.need(len(jobs)==2 and all(r['job']['all_processes_closed']is True and r['job']['execution']=='process_error'and
+        r['job']['returncode']==1 and r['job']['descendants_terminated']is False and r['kernel_job_absent_in_current_interactive_session']is True for r in jobs),
+        'publication_actual_closed_legacy_jobs')
+    closures=value['original_native_closures'];p.need(len(closures)==10 and all(r['all_processes_closed']is True and r['original_failure_preserved']is True for r in closures),
+        'publication_all_ten_original_closures')
+
+def checked_file_record(row):
+    path=Path(row['path']);p.need(q.record(path)=={k:row[k]for k in('bytes','sha256')},'publication_source_evidence_changed');return path
+
 def node_evidence(data,node,seal):
     """Verify the peer's captured evidence on .15, without claiming local C: bytes."""
     p.need(node in NODES,'publication_known_node')
