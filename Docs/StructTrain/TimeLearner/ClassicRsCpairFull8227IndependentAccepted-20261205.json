@@ -1,0 +1,263 @@
+{
+  "kind": "timelearner_Classic_Rs_AsymRm_Cpair_full8227_independent_accepted",
+  "schema_version": 1,
+  "UTC": "2026-12-05T15:58:17.453701+00:00",
+  "reader_launch": {
+    "control_commit": "ab5e39f687c1b1305ac27f6b6f41d53701d02555",
+    "request_sha256": "1d68d7c3e0261d7cf94229762cad47fe16d2836d7d2d800b0197ec9f1ce42bca",
+    "unit": "tl-Jump12-ClassicRs-Cpair-full8227-independent-20261205-r1",
+    "state": "MainPID=1915943\nActiveState=active\nSubState=running\nInvocationID=9d9b6202d5224bfaa5d538a73d569f18\n"
+  },
+  "reader_terminal": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3618,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4d/4de5aa5fca4391105f4c8b7da7af87fcd9ea21658ed1bd765bdb0719dbdd23cb",
+      "schema_version": 1,
+      "sha256": "4de5aa5fca4391105f4c8b7da7af87fcd9ea21658ed1bd765bdb0719dbdd23cb"
+    },
+    "execution": "completed",
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-ClassicRs-Cpair-full8227-independent-20261205-r1.json",
+      "sha256": "4de5aa5fca4391105f4c8b7da7af87fcd9ea21658ed1bd765bdb0719dbdd23cb",
+      "size": 3618
+    },
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_process_ownership_not_reattested": true,
+    "scientific_verdict": null,
+    "source_cases": [
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+        "native_execution_counts": {
+          "native_trials": 192,
+          "sampled_frames": 691392
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "asymrm_c1nf",
+        "training_outcome": "invalid_observation"
+      },
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+        "native_execution_counts": {
+          "native_trials": 372,
+          "sampled_frames": 1339572
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "tau_h0_cquarter",
+        "training_outcome": "budget_exhausted"
+      }
+    ],
+    "validity": "independent_all8227_members_and_both_original_Train_audits",
+    "verified_original_members": 8227
+  },
+  "reader_catalogue": {
+    "all_captured_loaded_records_have_archived_bytes": true,
+    "all_source_train_packages_audited": true,
+    "bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1922,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f5/f58e811a9c63cd609f31ccf9fa6afef54d8ea690664c4236b0b1c25169188b23",
+      "schema_version": 1,
+      "sha256": "f58e811a9c63cd609f31ccf9fa6afef54d8ea690664c4236b0b1c25169188b23"
+    },
+    "cases": [
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+        "native_execution_counts": {
+          "native_trials": 192,
+          "sampled_frames": 691392
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "asymrm_c1nf",
+        "training_outcome": "invalid_observation"
+      },
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+        "native_execution_counts": {
+          "native_trials": 372,
+          "sampled_frames": 1339572
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "tau_h0_cquarter",
+        "training_outcome": "budget_exhausted"
+      }
+    ],
+    "expanded_bytes": 131667,
+    "kind": "timelearner_Classic_Rs_AsymRm_Cpair_full8227_independent_acceptance",
+    "members": 10,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_process_ownership_not_reattested": true,
+    "primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 8656,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/68/681474ddc364194f609efaba85a308f19a0af67ec2a16a2c0e07597cd5b825cb",
+      "schema_version": 1,
+      "sha256": "681474ddc364194f609efaba85a308f19a0af67ec2a16a2c0e07597cd5b825cb"
+    },
+    "restoration": {
+      "archive_members_verified": 8227,
+      "archive_sha256": "a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 8227,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1556888,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/3e/3e34af29f5b8d538e60661961022aaa61102e7a468db944bd1794de53ddbe7f9",
+      "schema_version": 1,
+      "sha256": "3e34af29f5b8d538e60661961022aaa61102e7a468db944bd1794de53ddbe7f9"
+    },
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60",
+      "size": 7729
+    },
+    "source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 112639304,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a5/a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98",
+      "schema_version": 1,
+      "sha256": "a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98"
+    },
+    "source_training_outcomes_unchanged": true
+  },
+  "reader_report": {
+    "all_captured_loaded_records_have_archived_bytes": true,
+    "all_source_train_packages_audited": true,
+    "cases": [
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+        "native_execution_counts": {
+          "native_trials": 192,
+          "sampled_frames": 691392
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "asymrm_c1nf",
+        "training_outcome": "invalid_observation"
+      },
+      {
+        "all_loaded_records_have_restored_byte_matches": true,
+        "completed_boundary": false,
+        "loaded_record_count": 28,
+        "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+        "native_execution_counts": {
+          "native_trials": 372,
+          "sampled_frames": 1339572
+        },
+        "original_process_ownership_not_reattested": true,
+        "profile_id": "tau_h0_cquarter",
+        "training_outcome": "budget_exhausted"
+      }
+    ],
+    "kind": "timelearner_Classic_Rs_AsymRm_Cpair_full8227_independent_acceptance",
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_process_ownership_not_reattested": true,
+    "restoration": {
+      "archive_members_verified": 8227,
+      "archive_sha256": "a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 8227,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1556888,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/3e/3e34af29f5b8d538e60661961022aaa61102e7a468db944bd1794de53ddbe7f9",
+      "schema_version": 1,
+      "sha256": "3e34af29f5b8d538e60661961022aaa61102e7a468db944bd1794de53ddbe7f9"
+    },
+    "source_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-01/M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "sha256": "5ddabd96854accc768b94d140f77e42df0788e2bb64617427e8a832014270a60",
+      "size": 7729
+    },
+    "source_primary": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 112639304,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a5/a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98",
+      "schema_version": 1,
+      "sha256": "a569b28bec70d82a8796639e6d007610e72223bf5060afac0ddaeda967c53c98"
+    },
+    "source_training_outcomes_unchanged": true
+  },
+  "reader_current_unit": "MainPID=0\nExecMainStatus=0\nMemoryCurrent=[not set]\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+  "all8227_original_members_independently_restored": true,
+  "both_original_Train_packages_production_audited": true,
+  "all_captured_loaded_records_have_restored_byte_matches": true,
+  "source_cases": [
+    {
+      "all_loaded_records_have_restored_byte_matches": true,
+      "completed_boundary": false,
+      "loaded_record_count": 28,
+      "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+      "native_execution_counts": {
+        "native_trials": 192,
+        "sampled_frames": 691392
+      },
+      "original_process_ownership_not_reattested": true,
+      "profile_id": "asymrm_c1nf",
+      "training_outcome": "invalid_observation"
+    },
+    {
+      "all_loaded_records_have_restored_byte_matches": true,
+      "completed_boundary": false,
+      "loaded_record_count": 28,
+      "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+      "native_execution_counts": {
+        "native_trials": 372,
+        "sampled_frames": 1339572
+      },
+      "original_process_ownership_not_reattested": true,
+      "profile_id": "tau_h0_cquarter",
+      "training_outcome": "budget_exhausted"
+    }
+  ],
+  "original_outcomes_preserved": true,
+  "original_process_ownership_not_reattested": true,
+  "Asym_recognition_acceptance": "ClassicRsAsymExisting24VisualAccepted-20261205.json",
+  "Tau_quarter_recognition_prior_credit": "ScientificProfilePairsEvidenceCredit-20261203.json",
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "whole_scientific_matrix_complete": false,
+  "whole_plan_complete": false
+}
