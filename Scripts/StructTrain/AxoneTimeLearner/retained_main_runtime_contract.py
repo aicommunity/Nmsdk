@@ -3,7 +3,7 @@ import hashlib,json,re
 ROOT='63e99adf89d52de7105113ad8878ad35d3f44142'
 PROFILE='P6-main-retained-window-continuation-v1'
 PREFIX='P6Retained/AxoneRetainedMainEvaluation.ImportsFrozenPostCalModelAndMeasuresOnlyMissingWindows/'
-PRODUCERS=('Run-AxoneRetainedMainWorker.py','qualified_axone_runtime.py','retained_main_runtime_contract.py','Seal-Server15Attempt.py')
+PRODUCERS=('Run-AxoneRetainedMainWorker.py','qualified_axone_runtime.py','retained_main_runtime_contract.py','Seal-Server15Attempt.py','retained_main_group_admission.py')
 def need(v,reason):
     if not v:raise ValueError('retained_main_runtime_'+reason)
 def identity(condition):
