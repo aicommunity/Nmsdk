@@ -15,7 +15,10 @@ def load(path,name):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--contract',required=True,type=Path);a=p.parse_args()
     node=socket.gethostname().upper();need=control.need;need(os.name=='nt','windows')
-    contract_path=a.contract.resolve(strict=True);contract=read(contract_path);control.validate(contract,node,contract.get('runtime_fingerprint'))
+    contract_path=a.contract.resolve(strict=True);contract=read(contract_path)
+    # Shape/path scope first; the real independent fingerprint comparison is
+    # repeated below after loading and hashing the sealed CPP33 admission.
+    control.validate(contract,node,contract.get('runtime_fingerprint'))
     own=Path(__file__).resolve().parent
     for row in contract['producer_records']:
         raw=(own/Path(row['workspace_path']).name).read_bytes().replace(b'\r\n',b'\n')
