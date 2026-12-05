@@ -41,5 +41,5 @@ def admission(source,reader=None):
         native_cold_import_and_all_samples_still_required=True,old_executable_admission_transferred=False)
     value.pop('allowed_host_cpp_delta',None)
     return value
-def validate(value,source):need(value==admission(source),'source_or_declaration_changed')
+def validate(value,source,reader=None):need(value==admission(source,reader),'source_or_declaration_changed')
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
