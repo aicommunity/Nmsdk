@@ -1,0 +1,44 @@
+{
+  "kind": "axone_distributed_p7_guard_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "test_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-5dc14175-9c8d-451e-b902-3b6d943bb2ac",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409832783998894",
+      "exit_filetime": "134409832801328192",
+      "kernel_time_100ns": "2343750",
+      "user_time_100ns": "5312500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1.7935702000977471
+  },
+  "actual_input_adapter": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py",
+    "producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+    "bytes": 34396,
+    "sha256": "5f13f5c8c873d3dad0a837c36b688c4ef94251dc619bc05cd0ae150a9dc72afb"
+  },
+  "actual_incomplete_main_matrix_rejected": true,
+  "tests_passed": 44,
+  "producer_source_commit": "bb4861e4e007a1b00aa13e10f4d4a5c122181285",
+  "bin_commit": "8e4280737076b1f2e6c9261cda43398e847c7084",
+  "compiled_source_unchanged": true,
+  "actual_full_p6_catalog_accepted": false,
+  "P7_composite_parent_binding_and_cpp_integration_accepted": false
+}
