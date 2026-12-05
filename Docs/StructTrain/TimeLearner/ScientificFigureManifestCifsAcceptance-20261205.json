@@ -1,0 +1,36 @@
+{
+  "kind": "timelearner_scientific_figure_manifest_verified_new_JSON_acceptance",
+  "schema_version": 1,
+  "defect": "New direct-write JSON manifest on CIFS refreshed attributes during strict cache provenance capture.",
+  "observed_failure": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/failure.json",
+    "sha256": "b204fc1e58342c7040b98249a6e374e77606d49b2cbe094f2e4975d7077b833e",
+    "size": 2089
+  },
+  "fixed_source": {
+    "blob": "cc6153adafac15b9ad502350c5284b9988903eac",
+    "commit": "a56ad6f858b3fa4c293493ff93e50ab692d6a4c4",
+    "path": "Scripts/StructTrain/TimeLearner/publications/plot_algorithm_trials.py"
+  },
+  "change": "Renderer exclusively writes its new manifest through existing generated_metadata.write_json_record; source file_record and Native/model paths are unchanged.",
+  "actual_target_observation_renderer_Soma_and_LT": true,
+  "actual_CIFS_volume": true,
+  "immediate_production_strict_cache_collection_passed": true,
+  "source_observation_unchanged": true,
+  "source_checkouts_and_frozen_SDK_unchanged": true,
+  "new_Native_calls": 0,
+  "evidence": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 32389,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/d4/d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+    "schema_version": 2,
+    "sha256": "d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "original48_scientific_figure_sets_not_repeated": true,
+  "whole_plan_complete": false
+}

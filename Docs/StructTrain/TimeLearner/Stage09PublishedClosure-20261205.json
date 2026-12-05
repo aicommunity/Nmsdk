@@ -1,0 +1,306 @@
+{
+  "root": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+  "parents": [
+    "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+    "347082113dd39e991c841e1fda0de9a70a4a2792"
+  ],
+  "accepted_feature": "347082113dd39e991c841e1fda0de9a70a4a2792",
+  "prior_root": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+  "source_candidate_tested": "8541953c195f4841939c31f1046b546ac4d61af0",
+  "Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+  "PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+  "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "tree_matches_accepted_source": true,
+  "published": true,
+  "stage9_accepted": true,
+  "whole_plan_complete": false,
+  "live_checkouts_changed": false,
+  "push_transport_timeout": true,
+  "push_success_recovered_by_explicit_remote_refs": true,
+  "kind": "timelearner_stage9_published_noff_and_allocated_Linux_primary_ref_closure",
+  "schema_version": 1,
+  "observed_UTC": "2026-12-05T05:23:52.784890+00:00",
+  "Linux_primary_ref_sync": {
+    "17": {
+      "rows": [
+        {
+          "path": "/home/user/tl-agent/Nmsdk",
+          "role": "root",
+          "expected": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+            "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+          },
+          "local": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "remote_tracking": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        },
+        {
+          "path": "/home/user/tl-agent/Nmsdk/Bin",
+          "role": "Bin",
+          "expected": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+            "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+          },
+          "local": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "remote_tracking": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "HEAD_unchanged": "78bcb00fe0ca1575ba3c9627b7c8c247d7c901de",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        }
+      ],
+      "declared_paths": 2,
+      "unique_git_databases": 2,
+      "checkouts_changed": false,
+      "scientific_runtimes_changed": false
+    },
+    "12": {
+      "rows": [
+        {
+          "path": "/home/user/Nmsdk",
+          "role": "root",
+          "expected": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+            "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+          },
+          "local": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "remote_tracking": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "HEAD_unchanged": "cc081c8c3a9f8524fdb462153a13b016bdaee8a8",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        },
+        {
+          "path": "/home/user/Nmsdk/Bin",
+          "role": "Bin",
+          "expected": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+            "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+          },
+          "local": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "remote_tracking": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "HEAD_unchanged": "2c285cb472134fc92394153c089603a830a03f70",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        }
+      ],
+      "declared_paths": 2,
+      "unique_git_databases": 2,
+      "checkouts_changed": false,
+      "scientific_runtimes_changed": false
+    },
+    "4": {
+      "rows": [
+        {
+          "path": "/home/user/Nmsdk",
+          "role": "root",
+          "expected": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+            "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+          },
+          "local": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "remote_tracking": {
+            "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+            "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+          },
+          "HEAD_unchanged": "eab050bdaa969bc9fdfd36e0a4e6f33cad0e1c2c",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        },
+        {
+          "path": "/home/user/Nmsdk/Bin",
+          "role": "Bin",
+          "expected": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "fetch": "",
+          "execution": "completed",
+          "previous_local": {
+            "develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+            "dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+          },
+          "local": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "remote_tracking": {
+            "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+          },
+          "HEAD_unchanged": "2c285cb472134fc92394153c089603a830a03f70",
+          "index_unchanged": true,
+          "source_checkout_changed": false
+        }
+      ],
+      "declared_paths": 2,
+      "unique_git_databases": 2,
+      "checkouts_changed": false,
+      "scientific_runtimes_changed": false
+    }
+  },
+  "Elder_bounded_Git_sync": {
+    "rows": [
+      {
+        "repository": "Bin",
+        "path": "/home/user/Nmsdk/Bin",
+        "execution": "completed",
+        "target": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+        "previous": {
+          "refs/heads/develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/heads/dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/remotes/origin/develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/remotes/origin/dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+        },
+        "HEAD_unchanged": "78bcb00fe0ca1575ba3c9627b7c8c247d7c901de",
+        "index_unchanged": true,
+        "source_checkout_changed": false,
+        "scientific_runtimes_changed": false,
+        "pack_sha256": "fe783470651ded656516a3ac9dd779fb54a28a42013839aed4714d1ba485de65",
+        "pack_bytes": 60567,
+        "disk_admission": {
+          "floor_bytes": 1610612736,
+          "exact_bounded_new_objects_bytes": 16898350,
+          "free_before": 1677836288,
+          "free_after": 1677770752
+        },
+        "origin_ref_witness": {
+          "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+        },
+        "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+      },
+      {
+        "repository": "root",
+        "path": "/home/user/Nmsdk",
+        "execution": "completed",
+        "target": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+        "previous": {
+          "refs/heads/develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/heads/dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/remotes/origin/develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/remotes/origin/dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+        },
+        "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+        "index_unchanged": true,
+        "source_checkout_changed": false,
+        "scientific_runtimes_changed": false,
+        "pack_sha256": "101c56c981f6c517f794debecd36c71535fafb7b1380e82af6c52e7487056db4",
+        "pack_bytes": 417691,
+        "disk_admission": {
+          "floor_bytes": 1610612736,
+          "exact_bounded_new_objects_bytes": 17612598,
+          "free_before": 1677770752,
+          "free_after": 1677348864
+        },
+        "origin_ref_witness": {
+          "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+          "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+        },
+        "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+      },
+      {
+        "repository": "Bin",
+        "path": "/home/user/tl-agent/Nmsdk/Bin",
+        "execution": "completed",
+        "target": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+        "previous": {
+          "refs/heads/develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/heads/dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/remotes/origin/develop": "caee178328f5ed934c961093de2a28e10cc9b326",
+          "refs/remotes/origin/dendr_timelearner": "caee178328f5ed934c961093de2a28e10cc9b326"
+        },
+        "HEAD_unchanged": "af2b292b5da6b90154d75d55662885da84853cc2",
+        "index_unchanged": true,
+        "source_checkout_changed": false,
+        "scientific_runtimes_changed": false,
+        "pack_sha256": "fe783470651ded656516a3ac9dd779fb54a28a42013839aed4714d1ba485de65",
+        "pack_bytes": 60567,
+        "disk_admission": {
+          "floor_bytes": 1610612736,
+          "exact_bounded_new_objects_bytes": 16898350,
+          "free_before": 1677348864,
+          "free_after": 1677283328
+        },
+        "origin_ref_witness": {
+          "develop": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "dendr_timelearner": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93"
+        },
+        "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+      },
+      {
+        "repository": "root",
+        "path": "/home/user/tl-agent/Nmsdk",
+        "execution": "completed",
+        "target": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+        "previous": {
+          "refs/heads/develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/heads/dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/remotes/origin/develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+          "refs/remotes/origin/dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+        },
+        "HEAD_unchanged": "0389b529b4ae4976d6e92c1288a5a938d28edf9e",
+        "index_unchanged": true,
+        "source_checkout_changed": false,
+        "scientific_runtimes_changed": false,
+        "pack_sha256": "101c56c981f6c517f794debecd36c71535fafb7b1380e82af6c52e7487056db4",
+        "pack_bytes": 417691,
+        "disk_admission": {
+          "floor_bytes": 1610612736,
+          "exact_bounded_new_objects_bytes": 17612598,
+          "free_before": 1677283328,
+          "free_after": 1676861440
+        },
+        "origin_ref_witness": {
+          "develop": "ca40335068c16f7a8c0b3c161418cf6070b32b7f",
+          "dendr_timelearner": "ca40335068c16f7a8c0b3c161418cf6070b32b7f"
+        },
+        "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+      }
+    ],
+    "child_before_root": true
+  },
+  "git_databases_verified": 10,
+  "Windows8_14_allocated_to_other_study": true,
+  "Windows_refs_or_checkouts_touched": false,
+  "user_main_directory_changed": false
+}

@@ -1,0 +1,199 @@
+{
+  "kind": "timelearner_ClassicNsFast3_independent_primary_and_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T05:40:09.765493+00:00",
+  "source": "FinalClassicNsFast3InterruptedExport-20261205.json",
+  "source_Train_execution": "timeout",
+  "source_Train_runtime_provenance": "incomplete_loaded_files",
+  "training_outcome": "budget_exhausted",
+  "full_final_training_history_audit_complete": false,
+  "training_certificate_created": false,
+  "primary_archive": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 66044,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/e9/e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25",
+    "schema_version": 1,
+    "sha256": "e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25"
+  },
+  "primary_members": 255,
+  "primary_expanded_bytes": 1078647110,
+  "independent_reader_launch": {
+    "control_commit": "8047e64b8ac7f234d814414daf7f03025ee8dc9b",
+    "request_sha256": "e06c422f102785446aae58ac8c064498a206513ce51c2826d0a5ad8aced3b41b",
+    "unit": "tl-Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-receipt-20261205-r4",
+    "state": "MainPID=3881641\nActiveState=active\nSubState=running\nInvocationID=ac750be006c04d4990e3599317eb5840\n"
+  },
+  "independent_reader_terminal": {
+    "execution": "completed",
+    "fixed_renderer_actual_CIFS_check_passed": true,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 32389,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/d4/d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+      "schema_version": 2,
+      "sha256": "d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "independent24_and_existing48_figures_recovered_without_Native_or_gallery_repeat"
+  },
+  "independent_receipt": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-receipt-20261205-r4/receipt.json",
+    "size": 32389,
+    "sha256": "d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690"
+  },
+  "independent_receipt_object": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 32389,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/d4/d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+    "schema_version": 2,
+    "sha256": "d480464ecf496d33803fd67bc7d05437df7c661514904bd552297bcb7fa36690",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "all255_primary_files_strictly_rehashed": true,
+  "all24_observations_recomputed": true,
+  "actual_frozen_Test": {
+    "counts": {
+      "FN": 0,
+      "FP": 2,
+      "TN": 5,
+      "TP": 1,
+      "accuracy": 0.75,
+      "foil_response_rate": 0.2857142857142857,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+    "threshold": 0.02342413248481376,
+    "target_lags_from_final_input_ms": [
+      2.0
+    ],
+    "early_target_spikes": 0
+  },
+  "all48_Soma_LT_figure_sets_generated": true,
+  "selected_figures": [
+    {
+      "label": "soma-TP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/soma/frozen-test-0-positive-full.png",
+      "size": 179184,
+      "sha256": "7a99d4ef822f04792334237d367722156cea7ed5a88592908ab992478c7aafdd",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-ns-fast3-selected-qa-a1\\soma-TP.png",
+      "manually_viewed": true
+    },
+    {
+      "label": "soma-FP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/soma/frozen-test-4-positive-full.png",
+      "size": 182363,
+      "sha256": "c018199714e8ef984e7175a34d6d8c8a6118c8c20bed6e875c530335fcdfd0f1",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-ns-fast3-selected-qa-a1\\soma-FP.png",
+      "manually_viewed": true
+    },
+    {
+      "label": "soma-TN",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/soma/frozen-test-1-positive-full.png",
+      "size": 174793,
+      "sha256": "7f66cb7e2750640dfc3382fb1a93ca51f358da9d423adb6391fc98b622c0bd02",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-ns-fast3-selected-qa-a1\\soma-TN.png",
+      "manually_viewed": true
+    },
+    {
+      "label": "lt-TP-full",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/lt/frozen-test-0-positive-full.png",
+      "size": 106696,
+      "sha256": "f82a17316b900b35eeb6376b8ddead0fee4eaf1b7ddd32c11de9ab33ea370bf4",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-ns-fast3-selected-qa-a1\\lt-TP-full.png",
+      "manually_viewed": true
+    },
+    {
+      "label": "lt-TP-detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1/lt/frozen-test-0-native-detail.png",
+      "size": 114469,
+      "sha256": "fc36f32ef31ead35a380b56b1224492b7dec71113ff4b16d05b5c50337b50fff",
+      "local_path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-ns-fast3-selected-qa-a1\\lt-TP-detail.png",
+      "manually_viewed": true
+    }
+  ],
+  "selected5_manually_reviewed": true,
+  "all48_figures_manually_reviewed": false,
+  "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-20261205-r1",
+  "cache_byte_inventory": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-receipt-20261205-r4/cache-source-byte-records.json",
+    "sha256": "b1a914cba497fd5860b84a2a73e80448a7cc7d29fdc9fdf7c9db7a2c5542337a",
+    "size": 236606
+  },
+  "cache_local_HTML_links_verified_through_exact_local_copy": true,
+  "negative_source_bindings": {
+    "controls": [
+      {
+        "control": "wrong-bundle",
+        "reason": "closed_gallery_bundle_changed",
+        "rejected": true
+      },
+      {
+        "control": "wrong-prefix",
+        "reason": "closed_gallery_primary_member_changed:job.json",
+        "rejected": true
+      }
+    ],
+    "new_Native_calls": 0
+  },
+  "original_host_five_group_closure_witness_checked": true,
+  "original_host_live_inspect_attempted": false,
+  "renderer_fix_actual_CIFS_gate": {
+    "source": {
+      "blob": "cc6153adafac15b9ad502350c5284b9988903eac",
+      "commit": "a56ad6f858b3fa4c293493ff93e50ab692d6a4c4",
+      "path": "Scripts/StructTrain/TimeLearner/publications/plot_algorithm_trials.py"
+    },
+    "passed": true,
+    "original_scientific_gallery_rerendered": false
+  },
+  "visual_findings": [
+    "Readable actual2s windows and four recorded soma channels; actual input timestamps and output event overlaid.",
+    "Target output occurs at0.492s,2ms after last input0.49s; no earlier target output.",
+    "Recorded foil with20/220/240ms intervals has an actual FP; reverse240/160/80ms pattern is TN.",
+    "LT signal threshold is visible; full recorded negative return is preserved in the detail view."
+  ],
+  "independent_holdout": false,
+  "Exact_training_attested": false,
+  "robustness_of_this_state_attested": false,
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "control_and_receipt_metadata_external_archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3157,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/2c/2c65ccd0ebca1549359fcb3a05f0f71ff3093ecbf2777fd184308d1b6d791c30",
+      "schema_version": 2,
+      "sha256": "2c65ccd0ebca1549359fcb3a05f0f71ff3093ecbf2777fd184308d1b6d791c30",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "compressed_bytes": 112428,
+    "execution": "completed",
+    "expanded_bytes": 1019263,
+    "members": 73,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "scientific_verdict": null,
+    "validity": "closed_control_and_receipt_metadata_archived_and_restored"
+  }
+}
