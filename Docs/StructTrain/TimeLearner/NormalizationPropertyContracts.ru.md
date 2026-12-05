@@ -1,5 +1,22 @@
 # Семантика исходных свойств: нормализация и повторные измерения
 
+Текущая предметная сверка34 записей выполнена по PulseLib
+`70198e9f477c8ca178d2d496da3ba71e240f6556`:
+[исходники, defaults, setters, потребители и владельцы политики](NormalizationPropertyCurrentReconciliation-20261205.json).
+Отдельно проверены inline getter `RminLengthTolFactorValue` и общие
+`NativeModelOwner`, lifecycle, bounds и поисковые helpers. Прямой поиск
+имени свойства в `.cpp` не охватывает эти зависимости. Исходный обзор ниже
+сохраняет исторический source; текущие уточнения имеют приоритет.
+
+Наличие поля в XML не означает действующий фактор нового контроллера.
+Native-модель использует объявленную `ModelSpec/editPolicy`, actual graph
+и измерения с revision. Legacy gamma/gain/resync/freeze переключатели
+не становятся её настройками по сходству названия. При наличии declaration
+`NativeOwnerEditSpec` возвращает её политику до чтения legacy fallback.
+Состояния и счётчики не являются факторами опыта. Принятые A/L/H1,
+N0 repeat/order и10 storage Step-проверок зачитываются в указанном охвате;
+34 новых детерминированных Train для этой сверки не запускались.
+
 Code review PulseLib `025d809f7b86cc79e18ddd711c6adc40e2396bf8` охватывает
 34 исходные записи. Это legacy controls, производные состояния и некоторые
 зеркала native policy. Все runtime ограничения плана сохраняются.
@@ -89,7 +106,7 @@ private native ownership; существующие configured markers по-пр�
 явного импорта native state при Build. Loading в уже owned экземпляр не должен
 обходить guard.
 
-Новые storage tests находятся в
+Принятые storage tests находятся в
 `Tests/Integration/Libraries/Test_PulseLib_ResistanceStepOwnership.cpp`.
 Основные8 cases: Classic/Branch × native N0/N1 и legacy N0/N1. Native cases
 используют разные per-input Rs и N0 bank Ns=3/2, сравнивают каждый реальный

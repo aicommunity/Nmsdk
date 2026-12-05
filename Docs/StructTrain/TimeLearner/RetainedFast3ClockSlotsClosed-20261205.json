@@ -1,0 +1,128 @@
+{
+  "kind": "timelearner_finite_scientific_clock_slots_closeout",
+  "schema_version": 1,
+  "UTC": "2026-12-05T11:23:15.978794+00:00",
+  "composition_source": {
+    "file": "FinalScientificMatrixComposition-20261204.json",
+    "bytes": 14008,
+    "sha256": "a74bdfdb2075dd399716208f9511f6f1b70eba73ae0b267efc26e02c9372ecc4"
+  },
+  "block_id": "S-CLOCK",
+  "retained_2k_evaluation_slots_resolved": [
+    "S-FREQ-Classic-Rs-2000",
+    "S-FREQ-Branch-Rs-2000"
+  ],
+  "new_Train": 0,
+  "new_Test": 0,
+  "new_Native_calls": 0,
+  "original_2k_source_boundaries_are_not_replaced_by_COn_alias": true,
+  "complete_original_observations": 48,
+  "phase_counts_per_topology": {
+    "baseline": 8,
+    "actual_threshold_confirmation": 8,
+    "frozen_Test": 8
+  },
+  "current_native_results": [
+    {
+      "case": "Classic-Rs-2000Hz",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "model_revision": "3d1971db607f369de64a887f91a53342c6a5da8dc6c4692810b3366770d340ac",
+      "threshold": 0.019413808808118632,
+      "target_lags_from_last_input": [
+        0.0030000000000000027
+      ],
+      "target_before_last_input": 0,
+      "working_by_user_TP_TN_criterion": true,
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "case": "Branch-Rs-2000Hz",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "model_revision": "5b35cf7dc131abbd994d63fb2fb897db844ea38c60b067c8f35bb880cbd6f83c",
+      "threshold": 0.02677621381340528,
+      "target_lags_from_last_input": [
+        -0.39649999999999996
+      ],
+      "target_before_last_input": 1,
+      "working_by_user_TP_TN_criterion": false,
+      "training_outcome": "budget_exhausted"
+    }
+  ],
+  "all_observations_independently_read": true,
+  "all48_observations_have_Soma_and_LT_galleries": true,
+  "selected_recognition_visual_QA_accepted": true,
+  "selected_baseline_visual_QA_accepted": true,
+  "all_figures_manually_reviewed": false,
+  "current_metadata_exact_reverification": {
+    "file": "RetainedFast3MetadataReadback-20261205.json",
+    "bytes": 6911,
+    "sha256": "836b126085f03fe6f7f56a2076341302dd410bdb6d62b4d5f7ed63b46a2b3543"
+  },
+  "source_chain": [
+    {
+      "file": "RetainedFast3TwoRecognitionDeclared-20261203.json",
+      "bytes": 63721,
+      "sha256": "0ed033bbb33a53b70b25c8613756a27c5756d77ed47961c5b6a7df5192f0e736"
+    },
+    {
+      "file": "RetainedFast3OriginalIndependentReader-20261204.json",
+      "bytes": 48736,
+      "sha256": "4ccccc1203dbd2ed98095d3d81655c85aa07334dc99fce491ad0751d9412ed8e"
+    },
+    {
+      "file": "RetainedFast3EvaluationAndVisualCredit-20261204.json",
+      "bytes": 19656,
+      "sha256": "ef38333ad23a0b00c61ac6d24cf5b12990875c80a845304a8fab1cfffb50761a"
+    },
+    {
+      "file": "RetainedFast3BaselineVisualCredit-20261204.json",
+      "bytes": 4566,
+      "sha256": "6e8757934f1eadcec911f6ce8cb4987e59501be5ec1ec03b0bc6ab5287ad9256"
+    },
+    {
+      "file": "RetainedFast3FrequencyFullAudit-20261203.json",
+      "bytes": 10576,
+      "sha256": "d0b2399ebb2c857fb3b86459d196d08ead2389db1d3f61274fb1353f26e3be98"
+    }
+  ],
+  "prior_20k_credit": {
+    "completed": true,
+    "report": "LargeObservationCalibration-20261130.ru.md",
+    "independently_restored_members": 6958,
+    "complete_frozen_trials": 8,
+    "counts": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 0,
+      "TN": 1
+    },
+    "threshold": 0.02229433440715417,
+    "model_revision": "0ac59a94482e18cacdab41703cc69e9185353bfd19ce180e5381c1829c80ef8e",
+    "repeat_Train_or_Test": false
+  },
+  "retained_20k_failed_case": {
+    "id": "Branch-Rs-20000Hz",
+    "Native_execution": "process_error",
+    "stderr": "TimeLearner training job: bad allocation",
+    "final_model_missing": true,
+    "training_or_scientific_success_not_inferred": true
+  },
+  "remaining_retained_2k_evaluation_or_gallery_work": [],
+  "historical_missing_process_capture_is_not_recreated": true,
+  "source_process_ownership_reattested": false,
+  "source_training_convergence_certified": false,
+  "scientific_scope": "Diagnostic recognition of exact saved budget-exhausted model states, historical same-matrix calibration, reset per trial and complete2s windows. Neither independent holdout nor a certificate of successful cold training.",
+  "clock_causal_comparison_claimed": false,
+  "new_global_or_Cartesian_matrix_required": false,
+  "whole_plan_complete": false
+}
