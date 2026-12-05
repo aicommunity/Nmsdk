@@ -73,7 +73,7 @@ def main():
     need(Path(__file__).read_bytes().replace(b'\r\n', b'\n') == raw, 'published_controller_required')
     out = a.output.resolve()
     need(out.is_relative_to(CTL) and not out.exists(), 'fresh_controller_required')
-    out.mkdir()
+    out.mkdir(parents=True)
     state = dict(kind='axone_p6_after_build_admission_controller', schema_version=1,
                  root_commit=ROOT, producer_root=a.producer_root, finished=False, complete=False,
                  phase='waiting_for_natural_build_closure', main_p6_executed=False, training_performed=False)
