@@ -3,6 +3,8 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 #include <QSet>
+#include <QJsonDocument>
+#include <QCryptographicHash>
 #include <cmath>
 #include <stdexcept>
 
@@ -17,6 +19,24 @@ inline bool Hash(const QJsonValue& value){return value.isString() &&
     QRegularExpression("^[0-9a-f]{64}$").match(value.toString()).hasMatch();}
 inline bool Span(const QJsonValue& value){const auto n=Integer(value);return n==25 || n==50 || n==100 || n==200 || n==480;}
 inline bool Boolean(const QJsonValue& value){Need(value.isBool(),"P7_boolean_required");return value.toBool();}
+inline QString CorpusPath(const QJsonObject& corpus){
+    const auto span=Integer(corpus["span_ms"]);Need(Span(corpus["span_ms"]),"P7_parent_corpus_duration");
+    const auto path="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span"+QString::number(span)+"_f20000.json";
+    Need(corpus["parent_corpus_record"].toObject()["workspace_path"]==QJsonValue(path),"P7_parent_corpus_source_path");return path;
+}
+inline void ParentCorpus(QByteArray sourceRaw,const QJsonObject& corpus,const QJsonObject& nativeCorpus){
+    CorpusPath(corpus);sourceRaw.replace("\r\n","\n");const auto ref=corpus["parent_corpus_record"].toObject();
+    Need(ref.size()==3 && Integer(ref["bytes"],1048576)>0 && sourceRaw.size()==ref["bytes"].toInt() && Hash(ref["sha256"]) &&
+        QString::fromLatin1(QCryptographicHash::hash(sourceRaw,QCryptographicHash::Sha256).toHex())==ref["sha256"].toString(),"P7_parent_corpus_published_source_fingerprint");
+    QJsonParseError error;const auto document=QJsonDocument::fromJson(sourceRaw,&error);
+    Need(error.error==QJsonParseError::NoError && document.isObject(),"P7_parent_corpus_source_json");const auto source=document.object();
+    Need(source["kind"]==QJsonValue("axone_main_input_corpus") && Integer(source["schema_version"])==1 && source["nominal_span_ms"]==corpus["span_ms"] &&
+        Integer(source["frequency_hz"])==20000 && Integer(source["M"])==4 &&
+        corpus["kind"]==QJsonValue("axone_all_spans_robustness_source_corpus") && Integer(corpus["frequency_hz"])==20000 && Integer(corpus["M"])==4,
+        "P7_parent_corpus_source_domain");
+    Need(source==nativeCorpus && source["target"]==corpus["nominal_target_exact"] && source["historical_matrix"]==corpus["historical_matrix_exact"],
+        "P7_parent_corpus_full_native_contents");
+}
 struct TrainingProvenance {bool trained,accepted;QJsonValue native,analysis;};
 inline TrainingProvenance OriginalTraining(bool main,const QJsonObject& a,const QJsonObject& study,const QJsonObject& lock){
     const bool trained=Boolean(a[main?"source_training_complete":"training_complete"]),

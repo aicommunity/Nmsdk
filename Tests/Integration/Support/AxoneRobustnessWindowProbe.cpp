@@ -58,6 +58,16 @@ int main(int argc,char** argv){
             for(int i=0;i<count;++i){Make(root,span,unsigned(i)).Validate();++batchesChecked;}}
         Check("all_five_spans_every_complete_batch",batchesChecked>5);
         const auto f=Make(root,25);
+        QFile sourceCorpus(root.filePath(CorpusPath(f.corpus)));Need(sourceCorpus.open(QIODevice::ReadOnly),"source_corpus_fixture_missing");
+        auto sourceRaw=sourceCorpus.readAll();sourceRaw.replace("\r\n","\n");
+        ParentCorpus(sourceRaw,f.corpus,f.p6);Check("source_and_native_corpus_have_separate_fingerprints",true);
+        const auto formatted=QJsonDocument(f.p6).toJson(QJsonDocument::Compact);Need(formatted!=sourceRaw,"corpus_format_fixture_must_differ");
+        ParentCorpus(sourceRaw,f.corpus,QJsonDocument::fromJson(formatted).object());Check("reformatted_native_corpus_preserves_full_inputs",true);
+        bool rejected=false;auto changedCorpus=f.p6;changedCorpus["frequency_hz"]=40000;
+        try{ParentCorpus(sourceRaw,f.corpus,changedCorpus);}catch(const std::runtime_error&){rejected=true;}Check("full_corpus_change_rejected_even_with_same_patterns",rejected);
+        rejected=false;changedCorpus=f.p6;changedCorpus["schema_version"]=true;
+        try{ParentCorpus(sourceRaw,f.corpus,changedCorpus);}catch(const std::runtime_error&){rejected=true;}Check("native_boolean_not_equal_to_source_number",rejected);
+        rejected=false;try{ParentCorpus(sourceRaw+" ",f.corpus,f.p6);}catch(const std::runtime_error&){rejected=true;}Check("canonical_source_bytes_remain_exact",rejected);
         Reject("unbound_runtime_rejected",f,[](Fixture& x){x.c["runtime_execution_allowed"]=false;});
         Reject("promoted_source_kind_rejected",f,[](Fixture& x){x.c["kind"]="axone_robustness_batch_source_plan";});
         Reject("missing_parent_identity_rejected",f,[](Fixture& x){x.binding.remove("model_id");});

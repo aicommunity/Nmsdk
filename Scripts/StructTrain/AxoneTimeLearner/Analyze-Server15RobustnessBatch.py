@@ -162,6 +162,8 @@ def parent(data, binding, corpus, seal, codec):
     study = json.loads(parent_file(data, native['pointer'], binding['evaluation_native_study'], codec))
     raw_corpus = parent_file(data, native['pointer'], binding['evaluation_corpus'], codec)
     p6corpus = json.loads(raw_corpus)
+    from robustness_parent_corpus import registered
+    source_corpus_path = registered(source,declared,corpus,p6corpus)
     trained, accepted, training_manifest, training_analysis_manifest = training_provenance(family, analysis, study, locked)
     calibration = analysis['calibration']
     need(study['kind'] == ('axone_main_evaluation_observation' if family == 'P4' else 'axone_all_spans_local_m4_evaluation_observation') and
@@ -176,14 +178,14 @@ def parent(data, binding, corpus, seal, codec):
          archive['lineage']['run_id'] == binding['model_id'] and
          archive['lineage']['parent_training_manifest_sha256'] == training_manifest and
          archive['lineage']['parent_training_analysis_sha256'] == training_analysis_manifest and
-         h.sha(raw_corpus) == corpus['parent_corpus_record']['sha256'] and
          corpus['nominal_target_exact'] == p6corpus['target'] and
          corpus['historical_matrix_exact'] == p6corpus['historical_matrix'], 'frozen_P6_lineage_or_exact_corpus')
     # The accepted P6 reader already audited the full Train chain. Recheck its
     # sealed evidence and explicit hashes; no new Train/Cal/Test is performed.
     return locked, archive, {'native_pointer': native['pointer_path'], 'native': native['pointer'],
                              'analysis_pointer': analysis_path, 'analysis': pointer,
-                             'trained': trained, 'calibration_confirmed': calibration['confirmed']}
+                             'trained': trained, 'calibration_confirmed': calibration['confirmed'],
+                             'source_corpus_path':source_corpus_path}
 
 
 def initial_result():

@@ -92,8 +92,8 @@ protected:
         locked=Json(ParentFile(data,native,binding["pre_test_lock"].toObject()));
         p6Study=Json(ParentFile(data,native,binding["evaluation_native_study"].toObject()));
         const auto corpusRaw=ParentFile(data,native,binding["evaluation_corpus"].toObject());p6Corpus=Json(corpusRaw);
-        Need(evaluationAnalysis["native_manifest_sha256"]==native["manifest"].toObject()["sha256"] &&
-            Sha(corpusRaw)==corpus["parent_corpus_record"].toObject()["sha256"].toString(),"P7_parent_case_or_corpus_digest_changed");
+        Need(evaluationAnalysis["native_manifest_sha256"]==native["manifest"].toObject()["sha256"],"P7_parent_case_digest_changed");
+        NmsdkTests::AxoneRobustnessPlan::ParentCorpus(Read(root.filePath(NmsdkTests::AxoneRobustnessPlan::CorpusPath(corpus))),corpus,p6Corpus);
         NmsdkTests::AxoneRobustnessPlan::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus);
         // The entire declaration/parent check above creates no neural model.
         AxoneCanonicalStudy::SetUp();

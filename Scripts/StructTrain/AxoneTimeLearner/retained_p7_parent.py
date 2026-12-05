@@ -153,6 +153,8 @@ def admitted_outcome(row,context,p7corpus):
     need(p7corpus['span_ms']==100 and p7corpus['frequency_hz']==20000 and p7corpus['parent_corpus_record']==expected and
         p7corpus['nominal_target_exact']==context['corpus']['target']and
         p7corpus['historical_matrix_exact']==context['corpus']['historical_matrix'],'exact_P7_corpus')
+    from robustness_parent_corpus import validate
+    validate(c.member(c.SDKS/c.TAIL[:8],source['workspace_path']).read_bytes(),p7corpus,context['corpus'])
 
 def admit(data,declaration,p7corpus,output_adapter,codec):
     """Full actual admission; no file creation or model execution."""
