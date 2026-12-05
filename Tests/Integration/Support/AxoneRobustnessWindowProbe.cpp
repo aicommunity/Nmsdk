@@ -1,0 +1,93 @@
+// Pure declaration checks only. These fixtures cannot supply actual parent files.
+#include "AxoneRobustnessWindowPlan.h"
+#include <QDir>
+#include <QFile>
+#include <QJsonDocument>
+#include <iostream>
+#ifdef Q_OS_WIN
+#include <Windows.h>
+#endif
+
+namespace {
+using namespace NmsdkTests::AxoneRobustnessPlan;
+QJsonArray checks;
+unsigned batchesChecked=0;
+void Check(const char* name,bool value){Need(value,name);checks.append(name);}
+QJsonObject Read(const QDir& root,const QString& path){QFile file(root.filePath(path));Need(file.open(QIODevice::ReadOnly),"probe_input_missing");
+    QJsonParseError error;const auto doc=QJsonDocument::fromJson(file.readAll(),&error);
+    Need(error.error==QJsonParseError::NoError && doc.isObject(),"probe_invalid_json");return doc.object();}
+struct Fixture {
+    QJsonObject c,binding,plan,partition,corpus,lock,analysis,archive,study,p6;
+    void Validate()const{Runtime(c,binding,plan,partition,corpus,lock,analysis,archive,study,p6);}
+};
+Fixture Make(const QDir& root,unsigned span,unsigned ordinal=0){
+    const QString base="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/";Fixture f;
+    f.plan=Read(root,base+"P7/all-spans-robustness-execution-source-v1/span"+QString::number(span)+"_f20000.json");
+    f.partition=Read(root,base+"P7/window-batch-source-v1/span"+QString::number(span)+"_f20000.json");
+    f.corpus=Read(root,f.plan["corpus_record"].toObject()["workspace_path"].toString());
+    f.p6=Read(root,base+"P6/main-inputs-v1/span"+QString::number(span)+"_f20000.json");
+    const auto batch=f.partition["batches"].toArray()[int(ordinal)].toObject();const QString id="metadata_fixture_span"+QString::number(span);
+    f.c={{"kind","axone_robustness_window_batch_configuration"},{"schema_version",1},{"runtime_execution_allowed",true},
+        {"id",id+"__"+batch["id"].toString()},{"model_id",id},{"batch_id",batch["id"]},
+        {"data_root","E:\\Nmsdk-AxoneTimeLearner-Data"},{"plan_record",f.partition["execution_plan_record"]},
+        {"corpus_record",f.plan["corpus_record"]},{"group_indices",batch["group_indices"]},{"samples",batch["samples"]},{"root_windows",batch["root_windows"]}};
+    f.binding={{"kind","axone_robustness_frozen_parent_binding"},{"schema_version",1},{"source_family","P5"},
+        {"model_id",id},{"span_ms",int(span)},{"classifier_accepted_before_test",false}};
+    const QJsonObject identity{{"tree_sha256",QString(64,'a')},{"receiver_sha256",QString(64,'b')}};
+    f.lock={{"identity",identity},{"threshold",1.},{"training_complete",false},{"calibration_complete",false},
+        {"classifier_accepted_before_test",false},{"diagnostic_evaluation",true}};
+    f.analysis={{"kind","axone_all_spans_local_m4_evaluation_analysis"},{"analysis_complete",true},{"native_execution_verified",true},
+        {"classification_evaluated",true},{"case_id",id},{"training_complete",false},
+        {"calibration",QJsonObject{{"confirmed",false},{"threshold",1.}}},{"classifier_accepted_before_test",false},
+        {"diagnostic_evaluation",true},{"native_manifest_sha256",QString(64,'d')},
+        {"parent_native_manifest_sha256",QString(64,'b')},{"parent_analysis_manifest_sha256",QString(64,'c')}};
+    f.study={{"kind","axone_all_spans_local_m4_evaluation_observation"},{"id",id},{"complete",true}};
+    f.archive={{"kind","axone_network_archive"},{"training_attested",false},{"dynamic_checkpoint",false},{"physical_identity",identity},
+        {"lineage",QJsonObject{{"run_id",id},{"parent_training_manifest_sha256",QString(64,'b')},{"parent_training_analysis_sha256",QString(64,'c')}}}};
+    return f;
+}
+template<class F> void Reject(const char* name,const Fixture& original,F change){
+    auto f=original;change(f);bool rejected=false;try{f.Validate();}catch(const std::runtime_error&){rejected=true;}Check(name,rejected);
+}
+}
+int main(int argc,char** argv){
+    try{
+        Need(argc==2,"metadata_probe_source_root_required");const QDir root(QString::fromLocal8Bit(argv[1]));
+        for(unsigned span:{25u,50u,100u,200u,480u}){
+            const auto first=Make(root,span);const auto count=first.partition["batches"].toArray().size();
+            for(int i=0;i<count;++i){Make(root,span,unsigned(i)).Validate();++batchesChecked;}}
+        Check("all_five_spans_every_complete_batch",batchesChecked>5);
+        const auto f=Make(root,25);
+        Reject("unbound_runtime_rejected",f,[](Fixture& x){x.c["runtime_execution_allowed"]=false;});
+        Reject("promoted_source_kind_rejected",f,[](Fixture& x){x.c["kind"]="axone_robustness_batch_source_plan";});
+        Reject("missing_parent_identity_rejected",f,[](Fixture& x){x.binding.remove("model_id");});
+        Reject("different_duration_rejected",f,[](Fixture& x){x.binding["span_ms"]=50;});
+        Reject("incomplete_P6_rejected",f,[](Fixture& x){x.analysis["analysis_complete"]=false;});
+        Reject("unverified_P6_native_rejected",f,[](Fixture& x){x.analysis["native_execution_verified"]=false;});
+        Reject("changed_threshold_rejected",f,[](Fixture& x){x.lock["threshold"]=.5;});
+        Reject("negative_training_not_promoted",f,[](Fixture& x){x.binding["classifier_accepted_before_test"]=true;});
+        Reject("changed_training_lineage_rejected",f,[](Fixture& x){auto y=x.archive["lineage"].toObject();y["parent_training_manifest_sha256"]=QString(64,'e');x.archive["lineage"]=y;});
+        Reject("different_P6_target_rejected",f,[](Fixture& x){auto t=x.p6["target"].toObject();auto a=t["isi_s"].toArray();a[1]=std::nextafter(a[1].toDouble(),1.);t["isi_s"]=a;x.p6["target"]=t;});
+        Reject("dropped_group_rejected",f,[](Fixture& x){auto a=x.c["group_indices"].toArray();a.removeLast();x.c["group_indices"]=a;});
+        Reject("reordered_group_rejected",f,[](Fixture& x){auto a=x.c["group_indices"].toArray();const QJsonValue first=a.at(0);a[0]=a[1];a[1]=first;x.c["group_indices"]=a;});
+        Reject("changed_absolute_clock_rejected",f,[](Fixture& x){auto groups=x.plan["groups"].toArray();auto g=groups[0].toObject();auto w=g["windows"].toArray();auto row=w[0].toObject();row["clock_origin_tick"]=1;w[0]=row;g["windows"]=w;groups[0]=g;x.plan["groups"]=groups;});
+        Reject("changed_parent_family_rejected",f,[](Fixture& x){x.binding["source_family"]="P4";});
+        Reject("unknown_corpus_pointer_rejected",f,[](Fixture& x){auto groups=x.plan["groups"].toArray();auto g=groups[0].toObject();auto w=g["windows"].toArray();auto row=w[0].toObject();row["source_isi_pointer"]="/unknown/0";w[0]=row;g["windows"]=w;groups[0]=g;x.plan["groups"]=groups;});
+        auto main=f;main.binding["source_family"]="P4";main.analysis["kind"]="axone_main_evaluation_analysis";
+        main.analysis.remove("training_complete");main.analysis["source_training_complete"]=false;main.study["kind"]="axone_main_evaluation_observation";
+        main.Validate();Check("P4_specific_parent_schema_supported",true);
+        bool nativeRejected=false,analysisRejected=false;
+        try{PointerStatus(QJsonObject{{"role","native"},{"complete",true}},true);}catch(const std::runtime_error&){nativeRejected=true;}
+        try{PointerStatus(QJsonObject{{"role","analysis"},{"analysis_complete",false}},false);}catch(const std::runtime_error&){analysisRejected=true;}
+        Check("uncaptured_native_pointer_rejected",nativeRejected);Check("unfinished_analysis_pointer_rejected",analysisRejected);
+        Check("metadata_checks_do_not_supply_runtime_files",!QFile::exists(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/index.json")));
+        QString loadedQt;
+#ifdef Q_OS_WIN
+        wchar_t module[32768];const auto n=GetModuleFileNameW(GetModuleHandleW(L"Qt5Core.dll"),module,32768);
+        Need(n>0 && n<32768,"metadata_probe_qt_module_not_captured");loadedQt=QString::fromWCharArray(module,int(n));
+#endif
+        std::cout<<QJsonDocument(QJsonObject{{"kind","axone_robustness_window_metadata_probe"},{"checks",checks},{"loaded_qt_core",loadedQt},
+            {"checks_passed",checks.size()},{"actual_source_batches_checked",int(batchesChecked)},
+            {"metadata_fixtures_only",true},{"neuron_models_created",0},{"native_window_tests_executed",0}}).toJson(QJsonDocument::Compact).constData()<<'\n';return 0;
+    }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+}

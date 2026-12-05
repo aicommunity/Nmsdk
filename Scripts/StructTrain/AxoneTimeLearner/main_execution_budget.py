@@ -33,6 +33,14 @@ def evaluation_resource_limits(basis):
 
 
 def guarded_selection(recipe,condition,selected_id):
+    if recipe.get('kind') == 'axone_robustness_window_control_contract':
+        from .robustness_window_control import condition_valid
+        condition_valid(recipe, condition, selected_id)
+        return
+    if recipe.get('kind') == 'axone_robustness_window_batch_contract':
+        from .robustness_native_contract import condition_valid
+        condition_valid(recipe, condition, selected_id)
+        return
     scopes={'axone_main_training_contract':('axone_main_training_configuration','P4Main/AxoneMainStudy.TrainAndExportDeclaredCondition/'),
             'axone_main_evaluation_contract':('axone_main_evaluation_configuration','P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/'),
             'axone_all_spans_local_m4_evaluation_contract':('axone_all_spans_local_m4_evaluation_condition',

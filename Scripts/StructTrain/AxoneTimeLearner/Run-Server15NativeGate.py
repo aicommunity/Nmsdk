@@ -16,6 +16,7 @@ import traceback
 
 OBSERVATION_COUNTS = {
     "axone_main_physical_recovery_contract": 10,
+    'axone_robustness_window_control_contract': 11,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
@@ -88,6 +89,9 @@ OBSERVATION_COUNTS = {
     "axone_threshold_calibration_contract": 63,
 }
 
+P7_KIND = 'axone_robustness_window_batch_contract'
+P7_CONTROL_KIND = 'axone_robustness_window_control_contract'
+
 
 def require(condition: bool, reason: str) -> None:
     if not condition:
@@ -140,6 +144,12 @@ def compiler_record(cache: Path, file_record) -> tuple[dict, dict]:
 
 
 def declared_tests(recipe: dict, cpp: str, partition: str) -> list[str]:
+    if recipe.get('kind') == P7_CONTROL_KIND:
+        from Scripts.StructTrain.AxoneTimeLearner.robustness_window_control import declared_tests as control_tests
+        return control_tests(recipe, partition)
+    if recipe.get('kind') == P7_KIND:
+        from Scripts.StructTrain.AxoneTimeLearner.robustness_native_contract import declared_tests as p7_tests
+        return p7_tests(recipe, partition)
     if recipe.get("kind") in OBSERVATION_COUNTS:
         require(recipe.get("schema_version") == 1 and partition == "all", "invalid_observation_contract")
         tests = recipe["expected_test_ids"]
@@ -237,7 +247,9 @@ def run(args) -> dict:
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
-        if recipe.get("kind") in OBSERVATION_COUNTS:
+        require(getattr(args, 'p7_primary_claim', None) is None or recipe.get('kind') == P7_KIND,
+                'P7_claim_requires_P7_recipe')
+        if recipe.get("kind") in OBSERVATION_COUNTS or recipe.get('kind') == P7_KIND:
             for record in recipe["source_records"]:
                 declared = (source / record["workspace_path"]).resolve(strict=True)
                 require(declared.is_relative_to(source), "declared_source_outside_sdk")
@@ -257,6 +269,7 @@ def run(args) -> dict:
             require(args.case_id in expected, "selected_case_not_in_declared_partition")
             expected = [args.case_id]
         main_condition = None
+        p7_parent_admission = None
         study_limits = None
         condition_path = getattr(args, 'main_condition', None)
         phase_path=getattr(args,'main_canonical_phase',None)
@@ -264,8 +277,14 @@ def run(args) -> dict:
                 'main_canonical_phase_requires_main_training_v3')
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
                 'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract',
-                'axone_conduction_operating_envelope_runtime_contract') or condition_path is not None,
+                'axone_conduction_operating_envelope_runtime_contract',P7_KIND,P7_CONTROL_KIND) or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
+        if recipe.get('kind') == P7_KIND:
+            from Scripts.StructTrain.AxoneTimeLearner.robustness_native_contract import execution_scope
+            execution_scope(recipe, getattr(args, 'native_group_ticket', None))
+        if recipe.get('kind') == P7_CONTROL_KIND:
+            from Scripts.StructTrain.AxoneTimeLearner.robustness_window_control import execution_scope as control_scope
+            control_scope(recipe, args.case_id, getattr(args, 'native_group_ticket', None))
         require(recipe.get('kind')!='axone_conduction_operating_envelope_runtime_contract' or
                 getattr(args,'native_group_ticket',None) is not None,'conduction_runtime_requires_owned_native_group')
         if condition_path is not None:
@@ -314,6 +333,27 @@ def run(args) -> dict:
                 transfer_seal=transfer.h.load('arbor_transfer_native_admission_archive',source/
                     'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
                 transfer.recheck(source,source,args.expected_root_commit,data,main_condition,transfer_seal)
+            if recipe.get('kind') == P7_KIND:
+                from Scripts.StructTrain.AxoneTimeLearner import robustness_native_contract as p7_contract
+                p7_seal = p7_contract.h.load('P7_gate_parent_archive', source/
+                    'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+                p7_parent_admission = p7_contract.recheck(source, data, recipe, main_condition, args.case_id, p7_seal)
+                from Scripts.StructTrain.AxoneTimeLearner import robustness_primary_claim as p7_claim
+                claimed = getattr(args, 'p7_primary_claim', None)
+                require(claimed is not None, 'P7_permanent_primary_claim_required')
+                expected_claim = p7_claim.existing(p7_claim.REGISTRY, main_condition,
+                    p7_claim.from_source(source, main_condition), args.expected_root_commit, output.name)
+                require(claimed.resolve(strict=True) == expected_claim, 'P7_wrong_primary_claim_path')
+                external_inputs.append(dict(name='P7_primary_claim', path=str(expected_claim), **capacity_record(expected_claim)))
+                external_inputs = p7_contract.merge_external_inputs(external_inputs, p7_parent_admission['external_data_inputs'])
+                write_new(output/'P7-parent-admission-before.json', p7_parent_admission)
+            if recipe.get('kind') == P7_CONTROL_KIND:
+                from Scripts.StructTrain.AxoneTimeLearner import robustness_window_control as p7_control
+                p7_seal = p7_control.b.h.load('P7_control_parent_archive', source/
+                    'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+                p7_parent_admission = p7_control.recheck(source, data, recipe, main_condition, args.case_id, p7_seal)
+                external_inputs = p7_control.native.merge_external_inputs(external_inputs, p7_parent_admission['external_data_inputs'])
+                write_new(output/'P7-parent-admission-before.json', p7_parent_admission)
             write_new(output/'main-condition.json', main_condition)
         if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
                                   'axone_all_spans_local_m4_span_training_contract'):
@@ -452,6 +492,13 @@ def run(args) -> dict:
                             for r in recipe['source_records']), 'local_group_verifier_not_declared')
                 require(phase_path is None, 'local_group_cannot_borrow_canonical_training_phase')
                 group_arguments.update(main_condition=condition_path)
+            elif main_condition is not None and recipe.get('kind') == P7_CONTROL_KIND:
+                from Scripts.StructTrain.AxoneTimeLearner.robustness_window_control import admit_group
+            elif main_condition is not None and recipe.get('kind') == P7_KIND:
+                from Scripts.StructTrain.AxoneTimeLearner.robustness_group_admission import admit as admit_group
+                require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/robustness_group_admission.py'
+                            for r in recipe['source_records']), 'P7_group_verifier_not_declared')
+                group_arguments.update(main_condition=condition_path)
             else:
                 require(main_condition is None and recipe.get('protocol_id')=='P5-local-m4-observer-control-v3',
                         'native_group_protocol_not_admitted')
@@ -488,6 +535,11 @@ def run(args) -> dict:
             bundle_after = bundled.verify(bundle, expected_rows=bundle_rows)
             require(bundle_after == bundle_before, 'native_input_bundle_changed_during_execution')
             write_new(output/'input-bundle-after.json', bundle_after)
+        if p7_parent_admission is not None:
+            p7_check = p7_control.recheck if recipe.get('kind') == P7_CONTROL_KIND else p7_contract.recheck
+            p7_after = p7_check(source, data, recipe, main_condition, args.case_id, p7_seal)
+            require(p7_after == p7_parent_admission, 'P7_parent_changed_during_execution')
+            write_new(output/'P7-parent-admission-after.json', p7_after)
         after = inventory(runtime)
         write_new(output / "runtime-files-after.json", after)
         require(after == before and source_closure(source) == closure, "native_runtime_or_source_changed")
@@ -523,6 +575,7 @@ def main() -> int:
     parser.add_argument("--wall-seconds", type=int, default=1800)
     parser.add_argument("--memory-bytes", type=int, default=2 * 1024**3)
     parser.add_argument("--main-condition", type=Path, help="Exact declared runnable main condition with external inputs and output guard.")
+    parser.add_argument('--p7-primary-claim', type=Path, help='Permanent claim for this exact frozen-parent P7 batch and Native attempt.')
     parser.add_argument('--main-canonical-phase',type=Path,help='Sealed sixty-case canonical phase required for heterogeneous main AX training.')
     parser.add_argument("--capacity-reservation", type=Path, help="Immutable active disk-quantity reservation for the selected main case.")
     parser.add_argument("--study-capacity-reservation", type=Path, help="Immutable disk-quantity reservation for a declared P5 span batch or cold construction gate.")
