@@ -1,0 +1,336 @@
+{
+  "kind": "axone_ten_retained_main_p6_numeric_audit_acceptance",
+  "complete": true,
+  "unit_tests_passed": 10,
+  "conditions": 10,
+  "actual_windows": 2283,
+  "actual_samples": 68492283,
+  "missing_windows": 547,
+  "numeric_identity_audits_complete": true,
+  "models_executed": false,
+  "new_training": false,
+  "new_calibration": false,
+  "native_execution_verified": false,
+  "complete_test_attested": false,
+  "classification_attested": false,
+  "original_failure_preserved": true,
+  "original_runtime_provenance_status_unchanged": true,
+  "remaining_scientific_dispatch_authorized": false,
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "actual_windows": 229,
+      "actual_samples": 6870229,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 54,
+      "first_missing": {
+        "id": "test212",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_211"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 270.20519890007563,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-000-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "8f2172532a3508348e1032d42bb07c347a6de90bd11bb55e0dfcf70b47b53e7c"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-000-01\\result.json",
+        "bytes": 467178,
+        "sha256": "e756a2cda323beb52eaccfbdbb53cd6331faa3cc17af89caffe6de0b579d94f1"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "actual_windows": 233,
+      "actual_samples": 6990233,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 50,
+      "first_missing": {
+        "id": "test216",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_215"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 388.68330280005466,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-001-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "c9c0914775bf7f3865faec34a615f9fc920ebac18f14805bd4bad398c6c6ace2"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-001-01\\result.json",
+        "bytes": 474688,
+        "sha256": "f571d955ed2fc66ffc835b695be3eb549215f241249c20663ed47bf95231ed39"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "actual_windows": 230,
+      "actual_samples": 6900230,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 53,
+      "first_missing": {
+        "id": "test213",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_212"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 387.342070799903,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-002-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "b81caa57bcffb1feef6fe96947f8e6c623c7f9173b061f10f14b9a1311511e96"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-002-01\\result.json",
+        "bytes": 469054,
+        "sha256": "aa626b5e3ac958a91f4717cfa932a21a37d91ec4692d267bfdc0efd29dabe6d3"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "actual_windows": 230,
+      "actual_samples": 6900230,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 53,
+      "first_missing": {
+        "id": "test213",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_212"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 384.7645951999584,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-003-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "d46408bba56f19276ca0a6cb51c435cf9da78acf5920d0937546812698ab54f0"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-003-01\\result.json",
+        "bytes": 469056,
+        "sha256": "1e1024847095fa8298730778fd38a4d7211b48f83cb297446cb14d86fe88000e"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "actual_windows": 225,
+      "actual_samples": 6750225,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 58,
+      "first_missing": {
+        "id": "test208",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_207"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 366.0329384000506,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-004-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "560d94e2695668fc56e9d0f004aa64920fb71da1b38816277d064b0a2c436cce"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-004-01\\result.json",
+        "bytes": 459670,
+        "sha256": "b25335aa04f6f4941087cb61a6716d4bf7a4daaa9162e106e00892d9b3b8202a"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "actual_windows": 223,
+      "actual_samples": 6690223,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 60,
+      "first_missing": {
+        "id": "test206",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_205"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 264.42718290002085,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-005-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "15af2b54b5d9fce6dc9ba70b2e61829e7de6433ffd6a8b9ba3d621f94ca97f29"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-005-01\\result.json",
+        "bytes": 455918,
+        "sha256": "e10f45f4cf8cc8bf724ba55fe2080675530caf01c486b257862aa495d4bfe792"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "actual_windows": 229,
+      "actual_samples": 6870229,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 54,
+      "first_missing": {
+        "id": "test212",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_211"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 269.3774358999217,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-006-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "00c1a8d835e26afd2b8196293dab97b28ce5907b2e91ec0670e838f12653347c"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-006-01\\result.json",
+        "bytes": 467181,
+        "sha256": "1d293e989811f5b4495f93908325d0a35c17ff481baba428cd883fb1876d9da0"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "actual_windows": 228,
+      "actual_samples": 6840228,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 55,
+      "first_missing": {
+        "id": "test211",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_210"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 264.48826510005165,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-007-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "936d72141f0c15812cd4dbc0a5e01429742e965fee33a6e92a3b9fbc44bd771c"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-007-01\\result.json",
+        "bytes": 465300,
+        "sha256": "480dff2a92d461f3fa1f9612142452dff79e13b5561cc1131475de546fb163d9"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "actual_windows": 228,
+      "actual_samples": 6840228,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 55,
+      "first_missing": {
+        "id": "test211",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_210"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 267.0109569000779,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-008-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "1775d690b98891b5328b557a5c4bca2773c0f918c71d43515e17f0edc45f4425"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-008-01\\result.json",
+        "bytes": 465302,
+        "sha256": "29dbaaa6c16e7492f8715f34fe13a4a0e9b79c1f2d68b24ab63fcad860187345"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "actual_windows": 228,
+      "actual_samples": 6840228,
+      "calibration_state": "NoMeasuredGap",
+      "calibration_confirmed": false,
+      "missing_windows": 55,
+      "first_missing": {
+        "id": "test211",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span100_test_foil_210"
+      },
+      "last_missing": {
+        "id": "target-replay",
+        "phase": "cold_target_replay",
+        "corpus_id": "matrix_0"
+      },
+      "original_native_execution": "timeout",
+      "original_runtime_provenance": "not_captured",
+      "closed_reader_wall_seconds": 191.56974479998462,
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-009-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "2adf88825f8b540eaa4be11f47f0eeb3d9e056d125c37f36fa234154bd0547b7"
+      },
+      "full_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-009-01\\result.json",
+        "bytes": 465302,
+        "sha256": "696ceef84e65ebf506997a0d2464b429ddd3b31338ed081d8b1957d9ee53fb3d"
+      }
+    }
+  ],
+  "owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\remaining-main-partial-225-owner-01\\result.json",
+    "bytes": 14682,
+    "sha256": "c088da9d06475373dbc2b122f597c09459cfaaa3e9b092ee28bd3e58a1956d8c"
+  }
+}

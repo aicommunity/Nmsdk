@@ -1,0 +1,324 @@
+{
+  "kind": "axone_retained_p6_post_cal_models_audit",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "native_cold_import_verified": false,
+  "original_unknown_runtime_preserved": true,
+  "dynamic_checkpoint": false,
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "archive_raw_sha256": "79d1feb6c08eb09312e8bcbf6be9663c405e3e06918afc759c2da66ceed52a8e",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "4fd1425f5f5a05bfa860b75aa4a48a948228283aac68d89d3dd23ab2c3db1099",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-000-01\\result.json",
+        "bytes": 467178,
+        "sha256": "e756a2cda323beb52eaccfbdbb53cd6331faa3cc17af89caffe6de0b579d94f1"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-000-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "47dbd62972e535913caf360a7c6c411469ecfb30414c26c051a8525bddb0a64c"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-000-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "8f2172532a3508348e1032d42bb07c347a6de90bd11bb55e0dfcf70b47b53e7c"
+      },
+      "missing_windows": 54
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "archive_raw_sha256": "07837ae25bc2891227d8e92a2edadaaca1d909b279bf5c6bc6547f51e0e94cae",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "4a581e4ff302c6a0d2be46f11ddf22623b17d7de4fc1062e16000d7e58d993e1",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-001-01\\result.json",
+        "bytes": 474688,
+        "sha256": "f571d955ed2fc66ffc835b695be3eb549215f241249c20663ed47bf95231ed39"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-001-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "87dfebe70ddb6eee4f391acd0a986ba2295158b35633f95643eff76fb102438f"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-001-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "c9c0914775bf7f3865faec34a615f9fc920ebac18f14805bd4bad398c6c6ace2"
+      },
+      "missing_windows": 50
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "archive_raw_sha256": "67763d0e04541831adcbf246f5b6d1cc5a573e6e870706c3a25e192f5b6ed402",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "0fca7655651f2bd1be7184450615fa88ee8b4007104c8dc0fe0e3e735aa9b067",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-002-01\\result.json",
+        "bytes": 469054,
+        "sha256": "aa626b5e3ac958a91f4717cfa932a21a37d91ec4692d267bfdc0efd29dabe6d3"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-002-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "5441939687ea4db4c53e18fcd9b92f11fc5ab5ba18fe256d9b11a441605e77c6"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-002-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "b81caa57bcffb1feef6fe96947f8e6c623c7f9173b061f10f14b9a1311511e96"
+      },
+      "missing_windows": 53
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "archive_raw_sha256": "5361b8204b0799a924b4aa277dd2a26e6b0ea8eda9b6212653bc7faaece23230",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "db5d040ffd869f8beb561bc9af9128866141b7fbdab53b6c56087e8040aea657",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-003-01\\result.json",
+        "bytes": 469056,
+        "sha256": "1e1024847095fa8298730778fd38a4d7211b48f83cb297446cb14d86fe88000e"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-003-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "902224082d876c8a37f55590e02bd6f9cc5b61dc84693d1e268fd85ff14833b7"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-003-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "d46408bba56f19276ca0a6cb51c435cf9da78acf5920d0937546812698ab54f0"
+      },
+      "missing_windows": 53
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "archive_raw_sha256": "f4c012f43a05ba40596ebacbf6c639c12547b35c12f545d8cb9153893321dfb7",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "205a8bbb8033f2b274735bb79c2db191d8595cf6f69af93336b7db375467e412",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-004-01\\result.json",
+        "bytes": 459670,
+        "sha256": "b25335aa04f6f4941087cb61a6716d4bf7a4daaa9162e106e00892d9b3b8202a"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-004-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "3709a621f2f7cc714e553aa96e75c386209a64fb108b4e522dce3fe7ecd21eb6"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-004-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "560d94e2695668fc56e9d0f004aa64920fb71da1b38816277d064b0a2c436cce"
+      },
+      "missing_windows": 58
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "archive_raw_sha256": "24cf1e758a78dac1a6c6a78e0b8051580344c158669818e632a46ab13292a119",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "961b4ec79ee11e7ed7b84d3918bcedf6b004444fe2478653a9f5e9c7e67e5c8d",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-005-01\\result.json",
+        "bytes": 455918,
+        "sha256": "e10f45f4cf8cc8bf724ba55fe2080675530caf01c486b257862aa495d4bfe792"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-005-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "0fa9d9c57d941ac5271a94cf6d0a16ea1e70982f3425a5e37785bd7280c30272"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-005-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "15af2b54b5d9fce6dc9ba70b2e61829e7de6433ffd6a8b9ba3d621f94ca97f29"
+      },
+      "missing_windows": 60
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "archive_raw_sha256": "f2cf1dfde8980e439e4f99d2c196a148f5a8a131cd775e531cbccc479cd599d5",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "1dbec566f4d5febbd8ecada818d157b7f4af928a1341fb60b86db36191586090",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-006-01\\result.json",
+        "bytes": 467181,
+        "sha256": "1d293e989811f5b4495f93908325d0a35c17ff481baba428cd883fb1876d9da0"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-006-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "83b0473f5a3886be43145bc95fa8dbbb022e00ef2d48be86977665f610a66821"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-006-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "00c1a8d835e26afd2b8196293dab97b28ce5907b2e91ec0670e838f12653347c"
+      },
+      "missing_windows": 54
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "archive_raw_sha256": "6b7f85479a36ba87074eeb412e637e182ce36295cb4e7c2867faceef519d21b9",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "0beb2a27047d0501656fa16da8944c11952763f40a5a909a09d1a91247b3babb",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-007-01\\result.json",
+        "bytes": 465300,
+        "sha256": "480dff2a92d461f3fa1f9612142452dff79e13b5561cc1131475de546fb163d9"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-007-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "79dbace9d9b930bce319736730cc1f99571693f2eb72a4567eb068c7259c39fc"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-007-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "936d72141f0c15812cd4dbc0a5e01429742e965fee33a6e92a3b9fbc44bd771c"
+      },
+      "missing_windows": 55
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "archive_raw_sha256": "122224f76fa16d9c2b561e70b73694db7ce7900748b6a1bb13e12ce5a585f725",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "b1475c0e670b6423b0d32a7dda221bbc35a95fb00f18a08baea148ebce0ab5bc",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-008-01\\result.json",
+        "bytes": 465302,
+        "sha256": "29dbaaa6c16e7492f8715f34fe13a4a0e9b79c1f2d68b24ab63fcad860187345"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-008-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "cc7ebeae0a45885634d799a77bdf78a1114ac51cd5503cd154c3c8c1f0310f62"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-008-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "1775d690b98891b5328b557a5c4bca2773c0f918c71d43515e17f0edc45f4425"
+      },
+      "missing_windows": 55
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "archive_raw_sha256": "97c0edb6a5d22329607e4625d3cfb90ad76ae05654c7895a5e9773715aa28602",
+      "physical_identity_sha256": "5865d85d9f5b19b7110f463e4c1d0052e301c91507c3c064419b881da721fd71",
+      "archive_checks": {
+        "sha256": "c6f1ba05abd07371575730178a747f69fa9a190e44938daf72c255f383753e2c",
+        "typed_graph_sha256": "8bc38985421519c98012f02f3d612dd538c08c223e6555539763fe75c1e356f6",
+        "nodes": 178,
+        "class_images": 39,
+        "matches_final_training_nodes": true,
+        "training_attested": false,
+        "dynamic_checkpoint": false,
+        "boundary_binding_replay_scope": "native cold import; Python checks retained full nodes and declared bindings"
+      },
+      "partial_analysis": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-009-01\\result.json",
+        "bytes": 465302,
+        "sha256": "696ceef84e65ebf506997a0d2464b429ddd3b31338ed081d8b1957d9ee53fb3d"
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-009-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "a7ea9b2f5ae8e0930f053bf71f0147c0c5e2181535a8be4af269ed36486c00d5"
+      },
+      "partial_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-009-01\\pointer.archive.json",
+        "bytes": 795,
+        "sha256": "2adf88825f8b540eaa4be11f47f0eeb3d9e056d125c37f36fa234154bd0547b7"
+      },
+      "missing_windows": 55
+    }
+  ],
+  "conditions": 10,
+  "mutation_checks_passed": 1,
+  "scope": "Full archive schema, graph nodes, classes, source and bindings equal retained post-Cal physical snapshots; native import still required"
+}
