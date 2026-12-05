@@ -1,0 +1,624 @@
+{
+  "kind": "axone_p4_h14_h15_completed_reader_summary",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "scope": "Summary of completed native/controller and independently audited sealed reader results; no repeated full payload audit",
+  "native_conditions": 20,
+  "independent_reader_conditions": 20,
+  "exact_conditions": 20,
+  "train_presentations": 280,
+  "original_training_repeated": false,
+  "new_models_executed_by_summary": false,
+  "groups": [
+    {
+      "ordinal": 14,
+      "native_controller": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\registered-p4-192-h14-native-01\\controller\\result.json",
+        "bytes": 1133,
+        "sha256": "fcf3eda6ffff96acc9b247a7c6923ca0985ae8176d6749030132eff1ab87fa6e"
+      },
+      "reader_controller": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\registered-p4-193-h14-readers-01\\controller\\result.json",
+        "bytes": 5176,
+        "sha256": "741aadcb39c4e118882a9f07b5e4df0e10efeb7b11fd50ce321c44a4da1f4f45"
+      },
+      "native_group_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-native-11b4de07-h14-01\\result.json",
+        "bytes": 16554,
+        "sha256": "0ee3771a2440b7e1941a86466d575af2ec871a73eee3b5998c6ccfeccfdf54ac"
+      },
+      "native_group_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-native-11b4de07-h14-01\\pointer.archive.json",
+        "bytes": 796,
+        "sha256": "b657d0a7193c644f5e6abd0dafc03050d75802ddf418a45534889f062311e434"
+      },
+      "native_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-c472825d-17c1-45f3-ba88-f89cbb1f53d9",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409014993626128",
+          "exit_filetime": "134409032013790549",
+          "kernel_time_100ns": "2040781250",
+          "user_time_100ns": "1038750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1702.0725037999218
+      },
+      "last_reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4593b969-e1c5-4730-a3ae-8f6d98f7fcbc",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409049797794186",
+          "exit_filetime": "134409051462212435",
+          "kernel_time_100ns": "69531250",
+          "user_time_100ns": "56875000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 166.50622530002147
+      },
+      "cases": [
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s00_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-159-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "1558346b2e4883a229b535c86e1a03014c19debdf8a1e1adc47aa3164e7c2960",
+            "manifest_sha256": "79ec1de4c671953846db9b8d6b6ad861220424c34e0393ae7d1a6fc0c762acf4"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-159-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "d260db5f61b0142cef4744d74b729c453f180a85356f37f72c03103f9a152272",
+            "manifest_sha256": "1d3588528f5298d21dc7471aeec65899ee4e984b57dc333b65d02292d094791a"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-159-01-analysis-01\\result.json",
+            "bytes": 38287,
+            "sha256": "693b7ea54a80b0832b4e0a017d3a84da1b181344015e25e1b5408dac9c9f8569"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s01_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-160-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "cf081582276170f6a9d665984fb7a75e8848bf6ae7b5172191cdc857731c9c5d",
+            "manifest_sha256": "364e1e7f761f2eaf79d56b192f4f30e968c59270042efea5b221bda7cec3e8a9"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-160-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "60384dcb4cb22d0a3f280d4cbc8c127bc444b998dcdb2cec711864c1bc582672",
+            "manifest_sha256": "f97aab92b3e11b6d2da8e5da595496e6359cee23eb24d8c02498aaa8ec086f8a"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-160-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "12e5e3f3e67c1ab6197db24c2dc5ebbddfe23ed85d7406ebb3fc32b88e8dd59c"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s02_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-161-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "7c59333efb90b6faa98c5dc3e9e149445166aa3a72f115252b0389a974856207",
+            "manifest_sha256": "3cd67f55fc9671658430e3fc5e9c4d33b42278e270571d9495f26211fa74e34d"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-161-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "de981852be8b4e17c6181a9dfb5850616708ea4248569fa0a78c491c612030fd",
+            "manifest_sha256": "80c482bdce71b80ce50e291703b456cb75a7fde39a56c3f486b0eaab30952973"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-161-01-analysis-01\\result.json",
+            "bytes": 38270,
+            "sha256": "d042147f71033cc31ca394f7470f352f7f802ca15b74bc58b74809d5db050dcf"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s03_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-162-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "37b2b22b6f2134ef6ebff6a4e940572d446fc4122b0c90618d81af22dab71bac",
+            "manifest_sha256": "acd49d3bfa0d8a46439c6ce33db80664fe3ced8034ea3e2700bc5d28561165e3"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-162-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "bf3cec54f38df46db736185c2b7b1edd12ed34b34a9f07f3e274724f591e2c5f",
+            "manifest_sha256": "ad7bd5f348b4afbe1e5766b37f1c0892a9fb2af22a97c3b569725c46bd580151"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-162-01-analysis-01\\result.json",
+            "bytes": 38280,
+            "sha256": "9560011248426c7ac57a4f50014f05decb7866d7758bf8ab54aee33b6a12e95c"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s04_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-163-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "70c81ec6a1b4f685e022d3f443f3b2b2d496755e73a41181e6f2c5c59dc8bf0f",
+            "manifest_sha256": "7e165123a791ed21747e9db878170f6fa04f5bdd3bd92bcf982ecd2015d8f8b2"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-163-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "17e223285d030164a6fb15951fcd638296cce5ff8442bad0318299086b443a2c",
+            "manifest_sha256": "e99256370bf12e5572794678f7ffcca0cac9c457bd0e2e9808f6e5e53be48cb0"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-163-01-analysis-01\\result.json",
+            "bytes": 38270,
+            "sha256": "473031c9956b38a39476c2e381f06531ecfbfb0c239244b49f533258508a6e3d"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-164-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "198b152402a775a1f45e7c7270a8015c06a881da950932e3931a839aee74a118",
+            "manifest_sha256": "e2ccacfb71138706abd484c329611ac2e64a3111a77a7c34c866468b3602c15e"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-164-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "fb1b4a9ed97fa65d16f16cd56d1b4f8eebeaeae24f45638aed4972def0a0fa33",
+            "manifest_sha256": "14f04545c4c0f07e1415fdb9e4946fc4e080e6a3a6f9cb07bca681c8f9789903"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-164-01-analysis-01\\result.json",
+            "bytes": 38284,
+            "sha256": "368d21e7f1a40f9835f69330f3af7e0eedbcfe32d2662fb642d696a91ef519f3"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s06_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-165-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "0e96f4776cdfdcd9bb912c485bfc060af41a4c2fcdc426615c02867adea17482",
+            "manifest_sha256": "60202bee690be661f48f3a9bf2a7a1c8b75d9d4d60104923f33718477a0beedc"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-165-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "469ef7da0c99cf7ee9027ba781acbd748335dd8d143471e21982fc6c819236f0",
+            "manifest_sha256": "a49a818a0f1ffc4e509cfd44a121b3755e0ed35c7aef2eb279445ece70ee972f"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-165-01-analysis-01\\result.json",
+            "bytes": 38287,
+            "sha256": "89ec48ff7f78bb9616c426eb9199ca65fd001ab6f9a2a9d7adff33848323667d"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-166-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "e88355e39d15d7467dc3295fbacac2d81a1fd24427d1b34d6456144e6dec74d7",
+            "manifest_sha256": "4e23dae1f8775e4b3f7566e742baafe867d4977e121ce91fa1bf413dcf87a9d6"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-166-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "a6840b6b6d86d449c24a94e31292a5dc54c726a711604e3fa87ff75c7f7d1742",
+            "manifest_sha256": "09b0da84069206ab18058d2153b95da222f2649bb2004888d496238734524c8e"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-166-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "13e32dff57a5df1d3c65715945d2e7651170fcc10a8f712db4867bbb5035c3fd"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s08_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-167-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "35d94f9a07a626a479d0a811fb0efd42362149bc367c5416f8cc1d68f34c297b",
+            "manifest_sha256": "b6adfabd9933703fdbe40a4ba2fad4ef8b8ba5caca50155523327737ef0a3e39"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-167-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "210d84277270719849cb1f0a6a59628ec44f024b9621afb3657e5caa74ca0a43",
+            "manifest_sha256": "90ba562aac29088df784166d5cf1852c4fef379697a4862a1a58a943cb12462a"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-167-01-analysis-01\\result.json",
+            "bytes": 38282,
+            "sha256": "a729d1f76926d011a5024e4176cade98f9ba272c5852ef07a620ccab28f7c6e2"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_ns_hetero_s09_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-168-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "882701830056137808fddf2a7ec09380bd5f2a1fecf6967abe15e68df3096a6e",
+            "manifest_sha256": "3f2ee150f619de9d9fafcfe350d1ae9c6e65671dfe5ac5155b1cd02ff1b56233"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-168-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "da604ab0fc1cc99608e4634112af90a770d7a11d82bb0401c4fc7d27bae1036f",
+            "manifest_sha256": "8a637d1c237d3b48c34ce4e63c75b703c5ea22af9b2005036132f703809c7032"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-168-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "c9dbf62a787cfd77f4a17407553ac38d930dc5cfc16d2c71b066ce92ea9f3cd6"
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 15,
+      "native_controller": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\registered-p4-192-h15-native-01\\controller\\result.json",
+        "bytes": 1132,
+        "sha256": "82da98d893428df79223fecd892724bbf87243e9bbb92398a89b8165e07f0a72"
+      },
+      "reader_controller": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\p4-remaining-193-15-readers-01\\controller\\result.json",
+        "bytes": 5176,
+        "sha256": "e325f779b0e5e9239463c3e717e5ec4e0850edd1b8f6405140f6625c6cdd9131"
+      },
+      "native_group_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-native-11b4de07-h15-01\\result.json",
+        "bytes": 16555,
+        "sha256": "86e05c9df1c6f97cb7144cb15512d0068587820bd1b5364f901a7005ad43b02f"
+      },
+      "native_group_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-native-11b4de07-h15-01\\pointer.archive.json",
+        "bytes": 796,
+        "sha256": "844de59259bfe1a8624932f9b2a24dd70c9fd6dd468f2fcf9fbadd0bda147b5e"
+      },
+      "native_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a923e063-7f55-4bee-a4d0-588de9bcc7b4",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409035837210905",
+          "exit_filetime": "134409054053957509",
+          "kernel_time_100ns": "2073750000",
+          "user_time_100ns": "1107031250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1821.705613499973
+      },
+      "last_reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-5a94c94e-2a08-455c-aeba-0f95ccb37151",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409067457950921",
+          "exit_filetime": "134409069094758815",
+          "kernel_time_100ns": "68593750",
+          "user_time_100ns": "57500000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 163.73356820002664
+      },
+      "cases": [
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-172-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "912a7433032b3141a61840084e7053abecf5943704f36c0b2cef48e37635c79b",
+            "manifest_sha256": "125042fd2c368ee27cc2ca5fd4c759ed6948b59115c976b06c582bbbbef00cad"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-172-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "326ad092270dcaef27555629dd0c48178d466dd601fbb88e3a4595d7866fe9cb",
+            "manifest_sha256": "998d4235195993b3a48879b2f6f2761d25ed502e214946d0fd15ad9b91ac43a6"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-172-01-analysis-01\\result.json",
+            "bytes": 38287,
+            "sha256": "76f7f7862d68f8a6324eb3bda926918af0a66fdce4e08f450b3e908651a6de17"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s01_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-173-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "d59c8ff3b25b9489ceb9adedae538a94499332b7c6f293542849cdfa8dadea04",
+            "manifest_sha256": "8291f2166d789fe1a41fa0d2aec78753cead029fc203df9b3fbf9fb26c7d6d23"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-173-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "3858b272decea0fad242471419ff976c27300b1de2d904e23937d22646d4b161",
+            "manifest_sha256": "1257f0680e1952274b2971936aff8ffb9c229229ddc43f0617191e0e7c280d17"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-173-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "19121caa2000b51f0dc53a57bb03e5fdb6188158796169dd4568184024aba767"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s02_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-174-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "7052547c748944e73d9c5889c68495bb961da3b63c916d84bafe7a014999a121",
+            "manifest_sha256": "d929f4c16b47e921bc8057cb5b07519477d768112e688d6e7a9964dec346a9c2"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-174-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "7bb91b962ce5950df692fd0f5571e0010b91866b898ca30b9e88cc7ba086a420",
+            "manifest_sha256": "1a437cbb17852a0e3181a043004fc3fedaf7eb787a3924902d343f5a875f338a"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-174-01-analysis-01\\result.json",
+            "bytes": 38270,
+            "sha256": "ee91c589d5579b68dc40a49965f7e036f70d2155e058eb846dada371ae149854"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s03_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-175-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "54b1a6bd264543726d2ecfbf33bddeebe08ed8f4828721fa244c3ac37fb68a8a",
+            "manifest_sha256": "f5348990ef59778ff18be04431043fed12ddf7f444c38e04b8bb4066747f735b"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-175-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "7418c2f7b6318b14197990cd2bff43026899f51b7b136225e405ef4ed91b8d26",
+            "manifest_sha256": "0425ef6faaf4078902e1fd28a3a4385523b0d52efa26fefefba3923acdedd229"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-175-01-analysis-01\\result.json",
+            "bytes": 38280,
+            "sha256": "7b7a0651b76a52425afcd3c15727f704ea14f7bd7ca05ecf76ea024d3c927f90"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s04_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-176-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "14206293bc8ea22c9975ebebfa91dcd6a31d208b230fd4cb24569b33836eac89",
+            "manifest_sha256": "0302e3ec323fdb0c08d01b1323cf6804c656d44fb879a631abd149ca52142db9"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-176-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "b34d5d1819eea9e4a134952f6c49083d4cbd444b14a8f7ca76df114df53b608d",
+            "manifest_sha256": "11b0d79cedc4ae2ab14f58b3f733b1a0dba0457de1585b33d160b3ee52820039"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-176-01-analysis-01\\result.json",
+            "bytes": 38270,
+            "sha256": "3b2c748fb637cb0e61e604a59a532d48ff3fb4ac950b583d9af1d3d86a25f8be"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s05_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-177-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "6e2f782d5be871a01199acbea821fe8d8738e0c93cc1906c49078e81274b07b3",
+            "manifest_sha256": "fc58f898dab666da03ffce9e07d93ad19e716732eb9502a1e2f2ae7440d669db"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-177-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "65bc1c0e9684521192b02ba4f3a3b135ee5299e2617099d9005e761bb676d164",
+            "manifest_sha256": "650830650872244f2bcbe6ed74bba1ccbe2960e4e18044fdf22836699bb731c4"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-177-01-analysis-01\\result.json",
+            "bytes": 38284,
+            "sha256": "7c8827b45f080105e755443134a07c9981bb0000e7b209fea7624499ade4ab5f"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s06_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-178-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "ab73708402589064e18754c954cad80e3003e7fb70b42fbf26a0428376554b52",
+            "manifest_sha256": "10ea88f2d8cdb4c5139033791a259f3c73bf4dc576c23433d5fe9ef874710d2c"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-178-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "d8e9008820d6c178b013b8f6d2a96b166b9c81b07a3c7ba4853e046bb838cb2b",
+            "manifest_sha256": "3c74f119a9c7c414373e038a3566b2d8a2a217fdc87d1c73eb0401faa1719a19"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-178-01-analysis-01\\result.json",
+            "bytes": 38287,
+            "sha256": "8d760a2d6b695e8c5908bd8822bfd33d31cc19686ef989857c43e5c2bef44fb1"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s07_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-179-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "5829aa17569cf6d98ac5e6fef1454910948ffbed35437b106faf64baed1fffdb",
+            "manifest_sha256": "f434fb1dc10f3e4cfc6ca3a26c791a04e7269ea24ca42c34206965154e00d2f1"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-179-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "4cf8d9f345b40e908daf9513ac9ad14ce8c6c996727dc6ffb902f878980fad3a",
+            "manifest_sha256": "4700c8d14c6fa8f8cd3265fa84acf24f583dd55e57cdf9cdf5e7dc5f6541eac8"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-179-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "80018ce08f52367669d7f8a18e87ad6d3c9527d82d243d1c865439ae63b82463"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s08_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-180-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "d079d3b0ace6bae80e1884be83d27cadac36832fa34602bbac2732912b2b029e",
+            "manifest_sha256": "a3c3ac2338b203a8c018bccca9f4cc1cfd5882d558a6ffd470529c303d6bde1b"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-180-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "d8551e04e905d0257c914a960a83d777e9a4e9960bf218c659cae9b131be41fb",
+            "manifest_sha256": "88434644e305302125a0c66a871327ada40b3cd9e3cf6407c89f3c1f21bde3ec"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-180-01-analysis-01\\result.json",
+            "bytes": 38282,
+            "sha256": "5cce91b60eaa2b4e75004da6aa3132303213a7435fd281b9755bdf895428c041"
+          }
+        },
+        {
+          "case_id": "axone_span200_c1000pf_rs_hetero_s09_b2048",
+          "training_complete": true,
+          "training_state": "Exact",
+          "presentations": 14,
+          "native_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-181-01\\pointer.archive.json",
+            "bytes": 1032,
+            "sha256": "b0bb42a52801449abc485d4f2d7c7ce2497ef826ce2d44260121c60864c60afb",
+            "manifest_sha256": "439714e77d6b8dd14afb847eca76217d9de5955f7c86037b54e43118ba4b0a77"
+          },
+          "analysis_pointer": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-11b4de07-181-01-analysis-01\\pointer.archive.json",
+            "bytes": 801,
+            "sha256": "2fd122f95168d43da5c3756872d5f6b40a51d82a3e1200a4cd332c26cd3ba48a",
+            "manifest_sha256": "76c9e64de2e8a98f169c0e6414d1b233447f57d010ad97d52e33fcaa1c42eb81"
+          },
+          "analysis_result": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\am-11b4de07-181-01-analysis-01\\result.json",
+            "bytes": 38268,
+            "sha256": "628711b54c0e02c8accbf88492fcebdfbc3336140c3bc05970c38dabbfffe2c9"
+          }
+        }
+      ]
+    }
+  ]
+}
