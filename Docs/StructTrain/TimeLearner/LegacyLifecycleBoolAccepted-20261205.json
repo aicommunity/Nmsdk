@@ -1,0 +1,467 @@
+{
+  "kind": "timelearner_scoped_legacy_lifecycle_bool_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T10:56:01.563881+00:00",
+  "defect": "LEGACY-LIFECYCLE-BOOL-001",
+  "accepted": true,
+  "scope": [
+    "Classic/Branch legacy BuildStructure failure",
+    "Classic/Branch legacy per-input resistance-bounds failure",
+    "Classic/Branch legacy ResetToUntrained failure",
+    "Classic/Branch legacy Dataset synchronization failure",
+    "Legal Build recovery and first positive generator observation",
+    "Healthy Ns/Rs nonzero waveform preservation",
+    "Existing Native reset-to-physical-rest for both topologies,2/4 inputs,2000/20000Hz"
+  ],
+  "production_library_root": "fb617d0056336836965cb9b95131810ffe6399ac",
+  "production_pulse": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+  "compiled_fixture_root": "37b1241632608834e8afc6d8c876e237c9be5b4f",
+  "compiled_fixture_blob": "4a88adeae2f4476c090cffb740057c7ebabcdb9c",
+  "native_result": {
+    "documents": {
+      "native-result.json": {
+        "assertion_status": "passed",
+        "execution": "completed",
+        "inventory": {
+          "assertion_status": "passed",
+          "expected": 20,
+          "failed_test_ids": [],
+          "observed": 20,
+          "sha256": "5450f1d273748c657b348b6c66f2a65378da736d2bf8e1a8f9df60c5dd05afba"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "terminal.json": {
+        "affected_existing_reset_cases": 8,
+        "all_scoped_contracts_passed": true,
+        "assertion_status": "passed",
+        "execution": "completed",
+        "failed_test_ids": [],
+        "native_closure": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/native-closure.json",
+          "sha256": "7b97ca1a08130035e2c0e605d055d1b272420b2f5591f218e8c865d417a7ab7e",
+          "size": 1213
+        },
+        "native_gate": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/native-result.json",
+          "sha256": "7c555d7934e251446ed1ed5e01242a9affa7226c2e7eae2adef4c7ac6585d9bf",
+          "size": 440
+        },
+        "new_lifecycle_cases": 12,
+        "new_scientific_Train": false,
+        "observed_tests": 20,
+        "operation_artifacts": [
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_structure_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_structure",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-build_structure.json",
+              "sha256": "9be5b3839a274a98f768043c40b5d0795d153ff124b2e47295ef1f3f6e7e66f1",
+              "size": 430
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_bounds_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_bounds",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-build_bounds.json",
+              "sha256": "c1f925fed05efb0d523ece3b546cc5c0a27dc140b159800fdc7be09c75e64d14",
+              "size": 424
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_untrained_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_untrained",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-reset_untrained.json",
+              "sha256": "4ef48720f812700ae3734369d5de36eaf6e75e62ac1c4daf9129da510524293f",
+              "size": 430
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_dataset_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_dataset",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-reset_dataset.json",
+              "sha256": "a77bb9fb6489878db8f5944602f9ade969ef7cfd528d21f3b213df62bc3af355",
+              "size": 426
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_structure_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_structure",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-build_structure.json",
+              "sha256": "9be5b3839a274a98f768043c40b5d0795d153ff124b2e47295ef1f3f6e7e66f1",
+              "size": 430
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_build_bounds_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "build_bounds",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-build_bounds.json",
+              "sha256": "c1f925fed05efb0d523ece3b546cc5c0a27dc140b159800fdc7be09c75e64d14",
+              "size": 424
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_untrained_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_untrained",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-reset_untrained.json",
+              "sha256": "4ef48720f812700ae3734369d5de36eaf6e75e62ac1c4daf9129da510524293f",
+              "size": 430
+            }
+          },
+          {
+            "data": {
+              "diagnostic": "legacy_lifecycle_reset_dataset_failed",
+              "has_certificate": false,
+              "invalid_model": true,
+              "lifecycle_return": true,
+              "operation": "reset_dataset",
+              "pulse_counter_unchanged": true,
+              "repaired_build_diagnostic_clear": true,
+              "repaired_declared_maximum_ticks": 3301,
+              "repaired_effective_dataset_delay_s": 1.55,
+              "repaired_observed_ticks": 21,
+              "repaired_pulse_counter": 2
+            },
+            "file": {
+              "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-candidate-native20-20261205-r3/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-reset_dataset.json",
+              "sha256": "a77bb9fb6489878db8f5944602f9ade969ef7cfd528d21f3b213df62bc3af355",
+              "size": 426
+            }
+          }
+        ],
+        "source_closure": {
+          "Bin": {
+            "head": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "recorded_gitlink": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "head": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+            "recorded_gitlink": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "status": ""
+          },
+          "root": {
+            "head": "fb617d0056336836965cb9b95131810ffe6399ac",
+            "status": ""
+          }
+        },
+        "source_runtime_not_updated": true,
+        "validity": "valid_native_legacy_lifecycle_and_affected_reset_result",
+        "whole_plan_complete": false
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\n"
+  },
+  "primary": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2751,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9e/9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7",
+      "schema_version": 1,
+      "sha256": "9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7"
+    },
+    "compressed_bytes": 18591876,
+    "execution": "completed",
+    "expanded_bytes": 24806960,
+    "members": 114,
+    "new_Native_calls": 0,
+    "new_scientific_Train": false,
+    "source_runtime_not_updated": true,
+    "validity": "closed_accepted_scoped_candidate_primary_archived_on_M40_4TB_and_restored"
+  },
+  "independent_reader": {
+    "documents": {
+      "terminal.json": {
+        "actual_JUnit_cases": 20,
+        "actual_failed_cases": 0,
+        "baseline_healthy_waveforms_identical": true,
+        "candidate_accepted": true,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 2751,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/9e/9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7",
+          "schema_version": 1,
+          "sha256": "9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7"
+        },
+        "control_Git": [
+          {
+            "bundle": "M40-legacy-lifecycle-bool-candidate-native20-20261205-r3.bundle",
+            "commit": "17f59c8ca7d363bf716fc890f393322f662c725f"
+          },
+          {
+            "bundle": "M40-legacy-lifecycle-bool-effective-delay-fixture-build-20261205-r1.bundle",
+            "commit": "77b6aed74593868514942cca60234ad6b042a92b"
+          },
+          {
+            "bundle": "M40-legacy-lifecycle-bool-full-SDK-20261205-r4.bundle",
+            "commit": "faae2845cd6841007daa7e78f2d159c40f1ec7b6"
+          },
+          {
+            "bundle": "producer.bundle",
+            "commit": "a5f43020172fffc32a401ba6893881e1367ed028"
+          }
+        ],
+        "execution": "completed",
+        "local_reader_kernel_not_substituted_for_M40": true,
+        "members_verified": 114,
+        "new_Native_calls": 0,
+        "new_scientific_Train": false,
+        "original_M40_kernel_observation_retained": true,
+        "original_regular_records_verified": 108,
+        "original_symbolic_alias_records_verified": 1,
+        "outer_controller_cgroup_attested": false,
+        "passed_cases": 20,
+        "primary_storage": "M40_4TB",
+        "validity": "independent_stdlib_JUnit_CSV_and_Git_accepted_scoped_candidate_verification",
+        "waveforms": [
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Rs-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Rs-healthy.csv",
+            "samples": 1000
+          }
+        ],
+        "whole_plan_complete": false
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\n"
+  },
+  "preceding_reader_finalizer_failure": {
+    "documents": {
+      "failure.json": {
+        "no_automatic_retry": true,
+        "reason": "ValueError('baseline_reader_control_Git')",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Worker4-legacy-lifecycle-bool-accepted-independent20-20261205-r1/worker.py\", line 55, in <module>\n    req(len(git)==3 and {v['commit']for v in git}==set(q['control_commits']),'baseline_reader_control_Git')\n  File \"/home/user/Nmsdk-experiments/requests/Worker4-legacy-lifecycle-bool-accepted-independent20-20261205-r1/worker.py\", line 12, in req\n    if not v:raise ValueError(r)\nValueError: baseline_reader_control_Git\n"
+      }
+    },
+    "state": "MainPID=0\nActiveState=failed\n"
+  },
+  "baseline": "LegacyLifecycleBoolCorrectedBaseline-20261205.json",
+  "preceding_candidates": [
+    "LegacyLifecycleBoolCandidateRejected-20261205.json",
+    "LegacyLifecycleBoolEffectiveDelay-20261205.json"
+  ],
+  "pulse_integration": {
+    "PulseLib": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+    "parents": [
+      "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "cb239c34268ab8b3b2b6c8c4c6a5d731926640dc"
+    ],
+    "accepted_production_cpp": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+    "feature": "cb239c34268ab8b3b2b6c8c4c6a5d731926640dc",
+    "reader": {
+      "actual_JUnit_cases": 20,
+      "actual_failed_cases": 0,
+      "baseline_healthy_waveforms_identical": true,
+      "candidate_accepted": true,
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2751,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/9e/9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7",
+        "schema_version": 1,
+        "sha256": "9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7"
+      },
+      "control_Git": [
+        {
+          "bundle": "M40-legacy-lifecycle-bool-candidate-native20-20261205-r3.bundle",
+          "commit": "17f59c8ca7d363bf716fc890f393322f662c725f"
+        },
+        {
+          "bundle": "M40-legacy-lifecycle-bool-effective-delay-fixture-build-20261205-r1.bundle",
+          "commit": "77b6aed74593868514942cca60234ad6b042a92b"
+        },
+        {
+          "bundle": "M40-legacy-lifecycle-bool-full-SDK-20261205-r4.bundle",
+          "commit": "faae2845cd6841007daa7e78f2d159c40f1ec7b6"
+        },
+        {
+          "bundle": "producer.bundle",
+          "commit": "a5f43020172fffc32a401ba6893881e1367ed028"
+        }
+      ],
+      "execution": "completed",
+      "local_reader_kernel_not_substituted_for_M40": true,
+      "members_verified": 114,
+      "new_Native_calls": 0,
+      "new_scientific_Train": false,
+      "original_M40_kernel_observation_retained": true,
+      "original_regular_records_verified": 108,
+      "original_symbolic_alias_records_verified": 1,
+      "outer_controller_cgroup_attested": false,
+      "passed_cases": 20,
+      "primary_storage": "M40_4TB",
+      "validity": "independent_stdlib_JUnit_CSV_and_Git_accepted_scoped_candidate_verification",
+      "waveforms": [
+        {
+          "max_abs_difference": 0.0,
+          "maximum": 0.027091985332261537,
+          "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Ns-healthy.csv",
+          "samples": 1000
+        },
+        {
+          "max_abs_difference": 0.0,
+          "maximum": 0.027091985332261537,
+          "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Rs-healthy.csv",
+          "samples": 1000
+        },
+        {
+          "max_abs_difference": 0.0,
+          "maximum": 0.027091985332261537,
+          "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Ns-healthy.csv",
+          "samples": 1000
+        },
+        {
+          "max_abs_difference": 0.0,
+          "maximum": 0.027091985332261537,
+          "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Rs-healthy.csv",
+          "samples": 1000
+        }
+      ],
+      "whole_plan_complete": false
+    },
+    "published_refs": "70198e9f477c8ca178d2d496da3ba71e240f6556\trefs/heads/dendr_timelearner\n70198e9f477c8ca178d2d496da3ba71e240f6556\trefs/heads/develop"
+  },
+  "mathematical_goal_changed": false,
+  "new_scientific_Train": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "limitations": [
+    "Scoped20 native cases do not prove every public/connected property combination.",
+    "All4 healthy waveforms are identical before/after and identical to pre-fix primary digests; this is preservation, not Ns/Rs sensitivity evidence.",
+    "Original native cgroup closure is attested; auxiliary outer Python controllers retain separate administrative PID/unit evidence, not an invented containment attestation.",
+    "Recovery counter2 observed at21 ticks is an event observation; effective1.55s gap is not a measured first-onset delay."
+  ]
+}

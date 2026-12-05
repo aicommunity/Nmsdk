@@ -48,7 +48,7 @@
   "requirement": "Build/Calculate/Reset return true; semantic configuration and training failures remain explicit typed diagnostics, never Exact or a successful scientific result.",
   "new_mathematical_goal": false,
   "previous_finite_AL_acceptance_reopened": false,
-  "status": "first_candidate_rejected; corrected_explicit_invalidation_and_failure_latch_pending",
+  "status": "accepted_scoped20_and_independently_archived",
   "scope": [
     "Classic and Branch legacy BuildStructure failure",
     "Classic and Branch legacy resistance-bounds failure",
@@ -93,7 +93,7 @@
     "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/6",
     "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/7"
   ],
-  "candidate_native_acceptance": false,
+  "candidate_native_acceptance": true,
   "candidate_rejection": "LegacyLifecycleBoolCandidateRejected-20261205.json",
   "baseline_scope_qualification": "Initial4 Build cases did not guarantee hook entry. Corrected fixture fb617d explicitly invalidates Ready; all8 expected old fault cases were reproduced and4 healthy replays passed;68 archived members independently checked on Elder.",
   "candidate_job": "M40-legacy-lifecycle-bool-full-SDK-20261205-r4",
@@ -105,5 +105,7 @@
     "schema_version": 1,
     "sha256": "ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62"
   },
-  "corrected_baseline_independent_read": "Elder-legacy-lifecycle-bool-baseline-independent12-20261205-r3"
+  "corrected_baseline_independent_read": "Elder-legacy-lifecycle-bool-baseline-independent12-20261205-r3",
+  "acceptance": "LegacyLifecycleBoolAccepted-20261205.json",
+  "pulse_merge": "70198e9f477c8ca178d2d496da3ba71e240f6556"
 }

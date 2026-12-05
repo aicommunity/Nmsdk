@@ -248,5 +248,84 @@
   "acceptance": false,
   "scientific_Train": false,
   "baseline_fixture_limitation": "The first baseline fault set includes4 Build cases whose equal assignment may skip invalidation. Do not treat those4 as demonstrated hook entry; rerun the corrected fixture against unchanged accepted production libraries.",
-  "next_check": "Explicit invalidation and first-failure latch; fresh frozen SDK20-case gate and corrected12-case old-library negative baseline."
+  "next_check": "Explicit invalidation and first-failure latch; fresh frozen SDK20-case gate and corrected12-case old-library negative baseline.",
+  "primary_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 2729,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/31/3116de48c59aa6232b9137719f6ca009f9b346bb985ffeebe6ca1e11afacc61b",
+    "schema_version": 1,
+    "sha256": "3116de48c59aa6232b9137719f6ca009f9b346bb985ffeebe6ca1e11afacc61b"
+  },
+  "independent_reader": {
+    "documents": {
+      "terminal.json": {
+        "actual_JUnit_cases": 20,
+        "actual_rejected_cases": 8,
+        "candidate_accepted": false,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 2729,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/31/3116de48c59aa6232b9137719f6ca009f9b346bb985ffeebe6ca1e11afacc61b",
+          "schema_version": 1,
+          "sha256": "3116de48c59aa6232b9137719f6ca009f9b346bb985ffeebe6ca1e11afacc61b"
+        },
+        "control_Git": [
+          {
+            "bundle": "M40-legacy-lifecycle-bool-candidate-native20-20261205-r1.bundle",
+            "commit": "5a472ac726f456cd6cafb80e2638992edc3a8711"
+          },
+          {
+            "bundle": "M40-legacy-lifecycle-bool-full-SDK-20261205-r3.bundle",
+            "commit": "5b50aee621527b92d219f68a90a39f9acb359268"
+          },
+          {
+            "bundle": "producer.bundle",
+            "commit": "47e6f1b62ceeaf5e00f96312ce32ffc827a8b6ea"
+          }
+        ],
+        "execution": "completed",
+        "healthy_cases": 12,
+        "local_reader_kernel_not_substituted_for_M40": true,
+        "members_verified": 98,
+        "new_Native_calls": 0,
+        "new_scientific_Train": false,
+        "original_M40_kernel_observation_retained": true,
+        "original_regular_records_verified": 93,
+        "original_symbolic_alias_records_verified": 1,
+        "outer_controller_cgroup_attested": false,
+        "primary_storage": "M40_4TB",
+        "validity": "independent_stdlib_JUnit_CSV_and_Git_rejected_candidate_verification",
+        "waveforms": [
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Rs-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Rs-healthy.csv",
+            "samples": 1000
+          }
+        ],
+        "whole_plan_complete": false
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\n"
+  }
 }

@@ -1,0 +1,178 @@
+{
+  "kind": "timelearner_corrected_legacy_lifecycle_negative_baseline",
+  "schema_version": 1,
+  "production_pulse": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+  "accepted_core_tree_identical_to": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+  "fixture_root": "fb617d0056336836965cb9b95131810ffe6399ac",
+  "fixture_blob": "accec841dd39add07e42d746c0ccdda7e0b18c4b",
+  "explicit_Build_invalidation": true,
+  "observed_tests": 12,
+  "expected_negative_cases": 8,
+  "healthy_cases": 4,
+  "baseline": {
+    "actual_failed_test_ids": [
+      "LegacyLifecycleReturn.BranchBuildBoundsFailureIsTyped",
+      "LegacyLifecycleReturn.BranchBuildStructureFailureIsTyped",
+      "LegacyLifecycleReturn.BranchResetDatasetFailureIsTyped",
+      "LegacyLifecycleReturn.BranchResetUntrainedFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicBuildBoundsFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicBuildStructureFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicResetDatasetFailureIsTyped",
+      "LegacyLifecycleReturn.ClassicResetUntrainedFailureIsTyped"
+    ],
+    "all_healthy_controls_passed": true,
+    "baseline_demonstrated": true,
+    "compiled_fixture_Git": {
+      "blob": "accec841dd39add07e42d746c0ccdda7e0b18c4b",
+      "commit": "fb617d0056336836965cb9b95131810ffe6399ac",
+      "path": "Tests/Integration/Libraries/Test_PulseLib_LegacyLifecycleReturn.cpp",
+      "repository": "https://github.com/aicommunity/Nmsdk.git",
+      "sha256": "e73fa401e94ecb0f90eff487629ac0ca5784c31a575b255cf6edbcf35d789bb3"
+    },
+    "execution": "completed",
+    "expected_old_failure_count": 8,
+    "native_assertion_status": "failed",
+    "native_gate": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-legacy-lifecycle-bool-baseline-native12-20261205-r2/native-result.json",
+      "sha256": "a3e0bf8755b25d4230d11cdb1da7804db3896047e65bf04bc7ad38cc7f1fde1d",
+      "size": 970
+    },
+    "new_Train": false,
+    "observed_test_count": 12,
+    "production_library_source_closure": {
+      "Bin": {
+        "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+        "status": ""
+      }
+    },
+    "scientific_verdict": null,
+    "source_runtime_not_updated": true,
+    "validity": "valid_native_legacy_lifecycle_baseline_observation"
+  },
+  "primary": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2196,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/dd/ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62",
+      "schema_version": 1,
+      "sha256": "ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62"
+    },
+    "compressed_bytes": 83724,
+    "execution": "completed",
+    "expanded_bytes": 2884386,
+    "members": 68,
+    "new_Native_calls": 0,
+    "new_scientific_Train": false,
+    "source_runtime_not_updated": true,
+    "validity": "closed_baseline_primary_archived_on_M40_4TB_and_restored"
+  },
+  "independent_reader": {
+    "documents": {
+      "terminal.json": {
+        "actual_JUnit_cases": 12,
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 2196,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/dd/ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62",
+          "schema_version": 1,
+          "sha256": "ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62"
+        },
+        "control_Git": [
+          {
+            "bundle": "M40-legacy-lifecycle-bool-baseline-fixture-build-20261205-r2.bundle",
+            "commit": "0b4ccc1e1b1e9b6c76ca9361127a83310b4e446d"
+          },
+          {
+            "bundle": "M40-legacy-lifecycle-bool-baseline-native12-20261205-r2.bundle",
+            "commit": "1fda38d9f83d5e2d6cee253f84bc229b45d62e8a"
+          },
+          {
+            "bundle": "producer.bundle",
+            "commit": "cba20cd30b4aa6a772ce814bf3f1d152454196b9"
+          }
+        ],
+        "execution": "completed",
+        "expected_negative_cases": 8,
+        "healthy_cases": 4,
+        "local_Elder_kernel_not_substituted_for_M40": true,
+        "members_verified": 68,
+        "new_Native_calls": 0,
+        "new_scientific_Train": false,
+        "original_M40_kernel_observation_retained": true,
+        "original_regular_records_verified": 63,
+        "original_symbolic_alias_records_verified": 1,
+        "outer_controller_cgroup_attested": false,
+        "primary_storage": "M40_4TB",
+        "validity": "independent_stdlib_JUnit_CSV_and_Git_baseline_verification",
+        "waveforms": [
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Branch-Rs-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Ns-healthy.csv",
+            "samples": 1000
+          },
+          {
+            "max_abs_difference": 0.0,
+            "maximum": 0.027091985332261537,
+            "path": "native-output/gate/test-artifacts/artifact-5/legacy-lifecycle/Classic-Rs-healthy.csv",
+            "samples": 1000
+          }
+        ],
+        "whole_plan_complete": false
+      }
+    },
+    "state": "MainPID=0\nActiveState=inactive\n"
+  },
+  "old_reader_r2_failure": "stale native_output source path was retained in the reader request; member hashes passed before original-record join failed. Corrected reader r3 verified all68 members and all expected cases; no Native replay.",
+  "scientific_Train": false,
+  "whole_plan_complete": false
+}

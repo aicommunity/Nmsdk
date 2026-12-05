@@ -117,8 +117,9 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
  f.core.environment->Reset();
  auto repairedGenerator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(repairedGenerator);
  auto repairedDataset=f.owner->template GetComponentL<NDatasetMatrix>("DatasetMatrix",true);ASSERT_TRUE(repairedDataset);
- // The effective inter-sample gap has a native lower bound (currently1.55s).
- // A requested1ms Delay is not the effective start time of the next burst.
+ // Bound the observation by the effective inter-sample gap, not requested Delay.
+ // Observe the first positive counter; a later fixed endpoint can miss it when
+ // legacy burst control has reset the counter. This is not a first-onset estimate.
  const double effectiveDelay=repairedDataset->Delay.GetData();
  ASSERT_TRUE(std::isfinite(effectiveDelay)&&effectiveDelay>=0.&&effectiveDelay<10.);
  const int recoveryTicks=static_cast<int>(std::ceil((effectiveDelay+.1)*2000.));
