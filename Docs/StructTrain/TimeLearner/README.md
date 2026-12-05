@@ -1,3 +1,7 @@
+> **План принят06.12.2026:** [итог этапов0–12 и границы](FinalPlanAccepted-20261206.ru.md),
+> [машинная квитанция89/89](FinalPlanAccepted-20261206.json).
+> Старые открытые статусы ниже относятся к своим датированным срезам.
+
 > **Текущий итоговый обзор06.12.2026:** [ведомость89 требований](FinalPlanRequirementLedger-20261206.ru.md),
 > [финальная научная матрица](FinalScientificMatrixCredit-20261205.ru.md) и
 > [выпущенные Classic/Branch DOCX v7](AlgorithmReportsV7Accepted-20261205.ru.md).
