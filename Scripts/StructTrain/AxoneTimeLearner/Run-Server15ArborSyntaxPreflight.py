@@ -1,4 +1,4 @@
-"""MSVC /Zs on two exact SDK files in a retained real Ninja context.
+"""MSVC /Zs on six exact SDK files in a retained real Ninja context.
 
 This emits no executable and makes no runtime or full-build admission claim.
 """

@@ -62,6 +62,14 @@ def main():
             PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/'+{'local_retention':'AxoneLocalTraining','local_sequence':'AxoneArborLocalSequence','managed_sequence':'AxoneArborManagedSequence'}[a.family]+'.cpp.obj',
                 'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
                 'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj'])
+        if a.family=='local_sequence':
+            settings['PreflightTargets']=[
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneLocalTraining.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronAxoneTimeLearner.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborManagedSequence.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborLocalSequence.cpp.obj',
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj']
         # A JSON settings file and PowerShell splatting preserve real named
         # parameters and the string array across the native command boundary.
         settings_path = a.output/'build-settings.json'
@@ -79,7 +87,7 @@ def main():
         actual = json.loads((evidence/'build-result.json').read_bytes())
         assert actual['completed'] and actual['error'] is None
         assert all(actual[k]==0 for k in ('configure_exit','build_exit','deployment_exit'))
-        assert len(actual['preflight_exits'])==3 and all(r['exit_code']==0 for r in actual['preflight_exits'])
+        assert len(actual['preflight_exits'])==len(settings['PreflightTargets']) and all(r['exit_code']==0 for r in actual['preflight_exits'])
         state.update(complete=True,full_sdk_compiled=True,phase='compiled_native_acceptance_pending')
     except Exception:
         state['error'] = traceback.format_exc()
