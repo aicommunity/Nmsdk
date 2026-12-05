@@ -1,4 +1,4 @@
-"""Run the exact admitted 33 provenance checks on a private 0af worker copy.
+"""Run the exact admitted 33 provenance checks on a private b80 worker copy.
 
 No Calculate, scientific matrix, Train, Cal or Test is authorized here.
 """
