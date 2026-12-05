@@ -76,6 +76,42 @@ int main(int argc,char** argv){
         auto main=f;main.binding["source_family"]="P4";main.analysis["kind"]="axone_main_evaluation_analysis";
         main.analysis.remove("training_complete");main.analysis["source_training_complete"]=false;main.study["kind"]="axone_main_evaluation_observation";
         main.Validate();Check("P4_specific_parent_schema_supported",true);
+        auto recovered=main;recovered.analysis["training_parent_provenance"]="physical_reconstruction_v1";
+        recovered.study["training_parent_provenance"]="physical_reconstruction_v1";
+        recovered.analysis["source_training_native_execution_verified"]=true;recovered.study["source_training_native_execution_verified"]=true;
+        recovered.lock["training_native_execution_verified"]=true;
+        for(const auto& key:{"original_training_native_manifest_sha256","original_training_analysis_manifest_sha256"}){
+            recovered.analysis[key]=QString(64,key==QString("original_training_native_manifest_sha256")?'b':'c');
+            recovered.study[key]=recovered.analysis[key];}
+        recovered.analysis["parent_native_manifest_sha256"]=QString(64,'e');
+        recovered.analysis["parent_analysis_manifest_sha256"]=QString(64,'f');
+        recovered.Validate();Check("reconstruction_keeps_original_training_lineage",true);
+        Reject("reconstruction_cannot_replace_original_train",recovered,[](Fixture& x){x.analysis["original_training_native_manifest_sha256"]=QString(64,'e');});
+        Reject("unknown_parent_provenance_rejected",main,[](Fixture& x){x.analysis["training_parent_provenance"]="unknown_v1";});
+        Reject("nonstring_parent_provenance_rejected",main,[](Fixture& x){x.analysis["training_parent_provenance"]=7;});
+        for(unsigned seed:{4u,5u}){
+            auto retained=recovered;const QString id="axone_span200_c25pf_ns_hetero_s0"+QString::number(seed)+"_b2048";
+            retained.analysis["case_id"]=id;retained.binding["model_id"]=id;retained.study["id"]=id;retained.c["model_id"]=id;
+            retained.c["id"]=id+"__"+retained.c["batch_id"].toString();
+            retained.analysis["training_parent_provenance"]="retained_training_payload_v1";
+            retained.study["training_parent_provenance"]="retained_training_payload_v1";
+            retained.analysis["source_training_native_execution_verified"]=false;retained.study["source_training_native_execution_verified"]=false;
+            retained.lock["training_native_execution_verified"]=false;
+            retained.analysis["diagnostic_due_to_parent_capture"]=true;retained.study["diagnostic_due_to_parent_capture"]=true;
+            retained.analysis["source_training_complete"]=true;retained.lock["training_complete"]=true;retained.lock["calibration_complete"]=true;
+            retained.analysis["calibration"]=QJsonObject{{"confirmed",true},{"threshold",1.}};
+            const QString native=seed==4?"8064c4f69662ea6f7f5f8e01d1e3752a4ff1b169df1a79733b939303548f204f":"bc0c3bdde5efefa9d9487b0b38180af5832ef958fae9b3e2dfb59ae9e100510b",
+                analysis=seed==4?"984d78317c452d18121436834ee94af69cbd7acd1a9554a268f2d750804283a7":"e6be30ec72494747af8d63b2d789b5d33678035cb88de708ff7fddc7cc5c494e";
+            retained.analysis["original_training_native_manifest_sha256"]=native;retained.study["original_training_native_manifest_sha256"]=native;
+            retained.analysis["original_training_analysis_manifest_sha256"]=analysis;retained.study["original_training_analysis_manifest_sha256"]=analysis;
+            auto lineage=retained.archive["lineage"].toObject();lineage["run_id"]=id;lineage["parent_training_manifest_sha256"]=native;
+            lineage["parent_training_analysis_sha256"]=analysis;retained.archive["lineage"]=lineage;
+            retained.Validate();Check(seed==4?"retained_seed4_remains_diagnostic":"retained_seed5_remains_diagnostic",true);
+            Reject("retained_diagnostic_cannot_be_promoted",retained,[](Fixture& x){x.lock["classifier_accepted_before_test"]=true;});
+            Reject("retained_capture_must_match_lock",retained,[](Fixture& x){x.lock["training_native_execution_verified"]=true;});
+            Reject("retained_capture_reason_required",retained,[](Fixture& x){x.study.remove("diagnostic_due_to_parent_capture");});
+            Reject("retained_exact_original_hash_required",retained,[](Fixture& x){x.analysis["original_training_native_manifest_sha256"]=QString(64,'e');x.study["original_training_native_manifest_sha256"]=QString(64,'e');});
+        }
         bool nativeRejected=false,analysisRejected=false;
         try{PointerStatus(QJsonObject{{"role","native"},{"complete",true}},true);}catch(const std::runtime_error&){nativeRejected=true;}
         try{PointerStatus(QJsonObject{{"role","analysis"},{"analysis_complete",false}},false);}catch(const std::runtime_error&){analysisRejected=true;}

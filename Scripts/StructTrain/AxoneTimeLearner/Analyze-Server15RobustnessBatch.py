@@ -98,6 +98,44 @@ def parent_file(data, pointer, record, codec):
     return codec.payload(path.parent, dict(record, path=path.name))
 
 
+def training_provenance(family, analysis, study, locked):
+    """Keep original Train lineage and capture limitations of a real P6 parent."""
+    main = family == 'P4'
+    trained = analysis['source_training_complete' if main else 'training_complete']
+    confirmed = analysis['calibration']['confirmed']
+    captured = analysis.get('source_training_native_execution_verified', True) if main else True
+    need(all(type(v) is bool for v in (trained, confirmed, captured)), 'parent_outcome_types')
+    kind = analysis.get('training_parent_provenance', 'direct_training_v1')
+    need(kind in ('direct_training_v1', 'physical_reconstruction_v1', 'retained_training_payload_v1') and
+         (main or kind == 'direct_training_v1'), 'known_training_provenance')
+    original = analysis.get('original_training_native_manifest_sha256', analysis['parent_native_manifest_sha256'])
+    original_analysis = analysis.get('original_training_analysis_manifest_sha256', analysis['parent_analysis_manifest_sha256'])
+    need(all(type(v) is str and len(v) == 64 and set(v) <= set('0123456789abcdef')
+             for v in (original, original_analysis)), 'original_training_manifest_hashes')
+    if main:
+        need(study.get('source_training_native_execution_verified', True) is captured and
+             locked.get('training_native_execution_verified', True) is captured and
+             study.get('training_parent_provenance', 'direct_training_v1') == kind,
+             'parent_capture_or_provenance_changed')
+    if kind == 'direct_training_v1':
+        need(captured and original == analysis['parent_native_manifest_sha256'] and
+             original_analysis == analysis['parent_analysis_manifest_sha256'], 'direct_training_lineage')
+    else:
+        need(study.get('original_training_native_manifest_sha256') == original and
+             study.get('original_training_analysis_manifest_sha256') == original_analysis,
+             'original_training_lineage_changed')
+        if kind == 'retained_training_payload_v1':
+            from Scripts.StructTrain.AxoneTimeLearner.main_retained_training_parent import CASES
+            case = analysis['case_id']
+            need(case in CASES and not captured and
+                 analysis.get('diagnostic_due_to_parent_capture') is True and
+                 study.get('diagnostic_due_to_parent_capture') is True and
+                 (original, original_analysis) == CASES[case][1:], 'finite_retained_parent_scope')
+        else:
+            need(captured, 'reconstructed_parent_capture_required')
+    return trained, trained and captured and confirmed, original, original_analysis
+
+
 def parent(data, binding, corpus, seal, codec):
     import all_span_local_evaluation as e
     family = binding['source_family']
@@ -124,10 +162,8 @@ def parent(data, binding, corpus, seal, codec):
     study = json.loads(parent_file(data, native['pointer'], binding['evaluation_native_study'], codec))
     raw_corpus = parent_file(data, native['pointer'], binding['evaluation_corpus'], codec)
     p6corpus = json.loads(raw_corpus)
-    trained = analysis['source_training_complete' if family == 'P4' else 'training_complete']
+    trained, accepted, training_manifest, training_analysis_manifest = training_provenance(family, analysis, study, locked)
     calibration = analysis['calibration']
-    need(type(trained) is bool and type(calibration['confirmed']) is bool, 'parent_outcome_types')
-    accepted = trained and calibration['confirmed']
     need(study['kind'] == ('axone_main_evaluation_observation' if family == 'P4' else 'axone_all_spans_local_m4_evaluation_observation') and
          study.get('complete') is True and study['id'] == binding['model_id'] and
          archive['kind'] == 'axone_network_archive' and archive['training_attested'] is False and
@@ -138,8 +174,8 @@ def parent(data, binding, corpus, seal, codec):
          binding['classifier_accepted_before_test'] is accepted and
          locked['threshold'] == calibration['threshold'] and
          archive['lineage']['run_id'] == binding['model_id'] and
-         archive['lineage']['parent_training_manifest_sha256'] == analysis['parent_native_manifest_sha256'] and
-         archive['lineage']['parent_training_analysis_sha256'] == analysis['parent_analysis_manifest_sha256'] and
+         archive['lineage']['parent_training_manifest_sha256'] == training_manifest and
+         archive['lineage']['parent_training_analysis_sha256'] == training_analysis_manifest and
          h.sha(raw_corpus) == corpus['parent_corpus_record']['sha256'] and
          corpus['nominal_target_exact'] == p6corpus['target'] and
          corpus['historical_matrix_exact'] == p6corpus['historical_matrix'], 'frozen_P6_lineage_or_exact_corpus')

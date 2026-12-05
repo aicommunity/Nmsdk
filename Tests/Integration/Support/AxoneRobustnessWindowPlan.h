@@ -17,6 +17,38 @@ inline bool Hash(const QJsonValue& value){return value.isString() &&
     QRegularExpression("^[0-9a-f]{64}$").match(value.toString()).hasMatch();}
 inline bool Span(const QJsonValue& value){const auto n=Integer(value);return n==25 || n==50 || n==100 || n==200 || n==480;}
 inline bool Boolean(const QJsonValue& value){Need(value.isBool(),"P7_boolean_required");return value.toBool();}
+struct TrainingProvenance {bool trained,accepted;QJsonValue native,analysis;};
+inline TrainingProvenance OriginalTraining(bool main,const QJsonObject& a,const QJsonObject& study,const QJsonObject& lock){
+    const bool trained=Boolean(a[main?"source_training_complete":"training_complete"]),
+        confirmed=Boolean(a["calibration"].toObject()["confirmed"]),
+        captured=main && a.contains("source_training_native_execution_verified")?Boolean(a["source_training_native_execution_verified"]):true;
+    const auto kind=a.value("training_parent_provenance").toString("direct_training_v1");
+    Need((!a.contains("training_parent_provenance") || a["training_parent_provenance"].isString()) &&
+        (!study.contains("training_parent_provenance") || study["training_parent_provenance"].isString()) &&
+        (kind=="direct_training_v1" || kind=="physical_reconstruction_v1" || kind=="retained_training_payload_v1") &&
+        (main || kind=="direct_training_v1"),"P7_known_training_provenance_required");
+    const auto native=a.contains("original_training_native_manifest_sha256")?a["original_training_native_manifest_sha256"]:a["parent_native_manifest_sha256"],
+        analysis=a.contains("original_training_analysis_manifest_sha256")?a["original_training_analysis_manifest_sha256"]:a["parent_analysis_manifest_sha256"];
+    Need(Hash(native) && Hash(analysis),"P7_original_training_hashes_required");
+    if(main)Need((study.contains("source_training_native_execution_verified")?Boolean(study["source_training_native_execution_verified"]):true)==captured &&
+        (lock.contains("training_native_execution_verified")?Boolean(lock["training_native_execution_verified"]):true)==captured &&
+        study.value("training_parent_provenance").toString("direct_training_v1")==kind,"P7_parent_capture_or_provenance_changed");
+    if(kind=="direct_training_v1")Need(captured && native==a["parent_native_manifest_sha256"] &&
+        analysis==a["parent_analysis_manifest_sha256"],"P7_direct_training_lineage_changed");
+    else{
+        Need(study["original_training_native_manifest_sha256"]==native && study["original_training_analysis_manifest_sha256"]==analysis,
+            "P7_original_training_lineage_changed");
+        if(kind=="retained_training_payload_v1"){
+            const auto id=a["case_id"].toString();const bool seed4=id=="axone_span200_c25pf_ns_hetero_s04_b2048";
+            Need((seed4 || id=="axone_span200_c25pf_ns_hetero_s05_b2048") && !captured &&
+                a["diagnostic_due_to_parent_capture"]==QJsonValue(true) && study["diagnostic_due_to_parent_capture"]==QJsonValue(true) &&
+                native==QJsonValue(seed4?"8064c4f69662ea6f7f5f8e01d1e3752a4ff1b169df1a79733b939303548f204f":"bc0c3bdde5efefa9d9487b0b38180af5832ef958fae9b3e2dfb59ae9e100510b") &&
+                analysis==QJsonValue(seed4?"984d78317c452d18121436834ee94af69cbd7acd1a9554a268f2d750804283a7":"e6be30ec72494747af8d63b2d789b5d33678035cb88de708ff7fddc7cc5c494e"),
+                "P7_finite_retained_parent_scope_required");
+        }else Need(captured,"P7_reconstructed_parent_capture_required");
+    }
+    return {trained,trained && captured && confirmed,native,analysis};
+}
 inline QJsonValue Resolve(QJsonValue root,const QString& pointer){
     Need(pointer.startsWith('/') && !pointer.contains('~'),"P7_corpus_pointer_invalid");
     for(const auto& token:pointer.mid(1).split('/')){
@@ -76,8 +108,8 @@ inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonO
         analysis["analysis_complete"]==QJsonValue(true) && analysis["native_execution_verified"]==QJsonValue(true) &&
         analysis["classification_evaluated"]==QJsonValue(true) && analysis["case_id"]==binding["model_id"] &&
         nativeStudy["complete"]==QJsonValue(true) && nativeStudy["id"]==binding["model_id"],"P7_real_completed_P6_required");
-    const bool trained=Boolean(analysis[main?"source_training_complete":"training_complete"]);
-    const auto calibration=analysis["calibration"].toObject();const bool confirmed=Boolean(calibration["confirmed"]),accepted=trained && confirmed;
+    const auto training=OriginalTraining(main,analysis,nativeStudy,lock);const bool trained=training.trained,accepted=training.accepted;
+    const auto calibration=analysis["calibration"].toObject();const bool confirmed=Boolean(calibration["confirmed"]);
     Need(Boolean(lock["training_complete"])==trained && Boolean(lock["calibration_complete"])==confirmed &&
         Boolean(lock["classifier_accepted_before_test"])==accepted && Boolean(lock["diagnostic_evaluation"])==!accepted &&
         Boolean(analysis["classifier_accepted_before_test"])==accepted && Boolean(analysis["diagnostic_evaluation"])==!accepted &&
@@ -90,8 +122,8 @@ inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonO
     const auto lineage=archive["lineage"].toObject();
     Need(Hash(analysis["native_manifest_sha256"]) && Hash(analysis["parent_native_manifest_sha256"]) &&
         Hash(analysis["parent_analysis_manifest_sha256"]) && lineage["run_id"]==binding["model_id"] &&
-        lineage["parent_training_manifest_sha256"]==analysis["parent_native_manifest_sha256"] &&
-        lineage["parent_training_analysis_sha256"]==analysis["parent_analysis_manifest_sha256"],"P7_training_lineage_changed");
+        lineage["parent_training_manifest_sha256"]==training.native &&
+        lineage["parent_training_analysis_sha256"]==training.analysis,"P7_training_lineage_changed");
     const auto selected=c["group_indices"].toArray(),groups=plan["groups"].toArray();
     Need(!selected.isEmpty() && c["group_indices"].isArray(),"P7_empty_batch");
     unsigned samples=0,windows=0;QSet<unsigned> seen;QSet<QString> windowIds;

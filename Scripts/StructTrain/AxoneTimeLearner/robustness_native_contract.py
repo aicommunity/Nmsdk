@@ -33,7 +33,7 @@ OWN = [h.SCRIPTS+name for name in (
     'robustness_window_reader.py', 'robustness_execution_plan.py', 'robustness_batches.py',
     'Analyze-Server15RobustnessBatch.py', 'Analyze-Server15CanonicalStudy.py',
     'Analyze-Server15LongStreamReadout.py', 'Run-Server15NativeGate.py',
-    'Seal-Server15Attempt.py', 'main_evaluation_lineage.py', 'all_span_local_evaluation.py',
+    'Seal-Server15Attempt.py', 'main_evaluation_lineage.py', 'main_retained_training_parent.py', 'all_span_local_evaluation.py',
     'main_execution_budget.py', 'native_input_bundle.py')]
 OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
         'Tests/Integration/Support/AxoneRobustnessWindow.inc',
