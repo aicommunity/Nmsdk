@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--consolidate-only',action='store_true');a=parser.parse_args();node=socket.gethostname().upper()
     p.need(os.name=='nt'and node in p.NODES,'group_actual_node');bundle=a.contract_directory.resolve(strict=True);index=q.read(bundle/'index.json')
     p.need(index['kind']=='axone_peer_main_dispatched_group_contract'and index['execution_node']==node and index['compiled_root_commit']==p.ROOT,'group_contract')
+    p.publication_valid(q.read(bundle/'publication.json'),index,q.record(bundle/'index.json'))
     source=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');sys.path[:0]=[str(source),str(source/'Scripts/StructTrain/AxoneTimeLearner')]
     git=Path(r'C:\Program Files\Git\cmd\git.exe')
     if node=='AQUA3060':git=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -66,13 +67,16 @@ def main():
     p.need(not local.exists()and not registry.exists()and not central.exists(),'group_no_native_retry')
     before=source_closure(source);p.need(before==context['runtime']['source_closure'],'group_exact_source')
     primary=sum(v['execution_limits']['maximum_primary_bytes']for _,v in values);runtime_bytes=sum(r['bytes']for r in context['files'].values())
-    p.need(shutil.disk_usage(Path('C:/')).free>=32*GIB+primary+10*runtime_bytes+128*MIB and shutil.disk_usage(data).free>=64*GIB+primary,'group_aggregate_disk')
+    minimum_local=max(32*GIB,max(v['execution_limits']['minimum_free_bytes']for _,v in values))
+    p.need(shutil.disk_usage(Path('C:/')).free>=minimum_local+primary+10*runtime_bytes+128*MIB and shutil.disk_usage(data).free>=64*GIB+primary,'group_aggregate_disk')
     for _,v in values:
         claim=q.reference(data,v['primary_claim']);p.need(not claim.with_suffix('.started.json').exists()and
             not(data/'NativeChecks'/v['attempt_id']).exists(),'group_never_started_primary')
     local.mkdir(parents=True);(local/'Runtime').mkdir();manifests={}
     for _,v in values:
-        path=local/(v['case_id']+'-runtime.json');write(path,q.copy_runtime(context,local/'Runtime'/v['case_id'],git));manifests[v['case_id']]=path
+        path=local/(v['case_id']+'-runtime.json');manifest=q.copy_runtime(context,local/'Runtime'/v['case_id'],git)
+        manifest['execution_node']=node
+        write(path,manifest);manifests[v['case_id']]=path
     state=dict(kind='axone_peer_main_group_execution',finished=False,complete=False,models_executed=None,group_ordinal=ordinal,
         compiled_root_commit=p.ROOT,execution_node=node,all_owned_worker_jobs_closed=False,local_staging_root=str(local),
         training_repeated=False,original_g00_repeated=False,local_staging_is_archive_authority=False)
@@ -80,7 +84,7 @@ def main():
     save();reservation=None;group=None;mapping=None
     try:
         reservation=GroupReservation.create(registry,CTL/'local-evaluation-admission-worker.lock',disk_capacity_bytes=128*MIB,memory_capacity_bytes=13*GIB,
-            coordinator_memory_bytes=512*MIB,minimum_free_memory_bytes=2*GIB,minimum_free_disk_bytes=32*GIB,maximum_workers=10,local_control_root=CTL)
+            coordinator_memory_bytes=512*MIB,minimum_free_memory_bytes=2*GIB,minimum_free_disk_bytes=minimum_local,maximum_workers=10,local_control_root=CTL)
         deadline=time.monotonic()+12*3600
         while True:
             try:reservation.__enter__();break

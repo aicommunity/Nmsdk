@@ -33,6 +33,7 @@ def audit(folder,contract,compiled_source,group_result):
     p.need(own['producer_root_commit']==contract['producer_root_commit']and own['source_records']==contract['producer_records']and
         own['scientific_cpp_changed']is False and own['original_g00_repeated']is False,'transport_actual_auxiliary_producer')
     p.need(q.read(folder/'peer-dispatch-contract.json')==contract,'transport_dispatch_contract')
+    p.publication_valid(q.read(folder/'peer-bin-publication.json'),q.read(folder/'peer-group-contract.json'),q.record(folder/'peer-group-contract.json'))
     recipe=q.read(folder/'source-protocol.json');admission=q.read(compiled_source/(p.BASE+'protocols/P6-main-peer-host-admission-v1.json'))
     p.need(recipe['source_records']==admission['source_records']and recipe['kind']=='axone_main_evaluation_contract'and
         recipe['protocol_id']=='P6-main-axone-evaluation-v3'and recipe['condition_bytes_unchanged']is True,'transport_real_compiled_record_set')

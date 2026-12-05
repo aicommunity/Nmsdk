@@ -9,7 +9,7 @@ PROFILE='P6-main-unstarted-three-node-v1'
 NODES=('AQUA3060','RYZEN7-5825U','MINIPC')
 PRODUCERS=('Run-AxonePeerMainEvaluationWorker.py','peer_main_evaluation.py','peer_main_group_admission.py',
     'qualified_axone_runtime.py','node_archive_drive.py','shared_archive_reader.py','Seal-Server15Attempt.py',
-    'Run-AxonePeerMainEvaluationGroup.py','peer_main_transport_audit.py')
+    'Run-AxonePeerMainEvaluationGroup.py','peer_main_transport_audit.py','Read-Server15PeerMainPublication.py')
 
 def need(v,reason):
     if not v:raise ValueError('peer_main_evaluation_'+reason)
@@ -108,4 +108,12 @@ def contract_valid(value,original,declaration,review,first_ids):
     records=value['producer_records'];need(len(records)==len(PRODUCERS)and {r['workspace_path']for r in records}==
         {'Scripts/StructTrain/AxoneTimeLearner/'+name for name in PRODUCERS},'native_exact_producers')
     for r in records:need(type(r['canonical_lf_bytes'])is int and r['canonical_lf_bytes']>0 and re.fullmatch('[0-9a-f]{64}',r['canonical_lf_sha256']),'native_producer_record')
+
+def publication_valid(receipt,index,index_record):
+    need(receipt.get('kind')=='axone_peer_main_configuration_git_publication'and type(receipt.get('schema_version'))is int and receipt['schema_version']==1 and
+        receipt.get('complete')is True and receipt.get('models_executed')is False and re.fullmatch('[0-9a-f]{40}',receipt.get('bin_commit','')),'configuration_publication_kind')
+    need(receipt['group_ordinal']==index['group_ordinal']and receipt['execution_node']==index['execution_node']and
+        receipt['producer_root_commit']==index['producer_root_commit']and receipt['index_record']==index_record,'configuration_publication_identity')
+    expected={r['filename']:{k:r[k]for k in('bytes','sha256')}for r in index['contracts']}
+    need(receipt['configuration_records']==expected and receipt['verified_configuration_count']==11,'configuration_publication_exact_inventory')
 

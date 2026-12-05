@@ -16,6 +16,9 @@ def main():
     for name in ('contract','local-data','runtime-manifest','native-group-ticket'):parser.add_argument('--'+name,type=Path,required=True)
     a=parser.parse_args();node=socket.gethostname().upper();p.need(os.name=='nt'and node in p.NODES,'actual_node')
     contract_path=a.contract.resolve(strict=True);value=read(contract_path);p.need(value['compiled_root_commit']==p.ROOT,'compiled_kernel')
+    index=read(contract_path.parent/'index.json');publication=contract_path.parent/'publication.json'
+    p.publication_valid(read(publication),index,q.record(contract_path.parent/'index.json'))
+    p.need(q.record(contract_path)==read(publication)['configuration_records'][contract_path.name],'published_own_configuration')
     source=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');sys.path.insert(0,str(source));git=Path(r'C:\Program Files\Git\cmd\git.exe')
     if node=='AQUA3060':git=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
     else:p.need(sys.version_info[:3]==(3,13,17)and Path(sys.base_prefix).resolve()==Path(r'C:\Projects\nmsdk-axone-tools\python313-3.13.17').resolve(),'private_python')
@@ -78,7 +81,7 @@ def main():
     inputs.extend(admitted['external_data_inputs'])
     for name,path in [('peer_capacity_ticket',ticket_path),('peer_primary_claim',claim_path),('peer_dispatch_contract',contract_path),
         ('peer_runtime_manifest',manifest_path),('peer_execution_declaration',q.reference(data,value['execution_declaration'])),
-        ('peer_technical_review',q.reference(data,value['technical_review'])),('peer_legacy_handoff',q.reference(data,value['legacy_handoff']))]:
+        ('peer_technical_review',q.reference(data,value['technical_review'])),('peer_legacy_handoff',q.reference(data,value['legacy_handoff'])),('peer_bin_publication',publication)]:
         inputs.append(dict(name=name,path=str(path),**q.record(path)))
     bundled.validate_rows(inputs)
     # This result uses the existing generic native-gate schema. Its actual
@@ -96,6 +99,7 @@ def main():
         write(output/'source-input-paths.json',dict(kind='axone_peer_main_input_path_resolution',rows=aliases,
             literal_cpp_archive_root=r'E:\Nmsdk-AxoneTimeLearner-Data',resolved_archive_root=str(data),input_bytes_modified=False))
         shutil.copy2(contract_path,output/'peer-dispatch-contract.json');shutil.copy2(source/record['workspace_path'],output/'main-condition.json')
+        shutil.copy2(publication,output/'peer-bin-publication.json');shutil.copy2(contract_path.parent/'index.json',output/'peer-group-contract.json')
         write(output/'auxiliary-execution-producer.json',dict(producer_root_commit=value['producer_root_commit'],source_records=value['producer_records'],
             scientific_cpp_changed=False,original_g00_repeated=False))
         recipe=read(source/(p.BASE+'protocols/P6-main-axone-evaluation-v3.json'))
