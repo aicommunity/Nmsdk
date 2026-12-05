@@ -2,7 +2,7 @@
 import ast,hashlib,json,os,socket,subprocess,sys,time,traceback
 from pathlib import Path
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-SOURCE=CTL/'qualified-controls229-source-01';out=CTL/'qualified-controls229-preparation-02'
+SOURCE=CTL/'qualified-controls229-source-01';out=CTL/'qualified-controls229-preparation-03'
 ROOT='7fbf822c4578ddfebb80e93a7cd6ed9d378d5785';PACK=CTL/'229-root-01.pack'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 assert socket.gethostname().upper()=='AQUA3060'and not out.exists();out.mkdir()
@@ -15,7 +15,10 @@ state=dict(kind='axone_qualified_control_contract_preparation_queue',finished=Fa
 def read(p):return json.loads(Path(p).read_bytes())
 def save():(out/'result.json').write_text(json.dumps(state,indent=2)+'\n')
 def git(repo,*args):
-    return subprocess.check_output([str(GIT),'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(repo),*args],stderr=subprocess.STDOUT,creationflags=0x08000000)
+    result=subprocess.run([str(GIT),'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(repo),*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x08000000)
+    assert result.returncode==0,(args,result.stdout.decode(errors='replace'),result.stderr.decode(errors='replace'))
+    assert not result.stderr.strip(),(args,result.stderr.decode(errors='replace'))
+    return result.stdout
 save()
 try:
     qualification=read(CTL/'qualified-controls229-source-qualification-01/result.json')
@@ -24,6 +27,13 @@ try:
     for r in manifest['files']:
         raw=(SOURCE/r['name']).read_bytes();assert len(raw)==r['bytes']and hashlib.sha256(raw).hexdigest()==r['sha256'];ast.parse(raw)
     assert hashlib.sha256(PACK.read_bytes()).hexdigest()=='448e8f1f88de0e8840bfa6821376f5d468de83a06daa629af41bcd5edc4bcd1a'
+    # This task owns only the private transport metadata, never a frozen SDK.
+    # Preserve the old CRLF record; this Git reads its CR as part of the path.
+    alternate=CTL/'arbor-source-refresh-transport-01/root.git/objects/info/alternates'
+    old=alternate.read_bytes();assert old==b'C:\\Projects\\nmsdk-axone-timelearner\\.git\\objects\r\n'
+    target=Path(r'C:\Projects\nmsdk-axone-timelearner\.git\objects');assert target.is_dir()
+    (out/'root-alternates-before.bin').write_bytes(old)
+    alternate.write_bytes(b'C:/Projects/nmsdk-axone-timelearner/.git/objects\n')
     for repo in (Path(r'C:\Projects\nmsdk-axone-timelearner'),CTL/'arbor-source-refresh-transport-01/root.git'):
         # A filename argument only writes an index beside the transport pack;
         # --stdin installs the pack in this repository's actual object store.
