@@ -1,0 +1,103 @@
+{
+  "kind": "timelearner_Branch_Rs_additional_LT_INITIAL_structure_diagnostic",
+  "schema_version": 1,
+  "UTC": "2026-12-05T00:19:09.066779+00:00",
+  "job_id": "Jump12-final-BranchRs-AdditionalLT-initial-DATA4-diagnostic8-20261205-r1",
+  "cold_source_job": "Elder-final-Branch-Rs-AdditionalLT-cold-20261205-r1",
+  "source_model_revision": "4df3fa5e99a7175f6631f7be82d5bb659f8b9a70494a5f64192554688eb3c647",
+  "final_model_equals_initial": true,
+  "training_outcome": "BudgetExhausted",
+  "completed_boundary": false,
+  "full_history_groups": 62,
+  "full_history_probes": 372,
+  "protocol": "historical_same_matrix",
+  "threshold": 0.004377539921958995,
+  "threshold_really_confirmed": true,
+  "Test_counts": {
+    "FN": 0,
+    "FP": 6,
+    "TN": 1,
+    "TP": 1,
+    "accuracy": 0.25,
+    "foil_response_rate": 0.8571428571428571,
+    "foils": 7,
+    "target_hit_rate": 1.0,
+    "target_trials_with_outside_spikes": 0,
+    "targets": 1
+  },
+  "Test_target_lags_from_final_input": [
+    -0.387
+  ],
+  "physical_archive": {
+    "path": "/home/user/TimeLearnerCadenceOutputs/Jump12-final-BranchRs-AdditionalLT-initial-DATA4-diagnostic8-20261205-r1/Test/native/matched-physical-evaluation/physical-archive-data.json",
+    "sha256": "7f03bc5a4f2e7152804db09ee508f4cbba1e32051f0d51827c2ac3079fa5f96c",
+    "size": 2149866
+  },
+  "native_gate": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-BranchRs-AdditionalLT-initial-DATA4-diagnostic8-20261205-r1/Test-native-result.json",
+    "sha256": "0be923739c35e369122447dbea2d1707a1f077e2bd0eae6bd5a7220779b3ff5c",
+    "size": 2609
+  },
+  "primary_archive": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 27718,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/2e/2ef112743fc74c4386db3fc33e63fb73a1b01a78dd8ca44bbd7edea3d5e12879",
+      "schema_version": 1,
+      "sha256": "2ef112743fc74c4386db3fc33e63fb73a1b01a78dd8ca44bbd7edea3d5e12879"
+    },
+    "compressed_bytes": 49025556,
+    "execution": "completed",
+    "expanded_bytes": 530055702,
+    "independent_restoration_complete": false,
+    "members": 1598,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-final-BranchRs-AdditionalLT-initial-DATA4-diagnostic-primary-20261205.json",
+      "sha256": "2ef112743fc74c4386db3fc33e63fb73a1b01a78dd8ca44bbd7edea3d5e12879",
+      "size": 27718
+    },
+    "new_Train": false,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 308660,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/96/967f2253a853731c195f5761f8ab78a9526c1b426bbcf65db823d651e39da2dd",
+        "schema_version": 2,
+        "sha256": "967f2253a853731c195f5761f8ab78a9526c1b426bbcf65db823d651e39da2dd",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 49025556,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/8a/8a54f2f21892914c9033913ecff01a5befe6d1588e6050be299e592f1ce491bf",
+        "schema_version": 2,
+        "sha256": "8a54f2f21892914c9033913ecff01a5befe6d1588e6050be299e592f1ce491bf",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "scientific_verdict": null,
+    "validity": "valid_complete_matched_physical_primary"
+  },
+  "independent_reader_dispatched": {
+    "control_commit": "239391e515184ff23093b864a7cd3c8c7b406aa6",
+    "request_sha256": "d9619c8b1c899251922369d3e00302f7a2b1b258594c477bae560e8fb0799971",
+    "unit": "tl-Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1",
+    "state": "MainPID=3650486\nActiveState=active\nSubState=running\nInvocationID=d8efd75115d8457f8fce78f16ded0ec0\n"
+  },
+  "independent_reader_acceptance_pending": true,
+  "classification_of_a_learned_neuron_attested": false,
+  "timing_success": false,
+  "independent_holdout": false,
+  "new_Train": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
