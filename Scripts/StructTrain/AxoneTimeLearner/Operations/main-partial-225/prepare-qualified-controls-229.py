@@ -2,7 +2,7 @@
 import ast,hashlib,json,os,socket,subprocess,sys,time,traceback
 from pathlib import Path
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-SOURCE=CTL/'qualified-controls229-source-01';out=CTL/'qualified-controls229-preparation-01'
+SOURCE=CTL/'qualified-controls229-source-01';out=CTL/'qualified-controls229-preparation-02'
 ROOT='7fbf822c4578ddfebb80e93a7cd6ed9d378d5785';PACK=CTL/'229-root-01.pack'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 assert socket.gethostname().upper()=='AQUA3060'and not out.exists();out.mkdir()
@@ -25,7 +25,14 @@ try:
         raw=(SOURCE/r['name']).read_bytes();assert len(raw)==r['bytes']and hashlib.sha256(raw).hexdigest()==r['sha256'];ast.parse(raw)
     assert hashlib.sha256(PACK.read_bytes()).hexdigest()=='448e8f1f88de0e8840bfa6821376f5d468de83a06daa629af41bcd5edc4bcd1a'
     for repo in (Path(r'C:\Projects\nmsdk-axone-timelearner'),CTL/'arbor-source-refresh-transport-01/root.git'):
-        git(repo,'index-pack',str(PACK));git(repo,'update-ref','refs/heads/work/axone_timelearner/229-qualified-numerical-controls',ROOT)
+        # A filename argument only writes an index beside the transport pack;
+        # --stdin installs the pack in this repository's actual object store.
+        with PACK.open('rb')as stream:
+            imported=subprocess.run([str(GIT),'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(repo),'index-pack','--stdin'],
+                stdin=stream,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x08000000)
+        assert imported.returncode==0,imported.stderr.decode(errors='replace')
+        assert git(repo,'cat-file','-t',ROOT).decode().strip()=='commit'
+        git(repo,'update-ref','refs/heads/work/axone_timelearner/229-qualified-numerical-controls',ROOT)
         assert git(repo,'rev-parse',ROOT).decode().strip()==ROOT
     pending=[(profile,node)for profile in q.PROFILES for node in q.PROFILES[profile]['metadata']]
     deadline=time.monotonic()+12*3600
@@ -51,5 +58,7 @@ try:
         assert time.monotonic()<deadline,'CPP observation deadline; no scientific execution was started'
         if pending:time.sleep(10)
     state['complete']=not state['failed']
-except Exception:state['error']=traceback.format_exc()
+except Exception as error:
+    state['error']=traceback.format_exc()
+    if isinstance(error,subprocess.CalledProcessError):state['git_error_output']=error.output.decode(errors='replace')
 state['finished']=True;save();raise SystemExit(0 if state['complete']else 1)
