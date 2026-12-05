@@ -1,5 +1,7 @@
 """Scope tests: no model may be selected by changing the physical-control contract."""
-import copy,unittest
+import copy,sys,unittest
+from pathlib import Path
+sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parent))
 import host_runtime_control as c
 def fixture(node='AQUA3060'):
     tag=c.NODES[node];label='host-control-b80d969b-'+tag+'-01'
