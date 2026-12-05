@@ -1,11 +1,11 @@
 """P7 lineage components; no model, Native archive or scientific admission."""
-import copy
 import importlib.util
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 spec = importlib.util.spec_from_file_location('p7_parent_reader', Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
