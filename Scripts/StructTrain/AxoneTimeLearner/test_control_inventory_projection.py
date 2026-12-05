@@ -1,7 +1,7 @@
 """Exercise the two real metadata schemas and real captured AQ admissions."""
-import copy,json,sys,unittest
+import copy,json,os,sys,unittest
 from pathlib import Path
-sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode=True;sys.path[:0]=[str(Path(__file__).resolve().parent),r'C:\Projects\nmsdk-axone-sdks\b80d969b']
 import qualified_axone_runtime as q
 DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');CTL=Path(r'C:\Projects\nmsdk-axone-control')
 class ActualInventoryProjection(unittest.TestCase):
@@ -26,7 +26,8 @@ class ActualInventoryProjection(unittest.TestCase):
         self.assertEqual(self.load('retained_main')['root'],q.PROFILES['retained_main']['root'])
     def test_real_cpp33_private_copy_retains_fingerprint(self):
         SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');sys.path.insert(0,str(SDK))
-        context=self.load('main_peers');destination=CTL/'control-inventory233-source-qualification-01/runtime-copy-b80'
+        context=self.load('main_peers');destination=Path(os.environ['AXONE_CONTROL_COPY_PROOF_ROOT'])/'runtime-copy-b80'
+        self.assertTrue(destination.resolve().is_relative_to(CTL))
         git=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
         manifest=q.copy_runtime(context,destination,git);self.assertEqual(manifest['runtime_fingerprint'],context['runtime']['runtime_fingerprint'])
     def test_both_original_before_after_snapshots_unchanged(self):
