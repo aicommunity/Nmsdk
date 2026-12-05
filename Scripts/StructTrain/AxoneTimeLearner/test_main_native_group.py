@@ -11,6 +11,7 @@ from threading import Barrier
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]));sys.path.insert(0,str(Path(__file__).resolve().parent))
 import main_capacity as capacity
@@ -211,6 +212,27 @@ class MainNativeGroup(unittest.TestCase):
 
     def test_boolean_closed_group_schema_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError,'complete_inventory'):state.checked_inventory({'kind':state.KIND,'schema_version':True})
+
+    def test_read_dispatch_locks_are_case_scoped_and_validate_the_identity(self):
+        with patch.object(reader,'CONTROL',self.root):
+            a=reader.dispatch_lock('am-case-one',True);b=reader.dispatch_lock('am-case-two',True)
+            self.assertNotEqual(a,b);self.assertEqual(a.parent,self.root)
+            self.assertEqual(reader.dispatch_lock('am-case-one',False),self.root/'local-evaluation-admission-worker.lock')
+            for attempt,mode in (('../outside',True),('am-case-one',1)):
+                with self.assertRaisesRegex(RuntimeError,'dispatch_lock_identity'):reader.dispatch_lock(attempt,mode)
+
+    def test_independent_readers_can_hold_locks_during_other_native_dispatch(self):
+        with patch.object(reader,'CONTROL',self.root):
+            with reader.exclusive_dispatch(reader.dispatch_lock('am-native',False)):
+                with reader.exclusive_dispatch(reader.dispatch_lock('am-one',True)):
+                    with reader.exclusive_dispatch(reader.dispatch_lock('am-two',True)):pass
+
+    def test_the_same_reader_still_has_an_exclusive_windows_lock(self):
+        with patch.object(reader,'CONTROL',self.root):
+            path=reader.dispatch_lock('am-one',True)
+            with reader.exclusive_dispatch(path):
+                with self.assertRaises(OSError):
+                    with reader.exclusive_dispatch(path):pass
 
 
 if __name__=='__main__':unittest.main()

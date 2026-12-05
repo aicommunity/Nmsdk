@@ -20,7 +20,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group',type=int,choices=range(13,20),required=True)
     p.add_argument('--phase',choices=('native','readers'),required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--profile',type=Path,required=True);p.add_argument('--plan',type=Path,required=True)
-    p.add_argument('--plan-bin-commit',default=PLAN_BIN);a=p.parse_args()
+    p.add_argument('--plan-bin-commit',default=PLAN_BIN)
+    p.add_argument('--reader-producer-root');a=p.parse_args()
     if os.name!='nt' or socket.gethostname().upper()!='AQUA3060':raise RuntimeError('registered_p4_batch_server15')
     sys.dont_write_bytecode=True;own=Path(__file__).parent
     sys.path[:0]=[str(own.parents[2]),str(own)]
@@ -65,8 +66,9 @@ def main():
         else:
             native_group.verify(DATA,pointer,seal,r.COMPILED,SDK)
             for selected in ids:
-                with OwnedWorker(python=sys.executable,entry=own/'run_main_matrix_case.py',arguments=[*common,
-                    '--condition-id',selected,'--native-preexecuted','--native-group-pointer',str(pointer)],
+                arguments=[*common,'--condition-id',selected,'--native-preexecuted','--native-group-pointer',str(pointer)]
+                if a.reader_producer_root:arguments+=['--auxiliary-producer-root',a.reader_producer_root]
+                with OwnedWorker(python=sys.executable,entry=own/'run_main_matrix_case.py',arguments=arguments,
                     output=DATA/'Reviews'/('registered-192-reader-'+selected),memory_bytes=10*1024**3,
                     maximum_processes=16,maximum_wall_seconds=15000) as w:job=w.wait()
                 state['last_reader_job']=job;save()

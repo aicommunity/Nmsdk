@@ -81,6 +81,11 @@ def reader_guard(analysis_bytes,metadata_bytes,free_bytes,minimum_free):
     if free_bytes<minimum_free:return 'minimum_free_disk_bytes'
     return None
 
+
+def dispatch_lock(attempt,read_only):
+    h.need(type(read_only) is bool and re.fullmatch('[a-z0-9-]+',attempt),'main_pipeline_dispatch_lock_identity')
+    return CONTROL/('main-training-reader-'+attempt+'.lock' if read_only else 'local-evaluation-admission-worker.lock')
+
 def verified_native(c,path,root_commit,condition_id):
     native=h.native_case(c.data,path,c.seal,'training',condition_id)
     h.need(h.read(native['gate']/'runtime.json')['source_closure']['root']['head']==root_commit and
@@ -101,13 +106,24 @@ def reader_mode(a):
 
 def run(a):
     c=context(a);number=a.analysis_number;preexecuted=reader_mode(a)
+    producer=Path(__file__).resolve();declared=c.source/(h.SCRIPTS+'run_main_matrix_case.py')
+    auxiliary_root=getattr(a,'auxiliary_producer_root',None);auxiliary=None
+    if producer.read_bytes().replace(b'\r\n',b'\n')!=declared.read_bytes().replace(b'\r\n',b'\n'):
+        h.need(re.fullmatch('[0-9a-f]{40}',auxiliary_root or ''),'main_pipeline_auxiliary_commit_required')
+        git=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+        published=subprocess.check_output([git,'-C',str(CONTROL.parent/'nmsdk-axone-timelearner'),'show',
+            auxiliary_root+':'+h.SCRIPTS+'run_main_matrix_case.py'],env=c.env,creationflags=0x08000000)
+        h.need(producer.read_bytes().replace(b'\r\n',b'\n')==published,'main_pipeline_auxiliary_not_published')
+        auxiliary=dict(root_commit=auxiliary_root,workspace_path=h.SCRIPTS+'run_main_matrix_case.py',
+            **record(producer),compiled_sdk_modified=False,reader_executes_models=False)
     analysis_id=c.attempt+f'-analysis-{number:02d}';analysis=c.data/'Experiments'/analysis_id
     control=c.data/'Experiments'/('pipeline-'+c.attempt+('' if not a.analysis_only else f'-audit-{number:02d}'))
     native_path=c.data/'Seals'/c.attempt/'pointer.archive.json';scratch=c.data/'Cache/MainTrainingProjection'/analysis_id
     h.need(not analysis.exists() and not control.exists() and not scratch.exists() and not (c.data/'Seals'/analysis_id).exists(),
         'main_pipeline_fresh_analysis_and_control_required')
-    with exclusive_dispatch(CONTROL/'local-evaluation-admission-worker.lock'):
-        h.need(not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_pipeline_unresolved_native_group')
+    read_only=a.analysis_only or preexecuted
+    with exclusive_dispatch(dispatch_lock(c.attempt,read_only)):
+        h.need(read_only or not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_pipeline_unresolved_native_group')
         minimum=c.config['execution_limits']['minimum_free_bytes'];native_reserve=0 if (a.analysis_only or preexecuted) else c.config['execution_limits']['maximum_primary_bytes']+GIB
         required=native_reserve+ANALYSIS_BYTES+META_BYTES
         h.need(shutil.disk_usage(c.data).free>=minimum+required,'main_pipeline_free_disk_preflight')
@@ -135,6 +151,7 @@ def run(a):
             'claim_record':{'path':str(claim),**record(claim)},'metadata_reservation_automatically_released':False,
             'scientific_matrix_complete':False,'finished':False}
         if c.prestart_recovery:state['prestart_recovery']=c.prestart_recovery
+        if auxiliary is not None:state['auxiliary_pipeline_producer']=auxiliary
         def save():
             (control/'result.json').write_text(json.dumps(state,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         try:
@@ -218,6 +235,7 @@ def main():
     p.add_argument('--native-group-pointer',type=Path)
     p.add_argument('--analysis-number',type=int,default=1)
     p.add_argument('--prestart-recovery-plan',type=Path);p.add_argument('--prestart-recovery-bin-commit')
+    p.add_argument('--auxiliary-producer-root')
     a=p.parse_args();state=run(a)
     print(json.dumps({k:state.get(k) for k in ('condition_id','analysis_complete','training_complete','error')}))
     return 0 if state['analysis_complete'] else 1
