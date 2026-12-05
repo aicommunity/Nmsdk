@@ -1,0 +1,382 @@
+{
+  "kind": "axone_arbor_closed_foundation_failure_readback",
+  "complete": true,
+  "root_commit": "1bbf1e8f7d68eeeb8c706ec76a2c1e3f14083cf3",
+  "expected_cases": 115,
+  "completed_cases": 115,
+  "passed_cases": 100,
+  "failed_cases": 15,
+  "skipped_cases": 0,
+  "models_executed_by_reader": false,
+  "original_failure_preserved": true,
+  "native_repeated": false,
+  "engineering_qualification_accepted": false,
+  "scientific_matrix_complete": false,
+  "loaded_runtime_captured": true,
+  "cooperative_capture_complete": true,
+  "all_owned_jobs_closed": true,
+  "failures": [
+    {
+      "test_id": "AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheFourthReceiverWithoutReinitializingOldRoots\\prepared-archive.json",
+          "bytes": 1832377,
+          "sha256": "c5a2432cadef986f2695c4efd38b6978ceb512174c1d577501c79a16dc641315"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheFourthReceiverWithoutReinitializingOldRoots\\before-archive.json",
+          "bytes": 1832361,
+          "sha256": "71484fcfc870b5f0344e80ae6565ce981fdff322c7972a7ac613d49b4137b671"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheFourthReceiverWithoutReinitializingOldRoots\\after-archive.json",
+          "bytes": 2577797,
+          "sha256": "b91b7c482cd77b0f5fd89b39cf9e21c8c3d148f764204ff6dd7f60287113d0f3"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheEighthReceiverWithoutChangingOldWaveforms\\prepared-archive.json",
+          "bytes": 1831993,
+          "sha256": "0d8736a6cb6c395297f6fbae60fb0a7c5a5459133aad1c1a7c3685045774c5a6"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheEighthReceiverWithoutChangingOldWaveforms\\before-archive.json",
+          "bytes": 1831977,
+          "sha256": "0cc2c4a5e309ae23b05e3c3843cff4fc4eb5d514246b0c61c66414e936e912d6"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheEighthReceiverWithoutChangingOldWaveforms\\after-archive.json",
+          "bytes": 2577169,
+          "sha256": "d26ff9ae13701b2a958c06d90a9b60e8497916b66ab62432e0e6963ee1519067"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheSixteenthReceiverAtTheExistingSourceAndClock\\prepared-archive.json",
+          "bytes": 1832569,
+          "sha256": "55fa33ca3c9422865e2ac3024b8fe422b8f3ecfe5eb4a9ad4337907de5f994f0"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheSixteenthReceiverAtTheExistingSourceAndClock\\before-archive.json",
+          "bytes": 1832553,
+          "sha256": "8ac25e9e740d192bc96901595002dc1e41ac7fdaef9878e4dea757c8aed24804"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\BindsTheSixteenthReceiverAtTheExistingSourceAndClock\\after-archive.json",
+          "bytes": 2578111,
+          "sha256": "d33f6dee3a01483d706e7b3c9fa513102a2fc731e959aaa865d40a3e6be40251"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits",
+      "messages": [
+        "unknown file\nC++ exception with description \"axone_probe_fixture_output\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\RejectsDiagnosticVersionAndOutOfRangePhysicalLimits\\training-binding.json",
+          "bytes": 490,
+          "sha256": "864c449ea1b577800197cac4f7d98991081b4da32c4e3a8b89b9bc50b6b2a2bf"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourManagedSessionsAndFreshJointReadout\\prepared-archive.json",
+          "bytes": 1831801,
+          "sha256": "07400e6163b3d76cc19c27d9a489a69ceaa3aefe005b8300882ba6c936d50b83"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourManagedSessionsAndFreshJointReadout\\before-archive.json",
+          "bytes": 1831785,
+          "sha256": "9dc28387aefa7979784e7ebbebfbb853bda04e9b11d04608cc508450f10cec0e"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourManagedSessionsAndFreshJointReadout\\after-archive.json",
+          "bytes": 2576855,
+          "sha256": "ce8c768865561a41eeb983b1471e29f408822eb88b858d12c0ee8e636727e2b8"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightManagedSessionsWithExactPerReceiverCosts\\prepared-archive.json",
+          "bytes": 1832953,
+          "sha256": "ba49afd4e5eabf78fdc24be14e8070755e33df3fb4b5aedbeb075d3badde5fb8"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightManagedSessionsWithExactPerReceiverCosts\\before-archive.json",
+          "bytes": 1832937,
+          "sha256": "2ee1ca26f59ec0ff2a83dcdbce23446ec716837cc1970198ddf9c09308889631"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightManagedSessionsWithExactPerReceiverCosts\\after-archive.json",
+          "bytes": 2578739,
+          "sha256": "bb327b17878f7368ce47fcfe61a347522ef70790eea10b3bbd1fca87b9a9ce58"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenManagedSessionsWithOneLiveController\\prepared-archive.json",
+          "bytes": 1832569,
+          "sha256": "c85458ac553263ee07c5d42723ae223c7e6156ad26f76d1b85735382e5a6fe81"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenManagedSessionsWithOneLiveController\\before-archive.json",
+          "bytes": 1832553,
+          "sha256": "fe36f80f757f0a9ede04da59636519118c944da96f8822de40b3a502051f398e"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenManagedSessionsWithOneLiveController\\after-archive.json",
+          "bytes": 2578111,
+          "sha256": "4f0eddd9b2961bb85af48bf836a1da95e510f22efdd67ce376397e6dd7ccf2c9"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalRetentionCheck.FourRecipientsRunOnePhysicalNetwork",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\FourRecipientsRunOnePhysicalNetwork\\prepared-archive.json",
+          "bytes": 1829305,
+          "sha256": "a83c2531339269542cad6fd456ecaa2743c60666edc2e76dcadbbde97c68617d"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\FourRecipientsRunOnePhysicalNetwork\\before-archive.json",
+          "bytes": 1829289,
+          "sha256": "3712b03a0a49ffe47b7c744cb3ec902a5f35292591b4c27e9f0743ef60060ed5"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\FourRecipientsRunOnePhysicalNetwork\\after-archive.json",
+          "bytes": 2572773,
+          "sha256": "f6648a7d506e113f3d510a0f35c4d6f101d2cf396f2c93d3130e3d3c13bb88ea"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalRetentionCheck.EightRecipientsKeepTheirOriginalInputs",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\EightRecipientsKeepTheirOriginalInputs\\prepared-archive.json",
+          "bytes": 1829881,
+          "sha256": "6e4e0b22649906685736aba5ab24faea9f819d077ea7b5dc462651232ba384db"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\EightRecipientsKeepTheirOriginalInputs\\before-archive.json",
+          "bytes": 1829865,
+          "sha256": "eb506b58accdc1e77d16004540676d4af54b305a87d37d4816e1df0ed4a1f580"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\EightRecipientsKeepTheirOriginalInputs\\after-archive.json",
+          "bytes": 2573715,
+          "sha256": "c1ad93e9609810503b63600310cb1f142c9b9d94e60067f4b4bd629740de9575"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalRetentionCheck.SixteenRecipientsKeepTheirOriginalIdentities",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SixteenRecipientsKeepTheirOriginalIdentities\\prepared-archive.json",
+          "bytes": 1831033,
+          "sha256": "f509d09ecf7a255966504c2f4e55880253244e8280d8af81fecb8ffc69865076"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SixteenRecipientsKeepTheirOriginalIdentities\\before-archive.json",
+          "bytes": 1831017,
+          "sha256": "d17a6db287e6b8d2ee12209c707ffe9c2c211de33040b562b353424506acb5ef"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SixteenRecipientsKeepTheirOriginalIdentities\\after-archive.json",
+          "bytes": 2575599,
+          "sha256": "826d755e232911d398fcdee0fbe7441ca983f186e183ff52cbc2d24479018e18"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalRetentionCheck.ReceiverFeedbackSupportsSixteenRecipients",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\ReceiverFeedbackSupportsSixteenRecipients\\prepared-archive.json",
+          "bytes": 1830457,
+          "sha256": "27a7139e873f9840ca7a67ae9320aa2e81ac002ff121ebb23fc6816199e8c44a"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\ReceiverFeedbackSupportsSixteenRecipients\\before-archive.json",
+          "bytes": 1830441,
+          "sha256": "d4a231d99cbb42e6c1cfeb491d172cce37afb1f9aa4e04795a8fc2b097b46947"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\ReceiverFeedbackSupportsSixteenRecipients\\after-archive.json",
+          "bytes": 2574657,
+          "sha256": "42c6de9a3024e947f593833cdb51b682a348827c0cfd799dff9774760ebf76fa"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalSequenceCheck.CompletesFourTeacherSessionsAndFreshJointReadout",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourTeacherSessionsAndFreshJointReadout\\prepared-archive.json",
+          "bytes": 1831801,
+          "sha256": "0f40379fb455ef0118828d240aa976503209242d3e504dcd94612e833a8e98ef"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourTeacherSessionsAndFreshJointReadout\\before-archive.json",
+          "bytes": 1831785,
+          "sha256": "b32dbb58b06dee4b5cb750d2a3cf4f2a4d93a219a1225f82c528707ce178e0ec"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesFourTeacherSessionsAndFreshJointReadout\\after-archive.json",
+          "bytes": 2576855,
+          "sha256": "3f1e66f37bd9352f37053726dc88f25811d278ef9a9d67414b23e1ab2891d753"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalSequenceCheck.CompletesEightTeacherSessionsWithoutLosingOldRecipients",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightTeacherSessionsWithoutLosingOldRecipients\\prepared-archive.json",
+          "bytes": 1833145,
+          "sha256": "51a875119368b45d80e24636fd522ccf7f059bbc536725f2c7c3ca7cfc6613a3"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightTeacherSessionsWithoutLosingOldRecipients\\before-archive.json",
+          "bytes": 1833129,
+          "sha256": "d3748936b87684bdb71b6980331708aecab9f385450b9b82e1c2ec72b8d7823c"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesEightTeacherSessionsWithoutLosingOldRecipients\\after-archive.json",
+          "bytes": 2579053,
+          "sha256": "f78b5c00c5da052d77c65364932b82e731fecdf4c82e346a885642f267488a2c"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalSequenceCheck.CompletesSixteenTeacherSessionsWithExactPerReceiverCosts",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenTeacherSessionsWithExactPerReceiverCosts\\prepared-archive.json",
+          "bytes": 1833337,
+          "sha256": "6422d780d4d43a992e0a37bf8f508a7ecf9732f31487043a204a5d27d0e59cb1"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenTeacherSessionsWithExactPerReceiverCosts\\before-archive.json",
+          "bytes": 1833321,
+          "sha256": "ad2c7ae5dfcedada759c3e6e336ae3ee5e6a0265977887436a2a453eb6123210"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\CompletesSixteenTeacherSessionsWithExactPerReceiverCosts\\after-archive.json",
+          "bytes": 2579367,
+          "sha256": "0b237b1ef81f9abf23b575cd605e7b0d556a900367ca8e73c2af773b0b0861e6"
+        }
+      ]
+    },
+    {
+      "test_id": "AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesSixteenSequentialSessions",
+      "messages": [
+        "unknown file\nC++ exception with description \"training_binding_fixture_attachment\" thrown in the test body.\n"
+      ],
+      "retained_artifacts": [
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SelectedReceiverActivityDrivesSixteenSequentialSessions\\prepared-archive.json",
+          "bytes": 1833145,
+          "sha256": "7613db5c9b79d69eab38888323856cc4cfdc308bb76071fd71118ee5fffe6ef7"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SelectedReceiverActivityDrivesSixteenSequentialSessions\\before-archive.json",
+          "bytes": 1833129,
+          "sha256": "44a7f4e834cb4dfdb985e97bbeae6c542db2f2fedefaaf2f7c848f5978a8f7ac"
+        },
+        {
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native\\AxoneNativeProbe\\SelectedReceiverActivityDrivesSixteenSequentialSessions\\after-archive.json",
+          "bytes": 2579053,
+          "sha256": "a1642173ce3ab797691976204592e28f63a259be1833f16c13de3642b38dc30f"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\arbor-local-sequence-foundations-1bbf1e8f-01\\pointer.archive.json",
+      "bytes": 1092,
+      "sha256": "0ace8852ef629b221740b1abaf86f1e36db398a2863e03c4938a5a71a63b4ff1"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-native-221-owner-03\\result.json",
+      "bytes": 3565,
+      "sha256": "474ea65cdd969cd678297633feccf96658da28fdccabfe356093cde2823c9813"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\native.xml",
+      "bytes": 43288,
+      "sha256": "29906a2a1b7d12b0d4bb006345736f087f6a5c8314065d136fe73edd62caa2b5"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\result.json",
+      "bytes": 2291,
+      "sha256": "97e20a761e95608530589d7db86930fbc34090b786ac86f16e060e75a3aac696"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\arbor-local-sequence-foundations-1bbf1e8f-01\\native-gate\\process\\result.json",
+      "bytes": 1145,
+      "sha256": "30f7cdc1ff93d5cb1fd8d2207da0d8d4bcbbcf7c8c2acaf655354d5477fc62ae"
+    }
+  ]
+}
