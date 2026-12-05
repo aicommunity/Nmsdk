@@ -110,7 +110,8 @@ TEST_F(AxoneArborLocalSequenceCheck, AReplacedControllerIsNeverDeletedAsIfItWere
     model->DelComponent("ArborTrainer",true);UEPtr<UContainer> other=dynamic_pointer_cast<UContainer>(storage->TakeObject("NNeuronAxoneTimeLearner"));
     ASSERT_TRUE(other);other->Name="ArborTrainer";other->SetEnvironment(environment);other->UnInit();other->SetGlobalTimeStep(2000);
     ASSERT_NE(model->AddComponent(other),ForbiddenId);other->Init();other->Reset();
-    EXPECT_THROW(sequence.Next(),std::invalid_argument);EXPECT_THROW(sequence.Stop("foreign_controller"),std::invalid_argument);
+    EXPECT_THROW(sequence.Next(),std::invalid_argument);
+    EXPECT_THROW(sequence.Stop("foreign_controller"),std::invalid_argument);
     EXPECT_EQ(model->GetComponent("ArborTrainer",true).Get(),other.Get());EXPECT_TRUE(sequence.RecoveryRequired());
 }
 TEST_F(AxoneArborLocalSequenceCheck, AnUnchangedCallerPacketCannotMasqueradeAsAnotherDeclaredPattern){
