@@ -5,7 +5,15 @@ Code review PulseLib `025d809f7b86cc79e18ddd711c6adc40e2396bf8`:
 отдельно указанных state flags. Штатное сохранение XML/Copy не подтверждает
 effective child physics и не восстанавливает скрытые trim/search histories.
 
-## Optional C-trim: восемь свойств обоих классов
+Актуализация05.12: таблицы ниже описывают legacy consumers и их ограничения;
+их поля не являются автоматически политиками V2. Native owned C-search уже
+объединён в PulseLib025652b1 и принят в конечном A7: реальный C0, On/Off,
+сохранение неоднородности и перенос проверяются отдельно. Запрет legacy
+SyncCapacitanceTrim>0 сохраняется. [Текущая граница](ControllerCapabilities.ru.md),
+[схемы и владельцы](ConfiguredPropertyContracts.ru.md),
+[область A7](ReviewedContractCoverage-20261202.ru.md).
+
+## Legacy optional C-trim: восемь свойств обоих классов
 
 | Свойство | Тип/default/единицы | Legacy consumer и ограничения |
 |---|---|---|
@@ -25,7 +33,7 @@ ApplyDendriteCapacitances заменяет Exc и Inh capacities одним ck; 
 изменённого input, Branch — соответствующего pulse; новый общий кабель требует
 консервативной invalidation всех затронутых наблюдений и fresh final sweep.
 
-Новый trim обязан хранить per-segment baseline эффективных каналов, применять
+Контракт native C-search требует хранить per-segment baseline эффективных каналов, применять
 разрешённый scale, проверять каждый канал и conductance/integrator после edit,
 сохранять roundtrip. Подстановка 1nF при отсутствующем parent C запрещена:
 старый PostTune Branch reconstruction действительно использовал такой fallback.
@@ -39,7 +47,8 @@ C-trim: V2 SyncCapacitanceTrim>0 по-прежнему не поддержива
 
 Сверка06.11: запрет legacy `SyncCapacitanceTrim>0` сохраняется также в
 проверяемом кандидате12d. Он не означает отсутствия отдельного explicit
-C-search schema4 в этой ветке; этот поиск ещё не включён в принятый develop.
+C-search schema4 в этой ветке. Фраза прежнего среза «ещё не включён в develop»
+теперь историческая: код объединён, scoped-приёмка A7 указана выше.
 Не переносить значения SyncCapTrimGain/MinTau в новую декларацию без явного
 отображения: [точные версии и владельцы](ControllerCapabilities.ru.md).
 

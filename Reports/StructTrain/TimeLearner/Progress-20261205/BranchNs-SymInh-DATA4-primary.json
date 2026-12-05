@@ -1,0 +1,51 @@
+{
+  "catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 26839,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/23/2303b8aa0089e08b0307597ae58eb50304116960881901ce38954747e42c8949",
+    "schema_version": 1,
+    "sha256": "2303b8aa0089e08b0307597ae58eb50304116960881901ce38954747e42c8949"
+  },
+  "compressed_bytes": 49606624,
+  "execution": "completed",
+  "expanded_bytes": 711462935,
+  "independent_restoration_complete": false,
+  "members": 1398,
+  "named_catalogue": {
+    "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-final-BranchNs-SymInh-DATA4-recognition-primary-20261205.json",
+    "sha256": "2303b8aa0089e08b0307597ae58eb50304116960881901ce38954747e42c8949",
+    "size": 26839
+  },
+  "new_Train": false,
+  "objects": {
+    "bundle.json": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 269598,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/82/826fb80e15769a10dd9fba85b0659709a29432e7deb0d069d39872774fc0badf",
+      "schema_version": 2,
+      "sha256": "826fb80e15769a10dd9fba85b0659709a29432e7deb0d069d39872774fc0badf",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "primary.tar.xz": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 49606624,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+      "schema_version": 2,
+      "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    }
+  },
+  "scientific_verdict": null,
+  "validity": "valid_complete_matched_physical_primary",
+  "independent_acceptance_document": "Docs/StructTrain/TimeLearner/FinalSymInhBranchNsIndependentVisualAcceptance-20261205.json",
+  "producer_independent_restoration_flag_is_historical": true
+}

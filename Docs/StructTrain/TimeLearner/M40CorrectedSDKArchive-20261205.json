@@ -1,0 +1,817 @@
+{
+  "kind": "timelearner_original_M40_corrected_SDK_archive",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:37:49.165105+00:00",
+  "export": {
+    "job_id": "M40-routing-SDK-runtime-and-source-archive-20261205-r2",
+    "unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "terminal.json": {
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "new_compilation": false,
+      "projections": [
+        {
+          "commit": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/root.pack",
+            "sha256": "a21ad5b7d620fd109d578dc3b6b26e728275e0e597522424a68e82d4072e52c5",
+            "size": 6795050
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/root-projection.json",
+            "sha256": "bcb0ff029ae6800c90c0e6dc1a0aeb7baf42869a582bc54e0b29476a1c4d0167",
+            "size": 755355
+          },
+          "relative_path": "",
+          "role": "compiled",
+          "selected_bytes": 13659141,
+          "selected_files": 1988
+        },
+        {
+          "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Bin.pack",
+            "sha256": "a2996851adcb87262784c545258cff3cb18a44a1e5b5258094cf192f92cca44b",
+            "size": 686711
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Bin-projection.json",
+            "sha256": "5307b885a5ca7d7c64be79ef61591610a7f7beb056d59a0f3819e5b9020a64e8",
+            "size": 87661
+          },
+          "relative_path": "Bin",
+          "role": "compiled",
+          "selected_bytes": 3639175,
+          "selected_files": 277
+        },
+        {
+          "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Nmsdk-MotionControlLib.pack",
+            "sha256": "b744d92cb16429ed5a25b062e2268a160ce572295e8763a1039b78ddfccecd1b",
+            "size": 178031
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Nmsdk-MotionControlLib-projection.json",
+            "sha256": "14630d4e934812544e76ff295a34bd9109ea5522ec370947c0d7b3bbf1d8557d",
+            "size": 26355
+          },
+          "relative_path": "Libraries/Nmsdk-MotionControlLib",
+          "role": "compiled",
+          "selected_bytes": 847583,
+          "selected_files": 93
+        },
+        {
+          "commit": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Nmsdk-PulseLib.pack",
+            "sha256": "0077d879734155402f842e86b721ec4d39dbfa5e6382d0536ea7bcf2d3a53e1e",
+            "size": 2097412
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Nmsdk-PulseLib-projection.json",
+            "sha256": "1d90b5dbf83429575bf047b7d7280d63aa5377fd93c0450f83badf2170fe02ee",
+            "size": 211818
+          },
+          "relative_path": "Libraries/Nmsdk-PulseLib",
+          "role": "compiled",
+          "selected_bytes": 8580545,
+          "selected_files": 723
+        },
+        {
+          "commit": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-BasicLib.pack",
+            "sha256": "072a94062df0db8737c91373c101202aa38046d8dee91702352df395cab79e82",
+            "size": 30454
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-BasicLib-projection.json",
+            "sha256": "dfa5de21e03d13894532f2b00dfdff49dca21e36e16b75107ce2fe56a64de4f6",
+            "size": 11699
+          },
+          "relative_path": "Libraries/Rdk-BasicLib",
+          "role": "compiled",
+          "selected_bytes": 118967,
+          "selected_files": 43
+        },
+        {
+          "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-CvBasicLib.pack",
+            "sha256": "312acde87b35a3dbb887bd4eb0a4b30fa1634a798d15270ffac59da8d20ff376",
+            "size": 183185
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-CvBasicLib-projection.json",
+            "sha256": "bef3ef0fd0fec069bf59c63a0140efd401486d3888b1bc13c06edc992546fe14",
+            "size": 35283
+          },
+          "relative_path": "Libraries/Rdk-CvBasicLib",
+          "role": "compiled",
+          "selected_bytes": 740620,
+          "selected_files": 132
+        },
+        {
+          "commit": "de40b008e990105856726e01230dde19f42a90a9",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-HardwareLib.pack",
+            "sha256": "68be75384611ea46b05fdc100b0f498afc434bc0d7b50ca9e68c8e59bbf709e3",
+            "size": 1974703
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Libraries_Rdk-HardwareLib-projection.json",
+            "sha256": "1dbf38bf355ff5b10054df60a3a04ef347d30b7fe27bd928f46788481417ca7f",
+            "size": 102770
+          },
+          "relative_path": "Libraries/Rdk-HardwareLib",
+          "role": "compiled",
+          "selected_bytes": 3532296,
+          "selected_files": 348
+        },
+        {
+          "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Rdk.pack",
+            "sha256": "8115530e5e40ce060a76fd042f86454787f1d264190bfb6a47e4b154cbf3cc6a",
+            "size": 12361739
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/Rdk-projection.json",
+            "sha256": "e47a23c2e23432a80fe9846581798a563afeff6a6c2bb0077c78ed22fdf02b0d",
+            "size": 525689
+          },
+          "relative_path": "Rdk",
+          "role": "compiled",
+          "selected_bytes": 22377308,
+          "selected_files": 1783
+        },
+        {
+          "commit": "2c285cb472134fc92394153c089603a830a03f70",
+          "pack": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/resources_Bin.pack",
+            "sha256": "8a8ea4c3090694b7b5eedb0cba80eb3225a8e7bf78031fa777650c6d0b5bdfab",
+            "size": 2252606
+          },
+          "projection": {
+            "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/native-runtime-reuse/M40-routing-SDK-runtime-and-source-archive-20261205-r2/resources_Bin-projection.json",
+            "sha256": "49e1848e0cb824a6e5b77030c36d7d278e983d7857de3538d031d1a883fac3e1",
+            "size": 151714
+          },
+          "relative_path": "Bin",
+          "role": "resources",
+          "selected_bytes": 5990465,
+          "selected_files": 480
+        }
+      ],
+      "relocated_runtime_admitted": false,
+      "runtime_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 235681,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4a/4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c",
+        "schema_version": 1,
+        "sha256": "4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c"
+      },
+      "scientific_verdict": null,
+      "source_SDK_modified": false,
+      "source_and_actor_unchanged": true,
+      "source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+          "status": ""
+        }
+      },
+      "unique_runtime_bytes": 135098542
+    },
+    "terminal_record": {
+      "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-routing-SDK-runtime-and-source-archive-20261205-r2/terminal.json",
+      "size": 9445,
+      "sha256": "9f9535559e0236ab0b1fb15eace8ab13740862d68cc8693fceb679bbeed9167a"
+    }
+  },
+  "launch": {
+    "control_commit": "1ab6838fd76fa3021dda60d557ca923cebc1d932",
+    "request_sha256": "85ab27269b20119fbd9dba4325779e24bdee52b2cba3cc2053ce9336dd67f49a",
+    "unit": "tl-M40-routing-SDK-runtime-and-source-archive-20261205-r2",
+    "state": "MainPID=1803524\nActiveState=active\nSubState=running\nInvocationID=ca383596ce2c4ee2a95ebbf37437b305\n"
+  },
+  "independent_reader_launch": {
+    "control_commit": "91946837d3afa903e04325c60c406fd93597ad3e",
+    "request_sha256": "bea047ef4658f8dc6dca830ead166aaba983e7b2db8e821baf66bb7d8ac20320",
+    "unit": "tl-Elder-M40-routing-SDK-independent-archive-read-20261205-r1",
+    "state": "MainPID=1505500\nActiveState=active\nSubState=running\nInvocationID=a184077bd63841be98c5770e1095789f\n"
+  },
+  "independent_verification_complete": true,
+  "original_resource_commit": "2c285cb472134fc92394153c089603a830a03f70",
+  "compiled_resource_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+  "separate_resource_roles_preserved": true,
+  "preserved_r1_refusal": "Main registry requires complete positive-slot quantity shape; corrected coordinator holds full Main CPU/RAM/archive disk/write ownership in one lease. No Native repeated.",
+  "whole_plan_complete": false,
+  "actual_closed_Train_mapping_byte_closure": {
+    "actual_Train_loaded_files_record": {
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Branch-Ns-Fast3-cold-20261204-r1/train/process/loaded-files.json",
+      "sha256": "73d52f5260a27e61e73e5b56f78a32c21535f6626be591ed6e7840d23d426376",
+      "size": 4834
+    },
+    "actual_Train_loaded_files": [
+      {
+        "path": "/home/user/TimeLearnerSdkBuilds/classic-source-routing-20261204-r1/runtime/NeuroModelerConsole",
+        "sha256": "fed4ce382f18b9132e3d6a2821f1d42f7dfca51c4f1a1a47d944887df75a5c45",
+        "size": 27340264
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+        "size": 236616
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2",
+        "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+        "size": 5275592
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libQt6SerialPort.so.6.4.2",
+        "sha256": "0cfb17c7e8d458f92cd29bbc7bfcaf51c84536b263dbdffa8507341dedc0c0bc",
+        "size": 117800
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+        "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+        "size": 121128
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0",
+        "sha256": "d79627f7f00157521dde40d70481a871a7eb053d865679f3087f1dce1e220ca2",
+        "size": 137640
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0",
+        "sha256": "3c11c01a8ef1e32f0956414f9e81c8c5127cdb24ad018f9397c24fefa4a743db",
+        "size": 264376
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.83.0",
+        "sha256": "184c5caf6f03bf13352648c110975229e4c14e3ffb5f52d1d0ed720770bb41f2",
+        "size": 129352
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "size": 2129424
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libcap.so.2.66",
+        "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84",
+        "size": 51536
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+        "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+        "size": 79952
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "size": 183024
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+        "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75",
+        "size": 130056
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0",
+        "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+        "size": 1343056
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libglog.so.0.6.0",
+        "sha256": "cc080fc134a77c4a2e415e2143566aa925d01a858592a9e660eb5430c56bddf1",
+        "size": 155096
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+        "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+        "size": 352304
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+        "sha256": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed",
+        "size": 30795392
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+        "sha256": "87074a0be82f1b6f72495cbd405bd10c8a8cc68030b43ec647f238ebabc5a08f",
+        "size": 3455304
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+        "sha256": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d",
+        "size": 2140336
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5",
+        "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+        "size": 202904
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "size": 952616
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2",
+        "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+        "size": 572064
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+        "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+        "size": 625344
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "size": 2592224
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.8",
+        "sha256": "0d6934adafb2ef3c640382440c14d6bd60f391e688c000796ffcea0c72849269",
+        "size": 207288
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+        "sha256": "28e77a498f2f17f8cb883c91303f9901343ea0d8e34959d138dd462fcc9b201f",
+        "size": 63776
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+        "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+        "size": 113000
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+        "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+        "size": 755864
+      }
+    ],
+    "mapped_files": 28,
+    "runtime_archive": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 235681,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4a/4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c",
+      "schema_version": 1,
+      "sha256": "4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c"
+    },
+    "all_mapped_bytes_present_in_runtime_archive": true,
+    "missing": [],
+    "new_Native_calls": 0,
+    "source_process_ownership_freshly_reattested": false
+  },
+  "source_projection_publication_limit": "All18 H1/M40 source packs and inventories now have durable content-addressed references; source workspace retention is unnecessary. Publication does not retroactively attest at-run resource bytes or relocated ELF execution.",
+  "independent_reader": {
+    "terminal": {
+      "path": "/home/user/timelearner-refactor/readbacks/Elder-M40-routing-SDK-independent-archive-read-20261205-r1/terminal.json",
+      "size": 11424,
+      "sha256": "154c59f9de067083cb707e1538b9d4d6d574570faec69b256515bc780cfc9c46"
+    },
+    "closed_unit": "MainPID=0\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "result": {
+      "actual_resource_source": {
+        "files": 480,
+        "git_commit": "2c285cb472134fc92394153c089603a830a03f70",
+        "sha256": "d4f7ef8a157ccfa084a66e357ca4518a2b87af387e9f808b552b8770e76b0563"
+      },
+      "execution": "completed",
+      "local_runtime_materialized": false,
+      "new_Native_calls": 0,
+      "new_compilation": false,
+      "relocated_runtime_admitted": false,
+      "runtime_archive": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 235681,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4a/4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c",
+        "schema_version": 1,
+        "sha256": "4a054385576e8d29aaa4d83e1e45142174fad3dd06d9751498b7ae09ed51ce9c"
+      },
+      "runtime_objects_verified": [
+        {
+          "bytes": 558,
+          "roles": [
+            "app_ini"
+          ],
+          "sha256": "0546451e97168c48400d81c38bc338226eea6c6143e0c9a26c07a3c0dc3cf76c"
+        },
+        {
+          "bytes": 755864,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+        },
+        {
+          "bytes": 117800,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "0cfb17c7e8d458f92cd29bbc7bfcaf51c84536b263dbdffa8507341dedc0c0bc"
+        },
+        {
+          "bytes": 207288,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "0d6934adafb2ef3c640382440c14d6bd60f391e688c000796ffcea0c72849269"
+        },
+        {
+          "bytes": 1027128,
+          "roles": [
+            "compiler"
+          ],
+          "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769"
+        },
+        {
+          "bytes": 352304,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1"
+        },
+        {
+          "bytes": 129352,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "184c5caf6f03bf13352648c110975229e4c14e3ffb5f52d1d0ed720770bb41f2"
+        },
+        {
+          "bytes": 2592224,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+        },
+        {
+          "bytes": 202904,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d"
+        },
+        {
+          "bytes": 130056,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75"
+        },
+        {
+          "bytes": 63776,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "28e77a498f2f17f8cb883c91303f9901343ea0d8e34959d138dd462fcc9b201f"
+        },
+        {
+          "bytes": 264376,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "3c11c01a8ef1e32f0956414f9e81c8c5127cdb24ad018f9397c24fefa4a743db"
+        },
+        {
+          "bytes": 572064,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9"
+        },
+        {
+          "bytes": 952616,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+        },
+        {
+          "bytes": 236616,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+        },
+        {
+          "bytes": 625344,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f"
+        },
+        {
+          "bytes": 51536,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84"
+        },
+        {
+          "bytes": 2129424,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+        },
+        {
+          "bytes": 3455304,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "87074a0be82f1b6f72495cbd405bd10c8a8cc68030b43ec647f238ebabc5a08f"
+        },
+        {
+          "bytes": 1343056,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4"
+        },
+        {
+          "bytes": 5275592,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390"
+        },
+        {
+          "bytes": 121128,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093"
+        },
+        {
+          "bytes": 53547528,
+          "roles": [
+            "executable"
+          ],
+          "sha256": "a94f03be178cdce79d8682e53a0eb8e3933869d31b090d1122ed9bba35bb5d7f"
+        },
+        {
+          "bytes": 30795392,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed"
+        },
+        {
+          "bytes": 155096,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "cc080fc134a77c4a2e415e2143566aa925d01a858592a9e660eb5430c56bddf1"
+        },
+        {
+          "bytes": 79952,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c"
+        },
+        {
+          "bytes": 137640,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "d79627f7f00157521dde40d70481a871a7eb053d865679f3087f1dce1e220ca2"
+        },
+        {
+          "bytes": 183024,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+        },
+        {
+          "bytes": 2140336,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d"
+        },
+        {
+          "bytes": 113000,
+          "roles": [
+            "resolved_library"
+          ],
+          "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+        },
+        {
+          "bytes": 27340264,
+          "roles": [
+            "executable"
+          ],
+          "sha256": "fed4ce382f18b9132e3d6a2821f1d42f7dfca51c4f1a1a47d944887df75a5c45"
+        }
+      ],
+      "scientific_verdict": null,
+      "source_and_actor_unchanged": true,
+      "source_closure": {
+        "Bin": {
+          "head": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "recorded_gitlink": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "recorded_gitlink": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "status": ""
+        },
+        "root": {
+          "head": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+          "status": ""
+        }
+      },
+      "source_projections_restored": [
+        {
+          "commit": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+          "relative_path": "",
+          "result": {
+            "commit": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+            "full_SDK_verified": false,
+            "pack_sha256": "a21ad5b7d620fd109d578dc3b6b26e728275e0e597522424a68e82d4072e52c5",
+            "selected_bytes": 13659141,
+            "selected_files": 1988
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+          "relative_path": "Bin",
+          "result": {
+            "commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+            "full_SDK_verified": false,
+            "pack_sha256": "a2996851adcb87262784c545258cff3cb18a44a1e5b5258094cf192f92cca44b",
+            "selected_bytes": 3639175,
+            "selected_files": 277
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "relative_path": "Libraries/Nmsdk-MotionControlLib",
+          "result": {
+            "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "full_SDK_verified": false,
+            "pack_sha256": "b744d92cb16429ed5a25b062e2268a160ce572295e8763a1039b78ddfccecd1b",
+            "selected_bytes": 847583,
+            "selected_files": 93
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+          "relative_path": "Libraries/Nmsdk-PulseLib",
+          "result": {
+            "commit": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+            "full_SDK_verified": false,
+            "pack_sha256": "0077d879734155402f842e86b721ec4d39dbfa5e6382d0536ea7bcf2d3a53e1e",
+            "selected_bytes": 8580545,
+            "selected_files": 723
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "relative_path": "Libraries/Rdk-BasicLib",
+          "result": {
+            "commit": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "full_SDK_verified": false,
+            "pack_sha256": "072a94062df0db8737c91373c101202aa38046d8dee91702352df395cab79e82",
+            "selected_bytes": 118967,
+            "selected_files": 43
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "relative_path": "Libraries/Rdk-CvBasicLib",
+          "result": {
+            "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "full_SDK_verified": false,
+            "pack_sha256": "312acde87b35a3dbb887bd4eb0a4b30fa1634a798d15270ffac59da8d20ff376",
+            "selected_bytes": 740620,
+            "selected_files": 132
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "de40b008e990105856726e01230dde19f42a90a9",
+          "relative_path": "Libraries/Rdk-HardwareLib",
+          "result": {
+            "commit": "de40b008e990105856726e01230dde19f42a90a9",
+            "full_SDK_verified": false,
+            "pack_sha256": "68be75384611ea46b05fdc100b0f498afc434bc0d7b50ca9e68c8e59bbf709e3",
+            "selected_bytes": 3532296,
+            "selected_files": 348
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "relative_path": "Rdk",
+          "result": {
+            "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+            "full_SDK_verified": false,
+            "pack_sha256": "8115530e5e40ce060a76fd042f86454787f1d264190bfb6a47e4b154cbf3cc6a",
+            "selected_bytes": 22377308,
+            "selected_files": 1783
+          },
+          "role": "compiled"
+        },
+        {
+          "commit": "2c285cb472134fc92394153c089603a830a03f70",
+          "relative_path": "Bin",
+          "result": {
+            "commit": "2c285cb472134fc92394153c089603a830a03f70",
+            "full_SDK_verified": false,
+            "pack_sha256": "8a8ea4c3090694b7b5eedb0cba80eb3225a8e7bf78031fa777650c6d0b5bdfab",
+            "selected_bytes": 5990465,
+            "selected_files": 480
+          },
+          "role": "resources"
+        }
+      ],
+      "unique_runtime_bytes_verified": 135098542
+    }
+  },
+  "source_projection_object_publication_launch": {
+    "control_commit": "0a69a988a0aa0eff627c84b8157b29d35d0e17ac",
+    "request_sha256": "0a16834f22554fdca7ef263c296e20b2c565acaf28a01eac8d90bcec483a9676",
+    "unit": "tl-Elder-H1-and-M40-source-projection-publication-20261205-r2",
+    "state": "MainPID=1515198\nActiveState=active\nSubState=running\nInvocationID=7862a68b5a084a299d9a5481e1423350\n"
+  },
+  "durable_source_projection_catalogue": "NativeSDKSourceCataloguesAccepted-20261205.json"
+}

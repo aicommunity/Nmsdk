@@ -1,0 +1,877 @@
+{
+  "kind": "timelearner_first_additional_LT_independent_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T23:24:23.230534+00:00",
+  "archive_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 27315,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/ca/cae58f4671d862e54869fabe4d3b451fd4714cefd8dc5f8ea8de0d701a104cf9",
+    "schema_version": 1,
+    "sha256": "cae58f4671d862e54869fabe4d3b451fd4714cefd8dc5f8ea8de0d701a104cf9"
+  },
+  "reader_terminal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/terminal.json",
+    "size": 729,
+    "sha256": "4dbae56036adb941e32560c7a151b2798c2d53bf6dda7dd6f36526d94005e79a"
+  },
+  "closed_reader_unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "full_archive_members_verified": 1027,
+  "expanded_primary_bytes": 679242149,
+  "observations_recomputed": 24,
+  "full_metrics_match": true,
+  "figure_sets": 48,
+  "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1",
+  "cache_manifest": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/cache.json",
+    "size": 95690,
+    "sha256": "6e500b411493465a3e39b2ba0b24309b450d850fc15ce40986bdab5588018065"
+  },
+  "negative_source_bindings": {
+    "checks": {
+      "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+      "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_Train": false
+  },
+  "selected_figures_actually_viewed": [
+    {
+      "label": "soma-TP",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-0-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-0-positive-full.png",
+        "bytes": 187712,
+        "sha256": "d567033ec52ee6d74ce955ef121fdfd2190ded585a319447376ef2011167786d"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "classic-rs-native-test",
+        "response": "TP",
+        "title": "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ в заданном окне"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 50808164,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ea/ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "schema_version": 2,
+          "sha256": "ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1829248,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "73bef514090b64d7ae3ce7d9a589fb358a048e491bcba40dd08185b1ced61da0"
+        },
+        "model_revision": "e942b5003c4ed2f483787712ff330528e043b3e08d02dc79d57a83b757d7f2d5",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.49149999999999994
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.09000000000000001,
+          0.4735,
+          0.09000000000000001,
+          0.09000000000000001
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 4,
+        "soma_count": 4,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -9.874747975473497e-05,
+              0.002132945562702275
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 187712,
+              "sha256": "d567033ec52ee6d74ce955ef121fdfd2190ded585a319447376ef2011167786d"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 55852,
+              "sha256": "526b3bfac043ef4a73afaf6eec44738ba5ca93d94c361d58a4a20c1ffac700c7"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 242099,
+            "sha256": "6ede684d87857585d7bb67e4e0af8d27d821ca7089064852fe3141177f707888"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 92912,
+            "sha256": "078d1b8a95a659fb808e73bc0dc101da38b8b3e8eadd0a121519b9184fd6cf97"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.09000000000000001,
+          0.4735,
+          0.09000000000000001,
+          0.09000000000000001
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-rs-additional-lt-selected-qa-a1\\soma-TP.png"
+    },
+    {
+      "label": "soma-FP",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-4-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-4-positive-full.png",
+        "bytes": 189052,
+        "sha256": "2560a30106b12aa11a12bd7b312f59109fd2170ee2ddb4faa9289546ec31d81d"
+      },
+      "figure": {
+        "id": "test-phasea-row-4",
+        "case_id": "classic-rs-native-test",
+        "response": "FP",
+        "title": "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test\nОтвлекающий паттерн · сброс динамики · 20; 220; 240 мс",
+        "trial_id": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1/Test/phasea-row-4",
+        "sample_id": "phasea-row-4",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test",
+          "Отвлекающий паттерн · сброс динамики · 20; 220; 240 мс",
+          "Ложное срабатывание"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 50808164,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ea/ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "schema_version": 2,
+          "sha256": "ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1871430,
+          "path": "observations/test-phasea-row-4.json",
+          "sha256": "7abedcfdd500f9f1870feb6cae1df921f9c013cf8b3b2056a266775afb43f4ff"
+        },
+        "model_revision": "e942b5003c4ed2f483787712ff330528e043b3e08d02dc79d57a83b757d7f2d5",
+        "onset": 8.012,
+        "relative_stimulus_times": [
+          0.0,
+          0.019999999999999574,
+          0.2400000000000002,
+          0.4800000000000004
+        ],
+        "relative_spike_times": [
+          0.023999999999999133,
+          0.4919999999999991
+        ],
+        "relative_begin": -0.009999999999999787,
+        "relative_end": 1.9900000000000002,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.027999999999998693,
+          0.43799999999999883,
+          0.027999999999998693,
+          0.027999999999998693
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 4,
+        "soma_count": 4,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -9.874747975473497e-05,
+              0.002132945562702275
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-4-positive-full.png",
+              "bytes": 189052,
+              "sha256": "2560a30106b12aa11a12bd7b312f59109fd2170ee2ddb4faa9289546ec31d81d"
+            },
+            {
+              "name": "test-phasea-row-4-positive-full.svg",
+              "bytes": 56136,
+              "sha256": "1d3d3fefe69d053029209329b2e89bfda6e89bfe38fe73478e523e9aabba7858"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-4.png",
+            "bytes": 241684,
+            "sha256": "41989f637f868fb070aa7efeeabcc552c10bf748d9ed3725fc9274f251aefb45"
+          },
+          {
+            "name": "test-phasea-row-4.svg",
+            "bytes": 93672,
+            "sha256": "f7cae3b86cf457c8834e5476fd4f90b0d3e253b098e01ec39ff26a09411bb9bc"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.027999999999998693,
+          0.43799999999999883,
+          0.027999999999998693,
+          0.027999999999998693
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-rs-additional-lt-selected-qa-a1\\soma-FP.png"
+    },
+    {
+      "label": "soma-TN",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-1-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-1-positive-full.png",
+        "bytes": 182775,
+        "sha256": "e2e815b21e4dbf5c64f4143fe160cc2395fa2517c599b67c4efa61674069be50"
+      },
+      "figure": {
+        "id": "test-phasea-row-1",
+        "case_id": "classic-rs-native-test",
+        "response": "TN",
+        "title": "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test\nОтвлекающий паттерн · сброс динамики · 240; 160; 80 мс",
+        "trial_id": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1/Test/phasea-row-1",
+        "sample_id": "phasea-row-1",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test",
+          "Отвлекающий паттерн · сброс динамики · 240; 160; 80 мс",
+          "Правильное отклонение"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 50808164,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ea/ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "schema_version": 2,
+          "sha256": "ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1760601,
+          "path": "observations/test-phasea-row-1.json",
+          "sha256": "9765fa047508540b1c8d9f0416f506575d9084c9fb0e858a35f85b1b74dbb364"
+        },
+        "model_revision": "e942b5003c4ed2f483787712ff330528e043b3e08d02dc79d57a83b757d7f2d5",
+        "onset": 2.0105,
+        "relative_stimulus_times": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "relative_begin": -0.009999999999999787,
+        "relative_end": 1.9900000000000007,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.4900000000000002,
+          0.8694999999999999,
+          0.4900000000000002,
+          0.4900000000000002
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 4,
+        "soma_count": 4,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -9.874747975473497e-05,
+              0.002132945562702275
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ],
+            [
+              -0.0003263784114925117,
+              0.0070497736882382525
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-1-positive-full.png",
+              "bytes": 182775,
+              "sha256": "e2e815b21e4dbf5c64f4143fe160cc2395fa2517c599b67c4efa61674069be50"
+            },
+            {
+              "name": "test-phasea-row-1-positive-full.svg",
+              "bytes": 55099,
+              "sha256": "eb23aaf52a174193e968d637efe0a2aa9c8f0b2e06002ef94e3d0a7ae233fe27"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-1.png",
+            "bytes": 232267,
+            "sha256": "3507dfeb47a7cd9a372c373f814c0b11e096d10f9d4baabee85c745fbb344ca3"
+          },
+          {
+            "name": "test-phasea-row-1.svg",
+            "bytes": 88664,
+            "sha256": "3733029ec75deac74372add953d3e9de51e663c725e6b41d8db78164038bcdd1"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.4900000000000002,
+          0.8694999999999999,
+          0.4900000000000002,
+          0.4900000000000002
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-rs-additional-lt-selected-qa-a1\\soma-TN.png"
+    },
+    {
+      "label": "lt-TP-full",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-0-positive-full.png",
+        "bytes": 102724,
+        "sha256": "f77d9549e39ead57f24c54f77bfbc7919f28ce803e0a6ed9af37d4b7ff489908"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "classic-rs-native-test",
+        "response": "TP",
+        "title": "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ в заданном окне"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 50808164,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ea/ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "schema_version": 2,
+          "sha256": "ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1829248,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "73bef514090b64d7ae3ce7d9a589fb358a048e491bcba40dd08185b1ced61da0"
+        },
+        "model_revision": "e942b5003c4ed2f483787712ff330528e043b3e08d02dc79d57a83b757d7f2d5",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.49149999999999994
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "lt_potential",
+        "recorded_channel_maximum_times": [
+          0.492
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 4,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.00019033101611719007,
+              0.004111149948131305
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 102724,
+              "sha256": "f77d9549e39ead57f24c54f77bfbc7919f28ce803e0a6ed9af37d4b7ff489908"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 17388,
+              "sha256": "77e9e83d7e40119b5a0aaf155c342ba16265c418c164722012a85743ac5d13d4"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 113815,
+            "sha256": "56abd24b7f06955e7ba3bd3c68fe9f5576e1f2aa35791ab300ca082995046aaf"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 26909,
+            "sha256": "4f641f458fc210c2bbd2825690819129e404b4addf6817f8b5021cecbbadb218"
+          }
+        ],
+        "decision_threshold": 0.0035194468702345882,
+        "threshold_clipped_in_positive_full_view": false,
+        "recorded_channel_descriptor": {
+          "class": "TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000_LTZone",
+          "path": "$.LTZone.Potential",
+          "sample_phase": "native_after_children",
+          "units": "model_units_SI_unverified"
+        },
+        "native_event_detail": {
+          "time_limits": [
+            0.48849999999999993,
+            0.49449999999999994
+          ],
+          "sample_indices": [
+            997,
+            998,
+            999,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.4885,
+              0.00314723517489246,
+              0.0
+            ],
+            [
+              0.489,
+              0.0032435890929352063,
+              0.0
+            ],
+            [
+              0.4895,
+              0.0033264185449349837,
+              0.0
+            ],
+            [
+              0.49,
+              0.0033962911247218397,
+              0.0
+            ],
+            [
+              0.49049999999999994,
+              0.003453841817118608,
+              0.0
+            ],
+            [
+              0.491,
+              0.003499749793403617,
+              0.0
+            ],
+            [
+              0.49149999999999994,
+              0.003534719860125879,
+              0.0
+            ],
+            [
+              0.492,
+              0.003559467740262723,
+              0.0
+            ],
+            [
+              0.49249999999999994,
+              -0.5797586248298117,
+              0.0
+            ],
+            [
+              0.493,
+              -1.0762799635328635,
+              0.0
+            ],
+            [
+              0.49349999999999994,
+              -0.9685704103851438,
+              0.0
+            ],
+            [
+              0.494,
+              -0.877916853611407,
+              0.0
+            ],
+            [
+              0.49449999999999994,
+              -0.8014885177771945,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "test-phasea-row-0-native-detail.png",
+              "bytes": 119260,
+              "sha256": "f3f94cf72efdbe5df2cc989c6229c3b6885d1ac6ec2abe4dda91da13b004e47e"
+            },
+            {
+              "name": "test-phasea-row-0-native-detail.svg",
+              "bytes": 24569,
+              "sha256": "a7b657dac9f67c2a3322f9087ffab518eb0a54372c072953f27c5c0dd8977078"
+            }
+          ]
+        }
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-rs-additional-lt-selected-qa-a1\\lt-TP-full.png"
+    },
+    {
+      "label": "lt-TP-detail",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-ClassicRs-AdditionalLT-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-native-detail.png",
+      "expected": {
+        "name": "test-phasea-row-0-native-detail.png",
+        "bytes": 119260,
+        "sha256": "f3f94cf72efdbe5df2cc989c6229c3b6885d1ac6ec2abe4dda91da13b004e47e"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "classic-rs-native-test",
+        "response": "TP",
+        "title": "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-ClassicRs-AdditionalLT-DATA4-frozen8-20261205-r1/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Classic · Rs · общий контроллер · AsymRm C1нФ · LT0,3/0,4нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ в заданном окне"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 50808164,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ea/ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "schema_version": 2,
+          "sha256": "ea95367b1da68f06204de901f941afac7e5844734195e64a98f8c92596124ef9",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1829248,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "73bef514090b64d7ae3ce7d9a589fb358a048e491bcba40dd08185b1ced61da0"
+        },
+        "model_revision": "e942b5003c4ed2f483787712ff330528e043b3e08d02dc79d57a83b757d7f2d5",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.49149999999999994
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "lt_potential",
+        "recorded_channel_maximum_times": [
+          0.492
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 4,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.00019033101611719007,
+              0.004111149948131305
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 102724,
+              "sha256": "f77d9549e39ead57f24c54f77bfbc7919f28ce803e0a6ed9af37d4b7ff489908"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 17388,
+              "sha256": "77e9e83d7e40119b5a0aaf155c342ba16265c418c164722012a85743ac5d13d4"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 113815,
+            "sha256": "56abd24b7f06955e7ba3bd3c68fe9f5576e1f2aa35791ab300ca082995046aaf"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 26909,
+            "sha256": "4f641f458fc210c2bbd2825690819129e404b4addf6817f8b5021cecbbadb218"
+          }
+        ],
+        "decision_threshold": 0.0035194468702345882,
+        "threshold_clipped_in_positive_full_view": false,
+        "recorded_channel_descriptor": {
+          "class": "TLAdditionalAsymRmC1e9LtExc3e10Inh4e10F2000_LTZone",
+          "path": "$.LTZone.Potential",
+          "sample_phase": "native_after_children",
+          "units": "model_units_SI_unverified"
+        },
+        "native_event_detail": {
+          "time_limits": [
+            0.48849999999999993,
+            0.49449999999999994
+          ],
+          "sample_indices": [
+            997,
+            998,
+            999,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.4885,
+              0.00314723517489246,
+              0.0
+            ],
+            [
+              0.489,
+              0.0032435890929352063,
+              0.0
+            ],
+            [
+              0.4895,
+              0.0033264185449349837,
+              0.0
+            ],
+            [
+              0.49,
+              0.0033962911247218397,
+              0.0
+            ],
+            [
+              0.49049999999999994,
+              0.003453841817118608,
+              0.0
+            ],
+            [
+              0.491,
+              0.003499749793403617,
+              0.0
+            ],
+            [
+              0.49149999999999994,
+              0.003534719860125879,
+              0.0
+            ],
+            [
+              0.492,
+              0.003559467740262723,
+              0.0
+            ],
+            [
+              0.49249999999999994,
+              -0.5797586248298117,
+              0.0
+            ],
+            [
+              0.493,
+              -1.0762799635328635,
+              0.0
+            ],
+            [
+              0.49349999999999994,
+              -0.9685704103851438,
+              0.0
+            ],
+            [
+              0.494,
+              -0.877916853611407,
+              0.0
+            ],
+            [
+              0.49449999999999994,
+              -0.8014885177771945,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "test-phasea-row-0-native-detail.png",
+              "bytes": 119260,
+              "sha256": "f3f94cf72efdbe5df2cc989c6229c3b6885d1ac6ec2abe4dda91da13b004e47e"
+            },
+            {
+              "name": "test-phasea-row-0-native-detail.svg",
+              "bytes": 24569,
+              "sha256": "a7b657dac9f67c2a3322f9087ffab518eb0a54372c072953f27c5c0dd8977078"
+            }
+          ]
+        }
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-classic-rs-additional-lt-selected-qa-a1\\lt-TP-detail.png"
+    }
+  ],
+  "all_generated_figures_manually_reviewed": false,
+  "soma_channel_mapping": {
+    "source_Git": {
+      "commit": "485c2ee51047cc7fc4931d96ce7c1eb20835f9a1",
+      "path": "Tests/Integration/Libraries/Test_PulseLib_MatchedPhysicalEvaluation.cpp",
+      "sha256": "6b43f1fede67b768ee2b395967fd4fb70b8d6545898b5bfd19f13b79e336e2cc"
+    },
+    "paths": [
+      "$.Soma1.SumPotential",
+      "$.Soma2.SumPotential",
+      "$.Soma3.SumPotential",
+      "$.Soma4.SumPotential"
+    ],
+    "threshold_channel": "$.LTZone.Potential",
+    "extra_LTMembrane_not_mislabelled_as_Soma2": true,
+    "scope": "Actual four Classic bindings required by passed native frozen fixture; NativeRecognitionTrial samples SumPotential in that binding order. Source graph import identity passed."
+  },
+  "selected_visual_checks": {
+    "complete_readable_headings": true,
+    "full_2s_observation_windows": true,
+    "actual_input_timestamps_overlaid": true,
+    "four_real_somatic_sections_readable": true,
+    "TP_FP_TN_examples": true,
+    "actual_LT_threshold_and_event_detail_readable": true,
+    "target_after_final_stimulus_visible": true
+  },
+  "classification": {
+    "TP": 1,
+    "FP": 4,
+    "FN": 0,
+    "TN": 3
+  },
+  "target_spike_lag_from_last_input_seconds": 0.0115,
+  "independent_holdout": false,
+  "training_certificate_transferred": false,
+  "causal_LT_effect_established": false,
+  "whole_plan_complete": false
+}

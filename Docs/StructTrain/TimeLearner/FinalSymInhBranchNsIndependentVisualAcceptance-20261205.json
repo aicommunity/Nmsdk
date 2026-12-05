@@ -1,0 +1,810 @@
+{
+  "kind": "timelearner_final_SymInh_BranchNs_independent_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:37:49.165105+00:00",
+  "archive_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 26839,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/23/2303b8aa0089e08b0307597ae58eb50304116960881901ce38954747e42c8949",
+    "schema_version": 1,
+    "sha256": "2303b8aa0089e08b0307597ae58eb50304116960881901ce38954747e42c8949"
+  },
+  "reader_launch": {
+    "control_commit": "872093fd7ec1ff857e29fd33b28d26062c846821",
+    "request_sha256": "4aaece1c819f087e084bc9d2f8cd66ff9e8d5b77cbdf947eaadfb2848d297458",
+    "unit": "tl-Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1",
+    "state": "MainPID=3592654\nActiveState=active\nSubState=running\nInvocationID=f169470d7d9f4cb584283832b44deccd\n"
+  },
+  "reader_terminal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/terminal.json",
+    "size": 729,
+    "sha256": "cbcf1babce81c7221c842f4c6787d40a4e6f8655459f6e93dc14002d76b20081"
+  },
+  "full_archive_members_verified": 1398,
+  "expanded_primary_bytes": 711462935,
+  "observations_recomputed": 24,
+  "full_metrics_match": true,
+  "figure_sets": 48,
+  "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1",
+  "cache_manifest": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/cache.json",
+    "size": 95689,
+    "sha256": "dbca673510420c6d7c6639c5723c0624f139b9c6b22e9ec031573e1f24231b43"
+  },
+  "negative_source_bindings": {
+    "checks": {
+      "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+      "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_Train": false
+  },
+  "selected_figures_actually_viewed": [
+    {
+      "label": "soma-TP",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-0-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-0-positive-full.png",
+        "bytes": 112836,
+        "sha256": "fad23c67ac820621ed92d5f3bf56e8a00a06868bda3d3869689c1c58744a1d5b"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "branch-ns-native-test",
+        "response": "TP",
+        "title": "Branch · Ns · общий контроллер · SymInh C1нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Branch · Ns · общий контроллер · SymInh C1нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ; есть преждевременный выход"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 49606624,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "schema_version": 2,
+          "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1372975,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "b19a9267e4a11d3b917e6aca3ef23bcbd67204e62d12b89190e8c7954aa16e55"
+        },
+        "model_revision": "508dc3f347c12184945cb08362844a0e5ba8aa7f155bb24724a590499f793819",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.2525
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.253
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 1,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0012485025841125486,
+              0.026967655816831047
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 112836,
+              "sha256": "fad23c67ac820621ed92d5f3bf56e8a00a06868bda3d3869689c1c58744a1d5b"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 19272,
+              "sha256": "ab175ddead375b1fb744c9ebab8609756f322e3dcc92458a5033a09baf55fa50"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 115973,
+            "sha256": "4109f169f5d885feba600d6002417bec0545b1b6ff4401b460066db9c0eedcd6"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 27344,
+            "sha256": "7ab79cb3471d4e95ac63f9afa89a5976f912bdbcc3e56239fd647365c9dceaff"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.253
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-branch-ns-syminh-selected-qa-a1\\soma-TP.png"
+    },
+    {
+      "label": "soma-FP",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-2-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-2-positive-full.png",
+        "bytes": 107444,
+        "sha256": "1db443661a927b477c1441ca5af118ea6544cf7913f0a0597bbc141ea444bf75"
+      },
+      "figure": {
+        "id": "test-phasea-row-2",
+        "case_id": "branch-ns-native-test",
+        "response": "FP",
+        "title": "Branch · Ns · общий контроллер · SymInh C1нФ · Test\nОтвлекающий паттерн · сброс динамики · 160; 80; 240 мс",
+        "trial_id": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2/Test/phasea-row-2",
+        "sample_id": "phasea-row-2",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Branch · Ns · общий контроллер · SymInh C1нФ · Test",
+          "Отвлекающий паттерн · сброс динамики · 160; 80; 240 мс",
+          "Ложное срабатывание"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 49606624,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "schema_version": 2,
+          "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1353384,
+          "path": "observations/test-phasea-row-2.json",
+          "sha256": "ea0f790ea43c4c2121158e8f8d040cb095b9d0a3b515cef706c853da5d54ed9a"
+        },
+        "model_revision": "508dc3f347c12184945cb08362844a0e5ba8aa7f155bb24724a590499f793819",
+        "onset": 4.011,
+        "relative_stimulus_times": [
+          0.0,
+          0.16000000000000014,
+          0.2400000000000002,
+          0.47999999999999954
+        ],
+        "relative_spike_times": [
+          0.4889999999999999
+        ],
+        "relative_begin": -0.009999999999999787,
+        "relative_end": 1.9900000000000002,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.4894999999999996
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 1,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0012485025841125486,
+              0.026967655816831047
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-2-positive-full.png",
+              "bytes": 107444,
+              "sha256": "1db443661a927b477c1441ca5af118ea6544cf7913f0a0597bbc141ea444bf75"
+            },
+            {
+              "name": "test-phasea-row-2-positive-full.svg",
+              "bytes": 19177,
+              "sha256": "756aa0399a4276ecc20dbcb2069585a0f9bc9098756744bc615eed3165aa68b1"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-2.png",
+            "bytes": 110159,
+            "sha256": "5f1643f1626e4628a7b386c3de0ec7b174d0ef910536f29447592f992f2417e4"
+          },
+          {
+            "name": "test-phasea-row-2.svg",
+            "bytes": 27232,
+            "sha256": "3c5f311c46e9c18d51e17f332908e3f5670db25bfc9a684999c3fe05b28df154"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.4894999999999996
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-branch-ns-syminh-selected-qa-a1\\soma-FP.png"
+    },
+    {
+      "label": "soma-TN",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-1-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-1-positive-full.png",
+        "bytes": 106023,
+        "sha256": "155a586a0d763161b467d47e508799c5e00211ad851be03fdad49346c8a9821e"
+      },
+      "figure": {
+        "id": "test-phasea-row-1",
+        "case_id": "branch-ns-native-test",
+        "response": "TN",
+        "title": "Branch · Ns · общий контроллер · SymInh C1нФ · Test\nОтвлекающий паттерн · сброс динамики · 240; 160; 80 мс",
+        "trial_id": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2/Test/phasea-row-1",
+        "sample_id": "phasea-row-1",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Branch · Ns · общий контроллер · SymInh C1нФ · Test",
+          "Отвлекающий паттерн · сброс динамики · 240; 160; 80 мс",
+          "Правильное отклонение"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 49606624,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "schema_version": 2,
+          "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1293361,
+          "path": "observations/test-phasea-row-1.json",
+          "sha256": "b61a5d4faeb93aa5c730ce37519823919542c27427dc6086724f199ea5813157"
+        },
+        "model_revision": "508dc3f347c12184945cb08362844a0e5ba8aa7f155bb24724a590499f793819",
+        "onset": 2.0105,
+        "relative_stimulus_times": [
+          0.0,
+          0.2400000000000002,
+          0.3999999999999999,
+          0.48
+        ],
+        "relative_spike_times": [],
+        "relative_begin": -0.009999999999999787,
+        "relative_end": 1.9900000000000007,
+        "frequency_hz": 2000.0,
+        "channel_source": "soma",
+        "recorded_channel_maximum_times": [
+          0.4950000000000001
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 1,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0012485025841125486,
+              0.026967655816831047
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-1-positive-full.png",
+              "bytes": 106023,
+              "sha256": "155a586a0d763161b467d47e508799c5e00211ad851be03fdad49346c8a9821e"
+            },
+            {
+              "name": "test-phasea-row-1-positive-full.svg",
+              "bytes": 18858,
+              "sha256": "823b23f01ecb6ed51ecb01a6626bc487cb7c1080ba8e7fa12b02ce1663da0ac4"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-1.png",
+            "bytes": 107885,
+            "sha256": "760cc584803d005603efdf7164468fe75104e53f7a041e7ccbcd47e488d35ff6"
+          },
+          {
+            "name": "test-phasea-row-1.svg",
+            "bytes": 26703,
+            "sha256": "e3efdd1b20059097e9aae71f4928a7e871a051c39f4d073b33caa8f95a04abdd"
+          }
+        ],
+        "recorded_soma_maximum_times": [
+          0.4950000000000001
+        ]
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-branch-ns-syminh-selected-qa-a1\\soma-TN.png"
+    },
+    {
+      "label": "lt-TP-full",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-positive-full.png",
+      "expected": {
+        "name": "test-phasea-row-0-positive-full.png",
+        "bytes": 116162,
+        "sha256": "6817d91053ea99f506a15e948687240260c5e7cbdca06348a4d73f74e13bc4c2"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "branch-ns-native-test",
+        "response": "TP",
+        "title": "Branch · Ns · общий контроллер · SymInh C1нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Branch · Ns · общий контроллер · SymInh C1нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ; есть преждевременный выход"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 49606624,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "schema_version": 2,
+          "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1372975,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "b19a9267e4a11d3b917e6aca3ef23bcbd67204e62d12b89190e8c7954aa16e55"
+        },
+        "model_revision": "508dc3f347c12184945cb08362844a0e5ba8aa7f155bb24724a590499f793819",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.2525
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "lt_potential",
+        "recorded_channel_maximum_times": [
+          0.253
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 1,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0012485025841125486,
+              0.026967655816831047
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 116162,
+              "sha256": "6817d91053ea99f506a15e948687240260c5e7cbdca06348a4d73f74e13bc4c2"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 19492,
+              "sha256": "9a1a9c69be16284b9c1a41e4837a0343950287547bc7c55be4a450e2cdf400a9"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 119807,
+            "sha256": "c52cfc9a53804ab13d12f2dbdf0305f08fb15c2303d5fe313b4d0aa24b89282c"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 27774,
+            "sha256": "aec64dd59c1f4d456e1b2b1b8c03a2c99a86229fd847aba4a53de52a2af9b58c"
+          }
+        ],
+        "decision_threshold": 0.023702245815903078,
+        "threshold_clipped_in_positive_full_view": false,
+        "recorded_channel_descriptor": {
+          "class": "TLAdditionalSymInhC1e9F2000_LTZone",
+          "path": "$.LTZone.Potential",
+          "sample_phase": "native_after_children",
+          "units": "model_units_SI_unverified"
+        },
+        "native_event_detail": {
+          "time_limits": [
+            0.2495,
+            0.2555
+          ],
+          "sample_indices": [
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.2495,
+              0.021787702869153325,
+              0.0
+            ],
+            [
+              0.25,
+              0.022235665657120762,
+              0.0
+            ],
+            [
+              0.2505,
+              0.02263402172953044,
+              0.0
+            ],
+            [
+              0.251,
+              0.022984147636002317,
+              0.0
+            ],
+            [
+              0.2515,
+              0.023287662422754596,
+              0.0
+            ],
+            [
+              0.252,
+              0.02354637322929598,
+              0.0
+            ],
+            [
+              0.2525,
+              0.023762228661099227,
+              0.0
+            ],
+            [
+              0.253,
+              0.023937278939935358,
+              0.0
+            ],
+            [
+              0.2535,
+              -0.17592635803674128,
+              0.0
+            ],
+            [
+              0.254,
+              -0.3658265254845613,
+              0.0
+            ],
+            [
+              0.2545,
+              -0.3462610520303695,
+              0.0
+            ],
+            [
+              0.255,
+              -0.32770277209794774,
+              0.0
+            ],
+            [
+              0.2555,
+              -0.31010079288762604,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "test-phasea-row-0-native-detail.png",
+              "bytes": 115095,
+              "sha256": "29958bdf4211933459f4d40520cf461759cd6e2d0bccca3b4d87d1f6aee97815"
+            },
+            {
+              "name": "test-phasea-row-0-native-detail.svg",
+              "bytes": 24877,
+              "sha256": "902e73b442bfd562c698d82086948816bead13fbaa01b54c614bf9773b1d87b3"
+            }
+          ]
+        }
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-branch-ns-syminh-selected-qa-a1\\lt-TP-full.png"
+    },
+    {
+      "label": "lt-TP-detail",
+      "source": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchNs-SymInh-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-native-detail.png",
+      "expected": {
+        "name": "test-phasea-row-0-native-detail.png",
+        "bytes": 115095,
+        "sha256": "29958bdf4211933459f4d40520cf461759cd6e2d0bccca3b4d87d1f6aee97815"
+      },
+      "figure": {
+        "id": "test-phasea-row-0",
+        "case_id": "branch-ns-native-test",
+        "response": "TP",
+        "title": "Branch · Ns · общий контроллер · SymInh C1нФ · Test\nЦелевой паттерн · сброс динамики · 80; 160; 240 мс",
+        "trial_id": "Jump12-final-BranchNs-SymInh-DATA4-frozen8-20261204-r2/Test/phasea-row-0",
+        "sample_id": "phasea-row-0",
+        "actual_reset_policy": "reset_per_trial",
+        "complete_heading_within_image": true,
+        "heading_lines": [
+          "Branch · Ns · общий контроллер · SymInh C1нФ · Test",
+          "Целевой паттерн · сброс динамики · 80; 160; 240 мс",
+          "Целевой ответ; есть преждевременный выход"
+        ],
+        "source_primary": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 49606624,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/58/58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "schema_version": 2,
+          "sha256": "58c6f67f3ef2bde6af7849d774ee80ec4b54529e9cc0f38f6156147ff14741a0",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "source_observation": {
+          "bytes": 1372975,
+          "path": "observations/test-phasea-row-0.json",
+          "sha256": "b19a9267e4a11d3b917e6aca3ef23bcbd67204e62d12b89190e8c7954aa16e55"
+        },
+        "model_revision": "508dc3f347c12184945cb08362844a0e5ba8aa7f155bb24724a590499f793819",
+        "onset": 0.01,
+        "relative_stimulus_times": [
+          0.0,
+          0.08,
+          0.24,
+          0.48
+        ],
+        "relative_spike_times": [
+          0.2525
+        ],
+        "relative_begin": -0.01,
+        "relative_end": 1.99,
+        "frequency_hz": 2000.0,
+        "channel_source": "lt_potential",
+        "recorded_channel_maximum_times": [
+          0.253
+        ],
+        "export_bbox": "tight",
+        "export_padding_inches": 0.06,
+        "plotted_channel_count": 1,
+        "soma_count": 1,
+        "limits_scope": "all declared illustrated trials of this case",
+        "response_limits_scope": "right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels",
+        "positive_full_view": {
+          "full_observation_window": true,
+          "late_positive_lobes_retained": true,
+          "negative_recharge_shown_in_primary_full_window": true,
+          "amplitude_limits_shared_with_other_trials_of_case": true,
+          "potential_limits": [
+            [
+              -0.0012485025841125486,
+              0.026967655816831047
+            ]
+          ],
+          "files": [
+            {
+              "name": "test-phasea-row-0-positive-full.png",
+              "bytes": 116162,
+              "sha256": "6817d91053ea99f506a15e948687240260c5e7cbdca06348a4d73f74e13bc4c2"
+            },
+            {
+              "name": "test-phasea-row-0-positive-full.svg",
+              "bytes": 19492,
+              "sha256": "9a1a9c69be16284b9c1a41e4837a0343950287547bc7c55be4a450e2cdf400a9"
+            }
+          ]
+        },
+        "data_rescaled": false,
+        "files": [
+          {
+            "name": "test-phasea-row-0.png",
+            "bytes": 119807,
+            "sha256": "c52cfc9a53804ab13d12f2dbdf0305f08fb15c2303d5fe313b4d0aa24b89282c"
+          },
+          {
+            "name": "test-phasea-row-0.svg",
+            "bytes": 27774,
+            "sha256": "aec64dd59c1f4d456e1b2b1b8c03a2c99a86229fd847aba4a53de52a2af9b58c"
+          }
+        ],
+        "decision_threshold": 0.023702245815903078,
+        "threshold_clipped_in_positive_full_view": false,
+        "recorded_channel_descriptor": {
+          "class": "TLAdditionalSymInhC1e9F2000_LTZone",
+          "path": "$.LTZone.Potential",
+          "sample_phase": "native_after_children",
+          "units": "model_units_SI_unverified"
+        },
+        "native_event_detail": {
+          "time_limits": [
+            0.2495,
+            0.2555
+          ],
+          "sample_indices": [
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531
+          ],
+          "recorded_time_lt_stimulus_rows": [
+            [
+              0.2495,
+              0.021787702869153325,
+              0.0
+            ],
+            [
+              0.25,
+              0.022235665657120762,
+              0.0
+            ],
+            [
+              0.2505,
+              0.02263402172953044,
+              0.0
+            ],
+            [
+              0.251,
+              0.022984147636002317,
+              0.0
+            ],
+            [
+              0.2515,
+              0.023287662422754596,
+              0.0
+            ],
+            [
+              0.252,
+              0.02354637322929598,
+              0.0
+            ],
+            [
+              0.2525,
+              0.023762228661099227,
+              0.0
+            ],
+            [
+              0.253,
+              0.023937278939935358,
+              0.0
+            ],
+            [
+              0.2535,
+              -0.17592635803674128,
+              0.0
+            ],
+            [
+              0.254,
+              -0.3658265254845613,
+              0.0
+            ],
+            [
+              0.2545,
+              -0.3462610520303695,
+              0.0
+            ],
+            [
+              0.255,
+              -0.32770277209794774,
+              0.0
+            ],
+            [
+              0.2555,
+              -0.31010079288762604,
+              0.0
+            ]
+          ],
+          "centre_kind": "first_recorded_spike",
+          "source_sample_count": 4001,
+          "no_downsampling": true,
+          "files": [
+            {
+              "name": "test-phasea-row-0-native-detail.png",
+              "bytes": 115095,
+              "sha256": "29958bdf4211933459f4d40520cf461759cd6e2d0bccca3b4d87d1f6aee97815"
+            },
+            {
+              "name": "test-phasea-row-0-native-detail.svg",
+              "bytes": 24877,
+              "sha256": "902e73b442bfd562c698d82086948816bead13fbaa01b54c614bf9773b1d87b3"
+            }
+          ]
+        }
+      },
+      "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-branch-ns-syminh-selected-qa-a1\\lt-TP-detail.png"
+    }
+  ],
+  "all_generated_figures_manually_reviewed": false,
+  "selected_visual_checks": {
+    "complete_readable_headings": true,
+    "full_2s_observation_windows": true,
+    "actual_input_timestamps_overlaid": true,
+    "shared_potential_scale_per_case": true,
+    "TP_FP_TN_examples": true,
+    "actual_LT_threshold_and_event_detail_readable": true,
+    "target_early_response_visible_and_labeled": true
+  },
+  "classification": {
+    "TP": 1,
+    "FP": 3,
+    "FN": 0,
+    "TN": 4
+  },
+  "target_spike_lag_from_last_input_seconds": -0.2275,
+  "independent_holdout": false,
+  "training_certificate_transferred": false,
+  "whole_plan_complete": false
+}

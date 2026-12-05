@@ -1,0 +1,63 @@
+{
+  "kind": "timelearner_two_SDK_source_projection_durable_publication_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:51:32.928147+00:00",
+  "launch": {
+    "control_commit": "0a69a988a0aa0eff627c84b8157b29d35d0e17ac",
+    "request_sha256": "0a16834f22554fdca7ef263c296e20b2c565acaf28a01eac8d90bcec483a9676",
+    "unit": "tl-Elder-H1-and-M40-source-projection-publication-20261205-r2",
+    "state": "MainPID=1515198\nActiveState=active\nSubState=running\nInvocationID=7862a68b5a084a299d9a5481e1423350\n"
+  },
+  "terminal_record": {
+    "path": "/home/user/timelearner-refactor/readbacks/Elder-H1-and-M40-source-projection-publication-20261205-r2/terminal.json",
+    "size": 900,
+    "sha256": "1cee478126c124bc7f8f5a08af536482a84e008754008380b49f6005fe7568ab"
+  },
+  "closed_unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "result": {
+    "SDKs": 2,
+    "at_run_resource_bytes_retrospectively_attested": false,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 32877,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/2b/2b31ba3a3f379043e088bda8933e80ae47ed45effe1611a6dcd7ecc40aa68264",
+      "schema_version": 2,
+      "sha256": "2b31ba3a3f379043e088bda8933e80ae47ed45effe1611a6dcd7ecc40aa68264",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "execution": "completed",
+    "new_Native_calls": 0,
+    "new_compilation": false,
+    "scientific_verdict": null,
+    "source_object_refs": 36,
+    "source_pack_and_actor_bytes_unchanged": true,
+    "source_projections": 18,
+    "source_workspace_required_after_publication": false,
+    "unique_source_object_bytes": 39029738
+  },
+  "source_sets": [
+    {
+      "name": "H1-Jump12-216",
+      "compiled_root": "8bfaca3b581f8600d91992e1fb68aedec1674fce",
+      "PulseLib": "216167ea121ac82ae5d1a28f35633aa6f81d229f",
+      "compiled_Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "actual_resources": "402867ffcf2b9d6fc145bbe5e16f016e15269054"
+    },
+    {
+      "name": "M40-corrected-0d",
+      "compiled_root": "1edddcfc5601b61315550d69e20b6deb55d5a9a8",
+      "PulseLib": "0d5b55f94c74cc952d93a796c633671ae7a39fc5",
+      "compiled_Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "actual_resources": "2c285cb472134fc92394153c089603a830a03f70"
+    }
+  ],
+  "preserved_prelaunch_refusal": "r1 imported nonexistent resolve_data2; actual API inspected as resolve(record,root=None,*,data_root=None). Failed before any output/lease/source or Native action. r2 used production API unchanged.",
+  "bounds_unchanged": true,
+  "relocated_ELF_admitted_by_this_publication": false,
+  "at_run_resource_bytes_retrospectively_attested": false,
+  "whole_plan_complete": false
+}

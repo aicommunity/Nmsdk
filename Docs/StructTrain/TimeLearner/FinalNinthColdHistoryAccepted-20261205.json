@@ -1,0 +1,52 @@
+{
+  "kind": "timelearner_ninth_cold_full_history_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-04T22:49:05.451307+00:00",
+  "source_case": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/train",
+  "source_job": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/train-job.json",
+    "sha256": "ba03f5d475304e4f5df3c215f159ed2361d9e83b5ff853617f5e9c1eef028a24",
+    "size": 817173
+  },
+  "physical_DATA": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/train/native/train_physical_model_data.json",
+    "sha256": "5a0b88f3ee64711d4995ea7ee3a4f4b951b6c79335b3707ea0aff1b980e0c131",
+    "size": 2491455
+  },
+  "execution_record": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/train/native/execution.json",
+    "sha256": "f12955b2a86d0ebb5671c2241ec2ef5320f0777e353c7fc9d0f76679ddf427c2",
+    "size": 415140
+  },
+  "native_process_result": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/Jump12-final-Classic-Ns-AdditionalLT-cold-20261204-r1/train/process/result.json",
+    "sha256": "5975b9b97780c41afcf52616222419560451d97187e336a9c5041cf3e6ee0620",
+    "size": 1176
+  },
+  "training_outcome": "budget_exhausted",
+  "completed_boundary": false,
+  "model_revision": "e1323c949d96d25aea356cb55f95785cd108020033dd29bc00cd8dfc05bd6bcc",
+  "initial_model_revision": "3ef7a11c56569e9e0f033e1bead587976aae39c9b00ff7faf3acc23249e6a1a6",
+  "reader_launch": {
+    "control_commit": "26408c1d13d0002c464b7d278f767017901afe27",
+    "request_sha256": "068e89f0b67fba205208378c78fea33e013025aec371815bdd33e3f97bfbc30e",
+    "unit": "tl-Worker4-final-ClassicNs-AdditionalLT-full-history-audit-20261205-r1",
+    "state": "MainPID=3600766\nActiveState=active\nSubState=running\nInvocationID=6c590e6694814ac1aaea01a32c1e7c63\n"
+  },
+  "reader_terminal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-ClassicNs-AdditionalLT-full-history-audit-20261205-r1/terminal.json",
+    "size": 119974,
+    "sha256": "103d1c78194e85e0b7ca7e071d45b13dc029a2db1b06eecb760ec4091d1a0470"
+  },
+  "reader_unit_closed": "MainPID=0\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "all_source_and_primary_bytes_unchanged": true,
+  "logical_groups": 110,
+  "native_probes": 660,
+  "sampled_frames": 2376660,
+  "primary_bytes": 259105599,
+  "final_artifacts_rehashed": 2096,
+  "new_Train": false,
+  "new_Native_calls": 0,
+  "recognition_complete": false,
+  "whole_plan_complete": false
+}
