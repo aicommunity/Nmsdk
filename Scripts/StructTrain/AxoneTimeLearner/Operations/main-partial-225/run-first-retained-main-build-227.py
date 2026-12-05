@@ -1,5 +1,5 @@
 """Import exact publication packs and build a fresh retained-main SDK on .15."""
-import ctypes,hashlib,json,os,shutil,socket,subprocess,sys,traceback
+import ast,ctypes,hashlib,json,os,shutil,socket,subprocess,sys,traceback
 from pathlib import Path
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner');config=json.loads((CTL/'retained-main-build227.json').read_bytes())
@@ -46,7 +46,8 @@ try:
     args=['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(initializer),'-RootCommit',root,
         '-RootBranch',branch,'-ModuleWorkBranch',branch,'-CloneRoot',str(sdk),'-ReferenceRoot',r'C:\Projects\nmsdk-axone-sdks\3b311fbe',
         '-EvidenceRoot',str(DATA/('Setup/prepare-retained-main-'+root[:8]+'-01')),'-ExpectedVolumeSerial','CC129017']
-    entry=out/'prepare.py';entry.write_text('import subprocess\nargs='+repr(args)+'\np=subprocess.run(args,creationflags=0x08000000)\nraise SystemExit(p.returncode)\n')
+    entry=out/'prepare.py';text='import subprocess\nargs='+repr(args)+'\np=subprocess.run(args,creationflags=0x08000000)\nraise SystemExit(p.returncode)\n'
+    ast.parse(text,filename=str(entry));entry.write_text(text)
     state['phase']='fresh_exact_sdk';save()
     with OwnedWorker(python=sys.executable,entry=entry,arguments=[],output=DATA/('Reviews/prepare-retained-main-'+root[:8]+'-01'),
         memory_bytes=2*1024**3,maximum_processes=64,maximum_wall_seconds=1800)as worker:job=worker.wait()
