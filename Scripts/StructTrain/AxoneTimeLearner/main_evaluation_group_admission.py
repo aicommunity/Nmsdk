@@ -48,6 +48,7 @@ def apply_resource_profile(config,control_admission):
 
 def binding_valid(binding_path,spec,seal,*,expected_condition=None):
     from . import run_main_evaluation_pipeline as pipeline
+    from . import main_evaluation_first_execution as first_execution
     binding_path=private(binding_path).resolve(strict=True);binding=load(binding_path)
     need(set(binding)=={'kind','schema_version','condition','primary_claim','capacity_ticket','ten_control_pointer','training_identity'} and
         binding['kind']=='axone_main_evaluation_group_slot_binding' and type(binding['schema_version']) is int and
@@ -63,7 +64,7 @@ def binding_valid(binding_path,spec,seal,*,expected_condition=None):
     _,identity=claims.primary_identity(config['id'],config['training_binding'])
     need(binding['training_identity']==identity,'main_eval_group_original_training_identity')
     claim=control.checked_record(binding['primary_claim'])
-    need(claim==claims.existing(pipeline.CLAIMS,config['id'],config['training_binding'],spec['source_root_commit'],c.attempt),
+    need(claim==first_execution.existing(c,spec['source_root_commit']),
         'main_eval_group_primary_claim_disagrees')
     ticket=control.checked_record(binding['capacity_ticket'])
     need(ticket.is_relative_to(data/'Reservations/MainDisk') and load(ticket)['attempt_id']==c.attempt,

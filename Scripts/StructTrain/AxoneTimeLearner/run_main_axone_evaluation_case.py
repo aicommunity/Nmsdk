@@ -21,6 +21,7 @@ import bind_main_axone_evaluation as binder
 import generate_main_axone_evaluation_source as generator
 from main_capacity import DiskCapacity,record
 from main_evaluation_claim import acquire,existing
+from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_first_execution as first_execution
 from main_execution_budget import GIB,validate_limits
 
 GIT=binder.GIT
@@ -72,7 +73,8 @@ def main():
     h.need(not attempt.exists() and not control.exists() and not (data/'Seals'/attempt_id).exists(),'main_eval_dispatch_attempt_exists_no_retry')
     h.need(Path(config['dispatch_claim_directory'])==CLAIMS,'main_eval_dispatch_claim_registry_changed')
     CLAIMS.mkdir(exist_ok=True)
-    claim=(existing if grouped else acquire)(CLAIMS,a.condition_id,binding,a.root_commit,attempt_id)
+    claim=(first_execution.existing(SimpleNamespace(config=config,source=source,data=data,attempt=attempt_id,seal=seal),a.root_commit)
+        if grouped else acquire(CLAIMS,a.condition_id,binding,a.root_commit,attempt_id))
     control.mkdir(parents=True)
     state={'kind':'axone_main_evaluation_dispatch','schema_version':1,'condition_id':a.condition_id,
            'root_commit':a.root_commit,'attempt_id':attempt_id,'primary_claim':{'path':str(claim),**record(claim)},

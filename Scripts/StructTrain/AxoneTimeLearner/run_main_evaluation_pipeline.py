@@ -243,7 +243,8 @@ def run(a):
         group_admission=None
         if a.analysis_only or preexecuted:
             require_closed_readers(c.data,c.attempt);verified_native(c,native_path,a.root_commit,a.condition_id)
-            claims.existing(CLAIMS,a.condition_id,c.config['training_binding'],a.root_commit,c.attempt)
+            from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_first_execution as first_execution
+            first_execution.existing(c,a.root_commit)
             if preexecuted:
                 from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_state import verify
                 group_admission=verify(c.data,a.native_group_pointer,c.seal,a.root_commit,c.source,a.condition_id)

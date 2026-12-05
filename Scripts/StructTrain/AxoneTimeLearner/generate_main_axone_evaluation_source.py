@@ -86,10 +86,12 @@ def generate(source,output):
     names.update(SCRIPTS+n for n in ('main_recovered_evaluation.py','main_retained_training_parent.py','main_recovered_training.py','main_physical_recovery.py',
         'bind_main_axone_evaluation.py','Analyze-Server15CanonicalStudy.py','run_main_evaluation_pipeline.py',
         'main_evaluation_group_admission.py','main_evaluation_group_state.py','run_main_evaluation_native_group.py',
-        'native_input_bundle.py','main_evaluation_input_contract.py','test_main_evaluation_input_contract.py'))
+        'native_input_bundle.py','main_evaluation_input_contract.py','test_main_evaluation_input_contract.py',
+        'main_evaluation_first_execution.py','test_main_evaluation_first_execution.py'))
     names.update(('Tests/Integration/Support/AxoneMainRecoveredEvaluation.h',BASE+'P6/recovered-parent-fixture-v1.json'))
     names.add('Tests/Integration/Support/AxoneMainRetainedTrainingParent.h')
     names.add('Docs/StructTrain/AxoneTimeLearner/P6RetainedTrainingParentProtocol-20261205.ru.md')
+    names.add(BASE+'P6/first-execution-after-0e7b1271-v1/registration.json')
     names.update(BASE+'P6/retained-parent-fixtures-v1/s'+seed+'.json' for seed in ('04','05'))
     names.update('Tests/Integration/Support/'+n for n in ('AxoneMainPlanPrimitives.h','AxoneMainEvaluationEvidence.h'))
     records=[]

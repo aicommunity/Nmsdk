@@ -24,6 +24,7 @@ from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_group_admission
 from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_group_state import KIND
 from Scripts.StructTrain.AxoneTimeLearner.native_group_admission import inventory
 from Scripts.StructTrain.AxoneTimeLearner.main_evaluation_input_contract import verify as verify_input_contract
+from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_first_execution as first_execution
 from windows_group_reservation import GroupReservation,record,write
 from windows_group_coordinator import GroupRun
 
@@ -80,7 +81,7 @@ def run(a):
                 admission.condition_valid(recipe,item.config,test,limits['maximum_memory_bytes'],limits['maximum_wall_seconds'])
                 claim_key,_=case.claims.primary_identity(selected,item.config['training_binding'])
                 runtime=c.data/'Runtime'/('p6-main-'+item.attempt[3:])
-                h.need(not (case.CLAIMS/claim_key).exists() and not runtime.exists() and
+                h.need((not (case.CLAIMS/claim_key).exists()or first_execution.available(item,a.root_commit)) and not runtime.exists() and
                     not (c.data/'NativeChecks'/item.attempt).exists() and not (c.data/'Seals'/item.attempt).exists() and
                     not (c.data/'Experiments'/('dispatch-'+item.attempt)).exists(),'main_eval_native_group_existing_attempt_no_retry')
                 n=limits['maximum_primary_bytes']+GIB;amount+=n
@@ -115,7 +116,7 @@ def run(a):
             state['metadata_ticket']={'path':str(tickets[out.name]),**case.record(tickets[out.name])}
             for ordinal,(selected,item) in enumerate(contexts.items()):
                 binding=item.config['training_binding']
-                claim=case.claims.acquire(case.CLAIMS,selected,binding,a.root_commit,item.attempt)
+                claim=first_execution.acquire(item,a.root_commit)
                 _,identity=case.claims.primary_identity(selected,binding)
                 runtime=Path(copies[selected]['directory']);shutil.copytree(a.runtime,runtime)
                 h.need(inventory(runtime)==base_inventory,'main_eval_native_group_runtime_copy_changed')

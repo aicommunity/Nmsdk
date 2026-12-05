@@ -19,7 +19,7 @@ SCRIPTS='Scripts/StructTrain/AxoneTimeLearner/'
 EXTRA=[SCRIPTS+n for n in ('Run-Server15MainEvaluationMatrix.py','Run-Server15MainEvaluationBatch.py',
     'main_evaluation_matrix.py','main_evaluation_shutdown.py','test_main_evaluation_shutdown.py',
     'Prepare-Server15BoundMainP6.py','native_input_bundle.py','main_evaluation_input_contract.py',
-    'test_main_evaluation_input_contract.py')]
+    'test_main_evaluation_input_contract.py','main_evaluation_first_execution.py','test_main_evaluation_first_execution.py')]
 GIT=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
 
 
@@ -77,7 +77,8 @@ def prepare(objects,commit,binding,output):
         'all_three_provenance_kinds')
     projected={name:(generated/name).read_bytes().replace(b'\r\n',b'\n')for name in paths if name!=PROTOCOL}
     projected[REQUEST]=encoded(request)
-    names={r['workspace_path']for r in old['source_records']}|set(EXTRA)|{REQUEST,BOUND_ADMISSION}
+    names={r['workspace_path']for r in old['source_records']}|set(EXTRA)|{REQUEST,BOUND_ADMISSION,
+        BASE+'P6/first-execution-after-0e7b1271-v1/registration.json'}
     need(PROTOCOL not in names and all(not n.startswith(('/', '\\'))and '..'not in n.split('/')for n in names),
         'nonrecursive_relative_source_records')
     contents=dict(projected);groups={}
