@@ -1,16 +1,17 @@
 """Package the actual new runtime only after its first captured CPP33 succeeds."""
-import contextlib,hashlib,importlib.util,io,json,shutil,socket,sys,time,traceback,zipfile
+import contextlib,hashlib,importlib.util,io,json,os,shutil,socket,sys,time,traceback,zipfile
 from pathlib import Path
 from types import SimpleNamespace
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');EXCHANGE=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange')
 ROOT='b80d969ba8fdd93227673bb6a48047aa28b70c42';SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True;sys.path.insert(0,str(SDK))
+os.environ['PATH']=r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd;'+os.environ.get('PATH','')
 def read(p):return json.loads(Path(p).read_bytes())
 def record(p):
     raw=Path(p).read_bytes();return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
 def write(p,v):
     with Path(p).open('x')as f:json.dump(v,f,indent=2,allow_nan=False);f.write('\n')
-out=CTL/'new-host-runtime-package-225-01';assert not out.exists();out.mkdir()
+out=CTL/'new-host-runtime-package-225-02';assert not out.exists();out.mkdir()
 state=dict(kind='axone_new_host_runtime_package_owner',finished=False,complete=False,models_executed=False,scientific_execution_authorized=False)
 def save():(out/'result.json').write_text(json.dumps(state,indent=2)+'\n')
 save()

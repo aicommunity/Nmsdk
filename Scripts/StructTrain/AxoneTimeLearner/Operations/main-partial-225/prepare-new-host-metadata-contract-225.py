@@ -4,7 +4,7 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--producer-root',required=True);p.add_argument('--producer-sha256',required=True);a=p.parse_args()
 assert socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.producer_root)
 CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'host-metadata225-source'
-EXCHANGE=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange');out=CTL/'host-metadata225-preparation-01'
+EXCHANGE=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange');out=CTL/'host-metadata225-preparation-02'
 assert not out.exists();out.mkdir();state=dict(kind='axone_new_host_metadata_contract_preparation',finished=False,complete=False,models_executed=False)
 def read(p):return json.loads(Path(p).read_bytes())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -19,7 +19,7 @@ try:
     state.update(source_syntax_checked=True,seal_scope_tests_passed=8,phase='waiting_for_real_cpp33_transport');save()
     deadline=time.monotonic()+9*3600
     while True:
-        value=read(CTL/'new-host-runtime-package-225-01/result.json')
+        value=read(CTL/'new-host-runtime-package-225-02/result.json')
         if value['finished']:break
         assert time.monotonic()<deadline,'own_cpp33_transport_wait_limit';time.sleep(5)
     assert value['complete'] and not value['scientific_execution_authorized']
