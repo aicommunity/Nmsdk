@@ -27,11 +27,15 @@ def declaration(condition, binding, plan, partition, corpus, locked):
          type(condition.get('schema_version')) is int and condition['schema_version'] == 1 and
          condition.get('runtime_execution_allowed') is True and
          condition.get('data_root') == r'E:\Nmsdk-AxoneTimeLearner-Data', 'bound_condition')
+    retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
     need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
-         type(binding.get('schema_version')) is int and binding['schema_version'] == 1 and
+         type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained) and
          binding.get('source_family') in ('P4', 'P5') and
          identifier(binding['model_id']) == condition['model_id'] and
          identifier(condition['id']) == binding['model_id']+'__'+identifier(condition['batch_id']), 'parent_identity')
+    if retained:
+        from retained_p7_parent import shape
+        shape(binding)
     need(type(binding.get('span_ms')) is int and binding['span_ms'] in (25, 50, 100, 200, 480) and
          binding['span_ms'] == plan['span_ms'] == corpus['span_ms'], 'duration')
     need(plan == make_plan(corpus, condition['corpus_record']), 'full_execution_plan')

@@ -87,11 +87,15 @@ def declaration_files(bindings, inputs, scope=FULL):
     for binding in sorted(bindings, key=lambda value: value['model_id']):
         model = binding['model_id']
         family, span = universe[model]
+        retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
         need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
-             type(binding.get('schema_version')) is int and binding['schema_version'] == 1 and
+             type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained) and
              binding.get('source_family') == family and type(binding.get('span_ms')) is int and
              binding['span_ms'] == span and type(binding.get('classifier_accepted_before_test')) is bool,
              'parent_identity_or_outcome')
+        if retained:
+            from retained_p7_parent import shape
+            shape(binding)
         parent_record = put(OUTPUT+'parents/'+model+'.json', binding)
         parents.append({'model_id': model, 'source_family': family, 'span_ms': span,
                         'classifier_accepted_before_test': binding['classifier_accepted_before_test'],
@@ -150,6 +154,20 @@ def resolve_parent(data, request, inputs, seal, codec, reader):
     name = request['model_id']
     need(name in expected_parents(), 'requested_unknown_model')
     family, span = expected_parents()[name]
+    need(request.get('evidence_kind') in (None,'retained_main_composite'),'requested_evidence_kind')
+    if request.get('evidence_kind') == 'retained_main_composite':
+        import retained_p7_parent as retained
+        import distributed_main_completion as completed
+        adapter = retained.input_adapter();reference = request['completed_main_catalog']
+        completed.handoff(data,reference,seal,adapter)
+        proof = completed.pointer(data,reference['pointer'],seal,'analysis',full=False)
+        catalog = completed.read(completed.member(data,proof['attempt_relative'])/'result.json');completed.inventory(catalog)
+        selected = [row for row in catalog['cases'] if row['case_id'] == name]
+        need(family == 'P4' and len(selected) == 1 and selected[0]['evidence_kind'] == 'retained_composite','requested_composite_case')
+        context = retained.read_parent(data,{key:selected[0]['references'][key]for key in retained.REFS},adapter,codec,full=True)
+        result = retained.binding(context,reference)
+        reader.parent(data,result,inputs[span]['corpus'],seal,codec)
+        return result
     native_path = h.member(data, request['evaluation_native_pointer'])
     analysis_path = h.member(data, request['evaluation_analysis_pointer'])
     native = h.native_case(data, native_path, seal, 'evaluation', name) if family == 'P4' else e.evaluation_case(data, native_path, seal)

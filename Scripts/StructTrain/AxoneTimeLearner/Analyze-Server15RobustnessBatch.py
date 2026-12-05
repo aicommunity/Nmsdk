@@ -137,6 +137,10 @@ def training_provenance(family, analysis, study, locked):
 
 
 def parent(data, binding, corpus, seal, codec):
+    if type(binding.get('schema_version')) is int and binding['schema_version'] == 2:
+        from retained_p7_parent import admit
+        return admit(data,binding,corpus,seal,codec)
+    need(type(binding.get('schema_version')) is int and binding['schema_version'] == 1,'parent_binding_schema')
     import all_span_local_evaluation as e
     family = binding['source_family']
     need(family in ('P4', 'P5'), 'parent_family')
@@ -241,9 +245,13 @@ def readback(data, path, seal, group_pointer=None):
     study = h.read(folder/'study.json')
     waveform = audit_batch(folder, study, condition, binding, plan, partition, corpus,
                            locked, archive, codec, canonical, events)
-    for p, original, is_native in [(native['pointer_path'], native['pointer'], True),
-          (parents['native_pointer'], parents['native'], True),
-          (parents['analysis_pointer'], parents['analysis'], False)]:
+    parent_pointers = [(parents['native_pointer'], parents['native'], True),(parents['analysis_pointer'], parents['analysis'], False)]
+    if parents.get('evidence_kind') == 'retained_main_composite':
+        from retained_p7_parent import admit
+        rechecked_lock,rechecked_archive,rechecked_parents = admit(data,binding,corpus,seal,codec)
+        need(rechecked_lock == locked and rechecked_archive == archive and rechecked_parents == parents,'retained_parent_changed_during_analysis')
+        parent_pointers = []
+    for p, original, is_native in [(native['pointer_path'], native['pointer'], True),*parent_pointers]:
         need(h.verified_pointer(data, p, seal, is_native) == original, 'parent_changed_during_analysis')
     need(h.checked_source(native)[0] == source, 'source_changed_during_analysis')
     dependencies = producer_modules(source, seal)
@@ -254,6 +262,11 @@ def readback(data, path, seal, group_pointer=None):
         P6_analysis_manifest_sha256=parents['analysis']['manifest']['sha256'],
         process=process, waveform=waveform, reader_dependencies=dependencies, primary_claim=claim,
         archived_group_evidence=group_evidence)
+    if parents.get('evidence_kind') == 'retained_main_composite':
+        evidence = binding['retained_parent_evidence']
+        result.update(P6_evidence_kind='retained_main_composite',P6_original_native_execution_verified=False,
+            P6_composite_native_execution_verified=False,P6_new_tail_native_execution_verified=True,P6_original_runtime_uncertainty_preserved=True,
+            P6_original_native_manifest_sha256=evidence['pointers']['original_native_pointer']['manifest_sha256'])
     return result
 
 

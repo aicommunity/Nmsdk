@@ -19,6 +19,7 @@ PREFIX = 'P7Windows/AxoneRobustnessWindowBatch.ExecutesEveryWholeDeclaredConditi
 OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
     'robustness_parent_corpus.py',
+    'retained_p7_parent.py',
     'robustness_runtime_projection.py',
     'run_robustness_engineering_pipeline.py', 'robustness_compute_guard.py', 'robustness_primary_claim.py',
     'p4_completed_handoff.py', 'main_group_matrix_publication.py', 'run_main_matrix_batch.py',
@@ -42,6 +43,7 @@ OWN = [h.SCRIPTS+name for name in (
 OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
         'Tests/Integration/Support/AxoneRobustnessWindow.inc',
         'Tests/Integration/Support/AxoneRobustnessWindowPlan.h',
+        'Tests/Integration/Support/AxoneRetainedP7ParentPlan.h',
         'Tests/Integration/Support/AxoneStudyArtifacts.h']
 OWN += [BASE+'engineering-pipeline-source-v1/compute-predecessor.json']
 OWN += [BASE+'group-plan-source-v1/profile.json']
@@ -232,6 +234,7 @@ def recheck(source, data, value, condition, selected, seal):
     groups = declaration(condition, binding, plan, partition, corpus, locked)
     paths = {'archive_marker': data/'archive.root.json'}
     if 'source_corpus_path' in parents:paths['P7_parent_published_source_corpus'] = parents['source_corpus_path']
+    for key,path in parents.get('additional_external_inputs',{}).items():paths['P7_retained_'+key] = path
     for kind in ('native', 'analysis'):
         paths['P7_parent_'+kind+'_pointer'] = parents[kind+'_pointer']
         paths['P7_parent_'+kind+'_manifest'] = h.member(data, parents[kind]['manifest_relative'])

@@ -36,11 +36,15 @@ def identity(condition, binding):
          type(science['batch_id']) is str and re.fullmatch('batch[0-9]{3}', science['batch_id']) and
          int(science['batch_id'][5:]) < 54 and
          science['id'] == science['model_id']+'__'+science['batch_id'], 'condition_id')
+    retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
     need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
-         type(binding.get('schema_version')) is int and binding['schema_version'] == 1 and
+         type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained) and
          binding.get('model_id') == science['model_id'] and binding.get('source_family') in ('P4', 'P5') and
          type(binding.get('span_ms')) is int and binding['span_ms'] in (25, 50, 100, 200, 480) and
          type(binding.get('classifier_accepted_before_test')) is bool, 'parent_identity')
+    if retained:
+        from retained_p7_parent import shape
+        shape(binding)
     indices = science['group_indices']
     need(type(indices) is list and indices and all(type(i) is int and i >= 0 for i in indices) and
          len(set(indices)) == len(indices) and all(type(science[k]) is int and science[k] > 0
@@ -53,7 +57,10 @@ def identity(condition, binding):
         science[key] = {'bytes': ref['bytes'], 'sha256': sha256(ref['sha256'])}
     parent = {key: binding[key] for key in ('model_id', 'source_family', 'span_ms',
                                            'classifier_accepted_before_test')}
-    parent['P6_native_manifest_sha256'] = sha256(binding['evaluation_native_pointer']['manifest_sha256'])
+    # A captured continuation is new evidence for the same frozen original
+    # model; it does not create another scientific task or release a claim.
+    parent_native = binding['retained_parent_evidence']['pointers']['original_native_pointer'] if retained else binding['evaluation_native_pointer']
+    parent['P6_native_manifest_sha256'] = sha256(parent_native['manifest_sha256'])
     for key in ('evaluation_archive', 'pre_test_lock'):
         ref = binding[key]
         need(type(ref.get('raw_bytes')) is int and ref['raw_bytes'] > 0, 'parent_state_size')
