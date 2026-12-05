@@ -1,0 +1,882 @@
+{
+  "UTC": "2026-12-05T19:30:06.758450+00:00",
+  "additional_cold_complete_histories": 9,
+  "additional_cold_interrupted_history_diagnostic_snapshots": 1,
+  "aggregate_independent_Train_count": null,
+  "all_orders_and_ITIs_covered": false,
+  "all_physical_profile_causal_effects_proven": false,
+  "all_scientific_results_successful": false,
+  "all_selected_source_Git_blobs_verified": true,
+  "blocks_overlap_and_are_not_additive": true,
+  "cold_slot_count": 10,
+  "cold_slots": [
+    {
+      "actual_result_id": "ClassicNs-SymInh",
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1
+      },
+      "declared_id": "S-Classic-Ns-SymInhC1e9-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+      "target_lags_from_final_input_ms": [
+        -226.5
+      ]
+    },
+    {
+      "actual_result_id": "Classic-Rs-SymInh",
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1
+      },
+      "declared_id": "S-Classic-Rs-SymInhC1e9-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+      "target_lags_from_final_input_ms": [
+        13.0
+      ]
+    },
+    {
+      "actual_result_id": "Branch-Ns-SymInh",
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1
+      },
+      "declared_id": "S-Branch-Ns-SymInhC1e9-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalSymInhBranchNsIndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        -227.5
+      ]
+    },
+    {
+      "actual_result_id": "BranchRs-SymInh",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1
+      },
+      "declared_id": "S-Branch-Rs-SymInhC1e9-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+      "target_lags_from_final_input_ms": [
+        -385.5
+      ]
+    },
+    {
+      "actual_result_id": "Classic-Ns-AdditionalLT",
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1
+      },
+      "declared_id": "S-Classic-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalClassicNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        -228.99999999999997
+      ]
+    },
+    {
+      "actual_result_id": "Classic-Rs-AdditionalLT",
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1
+      },
+      "declared_id": "S-Classic-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalClassicRsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        11.5
+      ]
+    },
+    {
+      "actual_result_id": "Branch-Ns-AdditionalLT",
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1
+      },
+      "declared_id": "S-Branch-Ns-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalBranchNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        -228.49999999999997
+      ]
+    },
+    {
+      "actual_result_id": "Branch-Rs-AdditionalLT",
+      "counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1
+      },
+      "declared_id": "S-Branch-Rs-AsymRmC1e9LtExc3e10Inh4e10-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalBranchRsAdditionalLTInitialVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        -387.0
+      ]
+    },
+    {
+      "actual_result_id": "Classic-Ns-Fast3",
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "declared_id": "S-Classic-Ns-Fast3-M4-2000",
+      "diagnostic_snapshot": true,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalClassicNsFast3IndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        2.0
+      ]
+    },
+    {
+      "actual_result_id": "Branch-Ns-Fast3",
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "declared_id": "S-Branch-Ns-Fast3-M4-2000",
+      "diagnostic_snapshot": false,
+      "no_Exact_claimed": true,
+      "source_acceptance": "FinalBranchNsFast3IndependentVisualAcceptance-20261205.json",
+      "target_lags_from_final_input_ms": [
+        3.0000000000000027
+      ]
+    }
+  ],
+  "composition": "FinalScientificMatrixComposition-20261204.json",
+  "existing_block_count": 12,
+  "existing_blocks": [
+    {
+      "evidence_documents": [
+        "Core12IndependentReader-20261203.json",
+        "Core12GalleryDeclaration-20261203.json",
+        "Base12NsOriginalTrainEvidenceAccepted-20261205.json",
+        "Base12RsThreeOriginalTrainArchiveAccepted-20261205.json"
+      ],
+      "id": "S-BASE12",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Exactly12 original condition IDs;192 independent recognition observations and all-pattern galleries. Late six-Ns and three-Rs full-history credit is separate from Test. Original stopped/ambiguous outcomes and early target events remain unchanged.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "ScientificProfilePairsEvidenceCredit-20261203.json",
+        "ClassicRsAsymExisting24VisualAccepted-20261205.json",
+        "ClassicRsCpairFull8227IndependentAccepted-20261205.json",
+        "ClassicNsProfilePairSelectedVisualQA-20261203.json",
+        "BranchNsProfilePairSelectedVisualQA-20261203.json",
+        "BranchRsProfilePairSelectedVisualQA-20261204.json"
+      ],
+      "id": "S-PROFILES8",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "All8 retained conditions credited. The later Classic/Rs Asym24 receipt and full8227 Train audit supersede pending lookup markers in the original profile registry. Two Branch/Rs TN1 results remain valid negative examples, not qualifying working examples.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "InhibitionFrozenRecognitionResults-20261203.json",
+        "FiniteInhibitionTrainClosureAndReadbacks-20261203.json",
+        "Inhibition32IndependentReaderAndFigures-20261203.json",
+        "Inhibition40IndependentReaderAndFigures-20261203.json",
+        "Actual80IndependentReadersAndFigures-20261203.json",
+        "LegacyGrowthFrozenInhibitionAcceptance-20261204.json"
+      ],
+      "id": "S-INHIB20",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "20 actual Train/Test models,160 Test observations. Required routing followup is the accepted frozen schema4 eight-case corpus; failed mutable schema3 remains preserved and is not promoted by its original JUnit. Actual eight-case acceptance is functional, not a new scientific Train.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "MatchedEightPhysicalSnapshotResults-20261204.json",
+        "MatchedPrimaryReadbackCloseout-20261204.ru.md",
+        "MatchedClassicNsNativeIndependentVisualAcceptance-20261204.json",
+        "MatchedClassicRsNativeIndependentVisualAcceptance-20261204.json",
+        "MatchedBranchNsLegacyIndependentVisualAcceptance-20261204.json",
+        "MatchedBranchNsNativeIndependentVisualAcceptance-20261204.json",
+        "MatchedBranchRsLegacyIndependentVisualAcceptance-20261204.json",
+        "MatchedBranchRsNativeIndependentVisualAcceptance-20261204.json"
+      ],
+      "id": "S-LEGACY8",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "All8 actual diagnostic source graphs evaluated; missing full histories of2 Classic native runs and active Branch legacy input isolation are explicit. No completed-training ranking, automatic unmuting or replacement of old histories by corrected runs.",
+      "status": "covered_with_preserved_source_limitations"
+    },
+    {
+      "evidence_documents": [
+        "CorrectedClassicLegacyTrainClosed-20261204.json",
+        "CorrectedClassicNsIndependentVisualAcceptance-20261204.json",
+        "CorrectedClassicRsIndependentVisualAcceptance-20261204.json"
+      ],
+      "id": "S-CORRECTED2",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Corrected Classic Ns/Rs are separate attempts with their own24-observation independent corpora and chosen figures. Need=true/legacy_uncertified does not become convergence. They do not repair provenance of the earlier2 runs.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "CNsOriginalPairIndependentVisualAccepted-20261205.json",
+        "CapacitanceModeAdmission-20261130.ru.md",
+        "RsCapacitanceExistingScientificCredit-20261204.json"
+      ],
+      "id": "S-CNS",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Ns optional C-Off controls and2 declared C-On sources have retained honest outcomes. Late C-On independent receipt covers15981 original Train/Test files,48 observations and all16 Test Soma/LT bindings. C-On declaration alone does not establish a nonzero applied C edit or causal benefit.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "RsCapacitanceExistingScientificCredit-20261204.json",
+        "BranchRsCOnOriginalLoadedBytesAccepted-20261205.json",
+        "BranchRsCOnSDKPublicationAccepted-20261205.json"
+      ],
+      "id": "S-CRS",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Original C-On/Off sources remain distinct; C-On diagnostic tests do not become learned-result evidence when final graph equals initial. Classic C-Off timeout/provenance_missing has no final model and no fictitious Test. Branch late112 loaded-file bindings and SDK closure are credited separately.",
+      "status": "covered_with_preserved_technical_negatives"
+    },
+    {
+      "evidence_documents": [
+        "RetainedFast3ClockSlotsClosed-20261205.json",
+        "RetainedFast3FrequencyFullAudit-20261203.json"
+      ],
+      "id": "S-CLOCK",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Both retained2k sources have actual48-phase observations and Soma/LT galleries; no unsupported C-On source alias. Classic20k evaluated, Branch20k bad_alloc has no final model. Frequency causality and successful learning are not inferred.",
+      "status": "covered_with_preserved_technical_negatives"
+    },
+    {
+      "evidence_documents": [
+        "ClassicRsShort16ReaderGallery-20261203.json",
+        "ClassicRsLong16IndependentReader-20261202.json",
+        "BranchRsBalancedShort16IndependentReader-20261202.json",
+        "BranchRsBalancedLong16IndependentReader-20261202.json",
+        "ClassicNs32IndependentReader-20261202.json",
+        "ClassicNs48IndependentReader-20261202.json",
+        "BranchNs32IndependentReaderAccepted-20261203.json",
+        "BranchNs32ScientificGallery-20261203.json",
+        "ActualCadenceSpacing-20261201.json",
+        "FrozenIndependentEvidenceCredit-20261203.json"
+      ],
+      "id": "S-ORDER-ITI",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Existing frozen models cover reset/continuous, every target position and declared short/long cadence; Rs balanced orders also cover declared immediate predecessors. Cyclic shifts are not all permutations. Existing independent-foil controls are bound only to their source model. Preliminary Classic/Rs cyclic32 summary is excluded from final robustness proof; balanced16+16 corpora supply the required evidence without retraining.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "PostTuneNativeModeAcceptance-20261130.ru.md",
+        "ReviewedContractCoverage-20261202.json"
+      ],
+      "id": "S-POSTTUNE",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "All5 implemented modes, commit/rollback/cancel/recovery have4 actual completed M2 sources and48 independently read transactions. M4 stopped sources are diagnostic, not eligible for ordinary completed-training finalization. No manufactured Exact, unsupported M4 PostTune scientific outcome or required new successful M4 Train.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "ReviewedContractCoverage-20261202.json",
+        "ConfiguredNativeController.validation.json",
+        "ConfiguredPropertyReview-20261203.json"
+      ],
+      "id": "S-AUTO-V2",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "Actual Build/Init configured2 cases ClassicN0/ClassicN1/BranchN0/BranchN1 are functional evidence. Long API-source cases whose property is ControllerVersion1 retain that declaration; no relabelling.",
+      "status": "covered_in_declared_scope"
+    },
+    {
+      "evidence_documents": [
+        "FiniteAlgorithmLifecycleRemainder-20261203.json",
+        "ReviewedContractCoverage-20261202.json",
+        "MixedInhibitionCrossPlatformChecks-20261203.json",
+        "NeuronBuildModeCoverageAccepted-20261205.json",
+        "LegacyLifecycleBoolAccepted-20261205.json"
+      ],
+      "id": "S-FUNC",
+      "new_Native_required_for_this_declared_block": false,
+      "scope_interpretation": "All16 A/L mechanism contracts plus H1 and later addressed neuron scalar/legacy-bool fixes credited in their tested scopes. Source dimension controls include actual M>4; they are not new scientific-duration research or proof of arbitrary multirate.",
+      "status": "covered_in_declared_scope"
+    }
+  ],
+  "final_fixed_matrix_execution_and_evidence_credit_complete": true,
+  "full_original_stage11_accepted": false,
+  "kind": "timelearner_finite_scientific_matrix_final_credit",
+  "new_Native_calls": 0,
+  "new_Train": 0,
+  "new_scientific_measurement": false,
+  "preliminary_Classic_Rs_cyclic32_qualification": {
+    "full_raw_independent_primary_reread_complete": false,
+    "independent_balanced_short16_and_long16_sources_used_instead": true,
+    "source": "ClassicRsQuarterCadence32Complete-20261202.json",
+    "used_for_final_robustness_acceptance": false
+  },
+  "remaining_outside_fixed_matrix": [
+    "Final original0-12 requirement-to-evidence acceptance, including historical replay/initial-condition provenance and parameter interactions.",
+    "Final mathematical/mode/family and GOST acceptance of both DOCX, external reproducible release and published Git closure."
+  ],
+  "requires_new_Cartesian_campaign": false,
+  "retained_evaluation_slots_resolved": 2,
+  "reviewed_current_code": [
+    {
+      "blob": "8e8bc18700649d3d7f20ca34211e0e13bbb181d4",
+      "bytes": 14747,
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeLiveFinalization.h",
+      "repository": "PulseLib",
+      "sha256": "a2df46e76e00b88195f92fb9d03e9aa1abe3b379f1c4eb16cf2dde751bde8d3c"
+    },
+    {
+      "blob": "b31f841be1ecb7ba97f9d426cdfa731a98c6e191",
+      "bytes": 9667,
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativePostTuneBoundary.h",
+      "repository": "PulseLib",
+      "sha256": "4552a9748cf6ca8c03fa9faa282ad9836e1e02d92667166c3f6e1ba4e7b5f68b"
+    }
+  ],
+  "schema_version": 1,
+  "source_root": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+  "sources": [
+    {
+      "blob": "a296fedb9ca5a3ff9158c1a81780d71dd4ee33fa",
+      "bytes": 13746,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalScientificMatrixComposition-20261204.json",
+      "repository": "root",
+      "sha256": "17585b9b35d318f904a782a37e5070ae3459be0b135fa6eefcaec409ce38497c"
+    },
+    {
+      "blob": "529b1d4d05882b3bde5d62c80ed25e7f8b2e3eaf",
+      "bytes": 46131,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Core12IndependentReader-20261203.json",
+      "repository": "root",
+      "sha256": "035f718ae04ae59061ac9f52cd2cd75f5b242285a129a04fe9506703c2ea3a7f"
+    },
+    {
+      "blob": "1ddb1eb11258297f8cd554f0e28cc1b243961bca",
+      "bytes": 30619,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Base12NsOriginalTrainEvidenceAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "a8f99f8fe1580757c8b12e0c3e22992003309dbd77cb4c0457cac12082733cd6"
+    },
+    {
+      "blob": "f6547d86f0bd780eafb881c709869218b79e3f5b",
+      "bytes": 156748,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Core12GalleryDeclaration-20261203.json",
+      "repository": "root",
+      "sha256": "b6317978cce718a78a8de5f57cb97d943c730e72c0ddbc9ae0d51894f80765b0"
+    },
+    {
+      "blob": "1aa8baec431a38082ce85802893b25a493f4bc3a",
+      "bytes": 18894,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Base12RsThreeOriginalTrainArchiveAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "4c07957b3f8b4a8923991ed085edc126f3d59e526bfa9be0f7737f722cd2ea63"
+    },
+    {
+      "blob": "8139276a3410828eebdce040ca34694d20623f13",
+      "bytes": 16195,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ScientificProfilePairsEvidenceCredit-20261203.json",
+      "repository": "root",
+      "sha256": "7615065de6b4074eb34c19f932c80bdde5a15fa6e6d6a90537e385755a085cf3"
+    },
+    {
+      "blob": "fc8ee819c9395d7d0faf0d7ede3956b7c4ac16e8",
+      "bytes": 65689,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicRsAsymExisting24VisualAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "498b6fab1f16e2b5e0964d07ce927de810e34f9eb5407d78e1122166f8f8530a"
+    },
+    {
+      "blob": "8214bd76262140711b047e16daa5a2893d5c1ecc",
+      "bytes": 11075,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicRsCpairFull8227IndependentAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "bba4fe5dc902c7642d74c5b3274fe02cf31804613ace9b2b41ceae8c4c9ecc9c"
+    },
+    {
+      "blob": "1aae5b064523ec153adde593286ff092a541600c",
+      "bytes": 11358,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicNsProfilePairSelectedVisualQA-20261203.json",
+      "repository": "root",
+      "sha256": "52185ea53eb1dcf7360029f27c33f79bcf298c60d0840440d9fc57e9097aa5d0"
+    },
+    {
+      "blob": "d822a9d616bfdeccfbf8491985c8fec3d301af82",
+      "bytes": 23855,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchNsProfilePairSelectedVisualQA-20261203.json",
+      "repository": "root",
+      "sha256": "0c3b303c94fd3e3f2745305043dfff97356a43633a53dc6fe123db923da66ca6"
+    },
+    {
+      "blob": "0581fe6e9107a25581152e114ee773ff657e94a7",
+      "bytes": 10666,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchRsProfilePairSelectedVisualQA-20261204.json",
+      "repository": "root",
+      "sha256": "8bf2834991147e2660032b6ec3f3a52466e38f0736446e29c327a2b58816da89"
+    },
+    {
+      "blob": "e44fcdc7b68b91175917881af5b55c8e4c526801",
+      "bytes": 98060,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/InhibitionFrozenRecognitionResults-20261203.json",
+      "repository": "root",
+      "sha256": "172b31033d4c6480eb2731816eb880301acde0af84977ffc3c711726f34eead4"
+    },
+    {
+      "blob": "4b295f737ce2b1582bf1e966dbf1908a02653053",
+      "bytes": 11248,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/LegacyGrowthFrozenInhibitionAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "1f0abc65ba030e1b0e4b8533d99774dd17e0f91dedbacc8a615a9174bbf876d0"
+    },
+    {
+      "blob": "592139ede6250e4af97ebad83350163ddfb02638",
+      "bytes": 49188,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FiniteInhibitionTrainClosureAndReadbacks-20261203.json",
+      "repository": "root",
+      "sha256": "04138a4bc71d654a0cd31ad871fa6b5220ca3126a205d27efa4496eed4bc9eb8"
+    },
+    {
+      "blob": "f653545e382ea499130973f3c1b55eb62f011b66",
+      "bytes": 6632,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Inhibition32IndependentReaderAndFigures-20261203.json",
+      "repository": "root",
+      "sha256": "458a99bdcd18b5225c1deeeb7a1a1bcb18cda39046236e5e0ca041b8fded211b"
+    },
+    {
+      "blob": "79ee6be8ededfe5e62961478b9dd0771692fa5ca",
+      "bytes": 25031,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Inhibition40IndependentReaderAndFigures-20261203.json",
+      "repository": "root",
+      "sha256": "ce1bce2f97178e64345202418639f819201e72bd89b9d70e02f166e44c64b6c3"
+    },
+    {
+      "blob": "d3761b76ee86f662bdb5ae97e8de3bed4cef4064",
+      "bytes": 11646,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/Actual80IndependentReadersAndFigures-20261203.json",
+      "repository": "root",
+      "sha256": "2b99e418782f269681cdc1988456b8cdbce35a6e69ba4c6e96d274cec0e34a48"
+    },
+    {
+      "blob": "8d1aabb834f8e2841534e449ca7e05d28c65ba2e",
+      "bytes": 11721,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedEightPhysicalSnapshotResults-20261204.json",
+      "repository": "root",
+      "sha256": "aada76a9200966c28e09d3505a11c88d376768b958b7156e745667cecade4582"
+    },
+    {
+      "blob": "06be2322590322634ebb8443e78d3ece76a2ea7b",
+      "bytes": 3941,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedPrimaryReadbackCloseout-20261204.ru.md",
+      "repository": "root",
+      "sha256": "e9f362949272225bf316b3b16ee46b84404e6a8e60e12d86ee31c482f10a7af6"
+    },
+    {
+      "blob": "11c34dc38aaf9eaf1d851c8666bbffc1101570f8",
+      "bytes": 2006,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedClassicNsNativeIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "3a159b9bfbdc81ae96bac248f6fde6e4ceed42456f41126110be560524de06e9"
+    },
+    {
+      "blob": "ec62a580de0d2efd79ca7e8d8c2bb5bc1fcf4829",
+      "bytes": 26045,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedClassicRsNativeIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "e61586876885f1bef8dc42bf65b68a2e69b7f3ee743356218d819a0907b808f0"
+    },
+    {
+      "blob": "a3dea948c1c00b7226a5bbd2c946e235ab01a8ca",
+      "bytes": 26378,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedBranchNsLegacyIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "3c27ed59492e0a053ec7834ac662c9d3988ac27813cf211ac5a40d0a3156d94c"
+    },
+    {
+      "blob": "2017c9559afff934c263abbe5abf866c3d4abb3d",
+      "bytes": 26045,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedBranchNsNativeIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "6d14646f5d246ba7a7be0ca88d15372461611271f382a5be8b48e16d6e7b7c4c"
+    },
+    {
+      "blob": "4f0eeeac0e654b4c4cb43b58ecb7e838b8c76db3",
+      "bytes": 26635,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedBranchRsLegacyIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "bed9b8947cbcd6e800a6d3662278e16251178f719fbdfba3b85bdcae17d8a9cf"
+    },
+    {
+      "blob": "c6254476d6d6eb9a430d14306f591437a30419fc",
+      "bytes": 26368,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MatchedBranchRsNativeIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "28aa66e63af29548bc1da71a083178f138a3c81dfacd8c21c22ca83cb59dee76"
+    },
+    {
+      "blob": "c1dada1c7cc10d19b2bac74145acc209ca0f87f3",
+      "bytes": 13637,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/CorrectedClassicLegacyTrainClosed-20261204.json",
+      "repository": "root",
+      "sha256": "60938895e3013f88e1d957783f42694fc7e707eb8155a1e1265d3520cb9f971a"
+    },
+    {
+      "blob": "30ece09de46600e83abd3c1fd5dd6af220d15a6f",
+      "bytes": 26437,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/CorrectedClassicNsIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "bab804afbdff4427641ed1e525e984caf19267e2240f339ebf9c93a8d6e12743"
+    },
+    {
+      "blob": "7298865fd0b0c3a6571973abc25581a893a5602b",
+      "bytes": 26383,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/CorrectedClassicRsIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "51a68f3d67bd2a3b0b7191b016b5a8120fab7e6729befb166b23b73cd796b0be"
+    },
+    {
+      "blob": "51377067dc974c0dd5634f3768ca877855a5485d",
+      "bytes": 27000,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/CNsOriginalPairIndependentVisualAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "968ac716cc190f764b8ec0ab919dd3d40a899dd7be99f0c6912dab665dd6b4e6"
+    },
+    {
+      "blob": "443161ff7e37da1f3f083fb6680b97cf4d104952",
+      "bytes": 10326,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/CapacitanceModeAdmission-20261130.ru.md",
+      "repository": "root",
+      "sha256": "f847df7b11b0a4f9be7a6c5543d2b9cc94b9f9c12d78d7b372dc60944f9dc3cb"
+    },
+    {
+      "blob": "b9d64680a16a41cbdf7ea404d289e83175d7c18f",
+      "bytes": 52736,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/RsCapacitanceExistingScientificCredit-20261204.json",
+      "repository": "root",
+      "sha256": "d478e597248e9ccdae240caa91474e991d37817fb8d9fe21fc8f7e0770a1d5bf"
+    },
+    {
+      "blob": "7fe3d0e2f14cd1534bede21acd04d100f4e3fbd9",
+      "bytes": 52071,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchRsCOnOriginalLoadedBytesAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "615b8b2ca05b11bc30c5cf4211644b141be839c8ae927eba00f1d0f9be947198"
+    },
+    {
+      "blob": "3c26f1feee347da7ef26c91d7beb2492e2c67de3",
+      "bytes": 28657,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchRsCOnSDKPublicationAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "f52e1d57efa762d32914808eb345bc0a0e7aaf4ff3f7c0cc701770872b0add87"
+    },
+    {
+      "blob": "11cef4f9e43654026704b23642ce15045afd0af3",
+      "bytes": 4430,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/RetainedFast3ClockSlotsClosed-20261205.json",
+      "repository": "root",
+      "sha256": "bbf50338aaea22614ffcb12cf702c7ed6d813626f4ae7b785847f81d0468c654"
+    },
+    {
+      "blob": "19321f22472d54a6dc2de5150903f3622fdf1191",
+      "bytes": 10306,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/RetainedFast3FrequencyFullAudit-20261203.json",
+      "repository": "root",
+      "sha256": "59a20695bd641adc3375d3381384c89cf2d498ecb3c94ae29aa16f27765667fb"
+    },
+    {
+      "blob": "977c172d0abf01a83b940fffa9a045d8ca3f5032",
+      "bytes": 47949,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicRsShort16ReaderGallery-20261203.json",
+      "repository": "root",
+      "sha256": "f7ae2e9ff9c813726bfc067ae8811e63d8a1ffdc4a845aa0010081d7af9d330b"
+    },
+    {
+      "blob": "b84b7a3bb57f0559d8b25087fbaf50451fc10c88",
+      "bytes": 13091,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicRsLong16IndependentReader-20261202.json",
+      "repository": "root",
+      "sha256": "2cdcde07713d3d1c6555aab0f1b493bff67040d547251faaf4369bd5840e4663"
+    },
+    {
+      "blob": "3550a5868e460f79631a394213ed81d4fb76b7ca",
+      "bytes": 35747,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicNs32IndependentReader-20261202.json",
+      "repository": "root",
+      "sha256": "725415d824e7c46e41b49d723ecd51c93d688592fb4f5cfdc2edd7f76ee455d2"
+    },
+    {
+      "blob": "bb828647b248311c04e26dc137c2e547273942cc",
+      "bytes": 3659,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchNs32IndependentReaderAccepted-20261203.json",
+      "repository": "root",
+      "sha256": "95ff6621e07042dbb3f39fa19b354773a72115fd1547a00cdc20be734c23b105"
+    },
+    {
+      "blob": "18a8240d4ecba3584d8c6ebab904aebf796d7aad",
+      "bytes": 6452,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchRsBalancedShort16IndependentReader-20261202.json",
+      "repository": "root",
+      "sha256": "4b67e05f114072186923315ca8199fa8959fa06736ca8a334b4c6cd0d4f3f124"
+    },
+    {
+      "blob": "5d344bbeaf02b423bb766c3faa88a80c577165f6",
+      "bytes": 143988,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchRsBalancedLong16IndependentReader-20261202.json",
+      "repository": "root",
+      "sha256": "20a56c946972289f80a4e27c9fb13be5b16f90816f6fef7add36293476736ddb"
+    },
+    {
+      "blob": "8985745a8a6860547f3a19c341e10ac4ddfb73a7",
+      "bytes": 17272,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicNs48IndependentReader-20261202.json",
+      "repository": "root",
+      "sha256": "46518a0c3d14deb9b3c1f520b2dcaefd39695915cc5f91bb3d3a1d9a12f39048"
+    },
+    {
+      "blob": "b4c6413ffbd1ebe2781980aff64b7a6d4fdad4b0",
+      "bytes": 11649,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/BranchNs32ScientificGallery-20261203.json",
+      "repository": "root",
+      "sha256": "27ee0f1800abba59b14385e86940607ba3dcf9f63bd7b0a2cc03e0956b7e6305"
+    },
+    {
+      "blob": "c06f107de648660bc56f21162caa22116816ea10",
+      "bytes": 19931,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ActualCadenceSpacing-20261201.json",
+      "repository": "root",
+      "sha256": "0719943ddea12735f6c10a43350ffe4eee6e1b3f32e4f66045d770d2270bb855"
+    },
+    {
+      "blob": "0122dec2c7b934a4fec7d3d0fad6715b27690569",
+      "bytes": 27557,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FrozenIndependentEvidenceCredit-20261203.json",
+      "repository": "root",
+      "sha256": "30667073c73c4fbc1fe354f4711840c490c5408e28d6bf7e9a2019ac859d3627"
+    },
+    {
+      "blob": "d977fa6ed76405d381365abf9ded6e7729af2266",
+      "bytes": 8188,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/PostTuneNativeModeAcceptance-20261130.ru.md",
+      "repository": "root",
+      "sha256": "b51461c03f669a0f746bbca4c2dbed661e1b0ed66ea25704784a9108d3d1114f"
+    },
+    {
+      "blob": "eb56d560a76b781348ea0de8a67d21b050dadb2d",
+      "bytes": 161079,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ReviewedContractCoverage-20261202.json",
+      "repository": "root",
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b"
+    },
+    {
+      "blob": "935ab0bac2515b1ee5f203ac6e9ac4ab119fcb5f",
+      "bytes": 5375,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ConfiguredNativeController.validation.json",
+      "repository": "root",
+      "sha256": "83536a3899594f4b5cdef67fd08115f4170db72fe95d997997553dbb7a808076"
+    },
+    {
+      "blob": "a7d4be21eb1a497f66ef36465bb0bc66a2b6c78f",
+      "bytes": 23434,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ConfiguredPropertyReview-20261203.json",
+      "repository": "root",
+      "sha256": "ddca5e18183d31cee11bd101acee15ac90365515e8952b73867849a8285aa9e6"
+    },
+    {
+      "blob": "9b74f5f1e7909110a7701887f0a1e1f37f4ae0f1",
+      "bytes": 11123,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "repository": "root",
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9"
+    },
+    {
+      "blob": "be63291886e370552c45a84bd0e146278e70ad4c",
+      "bytes": 6345,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/MixedInhibitionCrossPlatformChecks-20261203.json",
+      "repository": "root",
+      "sha256": "ad55fe74964dd4f869fc552e75cb3608536693e2bd880e98babc4c2c61cb6338"
+    },
+    {
+      "blob": "c4843aa8185ceb2e2299967e1372c26e3c8d5260",
+      "bytes": 23205,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/NeuronBuildModeCoverageAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "0f36aeb2478216c90096bea5f0e92ebfa54b0bb2f842b6afeb5cd5b7bf17de3a"
+    },
+    {
+      "blob": "db603c92a012f26a986536e0cd45c179b9be7559",
+      "bytes": 20651,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/LegacyLifecycleBoolAccepted-20261205.json",
+      "repository": "root",
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb"
+    },
+    {
+      "blob": "049062a1d5bc38a31de4961a2a9dd2d4ea217070",
+      "bytes": 9983,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalScientificAdditionalProfiles-20261205.json",
+      "repository": "root",
+      "sha256": "0936cc83d657015f94e506339fddd722726d5b91940832be5069f6759b091d38"
+    },
+    {
+      "blob": "a32229f26c42f6f5b363ce15c01b1c24cdca4cb1",
+      "bytes": 23541,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "4c63845ef6f23ecaa701bb3de40c824f3c3fd08b34af9f909e1cdca8c4c20bfa"
+    },
+    {
+      "blob": "6aa0d62ebad17eb0c574e5ff443584281a9f0f66",
+      "bytes": 27384,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+      "repository": "root",
+      "sha256": "9fe21baa18707a3dba097a843873439bdd9d0bbdc12464ab6b1d565ee568de2d"
+    },
+    {
+      "blob": "a92b8e5ac4602f527f061f2910b5be14e321e677",
+      "bytes": 30257,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalSymInhBranchNsIndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "4c29ef13452b44d1ccabe160e571c7bf6eaf592802ac3d52a7de6f70470d61e2"
+    },
+    {
+      "blob": "430be242edb3ea00c35c130c9d01a5e952d0dcad",
+      "bytes": 12310,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalClassicNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "9790c4e5df92da16c5399d19739a95a66eb6793c6130b1006f512cbb45306fca"
+    },
+    {
+      "blob": "b134c7e7f9db6f51766a8481e9cdeb44c2958bee",
+      "bytes": 32770,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalClassicRsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "ef9cb0083e42e14165a589464892ebf8439378fc29dcee7602e766e38365909f"
+    },
+    {
+      "blob": "c234ee821b22b2e14ab2a6ee13ce437aff009557",
+      "bytes": 13212,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalBranchNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "b0d570168873cf1cef4ba10e2d07abc6991ef4484bed3e99d0c24b8978e343a8"
+    },
+    {
+      "blob": "d3ca84d243abd26c7a70e208b9ed274578404558",
+      "bytes": 6179,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalBranchRsAdditionalLTInitialVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "f2bb76558fe337055fdd76e07fbb3e1be3e7244fe7f712da6c3a4da9ce4f083b"
+    },
+    {
+      "blob": "4abed152a714387f24dc86020020082b4354b02b",
+      "bytes": 9025,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalClassicNsFast3IndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "2d7a1583e1d266d351ecf6378d40ab5cc19204bdc13be28313a86f27df9adf21"
+    },
+    {
+      "blob": "6d695b0a4df3fb33bcbd65e67640b6482cf7a969",
+      "bytes": 15699,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/FinalBranchNsFast3IndependentVisualAcceptance-20261205.json",
+      "repository": "root",
+      "sha256": "f2923a6fd637b11e13ec043a3d824deb7086bda854258ead6c2be501f3f1c64a"
+    },
+    {
+      "blob": "79b043afa5b84b293561037c647fa81264b87315",
+      "bytes": 24030,
+      "commit": "f6e337f104a5b1f5b1ad97f9efc454299b40d569",
+      "path": "Docs/StructTrain/TimeLearner/ClassicRsQuarterCadence32Complete-20261202.json",
+      "repository": "root",
+      "sha256": "1f75e229164fc662582a47f8fecb1abbff996c47ac3799256047e1351411d264"
+    }
+  ],
+  "whole_plan_complete": false
+}
