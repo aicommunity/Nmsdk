@@ -1,0 +1,1562 @@
+{
+  "UTC": "2026-12-05T21:54:20.472929+00:00",
+  "accepted_scope_policy": "02Dec2026 user-approved credit-existing-evidence then address exact gaps; all mandatory axes retained",
+  "all_original_runtime_metadata_reconstructed": false,
+  "all_required_scientific_outcomes_positive": false,
+  "historical_outcomes_rewritten": false,
+  "kind": "timelearner_original_plan_requirement_credit_ledger",
+  "new_numeric_or_test_executions": 0,
+  "pending_requirements": [
+    "S12-03",
+    "S12-04",
+    "S12-05"
+  ],
+  "purpose": "Final finite credit of original stages0-12; not a new numerical campaign or whole-plan acceptance",
+  "requirements": [
+    {
+      "ID": "S00-01",
+      "evidence": [
+        "S1"
+      ],
+      "requirement": "Объединить исходные текущие ветки PulseLib, Bin и корня в develop без ff.",
+      "reviewed_credit_and_limits": "Прямо прочитаны два родителя merge Pulse4feda750, Bin24df8c83 и Root0e286161; исходные ветки входят вторыми родителями. Это исторические SHA после согласованной очистки корня, не новые merge.",
+      "stage": 0,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S00-02",
+      "evidence": [
+        "S1",
+        "PHASEA"
+      ],
+      "requirement": "Зафиксировать различие исходных фактических HEAD и root-recorded gitlinks; устранить его отдельным baseline.",
+      "reviewed_credit_and_limits": "Первый root merge ещё содержит прежние gitlinks; согласованный baseline — следующий 902b40ed. Нельзя приписывать согласованные ссылки самому 0e286161.",
+      "stage": 0,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S00-03",
+      "evidence": [
+        "PLAN",
+        "S9",
+        "V7"
+      ],
+      "requirement": "Сохранять точные gitlinks, branch hints develop и children-first --no-ff интеграцию принятых этапов.",
+      "reviewed_credit_and_limits": "Последняя согласованная closure1a84/Pulse701/Bin74/Rdk33 опубликована; неизменяемые SDK имеют собственные версии. Финальная интеграция новой ведомости ещё требуется.",
+      "stage": 0,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S00-04",
+      "evidence": [
+        "PLAN",
+        "BOUNDARY"
+      ],
+      "requirement": "Работать в отдельных ветках/деревьях и не менять runtime действующего опыта.",
+      "reviewed_credit_and_limits": "Рабочая ветка codex/timelearner-final-plan-acceptance-20261206 от 1a84; пользовательская E:/Science-Repo/nmsdk-git не используется.",
+      "stage": 0,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-01",
+      "evidence": [
+        "S1",
+        "COLD",
+        "PHASEA"
+      ],
+      "requirement": "Разделить августовские saved replay, cold Train и изменения order/ITI; сохранить визуальные 4/8–6/8.",
+      "reviewed_credit_and_limits": "Исходная PhaseA — Classic/Rs, M4; один фактический cold Train и три реальные проверки порога, а не три независимых обучения. Другой протокол не отменяет старое наблюдение.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-02",
+      "evidence": [
+        "S1",
+        "HISTORY"
+      ],
+      "requirement": "Разобрать все волны аудитов и сопоставить дефекты с их текущим лечением.",
+      "reviewed_credit_and_limits": "32 старых замечания, 6 волн и 7 эпох критериев сверены; исправленный launcher, native replacement и runtime evidence разделены.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-03",
+      "evidence": [
+        "S1"
+      ],
+      "requirement": "Связать отчётные результаты с полными SHA/путями/gitlinks, не выдумывая actual runtime.",
+      "reviewed_credit_and_limits": "265 исходных Git-текстов, 903 исторические строки, 1232 поздние строки и 85 JSON-указателей проверены. Отсутствующие original runtime HEAD остаются unknown.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-04",
+      "evidence": [
+        "PROPS"
+      ],
+      "requirement": "Инвентаризировать публичные параметры, единицы, defaults, setters, owners, persistence и поддержку режимов.",
+      "reviewed_credit_and_limits": "235 строк:211 собственных исходных, 6 конфигурируемых и 18 применений общих свойств. Сопоставлены объявления, семантика, потребители и механизмы; 235 отдельных runtime sweeps не заявлены.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-05",
+      "evidence": [
+        "PROPS",
+        "DOCS"
+      ],
+      "requirement": "Отличать legacy no-op/reserved свойства от действующего фактора нового эксперимента.",
+      "reviewed_credit_and_limits": "Шесть совместимых no-op загрузок для двух классов описаны; новые typed jobs не принимают произвольные overrides. Имя свойства само по себе не доказывает применение.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S01-06",
+      "evidence": [
+        "S1",
+        "HISTORY"
+      ],
+      "requirement": "Правильно интерпретировать 895dea0 и не возобновлять SeriesD автоматически.",
+      "reviewed_credit_and_limits": "Три отчётных файла без новых raw прогонов; Resync с нулевым count, unfinished NSC и ошибочный Classic-only фактор не превращены в причинные научные выводы.",
+      "stage": 1,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-01",
+      "evidence": [
+        "S2",
+        "RUNTIME"
+      ],
+      "requirement": "Изолировать source/build/runtime и все тестовые outputs от общего Bin/Platform.",
+      "reviewed_credit_and_limits": "Два серверных deploy root Qt5/Qt6 и CTest приняты; пути ресурсов и executable разделены. Численные сборки локально не выполнялись.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-02",
+      "evidence": [
+        "S2",
+        "RUNTIME",
+        "CONTAIN",
+        "MATRIX"
+      ],
+      "requirement": "Фиксировать compiler/build flags, source closure, executable и реально загруженные файлы до/во время запуска.",
+      "reviewed_credit_and_limits": "Фактические native PID maps и неизменяемые manifests связаны с runtime. Static ldd не выдан за историю всех поздних plugins; неизвестная вспомогательная карта сохранена как unknown.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-03",
+      "evidence": [
+        "S2",
+        "CONTAIN"
+      ],
+      "requirement": "Не обновлять runtime задания, позволять независимым сборкам работать параллельно.",
+      "reviewed_credit_and_limits": "Отдельные deploy roots и read reservations, повторная проверка runtime после завершения; current source не переключает уже записанные SDK.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-04",
+      "evidence": [
+        "ARCHIVE",
+        "MATRIX",
+        "V7"
+      ],
+      "requirement": "Публиковать достаточные primary/model/events/traces с проверяемым размещением.",
+      "reviewed_credit_and_limits": "Позднее указание пользователя заменило хранение тяжёлых primary в Git внешним M40-архивом. В Git — код/текст/компактные references; Git closure работоспособна без диска данных.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-05",
+      "evidence": [
+        "ARCHIVE",
+        "MATRIX"
+      ],
+      "requirement": "Хранить тяжёлые журналы сжато и обеспечить восстановление для повторного анализа.",
+      "reviewed_credit_and_limits": "Полные Train-архивы и native/SDK каталоги закрыты, независимые читатели проверили hashes и смысл. Прерванный Fast3 export сохранён как доступный interrupted комплект, не завершённый Train.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S02-06",
+      "evidence": [
+        "PLAN",
+        "BOUNDARY",
+        "MATRIX"
+      ],
+      "requirement": "Соблюдать серверные/дисковые ограничения и смену выделенных машин.",
+      "reviewed_credit_and_limits": "Текущий состав 11/17/12/4, Windows8/14 выделены другой задаче; floor .12=32GiB, Data4=8GiB. Disk2tb сохраняет действительные старые каталоги; консолидация второстепенна.",
+      "stage": 2,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-01",
+      "evidence": [
+        "S3",
+        "SCORER",
+        "MATRIX"
+      ],
+      "requirement": "Идентифицировать run/trial/sample/label/pattern и не искать target по первой строке.",
+      "reviewed_credit_and_limits": "Строгий scorer проверяет ожидаемое множество ID, target/foil независимо от порядка; исторические адаптеры имеют отдельный критерий.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-02",
+      "evidence": [
+        "S3",
+        "SCORER",
+        "CONTRACTS"
+      ],
+      "requirement": "Сохранять фактические onset/stimulus/spike timestamps и согласованный count.",
+      "reviewed_credit_and_limits": "Проверяются реальные события, относительные и абсолютные времена; несовпадение count/timestamps запрещает положительный verdict.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-03",
+      "evidence": [
+        "S3",
+        "SCORER",
+        "CONTRACTS"
+      ],
+      "requirement": "Отказывать при дублях, пропусках, неизвестной схеме, damaged number, NaN/Inf и incomplete/censored окне.",
+      "reviewed_credit_and_limits": "Нет молчаливого выбрасывания токенов, max=0 не скрывает nonfinite; historical unknown не достраивается в complete.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-04",
+      "evidence": [
+        "S3",
+        "VISUAL",
+        "MATRIX"
+      ],
+      "requirement": "Снять ограничение четырёх soma; различать участки сомы и LT decision potential.",
+      "reviewed_credit_and_limits": "Произвольная допустимая размерность; рисунки всех участков и фактического LT с реальным threshold/events. Максимум отдельного участка не подменяет spike.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-05",
+      "evidence": [
+        "SCORER",
+        "MATRIX"
+      ],
+      "requirement": "Объединить ok_audit/verdict и отделить старую точность от новых timing-критериев.",
+      "reviewed_credit_and_limits": "Единый production scorer/версия критериев; ранний TP по историческому presence критерию отмечается отдельно и не объявляется post-last-pulse hit.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S03-06",
+      "evidence": [
+        "MATRIX",
+        "AL",
+        "V7"
+      ],
+      "requirement": "Разделять выполнение, валидность, исход Train, калибровку и научную оценку.",
+      "reviewed_credit_and_limits": "BudgetExhausted, InvalidObservation, NonSeparable и диагностический Test сохранены. Завершение процесса, Need0, сертификат и научный PASS не отождествляются.",
+      "stage": 3,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-01",
+      "evidence": [
+        "LIFECYCLE",
+        "AL"
+      ],
+      "requirement": "Сохранить native порядок Default/Build/Init/Reset/Calculate и косвенные Reset.",
+      "reviewed_credit_and_limits": "Контракты L1–L3: native Environment/storage fixtures, guards и порядок; learner не рассчитывает детей вложенным Calculate.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-02",
+      "evidence": [
+        "BOOL",
+        "AL"
+      ],
+      "requirement": "Build/Calculate/Reset возвращают true; ошибки идут через typed state/diagnostics.",
+      "reviewed_credit_and_limits": "Последние 8 legacy методов исправлены; 20 адресных проверок, 4 здоровых waveform controls неизменны. Проверка одного bool не считается научной приёмкой.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-03",
+      "evidence": [
+        "CONTRACTS",
+        "GROWTH",
+        "AL"
+      ],
+      "requirement": "Проверять fresh TakeObject, Return/Take reuse, Copy, XML Load и повторный Build.",
+      "reviewed_credit_and_limits": "L1/L2/L5 и 49 native случаев проверяют не только параметры, но graph/order/pointers/links и физический ответ. Alloc/Copy не обещают полный динамический checkpoint.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-04",
+      "evidence": [
+        "PROPS",
+        "CONTRACTS",
+        "GROWTH"
+      ],
+      "requirement": "Создавать физику цепочкой storage images и обнаруживать коллизии имени/содержимого.",
+      "reviewed_credit_and_limits": "L1/L2: неизменяемые образы, class graph и collision controls; существующий общий prototype не исправляется на каждом tick.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-05",
+      "evidence": [
+        "GROWTH",
+        "MODES",
+        "CONTRACTS"
+      ],
+      "requirement": "Проверять эффективную дочернюю физику, отдельно LTMembrane и неоднородные каналы.",
+      "reviewed_credit_and_limits": "L2/L4 и текущие 4 scalar-mode cases сохраняют heterogeneous C/LT, Rs и реальные child identities; parent default не заменяет effective child value.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-06",
+      "evidence": [
+        "CONTRACTS",
+        "MODES"
+      ],
+      "requirement": "Устанавливать/проверять частоту до финального Build; fresh(f) эквивалентно f0→f для производных коэффициентов.",
+      "reviewed_credit_and_limits": "L3:2k→20k→2k, synapse coefficients и реальные bursts. Для V2 одночастотное дерево; неподдерживаемый multirate отвергается явно, legacy сохраняет свой режим.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-07",
+      "evidence": [
+        "LIFECYCLE",
+        "MODES",
+        "PROPS"
+      ],
+      "requirement": "Проверять scalar/vector assignment, connected properties и Build при изменении связей.",
+      "reviewed_credit_and_limits": "Связи могут вызвать Build во время Load; равное self-assignment не является командой пробуждения. Отдельная scalar-M2 приёмка показывает фактический отклик после изменения.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-08",
+      "evidence": [
+        "GROWTH",
+        "MODES",
+        "CONTRACTS"
+      ],
+      "requirement": "Рост и повторное построение сохраняют индивидуальные обученные Rs/C и корректный storage profile новых сегментов.",
+      "reviewed_credit_and_limits": "L4:Classic/Branch, learner0/1, neuron0/1/2, две частоты и N>4; физиологический reset не откатывает обученную структуру.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S04-09",
+      "evidence": [
+        "MODES",
+        "PROPS"
+      ],
+      "requirement": "Не смешивать learner StructureBuildMode0/1 с neuron0/1/2.",
+      "reviewed_credit_and_limits": "Отдельные оси конфигурации и 29/29 A3 tests на каждом исходном worker плюс текущие 4 scalar controls.",
+      "stage": 4,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-01",
+      "evidence": [
+        "MODEL",
+        "CONTRACTS"
+      ],
+      "requirement": "Разделить полный model export, overlay и controller checkpoint.",
+      "reviewed_credit_and_limits": "L5/L7:versioned full graph/state и boundary continuation; незавершённая физическая проба не обещает resume всей динамики.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-02",
+      "evidence": [
+        "MODEL",
+        "GROWTH",
+        "CONTRACTS",
+        "H1"
+      ],
+      "requirement": "Передавать storage definitions, morphology/attachments/synapse classes/counts, индивидуальные Rs/C, inhibition/links/frequency.",
+      "reviewed_credit_and_limits": "Реальные asymmetric roundtrips и effective readback; H1 разделяет fixed NextSeg и следующее Rs SegEI. Потеря класса/узла/связи invalid.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-03",
+      "evidence": [
+        "MODEL",
+        "CONTRACTS",
+        "POST"
+      ],
+      "requirement": "Связать target references, порог/происхождение, solo/recognition state и conversion с моделью.",
+      "reviewed_credit_and_limits": "L5/L6/L7:typed revisions и hashes; порог не переносится без происхождения, solo и recognition имеют разные identities.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-04",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Строить Test штатно, сбросить физическую динамику и сравнить semantic fingerprints.",
+      "reviewed_credit_and_limits": "Native import→Build/Init/reset→readback; перенос полного actual state, не нескольких L/parent overlays; model frozen при probes.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-05",
+      "evidence": [
+        "MANAGED",
+        "MATRIX"
+      ],
+      "requirement": "Не оценивать шаблонный Test после неудачного переноса/unfinished Train как обученный.",
+      "reviewed_credit_and_limits": "Обычный pipeline останавливается; диагностический Test stopped state имеет явный отдельный admission. Исходная структура разрешена, но не переименована в обученный результат.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S05-06",
+      "evidence": [
+        "CONTRACTS",
+        "AL",
+        "MATRIX"
+      ],
+      "requirement": "Проверить большой реальный Console export/import с независимым чтением.",
+      "reviewed_credit_and_limits": "L8:1749 source files/24 observations, 1TP1FP6TN. Исторический OOM и auxiliary provenance unknown сохранены; не заявлена исправность любого неограниченного large export.",
+      "stage": 5,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S06-01",
+      "evidence": [
+        "S6",
+        "CONTRACTS"
+      ],
+      "requirement": "Отделить механическое выделение общего кода от смены алгоритма.",
+      "reviewed_credit_and_limits": "Механический legacy refactor имеет собственные commits и 8 A/B controls на двух workers:полные decisions/stimulus/soma byte hashes совпали; 3s не выданы за завершённое обучение.",
+      "stage": 6,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S06-02",
+      "evidence": [
+        "AL",
+        "CONTRACTS"
+      ],
+      "requirement": "Общий controller потребляет полное observation и выдаёт action; Rdk edits выполняет adapter на законной границе.",
+      "reviewed_credit_and_limits": "Native service+configured dispatch используют before/after children hooks, один native scheduler tick; pending edit/reset/arm предшествуют стимулу.",
+      "stage": 6,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S06-03",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Сохранить Classic common burst и Branch reverse/mute routing, single-pulse только characterization.",
+      "reviewed_credit_and_limits": "A1/A2/L4/H1:реальные пачки, сопоставление закреплённых импульсов, отдельная проверка routing. Одиночный импульс не заменяет штатный Train.",
+      "stage": 6,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S06-04",
+      "evidence": [
+        "PROPS",
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Сохранить ControllerVersion1 по отсутствию, явную V2, CalculateMode0/1 и external stop.",
+      "reviewed_credit_and_limits": "ConfiguredV2 имеет 4 действительных Build/Init цепочки; legacy API property1 не переименованы в V2. ExternalStop не создаёт certificate.",
+      "stage": 6,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S06-05",
+      "evidence": [
+        "PROPS",
+        "DOCS"
+      ],
+      "requirement": "Документировать недиспетчеризуемые inherited Experiment/IncrementalLearning и reserved свойства.",
+      "reviewed_credit_and_limits": "Не приписывается функциональность другого NNeuronLearner. Совместимая загрузка не означает действующий фактор новой typed постановки.",
+      "stage": 6,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-01",
+      "evidence": [
+        "CONTRACTS",
+        "V7MATH"
+      ],
+      "requirement": "Измерять пик закреплённого импульса, ждать закрытия окна; predicted delay только proposal/window.",
+      "reviewed_credit_and_limits": "A1:missing/ambiguous/clipped/nonfinite/incomplete различаются; отдельная ранняя вершина допустима, реально слитая неоднозначна; глобальный burst max не подставляется при Train.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-02",
+      "evidence": [
+        "CONTRACTS"
+      ],
+      "requirement": "Привязывать наблюдения к полной revision; инвалидировать после effective edits, Branch консервативно весь общий кабель.",
+      "reviewed_credit_and_limits": "A5/A6:изменение 1ULP C, Rs/topology/links/rate и retarget инвалидирует зависящие данные; чистый physical reset оставляет semantic model hash.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-03",
+      "evidence": [
+        "PROPS",
+        "CONTRACTS",
+        "V7MATH"
+      ],
+      "requirement": "Сохранить CapturedPerInput, опору M−1 и исходные абсолютные допуски.",
+      "reviewed_credit_and_limits": "Amplitude abs1e-5, relative0, min measurable1e-6, Sync0.02 default; исключение reference из R-tune сохранено. Общая A* и автоматический 1%/dt не введены.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-04",
+      "evidence": [
+        "CONTRACTS",
+        "V7MATH"
+      ],
+      "requirement": "Ограниченный поиск L/Ns/Rs использует измеренные кандидаты и знак ошибок.",
+      "reviewed_credit_and_limits": "A2/A3/A4:целые ограниченные L/Ns, положительные индивидуальные Rs; прогноз не является доказательством достигнутой синхронности.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-05",
+      "evidence": [
+        "CONTRACTS",
+        "V7MATH"
+      ],
+      "requirement": "Не предполагать глобальной монотонности; уточнять только подходящий измеренный участок.",
+      "reviewed_credit_and_limits": "A2:integer midpoint для проверенного bracket длины; Ns interpolation и Rs log proposal имеют собственные условия. Немонотонность приводит к ограниченному реальному просмотру, не фиктивной bisection.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-06",
+      "evidence": [
+        "CONTRACTS"
+      ],
+      "requirement": "N0 хранит amplitudes/spread/validity/revision по Ns; повтор знака не доказывает repeatability.",
+      "reviewed_credit_and_limits": "A3:повторные measurements, выбор соседнего bracket по реальной близости; Ns128 оценивается по остатку, не автоматически failure или Exact.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-07",
+      "evidence": [
+        "CONTRACTS"
+      ],
+      "requirement": "N1 использует per-input bounds без требования общего пересечения; ограничения поиска не равны сходимости.",
+      "reviewed_credit_and_limits": "A4:непересекающиеся интервалы допустимы, Rmin/Rmax/no-improve дают ограниченный исход. SearchUnresolved/BudgetExhausted не объявляются PhysicalInfeasible.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-08",
+      "evidence": [
+        "CONTRACTS",
+        "V7MATH"
+      ],
+      "requirement": "Проверять численную допустимость по реальной физике/сумме проводимостей/C/dt, а не универсальномуτ≥2dt.",
+      "reviewed_credit_and_limits": "A7/A8:пересчёт после edits; a≤1 no-cross и a<2 linear stability различаются; PSI и фактические Ns входят в проверку.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-09",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "C-trim optional Off; baseline effective per-segment, heterogeneous ratios и shared-cable invalidation.",
+      "reviewed_credit_and_limits": "A7/A8:никакого fallback1nF, bounded edits/rollback, unsupported physics explicit. COn-пары опубликованы с отрицательными исходами, причинная польза C не заявлена.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-10",
+      "evidence": [
+        "CONTRACTS",
+        "AL"
+      ],
+      "requirement": "Exact требует свежей независимой final verification всех входов, включая ранее committed.",
+      "reviewed_credit_and_limits": "A6:размерности 1..6, повреждение ранее committed состояния иactive=-1; локальная готовность/oscillation-band/Rmin slack не дают Exact.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S07-11",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX",
+        "V7MATH"
+      ],
+      "requirement": "Сохранять честные stop reasons, budgets и ранжирование измеренных остатков.",
+      "reviewed_credit_and_limits": "Знак timing, missing measurement и budget отдельны; сравнение timing→amplitude→normalized residual/cost. Final fresh verification тоже расходует явный budget.",
+      "stage": 7,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-01",
+      "evidence": [
+        "CONTRACTS",
+        "MODEL"
+      ],
+      "requirement": "Идемпотентное преобразование неизменяемого solo-состояния в recognition-состояние.",
+      "reviewed_credit_and_limits": "L6: сохраняются исходные Rs, коэффициенты, ограничения и hash источника. Повтор и save/load не умножают Rs повторно; сертификат Exact не переносится на другой hash модели.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-02",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Разделить локальную готовность, свежую проверку всех входов, конечный граф и распознавание.",
+      "reviewed_credit_and_limits": "A6 и научная матрица: локальная готовность не доказывает общую сходимость. TP/FP/TN измерены отдельным Test фиксированного конечного состояния.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-03",
+      "evidence": [
+        "POST",
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Сохранить все пять режимов PostTune с транзакционным применением и откатом.",
+      "reviewed_credit_and_limits": "48 реальных транзакций при M=2 проверяют commit, rollback, прерывание и отмену. Незавершённое обучение при M=4 даёт диагностический статус, а не completed finalization.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-04",
+      "evidence": [
+        "REBUILD",
+        "CONTRACTS"
+      ],
+      "requirement": "Восстанавливать Branch через общий native import/build без произвольного fallback C.",
+      "reviewed_credit_and_limits": "Прямо прочитан текущий RebuildCableForPostTuneProbes: он вызывает ReconstructNativeLearnerNeuron. Нет равномерного parent-C overlay, стирающего Default или дополнительного «пробуждающего» Build.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-05",
+      "evidence": [
+        "MATRIX",
+        "V7"
+      ],
+      "requirement": "Различать калибровку по той же матрице и независимую оценку фиксированной модели.",
+      "reviewed_credit_and_limits": "Historical Same-Matrix маркируется явно. Отдельно проверены новые отвлекающие паттерны, порядок и ITI; старые одноматричные результаты не переименованы в независимые.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-06",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX"
+      ],
+      "requirement": "Проверять выбранный порог реальным прогоном; сохранять NonSeparable и пропуск цели.",
+      "reviewed_credit_and_limits": "Реальный прогон учитывает обратное влияние спайка. Offline sweep spiking CSV недостаточен. Семь правильных молчаний при пропущенной цели не считаются успешной детекцией.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S08-07",
+      "evidence": [
+        "CONTRACTS",
+        "PROPS"
+      ],
+      "requirement": "Разделить временный стимул оценки и retarget; инвалидировать связанные состояния при retarget.",
+      "reviewed_credit_and_limits": "L7/A5: продолжение на границе и временная проба отличаются от смены цели обучения. Retarget инвалидирует references, поиск, сертификат и калибровку. При frozen Test модель и порог неизменны.",
+      "stage": 8,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S09-01",
+      "evidence": [
+        "S9"
+      ],
+      "requirement": "Перенести активные инструменты в корневой пакет без работы при import.",
+      "reviewed_credit_and_limits": "467 записей миграции: 460 исторических файлов удалены, 7 активных инструментов перенесены. Проверены 17 CLI/import-сценариев и вызовы из пустого рабочего каталога.",
+      "stage": 9,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S09-02",
+      "evidence": [
+        "S9"
+      ],
+      "requirement": "Предоставить объявленные inventory/preflight/prepare/train/export/calibrate/evaluate/analyze/report/publish/history.",
+      "reviewed_credit_and_limits": "Команды реализуют объявленные операции. Отсутствие результата не маскируется успешной заглушкой; preflight выполняется до дорогого Train.",
+      "stage": 9,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S09-03",
+      "evidence": [
+        "S9",
+        "PROPS",
+        "MATRIX"
+      ],
+      "requirement": "Адресно разбирать реальный диалект конфигурации и проверять применение фактора.",
+      "reviewed_credit_and_limits": "Lossless-адаптер понимает Project.ini с <00>, проверяет число совпадений и readback. Параметр только Classic у Branch недопустим. Различие любых детерминированных seeds не требуется.",
+      "stage": 9,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S09-04",
+      "evidence": [
+        "S9"
+      ],
+      "requirement": "Удалить старые исполняемые скрипты из Bin, PulseLib и Docs без копий и wrappers.",
+      "reviewed_credit_and_limits": "Проверены четыре Git tree. Возвращение старого пути вызывает ожидаемый отказ CLI. 233 инструмента других подсистем обоснованно сохранены.",
+      "stage": 9,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S09-05",
+      "evidence": [
+        "S9"
+      ],
+      "requirement": "Сохранить repository, полный commit, путь и blob каждого удалённого файла.",
+      "reviewed_credit_and_limits": "Все 467 Git retrieval проверены на .4 и M40. После согласованной очистки истории исправлены 230 локаторов корня. Исторические программы при проверке не исполнялись.",
+      "stage": 9,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-01",
+      "evidence": [
+        "IDENTITY",
+        "MANAGED",
+        "SCORER"
+      ],
+      "requirement": "Единый сериализатор условий и раздельные identities условия, матрицы, попытки, модели, runtime и scorer.",
+      "reviewed_credit_and_limits": "Проверены roundtrip, обязательные роли, повреждения и числовая канонизация. Перенос одинакового executable сохраняет identity; смена содержимого или физики меняет её. Другой case не меняет исходное условие.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-02",
+      "evidence": [
+        "MANAGED",
+        "MATRIX"
+      ],
+      "requirement": "Связать условие с фактической декларацией и результатом, не выдавая hash за attestation.",
+      "reviewed_credit_and_limits": "Schema1/2: 16 реальных coordinator-сценариев и 40 Native units; 1456 CSV попарно равны. Новые научные серии имеют effective graph и physical DATA. Сам descriptor не является доказательством исполнения.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-03",
+      "evidence": [
+        "MANAGED",
+        "MANAGEDREG",
+        "MATRIX"
+      ],
+      "requirement": "Выполнять проверенную цепь Train → export → calibration → frozen Test → metrics.",
+      "reviewed_credit_and_limits": "Реальные положительные инженерные случаи и остановленные отрицательные controls разделены. Обычная цепь не продолжает unfinished Train. Его диагностический Test требует отдельного явного допуска.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-04",
+      "evidence": [
+        "CONTAIN",
+        "OWNED40",
+        "NESTED",
+        "LIVE"
+      ],
+      "requirement": "Регистрировать принадлежащие заданию PID/start/boot, executable/hash и runtime, включая имена с суффиксами.",
+      "reviewed_credit_and_limits": "Capture привязан к фактическому native PID и полной cgroup. Имя executable само по себе не даёт разрешения. Zombie с прежней идентичностью не считается живым; cleanup не превращает ненулевой exit в успех.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-05",
+      "evidence": [
+        "LEASE",
+        "CONTAIN",
+        "NESTED"
+      ],
+      "requirement": "Сохранять общий lock, leases и количественные CPU/RAM/disk/slot ограничения.",
+      "reviewed_credit_and_limits": "Host-bound SQLite и граф managed intents проверены. Истёкший heartbeat остаётся held. Освобождение возможно после закрытия всей группы; дисковый резерв учитывает несжатые выходы, а не будущий размер XZ.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-06",
+      "evidence": [
+        "OWNED40",
+        "NESTED",
+        "CONTAIN",
+        "LIVE"
+      ],
+      "requirement": "При timeout/cancel останавливать только своё полное дерево; не повторять задачу после одного обрыва связи.",
+      "reviewed_credit_and_limits": "Проверены реальные zero/nonzero exit, deadline, cancel, вложенные дети, unbound intent, частичный JSON, ошибка квитанции и BrokenPipe. Неизвестное закрытие оставляет резерв удержанным; другой boot не создаёт доказательство closure.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-07",
+      "evidence": [
+        "RECONCILE",
+        "MANAGEDREG",
+        "MANAGED",
+        "LEASE"
+      ],
+      "requirement": "Продолжать с проверенной завершённой границы без повторения готовой фазы.",
+      "reviewed_credit_and_limits": "Reconcile и continue проверяют журнал, модель, runtime и closure. Семь корпусных cases включают torn journal и изменённый manifest. Mid-probe resume и автоматическое восстановление произвольного старого outside-controller lease не обещаются.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-08",
+      "evidence": [
+        "PUB",
+        "PUBCONTRACT"
+      ],
+      "requirement": "Публиковать детей раньше корня и прекращать публикацию при любой ошибке.",
+      "reviewed_credit_and_limits": "38 текущих publisher/report-policy tests включают реальные временные bare Git и отказывающие receive hooks. Проверяются точные refs и артефакты. Сбой живого origin намеренно не создаётся; relative URL пока явно отклоняется.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-09",
+      "evidence": [
+        "PUB",
+        "MANAGED",
+        "MATRIX"
+      ],
+      "requirement": "Безопасно повторять публикацию готового результата, отделяя Git receipt от научного verdict.",
+      "reviewed_credit_and_limits": "Повтор того же spec идемпотентен; существующая квитанция не перезаписывается. Проверки данных и научной валидности предшествуют статусу published. Успех Git не означает научного PASS.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S10-10",
+      "evidence": [
+        "S9",
+        "ARCHIVE",
+        "V7"
+      ],
+      "requirement": "Убрать rsync/scp из активного pipeline и хранить тяжёлые payload вне исходного Git.",
+      "reviewed_credit_and_limits": "Исходники и управляющие объявления синхронизируются Git. Тяжёлые данные имеют внешние SHA/size references. Поздняя согласованная политика допускает общий SMB-диск и передачу архивных объектов без возвращения бинарников в корневую историю.",
+      "stage": 10,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-01",
+      "evidence": [
+        "COLD",
+        "S1",
+        "PHASEA",
+        "MATRIX"
+      ],
+      "requirement": "Воспроизвести saved August и отдельный cold Train в исходных условиях.",
+      "reviewed_credit_and_limits": "Фактически совпали полное обученное состояние и CSV. Три реальные проверки порога дают исторические 4/8–6/8. Исторический критерий сохранён отдельно от нового timing-критерия.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-02",
+      "evidence": [
+        "CONTRACTS",
+        "MATRIX",
+        "BOOL",
+        "MODES"
+      ],
+      "requirement": "Сравнить legacy/V2 при одной математической цели и проверить конкретные дефекты.",
+      "reviewed_credit_and_limits": "Механическое A/B, 16 контрактов A/L, H1, восемь legacy diagnostics и четыре configured-V2 цепочки имеют отдельные доказательства. Одинаковое качество разных алгоритмов не требуется.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-03",
+      "evidence": [
+        "MATRIX"
+      ],
+      "requirement": "Проверить позиции цели, порядок, ITI, отдельный reset и continuous stream.",
+      "reviewed_credit_and_limits": "Циклические сдвиги проверяют позиции; сбалансированные 16 коротких и 16 длинных проб — предшественников. Предварительная Classic/Rs32 не зачтена как финальное доказательство. Все перестановки и любые ITI не заявлены.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-04",
+      "evidence": [
+        "MATRIX",
+        "CONTRACTS",
+        "MODES"
+      ],
+      "requirement": "Покрыть топологии, Ns/Rs, размерности, частоты, структуру/storage и C-trim Off/On.",
+      "reviewed_credit_and_limits": "12 фиксированных блоков, 10 новых профилей и два сохранённых частотных контроля. M=1/2/4/>4 проверены адресными Native cases; 2k/20k, heterogeneous physics и growth — механизмами lifecycle. Полный декартов продукт не входит в принятую границу.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-05",
+      "evidence": [
+        "MATRIX",
+        "H1"
+      ],
+      "requirement": "Проверить gen/preinh/asym/fast/Tau/LT и Off/PSI/NextSeg/SegEI/сочетания.",
+      "reviewed_credit_and_limits": "Восемь Asym/Tau, 20 условий торможения и 4 SymInh + 4 LT + 2 Fast3 новых холодных случая. Отрицательные TN1, NonSeparable и interrupted Train сохранены. Причинный эффект LT без сопоставимой пары не заявлен.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-06",
+      "evidence": [
+        "MATRIX",
+        "CONTRACTS",
+        "VISUAL",
+        "V7"
+      ],
+      "requirement": "Сохранять остатки, waveforms, assignment, spikes/timing/morphology, margins, saturation и frozen hashes.",
+      "reviewed_credit_and_limits": "Фактические данные проб и полные отчёты находятся во внешнем архиве, ссылки — в Git. PASS не зависит от первой строки CSV, шаблонного Test или неполных окон.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-07",
+      "evidence": [
+        "MATRIX",
+        "VISUAL"
+      ],
+      "requirement": "Проверять первичные данные независимо и строить читаемые временные графики всех паттернов.",
+      "reviewed_credit_and_limits": "64 источника матрицы, галереи всех Soma/LT проб с overview и zoom, явно описанная выборочная визуальная QA. Ручной просмотр каждого из тысяч производных изображений не заявлен.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S11-08",
+      "evidence": [
+        "S1",
+        "MATRIX"
+      ],
+      "requirement": "Не считать детерминированные дубли независимыми seeds; разделить исторические и текущие inventories.",
+      "reviewed_credit_and_limits": "Исторический snapshot 312 сохраняет собственную область. Текущие 333 cases/48 waves инвентаризированы отдельно. Технический повтор не увеличивает число независимых обучений.",
+      "stage": 11,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S12-01",
+      "evidence": [
+        "V7",
+        "V7MATH",
+        "V7BIB"
+      ],
+      "requirement": "Выпустить отдельные актуальные Classic/Branch DOCX с семействами, формулами, блок-схемами, UML и примерами TP≥1/TN≥2.",
+      "reviewed_credit_and_limits": "Финальные 77 и 71 страница, 29 и 25 рисунков; по 15 нумерованных формул и 19 OMML. Все 148 страниц проверены. 11 исторических примеров связаны с реальными условиями; Exact каждого Train не заявлен.",
+      "stage": 12,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S12-02",
+      "evidence": [
+        "V7",
+        "V7MATH"
+      ],
+      "requirement": "Применять замечания пользователя ко всему будущему тексту и сохранять стиль/терминологию публикаций.",
+      "reviewed_credit_and_limits": "Новые издания вводят понятия, используют M, конкретно объясняют рисунки и дают краткие подписи. ГОСТ-профиль отличает тематическое научное описание от полного институционального отчёта НИР. Старые измерения не переписываются.",
+      "stage": 12,
+      "status": "credited_from_accepted_evidence"
+    },
+    {
+      "ID": "S12-03",
+      "evidence": [
+        "DOCS",
+        "PROPS",
+        "PLAN"
+      ],
+      "requirement": "Сверить актуальные Root/PulseLib/Bin/Rdk документы, README/defaults/ClDesc и исторические спецификации.",
+      "reviewed_credit_and_limits": "Семантическая сверка defaults/ClDesc уже принята. Нужно закончить финальный список канонических документов и исправить устаревшие оперативные указатели.",
+      "stage": 12,
+      "status": "pending_final_consistency_review"
+    },
+    {
+      "ID": "S12-04",
+      "evidence": [
+        "PLAN",
+        "V7",
+        "S1",
+        "S9",
+        "MATRIX"
+      ],
+      "requirement": "Согласовать текущие status/readiness/audit указатели и исключить конкурирующие актуальные спецификации.",
+      "reviewed_credit_and_limits": "ImplementationStatus, ExperimentReadiness и старые аудиты всё ещё имеют устаревшие вводные. Обновляется текущий срез; исторические разделы сохраняются с датами.",
+      "stage": 12,
+      "status": "pending_final_consistency_review"
+    },
+    {
+      "ID": "S12-05",
+      "evidence": [
+        "V7",
+        "S9",
+        "PLAN"
+      ],
+      "requirement": "Зафиксировать конечную приёмку, проверить Git/external closure и выполнить --no-ff интеграцию и синхронизацию.",
+      "reviewed_credit_and_limits": "Принятый Root1a84 синхронизирован в пяти Linux Git databases. Новая ведомость ещё не принята; whole_plan_complete=false до конечных проверок и merge.",
+      "stage": 12,
+      "status": "pending_final_integration"
+    },
+    {
+      "ID": "S12-06",
+      "evidence": [
+        "FUTURE",
+        "PLAN"
+      ],
+      "requirement": "После завершения текущего плана подготовить отдельный план исторических длительностей.",
+      "reviewed_credit_and_limits": "M=4 и 25/50/100/200мс сначала сверяются с исходными конфигами и данными. Это отдельное продолжение, не условие завершения нынешнего исследования.",
+      "stage": 12,
+      "status": "credited_from_accepted_evidence"
+    }
+  ],
+  "requirements_count": 89,
+  "reviewed_root": "1a841a5d169681a50c95bdd140ca675056d81e50",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "sources": {
+    "AL": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 4367,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "1e5625878ec6307023d1982abfa05f5a819e42e7",
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmLifecycleAccepted-20261203.ru.md",
+      "repository": "Root",
+      "sha256": "da2454c5d6ad6fda23be2e486d717280bf071da935cb29232dc4a0db035d6e28"
+    },
+    "ARCHIVE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 26792,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "c26b10898f02edc6ba27eade9ad130733378a134",
+      "path": "Docs/StructTrain/TimeLearner/ExternalExperimentArchive.ru.md",
+      "repository": "Root",
+      "sha256": "695f06a68f7dd3135bcff4eef4583419f6df0a22eb4215b48dbf7f96498c1ba2"
+    },
+    "BOOL": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 4185,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "13faef99d274d468c6f47c9148dc56bc1c120830",
+      "path": "Docs/StructTrain/TimeLearner/LegacyLifecycleBoolAccepted-20261205.ru.md",
+      "repository": "Root",
+      "sha256": "600bef2768eab5f954c548f0ae2a7bf7fc448592f4e70742032e9c2b78536efc"
+    },
+    "BOUNDARY": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 14663,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "4434d34fe73cfdb8afbe13cb36bc521cb6e431c5",
+      "path": "Docs/StructTrain/TimeLearner/CompletionBoundaryProposal-20261202.ru.md",
+      "repository": "Root",
+      "sha256": "55894350cbf83783355d3db043811579ef6880508f020c64370840c6ebbbcff1"
+    },
+    "COLD": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 17327,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "e17107b90b3533060acb5fe91b2cb4cf5cf821ce",
+      "path": "Docs/StructTrain/TimeLearner/HistoricalAugustColdStart.ru.md",
+      "repository": "Root",
+      "sha256": "faee8301cf14111fe1ff0d171f50b9f004b54fcbe0d979cd07a8d36664c80394"
+    },
+    "CONTAIN": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3036,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "13d7626a85928844779cd70c87c1499d75b0e11f",
+      "path": "Docs/StructTrain/TimeLearner/ContainedRunnerVerification.json",
+      "repository": "Root",
+      "sha256": "c8b79a0365c5799e6a234f718921e44868d51f65bced6e3223692e1f1121489f"
+    },
+    "CONTRACTS": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 161079,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "eb56d560a76b781348ea0de8a67d21b050dadb2d",
+      "path": "Docs/StructTrain/TimeLearner/ReviewedContractCoverage-20261202.json",
+      "repository": "Root",
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b"
+    },
+    "DOCS": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 922,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "f23b02aee8372fbceac3931f2dd8630aed5df5a2",
+      "path": "Docs/StructTrain/TimeLearner/CurrentContractDocumentationReconciliation-20261205.json",
+      "repository": "Root",
+      "sha256": "dbdda3342a8a2b750b57ac811f2367d63d7a1223b2ce7bff24229f210fc35fa8"
+    },
+    "FUTURE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2933,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "74269a8d2b2bf5a5e07ba8dfbfce6b0dd9f0e00d",
+      "path": "Docs/StructTrain/TimeLearner/PostPlanResearchBacklog.ru.md",
+      "repository": "Root",
+      "sha256": "4fa01a0ee90426ad07868444aa3bdd456113b85928b49b7cf05897c599f0d343"
+    },
+    "GROWTH": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3089,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "a670841d17ddd68e4a09f4c85a3de24569a3e932",
+      "path": "Docs/StructTrain/TimeLearner/NativeLifecycleStorageRoundtrip49-20261202.ru.md",
+      "repository": "Root",
+      "sha256": "97bdcccf7ba8153a8ab5161015e1fd20e9ccf9cf2f8e13c62cd8adc64204712c"
+    },
+    "H1": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3835,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "aa83831f01f8a3546e2c4798c0767fcaf19c9f09",
+      "path": "Docs/StructTrain/TimeLearner/MixedInhibitionAccepted-20261203.ru.md",
+      "repository": "Root",
+      "sha256": "4f5020a537f3e1d93a18f5af28dfe2e95f7b4ed35345570b14838d0f706351a0"
+    },
+    "HISTORY": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 66001,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "bbed76a16ad2be5cc9ce751d59548e6d437c5c40",
+      "path": "Docs/StructTrain/TimeLearner/Historical32DefectReconciliation-20261205.json",
+      "repository": "Root",
+      "sha256": "984f92928c35d798baa6baa5f929607ecc6b044cb7ddedbcb6f0adb1e51b84f4"
+    },
+    "IDENTITY": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 8964,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "1789c8cf11ed9d5337187753e73fe20a1e9ecfd9",
+      "path": "Docs/StructTrain/TimeLearner/ConditionIdentities.ru.md",
+      "repository": "Root",
+      "sha256": "6efc09b43e1e4a10694a13a8bb36808accb9c1a7062d146ea746dcbc6850bc60"
+    },
+    "LEASE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2496,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "9422b9c51c8c7190d0901ca047c0065597382bbc",
+      "path": "Docs/StructTrain/TimeLearner/ClosedWorkerRecoveryVerification.json",
+      "repository": "Root",
+      "sha256": "487818ce4329271e0fc2a89e44a762ace6b62c714b09aac657b997e3bc710abe"
+    },
+    "LIFECYCLE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 4301,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "c9935efa770910236b0b2b6bd408f7a91788a22e",
+      "path": "Docs/StructTrain/TimeLearner/NativeLifecycleDocumentation-2026-11-03.ru.md",
+      "repository": "Root",
+      "sha256": "3977f9b24e4b30612955bbc6b1a32f2931f75f4121070871938b0d2e976d7dd1"
+    },
+    "LIVE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 7650,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "2a32f8fb9e474628c1ab2b80c61dd11c87eca24c",
+      "path": "Docs/StructTrain/TimeLearner/ProcessLivenessAndRecognitionRecovery-20261125.ru.md",
+      "repository": "Root",
+      "sha256": "ce4ad4afe41dd49b50dbb508177741c4de647116c1c551f22cfb1ffbe542551d"
+    },
+    "MANAGED": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2522,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "349f58a85969092f21a3fdd8bb2bcf33b55bcb49",
+      "path": "Docs/StructTrain/TimeLearner/PipelineConditionFullMatrixAcceptance.ru.md",
+      "repository": "Root",
+      "sha256": "6af9ea5efa2583aeeb611abf494ee11e629ea9c2979bbcca028f630346b06477"
+    },
+    "MANAGEDREG": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 27574,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "1b79064ec15bfb7ea19c923b16cf88804f533ba8",
+      "path": "Docs/StructTrain/TimeLearner/ManagedCoordinatorRegressionVerification.json",
+      "repository": "Root",
+      "sha256": "876c8d3bd813dcb5f9da649438de74853c207a0312e9c0ddc94f1d26cba48846"
+    },
+    "MATRIX": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 39250,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "7cfcefa937850edd539ccb7837a99f9b78a130f8",
+      "path": "Docs/StructTrain/TimeLearner/FinalScientificMatrixCredit-20261205.json",
+      "repository": "Root",
+      "sha256": "a7a632fc380ed5cc7b24d787cd9fc45a89fb819495aa7c46dc81a75875bbdc59"
+    },
+    "MODEL": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 15107,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "d2ff909fa530a2597ff7576d5314a162b8ad99c3",
+      "path": "Docs/StructTrain/TimeLearner/NativeLearnedState.ru.md",
+      "repository": "Root",
+      "sha256": "7ce99fe87f793cbe3d358743926ef8c3d4575b85e014d5d5dea8377e6a268b76"
+    },
+    "MODES": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 4574,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "4e7b1be3cb7c8a286366b605afdb3dbad952398c",
+      "path": "Docs/StructTrain/TimeLearner/NeuronBuildModeCoverageAccepted-20261205.ru.md",
+      "repository": "Root",
+      "sha256": "0f4582c1a3521954de96d49251a350d8cf68adcce6fcd1c46c166ca376e780d3"
+    },
+    "NESTED": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 5792,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "d8d2604b863f1d87c5194ba33601de82d8830e95",
+      "path": "Docs/StructTrain/TimeLearner/NestedChildReceiptCollision-20261125.ru.md",
+      "repository": "Root",
+      "sha256": "9b213ab4da973309fd124bfde7b4766167777a6773d41ed092e542e51a80ee7d"
+    },
+    "OWNED40": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3207,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "e94cba2486d141255ae280f698131f038c56eca4",
+      "path": "Docs/StructTrain/TimeLearner/OwnedNativeController40MaintainedVerification-20261109.json",
+      "repository": "Root",
+      "sha256": "ea9b23b8623b491094b6f73bc92a276f86990ab115b7e9a2b38c59a201d0fee4"
+    },
+    "PHASEA": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 6012,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "a73a93381aee13bedeb4b0332d23040eb5745d61",
+      "path": "Docs/StructTrain/TimeLearner/HistoricalPhaseAAlgorithmIdentity-20261205.json",
+      "repository": "Root",
+      "sha256": "b4710af2b35cda2cad4b254f8449ff08d2b483f2e8289f916a6e260a121dae3f"
+    },
+    "PLAN": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 21220,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "027ffa0048c43613879f73941d1a64ad757fc3f8",
+      "path": "Docs/StructTrain/TimeLearner/RefactoringPlan.ru.md",
+      "repository": "Root",
+      "sha256": "e196eda3f0b5134f336dcaaddd779d4a48314a6de0b80e1404a4a5c8a2399dde"
+    },
+    "POST": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 8188,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "d977fa6ed76405d381365abf9ded6e7729af2266",
+      "path": "Docs/StructTrain/TimeLearner/PostTuneNativeModeAcceptance-20261130.ru.md",
+      "repository": "Root",
+      "sha256": "b51461c03f669a0f746bbca4c2dbed661e1b0ed66ea25704784a9108d3d1114f"
+    },
+    "PROPS": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 302096,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "600102d1286b736555913aecbfc725faa24ea03c",
+      "path": "Docs/StructTrain/TimeLearner/PropertyRequirementEvidenceAccepted-20261205.json",
+      "repository": "Root",
+      "sha256": "0defae228448e9238a448a97bba1ed7a9ab1f3bed2b97a7645f9e2122b7029f0"
+    },
+    "PTPROPS": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 115033,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "cf5c858891fe4d34fc5bb6f06c90ec725bf089d5",
+      "path": "Docs/StructTrain/TimeLearner/CalibrationPropertyCurrentReconciliation-20261205.json",
+      "repository": "Root",
+      "sha256": "64fe483f623dbc719770a6ac1ea78e3cfc2bdcc476eda5148e04808f26ec3563"
+    },
+    "PUB": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 8726,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "481e1f09977a1403ccac3b0799b22f4e8b71da8c",
+      "path": "Docs/StructTrain/TimeLearner/PublisherCurrent38Primary-20261203.json",
+      "repository": "Root",
+      "sha256": "c969c05d03aaec3479aea13f749c0f6f2e02fd2d64b2bc601c5da2796bcaa480"
+    },
+    "PUBCONTRACT": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 6845,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "bac10d2f32ee71e32dccd876c4f4f9d6a0338a44",
+      "path": "Docs/StructTrain/TimeLearner/GitClosurePublisher.ru.md",
+      "repository": "Root",
+      "sha256": "f172acff9b27c60a9080c5a3cee7b4e34527f7a24eade0b527e75e6344f79df7"
+    },
+    "REBUILD": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 9288,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "dee1710fa1ce081330aeed4a5ed8b6f184cdd8af",
+      "path": "Docs/StructTrain/TimeLearner/PostTuneNativeRebuild.ru.md",
+      "repository": "Root",
+      "sha256": "6f04a8690993905500fb4cbed8857de04f8063a2be1a0fbaeb7a06b543c2996f"
+    },
+    "RECONCILE": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3892,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "4f1705cb06d28e127bd802f5f843239c50bd3c66",
+      "path": "Docs/StructTrain/TimeLearner/ManagedPipelineReconciliation.ru.md",
+      "repository": "Root",
+      "sha256": "48d9464dfc8f6defce346a1347987c6843691c7040024a135a11c8190a3ea366"
+    },
+    "RUNTIME": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2063,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "6a7e617e047f8bdb4ba1abcc473cf8a9d9878a95",
+      "path": "Docs/StructTrain/TimeLearner/Runtime.ru.md",
+      "repository": "Root",
+      "sha256": "bd8377dfa4ec00836d2dfcf38ddd7dca747d61bcdf40bc37cc8272fda0e11788"
+    },
+    "S1": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 386505,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "0cf1ae4d402317be287400012868fdc70799f8da",
+      "path": "Docs/StructTrain/TimeLearner/Stage01Accepted-20261205.json",
+      "repository": "Root",
+      "sha256": "920b078ddf0e27b28f02684dc416406a2228ee71195d83d57e699d453306b609"
+    },
+    "S2": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2153,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "7e7bf88f1048df1f7dc270470f02b373fe221188",
+      "path": "Docs/StructTrain/TimeLearner/Stage02-Validation.ru.md",
+      "repository": "Root",
+      "sha256": "cdb1f995b24e0e3f8a3d07bdcecf82e27ecc70b8be82f829534e08a27a99c1a9"
+    },
+    "S3": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 2099,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "220ea03d830f2f251ae63135efaa0749b7fea440",
+      "path": "Docs/StructTrain/TimeLearner/Stage03-Validation.ru.md",
+      "repository": "Root",
+      "sha256": "831c5f2d1a5af514f118fff978ae06ff95ea56fb6741a58c6c2dd0e5c40de6a6"
+    },
+    "S6": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 11158,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "ccc564040a42ab77452406f6e5d97fe4d4635e5e",
+      "path": "Docs/StructTrain/TimeLearner/Stage06-Progress.ru.md",
+      "repository": "Root",
+      "sha256": "e7f601d2e00abff17f99209d82d9f9e303832b586051c33905b8c150b83e70a8"
+    },
+    "S9": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 10180,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "36e30e070409952cbe2018aa7a03856b3f5b87a1",
+      "path": "Docs/StructTrain/TimeLearner/Stage09Accepted-20261205.json",
+      "repository": "Root",
+      "sha256": "6d33aea0c984065379d8cd6002a3d3a74225602af83ce516ae2d8347eb970acc"
+    },
+    "SCORER": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 3692,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "76bab156c9dc586d4f5edba85fe234780ada9734",
+      "path": "Docs/StructTrain/TimeLearner/IntegratedMetadataAndTemporalReportsVerification.json",
+      "repository": "Root",
+      "sha256": "b5838610e4dec8a0900564614af4c070ae379907afb2a392561622d851bde2e5"
+    },
+    "V7": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 8454,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "05b2da11b7c3eecb1258ef32205e32d470e470f6",
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmReportsV7Accepted-20261205.json",
+      "repository": "Root",
+      "sha256": "44c0779595bb9deb86c37d4151cc3c373b8dd9c95f237420c9bde05f383a13f7"
+    },
+    "V7BIB": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 25755,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "e6120b6c80237409c1cde5241d0cc69eadbed4ce",
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-Final-20261205.json",
+      "repository": "Root",
+      "sha256": "48b7848974a50549bf03abbdc20e0ab4c5e91d77166e9f3264b261c9bfcb390a"
+    },
+    "V7MATH": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 28873,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "9305c07103f3af890315243a2276c659cf3613fa",
+      "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/MathematicalAndFamilyReview-20261205.json",
+      "repository": "Root",
+      "sha256": "2e6f0abe56fe5b114ae62a3fd193eec4cd181ced749f5b578f9bd4cc670ef480"
+    },
+    "VISUAL": {
+      "binding": "exact_Git_blob; working_text_checked_with_explicit_LF_normalization",
+      "bytes": 15876,
+      "commit": "1a841a5d169681a50c95bdd140ca675056d81e50",
+      "git_blob": "a3f5eac9b99185891886eedebc9081d73f83ecc6",
+      "path": "Docs/StructTrain/TimeLearner/VisualTestReports.ru.md",
+      "repository": "Root",
+      "sha256": "92b3b87781493ff32db2e5b8279353283fc18faadd85b39d44e0c32f0c411db7"
+    }
+  },
+  "stage0_actual_merge_graph": [
+    {
+      "inspected_from_Git": true,
+      "merge": "4feda750b674536fbd680cab416cd6f53930f947",
+      "parents": [
+        "282073834dc51a97e8da8a5e9e8cc8c7e5205241",
+        "652e0942f82029af388e432c004fc4a477387cb3"
+      ],
+      "repository": "PulseLib"
+    },
+    {
+      "inspected_from_Git": true,
+      "merge": "24df8c836e596472f96b3f01ab0397c97c37cd0d",
+      "parents": [
+        "9dae5ed6d35ca38f79e3ddb1115308f792894a03",
+        "78bcb00fe0ca1575ba3c9627b7c8c247d7c901de"
+      ],
+      "repository": "Bin"
+    },
+    {
+      "inspected_from_Git": true,
+      "merge": "0e286161136b1801dfd2fa4327f9063f09cbe77d",
+      "parents": [
+        "bb4b1cbe5ccd86ed811615f0866929bc3824aeb3",
+        "4b3849e9ceb116b47325de1a601123f5dffa7a45"
+      ],
+      "repository": "Root"
+    }
+  ],
+  "stage0_coherent_baseline": {
+    "commit": "902b40ed826e6272a6c0a44ec2d4ca3bfaceee53",
+    "gitlinks": [
+      "160000 commit 24df8c836e596472f96b3f01ab0397c97c37cd0d\tBin",
+      "160000 commit 4feda750b674536fbd680cab416cd6f53930f947\tLibraries/Nmsdk-PulseLib",
+      "160000 commit b3b2472dc347899af266cd46e64bca2a6ea16fea\tRdk"
+    ]
+  },
+  "stages": [
+    {
+      "credited": 4,
+      "pending": [],
+      "requirements": 4,
+      "stage": 0,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 6,
+      "pending": [],
+      "requirements": 6,
+      "stage": 1,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 6,
+      "pending": [],
+      "requirements": 6,
+      "stage": 2,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 6,
+      "pending": [],
+      "requirements": 6,
+      "stage": 3,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 9,
+      "pending": [],
+      "requirements": 9,
+      "stage": 4,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 6,
+      "pending": [],
+      "requirements": 6,
+      "stage": 5,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 5,
+      "pending": [],
+      "requirements": 5,
+      "stage": 6,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 11,
+      "pending": [],
+      "requirements": 11,
+      "stage": 7,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 7,
+      "pending": [],
+      "requirements": 7,
+      "stage": 8,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 5,
+      "pending": [],
+      "requirements": 5,
+      "stage": 9,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 10,
+      "pending": [],
+      "requirements": 10,
+      "stage": 10,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 8,
+      "pending": [],
+      "requirements": 8,
+      "stage": 11,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    },
+    {
+      "credited": 3,
+      "pending": [
+        "S12-03",
+        "S12-04",
+        "S12-05"
+      ],
+      "requirements": 6,
+      "stage": 12,
+      "whole_stage_accepted_by_this_unmerged_ledger": false
+    }
+  ],
+  "whole_plan_complete": false
+}
