@@ -2,7 +2,7 @@
   "kind": "timelearner_algorithm_reports_edition_inputs",
   "schema_version": 1,
   "edition": 7,
-  "status": "updated_scientific_DOCX_rendered_20261205_not_released",
+  "status": "bibliography_and_all_pages_reviewed_20261205_not_released",
   "both_topologies_required": true,
   "full_algorithm_descriptions_required": true,
   "families": [
@@ -12,7 +12,7 @@
   ],
   "complete_historical_family_inventory": false,
   "mathematical_method_source": "ModelAndProblem.ru.md",
-  "format_profile": "../gost-next-edition-profile.json",
+  "format_profile": "gost-profile-20261205.json",
   "previous_dated_recipe_preserved": "../revision6/recipe.json",
   "method_diagrams_and_UML_required": true,
   "all_pages_must_be_rendered_and_reviewed": true,
@@ -500,8 +500,6 @@
   "still_required": [
     "Review current algorithm source and all inherited v6 mathematical claims",
     "Complete the inventory of qualifying historical Ns and Rs families",
-    "Generate all required original and additional response pages",
-    "Render and inspect every page of both DOCX files",
     "Complete scientific and GOST editorial acceptance",
     "Complete source/illustration review of the generated full drafts; do not release from build success alone."
   ],
@@ -527,5 +525,6 @@
   "new_native_Test_conditions_completed": 10,
   "all10_independent_primary_and_selected_visual_accepted": true,
   "previous_issued_editions_unchanged": true,
-  "latest_authoring_record": "authoring-status-20261205.json"
+  "latest_authoring_record": "authoring-status-20261205.json",
+  "formal_bibliographic_review_complete": true
 }

@@ -6,9 +6,9 @@
   "subject": "Модель, семейства алгоритмов, измерения и результаты распознавания",
   "science_as_of": "Состояние результатов на 5 декабря 2026 года",
   "format_profile": {
-    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/gost-format-profile.json",
-    "bytes": 4693,
-    "sha256": "092c2c2aac3ec776bc431ca951bdcb872bf58a8baca9fa730ef73a236fc20ce5",
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/gost-profile-20261205.json",
+    "bytes": 4156,
+    "sha256": "235c75fd7bcdd993a863ec4b0a4e208d09cc3b1b10d3fdebc345468bfeecf582",
     "text_newlines": "LF"
   },
   "runtime_lock": {
@@ -26,7 +26,7 @@
   "figures": {
     "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/figures-Classic.json",
     "bytes": 33005,
-    "sha256": "b6b7ec77b2bd887b885231f939757bb6c5f31b446cf88ef9b917bdf8a7755c98",
+    "sha256": "96635ab058d5b8b88c955189e01aec2aa79f079ae46a5dc2ea1f918daeaaf4d1",
     "text_newlines": "LF"
   },
   "chapters": [
@@ -44,8 +44,8 @@
       "title": "Модель и постановка задачи",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ModelAndProblem.ru.md",
-        "bytes": 12633,
-        "sha256": "11c60fa0d81ba54973d72ade139a80d19f74bb3c0876763f98d7476d884b8d66",
+        "bytes": 12640,
+        "sha256": "f6414b3515e66ead1067d85e5db507f9de3e3badef9c2c208ff67fe1fd84f50c",
         "text_newlines": "LF"
       },
       "structural": false
@@ -74,8 +74,8 @@
       "title": "Ограниченный поиск структуры и параметров",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BoundedLearning.ru.md",
-        "bytes": 21927,
-        "sha256": "5ac187b968a7f73aa5b11819297fb5702d5436c68d804e446e79966bc727cb27",
+        "bytes": 21934,
+        "sha256": "d85b9b906ffb42b32855b7cd59f89dcc9b6b13525a5ddbbbcd95b02b0bbb1f51",
         "text_newlines": "LF"
       },
       "structural": false
@@ -94,8 +94,8 @@
       "title": "Измеренные результаты",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ClassicResults.ru.md",
-        "bytes": 22593,
-        "sha256": "d8100cfe1544939ce732e77492083092ab96e51cf8c7591821d1bc7f376a1908",
+        "bytes": 22670,
+        "sha256": "fb551ae0244c47526ca73d5ca6dbdaf7cc340dd97dd5b4e447a26cd5dd68dd67",
         "text_newlines": "LF"
       },
       "structural": false
@@ -114,8 +114,8 @@
       "title": "Программная реализация и воспроизведение",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ImplementationAndReproducibility.ru.md",
-        "bytes": 11382,
-        "sha256": "6d2f56b6ea781673db0590664770b69988a376da9821323b058951237e0f3ea4",
+        "bytes": 11389,
+        "sha256": "db80ee51b5fd2ca0e20d8efde68a339ae38701bcbdef46a0a60edd99fa54047c",
         "text_newlines": "LF"
       },
       "structural": false
@@ -132,20 +132,27 @@
     }
   ],
   "bibliography": [
-    "PulseLib. Исходный код структурно-параметрического обучения: Core/TimeLearner, NNeuronTimeLearner, NNeuronTimeLearnerBranch. Согласованный commit 025652b1fbe94094edd2a44328c46ed02aeac9b9; его Core совпадает с проверенным исходным commit 0d5b55f94c74cc952d93a796c633671ae7a39fc5. Версии кода отдельных исторических опытов сохранены в их исходных каталогах.",
-    "Rdk. UContainer, UModule, хранилище образов и порядок Build, Init, Reset, Calculate. Commit 33e9b664306b49ad93d2fd7886c249f1026407fa.",
-    "Classic/Rs, профиль Tau Cquarter. Первичные каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary. Короткие сбалансированные условия: ClassicRsShort16ReaderGallery-20261203.json; все 128 наблюдений независимо проверены, графики построены, выбранные реакции просмотрены. Длинные парные условия: ClassicRsLong16IndependentReader-20261202.json, все 128 наблюдений независимо проверены. Циклическая 32-серия ClassicRsQuarterCadence32Complete-20261202.json остаётся отдельной предварительной сводкой без полной независимой проверки трасс.",
-    "Branch/Rs, профиль Cquarter. Первичный каталог Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary; BranchRsCadence32IndependentReader-20261201.json, BranchRsBalancedShort16IndependentReader-20261202.json, BranchRsBalancedLong16IndependentReader-20261202.json и сопоставление BranchRsBalancedCadenceComparison-20261202.ru.md. Данные и воспроизводимые графики размещены во внешнем архиве и кэше отчётов.",
-    "Classic/Ns. ClassicNsEffectiveParameters-20261201.json; первичный каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json; ClassicNs48IndependentReader-20261202.json и ClassicNsProfilePairSelectedVisualQA-20261203.json. Все 48 наблюдений независимо проверены; графики двух физических вариантов доступны во внешнем кэше, выбранные целевые, ложноположительные и истинноотрицательные реакции просмотрены.",
-    "Branch/Ns. BranchNsCapacityPairRecognition-20261201.json, BranchNsQuarterCadence32Complete-20261202.json, BranchNs32IndependentReaderAccepted-20261203.json и BranchNs32ScientificGallery-20261203.json. Все 256 наблюдений 32-серии независимо проверены; полный набор графиков построен. Визуальная проверка выбранных реакций двух профилей: BranchNsProfilePairSelectedVisualQA-20261203.json; просмотр всех изображений 32-серии не заявляется.",
-    "AlgorithmDescriptionEvidenceReview-20261122.json и материалы шестой редакции описаний алгоритмов. Двухимпульсные контроли и исторические примеры с собственными условиями и версией измерителя.",
-    "Phase A. Августовские визуальные наблюдения 4/8–6/8 и сохранённое воспроизведение 6/8 в исходных условиях. SelectivityPhaseA/REPORT.md и реестр истории TimeLearner. Перестановки предъявлений и увеличение интервала в исходном наблюдении не проверялись.",
-    "Дополнительные физические профили, 04–05.12.2026. FinalScientificAdditionalProfiles-20261205.json; исходные каталоги данных, квитанции независимого пересчёта и кэши графиков указаны отдельно для каждой модели. Все десять настоящих фиксированных Test завершены, 24 наблюдения каждого состояния независимо проверены; графики всех паттернов построены, выбранные реакции просмотрены. Девять полных историй Train приняты. Прерванный Classic/Ns/Fast3 оценивается по диагностическому снимку; его полная история не объявляется восстановленной."
+    "Nmsdk-PulseLib : исходный код структурно-параметрического обучения. — Снимок Git 70198e9f477c8ca178d2d496da3ba71e240f6556. — URL: https://github.com/aicommunity/Nmsdk-PulseLib/tree/70198e9f477c8ca178d2d496da3ba71e240f6556/Core (дата обращения: 05.12.2026). — Электронная программа : электронная.",
+    "Rdk : исходный код вычислительного цикла компонентов и хранилища образов. — Снимок Git 33e9b664306b49ad93d2fd7886c249f1026407fa. — URL: https://github.com/aicommunity/Rdk/tree/33e9b664306b49ad93d2fd7886c249f1026407fa/Core/Engine (дата обращения: 05.12.2026). — Электронная программа : электронная.",
+    "Данные распознавания Classic при настройке сопротивлений и ёмкости 0,25 нФ : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 3. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-3 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Данные распознавания Branch при настройке сопротивлений и ёмкости 0,25 нФ : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 4. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-4 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Данные распознавания Classic при настройке числа синапсов : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 5. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-5 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Данные распознавания Branch при настройке числа синапсов : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 6. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-6 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Контрольные опыты структурно-параметрического обучения с двумя и четырьмя импульсами : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 7. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-7 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Исторические результаты Phase A и их условия воспроизведения : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 8. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-8 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный.",
+    "Дополнительные физические профили Classic и Branch, 4–5 декабря 2026 года : каталог материалов // Каталог источников научных описаний TimeLearner. — 2026. — Разд. 9. — URL: https://github.com/aicommunity/Nmsdk/blob/bac3048fba841a2d4b7864b78bf3b21c44bf2663/Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.ru.md#source-9 (дата обращения: 05.12.2026). — Доступ к первичным данным: локальная сеть проекта. — Текст : электронный."
   ],
   "remaining_scientific_work": [
     "Полная сверка исторических семейств, текущих параметров и применимости режимов по реализации.",
     "Сквозная содержательная и редакционная проверка обоих описаний, обновление полей Word, отрисовка и визуальная проверка каждой страницы.",
     "Внешняя публикация воспроизводимых исходников иллюстраций и принятых DOCX; бинарные файлы в Git не добавлять."
   ],
-  "released": false
+  "released": false,
+  "citation_syntax": "source_tokens_v1",
+  "bibliography_catalogue": {
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BibliographicSources-20261205.json",
+    "bytes": 22187,
+    "sha256": "75d257488fabf5a0a880edaf588dcf99a7b81149a03e5aabdfd7ca7f07f50262",
+    "text_newlines": "LF"
+  }
 }

@@ -87,13 +87,28 @@ class Report:
         self.doc.core_properties.author='';self.doc.core_properties.last_modified_by=''
         update=OxmlElement('w:updateFields');update.set(qn('w:val'),'true');self.doc.settings.element.append(update)
         self.figure_numbers={};self.figure_records=[];self.bookmark_id=0
+        # Source IDs describe immutable data groups. Presentation numbers follow
+        # first appearance independently in the Classic and Branch documents.
+        self.source_numbers={}
+
+    def citation(self,source_id):
+        require(type(source_id)is int and 1<=source_id<=len(self.recipe['bibliography']),
+                'report_unknown_source:'+str(source_id))
+        if source_id not in self.source_numbers:
+            self.source_numbers[source_id]=len(self.source_numbers)+1
+        return '['+str(self.source_numbers[source_id])+']'
+
+    def cited_text(self,text):
+        # Explicit markers keep scientific array literals such as [1] intact.
+        return re.sub(r'\{source:(\d+)\}',lambda m:self.citation(int(m.group(1))),text)
 
     def paragraph(self,text,style=None):
         p=self.doc.add_paragraph(style=style)
-        for part in re.split(r'(\{figure:[a-z0-9_-]+\}|εₜ|ε_A,i)',text):
+        for part in re.split(r'(\{figure:[a-z0-9_-]+\}|\{source:\d+\}|εₜ|ε_A,i)',text):
             if part.startswith('{figure:'):
                 ident=part[8:-1];require(ident in self.figure_numbers,'report_forward_figure_reference:'+ident)
                 field(p,' REF '+figure_bookmark(ident)+' \\h ',self.figure_numbers[ident])
+            elif part.startswith('{source:'):p.add_run(self.citation(int(part[8:-1])))
             elif part=='εₜ':inline_math(p,sub('ε','t'))
             elif part=='ε_A,i':inline_math(p,sub('ε','A,i'))
             elif part:
@@ -115,10 +130,10 @@ class Report:
         t=self.doc.add_table(rows=1,cols=len(rows[0]));t.autofit=False
         width=165/len(rows[0])
         for column in t.columns:column.width=Mm(width)
-        for c,text in zip(t.rows[0].cells,rows[0]):c.text=text
+        for c,text in zip(t.rows[0].cells,rows[0]):c.text=self.cited_text(text)
         t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
         for values in rows[1:]:
-            for c,text in zip(t.add_row().cells,values):c.text=text
+            for c,text in zip(t.add_row().cells,values):c.text=self.cited_text(text)
         self.layout.format_table(t)
         # All tables in the current reports are compact. Move the entire table
         # when it does not fit, rather than producing an unlabelled continuation
@@ -156,9 +171,10 @@ class Report:
         p.paragraph_format.keep_together=True
         if spec.get('source')is not None:
             require(type(spec['source'])is int and 1<=spec['source']<=len(self.recipe['bibliography']),'report_figure_source')
-            self.paragraph('Источник измерений ['+str(spec['source'])+']','Caption')
+            self.paragraph('Источник измерений '+self.citation(spec['source']),'Caption')
         self.paragraph(spec['after'])
-        self.figure_records.append(dict(id=ident,number=number,source=spec.get('source'),**spec['file']))
+        self.figure_records.append(dict(id=ident,number=number,source=spec.get('source'),
+            source_reference_number=self.source_numbers.get(spec.get('source')),**spec['file']))
 
     def manuscript(self,path):
         lines=path.read_text('utf8').splitlines();i=0;pending=[]
@@ -195,6 +211,11 @@ def context(recipe_path,asset_root=None):
             recipe['schema_version']==1 and recipe['topology']in ('Classic','Branch')and
             type(recipe.get('chapters'))is list and recipe['chapters']and
             type(recipe.get('bibliography'))is list and recipe['bibliography'],'report_recipe_schema')
+    require(recipe.get('citation_syntax')=='source_tokens_v1','report_explicit_source_markers_required')
+    catalogue=load(verified_file(root,recipe['bibliography_catalogue']))
+    require(catalogue['kind']=='timelearner_algorithm_reports_bibliographic_source_catalogue'and
+            [v['source_id']for v in catalogue['source_groups']]==list(range(1,len(recipe['bibliography'])+1)),
+            'report_source_catalogue_schema')
     profile=load(verified_file(root,recipe['format_profile']))
     runtime_lock=load(verified_file(root,recipe['runtime_lock']))
     actual=dict(python=platform.python_version(),packages={n:importlib.metadata.version(n)for n in runtime_lock['packages']})
@@ -230,9 +251,11 @@ def main(argv=None):
     for title,source,structural in chapters:
         (r.layout.structural_heading if structural else r.layout.heading)(title);r.manuscript(source)
     r.layout.structural_heading('Список использованных источников')
-    for number,entry in enumerate(recipe['bibliography'],1):
-        p=r.paragraph('['+str(number)+'] '+entry);p.alignment=WD_ALIGN_PARAGRAPH.LEFT
-        p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.space_after=Pt(6)
+    for source_id,number in r.source_numbers.items():
+        entry=recipe['bibliography'][source_id-1]
+        p=r.paragraph(str(number)+'. '+entry);p.alignment=WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.first_line_indent=Mm(profile['body']['first_line_indent_mm'])
+        p.paragraph_format.space_after=Pt(6)
     output.mkdir(parents=True);docx=output/('TimeLearner'+recipe['topology']+'Algorithms.ru.docx');r.doc.save(docx)
     result=dict(kind='timelearner_algorithm_docx_v7_build',schema_version=1,topology=recipe['topology'],
         recipe=dict(path=str(path),sha256=sha(path)),output=dict(path=str(docx),bytes=docx.stat().st_size,sha256=sha(docx)),
@@ -240,6 +263,9 @@ def main(argv=None):
         manuscript_sources=[dict(title=t,path=str(p),sha256=sha(p),structural=s)for t,p,s in chapters],
         actual_runtime=dict(python=platform.python_version(),packages={n:importlib.metadata.version(n)for n in ['python-docx','Pillow']}),
         figures=r.figure_records,equations=r.layout.equations,tables=r.layout.tables,standards=profile['standards'],
+        bibliography_catalogue=recipe['bibliography_catalogue'],
+        source_references=[dict(source_id=k,number=n,description=recipe['bibliography'][k-1])
+                           for k,n in r.source_numbers.items()],
         DOCX_built=True,fields_refreshed=False,render_and_all_page_visual_QA_complete=False,
         scientific_acceptance=False,editorial_acceptance=False,released=False,new_measurements=False,
         remaining_scientific_work=recipe['remaining_scientific_work'])

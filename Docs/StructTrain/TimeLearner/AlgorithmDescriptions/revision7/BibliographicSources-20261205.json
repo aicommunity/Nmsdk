@@ -1,0 +1,364 @@
+{
+  "kind": "timelearner_algorithm_reports_bibliographic_source_catalogue",
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "source_snapshot_root": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+  "stable_source_ids": true,
+  "presentation_numbers_assigned_separately_per_report": true,
+  "not_a_new_experiment_or_reclassification": true,
+  "experiment_versions_and_limits_remain_in_original_sources": true,
+  "primary_data_access": "Архив Nmsdk-StructTrainExpArchive в локальной сети проекта; ссылки размещения и hashes находятся в перечисленных указателях.",
+  "source_groups": [
+    {
+      "source_id": 1,
+      "title": "Исходный код структурно-параметрического обучения Nmsdk-PulseLib",
+      "resource_type": "electronic_program",
+      "previous_analytical_description": "PulseLib. Исходный код структурно-параметрического обучения: Core/TimeLearner, NNeuronTimeLearner, NNeuronTimeLearnerBranch. Согласованный commit 025652b1fbe94094edd2a44328c46ed02aeac9b9; его Core совпадает с проверенным исходным commit 0d5b55f94c74cc952d93a796c633671ae7a39fc5. Версии кода отдельных исторических опытов сохранены в их исходных каталогах.",
+      "locators": [
+        {
+          "repository": "PulseLib",
+          "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+          "origin": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+          "path": "Core/NNeuronTimeLearner.cpp",
+          "git_blob": "80a1d96a8f338cae54d8771a61d059f09134697b",
+          "bytes": 295298,
+          "sha256": "434e4781018d8929e2f3185f8c1f7852fe8411e4be143942936636a389cd239b"
+        },
+        {
+          "repository": "PulseLib",
+          "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+          "origin": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+          "path": "Core/NNeuronTimeLearnerBranch.cpp",
+          "git_blob": "28f289641106f69623745f1634ea22c58f89917f",
+          "bytes": 339156,
+          "sha256": "048d49ab5ee32532abc15559a7503054556510c90c9f17136c3ecc8503fb5a22"
+        },
+        {
+          "repository": "PulseLib",
+          "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+          "origin": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+          "path": "Core/TimeLearner",
+          "git_tree": "633ded82ef4f2d534fcb7a9e23d62cb9f9b8ded1"
+        }
+      ],
+      "current_production_Cpp_matches_runtime_61e76": true,
+      "Core_tree_not_identical_due_to_documentation": true
+    },
+    {
+      "source_id": 2,
+      "title": "Вычислительный цикл компонентов и хранилище образов Rdk",
+      "resource_type": "electronic_program",
+      "previous_analytical_description": "Rdk. UContainer, UModule, хранилище образов и порядок Build, Init, Reset, Calculate. Commit 33e9b664306b49ad93d2fd7886c249f1026407fa.",
+      "locators": [
+        {
+          "repository": "Rdk",
+          "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "origin": "https://github.com/aicommunity/Rdk.git",
+          "path": "Core/Engine/UContainer.cpp",
+          "git_blob": "e6fa34097a000820d624ea97cff7200ea43b81e7",
+          "bytes": 112801,
+          "sha256": "aed1b5e1781edfba942c16b846ae3c711b9bb116a7d3c15b48042dca8c1c8c8f"
+        },
+        {
+          "repository": "Rdk",
+          "commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+          "origin": "https://github.com/aicommunity/Rdk.git",
+          "path": "Core/Engine/UModule.cpp",
+          "git_blob": "919c0f6df2236db85374378f4a62b46beb8079f3",
+          "bytes": 8338,
+          "sha256": "7947258bb7b1cdbfe1bafdb737cf705a4c7890f4ba3fa3d143467555f172ef0d"
+        }
+      ]
+    },
+    {
+      "source_id": 3,
+      "title": "Данные распознавания Classic при настройке сопротивлений и ёмкости 0,25 нФ",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Classic/Rs, профиль Tau Cquarter. Первичные каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary. Короткие сбалансированные условия: ClassicRsShort16ReaderGallery-20261203.json; все 128 наблюдений независимо проверены, графики построены, выбранные реакции просмотрены. Длинные парные условия: ClassicRsLong16IndependentReader-20261202.json, все 128 наблюдений независимо проверены. Циклическая 32-серия ClassicRsQuarterCadence32Complete-20261202.json остаётся отдельной предварительной сводкой без полной независимой проверки трасс.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicRsShort16ReaderGallery-20261203.json",
+          "git_blob": "977c172d0abf01a83b940fffa9a045d8ca3f5032",
+          "bytes": 47949,
+          "sha256": "f7ae2e9ff9c813726bfc067ae8811e63d8a1ffdc4a845aa0010081d7af9d330b"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicRsLong16IndependentReader-20261202.json",
+          "git_blob": "b84b7a3bb57f0559d8b25087fbaf50451fc10c88",
+          "bytes": 13091,
+          "sha256": "2cdcde07713d3d1c6555aab0f1b493bff67040d547251faaf4369bd5840e4663"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicRsQuarterCadence32Complete-20261202.json",
+          "git_blob": "79b043afa5b84b293561037c647fa81264b87315",
+          "bytes": 24030,
+          "sha256": "1f75e229164fc662582a47f8fecb1abbff996c47ac3799256047e1351411d264"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicRsCpairFull8227IndependentAccepted-20261205.json",
+          "git_blob": "8214bd76262140711b047e16daa5a2893d5c1ecc",
+          "bytes": 11075,
+          "sha256": "bba4fe5dc902c7642d74c5b3274fe02cf31804613ace9b2b41ceae8c4c9ecc9c"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/ScientificResultsUpdate-20261201.ru.md",
+          "git_blob": "ef2a056e0c43056692d92980a0d7efc0a7a47d1f",
+          "bytes": 32690,
+          "sha256": "305a72116a12374c5ce37362bd07469560cc9e59554e292a9e7632f6ab4de3bb"
+        }
+      ]
+    },
+    {
+      "source_id": 4,
+      "title": "Данные распознавания Branch при настройке сопротивлений и ёмкости 0,25 нФ",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Branch/Rs, профиль Cquarter. Первичный каталог Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary; BranchRsCadence32IndependentReader-20261201.json, BranchRsBalancedShort16IndependentReader-20261202.json, BranchRsBalancedLong16IndependentReader-20261202.json и сопоставление BranchRsBalancedCadenceComparison-20261202.ru.md. Данные и воспроизводимые графики размещены во внешнем архиве и кэше отчётов.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchRsCadence32IndependentReader-20261201.json",
+          "git_blob": "bb95e327431ac5b1f5aa088bd24a18134da9d294",
+          "bytes": 7515,
+          "sha256": "83c60f01f04719d2dd03021706bbb6c612a3333ff77952343f590677f5b4fdaa"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchRsBalancedShort16IndependentReader-20261202.json",
+          "git_blob": "18a8240d4ecba3584d8c6ebab904aebf796d7aad",
+          "bytes": 6452,
+          "sha256": "4b67e05f114072186923315ca8199fa8959fa06736ca8a334b4c6cd0d4f3f124"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchRsBalancedLong16IndependentReader-20261202.json",
+          "git_blob": "5d344bbeaf02b423bb766c3faa88a80c577165f6",
+          "bytes": 143988,
+          "sha256": "20a56c946972289f80a4e27c9fb13be5b16f90816f6fef7add36293476736ddb"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchRsBalancedCadenceComparison-20261202.ru.md",
+          "git_blob": "6db340fea006fffac121f01d258b8a2f2f14c824",
+          "bytes": 12681,
+          "sha256": "ad7d078377b7178adc7b28f9a975624ff8eb0f2e40ed32a73bfd3586e5aa1e13"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchRsProfilePairSelectedVisualQA-20261204.json",
+          "git_blob": "0581fe6e9107a25581152e114ee773ff657e94a7",
+          "bytes": 10666,
+          "sha256": "8bf2834991147e2660032b6ec3f3a52466e38f0736446e29c327a2b58816da89"
+        }
+      ]
+    },
+    {
+      "source_id": 5,
+      "title": "Данные распознавания Classic при настройке числа синапсов",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Classic/Ns. ClassicNsEffectiveParameters-20261201.json; первичный каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json; ClassicNs48IndependentReader-20261202.json и ClassicNsProfilePairSelectedVisualQA-20261203.json. Все 48 наблюдений независимо проверены; графики двух физических вариантов доступны во внешнем кэше, выбранные целевые, ложноположительные и истинноотрицательные реакции просмотрены.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicNsEffectiveParameters-20261201.json",
+          "git_blob": "8b76d44afcda02af39fe2c5b70ca5adf5afaf7c0",
+          "bytes": 5894,
+          "sha256": "1582023dbb29f98629b8ebea69d5d71d5928678aa3bfda36907f5eda6ee57391"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicNs48IndependentReader-20261202.json",
+          "git_blob": "8985745a8a6860547f3a19c341e10ac4ddfb73a7",
+          "bytes": 17272,
+          "sha256": "46518a0c3d14deb9b3c1f520b2dcaefd39695915cc5f91bb3d3a1d9a12f39048"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/ClassicNsProfilePairSelectedVisualQA-20261203.json",
+          "git_blob": "1aae5b064523ec153adde593286ff092a541600c",
+          "bytes": 11358,
+          "sha256": "52185ea53eb1dcf7360029f27c33f79bcf298c60d0840440d9fc57e9097aa5d0"
+        }
+      ]
+    },
+    {
+      "source_id": 6,
+      "title": "Данные распознавания Branch при настройке числа синапсов",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Branch/Ns. BranchNsCapacityPairRecognition-20261201.json, BranchNsQuarterCadence32Complete-20261202.json, BranchNs32IndependentReaderAccepted-20261203.json и BranchNs32ScientificGallery-20261203.json. Все 256 наблюдений 32-серии независимо проверены; полный набор графиков построен. Визуальная проверка выбранных реакций двух профилей: BranchNsProfilePairSelectedVisualQA-20261203.json; просмотр всех изображений 32-серии не заявляется.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNsCapacityPairRecognition-20261201.ru.md",
+          "git_blob": "8d610a9178c48420dc5ec8e2524b8a05105c2a32",
+          "bytes": 5231,
+          "sha256": "ce7404d98d704c4bb7b6dfc7d1442cebe656fca09d0e3a34811d6af7f9b0b47e"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNsQuarterCadence32Complete-20261202.json",
+          "git_blob": "a7d3b17ccfdfb166d5cb48494fe83b15ebed33d1",
+          "bytes": 283576,
+          "sha256": "cf1d5bc82b5f45888f4d12be899aa77be3b84314737ca6f4b3c81176c3ee0723"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNs32FullPrimaryPublication-20261203.json",
+          "git_blob": "b3a1355121d74d95e965631999e00df4ffef8297",
+          "bytes": 2402,
+          "sha256": "6c2c027514f46df7e8a177002c71e5408bf98b01ba476119e31555f2b2e96619"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNs32IndependentReaderAccepted-20261203.json",
+          "git_blob": "bb828647b248311c04e26dc137c2e547273942cc",
+          "bytes": 3659,
+          "sha256": "95ff6621e07042dbb3f39fa19b354773a72115fd1547a00cdc20be734c23b105"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNs32ScientificGallery-20261203.json",
+          "git_blob": "b4c6413ffbd1ebe2781980aff64b7a6d4fdad4b0",
+          "bytes": 11649,
+          "sha256": "27ee0f1800abba59b14385e86940607ba3dcf9f63bd7b0a2cc03e0956b7e6305"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/BranchNsProfilePairSelectedVisualQA-20261203.json",
+          "git_blob": "d822a9d616bfdeccfbf8491985c8fec3d301af82",
+          "bytes": 23855,
+          "sha256": "0c3b303c94fd3e3f2745305043dfff97356a43633a53dc6fe123db923da66ca6"
+        }
+      ]
+    },
+    {
+      "source_id": 7,
+      "title": "Контрольные опыты структурно-параметрического обучения с двумя и четырьмя импульсами",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "AlgorithmDescriptionEvidenceReview-20261122.json и материалы шестой редакции описаний алгоритмов. Двухимпульсные контроли и исторические примеры с собственными условиями и версией измерителя.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptionEvidenceReview-20261122.json",
+          "git_blob": "b11cff56a7bca12cbc8008044a9faf13dc2c01df",
+          "bytes": 29043,
+          "sha256": "36195eb115e6dd461116b7f86c905a21e0afe4790785de6549a1cf0632e8314f"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/evidence-register.json",
+          "git_blob": "d29148a94f7914cb5e6112b4492300bbd2a26e91",
+          "bytes": 12872,
+          "sha256": "d8dc3fcc55b5b7f1bd3596bf6a6d3ef214abf09b4ff341c396f245dfa9ce1269"
+        }
+      ]
+    },
+    {
+      "source_id": 8,
+      "title": "Исторические результаты Phase A и их условия воспроизведения",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Phase A. Августовские визуальные наблюдения 4/8–6/8 и сохранённое воспроизведение 6/8 в исходных условиях. SelectivityPhaseA/REPORT.md и реестр истории TimeLearner. Перестановки предъявлений и увеличение интервала в исходном наблюдении не проверялись.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/HistoricalCampaignProtocolRegistry-20261205.json",
+          "git_blob": "d14a1499b131f8922186590bd48fd1003ef5c4c7",
+          "bytes": 1030129,
+          "sha256": "f21ac718d340b67ced983e8a663ae89dbbb2a79f7654606ab4580ce98b84dbdc"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/Historical32DefectReconciliation-20261205.json",
+          "git_blob": "bbed76a16ad2be5cc9ce751d59548e6d437c5c40",
+          "bytes": 66001,
+          "sha256": "984f92928c35d798baa6baa5f929607ecc6b044cb7ddedbcb6f0adb1e51b84f4"
+        },
+        {
+          "repository": "Bin",
+          "commit": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+          "origin": "https://github.com/aicommunity/Nmsdk-Bin.git",
+          "path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/REPORT.md",
+          "git_blob": "e7f07e5d0c01e7de63ff50be2c304937a34a0c74",
+          "bytes": 12182,
+          "sha256": "3ede3de8191ef8bd01f288076573fb9db108299f15d4a1787be0a6a4c847930b"
+        }
+      ]
+    },
+    {
+      "source_id": 9,
+      "title": "Дополнительные физические профили Classic и Branch, 4–5 декабря 2026 года",
+      "resource_type": "text_and_electronic_data",
+      "previous_analytical_description": "Дополнительные физические профили, 04–05.12.2026. FinalScientificAdditionalProfiles-20261205.json; исходные каталоги данных, квитанции независимого пересчёта и кэши графиков указаны отдельно для каждой модели. Все десять настоящих фиксированных Test завершены, 24 наблюдения каждого состояния независимо проверены; графики всех паттернов построены, выбранные реакции просмотрены. Девять полных историй Train приняты. Прерванный Classic/Ns/Fast3 оценивается по диагностическому снимку; его полная история не объявляется восстановленной.",
+      "locators": [
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/FinalScientificAdditionalProfiles-20261205.json",
+          "git_blob": "049062a1d5bc38a31de4961a2a9dd2d4ea217070",
+          "bytes": 9983,
+          "sha256": "0936cc83d657015f94e506339fddd722726d5b91940832be5069f6759b091d38"
+        },
+        {
+          "repository": "root",
+          "commit": "ee2d8d9585c9fc176c6d3b4a2bd188e1dbcccfe2",
+          "origin": "https://github.com/aicommunity/Nmsdk.git",
+          "path": "Docs/StructTrain/TimeLearner/FinalClassicNsFast3InterruptedExport-20261205.ru.md",
+          "git_blob": "3c1209bcfad8ac9161c0e5e12e5c72f44ddffdb0",
+          "bytes": 6270,
+          "sha256": "4cda3681c0c94f7051a8b112540c145357dd460aa212de7b3fa504ad6e424271"
+        }
+      ]
+    }
+  ]
+}
